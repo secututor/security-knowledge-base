@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Security Knowledge Base 정적 점검 스크립트.
+
+공개 문서(security-fundamentals/, 5g-security/, cloud-security/, ai-security/, README.md, SUMMARY.md)를
+대상으로 아래를 점검한다. 파일은 수정하지 않는다.
+
+  ERROR  링크 대상 파일 없음, 앵커 없음, 대소문자 불일치, %20 링크, SUMMARY 대상 없음,
+         금지 패턴(조항 번호·확인 예정·내부 메모·작업 날짜·적대자), U+FFFD, Mermaid init 누락
+  WARN   SUMMARY 미등록 문서, 내용이 있는 문서 링크 뒤에 남은 "(작성 예정)"(준비 중 스텁 링크는 정상),
+         GitBook 전용 #id- 앵커,
+         Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔)
+  INFO   --todo: "(작성 예정)" 위치 목록
+
+사용 예:
+  python .kiro/scripts/kb_check.py                                  # 전체
+  python .kiro/scripts/kb_check.py security-fundamentals/security-architecture
+  python .kiro/scripts/kb_check.py path/to/doc.md --todo --no-style
+
+종료 코드: ERROR가 있으면 1, 없으면 0.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security"]
+PUBLIC_FILES = ["README.md", "SUMMARY.md"]
+
+FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+LINK_RE = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+HTML_ANCHOR_RE = re.compile(r"<a\s+[^>]*(?:id|name)=\"([^\"]+)\"", re.I)
+INLINE_CODE_RE = re.compile(r"(`+)(.+?)\1")
+TODO_MARK = "(작성 예정)"
+
+# (정규식, 메시지) — 공개 문서 전체 줄에 적용
+BANNED = [
+    (re.compile(r"§"), "§ 기호 금지 (절 번호+제목 링크 또는 조항 번호 삭제)"),
+    (re.compile(r"\bSection \d"), "조항 번호(Section N) 금지"),
+    (re.compile(r"\bAnnex\b"), "조항 번호(Annex) 금지"),
+    (re.compile(r"\bAppendix\b"), "조항 번호(Appendix) 금지"),
+    (re.compile(r"확인 예정"), "'확인 예정' 금지 (확인 못 한 값은 적지 않음)"),
+    (re.compile(r"적대자"), "용어 통일: '적대자' 대신 '공격자'"),
+    (re.compile(r"rules-(authoring|diagrams|git|privacy)|\.kiro/|subject/"), "내부 작성 메모(규칙·설정·마스터 데이터 경로) 금지"),
+    (re.compile(r"환각 금지|중복 서술 금지|SUMMARY\.md를 갱신"), "내부 작성 지침 문구 금지"),
+    (re.compile(r"확인일|작성일|최종 갱신|사용자 확인값"), "작업 날짜·확인 경위 기재 금지"),
+]
+
+# 이탤릭 대상 표준 문서명 (시작 위치만 검사)
+STD_RE = re.compile(
+    r"(?<![\w/.-])(?:NIST\s+)?(?:SP\s+800-\d+|SP\s+1800-\d+|FIPS\s+\d{3}|RFC\s+\d{3,5}|"
+    r"(?:3GPP\s+)?T[SR]\s+\d{2}\.\d{3}|ISO/IEC\s+\d{4,5})"
+)
+
+MERMAID_TYPES = ("sequenceDiagram", "flowchart", "graph", "stateDiagram-v2", "classDiagram", "erDiagram")
+LABELED_EDGE_RE = re.compile(r"(--+>?|==+>?|-\.-+>?)\s*\|")
+
+
+class Report:
+    def __init__(self) -> None:
+        self.items: list[tuple[str, str, int, str]] = []
+
+    def add(self, level: str, path: Path, line: int, msg: str) -> None:
+        self.items.append((level, rel(path), line, msg))
+
+    def count(self, level: str) -> int:
+        return sum(1 for i in self.items if i[0] == level)
+
+
+def rel(p: Path) -> str:
+    try:
+        return p.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return p.name
+
+
+def read_text(p: Path) -> str:
+    return p.read_bytes().decode("utf-8-sig", errors="replace")
+
+
+def split_lines(text: str):
+    """(줄번호, 줄, 코드펜스 안 여부, 펜스 언어) 를 돌려준다."""
+    in_fence, marker, lang = False, "", ""
+    for n, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        m = FENCE_RE.match(line)
+        if m:
+            tick = m.group(1)
+            if not in_fence:
+                in_fence, marker, lang = True, tick[0] * len(tick), m.group(2).strip()
+                yield n, line, True, "@open:" + lang
+                continue
+            if tick.startswith(marker) and not m.group(2).strip():
+                in_fence = False
+                yield n, line, True, "@close:" + lang
+                continue
+        yield n, line, in_fence, lang if in_fence else ""
+
+
+def slugify(heading: str) -> str:
+    """GitHub 헤딩 앵커 규칙 근사: 링크는 텍스트만, 소문자, 문자·숫자·공백·-·_ 만 유지, 공백→-."""
+    h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = h.strip().lower()
+    h = "".join(ch for ch in h if ch.isalnum() or ch in " -_")
+    return h.replace(" ", "-")
+
+
+STUB_LINES = 20  # 제목 제외 본문 줄 수가 이보다 적으면 준비 중(스텁) 페이지로 본다
+_content_cache: dict[Path, int] = {}
+
+
+def content_lines(p: Path) -> int:
+    p = p.resolve()
+    if p not in _content_cache:
+        _content_cache[p] = sum(
+            1 for l in read_text(p).splitlines() if l.strip() and not l.lstrip().startswith("#")
+        )
+    return _content_cache[p]
+
+
+_anchor_cache: dict[Path, set[str]] = {}
+
+
+def anchors_of(p: Path) -> set[str]:
+    p = p.resolve()
+    if p in _anchor_cache:
+        return _anchor_cache[p]
+    seen: dict[str, int] = {}
+    out: set[str] = set()
+    for _, line, fenced, _lang in split_lines(read_text(p)):
+        if fenced:
+            continue
+        for a in HTML_ANCHOR_RE.findall(line):
+            out.add(a)
+        m = HEADING_RE.match(line)
+        if not m:
+            continue
+        base = slugify(m.group(2))
+        k = seen.get(base, 0)
+        out.add(base if k == 0 else f"{base}-{k}")
+        seen[base] = k + 1
+    _anchor_cache[p] = out
+    return out
+
+
+def exists_case_sensitive(p: Path) -> bool:
+    """Windows에서도 GitHub처럼 대소문자까지 일치하는지 확인."""
+    try:
+        # resolve()는 Windows에서 실제 대소문자로 바꿔 버리므로 normpath만 쓴다
+        r = Path(os.path.normpath(os.path.abspath(p))).relative_to(ROOT)
+    except ValueError:
+        return p.exists()
+    cur = ROOT
+    for part in r.parts:
+        try:
+            names = os.listdir(cur)
+        except OSError:
+            return False
+        if part not in names:
+            return False
+        cur = cur / part
+    return True
+
+
+def strip_inline_code(line: str) -> str:
+    return INLINE_CODE_RE.sub(lambda m: " " * len(m.group(0)), line)
+
+
+def check_links(p: Path, n: int, line: str, rep: Report) -> None:
+    for m in LINK_RE.finditer(strip_inline_code(line)):
+        target = m.group(3)
+        if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I):  # http:, mailto: 등
+            continue
+        if "%20" in target or " " in target:
+            rep.add("ERROR", p, n, f"링크에 공백/%20: {target}")
+        path_part, _, anchor = target.partition("#")
+        dest = p if not path_part else (p.parent / path_part)
+        if path_part:
+            if not exists_case_sensitive(dest):
+                rep.add("ERROR", p, n, f"링크 대상 없음(또는 대소문자 불일치): {target}")
+                continue
+            if dest.is_dir():
+                rep.add("ERROR", p, n, f"링크가 폴더를 가리킴(README.md 지정 필요): {target}")
+                continue
+            after = line[m.end():m.end() + 20]
+            if after.lstrip().startswith(TODO_MARK) and dest.suffix.lower() == ".md" \
+                    and content_lines(dest) >= STUB_LINES:
+                rep.add("WARN", p, n, f"내용이 있는 문서인데 '(작성 예정)' 표시: {target}")
+        if anchor:
+            if anchor.startswith("id-"):
+                rep.add("WARN", p, n, f"GitBook 전용 앵커(GitHub에서 동작 안 함): #{anchor}")
+                continue
+            if dest.suffix.lower() == ".md" and anchor not in anchors_of(dest):
+                rep.add("ERROR", p, n, f"앵커 없음: {target}")
+
+
+def check_style(p: Path, n: int, line: str, rep: Report) -> None:
+    s = line.strip()
+    if not s or s.startswith("#") or s.startswith("> 약어"):
+        return
+    work = strip_inline_code(line)
+    # 앵커 링크의 텍스트는 대상 헤딩 제목을 옮긴 것이므로 제외
+    work = re.sub(r"\[[^\]]*\]\([^)]*#[^)]*\)", lambda m: " " * len(m.group(0)), work)
+    work = re.sub(r"\]\([^)]*\)", lambda m: " " * len(m.group(0)), work)  # 링크 URL
+    work = re.sub(r"https?://\S+", lambda m: " " * len(m.group(0)), work)
+    flat = work.replace("**", "\0\0")
+    for m in STD_RE.finditer(flat):
+        stars = flat[:m.start()].count("*")
+        if stars % 2 == 0:
+            rep.add("WARN", p, n, f"표준 문서명 이탤릭 누락 의심: {m.group(0)}")
+
+
+def check_mermaid(p: Path, start: int, body: list[str], rep: Report) -> None:
+    lines = [l for l in body if l.strip()]
+    if not lines or not lines[0].lstrip().startswith("%%{init:"):
+        rep.add("ERROR", p, start, "Mermaid 첫 줄에 공통 init 설정 없음")
+        return
+    init = lines[0]
+    if '"theme": "base"' not in init:
+        rep.add("ERROR", p, start, 'Mermaid init에 "theme": "base" 없음')
+    if "edgeLabelBackground" not in init:
+        rep.add("WARN", p, start, "Mermaid init에 edgeLabelBackground 없음 (구판 설정)")
+    kind = lines[1].split()[0] if len(lines) > 1 else ""
+    if kind not in MERMAID_TYPES:
+        rep.add("WARN", p, start, f"권장 외 Mermaid 타입: {kind}")
+    if kind in ("flowchart", "graph"):
+        text = "\n".join(lines[1:])
+        labeled = bool(LABELED_EDGE_RE.search(text))
+        m = re.search(r'"rankSpacing":\s*(\d+)', init)
+        rs = int(m.group(1)) if m else None
+        if labeled and rs != 60:
+            rep.add("WARN", p, start, f"화살표 라벨이 있는 flowchart는 rankSpacing 60 (현재 {rs})")
+        if not labeled and rs == 60:
+            rep.add("WARN", p, start, "화살표 라벨 없는 flowchart는 rankSpacing 30")
+    for i, l in enumerate(body):
+        t = l.strip()
+        if t.startswith("style "):
+            rep.add("WARN", p, start + 1 + i, "노드별 style 사용 (aux classDef만 허용)")
+        if t.startswith("classDef ") and not t.startswith("classDef aux "):
+            rep.add("WARN", p, start + 1 + i, "aux 외 classDef 사용")
+
+
+def check_file(p: Path, rep: Report, style: bool, todo: bool) -> None:
+    text = read_text(p)
+    if "\ufffd" in text:
+        rep.add("ERROR", p, 0, "U+FFFD(깨진 문자) 포함")
+    mer_start, mer_body = 0, None
+    for n, line, fenced, lang in split_lines(text):
+        for rx, msg in BANNED:
+            if rx.search(line):
+                rep.add("ERROR", p, n, msg)
+        if lang.startswith("@open:"):
+            if lang[6:].strip().lower() == "mermaid":
+                mer_start, mer_body = n, []
+            continue
+        if lang.startswith("@close:"):
+            if mer_body is not None:
+                check_mermaid(p, mer_start, mer_body, rep)
+            mer_body = None
+            continue
+        if fenced:
+            if mer_body is not None:
+                mer_body.append(line)
+            continue
+        check_links(p, n, line, rep)
+        if style:
+            check_style(p, n, line, rep)
+        if todo and TODO_MARK in line:
+            rep.add("INFO", p, n, "작성 예정: " + line.strip()[:120])
+
+
+def public_docs() -> list[Path]:
+    out = [ROOT / f for f in PUBLIC_FILES if (ROOT / f).exists()]
+    for d in PUBLIC_DIRS:
+        out += sorted((ROOT / d).rglob("*.md"))
+    return out
+
+
+def check_summary(rep: Report) -> None:
+    summ = ROOT / "SUMMARY.md"
+    if not summ.exists():
+        rep.add("ERROR", summ, 0, "SUMMARY.md 없음")
+        return
+    listed: set[Path] = set()
+    for n, line, fenced, _ in split_lines(read_text(summ)):
+        if fenced:
+            continue
+        for m in LINK_RE.finditer(line):
+            t = m.group(3).partition("#")[0]
+            if not t or re.match(r"^[a-z]+:", t, re.I):
+                continue
+            dest = ROOT / t
+            listed.add(dest.resolve())
+            if not exists_case_sensitive(dest):
+                rep.add("ERROR", summ, n, f"SUMMARY 대상 없음: {t}")
+    for p in public_docs():
+        if p.name == "SUMMARY.md" or p.parent == ROOT:
+            continue
+        if p.resolve() not in listed:
+            rep.add("WARN", p, 0, "SUMMARY.md에 등록되지 않은 문서")
+
+
+def main() -> int:
+    for s in (sys.stdout, sys.stderr):
+        try:
+            s.reconfigure(encoding="utf-8")
+        except AttributeError:
+            pass
+    ap = argparse.ArgumentParser(description="Security KB 정적 점검")
+    ap.add_argument("paths", nargs="*", help="점검할 파일/폴더 (생략 시 공개 문서 전체)")
+    ap.add_argument("--no-style", action="store_true", help="표준 문서명 이탤릭 점검 끄기")
+    ap.add_argument("--no-summary", action="store_true", help="SUMMARY.md 점검 끄기")
+    ap.add_argument("--todo", action="store_true", help="'(작성 예정)' 위치 나열")
+    ap.add_argument("--errors-only", action="store_true", help="ERROR만 출력")
+    a = ap.parse_args()
+
+    files: list[Path] = []
+    if a.paths:
+        for raw in a.paths:
+            q = (ROOT / raw) if not os.path.isabs(raw) else Path(raw)
+            files += sorted(q.rglob("*.md")) if q.is_dir() else [q]
+    else:
+        files = public_docs()
+
+    rep = Report()
+    for f in files:
+        if f.exists():
+            check_file(f, rep, style=not a.no_style, todo=a.todo)
+        else:
+            rep.add("ERROR", f, 0, "파일 없음")
+    if not a.no_summary:
+        check_summary(rep)
+        if a.paths:  # 범위 지정 시 SUMMARY 미등록 경고도 범위 안으로 제한
+            scope = {rel(f) for f in files}
+            rep.items = [i for i in rep.items if not (i[3].startswith("SUMMARY.md에 등록") and i[1] not in scope)]
+
+    order = {"ERROR": 0, "WARN": 1, "INFO": 2}
+    for level, path, line, msg in sorted(rep.items, key=lambda i: (order[i[0]], i[1], i[2])):
+        if a.errors_only and level != "ERROR":
+            continue
+        loc = f"{path}:{line}" if line else path
+        print(f"{level:5} {loc}: {msg}")
+    print(f"\n검사 파일 {len(files)}개 | ERROR {rep.count('ERROR')} | WARN {rep.count('WARN')} | INFO {rep.count('INFO')}")
+    return 1 if rep.count("ERROR") else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
