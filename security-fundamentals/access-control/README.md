@@ -165,7 +165,7 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 - **클라우드별 IAM 정책 문법과 설정** → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
 - **IDOR·BOLA 외 웹 취약점** → [Web & Application Security](../web-app-security/README.md)
 - **5G SBA 위협 상세** → [5G Security](../../5g-security/README.md)
-- **접근 로그 수집·탐지 체계** → [Security Operations](../security-operations/README.md) (작성 예정)
+- **접근 로그 수집·탐지 체계** → [Security Operations](../security-operations/README.md)
 
 ## 5. 다른 영역과의 연결
 

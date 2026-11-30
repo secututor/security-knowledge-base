@@ -207,7 +207,7 @@ flowchart TD
 | MITRE CAPEC(Common Attack Pattern Enumeration and Classification) | 잎을 공격 패턴에 대응시키고, 전제 조건·완화를 참고한다 | 파라미터 조작, 세션 하이재킹 패턴 |
 | CVE(Common Vulnerabilities and Exposures) | 잎이 알려진 취약점에 기대면 해당 번호를 붙인다 | 사용 중인 라이브러리의 공개 취약점 |
 
-- 잎마다 ATT&CK 기법을 붙여 두면, 그 경로를 끊지 못했을 때 **어떤 로그로 탐지할지**까지 이어진다. 탐지 체계는 [Security Operations](../security-operations/README.md) (작성 예정)에서 다룬다.
+- 잎마다 ATT&CK 기법을 붙여 두면, 그 경로를 끊지 못했을 때 **어떤 로그로 탐지할지**까지 이어진다. 탐지 체계는 [Security Operations](../security-operations/README.md)에서 다룬다.
 
 ### 5.5 Attack Tree와 Attack Graph
 

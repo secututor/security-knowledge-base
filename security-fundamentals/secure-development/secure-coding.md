@@ -106,7 +106,7 @@ flowchart LR
 | 로그 주입 방지 | 신뢰할 수 없는 값을 로그에 쓸 때 CR(Carriage Return)·LF(Line Feed)와 구분 문자를 정제하고 로그 형식에 맞게 인코딩해 가짜 로그 줄을 만들지 못하게 한다. JSON 같은 구조화된 로그 형식도 도움이 된다 |
 | 보안 이벤트 기록 | 로그인 성공·실패, 권한 변경, 관리 기능 사용, 입력 검증 실패 반복을 기록한다 |
 
-- 어떤 이벤트를 어떻게 수집·탐지하는지는 [Security Operations](../security-operations/README.md) (작성 예정)에서 다룬다.
+- 어떤 이벤트를 어떻게 수집·탐지하는지는 [Security Operations](../security-operations/README.md)에서 다룬다.
 
 ### 3.5 비밀 정보 취급
 

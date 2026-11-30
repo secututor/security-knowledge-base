@@ -17,7 +17,7 @@
 - 장애 시 안전한 동작 ([3.5 장애 시 안전한 동작](#35-장애-시-안전한-동작))
 - 사이버 복원력의 체계 ([5.1 NIST SP 800-160 Vol. 2의 사이버 복원력](#51-nist-sp-800-160-vol-2의-사이버-복원력))
 
-탐지와 침해 대응 절차는 [Security Operations](../security-operations/README.md) (작성 예정)에서 다룬다. 이 문서는 대응과 복구가 가능하도록 **미리 만들어 두는 구조**를 다룬다.
+탐지와 침해 대응 절차는 [Security Operations](../security-operations/README.md)에서 다룬다. 이 문서는 대응과 복구가 가능하도록 **미리 만들어 두는 구조**를 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 

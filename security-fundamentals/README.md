@@ -52,8 +52,8 @@
 4. Threat Modeling
 5. Security Architecture
 6. Secure Development
-7. Web & Application Security
-8. Security Operations
+7. Security Operations
+8. Web & Application Security
 
 ## 문서 목록
 

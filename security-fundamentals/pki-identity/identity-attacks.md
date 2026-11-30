@@ -164,7 +164,7 @@ sequenceDiagram
 | 비정상 NTLM 로그인, 관리자 계정의 이례적 호스트 로그인 | Pass-the-Hash | 도메인 컨트롤러·엔드포인트 로그 |
 | 연합 신뢰·서명 인증서 변경, 대응하는 IdP 인증 이벤트가 없는 SP 로그인, 서명 키 접근 | Golden SAML, 연합 신뢰 변조 | IdP·SaaS 감사 로그 |
 
-- 탐지는 로그가 있어야 가능하다. 인증 성공·실패, MFA 요청·결과, 세션 생성·폐기, 자격 증명 변경, 관리자 동의 이벤트를 **중앙에 모으고 상관 분석**한다. 공통 운영 개념은 [Security Operations](../security-operations/README.md) (작성 예정)에서 다룬다.
+- 탐지는 로그가 있어야 가능하다. 인증 성공·실패, MFA 요청·결과, 세션 생성·폐기, 자격 증명 변경, 관리자 동의 이벤트를 **중앙에 모으고 상관 분석**한다. 공통 운영 개념은 [Security Operations](../security-operations/README.md)에서 다룬다.
 - 로그인 실패만 보지 말고 **실패 뒤의 성공**을 본다. Spraying·Stuffing에서 피해는 성공한 한 건에서 생긴다.
 
 ### 3.8 다른 영역에서의 사용
