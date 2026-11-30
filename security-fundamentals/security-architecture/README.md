@@ -153,7 +153,7 @@ flowchart LR
 - **인증 방식, 토큰, 세션, 지속적 접근 평가 이벤트(CAEP(Continuous Access Evaluation Profile))의 동작** → [PKI & Identity](../pki-identity/README.md). 여기서는 그것을 **아키텍처 안에 배치하는 방법**을 다룬다.
 - **인가 모델과 정책 엔진** → [Access Control](../access-control/README.md)
 - **위협 식별과 위험 평가** → [Threat Modeling](../threat-modeling/README.md)
-- **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md) (작성 예정)
+- **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md)
 - **탐지·로깅·침해 대응 체계** → [Security Operations](../security-operations/README.md) (작성 예정)
 - **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정), [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
 - **5G SBA·RAN 보안 상세** → [5G Security](../../5g-security/README.md)

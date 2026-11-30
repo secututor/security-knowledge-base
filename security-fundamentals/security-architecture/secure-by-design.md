@@ -16,7 +16,7 @@ Secure by Design은 **보안을 제품이 완성된 뒤 고객이 덧붙이는 �
 - CISA Secure by Design 원칙이 무엇을 요구하는가 ([3.3 CISA Secure by Design 원칙](#33-cisa-secure-by-design-원칙))
 - 제조사 책임을 어떻게 보여 주는가 ([3.4 제조사 책임과 투명성](#34-제조사-책임과-투명성))
 
-개발 주기 안의 보안 활동(SAST(Static Application Security Testing)·DAST(Dynamic Application Security Testing)·SCA(Software Composition Analysis) 등)은 [Secure Development](../secure-development/README.md) (작성 예정)에서 다룬다. 이 문서는 그 활동이 지향하는 **설계 원칙과 책임 구조**를 다룬다.
+개발 주기 안의 보안 활동(SAST(Static Application Security Testing)·DAST(Dynamic Application Security Testing)·SCA(Software Composition Analysis) 등)은 [Secure Development](../secure-development/README.md)에서 다룬다. 이 문서는 그 활동이 지향하는 **설계 원칙과 책임 구조**를 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -132,7 +132,7 @@ CISA는 여러 나라의 사이버보안 기관과 함께 낸 Secure by Design �
 | 사고 증거 | 고객이 침해를 조사할 수 있도록 충분한 로그를 기본으로 남긴다 |
 
 - 투명성은 고객이 제품을 **비교하고 고를 수 있게** 한다. CVE에 원인 유형이 적혀 있어야 "이 제조사는 같은 유형을 계속 만드는가"를 판단할 수 있다.
-- 공급망 관점의 SBOM과 구성요소 관리는 [Secure Development](../secure-development/README.md) (작성 예정)에서 더 다룬다.
+- 공급망 관점의 SBOM과 구성요소 관리는 [Secure Development](../secure-development/README.md)에서 더 다룬다.
 
 ### 3.5 조직 안의 Secure by Design
 
@@ -201,7 +201,7 @@ CISA의 Secure by Design 지침은 원칙과 함께 구체적인 실천을 제�
 | RV(Respond to Vulnerabilities) | 취약점 대응: 접수, 분석, 수정, 원인 분석 |
 
 - 네 묶음은 각각 여러 세부 실천을 포함한다. Secure by Default에 해당하는 "기본 설정을 안전하게 구성"하는 실천은 PW 묶음 안의 세부 실천 하나다.
-- Secure by Design이 "무엇을 지향하는가(원칙과 책임)"라면, SSDF는 "개발 조직이 무엇을 하는가(실천)"에 가깝다. 두 자료는 서로를 보완한다.
+- Secure by Design이 "무엇을 지향하는가(원칙과 책임)"라면, SSDF는 "개발 조직이 무엇을 하는가(실천)"에 가깝다. 두 자료는 서로를 보완한다. SSDF의 구조와 성숙도 모델은 [SSDF & Maturity Models](../secure-development/ssdf-maturity-models.md)에 있다.
 - *NIST SP 800-160 Vol. 1 Rev. 1*의 시스템 보안 공학 관점은 [Security Architecture Fundamentals 5.1 시스템 보안 공학 관점](security-architecture-fundamentals.md#51-시스템-보안-공학-관점)에 있다.
 
 ### 5.3 규제와 표준으로의 확산
@@ -246,7 +246,7 @@ Secure by Design의 생각은 권고를 넘어 규제와 표준에도 반영되�
 - 다음: [Identity-Centric Architecture](identity-centric-architecture.md)
 - 설계 원칙: [Security Architecture Fundamentals](security-architecture-fundamentals.md)
 - 공격 표면 식별: [Threat Modeling Fundamentals](../threat-modeling/threat-modeling-fundamentals.md)
-- 개발 주기 안의 보안 활동: [Secure Development](../secure-development/README.md) (작성 예정)
+- 개발 주기 안의 보안 활동: [Secure Development](../secure-development/README.md)
 - 로드맵: [Security Architecture](README.md)
 
 ## 출처
