@@ -6,7 +6,7 @@
 사용자 인증, 토큰, 연합 인증, 서비스 간 인증, 인증 공격, 디지털 자격 증명까지 현대 인증 체계를 하나의 흐름으로 정리한다.
 
 > **구분 주의**: Authentication(인증, 누구인가) ≠ Authorization(인가, 무엇을 할 수 있나).
-> 인가 모델은 [Access Control](../access-control/README.md), Zero Trust 설계는 [Security Architecture](../security-architecture/README.md)에서 다룬다.
+> 인가 모델은 [Access Control](../access-control/README.md), Zero Trust 설계는 [Zero Trust](../security-architecture/zero-trust.md)와 [Identity-Centric Architecture](../security-architecture/identity-centric-architecture.md)에서 다룬다.
 > 암호 원리(공개키·서명·해시)는 [Cryptography](../cryptography/README.md)를 바탕으로 한다.
 
 ---

@@ -60,7 +60,7 @@ flowchart LR
 | 원칙 | 의미 | 깨지면 | 출처 |
 |------|------|--------|------|
 | 최소 권한(Least Privilege) | 필요한 만큼만, 필요한 동안만 허용 | 계정·서비스 하나의 침해가 전체로 확산 | Saltzer·Schroeder |
-| 기본 거부(Fail-safe Defaults) | 명시적 허용이 없거나 판단이 실패하면 거부 | 설정 누락·장애가 곧 허용 | Saltzer·Schroeder |
+| 기본 거부(Fail-safe Defaults) | 명시적으로 허용한 것만 허용 (허용 근거로 판단) | 규칙 누락이 곧 허용 | Saltzer·Schroeder |
 | 완전 중재(Complete Mediation) | 모든 접근을 매번 검사 | 우회 경로, 캐시된 판단 악용 | Saltzer·Schroeder |
 | 단순성(Economy of Mechanism) | 보안 장치는 작고 단순하게 | 검증할 수 없는 복잡한 통제 | Saltzer·Schroeder |
 | 권한 분리(Separation of Privilege) | 중요한 작업은 둘 이상의 독립된 조건을 요구 | 한 사람·한 자격 증명으로 위험한 작업 완료 | Saltzer·Schroeder |
@@ -79,14 +79,14 @@ flowchart LR
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | Security Architecture Fundamentals (작성 예정) | 보안 아키텍처의 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계와 보안 영역, 아키텍처 산출물 | 핵심 |
-| 02 | Defense in Depth (작성 예정) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점 제거 | 핵심 |
-| 03 | Zero Trust (작성 예정) | *NIST SP 800-207*의 원칙과 논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 |
-| 04 | Network Segmentation (작성 예정) | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, East-West 트래픽 통제, 관리망 분리 | 핵심 |
-| 05 | Secure by Design (작성 예정) | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 |
-| 06 | Identity-Centric Architecture (작성 예정) | 신원을 경계로 삼는 설계, SSO(Single Sign-On)·조건부 접근, 지속적 접근 평가, 기기 신뢰 | 확장 |
-| 07 | Resilience & Recovery (작성 예정) | 가용성 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 |
-| 08 | Security Architecture in Practice (작성 예정) | Web·Cloud·5G·AI 아키텍처 패턴, 참조 아키텍처, 아키텍처 리뷰 방법 | 확장 |
+| 01 | [Security Architecture Fundamentals](security-architecture-fundamentals.md) | 보안 아키텍처의 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계와 보안 영역, 아키텍처 산출물 | 핵심 |
+| 02 | [Defense in Depth](defense-in-depth.md) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점 제거 | 핵심 |
+| 03 | [Zero Trust](zero-trust.md) | *NIST SP 800-207*의 원칙과 논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 |
+| 04 | [Network Segmentation](network-segmentation.md) | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, East-West 트래픽 통제, 관리망 분리 | 핵심 |
+| 05 | [Secure by Design](secure-by-design.md) | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 |
+| 06 | [Identity-Centric Architecture](identity-centric-architecture.md) | 신원을 경계로 삼는 설계, SSO(Single Sign-On)·조건부 접근, 지속적 접근 평가, 기기 신뢰 | 확장 |
+| 07 | [Resilience & Recovery](resilience-recovery.md) | 가용성 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 |
+| 08 | [Security Architecture in Practice](security-architecture-in-practice.md) | Web·Cloud·5G·AI 아키텍처 패턴, 참조 아키텍처, 아키텍처 리뷰 방법 | 확장 |
 
 - **핵심 과정(01~05)**: 보안 설계의 원칙과 대표 패턴이다.
 - **확장 과정(06~08)**: 신원 중심 설계, 복원력, 실제 시스템 적용으로 넓힌다.

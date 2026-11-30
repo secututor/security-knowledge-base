@@ -7,7 +7,7 @@
 
 > **구분 주의**: 인증(Authentication, 누구인가)은 [PKI & Identity](../pki-identity/README.md)에서 다룬다.
 > 인증이 성공해도 인가가 없으면 접근할 수 없고, 인가가 잘못 설계되면 정상 로그인한 사용자가 남의 데이터를 읽는다.
-> Zero Trust처럼 매 요청마다 인가를 다시 판단하는 설계는 [Security Architecture](../security-architecture/README.md)에서 다룬다.
+> Zero Trust처럼 매 요청마다 인가를 다시 판단하는 설계는 [Zero Trust](../security-architecture/zero-trust.md)에서 다룬다.
 
 ---
 

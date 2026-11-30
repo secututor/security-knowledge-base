@@ -240,7 +240,7 @@ TLS 1.2를 유지해야 한다면 다음 조건을 모두 만족하는 스위트
 | *RFC 10024* | TLS 1.3 PQ/T 하이브리드 키 합의 | Proposed Standard |
 | *NIST SP 800-52 Rev. 2* | 미국 연방 시스템의 TLS 선택·구성 지침 | Final. 개정이 예정되어 있으나 후속판은 아직 없음 |
 
-**NIST SP 800-52 개정 예정 방향** (NIST 공개 내용, 아직 확정 규정 아님): TLS 1.2 지원 권고를 SHOULD에서 MAY로 낮춤, TLS 1.0·1.1 일반적 불허,
+***NIST SP 800-52* 개정 예정 방향** (NIST 공개 내용, 아직 확정 규정 아님): TLS 1.2 지원 권고를 SHOULD에서 MAY로 낮춤, TLS 1.0·1.1 일반적 불허,
 TLS 1.2의 SHA-1·DSA(Digital Signature Algorithm)·정적 키 교환·RSA 키 교환 제거 또는 불허, 양자내성 알고리즘 내용 추가, 최소 보안 강도 128비트로 상향.
 
 ### 5.4 5G SBA의 TLS 요구사항

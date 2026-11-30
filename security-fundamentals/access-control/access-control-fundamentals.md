@@ -205,7 +205,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | 원칙 | 의미 | 현대 적용 |
 |------|------|-----------|
 | Economy of Mechanism | 보호 장치는 작고 단순해야 검증할 수 있다 | 인가 로직을 한 곳(PDP·라이브러리)으로 모은다 |
-| Fail-safe Defaults | 접근 결정은 허용이 아니라 거부를 기본으로 한다 | 기본 거부, Fail Closed |
+| Fail-safe Defaults | 접근 결정은 허용이 아니라 거부를 기본으로 한다 | 기본 거부(명시적 허용 정책만 통과). 판단 실패 시 Fail Closed 여부는 별도의 장애 정책으로 정한다 |
 | Complete Mediation | 모든 객체 접근을 매번 검사한다 | 캐시된 결정의 수명 제한, 우회 경로 제거 |
 | Open Design | 설계를 비밀로 해서 보안을 얻지 않는다 | 추측 어려운 URL·ID에 의존하지 않는다 |
 | Separation of Privilege | 하나가 아니라 둘 이상의 조건을 요구한다 | 이중 승인, MFA(Multi-Factor Authentication) 기반 특권 작업 |
