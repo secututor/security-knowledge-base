@@ -16,11 +16,13 @@
 | 근거가 현행 원문이 아니라 2차 자료면 PROGRESS에 그 사실을 남긴다 | RBAC Limited 계층: 근거는 NIST 2000 제안 문서, INCITS 359 현행판 원문 대조 아님 |
 | "최초·유일·항상" 단정은 거의 매번 지적된다. 처음부터 범위를 한정해 쓴다 | Schneier는 Attack Tree "대중화", PASTA는 "대표 저서", Context Diagram=Level 0은 "자료에 따라" |
 | 비교표는 상호 배타처럼 보이면 지적된다. "경향" 비교로 쓴다 | 경계 중심 vs Zero Trust 표, 위협 모델링 방법론 비교표 |
-| 원칙·용어의 출처 귀속을 정확히 한다. 비슷한 이름을 섞지 않는다 | Saltzer·Schroeder 원칙 vs 일반 원칙, Fail-safe Defaults ≠ Secure by Default |
+| 원칙·용어의 출처 귀속을 정확히 한다. 비슷한 이름을 섞지 않는다 | Saltzer·Schroeder 원칙 vs 일반 원칙, Fail-safe Defaults ≠ Secure by Default, Fail-safe Defaults ≠ fail-closed(장애 시 동작), 사람·기술·운영 심층 방어의 주체는 NSA가 아니라 DoD 정보 보증 전략, Cyber Defense Matrix는 CSF 1.1 기반 5×5(CSF 2.0 Govern을 섞어 원래 구조처럼 쓰지 않음) |
+| 고전 원칙의 "현대적 해석"은 원문 정의를 먼저 한 줄로 적고, 확장 해석은 해설로 구분한다. 해석이 원래 정의를 대체하면 지적된다 | SA 01: Fail-safe를 장애 정책으로, Least Common Mechanism을 멀티테넌트 격리로만 해석해 지적 |
 | 표준이 정의한 것과 실제 구현·제품 동작을 구분한다 | NRF 역할(등록·탐색 vs OAuth 인가 서버), JWT 알고리즘, K8s 인가 모듈 평가 순서 |
 | 이름이 바뀐 개념은 현행 명칭과 이전 명칭을 함께 적고 구분한다 | LINDDUN 현행·초기 명칭, FAIR v3.0 Susceptibility(이전 Vulnerability) |
 | 도구 기능은 "자동 생성"보다 "후보 제안"처럼 실제 동작 수준으로 쓴다 | 위협 모델링 도구, SAST 한계 |
 | 검증에서 확인한 조항·표 번호는 공개 문서에 넣지 않고 PROGRESS에만 남긴다 | 27001:2022 6.1.2(b), SP 800-37 Appendix F |
+| 서술마다 수준을 구분한다: 표준·공식 지침 / 일반 설계 관행 / 사업자·조직의 구현 선택. 실무 절차나 한 사업자의 목록을 표준처럼 쓰면 지적된다 | SA 08: 리뷰 6단계는 실무 절차, AWS 7원칙은 공통 목록 아님, 5G 슬라이스 격리 수준은 사업자 결정 |
 
 ## 2. 문서 작성
 
@@ -38,7 +40,7 @@
 
 - Python 출력의 한글이 깨지면 `$env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[Text.Encoding]::UTF8`를 앞에 붙인다.
 - 파일 쓰기에 echo·here-string을 쓰지 않는다. 새 파일은 fs_write, 기존 파일 다중 치환은 `.kiro/scripts/kbedit.py`.
-- `SUMMARY.md`, `ai/PROGRESS.md`는 CRLF다. 일반 텍스트 치환 도구로 고치면 개행이 섞일 수 있어 kbedit으로 개행을 보존한다.
+- 개행(CRLF/LF)·BOM은 파일마다 다를 수 있다. 일반 텍스트 치환 도구로 고치면 개행이 섞일 수 있어 kbedit으로 감지·보존한다.
 - 임시 스크립트는 `$env:TEMP`에 두고 실행 후 삭제한다. 스킬·스크립트·문서에 사용자 홈 절대경로를 적지 않는다.
 - `Path.resolve()`는 Windows에서 경로 대소문자를 실제 값으로 바꿔 GitHub에서 깨질 대소문자 오류를 숨긴다(kb_check는 normpath 사용).
 - `git push`가 403이면 저장된 다른 계정 자격 증명 때문이다. `https://secututor@github.com/...` URL을 명시한다.

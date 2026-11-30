@@ -22,8 +22,8 @@
 | 02 | PKI & Identity | ✅ | 12/12 |
 | 03 | Access Control | ✅ | 10/10 |
 | 04 | Threat Modeling | ✅ | 8/8 |
-| 05 | **Security Architecture** ← 현재 | 🟡 | 0/8 |
-| 06 | Secure Development | ⬜ | — |
+| 05 | Security Architecture | ✅ | 8/8 |
+| 06 | **Secure Development** ← 다음 | ⬜ | — |
 | 07 | Security Operations | ⬜ | — |
 | 08 | Web & Application Security | ⬜ | — |
 | — | References (경량 정의집) | ⬜ | — |
@@ -32,14 +32,14 @@
 
 | 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
 |:---:|---|---|:---:|:---:|
-| 01 | `security-architecture-fundamentals.md` | 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계와 보안 영역, 아키텍처 산출물 | 핵심 | ⬜ |
-| 02 | `defense-in-depth.md` | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점 제거 | 핵심 | ⬜ |
-| 03 | `zero-trust.md` | *SP 800-207* 원칙·논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 | ⬜ |
-| 04 | `network-segmentation.md` | 영역 분리, DMZ, 마이크로 세그멘테이션, East-West 통제, 관리망 분리 | 핵심 | ⬜ |
-| 05 | `secure-by-design.md` | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 | ⬜ |
-| 06 | `identity-centric-architecture.md` | 신원을 경계로 삼는 설계, SSO·조건부 접근, 지속적 접근 평가, 기기 신뢰 | 확장 | ⬜ |
-| 07 | `resilience-recovery.md` | 가용성 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 | ⬜ |
-| 08 | `security-architecture-in-practice.md` | Web·Cloud·5G·AI 아키텍처 패턴, 참조 아키텍처, 아키텍처 리뷰 방법 | 확장 | ⬜ |
+| 01 | `security-architecture-fundamentals.md` | 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계와 보안 영역, 아키텍처 산출물 | 핵심 | ✅ |
+| 02 | `defense-in-depth.md` | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점 제거 | 핵심 | ✅ |
+| 03 | `zero-trust.md` | *SP 800-207* 원칙·논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 | ✅ |
+| 04 | `network-segmentation.md` | 영역 분리, DMZ, 마이크로 세그멘테이션, East-West 통제, 관리망 분리 | 핵심 | ✅ |
+| 05 | `secure-by-design.md` | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 | ✅ |
+| 06 | `identity-centric-architecture.md` | 신원을 경계로 삼는 설계, SSO·조건부 접근, 지속적 접근 평가, 기기 신뢰 | 확장 | ✅ |
+| 07 | `resilience-recovery.md` | 가용성 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 | ✅ |
+| 08 | `security-architecture-in-practice.md` | Web·Cloud·5G·AI 아키텍처 패턴, 참조 아키텍처, 아키텍처 리뷰 방법 | 확장 | ✅ |
 
 문서별 메모:
 - 03: *SP 800-207A*는 정식 제목(Multi-Cloud 포함)으로 인용. CISA ZTMM 2.0.
@@ -85,11 +85,9 @@
 
 | 항목 | 상태 |
 |---|---|
-| `security-fundamentals/README.md` "3. 콘텐츠 로드맵"이 Security Architecture(4)·Threat Modeling(5) 순서로 남아 있음 (실제 진행은 코드 순서 04 TM → 05 SA) | 수정 여부 결정 필요 |
 | 같은 페이지 앵커 ~23개를 GitBook `#id-…` 형식으로 바꿀지 (GitHub에선 동작 안 함) | 사용자 결정 대기 |
 | Mermaid 스타일 옵션(1/2/3) | 사용자 결정 대기 |
 | `ai-security/README.md`, `ai-security/references/README.md`의 "확인 예정" 4곳 (kb_check ERROR) | 해당 영역 작업 시 정리 |
-| `cryptography/tls-overview.md` 굵게 처리된 *SP 800-52* 이탤릭 누락 (kb_check WARN) | 소규모 수정 |
 | GitBook 자동 커밋 `81793ac` author PII — 이력 재작성·force push 필요 | 별도 승인 전 보류 |
 | `git config credential.username secututor` | 사용자 실행 필요 |
 | Access Control·Threat Modeling·Security Architecture 다이어그램의 GitBook 라이트/다크 표시 | 사용자 확인 필요 |
