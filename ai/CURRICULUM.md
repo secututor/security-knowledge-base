@@ -23,7 +23,7 @@
 | 03 | Access Control | ✅ | 10/10 |
 | 04 | Threat Modeling | ✅ | 8/8 |
 | 05 | Security Architecture | ✅ | 8/8 |
-| 06 | **Secure Development** ← 다음 | ⬜ | — |
+| 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ⬜ | — |
 | 08 | Web & Application Security | ⬜ | — |
 | — | References (경량 정의집) | ⬜ | — |
@@ -48,11 +48,31 @@
 - 01·02: 설계 원칙은 README 표의 출처 구분(Saltzer·Schroeder / 일반 원칙 / 복원력 공학)을 따른다. Fail-safe Defaults ≠ Secure by Default.
 - 06: PKI & Identity(인증·세션)·Access Control(인가)과 중복 서술하지 않고 링크한다.
 
-### 06~08, References — README 큰그림 작성 시 파일명 확정
+### 06 Secure Development (`secure-development/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `secure-development-fundamentals.md` | SSDLC 정의와 단계별 활동, Shift Left, 역할과 책임, 개발 방식별 적용 | 핵심 | ✅ |
+| 02 | `ssdf-maturity-models.md` | *SP 800-218* SSDF 네 실천 그룹, OWASP SAMM·BSIMM, 프레임워크 선택과 조합 | 핵심 | ✅ |
+| 03 | `security-requirements.md` | 보안 요구사항 도출, 오용 사례, OWASP ASVS 검증 수준, 요구사항-테스트 연결 | 핵심 | ✅ |
+| 04 | `secure-coding.md` | 입력 검증·출력 인코딩·매개변수화, 오류 처리·로깅, 비밀 정보, 메모리 안전, CWE 결함 유형 | 핵심 | ✅ |
+| 05 | `security-testing.md` | SAST·DAST·IAST·SCA·Fuzzing·침투 테스트, 오탐·미탐, 결과 분류·수정 흐름 | 핵심 | ✅ |
+| 06 | `software-supply-chain.md` | 의존성 위험, SBOM, 빌드 출처 증명·서명, SLSA | 확장 | ✅ |
+| 07 | `cicd-pipeline-security.md` | 파이프라인 공격 표면, 비밀·실행 권한, 보안 게이트, IaC 검사 | 확장 | ✅ |
+| 08 | `vulnerability-response.md` | 취약점 접수·분석·수정·공지, CVE·CWE, VEX, 근본 원인 분석 | 확장 | ✅ |
+| 09 | `secure-development-in-practice.md` | Web·Cloud·5G·AI 적용, 생성형 AI 개발 보안(*SP 800-218A*), 성숙도 평가·점검 | 확장 | ✅ |
+
+문서별 메모:
+- 01: Secure by Design(설계 원칙·제조사 책임)과 중복 서술하지 않고 링크한다. Shift Left는 업계 표현으로 쓴다.
+- 04: 개별 웹 취약점 원리는 Web & Application Security로 넘기고, 여기서는 코딩 기준과 결함 유형만 다룬다.
+- 08: CVSS·EPSS·KEV·SSVC는 Threat Modeling의 risk-scoring에 있으므로 링크만 한다.
+- 05~08: README "겹치기 쉬운 주제의 분리" 표를 따른다(SCA·SBOM·서명·비밀 정보·IaC·CSAF/VEX).
+- 05: 도구 한계는 조건부로 쓴다(분석 방식·규칙·설정·커버리지에 따라 다름). *IR 8397*을 기법별 한계를 정의한 문서처럼 인용하지 않는다.
+
+### 07~08, References — README 큰그림 작성 시 파일명 확정
 
 | 하위영역 | 다룰 범위 (상위 README 기준) | 주요 기준 |
 |---|---|---|
-| 06 Secure Development | SSDLC, Secure Coding, SAST/DAST/SCA | *SP 800-218* (SSDF), OWASP SAMM·ASVS |
 | 07 Security Operations | 로깅·SIEM·탐지·IR **공통 개념** (영역 특화는 각 영역) | *SP 800-61 Rev. 3*, *SP 800-92*, MITRE ATT&CK |
 | 08 Web & Application Security | HTTP·Web·API 보안, `owasp/top-10`, `owasp/api-security-top-10` | OWASP Top 10:2025, API Security Top 10 2023 |
 | References | NIST SP·FIPS·OWASP 등 공통 표준 정의집 | 각 하위영역 "기준 표준" 표에서 모음 |
