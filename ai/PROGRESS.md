@@ -2,6 +2,9 @@
 
 > **이어서 작업할 때**: 이 파일을 먼저 읽는다. `.kiro/steering/`의 규칙 4종은 세션에 자동 로드되므로
 > 따로 읽지 않아도 적용된다. 다국어 전략은 `ai/i18n-strategy.md` 참조.
+> 앞으로 쓸 문서 순서·파일명은 `ai/CURRICULUM.md`, 작업 교훈은 `ai/LESSONS.md`.
+> 반복 절차는 스킬(`.kiro/skills/kb-write-doc`, `kb-apply-verification`, `kb-commit-push`)과
+> 스크립트(`.kiro/scripts/kb_check.py`, `kbedit.py`, `kb_precommit_check.py`)로 수행한다.
 
 ---
 
