@@ -19,6 +19,8 @@
 | 원칙·용어의 출처 귀속을 정확히 한다. 비슷한 이름을 섞지 않는다 | Saltzer·Schroeder 원칙 vs 일반 원칙, Fail-safe Defaults ≠ Secure by Default, Fail-safe Defaults ≠ fail-closed(장애 시 동작), 사람·기술·운영 심층 방어의 주체는 NSA가 아니라 DoD 정보 보증 전략, Cyber Defense Matrix는 CSF 1.1 기반 5×5(CSF 2.0 Govern을 섞어 원래 구조처럼 쓰지 않음) |
 | 고전 원칙의 "현대적 해석"은 원문 정의를 먼저 한 줄로 적고, 확장 해석은 해설로 구분한다. 해석이 원래 정의를 대체하면 지적된다 | SA 01: Fail-safe를 장애 정책으로, Least Common Mechanism을 멀티테넌트 격리로만 해석해 지적 |
 | 표준이 정의한 것과 실제 구현·제품 동작을 구분한다 | NRF 역할(등록·탐색 vs OAuth 인가 서버), JWT 알고리즘, K8s 인가 모듈 평가 순서 |
+| ATT&CK처럼 판마다 분류가 바뀌는 지식베이스는 기억의 전술 수·ID를 쓰지 말고 현행판 확인을 검증 요청에 넣는다. 검증자가 개편을 주장하면 보류 후 사용자가 공식 사이트로 확인한다 | SecOps 04: 14개 전술·TA0005=Defense Evasion·T1070.001로 작성 → v19 개편(Stealth·Defense Impairment, T1685.005)을 사용자가 attack.mitre.org로 확인 후 반영 |
+| 설명용 흐름·단계 그림은 "개념 모델이며 표준의 고정 단계가 아님"을 처음부터 적는다. 표준에 공식 정의가 있으면 그 구성을 함께 적는다 | SecOps 01: 이벤트→이상 이벤트→사고를 필수 승격 단계처럼 씀. SecOps 02: 로그 수명주기 6단계를 SP 800-92 단계처럼 보임(Rev. 1 정의는 생성·전송·저장·접근·폐기) |
 | 이름이 바뀐 개념은 현행 명칭과 이전 명칭을 함께 적고 구분한다 | LINDDUN 현행·초기 명칭, FAIR v3.0 Susceptibility(이전 Vulnerability) |
 | 도구 기능은 "자동 생성"보다 "후보 제안"처럼 실제 동작 수준으로 쓴다 | 위협 모델링 도구, SAST 한계 |
 | 검증에서 확인한 조항·표 번호는 공개 문서에 넣지 않고 PROGRESS에만 남긴다 | 27001:2022 6.1.2(b), SP 800-37 Appendix F |

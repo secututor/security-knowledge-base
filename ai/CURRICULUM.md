@@ -24,8 +24,8 @@
 | 04 | Threat Modeling | ✅ | 8/8 |
 | 05 | Security Architecture | ✅ | 8/8 |
 | 06 | Secure Development | ✅ | 9/9 |
-| 07 | Security Operations | ⬜ | — |
-| 08 | Web & Application Security | ⬜ | — |
+| 07 | Security Operations | ✅ | 9/9 |
+| 08 | **Web & Application Security** ← 현재 | ⬜ | — |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -69,11 +69,33 @@
 - 05~08: README "겹치기 쉬운 주제의 분리" 표를 따른다(SCA·SBOM·서명·비밀 정보·IaC·CSAF/VEX).
 - 05: 도구 한계는 조건부로 쓴다(분석 방식·규칙·설정·커버리지에 따라 다름). *IR 8397*을 기법별 한계를 정의한 문서처럼 인용하지 않는다.
 
-### 07~08, References — README 큰그림 작성 시 파일명 확정
+### 07 Security Operations (`security-operations/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `security-operations-fundamentals.md` | 정의와 목표, SOC 기능과 역할, 사람·절차·기술, 운영 지표와 한계 | 핵심 | ✅ |
+| 02 | `security-logging.md` | 기록 대상, 로그 원천, 형식·시간 동기화, 보존·무결성, 개인정보 | 핵심 | ✅ |
+| 03 | `siem-data-pipeline.md` | 수집·정규화·저장·상관분석, SIEM과 데이터 레이크, SOAR | 핵심 | ✅ |
+| 04 | `threat-detection.md` | 시그니처·행위·이상 탐지, 탐지 엔지니어링, ATT&CK 커버리지, 경보 분류·오탐 | 핵심 | ✅ |
+| 05 | `incident-response.md` | *SP 800-61 Rev. 3* 대응 흐름, 격리·근절·복구, 디지털 포렌식·증거 보존, 소통, 사후 검토 | 핵심 | ✅ |
+| 06 | `threat-intelligence.md` | 전략·운영·전술, IoC·TTP, IoC 수집·검증·공유(STIX·TAXII, ISAC·ISAO), 신뢰도·유효기간 | 확장 | ✅ |
+| 07 | `vulnerability-patch-management.md` | 운영 자산 취약점 식별·우선순위·패치·예외, 자산 목록, 노출 관리 | 확장 | ✅ |
+| 08 | `threat-hunting-emulation.md` | 가설 기반 헌팅, 공격자 모방·퍼플팀, 탐지 검증 | 확장 | ✅ |
+| 09 | `security-operations-in-practice.md` | Web·Cloud·5G·AI 운영 적용, 운영 지표(MTTD·MTTR 정의 명시)·자동화, 성숙도·점검 | 확장 | ✅ |
+
+문서별 메모:
+- 클라우드 고유 내용은 cloud-security-operations로 넘기고 링크만 한다.
+- 04: 03 검증에서 이관된 Detection Engineering(Sigma, ATT&CK 기반 커버리지, Detection-as-Code, 규칙 버전 관리·시험·검증, 오탐·미탐 분석, 규칙 변경 승인·감사)을 포함한다.
+- 05: 제품 제조사 대응(SD 08)과 운영 측 대응을 구분한다.
+- 07: CVSS·EPSS·KEV·SSVC는 risk-scoring 링크, 제조사 쪽은 SD 08 링크.
+- 02~08: README "겹치기 쉬운 주제의 분리" 표를 따른다.
+- CSF 2.0 Govern·Identify·Protect를 운영과 무관한 것처럼 쓰지 않는다(준비·기반 기능).
+- MTTR은 Respond/Recover 중 무엇인지 정의를 명시한다.
+
+### 08, References — README 큰그림 작성 시 파일명 확정
 
 | 하위영역 | 다룰 범위 (상위 README 기준) | 주요 기준 |
 |---|---|---|
-| 07 Security Operations | 로깅·SIEM·탐지·IR **공통 개념** (영역 특화는 각 영역) | *SP 800-61 Rev. 3*, *SP 800-92*, MITRE ATT&CK |
 | 08 Web & Application Security | HTTP·Web·API 보안, `owasp/top-10`, `owasp/api-security-top-10` | OWASP Top 10:2025, API Security Top 10 2023 |
 | References | NIST SP·FIPS·OWASP 등 공통 표준 정의집 | 각 하위영역 "기준 표준" 표에서 모음 |
 
