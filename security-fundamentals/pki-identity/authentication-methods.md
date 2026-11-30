@@ -263,7 +263,7 @@ flowchart LR
 
 | 수준 | 요구 방향 |
 |------|-----------|
-| AAL1(Authenticator Assurance Level 1) | 단일 요소 인증 허용 |
+| AAL1(Authentication Assurance Level 1) | 단일 요소 인증 허용 |
 | AAL2 | 서로 다른 두 요소 필요. 검증자는 피싱 저항성 있는 인증 선택지를 **하나 이상 제공해야 한다(SHALL)**. 동기화 Passkey 같은 동기화 가능 인증 수단(Syncable Authenticator) 사용 가능 |
 | AAL3 | 서로 다른 두 요소 + 피싱 저항성 있는 공개키 암호 인증 수단 + **추출 불가능한(Non-exportable) 개인키** 필요 |
 

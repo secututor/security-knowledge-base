@@ -208,7 +208,7 @@ sequenceDiagram
 
 ### 5.1 *NIST SP 800-63B-4*의 재인증 기준
 
-*NIST SP 800-63B-4*는 인증 보증 수준(AAL(Authenticator Assurance Level))별로 세션을 얼마나 자주 다시 인증해야 하는지 정한다.
+*NIST SP 800-63B-4*는 인증 보증 수준(AAL(Authentication Assurance Level))별로 세션을 얼마나 자주 다시 인증해야 하는지 정한다.
 
 | 수준 | 전체 재인증 시간 (Overall) | 유휴 시간 (Inactivity) |
 |------|---------------------------|------------------------|

@@ -224,7 +224,7 @@ SSO는 사용자 편의 기능이기 전에 **보안 통제를 한곳에 모으�
 
 ### 5.1 보증 수준과 자원 민감도 연결
 
-*NIST SP 800-63-4*는 신원 증명 보증 수준(IAL(Identity Assurance Level)), 인증 보증 수준(AAL(Authenticator Assurance Level)), 연합 보증 수준(FAL(Federation Assurance Level))을 나눠 정의한다. 개념은 [Identity Fundamentals 5.1 NIST SP 800-63-4의 보증 수준](../pki-identity/identity-fundamentals.md#51-nist-sp-800-63-4의-보증-수준)에 있다.
+*NIST SP 800-63-4*는 신원 증명 보증 수준(IAL(Identity Assurance Level)), 인증 보증 수준(AAL(Authentication Assurance Level)), 연합 보증 수준(FAL(Federation Assurance Level))을 나눠 정의한다. 개념은 [Identity Fundamentals 5.1 NIST SP 800-63-4의 보증 수준](../pki-identity/identity-fundamentals.md#51-nist-sp-800-63-4의-보증-수준)에 있다.
 
 세 수준은 서로 대체하지 않는다. IAL이 높다고 AAL이 높아지는 것이 아니며, FAL은 IdP와 서비스 사이의 연합 과정을 따로 본다.
 조건부 접근 정책을 설계할 때 자원 민감도별로 요구 수준을 정하면 정책의 근거가 분명해진다. 아래는 조직의 위험 평가에 따라 정하는 **설계 예시**이며, NIST가 정한 업무별 매핑이 아니다.

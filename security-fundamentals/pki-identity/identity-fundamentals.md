@@ -182,7 +182,7 @@ stateDiagram-v2
 | 축 | 평가 대상 기능 | 세부 문서 | 수준 |
 |----|-------------|-----------|------|
 | IAL(Identity Assurance Level) | 신원 증명 | *NIST SP 800-63A-4* | IAL1 ~ IAL3 |
-| AAL(Authenticator Assurance Level) | 인증 | *NIST SP 800-63B-4* | AAL1 ~ AAL3 |
+| AAL(Authentication Assurance Level) | 인증 | *NIST SP 800-63B-4* | AAL1 ~ AAL3 |
 | FAL(Federation Assurance Level) | 연합과 Assertion 전달 | *NIST SP 800-63C-4* | FAL1 ~ FAL3 |
 
 - 숫자가 클수록 강한 보증이다. 세 축은 **하나의 통합 보안 등급이 아니라** 서로 다른 기능에 대한 평가다. 예를 들어 신원 증명은 약하게(IAL1) 하되 인증은 강하게(AAL2 이상) 요구할 수 있다.
