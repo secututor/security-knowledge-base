@@ -226,7 +226,7 @@ OAuth 2.1은 *RFC 6749* 이후 쌓인 보안 권고를 하나로 정리하는 �
 
 | OAuth 역할 | 5G SBA 구성 요소 |
 |------------|------------------|
-| 인가 서버 | NRF(Network Repository Function) |
+| 인가 서버 | NRF(Network Repository Function) — 정적 인가를 쓰지 않는 구성에서 (*3GPP TS 29.510*) |
 | 클라이언트 | NF Service Consumer (서비스를 이용하는 NF) |
 | 자원 서버 | NF Service Producer (서비스를 제공하는 NF) |
 

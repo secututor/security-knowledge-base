@@ -175,7 +175,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | 5G SBA(Service Based Architecture) | 서비스를 제공하는 NF(Network Function), 즉 NF Service Producer | NRF(Network Repository Function)가 발급한 Access Token의 서명·대상·범위·만료를 검증 |
 | AI 에이전트 | 도구 호출 게이트웨이 | 에이전트가 아니라 **위임한 사용자의 권한**과 허용된 도구 범위로 판단 |
 
-5G에서는 OAuth 2.0 역할이 정해져 있다. NRF가 인가 서버로 접근 권한을 확인해 Access Token을 발급하고, 서비스를 요청하는 NF Service Consumer가 클라이언트, 서비스를 제공하는 NF Service Producer가 자원 서버다.
+5G에서는 OAuth 2.0 역할이 정해져 있다. 정적 인가를 쓰지 않는 구성에서는 NRF가 인가 서버로 접근 권한을 확인해 Access Token을 발급하고, 서비스를 요청하는 NF Service Consumer가 클라이언트, 서비스를 제공하는 NF Service Producer가 자원 서버다.
 요청마다 NRF에 다시 묻는 것이 아니라 **Producer가 토큰을 직접 검증해** 서비스 제공 여부를 정하므로, Producer가 PEP 역할을 맡는다.
 세부 흐름과 토큰 claim은 [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20)에 있다.
 

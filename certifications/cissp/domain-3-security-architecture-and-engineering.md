@@ -3,6 +3,7 @@
 > 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, CISSP=Certified Information Systems Security Professional
 
 ISC2 CISSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 13%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
 
 > 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
 > 완성된 형태는 [Domain 5. Identity and Access Management (IAM)](domain-5-identity-and-access-management.md)에서 볼 수 있다.
@@ -15,7 +16,7 @@ ISC2 CISSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 
 
 ## 2. 목표별 내용
 
-### 3.1 Research, implement, and manage engineering processes using secure design principles
+### 3.1 Research, implement and manage engineering processes using secure design principles
 
 관련 문서: [Security Architecture](../../security-fundamentals/security-architecture/README.md), [Defense in Depth](../../security-fundamentals/security-architecture/defense-in-depth.md), [Zero Trust](../../security-fundamentals/security-architecture/zero-trust.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Least Privilege](../../security-fundamentals/access-control/least-privilege.md)
 
@@ -69,7 +70,7 @@ ISC2 CISSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 
 
 - 3.6.1 Cryptographic life cycle (e.g., keys, algorithm selection)
 - 3.6.2 Cryptographic methods (e.g., symmetric, asymmetric, elliptic curves, quantum)
-- 3.6.3 Public Key Infrastructure (PKI) (e.g., quantum key distribution)
+- 3.6.3 Public key infrastructure (PKI) (e.g., quantum key distribution)
 - 3.6.4 Key management practices (e.g., rotation)
 - 3.6.5 Digital signatures and digital certificates (e.g., non-repudiation, integrity)
 
@@ -99,7 +100,7 @@ ISC2 CISSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 
 
 관련 문서: Physical Security (작성 예정)
 
-- 3.9.1 Wiring closets/intermediate distribution frame
+- 3.9.1 Wiring closets/intermediate distribution facilities
 - 3.9.2 Server rooms/data centers
 - 3.9.3 Media storage facilities
 - 3.9.4 Evidence storage
@@ -116,7 +117,7 @@ ISC2 CISSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 
 - 3.10.1 Stakeholders needs and requirements
 - 3.10.2 Requirements analysis
 - 3.10.3 Architectural design
-- 3.10.4 Development/implementation
+- 3.10.4 Development /implementation
 - 3.10.5 Integration
 - 3.10.6 Verification and validation
 - 3.10.7 Transition/deployment

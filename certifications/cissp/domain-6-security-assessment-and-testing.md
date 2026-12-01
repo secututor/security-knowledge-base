@@ -3,6 +3,7 @@
 > 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, CISSP=Certified Information Systems Security Professional
 
 ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 12%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
 
 > 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
 > 완성된 형태는 [Domain 5. Identity and Access Management (IAM)](domain-5-identity-and-access-management.md)에서 볼 수 있다.
@@ -48,7 +49,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 - 6.3.3 Key performance and risk indicators
 - 6.3.4 Backup verification data
 - 6.3.5 Training and awareness
-- 6.3.6 Disaster Recovery (DR) and Business Continuity (BC)
+- 6.3.6 Disaster recovery (DR) and Business Continuity (BC)
 
 ### 6.4 Analyze test output and generate report
 
@@ -65,7 +66,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 - 6.5.1 Internal (e.g., within organization control)
 - 6.5.2 External (e.g., outside organization control)
 - 6.5.3 Third-party (e.g., outside of enterprise control)
-- 6.5.4 Location (e.g., on-premise, cloud, hybrid)
+- 6.5.4 Location (e.g., on-premises, cloud, hybrid)
 
 ## 3. 다른 도메인과의 연결
 

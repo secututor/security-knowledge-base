@@ -9,8 +9,8 @@ AI 보안 문서가 인용하는 표준·기관·프레임워크의 **정의집*
 |------|-----------|-----------|------|-----------|
 | OWASP-LLM | OWASP LLM Top 10 | 2026 | released (2026-08-04) | https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ |
 | OWASP-AISVS | OWASP AISVS | 1.01 | latest-stable | https://github.com/OWASP/AISVS |
-| OWASP-ML | OWASP ML Security Top 10 | 최신판 | 확인 예정 | https://owasp.org/www-project-machine-learning-security-top-10/ |
-| ATLAS | MITRE ATLAS | 최신판 | 확인 예정 | https://atlas.mitre.org/ |
+| OWASP-ML | OWASP ML Security Top 10 | — | — | https://owasp.org/www-project-machine-learning-security-top-10/ |
+| ATLAS | MITRE ATLAS | — | — | https://atlas.mitre.org/ |
 | NIST-AI-RMF | *NIST AI RMF* | 1.0 | released | https://www.nist.gov/itl/ai-risk-management-framework |
 | ISO-42001 | *ISO/IEC 42001* | 2023 | released (유료) | https://www.iso.org/standard/81230.html |
 | EU-AI-ACT | EU AI Act | — | released | https://eur-lex.europa.eu/eli/reg/2024/1689/oj |

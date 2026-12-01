@@ -51,8 +51,8 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | OWASP LLM Top 10 | **2026** | released (2026-08-04) | https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ |
 | OWASP AISVS | **1.01** | latest-stable | https://github.com/OWASP/AISVS |
 | OWASP AISVS (차기) | 1.02 | development (기준에서 제외) | https://github.com/OWASP/AISVS |
-| OWASP ML Top 10 | 최신판 | 확인 예정 | https://owasp.org/www-project-machine-learning-security-top-10/ |
-| MITRE ATLAS | 최신판 | 확인 예정 | https://atlas.mitre.org/ |
+| OWASP ML Top 10 | — | — | https://owasp.org/www-project-machine-learning-security-top-10/ |
+| MITRE ATLAS | — | — | https://atlas.mitre.org/ |
 | *NIST AI RMF* | 1.0 | released | https://www.nist.gov/itl/ai-risk-management-framework |
 | *ISO/IEC 42001* | 2023 | released (유료 표준) | https://www.iso.org/standard/81230.html |
 

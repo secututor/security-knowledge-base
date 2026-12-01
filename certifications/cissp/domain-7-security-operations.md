@@ -3,6 +3,7 @@
 > 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, CISSP=Certified Information Systems Security Professional
 
 ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 13%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
 
 > 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
 > 완성된 형태는 [Domain 5. Identity and Access Management (IAM)](domain-5-identity-and-access-management.md)에서 볼 수 있다.
@@ -29,7 +30,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 관련 문서: [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md), [Threat Intelligence](../../security-fundamentals/security-operations/threat-intelligence.md), [Threat Hunting & Adversary Emulation](../../security-fundamentals/security-operations/threat-hunting-emulation.md)
 
-- 7.2.1 Intrusion detection and prevention system (IDPS)
+- 7.2.1 Intrusion detection and prevention (IDPS)
 - 7.2.2 Security information and event management (SIEM)
 - 7.2.3 Continuous monitoring and tuning
 - 7.2.4 Egress monitoring
@@ -82,7 +83,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 - 7.7.5 Sandboxing
 - 7.7.6 Honeypots/honeynets
 - 7.7.7 Anti-malware
-- 7.7.8 Machine learning and Artificial Intelligence (AI) based tools
+- 7.7.8 Machine learning and artificial intelligence (AI) based tools
 
 ### 7.8 Implement and support patch and vulnerability management
 
@@ -113,7 +114,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 - 7.11.6 Training and awareness
 - 7.11.7 Lessons learned
 
-### 7.12 Test disaster recovery plan (DRP)
+### 7.12 Test disaster recovery plans (DRP)
 
 관련 문서: Business Continuity (작성 예정)
 

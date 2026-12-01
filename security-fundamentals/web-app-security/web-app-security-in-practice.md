@@ -54,10 +54,12 @@ WAF는 HTTP(Hypertext Transfer Protocol) 요청과 응답을 검사해 알려진
 |-----------|------|------|
 | 부정 모델 (차단 목록) | 알려진 공격 문자열·구조와 일치하면 차단 | 범용 규칙 집합으로 바로 적용할 수 있다. 처음 보는 변형과 업무 논리 공격은 놓친다 |
 | 긍정 모델 (허용 목록) | 경로·메서드·파라미터 형식을 정해 두고 벗어나면 차단 | 정확하지만 애플리케이션이 바뀔 때마다 규칙도 바꿔야 한다. API 명세 기반 스키마 검증이 이 방식에 가깝다 |
-| 점수 방식 | 여러 규칙의 일치 점수를 합해 기준을 넘으면 차단 | 규칙 하나의 오탐으로 차단되는 일을 줄인다 |
+| 점수 방식 (Anomaly Scoring) | 여러 규칙의 일치 점수를 합해 기준을 넘으면 차단 | 규칙 하나의 오탐으로 차단되는 일을 줄인다 |
 
-- 오픈소스 범용 규칙 집합으로 OWASP CRS(Core Rule Set)가 있다. 규칙 일치 점수를 합산하는 방식을 기본으로 쓰고, 탐지 강도를 단계(Paranoia Level)로 조절한다. 단계를 높이면 더 많이 잡지만 오탐도 늘어난다.
-- **가상 패치(Virtual Patching)**: 코드를 고치기 전까지 특정 취약점의 악용 요청을 경계 규칙으로 막는 임시 완화다. 취약한 코드는 그대로 남으므로 기한을 두고 근본 수정으로 대체한다 → [Vulnerability & Patch Management 3.4 조치 방법](../security-operations/vulnerability-patch-management.md#34-조치-방법)
+- 세 방식은 서로 배타적인 표준 분류가 아니라 설명을 위한 구분이다. 실제 제품은 이를 조합해 쓴다. API 명세 기반 스키마 검증은 긍정 모델에 가까운 통제지만 모든 WAF에 내장된 기능은 아니며, API 게이트웨이나 WAAP(Web Application and API Protection) 제품이 따로 제공하기도 한다.
+
+- 오픈소스 범용 규칙 집합으로 OWASP CRS(Core Rule Set)가 있다. 규칙이 일치하면 심각도에 따른 점수를 누적하고, 누적 점수가 차단 기준(Anomaly Threshold)을 넘으면 차단하는 방식을 기본으로 쓴다. 이와 별개로 **Paranoia Level**은 얼마나 많은 규칙을 실행할지를 정한다. 단계를 높이면 더 많은 공격 패턴을 잡지만 오탐도 늘어나기 쉽다. 그래서 운영에서는 단계를 올려 탐지 결과를 관찰하고, 오탐 규칙을 조정한 뒤 차단 기준을 정하는 순서로 진행한다.
+- **가상 패치(Virtual Patching)**: 코드를 고치기 전까지 특정 취약점의 악용 요청을 경계 규칙으로 막는 임시 완화다. 취약한 코드는 그대로 남고, 인코딩 변형이나 우회 페이로드가 규칙을 피할 수 있으므로 기한을 두고 근본 수정으로 대체한다 → [Vulnerability & Patch Management 3.4 조치 방법](../security-operations/vulnerability-patch-management.md#34-조치-방법)
 
 WAF가 못 하는 것:
 
@@ -66,28 +68,28 @@ WAF가 못 하는 것:
 | 인가 결함(BOLA(Broken Object Level Authorization)·BFLA(Broken Function Level Authorization)) | 요청이 문법상 정상이다. 주문 ID 1001을 1002로 바꾼 요청에는 공격 문자열이 없다 |
 | 업무 논리 악용·자동화 위협 | 정상 기능을 정상 형식으로 쓴다. 판단에 업무 맥락이 필요하다 |
 | 해석 차이를 이용한 우회 | WAF와 애플리케이션이 인코딩·중복 파라미터·경로·본문 형식을 다르게 해석하면, WAF가 본 요청과 애플리케이션이 처리한 요청이 달라진다 → [File & Parser Attacks 3.5 구성 요소 간 해석 차이](file-parser-attacks.md#35-구성-요소-간-해석-차이) |
-| 검사하지 않는 경로 | 원 서버(Origin Server)가 인터넷에 직접 열려 있으면 WAF를 거치지 않고 접근할 수 있다. 검사 크기 한도를 넘는 본문, 검사 대상에서 뺀 형식도 마찬가지다 |
-| 오탐 때문에 꺼 둔 규칙 | 오탐이 많으면 규칙을 끄거나 탐지 전용 모드로만 운영하게 되어 보호 효과가 사라진다 |
+| 검사하지 않는 경로 | 원 서버(Origin Server)가 외부에서 직접 접근 가능한 구성이면 WAF를 거치지 않고 접근할 수 있다. 검사 크기 한도를 넘는 본문은 제품·설정에 따라 차단, 부분 검사, 검사 없이 통과로 처리가 갈리며, 통과로 처리되면 검사받지 않는다. 검사 대상에서 뺀 형식도 마찬가지다 |
+| 오탐 때문에 꺼 둔 규칙 | 오탐이 많으면 규칙을 끄거나 탐지 전용 모드로만 운영하게 되어 보호 효과가 사라진다. 규칙 전체를 끄기보다 해당 URL·파라미터·규칙 ID로 한정한 예외를 둔다 |
 
 ### 2.3 RASP — 애플리케이션 안에서 실행을 감시
 
-RASP는 애플리케이션 런타임에 계측 에이전트나 라이브러리로 들어가, **입력이 실제로 위험한 실행 지점(질의·명령·파일 열기·역직렬화)에 도달하는 순간**을 보고 차단하는 보호 기능이다. 비슷한 계측 기술을 테스트 중 결함 탐지에 쓰는 것이 IAST(Interactive Application Security Testing)다 → [Security Testing 3.3 IAST](../secure-development/security-testing.md#33-iast)
+RASP는 애플리케이션 런타임에 계측 에이전트나 라이브러리로 보안 기능을 넣고, **SQL 실행·명령 실행·파일 접근·역직렬화·동적 코드 실행 같은 민감한 실행 지점에서 입력과 실행 맥락을 분석**해 공격을 탐지·차단하는 보호 기능이다. 어느 지점을 어떻게 감시하는지는 제품마다 다르다. IAST(Interactive Application Security Testing)도 런타임 내부 정보를 쓰지만, IAST는 테스트 중 취약점 위치와 데이터 흐름을 찾아 보고하는 것이 목적이고 RASP는 운영 중 공격을 막는 것이 목적이다 → [Security Testing 3.3 IAST](../secure-development/security-testing.md#33-iast)
 
 | 구분 | WAF | RASP |
 |------|-----|------|
 | 위치 | 애플리케이션 앞 | 애플리케이션 안 |
 | 판단 근거 | 요청에 보이는 패턴 | 입력이 질의·명령의 구조를 실제로 바꾸는지 |
-| 해석 차이 우회 | 영향받기 쉽다 | 애플리케이션이 해석한 뒤의 값을 보므로 덜 영향받는다 |
-| 적용 범위 | 언어·프레임워크와 무관 | 지원하는 언어·런타임·프레임워크에 한정 |
+| 해석 차이 우회 | 파서·인코딩 차이에 취약할 수 있다 | 실제 실행 맥락을 보므로 상대적으로 유리할 수 있다 |
+| 적용 범위 | HTTP 트래픽이 지나는 서비스, 언어·프레임워크와 무관 | 지원하는 언어·런타임·프레임워크에 한정 |
 | 운영 부담 | 규칙 조정, 오탐 관리 | 에이전트 호환성, 성능 영향, 런타임 갱신 시 재검증 |
-| 공통 한계 | 인가 결함, 업무 논리 | 인가 결함, 업무 논리 |
+| 인가·업무 논리 | 기본적으로 판단하기 어렵다 | 별도 업무 인가 정책을 구현하지 않으면 판단하지 못한다 |
 
 - *NIST SP 800-53 Rev. 5*에도 런타임 애플리케이션 자체 보호가 통제 강화 항목으로 들어 있다. 다만 RASP는 결함을 고치는 것이 아니라 악용을 줄이는 보완 통제다.
 - RASP 에이전트는 애플리케이션과 같은 권한으로 실행되므로, 에이전트 자체도 공급망 관리 대상이다 → [Software Supply Chain Security](../secure-development/software-supply-chain.md)
 
 ### 2.4 규제가 경계 방어를 요구하는 경우
 
-*PCI DSS v4.0.1*(Payment Card Industry Data Security Standard)은 공개된 웹 애플리케이션 앞에 웹 기반 공격을 지속적으로 탐지·차단하는 자동화된 기술적 솔루션을 두도록 요구한다. 이런 요구가 있어도 WAF는 **애플리케이션 결함을 고치는 일을 대신하지 않는다.** 규제 준수를 위한 설치와 실제 보호 효과(차단 모드 운영, 규칙 조정, 우회 시험)는 따로 확인한다.
+*PCI DSS v4.0.1*(Payment Card Industry Data Security Standard)은 공개된(public-facing) 웹 애플리케이션에 웹 기반 공격을 자동으로 탐지·방지하는 기술적 솔루션을 배포하도록 요구한다. 이 요구는 2025-03-31부터 필수 적용이다. 대상은 공개 웹 애플리케이션이며, 특정 제품 유형(WAF)을 지정하는 것이 아니라 그런 기능을 하는 자동화된 솔루션을 요구한다. 이런 요구가 있어도 WAF는 **애플리케이션 결함을 고치는 일을 대신하지 않는다.** 규제 준수를 위한 설치와 실제 보호 효과(차단 모드 운영, 규칙 조정, 우회 시험)는 따로 확인한다.
 
 ## 3. 상세 (Details)
 
@@ -120,7 +122,7 @@ flowchart LR
 ```
 
 텍스트 설명: 점검 범위와 허용되는 시험 방식을 합의하고, 공격 표면(호스트·경로·API·역할)을 수집한다. 자동 검사로 넓게 훑은 뒤 인가와 업무 논리는 수동으로 시험한다.
-발견사항은 재현해 확인하고 위험을 평가해 보고하며, 수정 후 같은 시험으로 재검사한다. 이 흐름은 실무 점검 관행이며 특정 표준이 정한 고정 단계는 아니다.
+발견사항은 재현해 확인하고 위험을 평가해 보고하며, 수정 후 같은 시험으로 재검사한다. 이 흐름은 여러 점검 활동을 묶어 정리한 실무 절차이며, OWASP WSTG 등 특정 표준이 정한 고정 단계는 아니다.
 
 | 단계 | 할 일 | 관련 문서 |
 |------|------|-----------|
@@ -154,8 +156,8 @@ flowchart LR
 |------|------|
 | 경계 | 관리형 WAF·CDN·API 게이트웨이를 쓰고, 원 서버(로드 밸런서·함수 URL·객체 저장소 주소)를 직접 열지 않는다 |
 | SSRF | 서버가 메타데이터 서비스에 접근해 임시 자격 증명을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
-| 업로드 | 사전 서명 URL로 객체 저장소에 직접 올리게 할 때도 크기·형식·저장 경로를 서버가 정하고, 처리 전 검사한다 → [File & Parser Attacks](file-parser-attacks.md) |
-| 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 검증한다 |
+| 업로드 | 사전 서명 URL로 객체 저장소에 직접 올리게 할 때도 저장소·객체 키(서버가 만든 고유 키, 기존 객체 덮어쓰기 방지)·허용 메서드·짧은 만료 시간을 서버가 정한다. 크기·형식은 가능하면 업로드 요청 단계에서 제한한다. 예를 들어 AWS S3의 POST 정책은 크기 범위 조건을 걸 수 있지만, 사전 서명 PUT URL에는 같은 방식의 크기 조건이 없어 다른 계층의 제한이 필요하다. 실제 파일 내용은 업로드 후 처리 전에 검사한다 → [File & Parser Attacks](file-parser-attacks.md) |
+| 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 보고 구조·타입·범위·크기·출처를 검증하며, 중복·재전송 이벤트에도 안전하게 처리한다. 이벤트 출처(API 게이트웨이, 저장소, 큐)에 따라 신뢰 수준이 다르다 |
 | 권한 | 애플리케이션 결함이 클라우드 권한으로 번지지 않게 실행 역할을 최소화한다 → [Least Privilege](../access-control/least-privilege.md) |
 
 - 클라우드 고유 설정과 공동 책임 모델은 [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
@@ -167,13 +169,13 @@ flowchart LR
 | 웹·API 원리 | SBA에서의 모습 |
 |------------|---------------|
 | 객체 수준 인가 | NF가 요청한 가입자·세션이 그 NF가 다룰 수 있는 대상인지 확인. 식별자만 바꾼 조회·수정 |
-| 토큰 인가 | NF 간 서비스 호출의 OAuth 2.0 Access Token. NRF(Network Repository Function)가 인가 서버 역할을 하며, 토큰의 범위·대상 확인 누락이 오용으로 이어진다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20) |
+| 토큰 인가 | NF 간 서비스 호출의 OAuth 2.0 Access Token. 정적 인가를 쓰지 않는 구성에서는 NRF(Network Repository Function)가 OAuth 2.0 인가 서버 역할을 하며(*3GPP TS 33.501*, *3GPP TS 29.510*), 토큰의 범위·대상 확인 누락이 오용으로 이어진다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20) |
 | 입력·스키마 검증 | 3GPP API 명세에 정의된 메시지 형식을 기준으로 알 수 없는 필드·범위 밖 값을 거부 |
 | 자원 소비 | HTTP/2 스트림·헤더 처리를 노린 자원 고갈 |
-| 서버의 대리 요청 | 알림 구독 때 상대가 지정한 콜백 주소로 NF가 요청을 보내는 구조는 SSRF와 같은 질문(목적지를 누가 정하는가)을 낳는다 |
-| 경계 | 사업자 간 연결은 SEPP(Security Edge Protection Proxy)를 거친다. 범용 웹 WAF 규칙은 3GPP API의 의미를 모르므로, 메시지 검증은 명세 기반으로 한다 |
+| 서버의 대리 요청 | Subscribe-Notify 절차에서 서비스 소비자 NF가 알림을 받을 콜백 URI를 구독 요청에 넣고, 서비스 제공자 NF가 그 주소로 HTTP 알림 요청을 보낸다(*3GPP TS 23.501*, *3GPP TS 29.500*). 서버가 상대가 준 주소로 요청을 보낸다는 점에서 SSRF와 비슷한 공격 표면이 생길 수 있다. 콜백 URI의 허용 대상 검증, DNS·IP 확인(내부·특수 주소, DNS Rebinding, 리다이렉트), 아웃바운드 네트워크 제한이 필요하며, 스키마 검증만으로는 해결되지 않는다 |
+| 경계 | 서로 다른 PLMN(Public Land Mobile Network) 사이의 제어 평면 통신은 N32 인터페이스에서 SEPP(Security Edge Protection Proxy)가 보호한다(상호 인증, 메시지 보호, 토폴로지 은닉, 비정상 메시지 거부 등). 범용 웹 WAF 규칙은 3GPP API의 의미를 모르므로, SBI 메시지는 3GPP API 명세와 스키마에 기반한 검증을 함께 한다 |
 
-- 마지막 두 행의 연결(콜백 주소와 SSRF, 범용 WAF 규칙의 한계)은 웹 원리를 SBA에 적용한 해설이다.
+- 콜백 구조 자체는 3GPP 정의이지만, 이를 SSRF와 연결한 위험 설명과 범용 WAF 규칙의 한계는 웹 원리를 SBA에 적용한 해설이다. 3GPP가 이 구조를 SSRF 취약점으로 규정하거나 WAF 사용을 금지한 것은 아니다.
 - 관련 위협: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md)
 
 ### 3.6 AI 애플리케이션
@@ -182,14 +184,14 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 
 | 웹 원리 | AI 애플리케이션에서의 모습 |
 |---------|--------------------------|
-| 출력 맥락별 인코딩 | 모델 출력을 HTML·Markdown으로 그대로 렌더링하면 XSS(Cross-Site Scripting)가 된다. OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling과 이어진다 → [Cross-Site Scripting](cross-site-scripting.md) |
+| 출력 맥락별 인코딩 | 모델 출력이 맥락별 인코딩·정제 없이 HTML·Markdown 렌더러에 전달되고 브라우저가 그것을 실행 가능한 코드로 해석하면 XSS(Cross-Site Scripting)가 된다. 모델이 스크립트 문자열을 출력했다는 사실만으로 XSS가 되는 것은 아니다. OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling의 대표 사례다 → [Cross-Site Scripting](cross-site-scripting.md) |
 | 매개변수화 | 모델이 만든 값을 질의·명령에 넣을 때도 매개변수화·허용 목록을 쓴다 → [Injection](injection.md) |
 | 목적지 허용 목록 | 모델이 고른 URL로 서버가 요청하는 도구는 SSRF 경로가 된다 → [Request Forgery — CSRF·SSRF](request-forgery.md) |
 | 객체·기능 인가 | 에이전트의 도구 호출도 API 호출이다. 모델이 아니라 실제 사용자 권한으로 인가하고, 도구에 필요한 권한만 준다 → [API Security](api-security.md) |
-| 이미지 출처 제한 | 응답에 넣은 외부 이미지 주소로 대화 내용이 새어 나갈 수 있다. CSP `img-src`는 일부를 줄이지만 다른 유출 경로는 남는다 → [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한) |
+| 이미지 출처 제한 | 응답에 넣은 외부 이미지 주소로 대화 내용이 새어 나갈 수 있다. CSP `img-src`로 이미지 출처를 제한하면 이 경로는 줄지만, fetch·폼 제출 같은 다른 요청으로도 유출될 수 있어 `connect-src`·`form-action`·`default-src`를 함께 설계한다 → [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한) |
 | 자원 한도 | 요청 하나의 비용이 크므로 사용자·키 단위 한도와 비용 한도를 둔다 → [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비) |
 
-- 프롬프트 주입은 문법상 정상인 자연어라 WAF 규칙으로 안정적으로 걸러 내기 어렵다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
+- 프롬프트 주입은 문법상 정상인 자연어이고, 사용자 입력뿐 아니라 검색 문서·웹 페이지·도구 응답으로도 들어온다. 그래서 요청 문자열의 패턴을 보는 WAF 규칙으로 안정적으로 걸러 내기 어렵다. WAF는 요청 크기·빈도·접근 제어 같은 주변 공격 표면을 보호하는 보조 수단이다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
 - AI 고유 위협은 [LLM Security](../../ai-security/llm-security/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)
@@ -274,8 +276,8 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | OWASP CRS, OWASP Virtual Patching Cheat Sheet | WAF 규칙 집합과 가상 패치 |
 | *NIST SP 800-53 Rev. 5* | 런타임 애플리케이션 자체 보호 통제 |
 | *PCI DSS v4.0.1* | 공개 웹 애플리케이션의 자동화된 공격 탐지·차단 요구 |
-| *3GPP TS 29.500*, *3GPP TS 33.501 V19.7.0 (Release 19)* | SBI 구조와 보안 |
-| OWASP LLM Top 10 2026 | AI 애플리케이션의 출력 처리 |
+| *3GPP TS 29.500*, *3GPP TS 23.501*, *3GPP TS 29.510*, *3GPP TS 33.501 V19.7.0 (Release 19)* | SBI 구조, Subscribe-Notify, NRF, SEPP·보안 |
+| OWASP LLM Top 10 2026, W3C *Content Security Policy Level 3* | AI 애플리케이션의 출력 처리, CSP 지시어 |
 | 이 하위 영역의 01~08 문서 | 영역별 적용과 점검 질문 |
 
 - 계층별 역할 비교, 점검 절차, 발견사항 예, 영역별 적용 표는 위 자료와 앞선 문서를 재구성한 해설이다.
