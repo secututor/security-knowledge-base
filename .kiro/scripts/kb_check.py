@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Security Knowledge Base 정적 점검 스크립트.
 
-공개 문서(security-fundamentals/, 5g-security/, cloud-security/, ai-security/, README.md, SUMMARY.md)를
+공개 문서(security-fundamentals/, 5g-security/, cloud-security/, ai-security/, certifications/, README.md, SUMMARY.md)를
 대상으로 아래를 점검한다. 파일은 수정하지 않는다.
 
   ERROR  링크 대상 파일 없음, 앵커 없음, 대소문자 불일치, %20 링크, SUMMARY 대상 없음,
-         금지 패턴(조항 번호·확인 예정·내부 메모·작업 날짜·적대자), U+FFFD, Mermaid init 누락
+         금지 패턴(조항 번호·확인 예정·내부 메모·작업 날짜·적대자), U+FFFD, Mermaid init 누락,
+         자격증 맵 누락(ai/{cert}-outline.tsv의 목표·세부 목표 번호가 도메인 페이지에 없음)
   WARN   SUMMARY 미등록 문서, 내용이 있는 문서 링크 뒤에 남은 "(작성 예정)"(준비 중 스텁 링크는 정상),
          GitBook 전용 #id- 앵커,
          Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔)
@@ -27,7 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security"]
+PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "certifications"]
 PUBLIC_FILES = ["README.md", "SUMMARY.md"]
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
@@ -304,6 +305,51 @@ def check_summary(rep: Report) -> None:
             rep.add("WARN", p, 0, "SUMMARY.md에 등록되지 않은 문서")
 
 
+def check_cert_maps(rep: Report) -> int:
+    """ai/{cert}-outline.tsv의 모든 목표·세부 목표 번호가 certifications/{cert}/domain-{n}-*.md에 있는지 확인.
+
+    목표는 `### N.M ...` 헤딩, 세부 목표는 `- N.M.K ...` 목록 또는 `| N.M.K ...` 표 행으로 찾는다.
+    점검한 번호 수를 돌려준다.
+    """
+    checked = 0
+    for tsv in sorted((ROOT / "ai").glob("*-outline.tsv")):
+        cert = tsv.name[: -len("-outline.tsv")]
+        cdir = ROOT / "certifications" / cert
+        if not cdir.is_dir():
+            rep.add("ERROR", tsv, 0, f"자격증 맵 폴더 없음: certifications/{cert}/")
+            continue
+        pages: dict[str, str] = {}
+        domain = ""
+        for n, raw in enumerate(read_text(tsv).splitlines(), 1):
+            if not raw.strip() or raw.startswith("#"):
+                continue
+            code = raw.split("\t", 1)[0].strip()
+            if code.startswith("D"):
+                domain = code[1:]
+                found = sorted(cdir.glob(f"domain-{domain}-*.md"))
+                if not found:
+                    rep.add("ERROR", tsv, n, f"도메인 페이지 없음: certifications/{cert}/domain-{domain}-*.md")
+                    pages[domain] = ""
+                else:
+                    body = [l for _, l, fenced, _ in split_lines(read_text(found[0])) if not fenced]
+                    pages[domain] = "\n".join(body)
+                    pages[domain + "@path"] = str(found[0])
+                continue
+            domain = code.split(".", 1)[0]  # 번호의 첫 자리로 도메인 페이지를 고른다
+            if not pages.get(domain):
+                continue
+            checked += 1
+            if code.count(".") == 1:
+                rx = re.compile(rf"(?m)^###\s+{re.escape(code)}\s")
+                kind = "목표 헤딩"
+            else:
+                rx = re.compile(rf"(?m)^(?:-\s+|\|\s*){re.escape(code)}\s")
+                kind = "세부 목표"
+            if not rx.search(pages[domain]):
+                rep.add("ERROR", Path(pages[domain + "@path"]), 0, f"자격증 맵 누락({kind}): {code} ({tsv.name})")
+    return checked
+
+
 def main() -> int:
     for s in (sys.stdout, sys.stderr):
         try:
@@ -316,6 +362,7 @@ def main() -> int:
     ap.add_argument("--no-summary", action="store_true", help="SUMMARY.md 점검 끄기")
     ap.add_argument("--todo", action="store_true", help="'(작성 예정)' 위치 나열")
     ap.add_argument("--errors-only", action="store_true", help="ERROR만 출력")
+    ap.add_argument("--no-cert", action="store_true", help="자격증 맵 누락 점검 끄기")
     a = ap.parse_args()
 
     files: list[Path] = []
@@ -338,12 +385,18 @@ def main() -> int:
             scope = {rel(f) for f in files}
             rep.items = [i for i in rep.items if not (i[3].startswith("SUMMARY.md에 등록") and i[1] not in scope)]
 
+    cert_checked = 0
+    if not a.no_cert and (not a.paths or any("certifications" in Path(r).as_posix() for r in a.paths)):
+        cert_checked = check_cert_maps(rep)
+
     order = {"ERROR": 0, "WARN": 1, "INFO": 2}
     for level, path, line, msg in sorted(rep.items, key=lambda i: (order[i[0]], i[1], i[2])):
         if a.errors_only and level != "ERROR":
             continue
         loc = f"{path}:{line}" if line else path
         print(f"{level:5} {loc}: {msg}")
+    if cert_checked:
+        print(f"\n자격증 맵 번호 {cert_checked}개 점검")
     print(f"\n검사 파일 {len(files)}개 | ERROR {rep.count('ERROR')} | WARN {rep.count('WARN')} | INFO {rep.count('INFO')}")
     return 1 if rep.count("ERROR") else 0
 

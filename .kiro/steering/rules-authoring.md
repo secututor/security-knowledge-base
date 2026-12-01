@@ -3,7 +3,7 @@ inclusion: always
 ---
 # 문서 작성 규칙 (Authoring Rules)
 
-이 문서는 **Security Knowledge Base**(일반 보안 + 5G 보안) GitBook 문서를 작성/확장할 때 반드시 지켜야 하는 규칙을 정의합니다.
+이 문서는 **Security Knowledge Base**(일반 보안 · 5G · Cloud · AI 보안 + 자격증 맵) GitBook 문서를 작성/확장할 때 반드시 지켜야 하는 규칙을 정의합니다.
 AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합니다.
 
 > 이 리포지토리는 GitHub ↔ GitBook 동기화로 운영됩니다. 모든 문서는 GitHub과 GitBook 양쪽에서 올바르게 렌더링되어야 합니다.
@@ -17,7 +17,7 @@ AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합�
 번호가 붙은 카테고리를 배치한다. 최상위는 "번호"가 아니라 "영역"이다.
 
 ```
-5g-security-knowledge-base/
+security-knowledge-base/
 ├── SUMMARY.md                      # GitBook 목차 (필수, 신규 문서 추가 시 반드시 갱신)
 ├── README.md                       # 사이트 소개 페이지
 ├── gitbook-docs.yaml               # GitBook 사이트 설정 (수정 지양)
@@ -30,11 +30,9 @@ AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합�
 │   ├── security-architecture/      #   [하위영역] Zero Trust·심층방어·Secure by Design
 │   ├── secure-development/          #   [하위영역] SSDLC·Secure Coding·SAST/DAST/SCA
 │   ├── security-operations/        #   [하위영역] 로깅·SIEM·탐지·IR 공통 개념(특화는 각 영역)
-│   ├── web-app-security/           #   [하위영역] 웹·애플리케이션 보안
-│   │   └── owasp/                  #     OWASP 프로젝트 기반 지식
-│   │       ├── README.md
-│   │       ├── top-10/             #       OWASP Top 10 (웹)
-│   │       └── api-security-top-10/ #      OWASP API Security Top 10
+│   ├── web-app-security/           #   [하위영역] 웹·애플리케이션 보안 (OWASP Top 10·API Top 10 대응표는 README)
+│   ├── (계획) governance-risk-compliance/ · asset-data-security/ · business-continuity/
+│   │         network-security/ · physical-security/   # 09~13, 폴더명·번호는 README 큰그림 때 확정 (ai/ROADMAP.md)
 │   └── references/                 #   [하위영역] NIST SP·FIPS·OWASP 공통 표준 정의집 (경량)
 ├── 5g-security/                    # [영역] 5G 보안
 │   ├── README.md
@@ -80,10 +78,20 @@ AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합�
 │   ├── ai-security-assessment/     #   [하위영역] AISVS·Threat Modeling·Red Teaming·체크리스트
 │   ├── telecom-ai-security/        #   [하위영역] 5G/O-RAN AI 연계 (5g-security 교차참조)
 │   └── references/                 #   [하위영역] OWASP·MITRE ATLAS·NIST·ISO 정의집
-├── subject/                        # 원본 마스터 데이터 (편집용, 사이트 목차엔 미포함)
-├── ai/                             # 사람용 안내/프롬프트 (사이트 목차엔 미포함)
+├── certifications/                 # [영역] 자격증 맵 (지식베이스 문서로의 색인, 시험 대비 자료 아님)
+│   ├── README.md                   #   자격증 맵 개요
+│   ├── cissp/                      #   README + domain-1~8 (도메인당 한 페이지)
+│   └── ccsp/                       #   (계획) README + 도메인 6개
+├── about/                          # (계획) methodology.md · roadmap.md — 포트폴리오용 소개
+├── subject/                        # 5G 원본 마스터 데이터 (편집용, 사이트 목차엔 미포함)
+├── ai/                             # 작업 메모 (사이트 목차엔 미포함)
+│   ├── ROADMAP.md                  #   큰그림: 목표·목표 구조·단계·공개 조건 (방향의 기준)
+│   ├── CURRICULUM.md               #   하위영역별 문서 순서·파일명·범위·상태
+│   ├── PROGRESS.md · LESSONS.md    #   진행·검증 근거 기록 / 반복 지적 교훈
+│   └── {cert}-outline.tsv          #   자격증 Outline 목표 목록 (kb_check 누락 점검용)
 ├── .gitbook/assets/                # 이미지/SVG (GitBook 표준 경로, 사이트 목차엔 미포함)
-└── .kiro/steering/                 # AI 자동 로드 규칙 (rules-authoring.md, rules-diagrams.md)
+├── .githooks/                      # 커밋 신원 강제 훅 (pre-commit, pre-push)
+└── .kiro/                          # steering(자동 로드 규칙) · skills(작업 절차) · scripts(kb_check·kbedit·kb_precommit_check)
 ```
 
 ### 콘텐츠 타입 (중요)
@@ -96,6 +104,8 @@ AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합�
 | `concept` | 개념·원리·방법론 해설 | 각 영역의 `fundamentals/`, `security-fundamentals/*` 등 | §3.2 개념 템플릿 |
 | `assessment` | 점검·평가·체크리스트·테스트 방법론 | `ai-security/ai-security-assessment/` 등 | §3.4 점검 템플릿 |
 | `reference` | 표준/기관/프레임워크/논문 정의 | 각 영역의 `references/*` | §3.3 참조 템플릿 |
+| `certmap` | 자격증 도메인 → 지식베이스 문서 색인 | `certifications/{cert}/` | §3.5 자격증 맵 템플릿 |
+| (일반 페이지) | 영역·하위영역 README, 사이트 소개 | 각 `README.md`, `about/` | 고정 템플릿 없음 (하위영역 README 구성은 kb-write-doc 스킬) |
 
 > **참조 블록은 영역별 플러그형이다.** `threat` 템플릿의 "관련 표준/가이드라인/참조" 섹션은 영역이
 > 각자 채운다. 예: 5G = 3GPP/O-RAN · ENISA(EU) · NIST·CISA(US) · 논문 / AI = OWASP(LLM·ML·AISVS) ·
@@ -106,17 +116,19 @@ AI 에이전트와 사람 기여자 모두 이 규칙을 기준으로 작업합�
 > (5G는 참조 블록이 3GPP/EU/US/논문 4종으로 구체화된 형태). 기존 문서는 그대로 유효하다.
 
 ### 규칙
-- **최상위는 영역**(`security-fundamentals/`, `5g-security/`)이다. 최상위에 번호 폴더를 두지 않는다.
-- **번호는 `security-risks/` 하위 카테고리에서만** `NN-{kebab-case-name}/` 형식으로 쓴다. `NN`은 2자리 0-padding.
+- **최상위는 영역**(`security-fundamentals/`, `5g-security/`, `cloud-security/`, `ai-security/`, `certifications/`)이다. 최상위에 번호 폴더를 두지 않는다.
+- **폴더 번호는 `security-risks/` 하위 카테고리에서만** `NN-{kebab-case-name}/` 형식으로 쓴다. `NN`은 2자리 0-padding.
+  `security-fundamentals/` 하위영역의 순서(01 Cryptography … 08 Web)는 폴더명이 아니라 README·`ai/CURRICULUM.md`의 코드로만 관리한다.
 - `security-risks` 카테고리 번호는 `subject/subject-list.md`의 섹션(A~J) 분류 체계와 순서를 맞춘다.
   (subject-list의 A=UE/Privacy → `01-ue-privacy`, B=Auth/NAS → `02-auth-nas` … 순으로 대응)
 - **각 `security-risks` 카테고리 폴더와 하위영역(`fundamentals`, `security-risks`, `references`)에는 `README.md`(개요 + 목록)를 둔다.** 이 README가 SUMMARY 계층의 부모 항목이 된다 (§4).
 - `references/` 하위 폴더는 번호 없이 의미 이름(`3gpp-standards` 등)을 쓴다.
-- `subject/`, `ai/`, `.kiro/`, `.gitbook/`은 **작업/설정용**이며 `SUMMARY.md` 목차에는 넣지 않는다.
+- `subject/`, `ai/`, `.kiro/`, `.gitbook/`, `.githooks/`는 **작업/설정용**이며 `SUMMARY.md` 목차에는 넣지 않는다.
+- 출처(OWASP·NIST 등)를 폴더·목차 축으로 삼지 않는다. 출처별 항목 → 문서 대응표는 해당 하위영역 README에, 출처 자체의 정의는 `references/`에 둔다.
 - 새 영역이 필요하면(예: `cloud-security/`) 최상위 형제로 추가하고 §4의 SUMMARY 묶음(`##`)도 함께 추가한다.
-- **영역은 하위영역을 가질 수 있다.** 예: `security-fundamentals/web-app-security/owasp/`.
+- **영역은 하위영역을 가질 수 있다.** 예: `5g-security/security-risks/01-ue-privacy/`.
   하위영역 폴더에는 반드시 `README.md`(개요 + 하위 목록)를 두며, 이 README가 SUMMARY 계층의 부모 항목이 된다 (§4).
-  OWASP처럼 5G와 개념이 겹치는 주제는 해당 5G 문서(예: `06-sba-security/`)에서 교차 참조할 수 있다.
+  웹·API처럼 5G와 개념이 겹치는 주제는 해당 5G 문서(예: `06-sba-security/`)에서 교차 참조할 수 있다.
 
 ---
 
@@ -153,6 +165,8 @@ NN-MM-{Issue_Name}.md
   - `Hardware/Platform` → `Hardware-Platform`
 - 하이픈(`-`)은 구분자(`NN-MM-`) 및 기존 정규화(`IMSI-SUPI` 등)에만 쓰고, 단어 사이 공백 대체는 `_`로 한다.
 - 개요/랜딩 페이지는 카테고리 폴더에 `README.md`로 둔다 (신규 카테고리는 `README.md`로 통일).
+- 위 `NN-MM-` 패턴은 **5G 위협 문서 전용**이다. 그 밖의 문서는 의미 이름 kebab-case를 쓴다.
+  예: `security-fundamentals/web-app-security/api-security.md`, `certifications/cissp/domain-5-identity-and-access-management.md`.
 
 ---
 
@@ -163,6 +177,7 @@ NN-MM-{Issue_Name}.md
 - `concept` → §3.2 개념 템플릿
 - `reference` → §3.3 참조 템플릿
 - `assessment` → §3.4 점검 템플릿
+- `certmap` → §3.5 자격증 맵 템플릿
 
 ### 3.1 위협 문서 (`threat`) — 위협 템플릿 (범용)
 
@@ -177,6 +192,27 @@ NN-MM-{Issue_Name}.md
 
 > AI 위협 문서는 참조 블록 외에 **Concept → Threat → Defense → Assessment → Reference** 식으로
 > 대응·검증을 한 문서 안에 통합하는 변주를 쓸 수 있다(각 영역 README가 세부 지정). 공통 뼈대는 동일하다.
+
+#### Security Fundamentals 적용 예 — 공격 유형 문서
+
+`security-fundamentals/` 안의 공격 유형 문서(예: `access-control/authorization-attacks.md`, `web-app-security/injection.md`)는
+공통 뼈대를 여러 공격 유형을 묶는 형태로 쓴다. 참조 블록은 `## 출처` 표로 대신한다.
+
+```markdown
+# {Attack Topic}
+> 약어: …
+
+## 1. 개요 (What)
+## 2. 공격 대상과 원리 (Target & Why possible)     # 공격 대상 + 취약점(왜 가능한가)
+## 3. 공격 유형과 시나리오 (Attack Scenario)       # 유형별 소절, 시나리오 그림
+## 4. 영향 (Impact)
+## 5. 대응 방안 (Countermeasure)                   # 5.1 예방 / 5.2 탐지 / 5.3 시험
+## 6. 심화 (Advanced)                              # 분류 대응표(CWE·CAPEC·OWASP), 구현 함정, 점검 증거
+## 관련 문서
+## 출처
+```
+
+- 본문(1~5)과 심화(6)의 독자 구분은 §3.2 개념 문서와 같다.
 
 #### 5G 적용 예 — 10항목 풀 템플릿
 
@@ -281,6 +317,8 @@ NN-MM-{Issue_Name}.md
 - **세 관점**으로 설명한다: ① 왜 필요한가(Why) ② 어떤 원리로 동작하는가(How) ③ 5G·Cloud·Web·AI 등 실제로 어디에 쓰이는가(Where).
 - **보안 관점** 섹션에서 "이 개념이 깨지면(잘못 쓰면) 어떤 공격이 되는가"를 실수·결과·대응 형태로 연결한다.
 - 수식은 원리 이해 수준으로 제한한다. 구현 세부·수학적 증명은 범위 밖이다.
+- 하위영역 마지막의 실무 적용 문서(`*-in-practice.md`)는 개념 템플릿을 쓰되, 새 표준 사실을 늘리지 않고 앞선 문서를
+  Web·Cloud·5G·AI 적용과 점검 방법으로 잇는 **연결 지도**로 쓴다. 문서별 핵심 점검 질문 표를 심화에 둔다.
 
 ### 3.3 참조 문서 (`reference`) — 참조 템플릿
 
@@ -340,6 +378,27 @@ NN-MM-{Issue_Name}.md
 - 점검 항목은 대응하는 위협 문서(`threat`)·참조(`reference`)와 **상호 링크**한다.
 - 외부 검증 기준(OWASP AISVS 등)을 그대로 복사하지 않고 재구성하며 출처를 명시한다(§6).
 
+### 3.5 자격증 맵 (`certmap`) — 도메인 페이지 템플릿
+
+`certifications/{cert}/domain-N-*.md`는 자격증 도메인 하나를 한 페이지로 보여 주는 **색인**이다. 깊은 설명은 지식베이스 문서로 링크한다.
+
+```markdown
+# Domain N. {도메인 명칭}
+> 약어: …
+{도입 — 이 도메인이 다루는 질문, 출제 비중, 주로 연결되는 지식베이스 영역}
+
+## 1. 도메인 지도        # 목표들의 묶음과 관계 (Mermaid + 텍스트 설명)
+## 2. 목표별 내용        # 목표마다 ### N.M {영문 목표명} + 2~4문장 설명 + 세부 목표 표
+                         # | 세부 목표 | 핵심 내용 (한 줄) | 관련 문서 |
+## 3. 다른 도메인과의 연결
+## 4. 커버리지           # 세부 목표 수, 문서 연결 수, 작성 예정 목록
+```
+
+- 범위 기준은 **공식 Exam Outline 현행판**이다. 모든 목표·세부 목표를 빠짐없이 싣는다. 목표 명칭은 영문 유지, 설명은 직접 쓴 한국어.
+- 목표 목록은 `ai/{cert}-outline.tsv`에 데이터로 두고, `kb_check.py`가 모든 번호(목표=`### N.M`, 세부=`- N.M.K` 또는 표 `| N.M.K`)가 페이지에 있는지 점검한다.
+- 설명은 직접 쓴 문장만 쓴다. 교재·강의의 구성·표현을 따르지 않고, 시험 요령·문제·해설은 넣지 않는다(§6.6).
+- 연결할 지식베이스 문서가 없는 목표는 짧은 설명을 페이지에 직접 쓴다. 한 줄 요약이 문단으로 길어지면 지식베이스 문서로 옮긴다.
+
 ---
 
 
@@ -348,11 +407,15 @@ NN-MM-{Issue_Name}.md
 `SUMMARY.md`는 GitBook 목차의 단일 소스다. 문서를 추가/이동/삭제하면 **반드시** 함께 갱신한다.
 
 ### 계층 구조 (중요)
-`SUMMARY.md`는 **2개 최상위 묶음(`##` 헤더)** 으로 구성한다.
+`SUMMARY.md`는 **영역마다 하나의 최상위 묶음(`##` 헤더)** 으로 구성한다. 현재 순서:
 
 ```markdown
-## Security Fundamentals   # 일반 보안 지식 (security-fundamentals/)
-## 5G Security             # 5G 보안 영역 전체 (5g-security/)
+## Security Fundamentals   # security-fundamentals/
+## 5G Security             # 5g-security/
+## Cloud Security          # cloud-security/
+## AI Security             # ai-security/
+## Certification Maps      # certifications/
+## About                   # about/ (계획)
 ```
 
 `5G Security` 묶음은 **부모 항목(`5g-security/README.md`)** 아래에
@@ -374,7 +437,7 @@ NN-MM-{Issue_Name}.md
 - **부모 항목**은 반드시 그 영역/하위영역/카테고리의 `README.md`를 가리킨다 (§1의 README 필수 규칙과 연동).
 - **자식 항목**은 부모 아래 **공백 2칸씩 들여쓰기**로 둔다 → 이때만 GitBook이 접기 화살표를 만든다.
   security-risks 이슈는 `5g-security → security-risks → 카테고리 → 이슈`로 4단 들여쓰기(8칸)가 된다.
-- `## 헤더`는 위 2개 최상위 묶음에만 쓴다. 하위영역을 `## 헤더`로 두면 `5G Security` 부모로 묶이지 않는다.
+- `## 헤더`는 위 영역 묶음에만 쓴다. 하위영역을 `## 헤더`로 두면 `5G Security` 부모로 묶이지 않는다.
 - 링크 경로는 리포지토리 루트 기준 전체 경로(`5g-security/...`)를 쓴다.
 
 ---
@@ -397,7 +460,7 @@ NN-MM-{Issue_Name}.md
 - **작업 날짜를 문서에 적지 않는다.** (모든 영역·문서 타입 공통, `ai/` 작업 메모 포함)
   - 금지: 확인일, 작성일, 최종 갱신일, 논의 정리일 등 **작업 이력 날짜**. 예: `(확인일 2026-11-12)`, `최종 갱신: …`.
   - 허용: **규격·자료 자체의 날짜와 연도**(발행·게시·정정일, 판 연도, 릴리스). 예: `FIPS 197 (2023)`, `ISO/IEC 27017:2026`, `2024-08-13 최종 발행`.
-  - 공개 문서에는 공식 출처로 확인된 값만 적고, 미확인 항목은 `확인 예정`으로만 표시한다.
+  - 공개 문서에는 공식 출처로 확인된 값만 적고, 미확인 항목은 적지 않는다(`확인 예정` 표시도 쓰지 않는다).
     확인 경위(예: "사용자 확인값")와 작업 이력은 공개 문서에 적지 않는다. 작업 이력은 git 커밋 이력으로 추적한다.
   - 수시로 개정되는 자료(예: FIPS 140-3 IG)도 **문서에 표시된 개정일(Updated …)** 만 적는다.
 - **공개 문서에 내부 작성 메모를 쓰지 않는다.** (사이트에 게시되는 모든 문서 공통)
@@ -456,8 +519,9 @@ NN-MM-{Issue_Name}.md
 
 - 표준을 인용할 때는 **표준 번호 + 버전/Release**까지만 적는다. 예: `FIPS 204`, `RFC 6979`, `TS 33.501 V19.7.0 (Release 19)`.
   **조항·절·표·부록 번호(§, Section, Annex, Appendix, Table, Figure)는 공개 문서에 쓰지 않는다.** 검증에 쓴 조항 위치는 `ai/` 작업 메모에만 기록한다.
+  예외: 자격증 맵(`certmap`)의 **Exam Outline 목표 번호**(예: 5.4.2)는 시험 범위의 식별자이므로 공개 문서에 쓴다.
 - RFC는 문서 지위(Standards Track / Informational / BCP 등)를 구분해 적는다.
-- 기억·추정에 의존한 수치·조항은 공식 규격과 대조한 뒤 기재한다. 대조하지 못했으면 기재하지 않거나 `확인 예정`으로 둔다.
+- 기억·추정에 의존한 수치·조항은 공식 규격과 대조한 뒤 기재한다. 대조하지 못했으면 기재하지 않는다.
 - **표준의 정의와 실제 구현을 혼동하지 않는다.** 예: 규격이 JWT·JWS를 정의한다고 해서 모든 장비가 같은 알고리즘·키 관리 방식을 쓴다고 쓰지 않는다.
 
 ### 6.2 원문과 작성자 해설을 구분
@@ -484,6 +548,12 @@ NN-MM-{Issue_Name}.md
 - 3GPP, TS 33.501. / 논문 P1
 ```
 
+### 6.6 시험 대비 자료 (자격증 공부)
+- 유료 강의·교재(예: 자격증 Study Guide·Practice Tests)와 그 **파생물**(요약, 노트, AI 도구로 만든 정리·문제, 변형 문제)은
+  저장소에 **넣지 않는다.** 원문·요약·구성 모두 해당한다. 이런 자료는 저장소 밖 개인 폴더에만 둔다.
+- 자격증 맵과 관련 문서의 근거는 1차 자료와 **공식 공개 문서**(Exam Outline 등)뿐이다. 교재의 목차 구성·표현을 따라가지 않는다.
+- 시험 요령, 예상 문제, 정답 해설은 공개 문서에 쓰지 않는다.
+
 ---
 
 ## 7. 인코딩 / 개행
@@ -495,16 +565,32 @@ NN-MM-{Issue_Name}.md
 
 ## 8. 체크리스트 (문서 1건 작성/수정 후)
 
-- [ ] 파일명이 `NN-MM-{Issue_Name}.md` 패턴과 일치하는가 (공백 없이 `_` 사용)
-- [ ] 제목이 `# NN-MM. {Issue Name}` 형식인가
-- [ ] 10항목 섹션(개요/공격대상/취약점/공격시나리오/영향/대응/3GPP·O-RAN/US/EU/논문)이 순서대로 있는가
-- [ ] 핵심 콘텐츠 섹션(2~6)이 참조 나열이 아니라 실제 해설로 채워졌는가
-- [ ] 참조 코드(7~10)가 `subject-list.md` 정의와 일치하는가 (지어내지 않았는가)
+자동 점검: `python .kiro/scripts/kb_check.py {경로}` → ERROR 0 (링크·앵커·SUMMARY·금지 패턴·Mermaid init·이탤릭·자격증 맵 누락).
+아래는 사람이 확인할 항목이다.
+
+### 8.1 타입별
+
+- 5G 위협(`security-risks/`)
+  - [ ] 파일명 `NN-MM-{Issue_Name}.md`, 제목 `# NN-MM. {Issue Name}`
+  - [ ] 10항목 섹션이 순서대로 있고, 핵심 섹션(2~6)이 실제 해설로 채워졌는가
+  - [ ] 참조 코드(7~10)가 `subject-list.md` 정의와 일치하는가 (지어내지 않았는가)
+- Fundamentals 공격 유형 문서
+  - [ ] §3.1 Fundamentals 적용 예의 절 구성(개요~심화·관련 문서·출처)을 따르는가
+  - [ ] 대응 방안에 예방·탐지·시험이 모두 있는가
+- 개념 문서
+  - [ ] 본문이 일반 IT 실무자 수준이고, 규격 세부는 심화로 분리되었는가 (§3.2)
+  - [ ] 보안 관점에 실수·결과·대응 표가 있는가, in-practice 문서는 새 사실 대신 앞선 문서를 잇는가
+- 자격증 맵
+  - [ ] Outline 현행판의 모든 목표·세부 목표가 있는가 (`kb_check`)
+  - [ ] 설명이 직접 쓴 문장이고, 교재 구성·표현·문제가 없는가 (§6.6)
+  - [ ] 커버리지 표의 수치와 작성 예정 목록이 본문과 맞는가
+
+### 8.2 공통
+
 - [ ] 외부 자료 원문을 그대로 복사하지 않고 재구성했는가 (§6.3)
 - [ ] 원문 내용을 옮겼다면 출처를 명시했는가 (§6.1)
 - [ ] 원문 요약과 작성자 해설이 구분되는가 (§6.2)
 - [ ] 약어가 문서 내 첫 등장 시 풀네임과 함께 병기되었는가 (§5) — 표준 기관 약어는 제목 아래 약어 안내 한 줄로 대체
-- [ ] 개념 문서 본문이 일반 IT 실무자 수준이고, 규격 세부는 §5 심화로 분리되었는가 (§3.2)
 - [ ] 작업 날짜(확인일·작성일·갱신일)를 넣지 않았는가 — 규격 연도·발행일·개정일은 허용 (§5)
 - [ ] 공개 문서에 내부 작성 메모(규칙 참조·콘텐츠 타입·작성 지침·확인 경위)가 없는가 (§5)
 - [ ] 표준 조항·절·표·부록 번호를 쓰지 않았는가 (§6.1.1), 표준·권고 문서명을 이탤릭으로 썼는가 (§5)
