@@ -12,7 +12,7 @@ CISSP는 ISC2가 운영하는 정보보호 자격으로, 보안 관리·설계·
 
 | 도메인 | 출제 비중 | 목표 / 세부 목표 | 주로 연결되는 지식베이스 영역 | 상태 |
 |---|---:|---:|---|---|
-| [Domain 1. Security and Risk Management](domain-1-security-and-risk-management.md) | 16% | 12 / 34 | [Threat Modeling](../../security-fundamentals/threat-modeling/README.md), Governance, Risk & Compliance (작성 예정), Business Continuity (작성 예정) | 목표·문서 연결 |
+| [Domain 1. Security and Risk Management](domain-1-security-and-risk-management.md) | 16% | 12 / 34 | [Threat Modeling](../../security-fundamentals/threat-modeling/README.md), [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md), Business Continuity (작성 예정) | 목표·문서 연결 |
 | [Domain 2. Asset Security](domain-2-asset-security.md) | 10% | 6 / 16 | Asset & Data Security (작성 예정) | 목표·문서 연결 |
 | [Domain 3. Security Architecture and Engineering](domain-3-security-architecture-and-engineering.md) | 13% | 10 / 62 | [Security Architecture](../../security-fundamentals/security-architecture/README.md), [Cryptography](../../security-fundamentals/cryptography/README.md), Physical Security (작성 예정) | 목표·문서 연결 |
 | [Domain 4. Communication and Network Security](domain-4-communication-and-network-security.md) | 13% | 3 / 26 | Network Security (작성 예정), [5G Security](../../5g-security/README.md) | 목표·문서 연결 |

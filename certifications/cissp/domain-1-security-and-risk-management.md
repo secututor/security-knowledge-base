@@ -31,7 +31,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.3 Evaluate and apply security governance principles
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 1.3.1 Alignment of the security function to business strategy, goals, mission, and objectives
 - 1.3.2 Organizational processes (e.g., acquisitions, divestitures, governance committees)
@@ -41,7 +41,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.4 Understand legal, regulatory, and compliance issues that pertain to information security in a holistic context
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 1.4.1 Cybercrimes and data breaches
 - 1.4.2 Licensing and Intellectual Property requirements
@@ -56,7 +56,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.6 Develop, document, and implement security policy, standards, procedures, and guidelines
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 ### 1.7 Identify, analyze, assess, prioritize, and implement Business Continuity (BC) requirements
 
@@ -67,7 +67,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.8 Contribute to and enforce personnel security policies and procedures
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 1.8.1 Candidate screening and hiring
 - 1.8.2 Employment agreements and policy driven requirements
@@ -76,7 +76,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.9 Understand and apply risk management concepts
 
-관련 문서: [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md), [Risk Treatment](../../security-fundamentals/threat-modeling/risk-treatment.md), Governance, Risk & Compliance (작성 예정)
+관련 문서: [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md), [Risk Treatment](../../security-fundamentals/threat-modeling/risk-treatment.md), [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 1.9.1 Threat and vulnerability identification
 - 1.9.2 Risk analysis, assessment, and scope
@@ -101,7 +101,7 @@ ISC2 CISSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 1.12 Establish and maintain a security awareness, education, and training program
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 1.12.1 Methods and techniques to increase awareness and training (e.g., social engineering, phishing, security champions, gamification)
 - 1.12.2 Periodic content reviews to include emerging technologies and trends (e.g., cryptocurrency, artificial intelligence (AI), blockchain)

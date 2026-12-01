@@ -22,6 +22,7 @@
 | 06 | **[Secure Development](secure-development/README.md)** | SSDLC, Secure Coding, SAST/DAST/SCA |
 | 07 | **[Security Operations](security-operations/README.md)** | 로깅·SIEM·탐지·IR **공통 개념** (도메인 특화는 각 영역) |
 | 08 | **[Web & Application Security](web-app-security/README.md)** | HTTP·Web·API 보안, OWASP |
+| 09 | **[Governance, Risk & Compliance](governance-risk-compliance/README.md)** | 거버넌스·정책·통제 프레임워크, 위험 관리 체계, 법·규제·개인정보, 인적·제3자 보안, 인식 교육, 감사·인증 |
 | — | **[References](references/README.md)** | NIST SP·FIPS·OWASP 등 공통 표준 정의집 (경량) |
 
 > **인증 vs 인가 vs PKI vs 접근통제 구분**: Authentication(누구인가) / Authorization(무엇을 할 수 있나) /
@@ -54,6 +55,7 @@
 6. Secure Development
 7. Security Operations
 8. Web & Application Security
+9. Governance, Risk & Compliance
 
 ## 문서 목록
 

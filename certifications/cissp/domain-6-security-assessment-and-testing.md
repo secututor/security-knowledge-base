@@ -61,7 +61,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 6.5 Conduct or facilitate security audits
 
-관련 문서: Governance, Risk & Compliance (작성 예정)
+관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
 
 - 6.5.1 Internal (e.g., within organization control)
 - 6.5.2 External (e.g., outside organization control)

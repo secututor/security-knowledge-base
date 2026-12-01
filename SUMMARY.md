@@ -87,6 +87,14 @@
     * [API Security](security-fundamentals/web-app-security/api-security.md)
     * [Business Logic & Automated Threats](security-fundamentals/web-app-security/business-logic-automated-threats.md)
     * [Web & Application Security in Practice](security-fundamentals/web-app-security/web-app-security-in-practice.md)
+  * [Governance, Risk & Compliance](security-fundamentals/governance-risk-compliance/README.md)
+    * [Security Governance Fundamentals](security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md)
+    * [Security Policy Framework](security-fundamentals/governance-risk-compliance/security-policy-framework.md)
+    * [Control Frameworks](security-fundamentals/governance-risk-compliance/control-frameworks.md)
+    * [Risk Management Program](security-fundamentals/governance-risk-compliance/risk-management-program.md)
+    * [Legal, Regulatory & Investigations](security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md)
+    * [Privacy](security-fundamentals/governance-risk-compliance/privacy.md)
+    * [Personnel & Third-Party Security](security-fundamentals/governance-risk-compliance/personnel-third-party-security.md)
   * [References](security-fundamentals/references/README.md)
 
 ## 5G Security
