@@ -39,7 +39,7 @@ security-knowledge-base/
 │   ├── 06 secure-development/            ✅
 │   ├── 07 security-operations/           ✅
 │   ├── 08 web-app-security/              ✅
-│   ├── 09 governance-risk-compliance/    ➕ 거버넌스·정책 체계·법·규제·프라이버시·인적 보안·인식 교육·감사
+│   ├── 09 governance-risk-compliance/    🟡 거버넌스·정책 체계·법·규제·프라이버시·인적 보안·인식 교육·감사
 │   ├── 10 asset-data-security/           ➕ 자산·데이터 분류, 데이터 수명주기·역할, 데이터 보안 통제, 매체 관리
 │   ├── 11 business-continuity/           ➕ BIA, BC 계획, DR 전략·복구 사이트·절차·시험
 │   ├── 12 network-security/              ➕ 네트워크 모델·프로토콜, 장비·구성요소, 보안 통신, 무선, 네트워크 공격

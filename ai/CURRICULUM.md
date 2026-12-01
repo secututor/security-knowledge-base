@@ -26,6 +26,7 @@
 | 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ✅ | 9/9 |
 | 08 | Web & Application Security | ✅ | 9/9 |
+| 09 | **Governance, Risk & Compliance** ← 현재 | 🟡 | 7/10 |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -113,6 +114,29 @@
 - 02: 쿠키 수명은 Session & Token Lifecycle 링크. rfc6265bis는 Internet-Draft로 인용.
 - OWASP Top 10:2025·API Security Top 10 2023 → 문서 대응은 README 1.3·1.4에 둔다(별도 지도 문서·`owasp/` 폴더 없음). OWASP 자료의 종류·판 정의는 References 작성 시 정의표로.
 - README "겹치기 쉬운 주제의 분리" 표를 따른다.
+
+### 09 Governance, Risk & Compliance (`governance-risk-compliance/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `security-governance-fundamentals.md` | 거버넌스·관리 구분, 사업 정렬, 역할·책임, 보안 위원회, 조직 변화, Due Care·Due Diligence | 핵심 | ✅ |
+| 02 | `security-policy-framework.md` | 정책·표준·절차·지침·기준선, 작성·승인·예외·검토 | 핵심 | ✅ |
+| 03 | `control-frameworks.md` | 통제 분류, ISO 27001·27002, CSF 2.0, SP 800-53, COBIT, CIS Controls, 매핑·선택 | 핵심 | ✅ |
+| 04 | `risk-management-program.md` | SP 800-39 계층, RMF, ISO 31000·27005, 위험 성향·허용 수준, ERM 연결, 보고·성숙도 | 핵심 | ✅ |
+| 05 | `legal-regulatory-investigations.md` | 사이버 범죄·침해 신고, 지식재산, 수출입 통제, 국경 간 이전, 계약·산업 표준, 조사 유형 | 핵심 | ✅ |
+| 06 | `privacy.md` | 개인정보 원칙, 주요 법, 처리 주체 역할, PIA·DPIA, Privacy by Design, Privacy Framework | 확장 | ✅ |
+| 07 | `personnel-third-party-security.md` | 채용 심사·계약·입사·이동·퇴사, 외주·공급자 통제, 제3자 위험 관리 | 확장 | ✅ |
+| 08 | `security-awareness-training.md` | 인식·교육·훈련 구분, 프로그램 설계, 피싱 훈련, 주기적 갱신, 효과 측정 | 확장 | ⬜ |
+| 09 | `compliance-audit.md` | 통제 평가(SP 800-53A), 내부·외부·제3자 감사, ISO 27001 인증·SOC 2·ISMS-P, 증거·지속적 모니터링·시정 | 확장 | ⬜ |
+| 10 | `grc-in-practice.md` | Web·Cloud·5G·AI 거버넌스·규제 적용, GRC 도구·자동화, 성숙도·점검 | 확장 | ⬜ |
+
+문서별 메모:
+- 범위는 CISSP D1(1.3·1.4·1.5·1.6·1.8·1.9 체계 부분·1.12)과 D6.5. 1.1 윤리 강령은 D1 페이지 직접 설명, 1.7 BC는 11 Business Continuity, 1.10은 Threat Modeling, 1.11은 07(제3자)+Software Supply Chain.
+- 04: 개별 위험 평가·점수·처리·위험 등록부는 Threat Modeling 05~07 링크. 여기서는 조직 체계만.
+- 05·06: 법률은 구조와 보안 담당자 관점의 요구만. 법률 자문처럼 쓰지 않는다. 조문 번호는 공개 문서에 쓰지 않는다.
+- 09: D6.5(감사)·6.1(평가 전략)과 연결. 기술적 시험은 Security Testing 링크.
+- 03: COBIT 7 발표는 검토자 제시(두 번, ISACA 보도자료 근거). 영역 명칭이 2019판과 같은지 미확인 → 03에서도 2019 구조를 7에 적용하지 않는다. 06: *ISO/IEC 27701* 현행판 성격(독립 PIMS 표준 여부) 확인.
+- 근거는 1차 자료(NIST·ISO 공개 요약·법령 원문)와 공식 Outline. 개인 공부 자료(강의·교재)는 범위 확인에만 쓴다.
 
 ### References — 하위영역 작성 시 파일명 확정
 
