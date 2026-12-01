@@ -9,7 +9,7 @@
 
 ## 0. 진행 원칙
 
-- 영역 순서: **Security Fundamentals 먼저** (다른 영역이 교차 참조하는 공통 원본). 이후 5G·Cloud·AI는 사용자와 정한다.
+- 영역 순서: **Security Fundamentals 먼저** (다른 영역이 교차 참조하는 공통 원본). 이후 순서는 `ai/ROADMAP.md` 5절(CISSP 범위 확장 → 5G 대표 문서 → 공개 → CCSP·Cloud → AI).
 - 하위영역마다: README 큰그림 → 외부 검증 반영 → 01부터 순서대로 1건씩 작성 → 문서마다 외부 검증 반영.
 - 커밋·푸시는 사용자 지시 시에만. 관례상 하위영역 단위로 `docs(...)` 커밋 + `ai:` 진행 기록 커밋을 나눈다.
 - 하위영역 README의 "2. 문서 목록" 표가 범위의 기준이다. 문서를 쓰다 범위가 바뀌면 README 표도 함께 고친다.
@@ -25,7 +25,7 @@
 | 05 | Security Architecture | ✅ | 8/8 |
 | 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ✅ | 9/9 |
-| 08 | **Web & Application Security** ← 현재 | ⬜ | — |
+| 08 | Web & Application Security | 🟡 | 9/9 (09 검증 대기) |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -92,14 +92,33 @@
 - CSF 2.0 Govern·Identify·Protect를 운영과 무관한 것처럼 쓰지 않는다(준비·기반 기능).
 - MTTR은 Respond/Recover 중 무엇인지 정의를 명시한다.
 
-### 08, References — README 큰그림 작성 시 파일명 확정
+### 08 Web & Application Security (`web-app-security/`)
 
-| 하위영역 | 다룰 범위 (상위 README 기준) | 주요 기준 |
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `web-security-fundamentals.md` | 웹 구성과 요청 경로, HTTP 요청·응답·상태 관리, 신뢰 경계·공격 표면, OWASP Top 10·CWE·CAPEC 관계 | 핵심 | ✅ |
+| 02 | `browser-security-model.md` | Origin·SOP, Site·쿠키 SameSite, CORS, CSP, 보안 응답 헤더(HSTS·클릭재킹 방어) | 핵심 | ✅ |
+| 03 | `injection.md` | 데이터가 명령으로 해석되는 구조, SQL·NoSQL·OS 명령·LDAP·SSTI, 매개변수화·허용 목록·최소 권한 | 핵심 | ✅ |
+| 04 | `cross-site-scripting.md` | Reflected·Stored·DOM XSS, 출력 맥락별 인코딩, 자동 이스케이프·HTML 정제, CSP·Trusted Types | 핵심 | ✅ |
+| 05 | `request-forgery.md` | 요청 주체 혼동, CSRF(SameSite·토큰·Origin 확인), SSRF(내부·메타데이터 주소, 목적지 허용 목록·네트워크 분리) | 핵심 | ✅ |
+| 06 | `file-parser-attacks.md` | 파일 업로드, Path Traversal, XXE, 안전하지 않은 역직렬화, 구성 요소 간 해석 차이 | 확장 | ✅ |
+| 07 | `api-security.md` | REST·GraphQL 공격 표면, BOLA·BOPLA·BFLA, 자원 소비 제한, API 인벤토리·OpenAPI·게이트웨이, 외부 API 소비 | 확장 | ✅ |
+| 08 | `business-logic-automated-threats.md` | 업무 흐름 우회, Race Condition, OWASP Automated Threats·봇 대응, 민감한 업무 흐름 보호 | 확장 | ✅ |
+| 09 | `web-app-security-in-practice.md` | WAF·RASP 역할과 한계, WSTG·ASVS 점검 방법, Cloud·5G SBA·AI 적용 | 확장 | 🟡 검증 대기 |
+
+문서별 메모:
+- 03·04: 코딩 기준·CWE는 Secure Coding 링크. 여기서는 공격 원리·시나리오·방어 구조.
+- 05: 메타데이터 서비스 쪽 방어(IMDSv2)는 Workload Identity 3.3 링크.
+- 07: IDOR·BOLA 일반 원리는 Authorization Attacks 링크. API 고유(속성 수준·대량 할당·기능 수준)만.
+- 02: 쿠키 수명은 Session & Token Lifecycle 링크. rfc6265bis는 Internet-Draft로 인용.
+- OWASP Top 10:2025·API Security Top 10 2023 → 문서 대응은 README 1.3·1.4에 둔다(별도 지도 문서·`owasp/` 폴더 없음). OWASP 자료의 종류·판 정의는 References 작성 시 정의표로.
+- README "겹치기 쉬운 주제의 분리" 표를 따른다.
+
+### References — 하위영역 작성 시 파일명 확정
+
+| 하위영역 | 다룰 범위 | 주요 기준 |
 |---|---|---|
-| 08 Web & Application Security | HTTP·Web·API 보안, `owasp/top-10`, `owasp/api-security-top-10` | OWASP Top 10:2025, API Security Top 10 2023 |
 | References | NIST SP·FIPS·OWASP 등 공통 표준 정의집 | 각 하위영역 "기준 표준" 표에서 모음 |
-
-(주요 기준 열은 후보다. README 작성 시 외부 검증으로 확정한다.)
 
 ### 완료 하위영역 파일 (교차 링크용)
 
@@ -130,6 +149,7 @@
 | 같은 페이지 앵커 ~23개를 GitBook `#id-…` 형식으로 바꿀지 (GitHub에선 동작 안 함) | 사용자 결정 대기 |
 | Mermaid 스타일 옵션(1/2/3) | 사용자 결정 대기 |
 | `ai-security/README.md`, `ai-security/references/README.md`의 "확인 예정" 4곳 (kb_check ERROR) | 해당 영역 작업 시 정리 |
+| `ai-security/llm-security/README.md` 예정 주제 목록이 2025판 순서·명칭으로 보임 — 2026 정식판과 항목명·순서·범위, README·하위 링크 일관성 대조 (세부는 PROGRESS Web 절) | AI Security 작업 시 |
 | GitBook 자동 커밋 `81793ac` author PII — 이력 재작성·force push 필요 | 별도 승인 전 보류 |
 | `git config credential.username secututor` | 사용자 실행 필요 |
 | Access Control·Threat Modeling·Security Architecture 다이어그램의 GitBook 라이트/다크 표시 | 사용자 확인 필요 |
