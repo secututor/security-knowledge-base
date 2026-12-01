@@ -1,5 +1,5 @@
 # CISSP Exam Outline 목표 목록 (certifications/cissp/ 도메인 페이지 생성·누락 점검용)
-# 원천: ISC2 CISSP Certification Exam Outline (목표 번호·영문 명칭·출제 비중). 현행판과 대조 필요.
+# 원천: ISC2 CISSP Certification Exam Outline 현행판(2024-04-15 시행; 다음 개정판 2027-04-15 적용 공지). 목표 번호(N.M)는 공식, 세부 번호(N.M.K)는 글머리표 순서에 붙인 편의 번호. D1~D8 전체를 외부 검증으로 현행판 PDF와 대조 완료(표기 13건 원문대로 수정).
 # 형식: D{n}<TAB>도메인 명칭<TAB>출제 비중(%)  /  목표·세부 목표 번호<TAB>영문 명칭
 D1	Security and Risk Management	16
 1.1	Understand, adhere to, and promote professional ethics
@@ -23,7 +23,7 @@ D1	Security and Risk Management	16
 1.5	Understand requirements for investigation types (i.e., administrative, criminal, civil, regulatory, industry standards)
 1.6	Develop, document, and implement security policy, standards, procedures, and guidelines
 1.7	Identify, analyze, assess, prioritize, and implement Business Continuity (BC) requirements
-1.7.1	Business Impact Analysis (BIA)
+1.7.1	Business impact analysis (BIA)
 1.7.2	External dependencies
 1.8	Contribute to and enforce personnel security policies and procedures
 1.8.1	Candidate screening and hiring
@@ -51,7 +51,7 @@ D1	Security and Risk Management	16
 D2	Asset Security	10
 2.1	Identify and classify information and assets
 2.1.1	Data classification
-2.1.2	Asset classification
+2.1.2	Asset Classification
 2.2	Establish information and asset handling requirements
 2.3	Provision information and assets securely
 2.3.1	Information and asset ownership
@@ -72,7 +72,7 @@ D2	Asset Security	10
 2.6.3	Standards selection
 2.6.4	Data protection methods (e.g., Digital Rights Management (DRM), data loss prevention (DLP), cloud access security broker (CASB))
 D3	Security Architecture and Engineering	13
-3.1	Research, implement, and manage engineering processes using secure design principles
+3.1	Research, implement and manage engineering processes using secure design principles
 3.1.1	Threat modeling
 3.1.2	Least privilege
 3.1.3	Defense in depth
@@ -106,7 +106,7 @@ D3	Security Architecture and Engineering	13
 3.6	Select and determine cryptographic solutions
 3.6.1	Cryptographic life cycle (e.g., keys, algorithm selection)
 3.6.2	Cryptographic methods (e.g., symmetric, asymmetric, elliptic curves, quantum)
-3.6.3	Public Key Infrastructure (PKI) (e.g., quantum key distribution)
+3.6.3	Public key infrastructure (PKI) (e.g., quantum key distribution)
 3.6.4	Key management practices (e.g., rotation)
 3.6.5	Digital signatures and digital certificates (e.g., non-repudiation, integrity)
 3.7	Understand methods of cryptanalytic attacks
@@ -125,7 +125,7 @@ D3	Security Architecture and Engineering	13
 3.7.13	Ransomware
 3.8	Apply security principles to site and facility design
 3.9	Design site and facility security controls
-3.9.1	Wiring closets/intermediate distribution frame
+3.9.1	Wiring closets/intermediate distribution facilities
 3.9.2	Server rooms/data centers
 3.9.3	Media storage facilities
 3.9.4	Evidence storage
@@ -138,7 +138,7 @@ D3	Security Architecture and Engineering	13
 3.10.1	Stakeholders needs and requirements
 3.10.2	Requirements analysis
 3.10.3	Architectural design
-3.10.4	Development/implementation
+3.10.4	Development /implementation
 3.10.5	Integration
 3.10.6	Verification and validation
 3.10.7	Transition/deployment
@@ -233,7 +233,7 @@ D6	Security Assessment and Testing	12
 6.3.3	Key performance and risk indicators
 6.3.4	Backup verification data
 6.3.5	Training and awareness
-6.3.6	Disaster Recovery (DR) and Business Continuity (BC)
+6.3.6	Disaster recovery (DR) and Business Continuity (BC)
 6.4	Analyze test output and generate report
 6.4.1	Remediation
 6.4.2	Exception handling
@@ -242,7 +242,7 @@ D6	Security Assessment and Testing	12
 6.5.1	Internal (e.g., within organization control)
 6.5.2	External (e.g., outside organization control)
 6.5.3	Third-party (e.g., outside of enterprise control)
-6.5.4	Location (e.g., on-premise, cloud, hybrid)
+6.5.4	Location (e.g., on-premises, cloud, hybrid)
 D7	Security Operations	13
 7.1	Understand and comply with investigations
 7.1.1	Evidence collection and handling
@@ -251,7 +251,7 @@ D7	Security Operations	13
 7.1.4	Digital forensics tools, tactics, and procedures
 7.1.5	Artifacts (e.g., data, computer, network, mobile device)
 7.2	Conduct logging and monitoring activities
-7.2.1	Intrusion detection and prevention system (IDPS)
+7.2.1	Intrusion detection and prevention (IDPS)
 7.2.2	Security information and event management (SIEM)
 7.2.3	Continuous monitoring and tuning
 7.2.4	Egress monitoring
@@ -285,7 +285,7 @@ D7	Security Operations	13
 7.7.5	Sandboxing
 7.7.6	Honeypots/honeynets
 7.7.7	Anti-malware
-7.7.8	Machine learning and Artificial Intelligence (AI) based tools
+7.7.8	Machine learning and artificial intelligence (AI) based tools
 7.8	Implement and support patch and vulnerability management
 7.9	Understand and participate in change management processes
 7.10	Implement recovery strategies
@@ -301,7 +301,7 @@ D7	Security Operations	13
 7.11.5	Restoration
 7.11.6	Training and awareness
 7.11.7	Lessons learned
-7.12	Test disaster recovery plan (DRP)
+7.12	Test disaster recovery plans (DRP)
 7.12.1	Read-through/tabletop
 7.12.2	Walkthrough
 7.12.3	Simulation
@@ -331,9 +331,9 @@ D8	Software Development Security	10
 8.2.4	Integrated Development Environment
 8.2.5	Runtime
 8.2.6	Continuous Integration and Continuous Delivery (CI/CD)
-8.2.7	Software Configuration Management (CM)
+8.2.7	Software configuration management (CM)
 8.2.8	Code repositories
-8.2.9	Application security testing (e.g., static application security testing (SAST), dynamic application security testing (DAST), software composition analysis, interactive application security testing (IAST))
+8.2.9	Application security testing (e.g., static application security testing (SAST), dynamic application security testing (DAST), software composition analysis, Interactive Application Security Test (IAST))
 8.3	Assess the effectiveness of software security
 8.3.1	Auditing and logging of changes
 8.3.2	Risk analysis and mitigation

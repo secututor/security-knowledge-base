@@ -25,7 +25,7 @@
 | 05 | Security Architecture | ✅ | 8/8 |
 | 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ✅ | 9/9 |
-| 08 | Web & Application Security | 🟡 | 9/9 (09 검증 대기) |
+| 08 | Web & Application Security | ✅ | 9/9 |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -104,7 +104,7 @@
 | 06 | `file-parser-attacks.md` | 파일 업로드, Path Traversal, XXE, 안전하지 않은 역직렬화, 구성 요소 간 해석 차이 | 확장 | ✅ |
 | 07 | `api-security.md` | REST·GraphQL 공격 표면, BOLA·BOPLA·BFLA, 자원 소비 제한, API 인벤토리·OpenAPI·게이트웨이, 외부 API 소비 | 확장 | ✅ |
 | 08 | `business-logic-automated-threats.md` | 업무 흐름 우회, Race Condition, OWASP Automated Threats·봇 대응, 민감한 업무 흐름 보호 | 확장 | ✅ |
-| 09 | `web-app-security-in-practice.md` | WAF·RASP 역할과 한계, WSTG·ASVS 점검 방법, Cloud·5G SBA·AI 적용 | 확장 | 🟡 검증 대기 |
+| 09 | `web-app-security-in-practice.md` | WAF·RASP 역할과 한계, WSTG·ASVS 점검 방법, Cloud·5G SBA·AI 적용 | 확장 | ✅ |
 
 문서별 메모:
 - 03·04: 코딩 기준·CWE는 Secure Coding 링크. 여기서는 공격 원리·시나리오·방어 구조.
@@ -148,7 +148,7 @@
 |---|---|
 | 같은 페이지 앵커 ~23개를 GitBook `#id-…` 형식으로 바꿀지 (GitHub에선 동작 안 함) | 사용자 결정 대기 |
 | Mermaid 스타일 옵션(1/2/3) | 사용자 결정 대기 |
-| `ai-security/README.md`, `ai-security/references/README.md`의 "확인 예정" 4곳 (kb_check ERROR) | 해당 영역 작업 시 정리 |
+| `ai-security/README.md`, `ai-security/references/README.md`의 OWASP ML Top 10·MITRE ATLAS 기준 버전 — "확인 예정"을 `—`로 정리함(kb_check ERROR 해소). 기준 버전·상태는 공식 출처 확인 후 기재 | AI Security 작업 시 |
 | `ai-security/llm-security/README.md` 예정 주제 목록이 2025판 순서·명칭으로 보임 — 2026 정식판과 항목명·순서·범위, README·하위 링크 일관성 대조 (세부는 PROGRESS Web 절) | AI Security 작업 시 |
 | GitBook 자동 커밋 `81793ac` author PII — 이력 재작성·force push 필요 | 별도 승인 전 보류 |
 | `git config credential.username secututor` | 사용자 실행 필요 |

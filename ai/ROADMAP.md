@@ -38,7 +38,7 @@ security-knowledge-base/
 │   ├── 05 security-architecture/         ✅
 │   ├── 06 secure-development/            ✅
 │   ├── 07 security-operations/           ✅
-│   ├── 08 web-app-security/              🟡
+│   ├── 08 web-app-security/              ✅
 │   ├── 09 governance-risk-compliance/    ➕ 거버넌스·정책 체계·법·규제·프라이버시·인적 보안·인식 교육·감사
 │   ├── 10 asset-data-security/           ➕ 자산·데이터 분류, 데이터 수명주기·역할, 데이터 보안 통제, 매체 관리
 │   ├── 11 business-continuity/           ➕ BIA, BC 계획, DR 전략·복구 사이트·절차·시험
@@ -88,7 +88,7 @@ SUMMARY 최상위 묶음: `Security Fundamentals` / `5G Security` / `Cloud Secur
 ```
 
 규칙:
-- 범위 기준은 **공식 Exam Outline 현행판**. 모든 목표·세부 목표를 빠짐없이 싣는다. 목표 명칭은 영문 유지, 설명은 직접 쓴 한국어.
+- 범위 기준은 **공식 Exam Outline 현행판**(CISSP: 2024-04-15 시행, 다음 개정판 2027-04-15 적용 공지 — 그 전에 개정판 대조 계획 필요). 모든 목표·세부 목표를 빠짐없이 싣는다. 세부 번호(N.M.K)는 편의 번호. 목표 명칭은 영문 유지, 설명은 직접 쓴 한국어.
 - 설명은 직접 쓴 문장만. 교재·강의의 구성·표현을 따르지 않는다. 시험 요령·문제·해설은 넣지 않는다.
 - 연결할 지식베이스 문서가 없는 목표(시험 고유 항목: 윤리 강령, 조사 유형, DR 시험 유형 등)는 도메인 페이지에 짧은 설명을 직접 쓴다. 길어지면 작은 문서로 뺀다.
 - 한 줄 요약이 문단으로 길어지면 지식베이스 문서로 옮길 신호다.
@@ -100,7 +100,7 @@ SUMMARY 최상위 묶음: `Security Fundamentals` / `5G Security` / `Cloud Secur
 
 | 단계 | 내용 | 끝 기준 |
 |---|---|---|
-| **0. Fundamentals 1차 완성** 🟡 | 08 Web & Application Security 완료 | 08 전 문서 ✅ |
+| **0. Fundamentals 1차 완성** ✅ | 08 Web & Application Security 완료 | 08 전 문서 ✅ |
 | **1. CISSP 범위 확장** | ① `certifications/` 뼈대 + CISSP README + 샘플 도메인 페이지(D5 IAM) 🟡 뼈대·D5 작성, 검증 대기 ② 09 Governance·Risk·Compliance ③ 10 Asset & Data ④ 11 Business Continuity ⑤ 12 Network ⑥ 13 Physical. 하위영역이 끝날 때마다 해당 도메인 페이지 연결 갱신 | CISSP 도메인 페이지 8개, 커버리지 표에서 "작성 예정" 0 |
 | **2. 5G 대표 문서** (1과 병행) | 카테고리 01~10마다 대표 위협 1건씩 10항목 템플릿으로 완성 | 대표 문서 약 10건 ✅ |
 | **3. 공개 준비·공개** | 사이트 정리(스텁 묶음/숨김), 첫 페이지 개편, `about/` 작성, 6절 공개 조건 확인 → GitBook 공개, 포트폴리오에서 링크 | 공개 |
