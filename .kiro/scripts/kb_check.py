@@ -57,6 +57,9 @@ STD_RE = re.compile(
     r"(?:3GPP\s+)?T[SR]\s+\d{2}\.\d{3}|ISO/IEC\s+\d{4,5})"
 )
 
+# 지식베이스 문서는 자격증을 언급·링크하지 않는다 (자격증 맵 → 문서의 한 방향 링크)
+CERT_MENTION_RE = re.compile(r"\bCISSP\b|\bCCSP\b|certifications/", re.I)
+
 MERMAID_TYPES = ("sequenceDiagram", "flowchart", "graph", "stateDiagram-v2", "classDiagram", "erDiagram")
 LABELED_EDGE_RE = re.compile(r"(--+>?|==+>?|-\.-+>?)\s*\|")
 
@@ -249,11 +252,14 @@ def check_file(p: Path, rep: Report, style: bool, todo: bool) -> None:
     text = read_text(p)
     if "\ufffd" in text:
         rep.add("ERROR", p, 0, "U+FFFD(깨진 문자) 포함")
+    in_cert = rel(p).startswith("certifications/")
     mer_start, mer_body = 0, None
     for n, line, fenced, lang in split_lines(text):
         for rx, msg in BANNED:
             if rx.search(line):
                 rep.add("ERROR", p, n, msg)
+        if not in_cert and rel(p) != "SUMMARY.md" and CERT_MENTION_RE.search(line):
+            rep.add("ERROR", p, n, "지식베이스 문서에서 자격증 언급·링크 금지 (자격증 맵에서만 문서를 링크)")
         if lang.startswith("@open:"):
             if lang[6:].strip().lower() == "mermaid":
                 mer_start, mer_body = n, []
