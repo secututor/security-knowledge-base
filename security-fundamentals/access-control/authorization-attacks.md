@@ -290,7 +290,7 @@ AWS에서는 신뢰 관계의 종류에 따라 쓰는 조건이 다르며, 서�
 - 다음: [Access Control in Practice](access-control-in-practice.md)
 - 인증 공격: [Identity Attacks](../pki-identity/identity-attacks.md)
 - 객체 관계 모델: [ReBAC](rebac.md)
-- 웹 위험 분류: [OWASP Top 10](../web-app-security/owasp/top-10/README.md)
+- 웹 위험 분류: [Web & Application Security 1.3 OWASP Top 10:2025와 이 지식베이스](../web-app-security/README.md#13-owasp-top-102025와-이-지식베이스)
 - 로드맵: [Access Control](README.md)
 
 ## 출처

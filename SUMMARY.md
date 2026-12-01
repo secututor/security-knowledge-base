@@ -78,9 +78,15 @@
     * [Threat Hunting & Adversary Emulation](security-fundamentals/security-operations/threat-hunting-emulation.md)
     * [Security Operations in Practice](security-fundamentals/security-operations/security-operations-in-practice.md)
   * [Web & Application Security](security-fundamentals/web-app-security/README.md)
-    * [OWASP](security-fundamentals/web-app-security/owasp/README.md)
-      * [OWASP Top 10](security-fundamentals/web-app-security/owasp/top-10/README.md)
-      * [OWASP API Security Top 10](security-fundamentals/web-app-security/owasp/api-security-top-10/README.md)
+    * [Web Security Fundamentals](security-fundamentals/web-app-security/web-security-fundamentals.md)
+    * [Browser Security Model](security-fundamentals/web-app-security/browser-security-model.md)
+    * [Injection](security-fundamentals/web-app-security/injection.md)
+    * [Cross-Site Scripting](security-fundamentals/web-app-security/cross-site-scripting.md)
+    * [Request Forgery — CSRF·SSRF](security-fundamentals/web-app-security/request-forgery.md)
+    * [File & Parser Attacks](security-fundamentals/web-app-security/file-parser-attacks.md)
+    * [API Security](security-fundamentals/web-app-security/api-security.md)
+    * [Business Logic & Automated Threats](security-fundamentals/web-app-security/business-logic-automated-threats.md)
+    * [Web & Application Security in Practice](security-fundamentals/web-app-security/web-app-security-in-practice.md)
   * [References](security-fundamentals/references/README.md)
 
 ## 5G Security
@@ -230,3 +236,16 @@
   * [AI Security Assessment](ai-security/ai-security-assessment/README.md)
   * [Telecom AI Security](ai-security/telecom-ai-security/README.md)
   * [References](ai-security/references/README.md)
+
+## Certification Maps
+
+* [Certification Maps](certifications/README.md)
+  * [CISSP](certifications/cissp/README.md)
+    * [Domain 1. Security and Risk Management](certifications/cissp/domain-1-security-and-risk-management.md)
+    * [Domain 2. Asset Security](certifications/cissp/domain-2-asset-security.md)
+    * [Domain 3. Security Architecture and Engineering](certifications/cissp/domain-3-security-architecture-and-engineering.md)
+    * [Domain 4. Communication and Network Security](certifications/cissp/domain-4-communication-and-network-security.md)
+    * [Domain 5. Identity and Access Management](certifications/cissp/domain-5-identity-and-access-management.md)
+    * [Domain 6. Security Assessment and Testing](certifications/cissp/domain-6-security-assessment-and-testing.md)
+    * [Domain 7. Security Operations](certifications/cissp/domain-7-security-operations.md)
+    * [Domain 8. Software Development Security](certifications/cissp/domain-8-software-development-security.md)

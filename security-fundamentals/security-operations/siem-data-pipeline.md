@@ -199,7 +199,7 @@ flowchart TD
 
 | 영역 | 파이프라인 적용 |
 |------|---------------|
-| Web·API | 웹 서버·WAF(Web Application Firewall)·애플리케이션 로그를 요청 ID로 결합, 계정 탈취 상관분석 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | 웹 서버·WAF(Web Application Firewall)·애플리케이션 로그를 요청 ID로 결합, 계정 탈취 상관분석 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | API 기반 수집, 계정·리전이 많아 수집 누락 관리가 핵심 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
 | 5G | 망 기능·시그널링·가상화 인프라 로그의 대량 수집, 가입자 식별 정보의 가명처리 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트·도구 호출 로그의 수집과 정규화, AI 기반 분석 결과의 검증 → [AI Security](../../ai-security/README.md) |

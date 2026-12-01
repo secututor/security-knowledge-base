@@ -47,7 +47,7 @@
 | 출시 후 | 공개 정책·`security.txt`, 보안 권고 |
 
 - Web 취약점이 반복되는 곳은 대개 인가와 입력 처리다. 이 두 가지를 공통 구성요소로 만들면 팀마다 같은 실수를 하지 않는다.
-- 개별 취약점 유형은 [Web & Application Security](../web-app-security/README.md) (작성 예정)에서 다룬다.
+- 개별 취약점 유형은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 
 ### 3.2 Cloud-native 개발
 

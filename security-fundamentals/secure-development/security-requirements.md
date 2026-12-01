@@ -175,7 +175,7 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 
 | 영역 | 보안 요구사항 예 |
 |------|-----------------|
-| Web·API | ASVS 기반 기준선, 객체 단위 인가, 입력 검증, 세션 관리 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | ASVS 기반 기준선, 객체 단위 인가, 입력 검증, 세션 관리 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 저장소 비공개 기본값, 저장 시 암호화, 관리 API 접근 제한, 데이터 저장 지역 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 3GPP는 네트워크 제품 유형마다 SCAS(Security Assurance Specification)를 두어 그 제품의 보안 요구사항과 평가 기준을 정의한다. 일반적인 보안 보증 요구사항은 *3GPP TS 33.117*이 다룬다 → [5G Security](../../5g-security/README.md) |
 | AI | 프롬프트 주입 대응, 모델 출력의 검증, 도구 실행 권한 제한, 학습 데이터 출처 관리 → [AI Security](../../ai-security/README.md) |

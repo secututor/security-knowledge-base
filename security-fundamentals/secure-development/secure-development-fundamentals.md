@@ -172,7 +172,7 @@ flowchart TD
 
 | 영역 | SSDLC 적용 |
 |------|-----------|
-| Web·API | 인증·인가·입력 처리를 공통 구성요소로 제공, API 명세 기반 테스트, 외부 노출 엔드포인트 변경 시 리뷰 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | 인증·인가·입력 처리를 공통 구성요소로 제공, API 명세 기반 테스트, 외부 노출 엔드포인트 변경 시 리뷰 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | IaC(Infrastructure as Code) 검사, 컨테이너 이미지 검사, 배포 파이프라인의 최소 권한 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | GSMA NESAS(Network Equipment Security Assurance Scheme)는 이동통신 장비 제조사의 개발·제품 생명주기 절차 감사와 장비 제품의 보안 평가를 결합한 보증 체계다. 제품 평가는 해당 제품 유형의 3GPP SCAS(Security Assurance Specification)가 정한 보안 요구사항과 평가 기준을 쓴다 → [5G Security](../../5g-security/README.md) |
 | AI | AI 코딩 도구가 만든 코드도 같은 리뷰·검사 대상, 모델·데이터·프롬프트를 개발 산출물로 관리 → [Secure Development in Practice](secure-development-in-practice.md) |

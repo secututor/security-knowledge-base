@@ -1,13 +1,13 @@
 # Secure Development (개발 보안)
 
-> 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, NIST IR=NIST 내부·기관 간 보고서, CISA=미국 사이버보안·인프라보안청, OWASP=Open Worldwide Application Security Project, ISO/IEC=국제표준화기구/국제전기기술위원회, MITRE=미국 비영리 연구기관(CVE·CWE 운영)
+> 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, NIST IR=NIST 내부·기관 간 보고서, CISA=미국 사이버보안·인프라보안청, OWASP=Open Worldwide Application Security Project, ISO/IEC=국제표준화기구/국제전기기술위원회, MITRE=미국 비영리 연구기관(CWE 관리, CVE Program 운영 지원)
 
 소프트웨어를 **만드는 과정 안에서** 보안 결함을 줄이고, 만든 것과 가져다 쓴 것을 검증하고, 출시 후 발견된 취약점에 대응하는 활동을 다루는 하위 영역이다.
 보안 아키텍처가 "무엇을 어떤 구조로 지킬지"를 정한다면, 개발 보안은 그 설계가 **코드·빌드·배포 단계에서 실제로 지켜지게 하는 일**이다.
 보안 요구사항, Secure Coding, 보안 테스트, 소프트웨어 공급망, CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, 취약점 대응까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 설계 원칙과 제조사 책임은 [Secure by Design](../security-architecture/secure-by-design.md), 설계 단계의 위협 식별은 [Threat Modeling](../threat-modeling/README.md)에 있다.
-> 개별 웹 취약점 유형(Injection, XSS(Cross-Site Scripting) 등)의 원리는 [Web & Application Security](../web-app-security/README.md) (작성 예정)에서 다룬다.
+> 개별 웹 취약점 유형(Injection, XSS(Cross-Site Scripting) 등)의 원리는 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 > 이 영역은 그것들을 **개발 주기 안에서 언제, 어떻게 적용하고 검증하는지**를 다룬다.
 
 ---
@@ -170,7 +170,7 @@ flowchart LR
 - **설계 원칙, Secure by Default, 제조사 책임과 투명성** → [Secure by Design](../security-architecture/secure-by-design.md). 여기서는 그 원칙을 **개발 활동으로 옮기는 방법**을 다룬다.
 - **위협 식별 방법(STRIDE·Attack Tree)과 위험 평가** → [Threat Modeling](../threat-modeling/README.md)
 - **CVSS(Common Vulnerability Scoring System)·EPSS(Exploit Prediction Scoring System)·KEV(Known Exploited Vulnerabilities) 점수와 우선순위** → [Risk Scoring](../threat-modeling/risk-scoring.md)
-- **개별 웹·API 취약점 유형의 원리** → [Web & Application Security](../web-app-security/README.md) (작성 예정), [OWASP Top 10](../web-app-security/owasp/top-10/README.md) (작성 예정)
+- **개별 웹·API 취약점 유형의 원리** → [Web & Application Security](../web-app-security/README.md), [OWASP Top 10:2025와 문서 대응](../web-app-security/README.md#13-owasp-top-102025와-이-지식베이스)
 - **암호 알고리즘 선택과 키 관리** → [Cryptography in Practice](../cryptography/cryptography-in-practice.md), [Key Management](../cryptography/key-management.md)
 - **파이프라인·워크로드의 신원과 토큰** → [Workload Identity](../pki-identity/workload-identity.md)
 - **운영 중 탐지·사고 대응** → [Security Operations](../security-operations/README.md)

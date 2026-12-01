@@ -4,7 +4,7 @@
 프롬프트 인젝션, RAG 보안, AI Agent/MCP 보안 등을 다루며,
 **OWASP LLM Top 10 (기준: 2026)** 을 위협 카탈로그 축으로 삼습니다.
 
-> 웹·API 보안의 OWASP 영역(`security-fundamentals/web-app-security/owasp/`)과 교차 참조합니다.
+> 웹·API 보안의 OWASP 목록 대응은 [Web & Application Security](../../security-fundamentals/web-app-security/README.md)와 교차 참조합니다.
 
 ## 구성
 

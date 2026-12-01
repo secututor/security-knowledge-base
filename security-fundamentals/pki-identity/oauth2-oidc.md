@@ -153,7 +153,7 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 | Scope ≠ 인가 정책 | Scope는 "앱에 위임된 범위"일 뿐이다. 자원 서버는 **그 사용자가 그 자원에 접근할 수 있는지**도 따로 확인해야 한다 |
 
 > 해설: 세 가지를 따로 확인해야 한다. Scope는 **어떤 종류의 작업**인가, Audience는 **어느 자원 서버**에서 쓸 수 있는가, 객체 단위 인가는 **이 객체에 접근할 수 있는가**다.
-> Scope `users.read`가 있다고 모든 사용자의 정보를 읽을 수 있는 것은 아니다. `GET /users/1001`에 접근할 수 있다고 `GET /users/1002`에도 접근할 수 있는 것도 아니다. 이를 혼동하면 [OWASP API Security Top 10](../web-app-security/owasp/api-security-top-10/README.md)의 BOLA(Broken Object Level Authorization) 취약점이 된다.
+> Scope `users.read`가 있다고 모든 사용자의 정보를 읽을 수 있는 것은 아니다. `GET /users/1001`에 접근할 수 있다고 `GET /users/1002`에도 접근할 수 있는 것도 아니다. 이를 혼동하면 [OWASP API Security Top 10](../web-app-security/README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)의 BOLA(Broken Object Level Authorization) 취약점이 된다.
 
 ### 3.5 redirect URI, state, nonce
 
@@ -366,7 +366,7 @@ sequenceDiagram
 - 이전: [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md), [Identity Fundamentals](identity-fundamentals.md)
 - 다음: [Token Security](token-security.md)
 - 연합 인증: [Federation & SSO](federation-sso.md)
-- API 취약점: [OWASP API Security Top 10](../web-app-security/owasp/api-security-top-10/README.md)
+- API 취약점: [API Security](../web-app-security/api-security.md)
 - 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)
 - 로드맵: [PKI & Identity](README.md)
 

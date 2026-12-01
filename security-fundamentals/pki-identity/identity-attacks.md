@@ -171,7 +171,7 @@ sequenceDiagram
 
 | 영역 | 신원 공격의 모습 |
 |------|------------------|
-| Web·API | 로그인 API를 겨냥한 Credential Stuffing, 토큰 탈취, 인증 우회 → [OWASP API Security Top 10](../web-app-security/owasp/api-security-top-10/README.md) |
+| Web·API | 로그인 API를 겨냥한 Credential Stuffing, 토큰 탈취, 인증 우회 → [API Security 3.8 그 밖의 API 위험](../web-app-security/api-security.md#38-그-밖의-api-위험) |
 | 기업 | Spraying → MFA Fatigue → 내부 확산(Pass-the-Hash·Kerberoasting) → 도메인 장악으로 이어지는 흐름 → [Enterprise Identity](enterprise-identity.md) |
 | Cloud | 유출된 장기 Access Key, 콘솔 세션 쿠키 탈취, 메타데이터 서비스 악용, 악성 OAuth 앱 동의 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
 | 5G | 가입자 인증 메시지의 중계, NF(Network Function) 간 서비스 접근 토큰의 탈취·재사용 → [Authentication Relay](../../5g-security/security-risks/02-auth-nas/02-04-Authentication_Relay.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
@@ -242,7 +242,7 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise�
 | Authentication Cheat Sheet | 인증 오류 메시지, 재인증, 잠금 정책이 다른 사용자를 일부러 잠그는 DoS에 악용되지 않게 할 것(점진적 지연, 잠금 중 복구 경로) |
 | Session Management Cheat Sheet | 세션 탈취·고정 방어 |
 
-- OWASP Top 10:2025는 Final로 공개되어 2021판을 대체했다 → [OWASP Top 10](../web-app-security/owasp/top-10/README.md)
+- OWASP Top 10:2025가 Final로 공개된 최신판이다 → [Web & Application Security 1.3 OWASP Top 10:2025와 이 지식베이스](../web-app-security/README.md#13-owasp-top-102025와-이-지식베이스)
 
 ### 5.3 *NIST SP 800-63B-4*의 관련 요구
 

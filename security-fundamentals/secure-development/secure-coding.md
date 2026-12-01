@@ -1,6 +1,6 @@
 # Secure Coding
 
-> 약어: OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관(CVE·CWE 운영), NIST=미국 국립표준기술연구소, SP=NIST 특별 간행물, CISA=미국 사이버보안·인프라보안청, NSA=미국 국가안보국, SEI=카네기멜런대 소프트웨어공학연구소(Software Engineering Institute)
+> 약어: OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관(CWE 관리, CVE Program 운영 지원), NIST=미국 국립표준기술연구소, SP=NIST 특별 간행물, CISA=미국 사이버보안·인프라보안청, NSA=미국 국가안보국, SEI=카네기멜런대 소프트웨어공학연구소(Software Engineering Institute)
 
 ## 1. 개요 (What)
 
@@ -16,7 +16,7 @@ Secure Coding은 **알려진 결함 유형을 만들지 않도록 코드를 작�
 - 메모리 안전을 어떻게 확보하는가 ([3.6 메모리 안전](#36-메모리-안전))
 - 결함 유형을 CWE(Common Weakness Enumeration)로 어떻게 연결하는가 ([5.1 CWE의 구조](#51-cwe의-구조))
 
-개별 웹 취약점(Injection, XSS(Cross-Site Scripting) 등)의 공격 원리와 시나리오는 [Web & Application Security](../web-app-security/README.md) (작성 예정)에서 다룬다. 이 문서는 **코드를 쓰는 쪽의 기준**을 다룬다.
+개별 웹 취약점(Injection, XSS(Cross-Site Scripting) 등)의 공격 원리와 시나리오는 [Web & Application Security](../web-app-security/README.md)에서 다룬다. 이 문서는 **코드를 쓰는 쪽의 기준**을 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -167,7 +167,7 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 
 | 영역 | Secure Coding 적용 |
 |------|-------------------|
-| Web·API | 준비된 질의, 자동 이스케이프 템플릿, 객체 단위 인가, 오류 응답 통일 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | 준비된 질의, 자동 이스케이프 템플릿, 객체 단위 인가, 오류 응답 통일 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 클라우드 SDK(Software Development Kit)에 장기 키 하드코딩 금지, 메타데이터 주소로의 SSRF 차단, 함수 실행 역할의 최소 권한 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 프로토콜 메시지를 파싱하는 장비·NF(Network Function) 소프트웨어의 경계 검사와 Fuzzing, 메모리 안전 → [5G Security](../../5g-security/README.md) |
 | AI | 모델 출력을 신뢰할 수 없는 입력으로 취급(질의·명령·HTML로 그대로 쓰지 않음), 도구 호출 인자 검증 → [AI Security](../../ai-security/README.md) |

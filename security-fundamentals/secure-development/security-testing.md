@@ -194,7 +194,7 @@ flowchart TD
 
 | 영역 | 보안 테스트 적용 |
 |------|-----------------|
-| Web·API | SAST + 인증 상태 DAST + API 명세 기반 검사, 객체 단위 인가는 수동 테스트 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | SAST + 인증 상태 DAST + API 명세 기반 검사, 객체 단위 인가는 수동 테스트 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | IaC(Infrastructure as Code)·컨테이너 이미지 검사, 클라우드 설정 점검 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 프로토콜 메시지 처리 코드의 Fuzzing, 제품 유형별 보안 요구사항에 따른 장비 시험 → [5G Security](../../5g-security/README.md) |
 | AI | 기존 테스트에 더해 프롬프트 주입·모델 출력 처리·도구 호출 권한을 시험하는 AI 레드팀 테스트 → [AI Security](../../ai-security/README.md) |

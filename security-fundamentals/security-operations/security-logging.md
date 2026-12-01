@@ -229,7 +229,7 @@ flowchart LR
 
 | 영역 | 보안 로깅 적용 |
 |------|---------------|
-| Web·API | 인증·인가 결과, 비정상 요청, 업무 이벤트를 구조화 로그로. 요청 ID로 서비스 간 연결 → [Web & Application Security](../web-app-security/README.md) (작성 예정) |
+| Web·API | 인증·인가 결과, 비정상 요청, 업무 이벤트를 구조화 로그로. 요청 ID로 서비스 간 연결 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 관리 평면 활동 기록을 별도 계정·저장소로 모으고 수정·삭제를 제한 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
 | 5G | 망 기능 간 시그널링, 관리 인터페이스 접근, 가상화 인프라 로그. 가입자 식별 정보가 많아 개인정보 보호가 특히 중요 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트·응답·도구 호출 기록. 사용자 입력에 민감 정보가 섞이므로 최소 수집·마스킹·보존 제한 → [AI Security](../../ai-security/README.md) |

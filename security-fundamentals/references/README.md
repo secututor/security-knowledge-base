@@ -57,7 +57,7 @@
 
 ## OWASP
 
-- 웹·API·개발 보안 → [OWASP](../web-app-security/owasp/README.md) 참조.
+- 웹·API 위험 목록과 문서 대응 → [OWASP Top 10:2025](../web-app-security/README.md#13-owasp-top-102025와-이-지식베이스), [OWASP API Security Top 10 2023](../web-app-security/README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)
 
 ## Official Publication Catalogs
 

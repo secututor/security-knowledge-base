@@ -225,7 +225,7 @@ API를 호출할 때마다 클라이언트는 요청 주소·메서드·토큰 �
 |------|---------|
 | 5G | 아래 표 참조 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | Cloud | 클라우드 STS(Security Token Service)가 발급하는 짧은 수명의 임시 자격 증명, 워크로드 신원 토큰 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
-| Web·API | JWT Access Token, API Gateway의 토큰 검증 → [OWASP API Security Top 10](../web-app-security/owasp/api-security-top-10/README.md) |
+| Web·API | JWT Access Token, API Gateway의 토큰 검증 → [API Security](../web-app-security/api-security.md) |
 | AI | AI 에이전트가 사용자 대신 도구·API를 호출할 때 범위와 대상이 제한된 짧은 수명 토큰 사용, 토큰을 프롬프트·로그에 남기지 않기 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
 **5G SBA의 Access Token** (*3GPP TS 33.501 V19.7.0 (Release 19)*)
@@ -366,7 +366,7 @@ DPoP: <서명된 DPoP 증명 JWT>
 - 이전: [OAuth 2.0 · OpenID Connect](oauth2-oidc.md)
 - 다음(확장 과정): [Federation & SSO](federation-sso.md), [Session & Token Lifecycle](session-token-lifecycle.md), [Identity Attacks](identity-attacks.md)
 - 암호 기반: [Hashing & MAC](../cryptography/hashing-mac.md), [Digital Signature](../cryptography/digital-signature.md), [Key Management](../cryptography/key-management.md)
-- API 취약점: [OWASP API Security Top 10](../web-app-security/owasp/api-security-top-10/README.md)
+- API 취약점: [API Security](../web-app-security/api-security.md)
 - 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)
 - 로드맵: [PKI & Identity](README.md)
 

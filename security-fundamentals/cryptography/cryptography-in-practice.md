@@ -95,7 +95,7 @@ Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-secur
 | 패스워드 | 느린 패스워드 해시 + 고유 Salt | [Hashing & MAC 3.3 패스워드 저장](hashing-mac.md#33-패스워드-저장) |
 | 비밀번호 없는 로그인 | FIDO2/WebAuthn(Web Authentication)·Passkey: 기기 개인키로 Challenge 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 
-인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정), 웹 취약점은 [Web & Application Security](../web-app-security/README.md) (작성 예정)에서 다룬다.
+인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정), 웹 취약점은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 
 ### 3.4 AI 시스템
 
