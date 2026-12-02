@@ -31,8 +31,10 @@ security-knowledge-base/
 │   ├── secure-development/          #   [하위영역] SSDLC·Secure Coding·SAST/DAST/SCA
 │   ├── security-operations/        #   [하위영역] 로깅·SIEM·탐지·IR 공통 개념(특화는 각 영역)
 │   ├── web-app-security/           #   [하위영역] 웹·애플리케이션 보안 (OWASP Top 10·API Top 10 대응표는 README)
-│   ├── (계획) governance-risk-compliance/ · asset-data-security/ · business-continuity/
-│   │         network-security/ · physical-security/   # 09~13, 폴더명·번호는 README 큰그림 때 확정 (ai/ROADMAP.md)
+│   ├── governance-risk-compliance/ #   [하위영역] 거버넌스·정책·통제 프레임워크·위험 관리 체계·법·개인정보·인적 보안·감사
+│   ├── asset-data-security/        #   [하위영역] 자산 목록·데이터 분류·수명주기·상태별 보호·매체 삭제
+│   ├── business-continuity/        #   [하위영역] BIA·외부 의존성·복구 전략·BC/DR 계획·시험·훈련
+│   ├── (계획) network-security/ · physical-security/   # 12~13, 폴더명·번호는 README 큰그림 때 확정 (ai/ROADMAP.md)
 │   └── references/                 #   [하위영역] NIST SP·FIPS·OWASP 공통 표준 정의집 (경량)
 ├── 5g-security/                    # [영역] 5G 보안
 │   ├── README.md
@@ -81,7 +83,8 @@ security-knowledge-base/
 ├── certifications/                 # [영역] 자격증 맵 (지식베이스 문서로의 색인, 시험 대비 자료 아님)
 │   ├── README.md                   #   자격증 맵 개요
 │   ├── cissp/                      #   README + domain-1~8 (도메인당 한 페이지)
-│   └── ccsp/                       #   (계획) README + 도메인 6개
+│   ├── ccsp/                       #   README + domain-1~6 (목표·문서 연결)
+│   └── isc2-ai-security/           #   README + domain-1~6 (파일럿판 기준, 목표·문서 연결)
 ├── about/                          # (계획) methodology.md · roadmap.md — 포트폴리오용 소개
 ├── subject/                        # 5G 원본 마스터 데이터 (편집용, 사이트 목차엔 미포함)
 ├── ai/                             # 작업 메모 (사이트 목차엔 미포함)
