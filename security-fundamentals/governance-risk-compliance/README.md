@@ -74,9 +74,9 @@ flowchart LR
 | 05 | [Legal, Regulatory & Investigations](legal-regulatory-investigations.md) | 사이버 범죄와 침해 신고, 지식재산·라이선스, 수출입 통제, 국경 간 데이터 이전, 계약·산업 표준 요구(PCI DSS(Payment Card Industry Data Security Standard) 등), 조사의 유형(조직 내부(행정) 조사, 형사 수사, 민사상 사실 조사, 규제기관 조사)과 요구 차이, 이와 구분되는 표준·인증 기준에 따른 적합성 평가·감사 | 핵심 |
 | 06 | [Privacy](privacy.md) | 개인정보 보호 원칙, 주요 법(GDPR(General Data Protection Regulation)·미국 캘리포니아주 법·중국 PIPL(Personal Information Protection Law of the People's Republic of China)·남아공 POPIA(Protection of Personal Information Act)·한국 개인정보 보호법(PIPA(Personal Information Protection Act))), 처리 주체의 역할, 영향 평가(PIA(Privacy Impact Assessment), GDPR이 명시적으로 쓰는 DPIA(Data Protection Impact Assessment), 한국 법의 개인정보 영향평가), Privacy by Design, NIST Privacy Framework | 확장 |
 | 07 | [Personnel & Third-Party Security](personnel-third-party-security.md) | 채용 심사, 고용 계약과 정책 동의, 입사·이동·퇴사 절차, 외주·컨설턴트·공급자 계약과 통제, 제3자 위험 관리(평가·모니터링·계약 조항) | 확장 |
-| 08 | Security Awareness & Training (작성 예정) | 인식·교육·훈련의 구분, 프로그램 설계(대상별 내용, 사회공학·피싱 훈련, Security Champion), 신기술 주제의 주기적 갱신, 효과 측정 | 확장 |
-| 09 | Compliance & Audit (작성 예정) | 통제 평가(*NIST SP 800-53A Rev. 5*), 내부·외부·제3자 감사, 외부 인증(*ISO/IEC 27001* 인증, ISMS-P 인증)과 보증 보고서(SOC(System and Organization Controls) 2)의 차이, 증거 관리, 지속적 모니터링과 보고, 발견사항의 시정 | 확장 |
-| 10 | Governance, Risk & Compliance in Practice (작성 예정) | Web·Cloud·5G·AI의 거버넌스·규제 적용, GRC 도구와 자동화의 역할과 한계, 성숙도 평가와 점검 방법 | 확장 |
+| 08 | [Security Awareness & Training](security-awareness-training.md) | 인식·교육·훈련의 구분, 프로그램 설계(대상별 내용, 사회공학·피싱 훈련, Security Champion), 신기술 주제의 주기적 갱신, 효과 측정 | 확장 |
+| 09 | [Compliance & Audit](compliance-audit.md) | 통제 평가(*NIST SP 800-53A Rev. 5*), 내부·외부·제3자 감사, 외부 인증(*ISO/IEC 27001* 인증, ISMS-P 인증)과 보증 보고서(SOC(System and Organization Controls) 2)의 차이, 증거 관리, 지속적 모니터링과 보고, 발견사항의 시정 | 확장 |
+| 10 | [Governance, Risk & Compliance in Practice](grc-in-practice.md) | Web·Cloud·5G·AI의 거버넌스·규제 적용, GRC 도구와 자동화의 역할과 한계, 성숙도 평가와 점검 방법 | 확장 |
 
 - **핵심 과정(01~05)**: 누가 결정하고, 무엇을 기준으로 삼고, 위험을 어떻게 다루며, 밖에서 무엇을 요구하는지를 다룬다.
 - **확장 과정(06~10)**: 개인정보, 사람과 외부 조직, 교육, 확인과 증명, 실제 적용으로 넓힌다.

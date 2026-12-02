@@ -15,7 +15,7 @@
 | 외주·컨설턴트 | 과도한 접근, 관리 밖 단말 | 계약상 보안 의무, 최소 권한, 접근 기간 제한 |
 | 공급자·서비스 사업자 | 공급자 침해가 우리 침해로 번짐, 서비스 중단 | 평가, 계약 조항, 지속 모니터링, 종료 절차 |
 
-- 계정 부여·회수와 권한 검토의 기술적 절차는 [Least Privilege 3.1 계정 수명주기 — 입사·이동·퇴사](../access-control/least-privilege.md#31-계정-수명주기--입사이동퇴사)와 [Enterprise Identity](../pki-identity/enterprise-identity.md), 소프트웨어 의존성·빌드·서명의 공급망 보안은 [Software Supply Chain Security](../secure-development/software-supply-chain.md), 인식 교육은 Security Awareness & Training (작성 예정)에서 다룬다.
+- 계정 부여·회수와 권한 검토의 기술적 절차는 [Least Privilege 3.1 계정 수명주기 — 입사·이동·퇴사](../access-control/least-privilege.md#31-계정-수명주기--입사이동퇴사)와 [Enterprise Identity](../pki-identity/enterprise-identity.md), 소프트웨어 의존성·빌드·서명의 공급망 보안은 [Software Supply Chain Security](../secure-development/software-supply-chain.md), 인식 교육은 [Security Awareness & Training](security-awareness-training.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -266,7 +266,7 @@ flowchart LR
 ## 관련 문서
 
 - 이전: [Privacy](privacy.md)
-- 다음: Security Awareness & Training (작성 예정)
+- 다음: [Security Awareness & Training](security-awareness-training.md)
 - 계정 수명주기와 권한 검토: [Least Privilege](../access-control/least-privilege.md)
 - 소프트웨어 공급망: [Software Supply Chain Security](../secure-development/software-supply-chain.md)
 - 로드맵: [Governance, Risk & Compliance](README.md)

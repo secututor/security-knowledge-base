@@ -95,6 +95,9 @@
     * [Legal, Regulatory & Investigations](security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md)
     * [Privacy](security-fundamentals/governance-risk-compliance/privacy.md)
     * [Personnel & Third-Party Security](security-fundamentals/governance-risk-compliance/personnel-third-party-security.md)
+    * [Security Awareness & Training](security-fundamentals/governance-risk-compliance/security-awareness-training.md)
+    * [Compliance & Audit](security-fundamentals/governance-risk-compliance/compliance-audit.md)
+    * [Governance, Risk & Compliance in Practice](security-fundamentals/governance-risk-compliance/grc-in-practice.md)
   * [References](security-fundamentals/references/README.md)
 
 ## 5G Security

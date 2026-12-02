@@ -122,7 +122,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 |-----------|------|------|
 | COBIT (ISACA) | 기업 정보·기술(I&T, Information and Technology) 전반의 거버넌스·관리 프레임워크. 보안 전용 아님. 버전마다 목표·구조·평가 방법이 달라 구분해서 본다 | IT 거버넌스와 감사 체계 안에 보안을 넣을 때 → [Security Governance Fundamentals 5.2 COBIT의 거버넌스·관리 목적 구조](security-governance-fundamentals.md#52-cobit의-거버넌스관리-목적-구조) |
 | *PCI DSS v4.0.1* (Payment Card Industry Data Security Standard) | 결제 계정 데이터를 저장·처리·전송하거나 그 환경의 보안에 영향을 주는 조직의 산업 보안 표준. 일반 관리체계 인증 표준이 아님 | 카드 결제 환경 |
-| AICPA SOC(System and Organization Controls) 2 | Trust Services Criteria를 기준으로 독립 회계사가 서비스 조직의 시스템·통제를 검증하는 보증 업무와 보고서. 인증(certification)이 아님. Type 1은 특정 시점의 설계·구현, Type 2는 일정 기간의 운영 효과까지 본다 | 고객에게 통제 수준을 보여줄 때 → Compliance & Audit (작성 예정) |
+| AICPA SOC(System and Organization Controls) 2 | Trust Services Criteria를 기준으로 독립 회계사가 서비스 조직의 시스템·통제를 검증하는 보증 업무와 보고서. 인증(certification)이 아님. Type 1은 특정 시점의 설계·구현, Type 2는 일정 기간의 운영 효과까지 본다 | 고객에게 통제 수준을 보여줄 때 → [Compliance & Audit](compliance-audit.md) |
 | CSA CCM(Cloud Controls Matrix) | 클라우드 통제 프레임워크와 다른 프레임워크 매핑. 구현 여부를 묻는 질문서는 CAIQ(Consensus Assessments Initiative Questionnaire) | 클라우드 사업자·고객 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
 | ISMS-P 인증 기준 | 국내 정보보호·개인정보보호 관리체계 인증 기준 | 국내 인증 대상 기업 |
 
@@ -229,7 +229,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 
 - 자동화된 통제는 설정과 시스템 동작을 직접 확인하고, 수동 통제는 수행 기록·면담·표본으로 확인하는 경우가 많다.
 - *NIST SP 800-53A*는 이 두 질문보다 넓게, 통제가 올바르게 구현되었는지·의도대로 운영되는지·원하는 결과를 내는지를 평가하도록 한다.
-- 평가 방법(검토·면담·시험)과 감사 절차는 Compliance & Audit (작성 예정)에서 다룬다.
+- 평가 방법(검토·면담·시험)과 감사 절차는 [Compliance & Audit](compliance-audit.md)에서 다룬다.
 
 ### 5.4 점검 증거
 
