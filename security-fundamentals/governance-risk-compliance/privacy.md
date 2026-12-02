@@ -14,7 +14,7 @@
 | 대표 위험 | 유출, 변조, 서비스 중단 | 과도한 수집, 목적 외 이용, 추적·프로파일링, 투명성 부족, 본인 권리 무시 |
 
 - 두 영역은 겹치지만 같지 않다. 보안이 완벽해도 필요 이상으로 모으거나 알리지 않은 목적으로 쓰면 개인정보 보호 문제다. 반대로 개인정보 보호는 보안 통제(접근 통제·암호화·로그)가 없으면 지킬 수 없다.
-- 이 문서는 원칙, 주요 법의 구조, 처리 주체의 역할, 영향 평가, Privacy by Design, NIST Privacy Framework를 다룬다. 법·규제 전반과 조사는 [Legal, Regulatory & Investigations](legal-regulatory-investigations.md), 데이터 분류와 수명주기 관리는 Asset & Data Security (작성 예정)에서 다룬다.
+- 이 문서는 원칙, 주요 법의 구조, 처리 주체의 역할, 영향 평가, Privacy by Design, NIST Privacy Framework를 다룬다. 법·규제 전반과 조사는 [Legal, Regulatory & Investigations](legal-regulatory-investigations.md), 데이터 분류와 수명주기 관리는 [Asset & Data Security](../asset-data-security/README.md)에서 다룬다.
 - 법률은 국가와 개정 시점에 따라 다르다. 이 문서는 구조 설명이며 법률 자문을 대신하지 않는다.
 
 ## 2. 배경 / 원리 (Why & How)

@@ -160,8 +160,8 @@ flowchart LR
 ## 4. 범위 경계
 
 - **개별 위험의 식별·평가·점수·처리와 위험 등록부** → [Risk Assessment](../threat-modeling/risk-assessment.md), [Risk Scoring](../threat-modeling/risk-scoring.md), [Risk Treatment](../threat-modeling/risk-treatment.md)
-- **업무 영향 분석(BIA), 업무 연속성 계획, 재해 복구** → Business Continuity (작성 예정)
-- **자산·데이터 분류, 데이터 수명주기와 역할** → Asset & Data Security (작성 예정)
+- **업무 영향 분석(BIA), 업무 연속성 계획, 재해 복구** → [Business Continuity](../business-continuity/README.md)
+- **자산·데이터 분류, 데이터 수명주기와 역할** → [Asset & Data Security](../asset-data-security/README.md)
 - **사고 대응 절차와 디지털 포렌식** → [Incident Response](../security-operations/incident-response.md)
 - **소프트웨어 공급망(의존성·SBOM·서명)** → [Software Supply Chain Security](../secure-development/software-supply-chain.md)
 - **보안 요구사항 도출과 ASVS** → [Security Requirements](../secure-development/security-requirements.md)

@@ -139,7 +139,7 @@ flowchart LR
 | 허용 사용 (Acceptable Use) | 업무 자원·인터넷·메일·생성형 AI 도구의 허용 범위 | Security Awareness & Training (작성 예정) |
 | 접근 통제 | 계정 발급·회수, 최소 권한, 권한 검토 | [Access Control](../access-control/README.md) |
 | 암호·키 관리 | 승인된 알고리즘, 키 수명주기 | [Key Management](../cryptography/key-management.md) |
-| 데이터 분류·처리 | 등급 기준, 등급별 처리 요구 | Asset & Data Security (작성 예정) |
+| 데이터 분류·처리 | 등급 기준, 등급별 처리 요구 | [Asset & Data Security](../asset-data-security/README.md) |
 | 사고 대응 | 신고 경로, 대응 조직, 보고 의무 | [Incident Response](../security-operations/incident-response.md) |
 | 안전한 개발 | 개발 주기 보안 활동, 출시 기준 | [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
 | 취약점·패치 | 처리 기한, 예외 | [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md) |

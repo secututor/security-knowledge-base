@@ -112,13 +112,13 @@ MAC의 이론적 기반은 두 고전 모델이다. 둘은 방향이 정반대�
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
 flowchart LR
     TS["1급 비밀<br>문서"] -->|읽기 금지| S["2급 비밀 등급<br>사용자"]
-    U["대외비<br>문서"] -->|읽기 허용| S
+    U["3급 비밀<br>문서"] -->|읽기 허용| S
     S -->|쓰기 허용| TS
     S -->|쓰기 금지| U
 ```
 
-텍스트 설명: Bell-LaPadula에서 2급 비밀 등급 사용자는 자기보다 높은 1급 비밀 문서를 읽을 수 없고, 낮은 대외비 문서는 읽을 수 있다.
-반대로 쓰기는 자기 등급 이상으로만 가능하다. 2급 비밀 내용을 대외비 문서에 옮겨 적는 것(유출 경로)을 막기 위해서다.
+텍스트 설명: Bell-LaPadula에서 2급 비밀 등급 사용자는 자기보다 높은 1급 비밀 문서를 읽을 수 없고, 낮은 3급 비밀 문서는 읽을 수 있다.
+반대로 쓰기는 자기 등급 이상으로만 가능하다. 2급 비밀 내용을 3급 비밀 문서에 옮겨 적는 것(유출 경로)을 막기 위해서다.
 
 - 같은 등급 안에서도 업무가 다르면 접근을 막기 위해 **범주(Category, Compartment)** 를 함께 쓴다. "2급 비밀·작전"인 사용자는 "2급 비밀·인사" 문서를 읽을 수 없다.
 - 실무 MAC는 이 모델을 그대로 쓰기보다 변형해 쓴다. SELinux의 MLS(Multi-Level Security) 정책이 Bell-LaPadula 계열이고, Windows MIC의 No Write Up은 Biba 계열이다.

@@ -23,6 +23,8 @@
 | 07 | **[Security Operations](security-operations/README.md)** | 로깅·SIEM·탐지·IR **공통 개념** (도메인 특화는 각 영역) |
 | 08 | **[Web & Application Security](web-app-security/README.md)** | HTTP·Web·API 보안, OWASP |
 | 09 | **[Governance, Risk & Compliance](governance-risk-compliance/README.md)** | 거버넌스·정책·통제 프레임워크, 위험 관리 체계, 법·규제·개인정보, 인적·제3자 보안, 인식 교육, 감사·인증 |
+| 10 | **[Asset & Data Security](asset-data-security/README.md)** | 자산 목록·소유권, 데이터 분류, 데이터 수명주기, 상태별 보호 통제, 매체 관리·삭제 |
+| 11 | **[Business Continuity](business-continuity/README.md)** | 업무 영향 분석, 복구 전략·복구 사이트, 업무 연속성·재해 복구 계획, 시험·훈련 |
 | — | **[References](references/README.md)** | NIST SP·FIPS·OWASP 등 공통 표준 정의집 (경량) |
 
 > **인증 vs 인가 vs PKI vs 접근통제 구분**: Authentication(누구인가) / Authorization(무엇을 할 수 있나) /
@@ -56,6 +58,8 @@
 7. Security Operations
 8. Web & Application Security
 9. Governance, Risk & Compliance
+10. Asset & Data Security
+11. Business Continuity
 
 ## 문서 목록
 
