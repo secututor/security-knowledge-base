@@ -1,0 +1,231 @@
+# CCSP Exam Outline 목표 목록 (certifications/ccsp/ 도메인 페이지 생성·누락 점검용)
+# 원천: ISC2 CCSP Certification Exam Outline(2026-08-01 시행, 공식 영문 PDF). 목표 번호(N.M)는 공식, 세부 번호(N.M.K)는 글머리표 순서에 붙인 편의 번호. 2단 배치 글머리표는 페이지 이미지로 왼쪽 열→오른쪽 열 순서를 확인. 원문 표기(HIPPA 등)는 그대로 둠.
+# 형식: D{n}<TAB>도메인 명칭<TAB>출제 비중(%)  /  목표·세부 목표 번호<TAB>영문 명칭
+D1	Cloud Concepts, Architecture and Design	17
+1.1	Understand cloud computing concepts
+1.1.1	Cloud computing definitions
+1.1.2	Cloud computing roles and responsibilities (e.g., cloud service customer, Cloud Service Provider (CSP), cloud service partner, cloud service broker, regulator)
+1.1.3	Essential cloud computing characteristics (e.g., on-demand self-service, broad network access, multi-tenancy, rapid elasticity and scalability, resource pooling, measured service)
+1.1.4	Building block technologies (e.g., virtualization, storage, networking, databases, orchestration)
+1.2	Describe cloud reference architecture
+1.2.1	Cloud computing activities
+1.2.2	Cloud service capabilities (e.g., application capability types, platform capability types, infrastructure capability types)
+1.2.3	Cloud service categories (e.g., Software as a Service (SaaS), Infrastructure as a Service (IaaS), Platform as a Service (PaaS))
+1.2.4	Cloud deployment models (e.g., public, private, hybrid, community, multi-cloud)
+1.2.5	Cloud shared considerations (e.g., interoperability, portability, reversibility, availability, security, privacy, resiliency, performance, governance, maintenance and versioning, service levels and service-level agreements (SLA), auditability, regulatory, outsourcing)
+1.2.6	Impact of related technologies (e.g., data science, machine learning, artificial intelligence (AI), blockchain, Internet of Things (IoT), containers, quantum computing, edge computing, confidential computing)
+1.3	Understand security concepts relevant to cloud computing
+1.3.1	Cryptography and key management
+1.3.2	Identity and access control (e.g., user access, privilege access, service access)
+1.3.3	Data and media sanitization (e.g., overwriting, cryptographic erase)
+1.3.4	Network security (e.g., network security groups, traffic inspection, geofencing)
+1.3.5	Virtualization security (e.g., hypervisor security, container security, ephemeral computing, serverless technology, isolation)
+1.3.6	Common cloud threats
+1.3.7	Security hygiene (e.g., patching, baselining, immutable architecture, hardening)
+1.4	Understand design principles of secure cloud computing
+1.4.1	Cloud secure data lifecycle
+1.4.2	Cloud-based Business Continuity (BC) and Disaster Recovery (DR) planning
+1.4.3	Business Impact Analysis (BIA) (e.g., Cost-Benefit Analysis (CBA), Return On Investment (ROI))
+1.4.4	Functional security requirements (e.g., portability, interoperability, vendor lock-in)
+1.4.5	Security considerations and responsibilities for different cloud categories (e.g., Software as a Service (SaaS), Infrastructure as a Service (IaaS), Platform as a Service (PaaS))
+1.4.6	Cloud design patterns (e.g., SANS security principles, Well-Architected Framework, Cloud Security Alliance (CSA) Enterprise Architecture, secure by design)
+1.4.7	DevOps security
+1.5	Evaluate Cloud Service Providers (CSP)
+1.5.1	Verification against criteria
+1.5.2	System/subsystem product certifications (e.g., Common Criteria (CC), Federal Information Processing Standard (FIPS) 140-2)
+1.6	Comprehend Artificial Intelligence (AI)/Machine Learning (ML)
+1.6.1	Cloud threat detection and analysis
+1.6.2	Data source validation and verification
+1.6.3	Security Orchestration, Automation And Response (SOAR)
+1.6.4	Ethical concerns
+1.6.5	Regulatory requirements
+D2	Cloud Data Security	20
+2.1	Describe cloud data concepts
+2.1.1	Cloud data lifecycle phases
+2.1.2	Data dispersion
+2.1.3	Data flows
+2.2	Design and implement cloud data storage architectures
+2.2.1	Storage types (e.g., long-term, ephemeral, raw storage, object storage, volume storage)
+2.2.2	Threats to storage types
+2.3	Design and apply data security technologies and strategies
+2.3.1	Encryption and key management
+2.3.2	Hashing (e.g., data integrity, non-repudiation)
+2.3.3	Data obfuscation (e.g., masking, anonymization)
+2.3.4	Tokenization
+2.3.5	Data Loss Prevention (DLP)
+2.3.6	Keys, secrets and certificates management
+2.4	Implement data discovery
+2.4.1	Structured data
+2.4.2	Unstructured data
+2.4.3	Semi-structured data
+2.4.4	Data location
+2.5	Plan and implement data classification
+2.5.1	Data classification policies
+2.5.2	Data mapping
+2.5.3	Data labeling and tagging
+2.6	Design and implement Information Rights Management (IRM)
+2.6.1	Objectives (e.g., data rights, provisioning, access models)
+2.6.2	Appropriate tools (e.g., issuing and revocation of certificates)
+2.7	Plan and implement data retention, deletion and archiving policies
+2.7.1	Data retention policies
+2.7.2	Data deletion procedures and mechanisms
+2.7.3	Data archiving procedures and mechanisms
+2.7.4	Legal hold (e.g., authorized access, deletion prevention)
+2.8	Design and implement auditability, traceability and accountability of data events
+2.8.1	Definition of event sources and requirement of event attributes (e.g., identity, Internet Protocol (IP) address, geolocation)
+2.8.2	Logging, storage and analysis of data events
+2.8.3	Chain of custody and non-repudiation
+2.9	Comprehend data protection of Artificial Intelligence (AI) and Machine Learning (ML) data
+2.9.1	Data set and model privacy
+2.9.2	Data set and model security (e.g., validation, verification)
+D3	Cloud Platform and Infrastructure Security	17
+3.1	Comprehend cloud infrastructure components
+3.1.1	Physical environment
+3.1.2	Network and communications
+3.1.3	Compute
+3.1.4	Virtualization
+3.1.5	Storage
+3.1.6	Management plane
+3.2	Design a secure data center
+3.2.1	Logical design (e.g., tenant partitioning, access control)
+3.2.2	Physical design (e.g., location, buy or build)
+3.2.3	Environmental design (e.g., Heating, Ventilation, and Air Conditioning (HVAC), multi-vendor pathway connectivity)
+3.2.4	Design resilience (e.g., power, Heating, Ventilation, and Air Conditioning (HVAC), connectivity)
+3.3	Analyze risks associated with cloud infrastructure and platforms
+3.3.1	Risk assessment (e.g., identification, analysis)
+3.3.2	Cloud vulnerabilities, threats and attacks
+3.3.3	Risk treatment strategies
+3.4	Plan and implementation of security controls
+3.4.1	Physical and environmental protection (e.g., on-premises)
+3.4.2	System, storage and communication protection
+3.4.3	Identification, authentication and authorization in cloud environments
+3.4.4	Audit mechanisms (e.g., log collection, correlation, packet capture)
+3.5	Plan Business Continuity (BC) and Disaster Recovery (DR)
+3.5.1	Business Continuity (BC) / Disaster Recovery (DR) strategy
+3.5.2	Business requirements (e.g., Recovery Time Objective (RTO), Recovery Point Objective (RPO), recovery service level)
+3.5.3	Creation, implementation and testing of plan
+D4	Cloud Application Security	16
+4.1	Advocate training and awareness for application security
+4.1.1	Cloud development basics
+4.1.2	Common pitfalls
+4.1.3	Common cloud vulnerabilities (e.g., Open Web Application Security Project (OWASP) Top-10, Application Security Verification Standard (ASVS), Top 10 Application Programming Interface (API), Top 10 for Large Language Model Applications, SANS Top-25)
+4.2	Describe the Secure Software Development Life Cycle (SDLC) process
+4.2.1	Business requirements
+4.2.2	Phases and methodologies (e.g., design, code, test, maintain, waterfall vs. agile)
+4.3	Apply the Secure Software Development Life Cycle (SDLC)
+4.3.1	Cloud-specific risks (e.g., shared technology issues, Cloud Service Provider (CSP) insider threats, lack of visibility and control, legal and jurisdiction issues)
+4.3.2	Threat modeling (e.g., Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege (STRIDE), Disaster, Reproducibility, Exploitability, Affected Users, and Discoverability (DREAD), Architecture, Threats, Attack Surfaces, and Mitigations (ATASM), Process for Attack Simulation and Threat Analysis (PASTA))
+4.3.3	Avoid common vulnerabilities during development
+4.3.4	Secure coding (e.g., Open Web Application Security Project (OWASP) Application Security Verification Standard (ASVS), Software Assurance Forum for Excellence in Code (SAFECode))
+4.3.5	Software Configuration Management (CM) and versioning
+4.4	Apply cloud software assurance and validation
+4.4.1	Functional and non-functional testing (e.g., Continuous Integration And Continuous Delivery (CI/CD) processes)
+4.4.2	Security testing methodologies (e.g., blackbox, whitebox, Software Composition Analysis (SCA), Interactive Application Security Testing (IAST), Static Application Security Testing (SAST), Dynamic Application Security Testing (DAST))
+4.4.3	Quality Assurance (QA)
+4.4.4	Abuse case testing
+4.5	Use verified secure software
+4.5.1	Securing Application Programming Interfaces (API)
+4.5.2	Supply-chain management (e.g., vendor assessment, integrity, authenticity, licensing)
+4.5.3	Third-party software management
+4.5.4	Validated open-source software
+4.6	Comprehend and apply the specifics of cloud application architecture
+4.6.1	Supplemental security components (e.g., Web Application Firewall (WAF), Database Activity Monitoring (DAM), Extensible Markup Language (XML) firewalls, Application Programming Interface (API) gateway, load balancer)
+4.6.2	Cryptography
+4.6.3	Sandboxing
+4.6.4	Application virtualization and orchestration (e.g., microservices, containers, docker, Kubernetes)
+4.7	Design appropriate Identity and Access Management (IAM) solutions
+4.7.1	Federated identity
+4.7.2	Identity Providers (IdP)
+4.7.3	Single Sign-On (SSO)
+4.7.4	Multi-Factor Authentication (MFA)
+4.7.5	Cloud Access Security Broker (CASB)
+4.7.6	Secrets, key, and certificate management
+D5	Cloud Security Operations	17
+5.1	Build and implement physical and logical infrastructure for cloud environment
+5.1.1	Hardware specific security configuration requirements (e.g., Hardware Security Module (HSM) and Trusted Platform Module (TPM))
+5.1.2	Secure by default
+5.1.3	Installation and configuration of management plane tools
+5.1.4	Virtual hardware specific security configuration requirements (e.g., network, storage, memory, Central Processing Unit (CPU), Hypervisor type 1 and 2)
+5.1.5	Installation of guest Operating System (OS) virtualization toolsets
+5.2	Operate and maintain physical and logical infrastructure for cloud environment
+5.2.1	Access controls for local and remote access (e.g., Remote Desktop Protocol (RDP), secure terminal access, Secure Shell (SSH), console-based access mechanisms, jumpboxes, virtual client, Single Sign-On (SSO))
+5.2.2	Secure network configuration (e.g., Virtual Local Area Networks (VLAN), Transport Layer Security (TLS), Dynamic Host Configuration Protocol (DHCP), Domain Name System Security Extensions (DNSSEC), Virtual Private Network (VPN))
+5.2.3	Network security controls (e.g., firewalls, Intrusion Detection Systems (IDS), Intrusion Prevention Systems (IPS), honeypots, vulnerability assessments, network security groups, bastion host, segmentation)
+5.2.4	Operating System (OS) hardening through the application of baselines, monitoring and remediation (e.g., Windows, Linux, VMware)
+5.2.5	Patch management
+5.2.6	Availability of clustered hosts (e.g., distributed resource scheduling, dynamic optimization, storage clusters, maintenance mode, High Availability (HA))
+5.2.7	Availability of guest Operating System (OS)
+5.2.8	Performance and capacity monitoring (e.g., network, compute, storage, response time)
+5.2.9	Hardware monitoring (e.g., disk, Central Processing Unit (CPU), fan speed, temperature)
+5.2.10	Configuration of host and guest Operating System (OS) backup and restore functions
+5.2.11	Management plane (e.g., scheduling, orchestration, maintenance)
+5.3	Implement operational controls and standards (e.g., National Institute Of Standards And Technology (NIST), International Organization For Standardization (ISO), Health Insurance Portability and Accountability Act (HIPPA), Control Objectives For Information And Related Technology (COBIT), Center For Internet Security (CIS) Controls, Comittee Of Sponsoring Organizations (COSO), Information Technology Infrastructure Library (ITIL) International Organization For Standardization/International Electrotechnical Commission (ISO/IEC) 20000-1)
+5.3.1	Change management
+5.3.2	Continuity management
+5.3.3	Information security management
+5.3.4	Continual service improvement management
+5.3.5	Incident management
+5.3.6	Problem management
+5.3.7	Release management
+5.3.8	Deployment management
+5.3.9	Configuration Management (CM)
+5.3.10	Service-level management
+5.3.11	Availability management
+5.3.12	Capacity management
+5.4	Support digital forensics
+5.4.1	Forensic data collection methodologies
+5.4.2	Evidence management
+5.4.3	Collecting, acquiring, and preserving digital evidence
+5.5	Manage communication with relevant parties
+5.5.1	Vendors
+5.5.2	Customers
+5.5.3	Partners
+5.5.4	Regulators
+5.5.5	Other stakeholders
+5.6	Manage security operations
+5.6.1	Security Operations Center (SOC)
+5.6.2	Intelligent monitoring of security controls (e.g., firewalls, Intrusion Detection Systems (IDS), Intrusion Prevention Systems (IPS), honeypots, network security groups, Artificial Intelligence (AI))
+5.6.3	Log capture and analysis (e.g., Security Information and Event Management (SIEM), log management, threat intelligence)
+5.6.4	Incident Response (IR)
+5.6.5	Vulnerability assessments
+5.6.6	Penetration testing
+D6	Legal, Risk and Compliance	13
+6.1	Articulate legal requirements and unique risks within the cloud environment
+6.1.1	Conflicting international legislation
+6.1.2	Evaluation of legal risks specific to cloud computing
+6.1.3	Legal and regulatory frameworks and guidelines
+6.1.4	eDiscovery (e.g., International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27050, Cloud Security Alliance (CSA) Guidance)
+6.1.5	Forensics requirements (e.g., Cloud Security Alliance (CSA), International Organization For Standardization/International Electrotechnical Commission (ISO/IEC) 27037:2012/27041:2015/ 27042:2015/ 27043:2015)
+6.2	Understand privacy requirements
+6.2.1	Difference between contractual and regulated private data (e.g., Protected Health Information (PHI), Personally Identifiable Information (PII))
+6.2.2	Country-specific legislation related to private data (e.g., Family Educational Rights And Privacy Act (FERPA), The Personal Information Protection And Electronic Documents Act (PIPEDA), General Data Protection Regulation (GDPR), Health Insurance Portability and Accountability Act (HIPPA), Digital Personal Data Protection Act)
+6.2.3	Jurisdictional differences in data privacy
+6.2.4	Standard privacy requirements (e.g., International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27018, Generally Accepted Privacy Principles (GAPP), General Data Protection Regulation (GDPR))
+6.2.5	Privacy Impact Assessments (PIA)
+6.3	Understand audit processes, methodologies, and required adaptations for a cloud environment
+6.3.1	Internal and external audit controls
+6.3.2	Impact of audit requirements
+6.3.3	Identify assurance challenges of virtualization and cloud
+6.3.4	Types of audit reports (e.g., Statement on Standards for Attestation Engagements (SSAE), Service Organization Control (SOC), International Standard on Assurance Engagements (ISAE))
+6.3.5	Restrictions of audit scope statements (e.g., Statement on Standards for Attestation Engagements (SSAE), International Standard on Assurance Engagements (ISAE))
+6.3.6	Gap analysis (e.g., control analysis, baselines risk and control self-assessment)
+6.3.7	Audit planning
+6.3.8	Internal Information Security Management System (ISMS)
+6.3.9	Internal information security controls system
+6.3.10	Policies (e.g., organizational, functional, cloud computing)
+6.3.11	Identification and involvement of relevant stakeholders
+6.3.12	Specialized compliance requirements for highly-regulated industries (e.g., North American Electric Reliability Corporation Critical Infrastructure Protection (NERC CIP), Health Insurance Portability and Accountability Act (HIPAA), Health Information Technology for Economic and Clinical Health (HITECH) Act, Payment Card Industry (PCI))
+6.3.13	Impact of distributed Information Technology (IT) model (e.g., diverse geographical locations and crossing over legal jurisdictions)
+6.4	Understand implications of cloud to enterprise risk management
+6.4.1	Assess providers risk management programs (e.g., controls, methodologies, policies, risk profile, risk appetite)
+6.4.2	Difference between data roles (e.g., owner, controller, custodian, processor, stewards)
+6.4.3	Regulatory transparency requirements (e.g., breach notification, Sarbanes-Oxley (SOX), General Data Protection Regulation (GDPR))
+6.4.4	Risk treatment (e.g., avoid, mitigate, transfer, share, accept)
+6.4.5	Different risk frameworks
+6.4.6	Metrics for risk management
+6.4.7	Assessment of risk environment (e.g., service, vendor, infrastructure, business)
+6.5	Understand outsourcing and cloud contract design
+6.5.1	Business requirements (e.g., Service-Level Agreement (SLA), Master Service Agreement (MSA), Statement Of Work (SOW))
+6.5.2	Vendor management (e.g., vendor assessments, vendor lock-in risks, vendor viability, escrow)
+6.5.3	Contract management (e.g., right to audit, metrics, definitions, termination, litigation, assurance, compliance, access to cloud/data, cyber risk insurance, data ownership, security requirements)
+6.5.4	Supply-chain management (e.g., International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 27036)

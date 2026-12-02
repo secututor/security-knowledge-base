@@ -9,7 +9,7 @@
 
 ## 0. 진행 원칙
 
-- 영역 순서: **Security Fundamentals 먼저** (다른 영역이 교차 참조하는 공통 원본). 이후 순서는 `ai/ROADMAP.md` 5절(CISSP 범위 확장 → 5G 대표 문서 → 공개 → CCSP·Cloud → AI).
+- 영역 순서: **Security Fundamentals 먼저** (다른 영역이 교차 참조하는 공통 원본). 이후 순서는 `ai/ROADMAP.md` 5절(CISSP 범위 확장 → 공개 → CCSP·Cloud → AI Security → 5G).
 - 하위영역마다: README 큰그림 → 외부 검증 반영 → 01부터 순서대로 1건씩 작성 → 문서마다 외부 검증 반영.
 - 커밋·푸시는 사용자 지시 시에만. 관례상 하위영역 단위로 `docs(...)` 커밋 + `ai:` 진행 기록 커밋을 나눈다.
 - 하위영역 README의 "2. 문서 목록" 표가 범위의 기준이다. 문서를 쓰다 범위가 바뀌면 README 표도 함께 고친다.
@@ -26,7 +26,9 @@
 | 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ✅ | 9/9 |
 | 08 | Web & Application Security | ✅ | 9/9 |
-| 09 | **Governance, Risk & Compliance** ← 현재 | ✅ | 10/10 |
+| 09 | Governance, Risk & Compliance | ✅ | 10/10 |
+| 10 | Asset & Data Security | ✅ | 7/7 |
+| 11 | Business Continuity | ✅ | 6/6 |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -138,6 +140,44 @@
 - 03: COBIT 7 발표는 검토자 제시(두 번, ISACA 보도자료 근거). 영역 명칭이 2019판과 같은지 미확인 → 03에서도 2019 구조를 7에 적용하지 않는다. 06: *ISO/IEC 27701* 현행판 성격(독립 PIMS 표준 여부) 확인.
 - 근거는 1차 자료(NIST·ISO 공개 요약·법령 원문)와 공식 Outline. 개인 공부 자료(강의·교재)는 범위 확인에만 쓴다.
 
+### 10 Asset & Data Security (`asset-data-security/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `asset-data-fundamentals.md` | 정보와 관련 자산 범위, 자산 목록·관리, 데이터 발견, 소유권·데이터 역할(거버넌스·개인정보 법 두 체계), 자산 수명주기·EOL·EOS | 핵심 | ✅ |
+| 02 | `data-classification.md` | Data Classification & Handling: 분류 목적·기준(FIPS 199), 분류 체계 예, 등급 수, 표시, 자산 분류, 등급별 처리, 집적·재분류 | 핵심 | ✅ |
+| 03 | `data-lifecycle-states.md` | Data Lifecycle & States: 수명주기 단계, 수집 최소화, 위치, 흐름·계보, 무결성, 저장·전송·사용 중 상태별 통제, Scoping·Tailoring | 핵심 | ✅ |
+| 04 | `data-protection-technologies.md` | DLP·DRM·CASB·마스킹·토큰화(가명·익명 구분)·발견·추적 도구, 성격 구분과 배치 | 핵심 | ✅ |
+| 05 | `data-retention-disposal.md` | 보존 기간·삭제 일정, 법적 보존 충돌 처리, 백업·복제본·스냅숏, 공급자 삭제 증적 | 핵심 | ✅ |
+| 06 | `media-sanitization.md` | 데이터 잔존, 삭제·포맷과의 차이, Clear·Purge·Destroy(방법), 암호 삭제 조건, HDD·SSD·모바일·클라우드, Verification·Validation, 매체 관리 | 핵심 | ✅ |
+| 07 | `asset-data-in-practice.md` | Web·Cloud·5G·AI 데이터 분류·보호 적용, 도구 한계, 점검 | 확장 | ✅ |
+
+문서별 메모:
+- 범위는 CISSP D2 전체(2.1~2.6), D7 7.5(매체 관리·보호), D5 5.1.1(분류 기반 접근) 보강. 개인정보 법·원칙은 GRC 06 Privacy 링크, 법적 보존은 GRC 05 링크, 암호·키는 Cryptography 링크.
+- 03의 데이터 위치는 GRC 05 3.4 국경 간 이전과 겹친다 → 03은 저장 위치 선택·기록, 법적 요구는 링크.
+- 06: *NIST SP 800-88 Rev. 2* 기준(Clear·Purge·Destroy는 '방법', 기법 세부는 IEEE 2883 참조, Verification·Validation 구분). Rev. 1 기법 표를 옮기지 않는다.
+- 02: *NIST IR 8496*은 개발 중단된 Initial Public Draft로만 기재. *NIST SP 800-60*은 Rev. 1 정식·Rev. 2 초안 구분.
+- 03의 데이터 위치는 법적 요구를 GRC 05 3.4로 링크.
+
+### 11 Business Continuity (`business-continuity/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `business-continuity-fundamentals.md` | BC·DR·IR·위기 관리 관계, BCM 프로그램(정책·범위·경영진·역할), 계획 체계·유형, 수명주기, 법·규제·계약 요구의 위치 | 핵심 | ✅ |
+| 02 | `business-impact-analysis.md` | BIA 절차, 중요 업무·자원, 영향 기준, MTD/MTPD·RTO·RPO 도출, 우선순위, 외부 의존성·집중 위험, 위험 평가와의 차이 | 핵심 | ✅ |
+| 03 | `recovery-strategies.md` | 백업 저장 전략, 복구 사이트(Cold·Warm·Hot·Mobile)·상호 지원·자원 용량 협약, 다중 처리 사이트, HA·QoS·내결함성 선택, 인력·시설·공급자 대체, 비용 균형 | 핵심 | ✅ |
+| 04 | `bc-dr-plans.md` | BC & DR Plans: 계획 구성, 발동·선언, 조직·인원·대체자, 소통, 피해 평가, 복구·복원·Failback, 교육·인식, 교훈·유지 관리 | 핵심 | ✅ |
+| 05 | `bc-dr-testing-exercises.md` | BC & DR Testing & Exercises: 시험·훈련·연습 구분, 시험 유형 6종과 위험·비용, 시험 계획·안전장치, 결과·이해관계자·규제 기관 소통, 개선 | 핵심 | ✅ |
+| 06 | `business-continuity-in-practice.md` | Web·Cloud·5G·AI 적용, 클라우드 사업자 장애·공동 책임, 점검 | 확장 | ✅ |
+
+문서별 메모:
+- 범위는 CISSP D1 1.7(1.7.1 BIA, 1.7.2 외부 의존성), D7 7.10~7.13. CCSP D3 3.5와도 연결. 7.15.3 비상 관리·인명 안전은 13 Physical Security.
+- Resilience & Recovery(SA 07)와 중복 서술하지 않는다: 용어 정의·설계 패턴·백업 격리·재구축 순서·기술 시험은 링크. README "겹치기 쉬운 주제의 분리" 표를 따른다.
+- 용어: NIST SP 800-34는 MTD(업무 프로세스), ISO 계열은 MTPD(제품·서비스 제공 활동). 유사하나 동일하다고 단정하지 않는다.
+- 05: 시험 방법은 문서 검토 / 토론형(Tabletop·Walk-through) / Simulation / 실제 전환(Parallel·Full Interruption)으로 묶고, 자료마다 분류 수준이 다름을 밝힌다(여섯 개를 같은 수준의 독립 유형으로 나열하지 않음). Failback은 실무 용어.
+- 01·04: 인명 안전은 BC의 최우선 전제. 비상 대응→업무 재개 연계는 BC, 구체적 대피·시설 비상 절차는 13 Physical.
+- 업종별 BCP 규제(금융·통신 등)는 국가·적용 주체를 밝힐 때만 쓰고, 법률 자문처럼 쓰지 않는다.
+
 ### References — 하위영역 작성 시 파일명 확정
 
 | 하위영역 | 다룰 범위 | 주요 기준 |
@@ -156,7 +196,7 @@
 - 상태: 위협 문서 3/100 완성, 97개 스텁(제목+개요 한 줄+참조 코드). Fundamentals 1건(5G Key Hierarchy).
 - 원천: `subject/subject-list.md` (참조 코드), `subject/5G_Security.md`. 템플릿: 10항목 위협 템플릿.
 - 완성 샘플: `01-01-SUPI_Exposure.md`, `01-05-False_Base_Station.md`, `02-01-5G-AKA_Attack_Surface.md`.
-- 순서: 미정 (Security Fundamentals 완료 후 사용자와 결정).
+- 순서: 로드맵 5단계(마지막). 대표 문서 → 나머지 스텁 순.
 
 ## 3. Cloud Security (`cloud-security/`) — ⬜
 
