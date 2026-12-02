@@ -26,7 +26,7 @@
 | 06 | Secure Development | ✅ | 9/9 |
 | 07 | Security Operations | ✅ | 9/9 |
 | 08 | Web & Application Security | ✅ | 9/9 |
-| 09 | **Governance, Risk & Compliance** ← 현재 | 🟡 | 7/10 |
+| 09 | **Governance, Risk & Compliance** ← 현재 | ✅ | 10/10 |
 | — | References (경량 정의집) | ⬜ | — |
 
 ### 05 Security Architecture (`security-architecture/`)
@@ -126,9 +126,9 @@
 | 05 | `legal-regulatory-investigations.md` | 사이버 범죄·침해 신고, 지식재산, 수출입 통제, 국경 간 이전, 계약·산업 표준, 조사 유형 | 핵심 | ✅ |
 | 06 | `privacy.md` | 개인정보 원칙, 주요 법, 처리 주체 역할, PIA·DPIA, Privacy by Design, Privacy Framework | 확장 | ✅ |
 | 07 | `personnel-third-party-security.md` | 채용 심사·계약·입사·이동·퇴사, 외주·공급자 통제, 제3자 위험 관리 | 확장 | ✅ |
-| 08 | `security-awareness-training.md` | 인식·교육·훈련 구분, 프로그램 설계, 피싱 훈련, 주기적 갱신, 효과 측정 | 확장 | ⬜ |
-| 09 | `compliance-audit.md` | 통제 평가(SP 800-53A), 내부·외부·제3자 감사, ISO 27001 인증·SOC 2·ISMS-P, 증거·지속적 모니터링·시정 | 확장 | ⬜ |
-| 10 | `grc-in-practice.md` | Web·Cloud·5G·AI 거버넌스·규제 적용, GRC 도구·자동화, 성숙도·점검 | 확장 | ⬜ |
+| 08 | `security-awareness-training.md` | 인식·교육·훈련 구분, 프로그램 설계, 피싱 훈련, 주기적 갱신, 효과 측정 | 확장 | ✅ |
+| 09 | `compliance-audit.md` | 통제 평가(SP 800-53A), 내부·외부·제3자 감사, ISO 27001 인증·SOC 2·ISMS-P, 증거·지속적 모니터링·시정 | 확장 | ✅ |
+| 10 | `grc-in-practice.md` | Web·Cloud·5G·AI 거버넌스·규제 적용, GRC 도구·자동화, 성숙도·점검 | 확장 | ✅ |
 
 문서별 메모:
 - 범위는 CISSP D1(1.3·1.4·1.5·1.6·1.8·1.9 체계 부분·1.12)과 D6.5. 1.1 윤리 강령은 D1 페이지 직접 설명, 1.7 BC는 11 Business Continuity, 1.10은 Threat Modeling, 1.11은 07(제3자)+Software Supply Chain.
