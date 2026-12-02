@@ -18,7 +18,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 6.1 Design and validate assessment, test, and audit strategies
 
-관련 문서: [Security Testing](../../security-fundamentals/secure-development/security-testing.md), 이 페이지에서 직접 설명 (작성 예정)
+관련 문서: [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [Compliance & Audit 3.1 감사의 종류](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#31-감사의-종류), [3.2 통제 평가](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#32-통제-평가), 이 페이지에서 직접 설명 (작성 예정)
 
 - 6.1.1 Internal (e.g., within organization control)
 - 6.1.2 External (e.g., outside organization control)
@@ -61,7 +61,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 6.5 Conduct or facilitate security audits
 
-관련 문서: [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md)
+관련 문서: [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) — [3.1 감사의 종류](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#31-감사의-종류)(1자·2자·3자 감사), [3.3 인증과 보증](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#33-인증과-보증--무엇이-다른가), [3.4 감사 증거](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#34-감사-증거), [3.6 발견사항과 시정](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#36-발견사항과-시정), [Personnel & Third-Party Security 5.3 SOC 2 보고서를 읽는 법](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#53-soc-2-보고서를-읽는-법)
 
 - 6.5.1 Internal (e.g., within organization control)
 - 6.5.2 External (e.g., outside organization control)
@@ -82,7 +82,7 @@ ISC2 CISSP 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 
 | 6.2 | 10 | 연결 |
 | 6.3 | 6 | 연결 + 보강 예정 |
 | 6.4 | 3 | 연결 |
-| 6.5 | 4 | 작성 예정 |
+| 6.5 | 4 | 연결 |
 
 ## 관련 문서
 
