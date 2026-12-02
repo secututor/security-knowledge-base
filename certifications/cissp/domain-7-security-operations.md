@@ -54,7 +54,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 7.5 Apply resource protection
 
-관련 문서: [Cryptography in Practice](../../security-fundamentals/cryptography/cryptography-in-practice.md), Asset & Data Security (작성 예정)
+관련 문서: [Media Sanitization 3.6 매체 관리](../../security-fundamentals/asset-data-security/media-sanitization.md#36-매체-관리), [Media Sanitization 3.1 Clear·Purge·Destroy](../../security-fundamentals/asset-data-security/media-sanitization.md#31-clearpurgedestroy), [Data Lifecycle & States 2.2 세 가지 상태](../../security-fundamentals/asset-data-security/data-lifecycle-states.md#22-세-가지-상태), [Cryptography in Practice](../../security-fundamentals/cryptography/cryptography-in-practice.md)
 
 - 7.5.1 Media management
 - 7.5.2 Media protection techniques
@@ -95,7 +95,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 7.10 Implement recovery strategies
 
-관련 문서: [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md), Business Continuity (작성 예정)
+관련 문서: [Recovery Strategies](../../security-fundamentals/business-continuity/recovery-strategies.md), [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md)
 
 - 7.10.1 Backup storage strategies (e.g., cloud storage, onsite, offsite)
 - 7.10.2 Recovery site strategies (e.g., cold vs. hot, resource capacity agreements)
@@ -104,7 +104,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 7.11 Implement disaster recovery (DR) processes
 
-관련 문서: [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md), [Incident Response](../../security-fundamentals/security-operations/incident-response.md), Business Continuity (작성 예정)
+관련 문서: [BC & DR Plans](../../security-fundamentals/business-continuity/bc-dr-plans.md), [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md), [Incident Response](../../security-fundamentals/security-operations/incident-response.md)
 
 - 7.11.1 Response
 - 7.11.2 Personnel
@@ -116,7 +116,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 7.12 Test disaster recovery plans (DRP)
 
-관련 문서: Business Continuity (작성 예정)
+관련 문서: [BC & DR Testing & Exercises](../../security-fundamentals/business-continuity/bc-dr-testing-exercises.md)
 
 - 7.12.1 Read-through/tabletop
 - 7.12.2 Walkthrough
@@ -127,7 +127,7 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 
 ### 7.13 Participate in Business Continuity (BC) planning and exercises
 
-관련 문서: Business Continuity (작성 예정)
+관련 문서: [Business Continuity Fundamentals](../../security-fundamentals/business-continuity/business-continuity-fundamentals.md), [BC & DR Plans](../../security-fundamentals/business-continuity/bc-dr-plans.md), [BC & DR Testing & Exercises](../../security-fundamentals/business-continuity/bc-dr-testing-exercises.md), [Business Continuity in Practice](../../security-fundamentals/business-continuity/business-continuity-in-practice.md)
 
 ### 7.14 Implement and manage physical security
 
@@ -159,15 +159,15 @@ ISC2 CISSP 시험 Domain 7의 목표를 빠짐없이 나열하고, 목표마다 
 | 7.2 | 7 | 연결 |
 | 7.3 | 0 | 연결 + 보강 예정 |
 | 7.4 | 5 | 연결 + 보강 예정 |
-| 7.5 | 3 | 연결 + 보강 예정 |
+| 7.5 | 3 | 연결 |
 | 7.6 | 7 | 연결 |
 | 7.7 | 8 | 연결 + 보강 예정 |
 | 7.8 | 0 | 연결 |
 | 7.9 | 0 | 직접 설명 예정 |
-| 7.10 | 4 | 연결 + 보강 예정 |
-| 7.11 | 7 | 연결 + 보강 예정 |
-| 7.12 | 6 | 작성 예정 |
-| 7.13 | 0 | 작성 예정 |
+| 7.10 | 4 | 연결 |
+| 7.11 | 7 | 연결 |
+| 7.12 | 6 | 연결 |
+| 7.13 | 0 | 연결 |
 | 7.14 | 2 | 작성 예정 |
 | 7.15 | 4 | 직접 설명 예정 |
 

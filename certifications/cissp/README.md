@@ -12,13 +12,13 @@ CISSP는 ISC2가 운영하는 정보보호 자격으로, 보안 관리·설계·
 
 | 도메인 | 출제 비중 | 목표 / 세부 목표 | 주로 연결되는 지식베이스 영역 | 상태 |
 |---|---:|---:|---|---|
-| [Domain 1. Security and Risk Management](domain-1-security-and-risk-management.md) | 16% | 12 / 34 | [Threat Modeling](../../security-fundamentals/threat-modeling/README.md), [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md), Business Continuity (작성 예정) | 설명 완료 |
-| [Domain 2. Asset Security](domain-2-asset-security.md) | 10% | 6 / 16 | Asset & Data Security (작성 예정) | 목표·문서 연결 |
+| [Domain 1. Security and Risk Management](domain-1-security-and-risk-management.md) | 16% | 12 / 34 | [Threat Modeling](../../security-fundamentals/threat-modeling/README.md), [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md) | 설명 완료 |
+| [Domain 2. Asset Security](domain-2-asset-security.md) | 10% | 6 / 16 | [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md) | 설명 완료 |
 | [Domain 3. Security Architecture and Engineering](domain-3-security-architecture-and-engineering.md) | 13% | 10 / 62 | [Security Architecture](../../security-fundamentals/security-architecture/README.md), [Cryptography](../../security-fundamentals/cryptography/README.md), Physical Security (작성 예정) | 목표·문서 연결 |
 | [Domain 4. Communication and Network Security](domain-4-communication-and-network-security.md) | 13% | 3 / 26 | Network Security (작성 예정), [5G Security](../../5g-security/README.md) | 목표·문서 연결 |
 | [Domain 5. Identity and Access Management (IAM)](domain-5-identity-and-access-management.md) | 13% | 6 / 29 | [PKI & Identity](../../security-fundamentals/pki-identity/README.md), [Access Control](../../security-fundamentals/access-control/README.md) | 설명 완료 |
 | [Domain 6. Security Assessment and Testing](domain-6-security-assessment-and-testing.md) | 12% | 5 / 27 | [Secure Development](../../security-fundamentals/secure-development/README.md), [Security Operations](../../security-fundamentals/security-operations/README.md) | 목표·문서 연결 |
-| [Domain 7. Security Operations](domain-7-security-operations.md) | 13% | 15 / 58 | [Security Operations](../../security-fundamentals/security-operations/README.md), Business Continuity (작성 예정) | 목표·문서 연결 |
+| [Domain 7. Security Operations](domain-7-security-operations.md) | 13% | 15 / 58 | [Security Operations](../../security-fundamentals/security-operations/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md) | 목표·문서 연결 |
 | [Domain 8. Software Development Security](domain-8-software-development-security.md) | 10% | 5 / 25 | [Secure Development](../../security-fundamentals/secure-development/README.md), [Web & Application Security](../../security-fundamentals/web-app-security/README.md) | 목표·문서 연결 |
 
 - 상태: "목표·문서 연결"은 목표 목록과 관련 문서 연결까지, "설명 완료"는 도메인 지도·목표별 설명·커버리지까지 갖춘 페이지다.

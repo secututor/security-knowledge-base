@@ -35,7 +35,7 @@ flowchart LR
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
-| 5.1.1 Information | 데이터 자체의 읽기·수정·삭제 권한. 데이터 분류 등급에 맞춰 접근 범위를 정한다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), Asset & Data Security (작성 예정) |
+| 5.1.1 Information | 데이터 자체의 읽기·수정·삭제 권한. 데이터 분류 등급에 맞춰 접근 범위를 정한다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), [Data Classification & Handling 5.3 분류와 접근 통제](../../security-fundamentals/asset-data-security/data-classification.md#53-분류와-접근-통제) |
 | 5.1.2 Systems | 서버·OS(Operating System)·데이터베이스의 로그인과 관리 권한. 관리자 권한은 PAM(Privileged Access Management) 같은 수단으로 따로 통제한다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), [PAM](../../security-fundamentals/access-control/pam.md) |
 | 5.1.3 Devices | 노트북·모바일·IoT(Internet of Things) 기기의 접속 허용 여부. 기기 상태와 신뢰 수준을 접근 조건에 넣는다 | [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md) |
 | 5.1.4 Facilities | 건물·전산실·보관실 출입 통제 | Physical Security (작성 예정) |
@@ -132,7 +132,7 @@ RADIUS(Remote Authentication Dial In User Service)와 TACACS+(Terminal Access Co
 | 5.6 | 0 | 목표 단위 연결 | 0 | RADIUS·TACACS+ (Network Security) |
 | 합계 | 29 | 27 | 1 | 1 |
 
-5.1.1은 문서가 연결되어 있지만 데이터 분류 내용은 Asset & Data Security (작성 예정)에서 보강한다. 5.3.2의 클라우드 IdP 설정은 Cloud IAM (작성 예정)에서 다룬다.
+5.3.2의 클라우드 IdP 설정은 Cloud IAM (작성 예정)에서 다룬다.
 
 ## 관련 문서
 

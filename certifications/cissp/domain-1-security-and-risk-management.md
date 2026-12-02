@@ -91,8 +91,8 @@ flowchart LR
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
-| 1.7.1 Business impact analysis (BIA) | 업무 영향 분석(BIA(Business Impact Analysis))은 업무가 중단될 때의 영향을 분석해 핵심 업무, 허용 중단 시간, 복구 우선순위와 복구 목표를 정한다 | Business Continuity (작성 예정), [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md) |
-| 1.7.2 External dependencies | 공급자·클라우드·통신·전력처럼 조직 밖에 있는 의존 대상. 여러 핵심 업무가 한 공급자나 같은 하위 의존에 몰려 있는지(집중 위험)를 본다 | [Personnel & Third-Party Security 3.8 지속 모니터링과 종료](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#38-지속-모니터링과-종료), Business Continuity (작성 예정) |
+| 1.7.1 Business impact analysis (BIA) | 업무 영향 분석(BIA(Business Impact Analysis))은 업무가 중단될 때의 영향을 분석해 핵심 업무, 허용 중단 시간, 복구 우선순위와 복구 목표를 정한다 | [Business Impact Analysis](../../security-fundamentals/business-continuity/business-impact-analysis.md), [Resilience & Recovery](../../security-fundamentals/security-architecture/resilience-recovery.md) |
+| 1.7.2 External dependencies | 공급자·클라우드·통신·전력처럼 조직 밖에 있는 의존 대상. 여러 핵심 업무가 한 공급자나 같은 하위 의존에 몰려 있는지(집중 위험)를 본다 | [Personnel & Third-Party Security 3.8 지속 모니터링과 종료](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#38-지속-모니터링과-종료), [Business Impact Analysis 3.6 외부 의존성과 집중 위험](../../security-fundamentals/business-continuity/business-impact-analysis.md#36-외부-의존성과-집중-위험) |
 
 ### 1.8 Contribute to and enforce personnel security policies and procedures
 
@@ -172,15 +172,15 @@ flowchart LR
 | 1.4 | 6 | 6 | 0 | 0 |
 | 1.5 | 0 | 목표 단위 연결 | 0 | 0 |
 | 1.6 | 0 | 목표 단위 연결 | 0 | 0 |
-| 1.7 | 2 | 1 | 0 | 1 (1.7.1 Business Continuity) |
+| 1.7 | 2 | 2 | 0 | 0 |
 | 1.8 | 4 | 4 | 0 | 0 |
 | 1.9 | 9 | 9 | 0 | 0 |
 | 1.10 | 0 | 목표 단위 연결 | 0 | 0 |
 | 1.11 | 2 | 2 | 0 | 0 |
 | 1.12 | 3 | 3 | 0 | 0 |
-| 합계 | 34 | 31 | 2 | 1 |
+| 합계 | 34 | 32 | 2 | 0 |
 
-1.1.2는 조직 규범이 정책·징계 절차와 이어지는 부분을 지식베이스 문서에 연결했다. 1.3.4의 FedRAMP와 1.11.2의 Silicon Root of Trust·PUF는 문서가 연결되어 있지만 해당 용어는 이 페이지에서 설명한다. 1.7.2는 집중 위험을 연결했고, 업무 연속성 관점은 Business Continuity (작성 예정)에서 보강한다.
+1.1.2는 조직 규범이 정책·징계 절차와 이어지는 부분을 지식베이스 문서에 연결했다. 1.3.4의 FedRAMP와 1.11.2의 Silicon Root of Trust·PUF는 문서가 연결되어 있지만 해당 용어는 이 페이지에서 설명한다. 1.7.2는 공급자 관리의 집중 위험과 업무 영향 분석의 외부 의존성 분석을 함께 연결했다.
 
 ## 관련 문서
 

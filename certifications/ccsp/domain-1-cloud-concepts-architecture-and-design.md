@@ -1,0 +1,103 @@
+# Domain 1. Cloud Concepts, Architecture and Design
+
+> 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, CCSP=Certified Cloud Security Professional
+
+ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 17%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
+
+> 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
+
+---
+
+## 1. 도메인 지도
+
+작성 예정.
+
+## 2. 목표별 내용
+
+### 1.1 Understand cloud computing concepts
+
+관련 문서: [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md) (작성 예정)
+
+- 1.1.1 Cloud computing definitions
+- 1.1.2 Cloud computing roles and responsibilities (e.g., cloud service customer, Cloud Service Provider (CSP), cloud service partner, cloud service broker, regulator)
+- 1.1.3 Essential cloud computing characteristics (e.g., on-demand self-service, broad network access, multi-tenancy, rapid elasticity and scalability, resource pooling, measured service)
+- 1.1.4 Building block technologies (e.g., virtualization, storage, networking, databases, orchestration)
+
+### 1.2 Describe cloud reference architecture
+
+관련 문서: [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md) (작성 예정)
+
+- 1.2.1 Cloud computing activities
+- 1.2.2 Cloud service capabilities (e.g., application capability types, platform capability types, infrastructure capability types)
+- 1.2.3 Cloud service categories (e.g., Software as a Service (SaaS), Infrastructure as a Service (IaaS), Platform as a Service (PaaS))
+- 1.2.4 Cloud deployment models (e.g., public, private, hybrid, community, multi-cloud)
+- 1.2.5 Cloud shared considerations (e.g., interoperability, portability, reversibility, availability, security, privacy, resiliency, performance, governance, maintenance and versioning, service levels and service-level agreements (SLA), auditability, regulatory, outsourcing)
+- 1.2.6 Impact of related technologies (e.g., data science, machine learning, artificial intelligence (AI), blockchain, Internet of Things (IoT), containers, quantum computing, edge computing, confidential computing)
+
+### 1.3 Understand security concepts relevant to cloud computing
+
+관련 문서: [Cryptography in Practice (암호학의 실제 적용)](../../security-fundamentals/cryptography/cryptography-in-practice.md), [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md), [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Cloud Native Security (클라우드 네이티브 보안)](../../cloud-security/cloud-native/README.md) (작성 예정)
+
+- 1.3.1 Cryptography and key management
+- 1.3.2 Identity and access control (e.g., user access, privilege access, service access)
+- 1.3.3 Data and media sanitization (e.g., overwriting, cryptographic erase)
+- 1.3.4 Network security (e.g., network security groups, traffic inspection, geofencing)
+- 1.3.5 Virtualization security (e.g., hypervisor security, container security, ephemeral computing, serverless technology, isolation)
+- 1.3.6 Common cloud threats
+- 1.3.7 Security hygiene (e.g., patching, baselining, immutable architecture, hardening)
+
+### 1.4 Understand design principles of secure cloud computing
+
+관련 문서: [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Secure Development Fundamentals](../../security-fundamentals/secure-development/secure-development-fundamentals.md), Business Continuity (작성 예정)
+
+- 1.4.1 Cloud secure data lifecycle
+- 1.4.2 Cloud-based Business Continuity (BC) and Disaster Recovery (DR) planning
+- 1.4.3 Business Impact Analysis (BIA) (e.g., Cost-Benefit Analysis (CBA), Return On Investment (ROI))
+- 1.4.4 Functional security requirements (e.g., portability, interoperability, vendor lock-in)
+- 1.4.5 Security considerations and responsibilities for different cloud categories (e.g., Software as a Service (SaaS), Infrastructure as a Service (IaaS), Platform as a Service (PaaS))
+- 1.4.6 Cloud design patterns (e.g., SANS security principles, Well-Architected Framework, Cloud Security Alliance (CSA) Enterprise Architecture, secure by design)
+- 1.4.7 DevOps security
+
+### 1.5 Evaluate Cloud Service Providers (CSP)
+
+관련 문서: [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md), [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md)
+
+- 1.5.1 Verification against criteria
+- 1.5.2 System/subsystem product certifications (e.g., Common Criteria (CC), Federal Information Processing Standard (FIPS) 140-2)
+
+### 1.6 Comprehend Artificial Intelligence (AI)/Machine Learning (ML)
+
+관련 문서: [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md) (작성 예정)
+
+- 1.6.1 Cloud threat detection and analysis
+- 1.6.2 Data source validation and verification
+- 1.6.3 Security Orchestration, Automation And Response (SOAR)
+- 1.6.4 Ethical concerns
+- 1.6.5 Regulatory requirements
+
+## 3. 다른 도메인과의 연결
+
+작성 예정.
+
+## 4. 커버리지
+
+목표 단위 연결 상태다. "연결"은 지식베이스에 관련 문서가 있다는 뜻이고, "보강 예정"은 일부 내용이 작성 예정 문서로 채워진다는 뜻이다.
+
+| 목표 | 세부 목표 수 | 상태 |
+|---|---:|---|
+| 1.1 | 4 | 작성 예정 |
+| 1.2 | 6 | 작성 예정 |
+| 1.3 | 7 | 연결 + 보강 예정 |
+| 1.4 | 7 | 연결 + 보강 예정 |
+| 1.5 | 2 | 연결 |
+| 1.6 | 5 | 연결 + 보강 예정 |
+| 합계 | 31 | |
+
+## 관련 문서
+
+- [CCSP](README.md) — 도메인 목록과 맵 읽는 법
+
+## 출처
+
+- ISC2, CCSP Certification Exam Outline — 목표 번호와 영문 명칭. 문서 연결은 이 지식베이스가 직접 작성했다.

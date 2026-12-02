@@ -1,0 +1,86 @@
+# Domain 3. Cloud Platform and Infrastructure Security
+
+> 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, CCSP=Certified Cloud Security Professional
+
+ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 17%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
+
+> 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
+
+---
+
+## 1. 도메인 지도
+
+작성 예정.
+
+## 2. 목표별 내용
+
+### 3.1 Comprehend cloud infrastructure components
+
+관련 문서: [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md) (작성 예정), [Cloud Network Security (클라우드 네트워크 보안)](../../cloud-security/network-security/README.md) (작성 예정)
+
+- 3.1.1 Physical environment
+- 3.1.2 Network and communications
+- 3.1.3 Compute
+- 3.1.4 Virtualization
+- 3.1.5 Storage
+- 3.1.6 Management plane
+
+### 3.2 Design a secure data center
+
+관련 문서: [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), Physical Security (작성 예정)
+
+- 3.2.1 Logical design (e.g., tenant partitioning, access control)
+- 3.2.2 Physical design (e.g., location, buy or build)
+- 3.2.3 Environmental design (e.g., Heating, Ventilation, and Air Conditioning (HVAC), multi-vendor pathway connectivity)
+- 3.2.4 Design resilience (e.g., power, Heating, Ventilation, and Air Conditioning (HVAC), connectivity)
+
+### 3.3 Analyze risks associated with cloud infrastructure and platforms
+
+관련 문서: [Risk Assessment (위험 평가)](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Treatment (위험 처리)](../../security-fundamentals/threat-modeling/risk-treatment.md)
+
+- 3.3.1 Risk assessment (e.g., identification, analysis)
+- 3.3.2 Cloud vulnerabilities, threats and attacks
+- 3.3.3 Risk treatment strategies
+
+### 3.4 Plan and implementation of security controls
+
+관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md) (작성 예정), Physical Security (작성 예정)
+
+- 3.4.1 Physical and environmental protection (e.g., on-premises)
+- 3.4.2 System, storage and communication protection
+- 3.4.3 Identification, authentication and authorization in cloud environments
+- 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture)
+
+### 3.5 Plan Business Continuity (BC) and Disaster Recovery (DR)
+
+관련 문서: [Business Impact Analysis](../../security-fundamentals/business-continuity/business-impact-analysis.md), [Recovery Strategies](../../security-fundamentals/business-continuity/recovery-strategies.md), [BC & DR Plans](../../security-fundamentals/business-continuity/bc-dr-plans.md), [BC & DR Testing & Exercises](../../security-fundamentals/business-continuity/bc-dr-testing-exercises.md), [Business Continuity in Practice 3.2 Cloud](../../security-fundamentals/business-continuity/business-continuity-in-practice.md#32-cloud), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md)
+
+- 3.5.1 Business Continuity (BC) / Disaster Recovery (DR) strategy
+- 3.5.2 Business requirements (e.g., Recovery Time Objective (RTO), Recovery Point Objective (RPO), recovery service level)
+- 3.5.3 Creation, implementation and testing of plan
+
+## 3. 다른 도메인과의 연결
+
+작성 예정.
+
+## 4. 커버리지
+
+목표 단위 연결 상태다. "연결"은 지식베이스에 관련 문서가 있다는 뜻이고, "보강 예정"은 일부 내용이 작성 예정 문서로 채워진다는 뜻이다.
+
+| 목표 | 세부 목표 수 | 상태 |
+|---|---:|---|
+| 3.1 | 6 | 작성 예정 |
+| 3.2 | 4 | 연결 + 보강 예정 |
+| 3.3 | 3 | 연결 |
+| 3.4 | 4 | 연결 + 보강 예정 |
+| 3.5 | 3 | 연결 + 보강 예정 |
+| 합계 | 20 | |
+
+## 관련 문서
+
+- [CCSP](README.md) — 도메인 목록과 맵 읽는 법
+
+## 출처
+
+- ISC2, CCSP Certification Exam Outline — 목표 번호와 영문 명칭. 문서 연결은 이 지식베이스가 직접 작성했다.

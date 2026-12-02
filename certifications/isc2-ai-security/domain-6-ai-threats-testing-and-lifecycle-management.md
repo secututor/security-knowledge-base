@@ -1,0 +1,99 @@
+# Domain 6. AI Threats, Testing, and Lifecycle Management
+
+> 약어: ISC2=정보보호 전문 자격을 운영하는 국제 비영리 기관, AI=Artificial Intelligence
+
+ISC2 AI Security 파일럿 시험 Domain 6의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 17%다.
+세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
+
+> 지금은 목표 목록과 관련 문서 연결까지 정리되어 있다. 도메인 지도, 목표별 설명, 다른 도메인과의 연결은 작성 예정이다.
+
+---
+
+## 1. 도메인 지도
+
+작성 예정.
+
+## 2. 목표별 내용
+
+### 6.1 Conduct AI Threat Modeling and Intelligence
+
+관련 문서: [Threat Modeling Methodologies (위협 모델링 방법론)](../../security-fundamentals/threat-modeling/threat-modeling-methodologies.md), [STRIDE](../../security-fundamentals/threat-modeling/stride.md), [ML Security (머신러닝 보안)](../../ai-security/ml-security/README.md) (작성 예정), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md) (작성 예정)
+
+- 6.1.1 Threat modeling methodologies for AI/ML pipelines (e.g., Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege (STRIDE), Process for Attack Simulation and Threat Analysis (PASTA), Multi-Agent Environment, Security, Threat, Risk, & Outcome (MAESTRO))
+- 6.1.2 AI threat actors, objectives, and insider threats (e.g., human, non-human)
+- 6.1.3 Adversarial ML attacks (e.g., evasion, poisoning, model extraction, model inversion, backdoors)
+- 6.1.4 Threats specific to GenAI, RAG, agentic workflows, and multimodal systems
+- 6.1.5 Availability attacks (e.g., compute, token exhaustion)
+
+### 6.2 Manage Secure AI Development Lifecycle (AIDLC) and Change Management
+
+관련 문서: [Secure Development Fundamentals](../../security-fundamentals/secure-development/secure-development-fundamentals.md), [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md)
+
+- 6.2.1 Security integration across the AI/ML pipeline and CI/CD environments (e.g., MLOps/LLMOps)
+- 6.2.2 Environmental control adaptations (e.g., separation, PoLP, secure API integration)
+- 6.2.3 AI-specific change management (e.g., model, dataset, retrieval versioning)
+- 6.2.4 Staged rollouts and rollback procedures (e.g., canary deployments)
+
+### 6.3 Secure AI Supply Chain, Procurement, and Provenance
+
+관련 문서: [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md), [Digital Signature (디지털 서명)](../../security-fundamentals/cryptography/digital-signature.md)
+
+- 6.3.1 Third-party vendor risks, certifications, and assessment reports
+- 6.3.2 AI acquisition practices, data ownership, licensing, and legal/regulatory considerations
+- 6.3.3 Pedigree and provenance verification (e.g., cryptographic hashing, digital signatures)
+- 6.3.4 AI Bill of Materials (AIBOM) for hardware, software, and data dependencies
+
+### 6.4 Design and Execute AI Security Testing and Red Teaming
+
+관련 문서: [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [Threat Hunting & Adversary Emulation](../../security-fundamentals/security-operations/threat-hunting-emulation.md), [AI Security Assessment (AI 보안 점검·평가)](../../ai-security/ai-security-assessment/README.md) (작성 예정)
+
+- 6.4.1 Scope, objectives, and test scenarios for AI security assessments
+- 6.4.2 Adversarial testing targeting GenAI, RAG, and Agentic AI architectures
+- 6.4.3 AI red teaming methodologies
+- 6.4.4 AI-assisted security tools for evaluating AI controls and novel attack paths Artificial Intelligence Security
+
+### 6.5 Evaluate, Validate, and Report Assessment Findings
+
+관련 문서: [Risk Scoring (위험 점수화)](../../security-fundamentals/threat-modeling/risk-scoring.md), [AI Security Assessment (AI 보안 점검·평가)](../../ai-security/ai-security-assessment/README.md) (작성 예정)
+
+- 6.5.1 Triage of assessment findings (e.g., severity, exploitability, reproducibility, business impact)
+- 6.5.2 Differentiation between security vulnerabilities and model limitations (e.g., hallucinations)
+- 6.5.3 Correlation of findings against industry frameworks (e.g., MITRE ATLAS, OWASP LLM Top 10)
+- 6.5.4 Documentation of evidence and reproducibility steps
+- 6.5.5 Risk communication strategies for stakeholders (e.g., technical vs. non-technical)
+
+### 6.6 Define, Implement, and Validate Mitigations
+
+관련 문서: [Risk Treatment (위험 처리)](../../security-fundamentals/threat-modeling/risk-treatment.md), [AI Security Assessment (AI 보안 점검·평가)](../../ai-security/ai-security-assessment/README.md) (작성 예정), [ML Security (머신러닝 보안)](../../ai-security/ml-security/README.md) (작성 예정)
+
+- 6.6.1 Targeted mitigations (e.g., adversarial training, provenance tracking, data validation)
+- 6.6.2 Filtering, sandboxing, rate limiting, and watermarking
+- 6.6.3 Mitigation prioritization based on risk feasibility and business context
+- 6.6.4 Mitigation validation via regression testing
+- 6.6.5 Continuous monitoring for residual risks
+
+## 3. 다른 도메인과의 연결
+
+작성 예정.
+
+## 4. 커버리지
+
+목표 단위 연결 상태다. "연결"은 지식베이스에 관련 문서가 있다는 뜻이고, "보강 예정"은 AI 고유 내용이 작성 예정 문서로 채워진다는 뜻이며, "작성 예정"은 아직 연결할 문서가 없다는 뜻이다.
+
+| 목표 | 세부 목표 수 | 상태 |
+|---|---:|---|
+| 6.1 | 5 | 연결 + 보강 예정 |
+| 6.2 | 4 | 연결 |
+| 6.3 | 4 | 연결 |
+| 6.4 | 4 | 연결 + 보강 예정 |
+| 6.5 | 5 | 연결 + 보강 예정 |
+| 6.6 | 5 | 연결 + 보강 예정 |
+| 합계 | 27 | |
+
+## 관련 문서
+
+- [ISC2 AI Security](README.md) — 도메인 목록과 맵 읽는 법
+
+## 출처
+
+- ISC2, AI Security Pilot Exam Outline — 목표 번호와 영문 명칭. 문서 연결은 이 지식베이스가 직접 작성했다.
