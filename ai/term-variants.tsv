@@ -14,6 +14,17 @@
 #   직무 분리 = Separation of Duties(사람·역할 간 업무 분리) / 권한 분리 = Separation of Privilege(Saltzer 원칙) 또는 일반적 '권한을 나눔'
 #   피해 범위·내부 확산 = 일반 서술 / 피해 반경(Blast Radius)·내부 이동(Lateral Movement) = 용어로 쓸 때
 #   정보 주체(지식베이스 기준) / 정보주체 = 한국 개인정보 보호법 법령 표기 — 한국 법을 인용·설명할 때만 사용
+#   인증자 = 802.1X Authenticator(스위치·AP 역할) / 인증기 = FIDO Authenticator(기기) / 인증 수단 = SP 800-63 Authenticator(일반)
+#   중계 서버 = 세션 중계(PAM)·메일·E2EE 중계 / 점프 서버 = 관리망 진입용 Jump Server
+#   폐기 = Revocation(인증서·토큰) / 폐지 = 법·지시의 폐지(BOD 등)
+#   공유·전가 = 위험 처리 선택지(지식베이스 기준) / 이전 = 비교 표에서 다른 자료의 용어를 옮길 때
+#   Windows '접근 제어 목록' 헤딩 = 제품 용어 그대로(앵커 유지)
+#   기본 거부(Default Deny) = 접근 정책·방화벽 규칙의 기본 동작 / 안전한 기본값(Fail-safe Defaults) = Saltzer·Schroeder 설계 원칙
+#     관계: 안전한 기본값 원칙을 기본 거부 정책으로 구현할 수 있다. 원칙을 말할 때 '기본 거부(Fail-safe Defaults)'로 쓰지 않는다
+#   기본 보안 설정 = Secure by Default·Secure defaults(제품·시스템 초기 설정이 안전한 상태) — '안전한 기본값'은 Fail-safe Defaults 전용
+#   교전 규칙(RoE(Rules of Engagement)) = 기준 용어(수행 규칙 → 교전 규칙으로 통일)
+#   GDPR 역할 = 컨트롤러(Controller)·프로세서(Processor) / 한국 개인정보 보호법 = 개인정보처리자·수탁자(법령 용어, 개념이 같다고 보지 않음)
+#     '처리자'는 다른 뜻(경고 억제 처리자 등)이 있어 자동 치환하지 않는다. SDN·무선랜 컨트롤러 등 기술 용어는 그대로
 # --- 보안 속성
 책임추적성	책임 추적성	Accountability
 부인방지	부인 방지|부인 봉쇄	Non-repudiation
@@ -78,3 +89,11 @@
 중간자 공격	중간자공격	Man-in-the-Middle
 서비스 거부	서비스거부	Denial of Service
 무차별 대입	브루트 포스|무작위 대입	Brute Force
+# --- 영어 기준 불일치 정리 (kb_terms_consistency pairs)
+복구 목표 시간	목표 복구 시간	Recovery Time Objective	RTO. 시점(RPO)과 어순을 맞춤
+복구 목표 시점	목표 복구 시점	Recovery Point Objective	RPO
+뒤따라 들어오기	뒤따라 들어가기	Tailgating
+위협 출처	위협 원천	Threat Source	NIST SP 800-30 용어
+비상 접근	긴급 접근	Break-glass	계정을 가리킬 때는 '비상 계정'
+관리 전용 기기	전용 관리 단말	Privileged Access Workstation	PAW
+컨트롤러	처리 결정자	Controller	GDPR 역할
