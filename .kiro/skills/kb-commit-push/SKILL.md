@@ -35,6 +35,7 @@ python .kiro/scripts/kb_precommit_check.py --message "{제안 커밋 메시지}"
 ```
 - `kb_check` ERROR가 이번 변경과 무관한 기존 항목뿐이면 그 사실을 보고하고 진행할 수 있다.
 - `kb_precommit_check`가 NG면 커밋하지 않는다. 발견 값은 마스킹된 형태로만 언급한다.
+- `kb_precommit_check`는 스테이징한 공개 문서의 `kb_check`도 돌린다. ERROR는 NG, 용어 WARN(영어 병기 누락·이형 표기)은 [WARN]으로 보고되며, 남기는 경우 이유를 사용자에게 알린다.
 
 ## 3. 커밋 메시지 (관례)
 

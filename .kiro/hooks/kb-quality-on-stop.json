@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "KB 공개 문서 품질 점검 (턴 종료)",
+      "trigger": "Stop",
+      "description": "턴 종료 시 바뀐 공개 문서를 kb_check로 점검해 ERROR·용어 WARN(영어 병기 누락·이형 표기)이 있으면 한 번 더 작업하게 한다. 자동 수정은 하지 않는다.",
+      "action": {
+        "type": "command",
+        "command": "python .kiro/scripts/kb_hook_stop.py",
+        "timeout": 90
+      }
+    }
+  ]
+}

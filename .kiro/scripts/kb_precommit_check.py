@@ -8,6 +8,7 @@
   4. 추가된 줄에 PII 의심 패턴이 있는가 — 이메일(허용 noreply·example 도메인 제외),
      사용자 홈 경로(C:\\Users\\..., /Users/..., /home/...), 휴대전화 번호
   5. (선택) --message 로 받은 커밋 메시지에 같은 패턴이 있는가
+  6. 스테이징된 공개 문서의 kb_check — ERROR는 문제(NG), 용어 WARN(영어 병기 누락·이형 표기)은 경고로 보고
 
 발견 값은 마스킹해서만 출력한다 (예: s***@g***).
 
@@ -25,6 +26,9 @@ import argparse
 import re
 import subprocess
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ALLOWED_NAME = "secututor"
 ALLOWED_EMAIL = "secututor@users.noreply.github.com"
@@ -143,6 +147,22 @@ def main() -> int:
         with open(f, encoding="utf-8", errors="replace") as fh:
             for i, line in enumerate(fh, 1):
                 scan_text(f"{f}:{i}", line, problems)
+
+    # 6. 스테이징된 공개 문서 품질 (--range·--file 모드에서는 건너뜀)
+    if not a.range and not a.file:
+        try:
+            import kb_hook_stop
+            docs = kb_hook_stop.changed_public_docs(staged_only=True)
+            errs, terms = kb_hook_stop.check(docs)
+            print(f"[INFO] 공개 문서 점검 {len(docs)}개: ERROR {len(errs)}, 용어 WARN {len(terms)}")
+            for e in errs:
+                problems.append("kb_check " + e)
+            for t in terms[:20]:
+                warnings.append("kb_check " + t)
+            if len(terms) > 20:
+                warnings.append(f"kb_check 용어 WARN 외 {len(terms) - 20}건")
+        except Exception as ex:
+            warnings.append(f"공개 문서 점검 실행 실패: {ex}")
 
     for w in warnings:
         print(f"[WARN] {w}")

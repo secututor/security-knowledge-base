@@ -77,6 +77,8 @@ $ARGUMENTS
 1. `python .kiro/scripts/kb_check.py {하위영역 폴더}` — ERROR 0이어야 한다. WARN은 검토 후 판단해 보고.
 2. 링크·앵커·SUMMARY·금지 패턴·Mermaid init·이탤릭 누락·자격증 맵 번호 누락은 스크립트가 본다. 스크립트가 못 보는 것은 직접 확인:
    - 약어 첫 등장 풀네임 병기 (표준 기관 약어는 `> 약어:` 줄)
+   - 한글 보안 용어 첫 등장 영어 병기: `kb_check` WARN "영어 병기 누락"이 나오면 `python .kiro/scripts/kb_terms.py {파일} --apply`. 용어집(`ai/term-glossary.tsv`)에 없는 용어와 표의 단계·항목 열 라벨은 직접 병기하고, 자주 쓰면 용어집에 추가. "이형 표기" WARN은 기준 용어로 바꾼다. 용어집·이형표 자체를 고칠 때는 `kb-terms` 스킬
+   - 저장 훅(`kb-check-on-save`)이 저장한 파일의 문제를 알리고, 턴 종료 훅(`kb-quality-on-stop`)이 남은 ERROR·용어 WARN이 있으면 작업을 한 번 더 이어 가게 한다
    - 원문 요약과 작성자 해설 구분, 원문 복사 없음
    - 범위 중복 없음 (README 4. 범위 경계)
 

@@ -9,7 +9,9 @@
          자격증 맵 누락(ai/{cert}-outline.tsv의 목표·세부 목표 번호가 도메인 페이지에 없음)
   WARN   SUMMARY 미등록 문서, 내용이 있는 문서 링크 뒤에 남은 "(작성 예정)"(준비 중 스텁 링크는 정상),
          GitBook 전용 #id- 앵커,
-         Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔)
+         Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔),
+         한글 보안 용어 첫 등장의 영어 병기 누락(ai/term-glossary.tsv 기준, kb_terms.py --apply 로 삽입),
+         기준 용어가 아닌 이형 표기(ai/term-variants.tsv 기준, kb_terms_consistency.py apply 로 치환)
   INFO   --todo: "(작성 예정)" 위치 목록
 
 사용 예:
@@ -28,6 +30,17 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import kb_terms  # noqa: E402
+    _GLOSS = kb_terms.load_glossary()
+except Exception:  # 용어집이 없으면 이 점검만 건너뜀
+    kb_terms, _GLOSS = None, []
+try:
+    import kb_terms_consistency  # noqa: E402
+    _VARS = sorted(((v, c) for c, vs in kb_terms_consistency.load_variants() for v in vs), key=lambda t: -len(t[0]))
+except Exception:
+    _VARS = []
 PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "certifications"]
 PUBLIC_FILES = ["README.md", "SUMMARY.md"]
 
@@ -252,13 +265,14 @@ def check_file(p: Path, rep: Report, style: bool, todo: bool) -> None:
     text = read_text(p)
     if "\ufffd" in text:
         rep.add("ERROR", p, 0, "U+FFFD(깨진 문자) 포함")
-    in_cert = rel(p).startswith("certifications/")
+    relp = rel(p)
+    in_cert = relp.startswith("certifications/")
     mer_start, mer_body = 0, None
     for n, line, fenced, lang in split_lines(text):
         for rx, msg in BANNED:
             if rx.search(line):
                 rep.add("ERROR", p, n, msg)
-        if not in_cert and rel(p) != "SUMMARY.md" and CERT_MENTION_RE.search(line):
+        if not in_cert and relp != "SUMMARY.md" and CERT_MENTION_RE.search(line):
             rep.add("ERROR", p, n, "지식베이스 문서에서 자격증 언급·링크 금지 (자격증 맵에서만 문서를 링크)")
         if lang.startswith("@open:"):
             if lang[6:].strip().lower() == "mermaid":
@@ -278,6 +292,17 @@ def check_file(p: Path, rep: Report, style: bool, todo: bool) -> None:
             check_style(p, n, line, rep)
         if todo and TODO_MARK in line:
             rep.add("INFO", p, n, "작성 예정: " + line.strip()[:120])
+    if style and _GLOSS and relp != "SUMMARY.md":
+        for i, _k, ko, en, ab in kb_terms.scan(text.replace("\r\n", "\n"), _GLOSS):
+            rep.add("WARN", p, i + 1, f"영어 병기 누락: {ko} → {en}")
+    if style and _VARS and relp != "SUMMARY.md":
+        for i, line in kb_terms.body_lines(text.replace("\r\n", "\n")):
+            if kb_terms_consistency.excepted(line):
+                continue
+            masked = kb_terms.mask(line)
+            for v, c in _VARS:
+                if kb_terms.find_term(masked, v) >= 0:
+                    rep.add("WARN", p, i + 1, f"이형 표기: {v} → {c} (ai/term-variants.tsv)")
 
 
 def public_docs() -> list[Path]:

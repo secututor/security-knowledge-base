@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "KB 저장 시 문서 점검",
+      "trigger": "PostFileSave",
+      "description": "공개 문서(.md)를 저장하면 그 파일만 kb_check로 점검해 ERROR·영어 병기 누락·이형 표기를 알린다. 막거나 고치지 않는다.",
+      "matcher": "(security-fundamentals|5g-security|cloud-security|ai-security|certifications)[\\\\/].*\\.md$|(^|[\\\\/])(README|SUMMARY)\\.md$",
+      "action": {
+        "type": "command",
+        "command": "python .kiro/scripts/kb_hook_save.py",
+        "timeout": 30
+      }
+    }
+  ]
+}

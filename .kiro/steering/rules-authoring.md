@@ -34,7 +34,8 @@ security-knowledge-base/
 │   ├── governance-risk-compliance/ #   [하위영역] 거버넌스·정책·통제 프레임워크·위험 관리 체계·법·개인정보·인적 보안·감사
 │   ├── asset-data-security/        #   [하위영역] 자산 목록·데이터 분류·수명주기·상태별 보호·매체 삭제
 │   ├── business-continuity/        #   [하위영역] BIA·외부 의존성·복구 전략·BC/DR 계획·시험·훈련
-│   ├── (계획) network-security/ · physical-security/   # 12~13, 폴더명·번호는 README 큰그림 때 확정 (ai/ROADMAP.md)
+│   ├── network-security/           #   [하위영역] 네트워크 모델·보안 프로토콜·장비·접속 통제·통신 경로·무선·가상 네트워크·공격·운영
+│   ├── physical-security/          #   [하위영역] 시설 설계·출입 통제·전원·환경·화재·비상 관리·물리 보안 운영
 │   └── references/                 #   [하위영역] NIST SP·FIPS·OWASP 공통 표준 정의집 (경량)
 ├── 5g-security/                    # [영역] 5G 보안
 │   ├── README.md
@@ -489,6 +490,14 @@ NN-MM-{Issue_Name}.md
 - **용어는 실무에서 통용되는 형태를 쓴다.** 업계에서 영어로 그대로 쓰는 용어는 억지로 한글화하지 않는다.
   - 영어 유지 예: Nonce, Deterministic ECDSA, PFS(Perfect Forward Secrecy), textbook RSA, trapdoor, Harvest Now, Decrypt Later, Revocation, Approved mode, work factor, constant-time, key pinning, ciphertext-only
   - 한글 사용 예: 공격자(Adversary — 생소한 영어는 한글로), 중간자 공격, 무차별 대입, 부인방지, 운용 모드, 봉투 암호화
+- **한글로 쓴 보안 용어에는 업계에서 통용되는 영어 명칭을 병기한다.** (모든 영역·모든 문서 타입 공통)
+  - 형식: 문서 안 본문 첫 등장에 `한글(English)`. 예: `분류(Classification)`, `보존(Retention)`, `심층 방어(Defense in Depth)`, `잔여 위험(Residual Risk)`.
+  - 통용 약어가 있으면 약어와 풀네임을 함께 쓴다: `데이터 유출 방지(DLP(Data Loss Prevention))`. 문서에서 약어를 이미 풀었으면 `(DLP)`만 붙인다.
+  - 문서 단위로 적용한다. 다른 문서에서 병기했어도 각 문서의 첫 등장에서 다시 쓴다. 이후 등장은 한글만 쓴다.
+  - 헤딩은 앵커가 바뀌므로 한글을 유지하고, 헤딩 다음 본문·표의 첫 등장에서 병기한다. 표의 단계·항목 열처럼 독자가 먼저 보는 곳이면 그 자리에서 병기한다.
+  - 대상이 아닌 것: 일상어(목록·질문·문서·절차), 이미 영어로 쓴 용어, 뜻이 여럿이라 병기가 오히려 헷갈리는 말(예: 인증 = Authentication/Certification — 문맥에 맞는 영어를 직접 쓴다).
+  - **같은 개념에는 지식베이스 전체에서 하나의 기준 용어를 쓴다(용어 일관성).** 예: Integrity=무결성(완전성 아님), Lifecycle=수명주기(생명주기 아님), Credential=자격 증명, Separation of Duties=직무 분리(Separation of Privilege=권한 분리), Pseudonymization=가명 처리. 기준 용어와 이형 표기, 구분해서 유지하는 예외(완전성=Completeness 등)는 `ai/term-variants.tsv`에 두고, `kb_check.py`가 이형 표기를 WARN으로, `kb_terms_consistency.py apply`가 기준 용어로 바꾼다. 한국 법령을 인용할 때는 법령 표기(예: 정보주체)를 쓴다.
+  - 자주 쓰는 용어와 영어 명칭은 `ai/term-glossary.tsv`에 둔다. `kb_check.py`가 목록의 용어가 병기 없이 처음 나오면 WARN을 내고, `kb_terms.py --apply`가 첫 등장에 병기를 넣는다. 새 용어를 쓰면 목록에 추가한다.
   - 같은 개념은 지식베이스 전체에서 한 용어로 통일한다(예: "적대자"·"공격자" 혼용 금지 → "공격자").
 - **5G 3GPP 규격 기준 버전**: 지식베이스 전체에서 **TS 33.501 V19.7.0 (Release 19)** 하나로 통일해 인용한다. 이는 최신판이 아니라 문서 전체의 일관성을 위한 기준판이다(더 새 Release가 있어도 유지). 기준 버전을 바꿀 때는 관련 문서 전체의 영향을 분석한 뒤 모든 인용을 함께 바꾼다.
 - 문장은 간결하게. 과장 없이 사실 위주로.
@@ -599,6 +608,7 @@ NN-MM-{Issue_Name}.md
 - [ ] 원문 내용을 옮겼다면 출처를 명시했는가 (§6.1)
 - [ ] 원문 요약과 작성자 해설이 구분되는가 (§6.2)
 - [ ] 약어가 문서 내 첫 등장 시 풀네임과 함께 병기되었는가 (§5) — 표준 기관 약어는 제목 아래 약어 안내 한 줄로 대체
+- [ ] 한글로 쓴 보안 용어의 첫 등장에 영어 명칭을 병기했는가 (§5, `ai/term-glossary.tsv`)
 - [ ] 작업 날짜(확인일·작성일·갱신일)를 넣지 않았는가 — 규격 연도·발행일·개정일은 허용 (§5)
 - [ ] 공개 문서에 내부 작성 메모(규칙 참조·콘텐츠 타입·작성 지침·확인 경위)가 없는가 (§5)
 - [ ] 표준 조항·절·표·부록 번호를 쓰지 않았는가 (§6.1.1), 표준·권고 문서명을 이탤릭으로 썼는가 (§5)
