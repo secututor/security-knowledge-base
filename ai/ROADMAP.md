@@ -42,9 +42,9 @@ security-knowledge-base/
 │   ├── 09 governance-risk-compliance/    ✅ 거버넌스·정책 체계·법·규제·프라이버시·인적 보안·인식 교육·감사
 │   ├── 10 asset-data-security/           ✅ 자산·데이터 분류, 데이터 수명주기·역할, 데이터 보안 통제, 매체 관리
 │   ├── 11 business-continuity/           ✅ BIA, BC 계획, DR 전략·복구 사이트·절차·시험
-│   ├── 12 network-security/              ➕ 네트워크 모델·프로토콜, 장비·구성요소, 보안 통신, 무선, 네트워크 공격
-│   ├── 13 physical-security/             ➕ 시설 설계, 시설 통제(전원·HVAC·화재), 물리 보안 운영
-│   └── references/                       ⬜
+│   ├── 12 network-security/              ✅ 네트워크 모델·프로토콜, 장비·구성요소, 접속 통제, 보안 통신, 무선, 가상 네트워크, 공격·운영
+│   ├── 13 physical-security/             ✅ 시설 설계, 출입 통제, 전원·환경·화재, 비상 관리·사람의 안전, 물리 보안 운영
+│   └── references/                       ✅ 공통 표준 정의집
 ├── 5g-security/                          ── 차별점
 │   ├── fundamentals/                     🟡
 │   ├── security-risks/01~10/             🟡 대표 문서 약 10건 우선
@@ -68,7 +68,7 @@ SUMMARY 최상위 묶음: `Security Fundamentals` / `5G Security` / `Cloud Secur
 경계 메모:
 - `security-fundamentals/network-security`(일반) ↔ `cloud-security/network-security`(클라우드 고유): 링크로 연결.
 - `business-continuity`(BIA·계획·DR 절차·시험) ↔ `security-architecture/resilience-recovery.md`(복원력 설계): 중복 서술하지 않는다.
-- 09~11 폴더명 확정. 12~13 폴더명·번호는 하위영역 README 큰그림을 쓸 때 확정한다.
+- 09~13 폴더명 확정 (13 = `physical-security/`).
 
 ## 4. 자격증 맵 (`certifications/`)
 
@@ -128,5 +128,5 @@ SUMMARY 최상위 묶음: `Security Fundamentals` / `5G Security` / `Cloud Secur
 2. **GitHub 저장소 공개 상태**: GitBook은 Private이지만 저장소가 public이면 지금도 내용이 보인다. 공개 시점을 통제하려면 저장소 공개 상태를 확인한다.
 3. **공개 시 `ai/`·`subject/`·`.kiro/` 처리**: 사이트 목차에는 없지만 저장소에는 있다. 그대로 둘지(작업 방식 공개 = 방법론 홍보), 정리할지.
 4. ~~규칙 개정~~ → 반영 완료: rules-authoring 1절 트리·콘텐츠 타입(`certmap`, 일반 페이지), 3.1 Fundamentals 공격 유형 변형, 3.5 자격증 맵 템플릿, 4절 SUMMARY 영역별 묶음, 6.1.1 Outline 목표 번호 예외, 6.6 시험 대비 자료 금지, 8절 체크리스트 타입별 분리.
-5. 09~13 하위영역 폴더명·번호 확정 (하위영역 시작 시).
+5. ~~09~13 하위영역 폴더명·번호 확정~~ → 완료 (13 = `physical-security/`).
 6. 기존 대기 항목은 `ai/CURRICULUM.md` 5절.

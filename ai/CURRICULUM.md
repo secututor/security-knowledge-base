@@ -29,7 +29,9 @@
 | 09 | Governance, Risk & Compliance | ✅ | 10/10 |
 | 10 | Asset & Data Security | ✅ | 7/7 |
 | 11 | Business Continuity | ✅ | 6/6 |
-| — | References (경량 정의집) | ⬜ | — |
+| 12 | Network Security | ✅ | 10/10 |
+| 13 | Physical Security | ✅ | 8/8 |
+| — | References (경량 정의집) | ✅ | 1/1 |
 
 ### 05 Security Architecture (`security-architecture/`)
 
@@ -177,6 +179,53 @@
 - 05: 시험 방법은 문서 검토 / 토론형(Tabletop·Walk-through) / Simulation / 실제 전환(Parallel·Full Interruption)으로 묶고, 자료마다 분류 수준이 다름을 밝힌다(여섯 개를 같은 수준의 독립 유형으로 나열하지 않음). Failback은 실무 용어.
 - 01·04: 인명 안전은 BC의 최우선 전제. 비상 대응→업무 재개 연계는 BC, 구체적 대피·시설 비상 절차는 13 Physical.
 - 업종별 BCP 규제(금융·통신 등)는 국가·적용 주체를 밝힐 때만 쓰고, 법률 자문처럼 쓰지 않는다.
+
+### 12 Network Security (`network-security/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `network-security-fundamentals.md` | OSI·TCP/IP, IPv4·IPv6·전달 방식, 공통 서비스, 데이터·제어·관리 평면, N-S·E-W 흐름, 성능 지표 | 핵심 | ✅ |
+| 02 | `secure-network-protocols.md` | 다층 프로토콜·캡슐화, IPsec, SSH, TLS 위치, DNS 보안, 라우팅 보안, 시간 보안, 관리 프로토콜, 레거시 대체 | 핵심 | ✅ |
+| 03 | `network-components.md` | Network Components & Devices: 스위치·라우터·방화벽 종류·프록시·LB, IDS·IPS 배치, Cut-through·Store-and-forward, 매체 물리 보호·신호 품질, 장비 운영·EOL, 장비 강화·관리 평면 | 핵심 | ✅ |
+| 04 | `network-access-control.md` | Network Access Control & Endpoint Security: 802.1X·EAP, RADIUS·TACACS+, NAC, 기기 상태, 호스트 방화벽·허용/차단 목록·악성코드 방지 | 핵심 | ✅ |
+| 05 | `secure-communication-channels.md` | 원격 접속(VPN·ZTNA·점프 서버)·관리 원격 접근, 음성·영상·협업, 백홀·위성, 제3자 연결 | 핵심 | ✅ |
+| 06 | `wireless-security.md` | Wireless & Mobile Network Security: Wi-Fi(WPA2·WPA3), 무선 공격, Bluetooth·Zigbee, 위성, Li-Fi, 셀룰러 개요 | 핵심 | ✅ |
+| 07 | `network-virtualization-edge.md` | 물리 분리(In-band·OOB·Air-gap)·논리 분리(VLAN·VPN·VRF·가상 도메인), 오버레이, 분산 방화벽, SDN·SD-WAN·NFV, VPC, CDN, 엣지, 융합 프로토콜 | 핵심 | ✅ |
+| 08 | `network-attacks.md` | 정찰, 도청, 스푸핑, MITM, 세션 가로채기, DoS·DDoS·증폭, 라우팅 공격, 2계층 공격. 공격 유형 템플릿 | 핵심 | ✅ |
+| 09 | `network-monitoring-operations.md` | 흐름·패킷·DNS 가시성, IDS·IPS 운영, 허니팟, 샌드박스 연계, 외부 보안 서비스, 트래픽 제어·용량·장애, 구성 관리 | 핵심 || ✅ |
+| 10 | `network-security-in-practice.md` | Web·Cloud·5G·AI 적용, 점검 | 확장 || ✅ |
+
+문서별 메모:
+- 범위는 CISSP D4 전체(4.1~4.3), D7 7.7(방화벽·IDS/IPS·허용/차단 목록·제3자 보안 서비스·샌드박스·허니팟·악성코드 방지 — ML 도구는 Threat Detection 링크), D5 AAA 프로토콜. 지식베이스 문서에는 자격증 이름을 쓰지 않는다.
+- Network Segmentation(SA 04)과 중복 서술하지 않는다: 영역 설계 원칙·DMZ·마이크로 세그멘테이션·관리망 분리는 링크, 07은 구현 기술. 방화벽 종류·정책 원칙은 SA 04 5.1, 03은 동작·배치·운영.
+- Cloud Network Security(cloud-security/network-security)는 사업자별 구성 상세. 07은 VPC 일반 개념만.
+- 06 셀룰러는 구조 개요만, 5G 위협·3GPP 기능은 5g-security 링크(TS 33.501 V19.7.0 기준판).
+- 4.2.2 매체 물리 보호는 03, 시설 통제는 13 Physical.
+- 03 방화벽: *SP 800-41 Rev. 1*이 다루는 기술(패킷 필터링·상태 추적·애플리케이션 방화벽·애플리케이션 프록시·전용 프록시·VPN·NAC·UTM·WAF·가상 인프라 방화벽, 별도로 호스트 기반·개인용 방화벽)을 기준으로. Circuit-Level Gateway를 이 문서의 분류처럼 쓰지 않는다. NGFW는 제품 범주. 04의 호스트 방화벽과 경계 유지.
+- RFC 지위(Standards Track/Informational/BCP) 구분. NIST SP는 연방 배치 지침, 프로토콜 동작은 RFC·IEEE 기준.
+
+### 13 Physical Security (`physical-security/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `physical-security-fundamentals.md` | 목표·인명 안전 우선, 물리 위협 분류, 통제 기능(억제·지연·탐지·평가·대응), 계층 방어, 물리 접근의 논리 통제 우회, 물리·정보 보안 결합 | 핵심 | ✅ |
+| 02 | `site-facility-design.md` | 입지 선정, CPTED, 구역·동선, 건물 구조 약점, 배선실·IDF, 서버실·데이터센터, 매체 보관, 증거 보관, 제한·근무 구역 | 핵심 | ✅ |
+| 03 | `perimeter-internal-controls.md` | 외곽 통제, 출입 통제 시스템·자격 증명, 보안 출입실·Tailgating, 방문자, 잠금장치·열쇠, Fail-safe·Fail-secure, 침입 탐지·영상 감시, 근무 구역 보안 | 핵심 | ✅ |
+| 04 | `power-environmental-controls.md` | 전원 이상 종류, UPS·발전기·이중 급전·PDU, 비상 전원 차단, HVAC·온습도·정전기·냉각, 누수·수해, 자연·인위적 재해, 설비 감시 | 핵심 | ✅ |
+| 05 | `fire-protection.md` | 화재 요소·예방, 감지기·경보, 화재 등급, 스프링클러 4방식, 가스계 소화와 사람의 안전, 장비 피해 최소화, 국가별 소방 기준 | 핵심 | ✅ |
+| 06 | `personnel-safety-emergency.md` | 비상 관리(계획·대피·인원 확인·연락·훈련), Duress, 출장·여행 보안, 근무자 안전, 교육 연결(내부자·소셜 미디어·MFA 피로) | 핵심 | ✅ |
+| 07 | `physical-security-operations.md` | 출입 기록 검토, 경보 감시·대응, 출입 수단 발급·회수, 설비 점검·시험, 승인된 물리 침투 시험, 물리 사고 대응, 공동 시설·시설 공급자 | 핵심 | ✅ |
+| 08 | `physical-security-in-practice.md` | 사무실·데이터센터·클라우드·5G 기지국/엣지·AI 연산 시설 적용, 점검 | 확장 | ✅ |
+
+문서별 메모:
+- 범위는 CISSP D3 3.8·3.9(3.9.1~3.9.9), D7 7.14(7.14.1~2)·7.15(7.15.1~4, 7.15.2 교육은 GRC Security Awareness & Training 링크), D5 5.1.4 Facilities. CCSP D3 3.2·3.4.1과도 연결. 지식베이스 문서에는 자격증 이름을 쓰지 않는다.
+- 인명 안전 최우선. Fail-safe(전원 상실 시 풀림)·Fail-secure(잠김) 출입문은 Saltzer·Schroeder의 Fail-safe Defaults와 다른 개념임을 03에서 밝힌다(LESSONS 1절).
+- 통제 기능(억제·지연·탐지·평가·대응)은 개념 모델이며 표준 분류 아님. Control Frameworks의 통제 기능(예방·탐지·교정·억제·복구·보완·지시)과 섞지 않는다.
+- 화재·인명 안전 코드(NFPA)는 미국 코드, 국내는 소방 법령·화재안전기준 우선. 설치 수치는 쓰지 않거나 국가·코드를 밝힌다. 법률 자문 아님.
+- 데이터센터 등급 체계는 규격·인증 기관마다 다르다. 특정 사업자의 등급 명칭을 일반 표준처럼 쓰지 않는다.
+- 매체 삭제는 Media Sanitization, 증거 수집·관리 연속성은 Incident Response 3.7, 연속성 계획은 BC. README "겹치기 쉬운 주제의 분리" 표를 따른다.
+- 제조사·제품명 없이 일반화한다.
+- README 검증 반영 메모: 01 탐지 후 남은 지연 시간 > 대응 시간(탐지 위치·경보 전달·평가·출동 포함, 개념적 설계 관계). 03 Fail-safe/Fail-secure와 피난 방향 탈출 가능성은 별도 검토(Fail-secure라도 내부에서 기계식 해제 가능). 04 전력 품질 분류는 IEEE 1159 계열 관점, Surge(과도)≠Swell(지속 상승). 05 준비작동식 단일·이중 인터록, 감지기 세부(공기흡입형·빔형·정온식·차동식·UV/IR). 07 Recommended≠Allowable. ISMS-P 항목명은 공식 안내서 명칭으로 쓴다.
 
 ### References — 하위영역 작성 시 파일명 확정
 

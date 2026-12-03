@@ -1,0 +1,170 @@
+# 한글 보안 용어 → 영어 명칭 (rules-authoring 5절 "영어 명칭 병기")
+# 열: 한글 용어 \t 영어 명칭 \t 약어(선택)
+# kb_check.py가 문서 본문 첫 등장에 영어 병기가 없으면 WARN, kb_terms.py --apply가 병기를 넣는다.
+# 뜻이 여럿인 말(인증, 인증 기관(CA/인증 심사 기관), 통제, 정책, 처리, 분류 등)은 넣지 않는다. 긴 용어를 먼저 둘 필요는 없다(스크립트가 긴 것부터 맞춘다).
+# --- 보안 속성
+기밀성	Confidentiality
+무결성	Integrity
+가용성	Availability
+부인방지	Non-repudiation
+# --- 신원·접근
+인가	Authorization
+접근 통제	Access Control
+최소 권한	Least Privilege
+직무 분리	Separation of Duties	SoD
+다중 인증	Multi-Factor Authentication	MFA
+특권 접근 관리	Privileged Access Management	PAM
+권한 상승	Privilege Escalation
+무차별 대입	Brute Force
+자격 증명	Credential
+# --- 암호
+대칭 암호	Symmetric Cryptography
+공개키 암호	Public-Key Cryptography
+해시 함수	Hash Function
+전자 서명	Digital Signature
+디지털 서명	Digital Signature
+키 교환	Key Exchange
+키 관리	Key Management
+키 파생	Key Derivation
+난수 생성기	Random Number Generator	RNG
+봉투 암호화	Envelope Encryption
+양자내성 암호	Post-Quantum Cryptography	PQC
+운용 모드	Mode of Operation
+암호 삭제	Cryptographic Erase
+# --- 위협·위험
+위협 모델링	Threat Modeling
+공격 표면	Attack Surface
+공격 트리	Attack Tree
+신뢰 경계	Trust Boundary
+피해 반경	Blast Radius
+취약점	Vulnerability
+위험 평가	Risk Assessment
+위험 관리	Risk Management
+위험 처리	Risk Treatment
+위험 수용	Risk Acceptance
+위험 전가	Risk Transfer
+위험 회피	Risk Avoidance
+위험 감소	Risk Mitigation
+잔여 위험	Residual Risk
+위험 성향	Risk Appetite
+위험 허용 수준	Risk Tolerance
+위험 등록부	Risk Register
+중간자 공격	Man-in-the-Middle	MITM
+재전송 공격	Replay Attack
+사회공학	Social Engineering
+서비스 거부	Denial of Service	DoS
+분산 서비스 거부	Distributed Denial of Service	DDoS
+# --- 아키텍처
+심층 방어	Defense in Depth
+기본 거부	Default Deny
+완전 중재	Complete Mediation
+단일 실패 지점	Single Point of Failure	SPOF
+고가용성	High Availability	HA
+내결함성	Fault Tolerance
+네트워크 분리	Network Segmentation
+보안 영역	Security Zone
+# --- 개발
+보안 요구사항	Security Requirements
+입력 검증	Input Validation
+출력 인코딩	Output Encoding
+정적 분석	Static Analysis
+동적 분석	Dynamic Analysis
+소프트웨어 공급망	Software Supply Chain
+# --- 운영
+보안 운영	Security Operations
+사고 대응	Incident Response
+위협 탐지	Threat Detection
+위협 헌팅	Threat Hunting
+오탐	False Positive
+미탐	False Negative
+침해 지표	Indicator of Compromise	IoC
+디지털 포렌식	Digital Forensics
+관리 연속성	Chain of Custody
+취약점 관리	Vulnerability Management
+패치 관리	Patch Management
+변경 관리	Change Management
+구성 관리	Configuration Management
+# --- 웹
+동일 출처 정책	Same-Origin Policy	SOP
+세션 관리	Session Management
+교차 사이트 스크립팅	Cross-Site Scripting	XSS
+교차 사이트 요청 위조	Cross-Site Request Forgery	CSRF
+서버 측 요청 위조	Server-Side Request Forgery	SSRF
+# --- 거버넌스·법
+보안 거버넌스	Security Governance
+보안 통제	Security Control
+규정 준수	Compliance
+실사	Due Diligence
+상당한 주의	Due Care
+보안 인식 교육	Security Awareness Training
+제3자 위험	Third-Party Risk
+법적 보존	Legal Hold
+데이터 주권	Data Sovereignty
+가명 처리	Pseudonymization
+익명 처리	Anonymization
+정보 주체	Data Subject
+# --- 자산·데이터
+자산 목록	Asset Inventory
+데이터 분류	Data Classification
+데이터 소유자	Data Owner
+데이터 수명주기	Data Lifecycle
+데이터 발견	Data Discovery
+데이터 최소화	Data Minimization
+데이터 잔존	Data Remanence
+매체 삭제	Media Sanitization
+데이터 유출 방지	Data Loss Prevention	DLP
+문서 권한 관리	Digital Rights Management	DRM
+클라우드 접근 보안 중개	Cloud Access Security Broker	CASB
+토큰화	Tokenization
+집적	Aggregation
+보존 기간	Retention Period
+# --- 업무 연속성
+업무 연속성	Business Continuity	BC
+재해 복구	Disaster Recovery	DR
+업무 영향 분석	Business Impact Analysis	BIA
+복구 전략	Recovery Strategy
+위기 관리	Crisis Management
+상호 지원 협약	Reciprocal Agreement
+대체 시설	Alternate Site
+# --- 네트워크
+방화벽	Firewall
+부하 분산기	Load Balancer
+캡슐화	Encapsulation
+이웃 탐색	Neighbor Discovery
+상태 추적	Stateful Inspection
+침입 탐지 시스템	Intrusion Detection System	IDS
+침입 방지 시스템	Intrusion Prevention System	IPS
+출발지 주소 위조	IP Spoofing
+# --- 2차 추가 (전수 점검 중 자주 보인 용어)
+신원	Identity
+계정 탈취	Account Takeover
+세션 탈취	Session Hijacking
+키 교체	Key Rotation
+인증서 폐기	Certificate Revocation
+신뢰 앵커	Trust Anchor
+위협 행위자	Threat Actor
+내부 이동	Lateral Movement
+보안 사고	Security Incident
+탐지 규칙	Detection Rule
+위험 매트릭스	Risk Matrix
+발생 가능성	Likelihood
+위험 소유자	Risk Owner
+악용 가능성	Exploitability
+보안 기준선	Security Baseline
+기본 보안 설정	Secure by Default
+실패 시 안전	Fail-safe
+공급망	Supply Chain
+역직렬화	Deserialization
+경쟁 조건	Race Condition
+보안 정책	Security Policy
+통제 프레임워크	Control Framework
+내부 감사	Internal Audit
+외부 감사	External Audit
+인적 보안	Personnel Security
+목표 복구 시간	Recovery Time Objective	RTO
+복구 목표 시간	Recovery Time Objective	RTO
+목표 복구 시점	Recovery Point Objective	RPO
+복구 목표 시점	Recovery Point Objective	RPO
+네트워크 접근 통제	Network Access Control	NAC
+가상 사설망	Virtual Private Network	VPN
+심층 패킷 검사	Deep Packet Inspection	DPI
