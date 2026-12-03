@@ -263,7 +263,7 @@ flowchart LR
 | Kyverno | Kubernetes 리소스 형태(YAML)로 정책을 쓴다. 검증(Validate), 변경(Mutate), 생성(Generate), 이미지 검증(Verify Images)을 지원하며 CEL 기반 정책 리소스도 있다 |
 | ValidatingAdmissionPolicy | Kubernetes 내장 기능. 외부 Webhook 없이 API Server 안에서 CEL(Common Expression Language) 식으로 검증한다. 정책(ValidatingAdmissionPolicy)과 적용 범위(ValidatingAdmissionPolicyBinding)를 함께 만들어야 적용된다 |
 
-- Admission 정책은 "누가 요청했는가"보다 "**무엇을 만들려 하는가**"(특권 컨테이너, 호스트 경로 마운트, 다른 Service Account 지정 등)를 검사한다. RBAC가 못 막는 위험한 설정을 여기서 막는다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승(Privilege Escalation) 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지)
+- Admission 정책은 "누가 요청했는가"보다 "**무엇을 만들려 하는가**"(특권 컨테이너, 호스트 경로 마운트, 다른 Service Account 지정 등)를 검사한다. RBAC가 못 막는 위험한 설정을 여기서 막는다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지)
 - `failurePolicy`는 두 곳에서 뜻이 다르다.
   - Admission Webhook: Webhook **호출이 실패**했을 때(응답 없음, 오류)의 처리. 기본값은 `Fail`(거부)이고 `Ignore`면 요청을 통과시킨다. Webhook이 정상 응답으로 거부(`allowed: false`)를 돌려주면 `Ignore`여도 거부된다.
   - ValidatingAdmissionPolicy: 정책 설정 오류나 CEL **평가 오류**의 처리.

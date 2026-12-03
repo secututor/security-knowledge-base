@@ -19,7 +19,7 @@
 
 | 층 | 질문 | 예 | 문서 |
 |----|------|----|:---:|
-| 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 기본 거부(Default Deny), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | 01, 02 |
+| 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 안전한 기본값(Fail-safe Defaults), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | 01, 02 |
 | 패턴 (Patterns) | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | 03, 04, 06, 07 |
 | 통제 (Controls) | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽(Firewall), 정책 엔진, 암호화, 로그 | 각 하위 영역 |
 
@@ -60,7 +60,7 @@ flowchart LR
 | 원칙 | 의미 | 깨지면 | 출처 |
 |------|------|--------|------|
 | 최소 권한(Least Privilege) | 필요한 만큼만, 필요한 동안만 허용 | 계정·서비스 하나의 침해가 전체로 확산 | Saltzer·Schroeder |
-| 기본 거부(Fail-safe Defaults) | 명시적으로 허용한 것만 허용 (허용 근거로 판단) | 규칙 누락이 곧 허용 | Saltzer·Schroeder |
+| 안전한 기본값(Fail-safe Defaults) | 명시적으로 허용한 것만 허용 (허용 근거로 판단) | 규칙 누락이 곧 허용 | Saltzer·Schroeder |
 | 완전 중재(Complete Mediation) | 모든 접근을 매번 검사 | 우회 경로, 캐시된 판단 악용 | Saltzer·Schroeder |
 | 단순성(Economy of Mechanism) | 보안 장치는 작고 단순하게 | 검증할 수 없는 복잡한 통제 | Saltzer·Schroeder |
 | 권한 분리(Separation of Privilege) | 중요한 작업은 둘 이상의 독립된 조건을 요구 | 한 사람·한 자격 증명(Credential)으로 위험한 작업 완료 | Saltzer·Schroeder |
@@ -71,7 +71,7 @@ flowchart LR
 | 복원력(Resilience) | 침해·장애를 전제로 버티고 회복 | 한 번의 사고가 장기 중단으로 | 시스템 보안·사이버 복원력 공학 |
 
 - Saltzer·Schroeder가 제시한 보호 설계 원칙은 여덟 가지다. 위 표의 다섯 가지 외에 Open Design, Least Common Mechanism, Psychological Acceptability가 있다. 여덟 원칙과 현대적 해석은 [Access Control Fundamentals 5.1 Saltzer·Schroeder 설계 원칙](../access-control/access-control-fundamentals.md#51-saltzerschroeder-설계-원칙)에 정리되어 있다.
-- 기본 거부(Fail-safe Defaults)와 기본 보안 설정(Secure by Default)은 가깝지만 같지 않다. 앞의 것은 접근 판단의 기본값이 거부라는 원칙이고, 뒤의 것은 제품의 초기 설정 전반이 안전해야 한다는 더 넓은 원칙이다.
+- 안전한 기본값(Fail-safe Defaults)과 기본 보안 설정(Secure by Default)은 가깝지만 같지 않다. 앞의 것은 접근 판단의 기본값이 거부라는 원칙이고, 뒤의 것은 제품의 초기 설정 전반이 안전해야 한다는 더 넓은 원칙이다.
 
 ---
 

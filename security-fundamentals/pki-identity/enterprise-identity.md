@@ -160,7 +160,7 @@ AD 침해의 대부분은 **관리자 계정이 덜 안전한 컴퓨터에 로�
 | 사용자 (Tier 2) | 직원 PC, 업무 단말 | 일상 업무 계정. 상위 계층 계정으로 로그인 금지 |
 
 - **상위 계층 계정은 하위 계층 시스템에 로그인하지 않는다.** 직원 PC가 악성코드에 감염되어도 도메인 관리자 자격 증명이 그 PC 메모리에 남지 않게 하기 위해서다.
-- 관리 작업은 전용 관리 단말(PAW(Privileged Access Workstation))에서 한다.
+- 관리 작업은 관리 전용 기기(PAW(Privileged Access Workstation))에서 한다.
 - Microsoft는 이 계층 모델을 폐기하지 않고, 클라우드·SaaS·API·자동화까지 포함하는 Enterprise Access Model로 확장했다. 대략 Tier 0은 Control Plane, Tier 1은 Management Plane과 Data/Workload Plane, Tier 2는 일반 사용자·애플리케이션 접근 경로(User and App Access)에 대응한다.
 - 특권 접근 관리(PAM(Privileged Access Management)) 전반은 [Access Control](../access-control/README.md)에서 다룬다.
 
@@ -237,7 +237,7 @@ SpecterOps가 2021년 발표한 연구 "Certified Pre-Owned: Abusing Active Dire
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 도메인 관리자가 일반 PC·서버에 로그인 | 그 PC에서 자격 증명 탈취 → 도메인 장악 | 계층 모델, 전용 관리 단말 |
+| 도메인 관리자가 일반 PC·서버에 로그인 | 그 PC에서 자격 증명 탈취 → 도메인 장악 | 계층 모델, 관리 전용 기기 |
 | SPN이 붙은 서비스 계정에 약한 비밀번호 | Kerberoasting으로 비밀번호 복원 | gMSA, 긴 무작위 비밀번호, AES 전용 |
 | 사전 인증 비활성화 계정 존재 | AS-REP Roasting | 사전 인증 필수, 해당 설정 정기 점검 |
 | `krbtgt` 비밀번호 장기 미변경 | 유출 시 Golden Ticket이 오래 유효 | 정기 교체. 침해 의심 시 **두 번 재설정**하되 사이에 기본 10시간 이상(티켓 최대 수명보다 길게) 간격을 둔다. `krbtgt`는 최근 두 개의 비밀번호를 유효 키로 유지하기 때문이다 |

@@ -20,7 +20,7 @@
 | 기초 (Fundamentals) | 데이터가 어떤 계층과 경로로 흐르는가? | OSI(Open Systems Interconnection)·TCP/IP(Transmission Control Protocol/Internet Protocol) 모델, IPv4·IPv6(Internet Protocol version 4·6) 주소와 전달 방식, 데이터·제어·관리 평면, 트래픽 흐름(North-South·East-West), 성능 지표 | 01 |
 | 프로토콜 (Protocols) | 각 계층에서 무엇으로 보호하는가? | IPsec(Internet Protocol Security), SSH(Secure Shell), TLS(Transport Layer Security), 이름 해석·라우팅·시간·관리 프로토콜의 보안 대안, 다층 프로토콜과 캡슐화(Encapsulation)의 영향 | 02 |
 | 구성요소 (Components) | 어떤 장비가 어디서 흐름을 통제하는가? | 라우터·스위치·방화벽(Firewall)·프록시·부하 분산기(Load Balancer), IDS(Intrusion Detection System)·IPS(Intrusion Prevention System)의 배치, 전송 매체, 장비 운영(전원 이중화·보증·지원) | 03 |
-| 접근 통제 (Network Access Control) | 누가 어떤 기기로 네트워크에 붙는가? | 포트 기반 접근 통제, AAA(Authentication, Authorization, Accounting) 프로토콜, NAC(Network Access Control), 단말 보안 | 04 |
+| 네트워크 접근 통제 (Network Access Control) | 누가 어떤 기기로 네트워크에 붙는가? | 포트 기반 접근 통제, AAA(Authentication, Authorization, Accounting) 프로토콜, NAC(Network Access Control), 단말 보안 | 04 |
 | 통신 경로 (Communication Channels) | 원격·외부와 어떻게 안전하게 잇는가? | 원격 접속과 관리 접속, 음성·영상·협업, 백홀·위성 같은 데이터 통신, 통신사·유지보수 업체 같은 제3자 연결 | 05 |
 | 무선 (Wireless) | 선이 없는 구간은 어떻게 지키는가? | Wi-Fi, Bluetooth, Zigbee, 위성, Li-Fi, 셀룰러(4G·5G) | 06 |
 | 가상화·엣지 (Virtualization·Edge) | 소프트웨어로 만든 네트워크는 무엇이 다른가? | VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레이, SDN(Software-Defined Networking)·SD-WAN(Software-Defined Wide Area Network)·NFV(Network Functions Virtualization), VPC(Virtual Private Cloud), CDN(Content Delivery Network), 엣지(Ingress·Egress·Peering), 융합 프로토콜 | 07 |

@@ -158,7 +158,7 @@ flowchart LR
 | 개념 | 내용 |
 |------|------|
 | 증거 능력과 증명력 | 사건과의 관련성, 진정성, 무결성(Integrity), 적법한 취득을 설명할 수 있어야 한다. 디지털 증거는 무결성 입증과 취급 이력 설명이 핵심이다. 구체적 요건은 각국의 증거법·절차법에 따른다 |
-| 관리 연속성 (Chain of Custody) | 누가 언제 무엇을 수집했고 누구에게 넘겼는지 끊김 없이 기록 → [Incident Response 3.7 디지털 포렌식(Digital Forensics)과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
+| 관리 연속성 (Chain of Custody) | 누가 언제 무엇을 수집했고 누구에게 넘겼는지 끊김 없이 기록 → [Incident Response 3.7 디지털 포렌식과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
 | 법적 보존 (Legal Hold) | 소송·법적 분쟁이 합리적으로 예상되거나 진행 중일 때 관련 자료의 삭제·변경을 막는 보존 조치. 보존 대상 자료와 보관자의 범위를 정하고, 통상의 보존 기간(Retention Period)·자동 삭제 정책을 그 범위에서 중지·조정한다. 규제 조사·감사에서도 보존 의무가 생길 수 있으나 근거는 관할권과 절차에 따라 다르다 |
 | 전자 증거 개시 (eDiscovery) | 소송에서 전자적으로 저장된 정보(ESI(Electronically Stored Information))를 식별·보존·수집·검토해 제출하는 절차 |
 

@@ -81,7 +81,7 @@ flowchart LR
 | 방법 | 내용 | 주의 |
 |------|------|------|
 | 메타데이터 분석 | 흐름의 크기·시간·주기, 접속 서버 이름, 인증서, 핸드셰이크 특징으로 이상 탐지 | 내용 없이 판단하므로 오탐(False Positive)이 생기고, 이름 암호화가 퍼지면 정보가 줄어듦 |
-| TLS 검사(복호화) | 프록시가 TLS를 풀어 검사하고 다시 암호화 | 검사 지점에 키와 평문이 모이는 고가치 표적. 개인정보·금융·의료 같은 범주는 예외 처리 → [Network Components & Devices 3.2 프록시와 부하 분산기(Load Balancer)](network-components.md#32-프록시와-부하-분산기) |
+| TLS 검사(복호화) | 프록시가 TLS를 풀어 검사하고 다시 암호화 | 검사 지점에 키와 평문이 모이는 고가치 표적. 개인정보·금융·의료 같은 범주는 예외 처리 → [Network Components & Devices 3.2 프록시와 부하 분산기](network-components.md#32-프록시와-부하-분산기) |
 | 끝점 기록 | 단말·서버에서 복호화된 뒤의 활동을 기록 | 단말 탐지 도구의 범위와 운영 → [Threat Detection](../security-operations/threat-detection.md) |
 | 서비스 메시·애플리케이션 기록 | 서비스 사이 통신을 애플리케이션 수준에서 기록 | 클라우드 네이티브 환경에서 네트워크 센서를 대신함 |
 
@@ -96,7 +96,7 @@ flowchart LR
 | 상태 기반 프로토콜 분석 (Stateful Protocol Analysis) | 프로토콜 정의와 다른 동작을 찾음 | 프로토콜 악용을 잡음 | 프로토콜마다 분석 모듈이 필요하고 처리 부담이 큼 |
 
 - 같은 지침은 이와 별도의 축으로, IDPS(Intrusion Detection and Prevention System)를 보는 위치에 따라 네트워크 기반, 무선, 네트워크 행위 분석(NBA(Network Behavior Analysis)), 호스트 기반의 네 유형으로 나눈다. 탐지 방식 3종과 유형 4종은 서로 다른 분류다. 장비 유형과 배치는 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
-- 기계 학습(ML(Machine Learning))을 쓰는 도구도 이상 탐지나 분류의 한 형태다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
+- 기계 학습(ML(Machine Learning))을 쓰는 도구도 이상 탐지나 분류의 한 형태로, 기준선과 학습 데이터가 정확하고 대표성이 있어야 오탐·미탐(False Negative)이 줄어든다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
 
 **조정 (Tuning)**
 

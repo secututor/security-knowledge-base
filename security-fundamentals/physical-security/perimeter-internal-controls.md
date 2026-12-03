@@ -135,7 +135,7 @@
 
 - **출입 통제 쪽의 잠금 상태와 피난 방향의 탈출 가능성은 따로 검토한다.** Fail-secure 문이라도 안쪽에서는 기계식 손잡이나 별도 해제 장치로 열 수 있게 설계할 수 있다. 반대로 Fail-safe라고 해서 그 문이 피난 요건을 자동으로 충족하는 것도 아니다.
 - 화재 경보와 연동해 문을 푸는 구성, 비상 해제 버튼, 정전 시 비상 전원 공급 시간은 적용되는 인명 안전 기준과 함께 정한다 → [Personnel Safety & Emergency Management](personnel-safety-emergency.md)
-- 이 용어는 정보 보안 설계 원칙의 Fail-safe Defaults(명시적 허용이 없으면 거부)와 다른 개념이다. 이름이 비슷하지만 하나는 전원 상실 시 문의 물리적 상태, 다른 하나는 접근 판단의 기본값이다 → [Security Architecture Fundamentals](../security-architecture/security-architecture-fundamentals.md)
+- 이 용어는 정보 보안 설계 원칙인 안전한 기본값(Fail-safe Defaults, 명시적 허용이 없으면 거부)과 다른 개념이다. 이름이 비슷하지만 하나는 전원 상실 시 문의 물리적 상태, 다른 하나는 접근 판단의 기본값이다 → [Security Architecture Fundamentals](../security-architecture/security-architecture-fundamentals.md)
 - 정보 시스템의 장애 시 동작(fail-open·fail-closed)과도 구분한다. 물리 문은 사람의 생명이 걸려 있어 판단 기준이 다르다.
 
 ### 3.7 침입 탐지와 영상 감시

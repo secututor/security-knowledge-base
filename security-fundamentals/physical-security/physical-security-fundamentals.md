@@ -76,9 +76,9 @@
 | 인위적 · 우발적 | 공사 중 케이블 절단, 장비 오조작, 음료 엎지름, 문 열어 두기 | 작업 절차, 구역 통제, 교육, 표지 |
 | 기술적 · 환경적 | 정전, 전압 이상, 공조 고장, 누수, 화재, 설비 노후 | 전원·공조 이중화, 감지, 소화, 유지보수 |
 
-- *NIST SP 800-30 Rev. 1*은 위협 원천(Threat Source)을 적대적(Adversarial)·우발적(Accidental)·구조적(Structural)·환경적(Environmental)으로 나누는 예시 분류를 제시하며, 조직이 조정해 쓸 수 있다. 조직이 통제하는 장비·설비·소프트웨어의 고장(자체 UPS(Uninterruptible Power Supply) 고장 등)은 구조적, 조직 통제 밖의 전력망·통신 기반시설 장애는 환경적으로 볼 수 있다. 같은 정전도 직원의 실수면 우발적, 고의 절단이면 적대적이다 → [Risk Assessment](../threat-modeling/risk-assessment.md)
+- *NIST SP 800-30 Rev. 1*은 위협 출처(Threat Source)를 적대적(Adversarial)·우발적(Accidental)·구조적(Structural)·환경적(Environmental)으로 나누는 예시 분류를 제시하며, 조직이 조정해 쓸 수 있다. 조직이 통제하는 장비·설비·소프트웨어의 고장(자체 UPS(Uninterruptible Power Supply) 고장 등)은 구조적, 조직 통제 밖의 전력망·통신 기반시설 장애는 환경적으로 볼 수 있다. 같은 정전도 직원의 실수면 우발적, 고의 절단이면 적대적이다 → [Risk Assessment](../threat-modeling/risk-assessment.md)
 - 같은 사건도 원인이 여럿일 수 있다. 화재는 설비 고장(기술적)일 수도, 방화(의도적)일 수도 있고, 홍수 피해는 입지(자연)와 배수 설비 결함(기술적)이 함께 만든다.
-- 위협 원천과 위협 사건(Threat Event)은 구분한다. UPS 고장은 원천이고 서버 전원 중단은 사건이며, 영향은 서비스 중단이다. 위험 평가에서 이 둘을 섞으면 같은 위험을 두 번 세거나 원인을 놓친다.
+- 위협 출처와 위협 사건(Threat Event)은 구분한다. UPS 고장은 위협 출처이고 서버 전원 중단은 사건이며, 영향은 서비스 중단이다. 위험 평가에서 이 둘을 섞으면 같은 위험을 두 번 세거나 원인을 놓친다.
 - 감염병 유행처럼 시설은 멀쩡하지만 사람이 출근할 수 없는 사건도 있다. 이런 사건은 시설 통제보다 업무 연속성(Business Continuity)의 대상이다 → [Business Continuity](../business-continuity/README.md)
 
 ### 3.2 통제 기능
@@ -248,7 +248,7 @@ flowchart LR
 
 - 다음: [Site & Facility Design](site-facility-design.md)
 - 심층 방어의 일반 원칙: [Defense in Depth](../security-architecture/defense-in-depth.md)
-- 위험 평가와 위협 원천: [Risk Assessment](../threat-modeling/risk-assessment.md)
+- 위험 평가와 위협 출처: [Risk Assessment](../threat-modeling/risk-assessment.md)
 - 통제 기능의 일반 분류: [Control Frameworks](../governance-risk-compliance/control-frameworks.md)
 - 출입 권한의 부여·회수: [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
 - 로드맵: [Physical Security](README.md)
@@ -258,7 +258,7 @@ flowchart LR
 | 문서 | 이 문서에서의 사용 |
 |------|-------------------|
 | *NIST SP 800-53 Rev. 5* | 물리·환경 보호 통제 계열의 범위 |
-| *NIST SP 800-30 Rev. 1* | 위협 원천의 네 유형 |
+| *NIST SP 800-30 Rev. 1* | 위협 출처의 네 유형 |
 | *ISO/IEC 27002:2022* | 통제의 네 주제와 물리 통제 14개 |
 | KISA, ISMS-P 인증 기준 | 물리 보안 분야의 범위 |
 | IAEA Nuclear Security Series No. 10-G (Rev. 1) | 국가 위협 평가와 설계 기준 위협(DBT) |

@@ -220,16 +220,16 @@ flowchart LR
 
 ### 3.11 융합 프로토콜
 
-융합 프로토콜(Converged Protocol)은 **원래 전용 망에서 쓰던 저장·음성·메모리 통신을 IP·이더넷 같은 범용 네트워크 위로 옮긴 프로토콜**이다. 전용 망의 물리적 분리가 주던 보호가 사라지므로, 그만큼을 네트워크 분리와 인증으로 채워야 한다.
+융합 프로토콜(Converged Protocol)은 **원래 전용 망에서 쓰던 저장·음성·고속 연산 트래픽을 IP·이더넷 같은 공유 네트워크에 싣는 프로토콜**이다(아래 표). CXL(Compute Express Link)은 IP·이더넷이 아니라 PCIe(Peripheral Component Interconnect Express) 기반으로 프로세서·메모리·가속기 연결을 확장하는 고속 연결 기술이라 성격이 다르지만, 메모리가 여러 장치에 공유된다는 점에서 함께 다룬다. 전용 망이나 장치 안 연결의 물리적 분리가 주던 보호가 줄어드므로, 그만큼을 분리와 인증, 규격의 보호 기능으로 채워야 한다.
 
 | 프로토콜 | 원래 영역 | 보안에서 볼 점 |
 |----------|-----------|---------------|
-| iSCSI(Internet Small Computer Systems Interface) | 저장 장치 연결(SCSI)을 TCP/IP 위로 | 저장 데이터가 IP망으로 흐름. 규격은 개시자·대상의 CHAP(Challenge-Handshake Authentication Protocol) 인증 구현과 IPsec 지원을 요구하며, 실제 적용은 비밀값 강도와 망 환경에 따라 정함(평문 망의 CHAP은 오프라인 사전 공격 위험). 저장 전용 망 분리 |
+| iSCSI(Internet Small Computer Systems Interface) | 저장 장치 연결(SCSI)을 TCP/IP 위로 | 저장 데이터가 IP망으로 흐름. 규격은 개시자·대상의 CHAP(Challenge-Handshake Authentication Protocol) 인증 구현과 IPsec 지원을 요구하며, 실제 적용은 비밀값 강도와 망 환경에 따라 정함(평문 망의 CHAP은 오프라인 사전 공격 위험). CHAP은 인증만 하고 데이터를 암호화하지 않으므로 기밀성(Confidentiality)·무결성은 IPsec으로 얻음. 저장 전용 망 분리 |
 | VoIP(Voice over Internet Protocol) | 전화망을 IP 위로 | 신호·미디어 보호, 음성 VLAN 분리 → [Secure Communication Channels 3.5 음성·영상·협업](secure-communication-channels.md#35-음성영상협업) |
 | InfiniBand over Ethernet (RoCE(RDMA over Converged Ethernet)) | 고속 연산망의 원격 메모리 직접 접근(RDMA(Remote Direct Memory Access))을 이더넷 위로 | 데이터 이동을 네트워크 카드 하드웨어가 처리하고 데이터 경로가 운영체제 커널의 네트워크 스택을 우회할 수 있다. 그래서 커널 기반 호스트 방화벽·검사 도구가 데이터 경로를 보지 못할 수 있다(카드·드라이버·가상화 계층·네트워크 장비에 따라 다르며, 모든 RDMA 트래픽이 방화벽을 우회하는 것은 아님). 전용 망 분리, 카드·스위치·호스트에서의 RDMA 접근 통제 검토, 메모리 등록·접근 권한 관리, 카드·드라이버 보안 설정 |
-| CXL(Compute Express Link) | 프로세서·메모리·가속기 사이의 고속 연결 | 서버 안이나 랙 안의 연결이 공유 메모리로 확장됨. 규격은 IDE(Integrity and Data Encryption)로 기밀성(Confidentiality)·무결성·재전송 방지를 정의하지만, 프로토콜 종류별 보호 범위가 다르고 일부 링크 제어 정보는 보호되지 않을 수 있음. 장치·플랫폼의 지원 범위와 실제 활성화 확인 |
+| CXL | 프로세서·메모리·가속기 사이의 PCIe 기반 고속 연결 | 서버 안이나 랙 안의 연결이 공유 메모리로 확장됨. 규격은 PCIe IDE(Integrity and Data Encryption) 기반 링크 보호(기밀성·무결성·재전송 방지)를 정의하지만, 어떤 데이터·제어 정보가 암호화·무결성 보호되는지는 CXL 프로토콜과 동작 모드에 따라 다름. 장치·플랫폼의 지원 범위와 실제 활성화 확인 |
 
-- 저장·고속 연산망은 성능 때문에 암호화를 끄는 경우가 많다. 그렇다면 **물리 또는 논리 분리와 접근 통제가 유일한 보호**이므로 업무망과 섞지 않는다.
+- 저장·고속 연산망은 성능 때문에 암호화를 끄는 경우가 많다. 그렇다면 **물리 또는 논리 분리와 접근 통제가 주된 보호**이므로 업무망과 섞지 않는다.
 - AI 학습·추론 클러스터의 고속 연결망이 대표적인 예다 → [AI Security](../../ai-security/README.md).
 
 ### 3.12 어디에 쓰이는가
@@ -274,7 +274,7 @@ flowchart LR
 | VXLAN (*RFC 7348*, Informational) | 24비트 망 번호 | UDP (IANA(Internet Assigned Numbers Authority) 등록 기본 목적지 포트 4789, 구현에서 바꿀 수 있음) | 없음 |
 | GENEVE (*RFC 8926*) | 24비트 망 번호 + 가변 옵션 | UDP (IANA 등록 기본 목적지 포트 6081) | 없음 (옵션으로 확장 가능하나 형식 자체는 보호하지 않음) |
 
-- 어느 형식도 자체적으로 기밀성(Confidentiality)·무결성을 주지 않는다. 터널 전체 보호는 IPsec, 이더넷 링크 한 구간 보호는 MACsec이 맡는다.
+- 어느 형식도 자체적으로 기밀성·무결성을 주지 않는다. 터널 전체 보호는 IPsec, 이더넷 링크 한 구간 보호는 MACsec이 맡는다.
 - 터널 끝점이 "허용된 상대 주소에서 온 캡슐화 패킷만 받는다"는 규칙이 있어야 외부에서 위조한 캡슐화 패킷을 막을 수 있다. 경계에서 캡슐화 포트로 들어오는 외부 트래픽을 차단한다.
 
 ### 5.2 규격과 지침

@@ -84,7 +84,7 @@ flowchart LR
 | 차단기(Circuit Breaker) | 실패하는 의존 서비스 호출을 일시 중단해 연쇄 장애를 막음 | 차단 시 대체 응답 설계 |
 | 요청 제한 | 과도한 요청을 제한해 서비스 거부(DoS(Denial of Service))를 완화 | 정상 사용자에게 주는 영향 |
 
-- 보안 구성요소(IdP(Identity Provider), 인가(Authorization) 서비스, 키 관리(Key Management), 로그 수집)도 가용성 설계 대상이다. 이들이 멈추면 서비스 전체가 멈추거나 보안 없이 동작하게 된다([Defense in Depth 3.5 단일 실패 지점(SPOF(Single Point of Failure)) 제거](defense-in-depth.md#35-단일-실패-지점-제거)).
+- 보안 구성요소(IdP(Identity Provider), 인가(Authorization) 서비스, 키 관리(Key Management), 로그 수집)도 가용성 설계 대상이다. 이들이 멈추면 서비스 전체가 멈추거나 보안 없이 동작하게 된다([Defense in Depth 3.5 단일 실패 지점 제거](defense-in-depth.md#35-단일-실패-지점-제거)).
 - 서비스 거부 공격 대응은 이중화만으로 부족하다. 앞단의 흡수 용량(콘텐츠 전송망, 사업자 차원의 완화 서비스)과 요청 제한을 함께 둔다.
 
 ### 3.2 백업과 격리
@@ -150,7 +150,7 @@ flowchart LR
 | 기능 축소 | 핵심 기능만 남기고 나머지 중단 | 결제는 유지하고 추천 기능은 중단 |
 
 - 같은 이름이 분야마다 다르게 쓰인다. 전자식 출입 통제에서 "fail-safe" 잠금장치는 전원이 끊기면 잠금이 **풀리는** 장치, "fail-secure" 잠금장치는 전원이 끊겨도 **잠긴 채로** 있는 장치를 가리킨다.
-  이는 전원 상실 시 잠금 기능의 상태일 뿐이며, 안쪽에서의 비상 탈출 가능 여부와는 별개다(fail-secure 잠금장치도 안쪽에서는 기계식으로 나갈 수 있게 설계하며, 실제 적용은 소방·피난 규정과 함께 검토한다). 접근 판단 원칙인 기본 거부(Fail-safe Defaults)와는 다른 개념이다([Security Architecture Fundamentals 3.2 설계 원칙의 현대적 해석](security-architecture-fundamentals.md#32-설계-원칙의-현대적-해석)).
+  이는 전원 상실 시 잠금 기능의 상태일 뿐이며, 안쪽에서의 비상 탈출 가능 여부와는 별개다(fail-secure 잠금장치도 안쪽에서는 기계식으로 나갈 수 있게 설계하며, 실제 적용은 소방·피난 규정과 함께 검토한다). 접근 판단 원칙인 안전한 기본값(Fail-safe Defaults)과는 다른 개념이다([Security Architecture Fundamentals 3.2 설계 원칙의 현대적 해석](security-architecture-fundamentals.md#32-설계-원칙의-현대적-해석)).
 - Fail-open을 택한 기능도 무제한 허용이 아니라 제한된 권한·기능만 허용하고, 그 상태를 기록·경보한다.
 - 장애 시 동작은 설계 문서에 자원별로 적고, 실제로 그렇게 동작하는지 장애 시험으로 확인한다.
 
@@ -245,7 +245,7 @@ flowchart LR
 
 - 이전: [Identity-Centric Architecture](identity-centric-architecture.md)
 - 다음: [Security Architecture in Practice](security-architecture-in-practice.md)
-- 여러 겹의 통제와 단일 실패 지점: [Defense in Depth](defense-in-depth.md)
+- 여러 겹의 통제와 단일 실패 지점(SPOF(Single Point of Failure)): [Defense in Depth](defense-in-depth.md)
 - 영역 분리와 백업 영역: [Network Segmentation](network-segmentation.md)
 - 키의 백업과 복구: [Key Management](../cryptography/key-management.md)
 - 위험 처리와 개선: [Risk Treatment](../threat-modeling/risk-treatment.md)

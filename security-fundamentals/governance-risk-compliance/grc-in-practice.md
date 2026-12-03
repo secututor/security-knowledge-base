@@ -74,7 +74,7 @@ flowchart LR
 | 거버넌스 | 서비스별 책임자(데이터·시스템 소유자) 지정, 개발 보안 예외의 승인권자 → [Security Governance Fundamentals 3.2 역할과 책임](security-governance-fundamentals.md#32-역할과-책임) |
 | 정책·기준 | 개발 보안 정책, 보안 요구사항 기준, 배포 전 보안 게이트 → [Security Requirements](../secure-development/security-requirements.md) |
 | 위험 | 신규 기능의 위협 모델링(Threat Modeling) 결과를 위험 등록부(Risk Register)로 연결, 미해결 취약점(Vulnerability)의 위험 수용 → [Risk Treatment](../threat-modeling/risk-treatment.md) |
-| 외부 의무 | 개인정보 처리(수집 최소화, 권리 요청 기능), 카드 결제 환경의 산업 표준, 고객 계약의 보안 요구 → [Privacy 3.4 정보 주체(Data Subject)의 권리](privacy.md#34-정보-주체의-권리) |
+| 외부 의무 | 개인정보 처리(수집 최소화, 권리 요청 기능), 카드 결제 환경의 산업 표준, 고객 계약의 보안 요구 → [Privacy 3.4 정보 주체의 권리](privacy.md#34-정보-주체의-권리) |
 | 사람·제3자 | 외주 개발사의 저장소·배포 권한, 계약 종료 시 비밀 값 교체, 개발자 교육 → [Personnel & Third-Party Security 3.9 어디에 쓰이는가](personnel-third-party-security.md#39-어디에-쓰이는가) |
 | 확인 | 개발 보안 활동의 증거(리뷰·시험 기록), 배포 파이프라인 설정의 지속적 점검 |
 

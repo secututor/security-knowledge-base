@@ -70,7 +70,7 @@ flowchart LR
 | 02 | [Security Logging](security-logging.md) | 무엇을 기록할지, 로그 원천, 형식과 시간 동기화, 보존과 무결성(Integrity), 로그와 개인정보 | 핵심 |
 | 03 | [SIEM & Security Data Pipeline](siem-data-pipeline.md) | 수집·정규화·저장·상관분석, SIEM과 데이터 레이크, 자동화(SOAR(Security Orchestration, Automation and Response)) | 핵심 |
 | 04 | [Threat Detection](threat-detection.md) | 시그니처·행위·이상 탐지, 탐지 엔지니어링과 규칙 관리, MITRE ATT&CK 기반 커버리지, 경보 분류와 오탐(False Positive) 관리 | 핵심 |
-| 05 | [Incident Response](incident-response.md) | *NIST SP 800-61 Rev. 3* 기반 대응 흐름, 준비·탐지·분석·격리·근절·복구, 디지털 포렌식(Digital Forensics)과 증거 보존(Chain of Custody), 소통, 사후 검토와 재발 방지 | 핵심 |
+| 05 | [Incident Response](incident-response.md) | *NIST SP 800-61 Rev. 3* 기반 대응 흐름, 준비·탐지·분석·격리·근절·복구, 디지털 포렌식(Digital Forensics)과 증거 보존과 관리 연속성(Chain of Custody), 소통, 사후 검토와 재발 방지 | 핵심 |
 | 06 | [Threat Intelligence](threat-intelligence.md) | 전략·운영·전술 인텔리전스, IoC(Indicator of Compromise)와 TTP(Tactics, Techniques, and Procedures), IoC의 수집·검증·공유(STIX·TAXII, ISAC(Information Sharing and Analysis Center)·ISAO(Information Sharing and Analysis Organization)), 정보의 신뢰도·유효기간·배포 범위 | 확장 |
 | 07 | [Vulnerability & Patch Management](vulnerability-patch-management.md) | 운영 자산의 취약점 식별·우선순위·패치·예외, 자산 목록(Asset Inventory), 노출 관리 | 확장 |
 | 08 | [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md) | 가설 기반 헌팅, 공격자 모방과 퍼플팀, 탐지 검증 | 확장 |

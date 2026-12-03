@@ -160,7 +160,7 @@
 | 주제 | 이 문서와의 연결 | 자세한 내용 |
 |------|------|------|
 | 내부자 위협 | 출입 권한 남용, 협박이나 매수에 의한 내부자 협력, 이상 행동 신고 | [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md), [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md) |
-| 소셜 미디어 | 출입증 사진·사무실 내부 사진·출장 일정 공개가 사칭·침입·표적 공격에 쓰임 | [Security Awareness & Training 3.3 사회공학(Social Engineering) 유형과 교육 주제](../governance-risk-compliance/security-awareness-training.md#33-사회공학-유형과-교육-주제) |
+| 소셜 미디어 | 출입증 사진·사무실 내부 사진·출장 일정 공개가 사칭·침입·표적 공격에 쓰임 | [Security Awareness & Training 3.3 사회공학 유형과 교육 주제](../governance-risk-compliance/security-awareness-training.md#33-사회공학-유형과-교육-주제) |
 | 다중 인증(MFA(Multi-Factor Authentication)) 피로 공격 | 출장 중 낯선 시간대·장소에서 반복 승인 요청을 무심코 승인 | [Identity Attacks](../pki-identity/identity-attacks.md), [Authentication Methods](../pki-identity/authentication-methods.md) |
 | 비상 행동 | 경보 구분, 대피 경로, 집결지, 협박 시 행동 | 이 문서 3.2~3.5 |
 | 출장 | 기기·네트워크·분실 대응 | 이 문서 3.6 |

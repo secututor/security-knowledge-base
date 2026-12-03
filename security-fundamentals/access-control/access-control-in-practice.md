@@ -94,7 +94,7 @@ flowchart LR
 | 판단 근거 | 사용자·그룹·Service Account, 요청한 자원·동사, 생성하려는 객체 내용 |
 | 자주 뚫리는 곳 | `cluster-admin` 바인딩, `system:masters` 그룹 인증서 발급, `bind`·`escalate`·`impersonate`, Pod·워크로드 생성·수정 권한으로 같은 네임스페이스의 더 높은 권한 Service Account 사용, 토큰 자동 마운트 방치, 특권 컨테이너, Admission 예외 범위 |
 
-- RBAC는 **누가** 요청하는지를, Admission 정책은 **무엇을** 만들려는지를 본다. 둘 중 하나만 있으면 다른 쪽 경로로 권한이 새어 나간다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승(Privilege Escalation) 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지), [Policy Engines 5.4 Kubernetes Admission 정책](policy-engines.md#54-kubernetes-admission-정책)
+- RBAC는 **누가** 요청하는지를, Admission 정책은 **무엇을** 만들려는지를 본다. 둘 중 하나만 있으면 다른 쪽 경로로 권한이 새어 나간다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지), [Policy Engines 5.4 Kubernetes Admission 정책](policy-engines.md#54-kubernetes-admission-정책)
 - 워크로드 쪽은 Service Account 분리, 토큰 자동 마운트 해제, root가 아닌 실행, capability 최소화를 기본으로 둔다 → [Least Privilege 3.5 프로그램·서비스의 최소 권한](least-privilege.md#35-프로그램서비스의-최소-권한)
 
 ### 3.3 클라우드

@@ -166,7 +166,7 @@ flowchart LR
 | 원본 보존 | 디지털 증거는 원본을 바꾸지 않고 분석은 사본으로 하며, 무결성 검증(해시 등)은 수집 절차에서 수행 → [Incident Response 3.7](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
 | 보존 기간(Retention Period) | 조사·소송·규제와 법적 보존(Legal Hold) 요구가 끝났는지 확인한 권한자의 승인 후 반환·폐기한다 |
 
-- 증거 수집 절차와 관리 연속성 기록 항목은 [Incident Response 3.7 디지털 포렌식(Digital Forensics)과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존)에, 법적 보존(Legal Hold)과 조사 유형은 [Legal, Regulatory & Investigations](../governance-risk-compliance/legal-regulatory-investigations.md)에 있다. 이 절은 보관 공간의 물리 요구만 다룬다.
+- 증거 수집 절차와 관리 연속성 기록 항목은 [Incident Response 3.7 디지털 포렌식과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존)에, 법적 보존(Legal Hold)과 조사 유형은 [Legal, Regulatory & Investigations](../governance-risk-compliance/legal-regulatory-investigations.md)에 있다. 이 절은 보관 공간의 물리 요구만 다룬다.
 - 증거의 인정 요건은 나라와 조사 유형에 따라 다르다. 보관 절차는 조직의 법무 검토를 거친다.
 
 ### 3.8 제한 구역과 근무 구역

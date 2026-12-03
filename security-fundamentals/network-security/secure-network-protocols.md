@@ -63,7 +63,7 @@ IPsec은 **IP 계층에서 패킷을 보호하는 프로토콜 묶음**이다. �
 |----------|---------|
 | ESP(Encapsulating Security Payload) | SA 구성에 따라 기밀성(Confidentiality), 무결성·출처 인증, 재전송 방지를 제공한다. 암호화와 인증을 함께 쓰거나 하나의 알고리즘(AEAD(Authenticated Encryption with Associated Data))으로 둘 다 얻을 수 있고, 무결성만 쓰는 구성도 가능하다. 일반적인 VPN 구성에서 주로 쓰인다 |
 | AH(Authentication Header) | 무결성·출처 인증(재전송 방지 선택)만 제공하고 기밀성은 없다. 전송 중 바뀌지 않는 IP 헤더 필드까지 보호하므로 주소를 바꾸는 NAT(Network Address Translation)와 함께 쓰기 어렵다 |
-| IKEv2(Internet Key Exchange Protocol Version 2) | 두 끝점이 서로를 인증하고, 보호에 쓸 SA(Security Association, 보안 연관)와 키를 설정·갱신 |
+| IKEv2(Internet Key Exchange Protocol Version 2) | 두 끝점이 서로를 인증하고, 보호에 쓸 SA(Security Association, 보안 연관)와 키를 설정·갱신. SA는 단방향이라 양방향 통신에는 보통 방향마다 하나씩 쓴다 |
 | 보안 정책(Security Policy) | 어떤 트래픽을 보호하고, 통과시키고, 버릴지 정한 규칙 |
 
 IPsec은 두 가지 모드로 쓴다.
@@ -161,7 +161,7 @@ flowchart LR
 | 라우팅 세션 자체 | 위조 패킷으로 세션을 끊거나 가로챔 | 세션 인증, 이웃에서 온 패킷인지 확인하는 기법 |
 
 - RPKI 기반 출발지 검증은 **경로를 처음 알린 AS(Autonomous System)가 그 주소를 알릴 권한이 있는지**를 확인한다. 경로 전체가 정당한지는 확인하지 않으므로, 경로 중간을 위조하는 공격은 막지 못한다. AS 경로 전체를 서명·검증하는 BGPsec은 출발지 검증을 대체하지 않고 보완하며, 실제로 쓰려면 경로에 참여하는 AS들의 상호 운용·키 관리·배치가 필요하다. BGPsec도 실제 패킷이 지나는 경로나 경로상 AS의 정직한 동작까지 보장하지는 않는다.
-- 출발지 검증은 주소 소유자가 RPKI에 권한 정보를 등록하고, 경로를 받는 쪽이 검증을 켜야 효과가 있다. 한쪽만으로는 동작하지 않는다.
+- 출발지 검증은 주소 소유자가 RPKI에 권한 정보(ROA(Route Origin Authorization))를 등록하고, 경로를 받는 쪽이 검증을 켜야 효과가 있다. 한쪽만으로는 동작하지 않는다.
 - 위조 출발지 주소 필터링은 [Network Security Fundamentals 5.2 주소 범위와 특수 주소](network-security-fundamentals.md#52-주소-범위와-특수-주소)에 있다.
 
 ### 3.6 시간 동기화 보안

@@ -26,7 +26,7 @@
 | 한 겹이 뚫리면 무엇이 남는가 | 서로 다른 종류의 통제 여러 겹, 계층 간 독립성, 단일 실패 지점(SPOF(Single Point of Failure)) 제거 | [02](defense-in-depth.md) |
 | 무엇을 근거로 접근을 허용하는가 | 위치가 아닌 신원(Identity)·기기·맥락, 자원·세션 단위 판단, PEP(Policy Enforcement Point)·PDP(Policy Decision Point) 배치 | [03](zero-trust.md) |
 | 침해가 어디까지 번지는가 | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, 관리망 분리 | [04](network-segmentation.md) |
-| 처음부터 안전하게 만들었는가 | 안전한 기본값, 공격 표면(Attack Surface) 축소, 취약점(Vulnerability) 유형 제거 | [05](secure-by-design.md) |
+| 처음부터 안전하게 만들었는가 | 기본 보안 설정(Secure by Default), 공격 표면(Attack Surface) 축소, 취약점(Vulnerability) 유형 제거 | [05](secure-by-design.md) |
 | 신원 체계는 튼튼한가 | SSO(Single Sign-On), 조건부 접근, 지속적 접근 평가, 기기 신뢰, 신원 평면 보호 | [06](identity-centric-architecture.md) |
 | 막지 못하면 어떻게 되돌아오는가 | 이중화, 격리 백업, 신뢰 기반 우선 복구, 장애 시 동작 | [07](resilience-recovery.md) |
 

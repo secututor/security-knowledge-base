@@ -112,7 +112,7 @@ EPSS는 FIRST의 EPSS SIG(Special Interest Group)가 관리하는 **악용 예�
 CISA(Cybersecurity and Infrastructure Security Agency)의 KEV 목록은 **실제로 악용된 것이 확인된** 취약점의 목록이다.
 목록에 오르려면 CVE 번호가 있고, 실제 악용 증거가 있으며, 공급사 패치나 완화 조치 같은 실행 가능한 조치 방법이 있어야 한다.
 
-- 미국 연방 민간 행정부 기관에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지침(BOD(Binding Operational Directive)) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
+- 미국 연방 민간 행정부 기관에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지시(BOD(Binding Operational Directive)) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
 - KEV는 "있다/없다"의 신호다. 목록에 없다고 악용되지 않는 것은 아니다. 목록은 확인된 사례만 담는다.
 
 ### 3.4 SSVC
@@ -286,7 +286,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | 개인정보 침해 | 7 | 수만 명 이상 |
 | **영향 평균(사업 영향)** | **6.5 → 높음** | |
 
-가능성 높음 × 영향 높음 → 전체 심각도 **Critical**. 이 결과는 [Risk Assessment 3.7 위협 모델에서 위험 등록부(Risk Register)로](risk-assessment.md#37-위협-모델에서-위험-등록부로)의 R-01과 같은 결론이다.
+가능성 높음 × 영향 높음 → 전체 심각도 **Critical**. 이 결과는 [Risk Assessment 3.7 위협 모델에서 위험 등록부로](risk-assessment.md#37-위협-모델에서-위험-등록부로)의 R-01과 같은 결론이다.
 
 ### 5.5 SSVC를 조직에 맞게 쓰기
 

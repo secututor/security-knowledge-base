@@ -34,7 +34,7 @@
 | 서버실 비상 전원 차단 버튼을 실수로 누름 | 없음 | 즉시 전체 정지 |
 | 건물 설비 제어 시스템 침해 후 냉각 정지 | 있음 | 원격에서 물리적 정지를 일으킴 |
 
-- 물리 환경의 실패는 대부분 공격이 아니라 고장·실수·자연에서 온다. [Physical Security Fundamentals 3.1 물리 위협의 분류](physical-security-fundamentals.md#31-물리-위협의-분류)의 구조적·우발적·환경적 위협 원천이 이 문서의 주 대상이다.
+- 물리 환경의 실패는 대부분 공격이 아니라 고장·실수·자연에서 온다. [Physical Security Fundamentals 3.1 물리 위협의 분류](physical-security-fundamentals.md#31-물리-위협의-분류)의 구조적·우발적·환경적 위협 출처가 이 문서의 주 대상이다.
 - 마지막 행처럼 설비 제어 시스템이 네트워크로 연결되면 원격 공격이 물리적 정지로 이어질 수 있다. 설비 제어 시스템도 정보 시스템으로 관리한다 → [Physical Security Fundamentals 2.3 물리 보안과 정보 보안의 결합](physical-security-fundamentals.md#23-물리-보안과-정보-보안의-결합)
 
 ### 2.2 이중화와 단일 실패 지점

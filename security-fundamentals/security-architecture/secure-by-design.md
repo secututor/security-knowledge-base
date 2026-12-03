@@ -42,9 +42,9 @@ Secure by Design은 이 부담을 **만드는 쪽으로 옮기는** 것이다. �
 |------|------|------|
 | Secure by Design | 설계·개발 단계에서 취약점 유형을 없애고 보안을 기본 기능으로 넣는다 | 제조사 |
 | Secure by Default | 출고·설치 상태에서 최소한의 설정 변경만으로 안전하다. 보안을 낮추는 쪽이 오히려 별도 조치가 필요하다 | 제조사 |
-| 기본 거부(Fail-safe Defaults) | 명시적으로 허용한 것만 허용한다는 접근 판단 원칙 | 설계자 |
+| 안전한 기본값(Fail-safe Defaults) | 명시적으로 허용한 것만 허용한다는 접근 판단 원칙 | 설계자 |
 
-- 기본 거부는 접근 판단의 원칙이고, Secure by Default는 제품의 초기 설정 전반에 대한 더 넓은 원칙이다. 둘의 관계는 [Security Architecture 1.3 설계 원칙](README.md#13-설계-원칙)에 정리되어 있다.
+- 안전한 기본값은 접근 판단의 원칙이고, Secure by Default는 제품의 초기 설정 전반에 대한 더 넓은 원칙이다. 둘의 관계는 [Security Architecture 1.3 설계 원칙](README.md#13-설계-원칙)에 정리되어 있다.
 - 고객 쪽에서 설정을 강화하는 일(보안 설정 기준 적용)은 여전히 필요하다. Secure by Default는 그 출발점을 안전한 쪽에 둔다.
 
 ### 2.3 강화 가이드에서 완화 가이드로
@@ -54,14 +54,14 @@ Secure by Design은 이 부담을 **만드는 쪽으로 옮기는** 것이다. �
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
 flowchart LR
-    A["제조사<br>설계·개발"] --- N1(["취약점 유형 제거<br>보안 기능 기본 포함"]) --> B["출고 상태<br>안전한 기본값"]
+    A["제조사<br>설계·개발"] --- N1(["취약점 유형 제거<br>보안 기능 기본 포함"]) --> B["출고 상태<br>기본 보안 설정"]
     B --- N2(["완화 가이드<br>낮출 때 위험 고지"]) --> C["고객<br>운영"]
     C --- N3(["사고·취약점 정보<br>투명하게 공유"]) --> A
     classDef aux fill:transparent,stroke:#8a8a8a,stroke-dasharray:3 3,color:#8a8a8a,font-size:15px
     class N1,N2,N3 aux
 ```
 
-텍스트 설명: 제조사는 설계와 개발 단계에서 취약점 유형을 없애고 보안 기능을 기본으로 넣어, 출고 상태가 안전한 기본값이 되게 한다.
+텍스트 설명: 제조사는 설계와 개발 단계에서 취약점 유형을 없애고 보안 기능을 기본으로 넣어, 출고 상태가 기본 보안 설정이 되게 한다.
 고객이 업무상 이유로 보안 설정을 낮추려 할 때는 완화 가이드가 그 위험을 알려 준다. 운영 중 드러난 사고와 취약점 정보는 투명하게 공유되어 다시 제조사의 설계 개선으로 돌아간다.
 
 ## 3. 상세 (Details)
@@ -70,7 +70,7 @@ flowchart LR
 
 출고 상태에서 갖춰야 할 대표적인 항목은 다음과 같다.
 
-| 항목 | 안전한 기본값 | 피해야 할 기본값 |
+| 항목 | 기본 보안 설정 | 피해야 할 기본값 |
 |------|---------------|------------------|
 | 초기 자격 증명(Credential) | 장비·계정마다 고유한 초기 비밀번호, 또는 첫 설정 시 강제로 만들게 함 | 모든 제품에 같은 기본 비밀번호 |
 | 관리자 인증 | MFA 기본 적용, 가능하면 피싱 저항 방식 지원 | MFA가 선택 사항이거나 유료 기능 |
@@ -108,7 +108,7 @@ CISA는 여러 나라의 사이버보안 기관과 함께 낸 Secure by Design �
 
 | 원칙 | 의미 | 실천 예 |
 |------|------|---------|
-| 고객의 보안 결과에 대한 책임 | 고객이 안전한지까지 제조사가 책임진다 | 안전한 기본값, 보안 기능을 추가 비용 없이 제공, 취약점 유형 제거, 완화 가이드 |
+| 고객의 보안 결과에 대한 책임 | 고객이 안전한지까지 제조사가 책임진다 | 기본 보안 설정, 보안 기능을 추가 비용 없이 제공, 취약점 유형 제거, 완화 가이드 |
 | 철저한 투명성과 책임성 | 보안 관련 사실을 공개하고 스스로 책임을 진다 | 취약점 공개 정책, 완전하고 정확한 CVE(Common Vulnerabilities and Exposures) 기록(근본 원인인 취약점 유형을 함께 기재), 구성요소 목록 공개 |
 | 목표 달성을 위한 조직 구조와 리더십(흔히 "Lead from the top"으로 요약) | 보안을 경영진이 책임지는 사업 목표로 두고, 그에 맞는 조직 구조를 만든다 | 경영진 수준의 보안 책임자, 보안 목표를 사업 지표로 관리, 조직 구조와 자원 배분 |
 

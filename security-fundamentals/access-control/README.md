@@ -90,7 +90,7 @@ PEP를 거치지 않는 경로가 하나라도 있으면 나머지 통제가 모
 | 05 | [ReBAC](rebac.md) | 관계 그래프, 소유·공유·상속, Google Zanzibar 모델, 일관성 문제 | 핵심 |
 | 06 | [Policy Engines](policy-engines.md) | OPA/Rego, Cedar, 정책을 코드로 관리하기, 정책 테스트·배포, 중앙 PDP와 분산 PDP, 표준 인가 API | 핵심 |
 | 07 | [Least Privilege](least-privilege.md) | 최소 권한 설계, JIT(Just-In-Time) 접근, 권한 검토·재인증, 권한 누적(Privilege Creep) 제거 | 확장 |
-| 08 | [PAM](pam.md) | PAM, 특권 계정 식별, 비밀번호 금고, 세션 중계·기록, 긴급 접근(Break-glass) | 확장 |
+| 08 | [PAM](pam.md) | PAM, 특권 계정 식별, 비밀번호 금고, 세션 중계·기록, 비상 접근(Break-glass) | 확장 |
 | 09 | [Authorization Attacks](authorization-attacks.md) | IDOR(Insecure Direct Object Reference)·BOLA(Broken Object Level Authorization), 기능 수준 인가 누락, 수평·수직 권한 상승(Privilege Escalation), Confused Deputy, 정책 설정 오류, 탐지 | 확장 |
 | 10 | [Access Control in Practice](access-control-in-practice.md) | Web·API, Kubernetes, 클라우드 IAM, 5G SBA(Service Based Architecture), AI 에이전트에 모델과 원칙을 적용하는 방법 | 확장 |
 

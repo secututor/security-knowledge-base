@@ -127,7 +127,7 @@ flowchart LR
 
 - **표본 추출은 모집단의 정의와 완전성·정확성 확인에서 시작한다.** 피평가자가 준 퇴사자 목록을 검증 없이 쓰면, 목록에서 빠진 사람은 처음부터 확인되지 않는다. 평가 기간·기준 시점·건수를 확인하고, 인사 시스템·IAM(Identity and Access Management)·로그 같은 원천 시스템이나 독립된 기록과 대사한 뒤 표본을 뽑는다. 독립 원천과의 대사는 유용한 방법이지만 유일한 방법은 아니다.
 - 증거에는 민감 정보가 섞인다. 감사인의 접근 범위, 전달 경로, 보관 기간, 폐기를 정한다.
-- 법적 절차에 쓸 증거의 요건과 보존은 [Legal, Regulatory & Investigations 3.7 증거와 법적 보존(Legal Hold)](legal-regulatory-investigations.md#37-증거와-법적-보존)에 있다. 감사 증거는 목적이 다르지만, 나중에 법적 증거로 쓰일 수 있으므로 무결성(Integrity)을 함께 지킨다.
+- 법적 절차에 쓸 증거의 요건과 보존은 [Legal, Regulatory & Investigations 3.7 증거와 법적 보존](legal-regulatory-investigations.md#37-증거와-법적-보존)에 있다. 감사 증거는 목적이 다르지만, 나중에 법적 증거로 쓰일 수 있으므로 무결성(Integrity)을 함께 지킨다.
 
 ### 3.5 지속적 모니터링
 

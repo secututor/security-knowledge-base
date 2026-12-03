@@ -66,7 +66,7 @@ flowchart LR
 | [PKI & Identity](../pki-identity/README.md) | 출입 카드·생체 인증의 원리와 약점 → [Authentication Methods](../pki-identity/authentication-methods.md) |
 | [Asset & Data Security](../asset-data-security/README.md) | 장비·매체의 목록과 취급, 매체 삭제 → [Asset & Data Fundamentals](../asset-data-security/asset-data-fundamentals.md), [Media Sanitization](../asset-data-security/media-sanitization.md) |
 | [Network Security](../network-security/README.md) | 전송 매체와 네트워크 장비 자체의 물리 보호 → [Network Components & Devices 3.5 전송 매체](../network-security/network-components.md#35-전송-매체) |
-| [Security Operations](../security-operations/README.md) | 출입·경보 기록의 수집과 상관분석 → [Security Logging](../security-operations/security-logging.md), 증거 수집과 관리 연속성(Chain of Custody) → [Incident Response 3.7 디지털 포렌식(Digital Forensics)과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
+| [Security Operations](../security-operations/README.md) | 출입·경보 기록의 수집과 상관분석 → [Security Logging](../security-operations/security-logging.md), 증거 수집과 관리 연속성(Chain of Custody) → [Incident Response 3.7 디지털 포렌식과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
 | [Governance, Risk & Compliance](../governance-risk-compliance/README.md) | 채용·퇴직 시 출입 권한 부여·회수 → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md), 사회공학(Social Engineering)·내부자 위협 교육 → [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md) |
 | [Business Continuity](../business-continuity/README.md) | 시설 장애가 업무에 미치는 영향 → [Business Impact Analysis](../business-continuity/business-impact-analysis.md), 대체 시설(Alternate Site)과 복구 사이트 → [Recovery Strategies](../business-continuity/recovery-strategies.md) |
 
