@@ -18,7 +18,7 @@ CISSP는 ISC2가 운영하는 정보보호 자격으로, 보안 관리·설계·
 | [Domain 4. Communication and Network Security](domain-4-communication-and-network-security.md) | 13% | 3 / 26 | [Network Security](../../security-fundamentals/network-security/README.md), [5G Security](../../5g-security/README.md) | 설명 완료 |
 | [Domain 5. Identity and Access Management (IAM)](domain-5-identity-and-access-management.md) | 13% | 6 / 29 | [PKI & Identity](../../security-fundamentals/pki-identity/README.md), [Access Control](../../security-fundamentals/access-control/README.md) | 설명 완료 |
 | [Domain 6. Security Assessment and Testing](domain-6-security-assessment-and-testing.md) | 12% | 5 / 27 | [Secure Development](../../security-fundamentals/secure-development/README.md), [Security Operations](../../security-fundamentals/security-operations/README.md) | 설명 완료 |
-| [Domain 7. Security Operations](domain-7-security-operations.md) | 13% | 15 / 58 | [Security Operations](../../security-fundamentals/security-operations/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md) | 설명 완료 |
+| [Domain 7. Security Operations](domain-7-security-operations.md) | 13% | 15 / 58 | [Security Operations](../../security-fundamentals/security-operations/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md), [Physical Security](../../security-fundamentals/physical-security/README.md) | 설명 완료 |
 | [Domain 8. Software Development Security](domain-8-software-development-security.md) | 10% | 5 / 25 | [Secure Development](../../security-fundamentals/secure-development/README.md), [Web & Application Security](../../security-fundamentals/web-app-security/README.md) | 설명 완료 |
 
 - 상태: "설명 완료"는 도메인 지도·목표별 설명·다른 도메인과의 연결·커버리지까지 갖춘 페이지다. 여덟 도메인 모두 이 상태다.
@@ -42,7 +42,7 @@ CISSP는 ISC2가 운영하는 정보보호 자격으로, 보안 관리·설계·
 
 - 기준: ISC2 CISSP Certification Exam Outline 현행판(2024-04-15 시행). 목표 번호(N.M)와 영문 명칭은 Outline을 그대로 따르고, 설명은 이 지식베이스가 직접 작성했다.
 - 공식 Outline은 목표 아래 항목을 번호 없이 글머리표로 나열한다. 세부 목표 번호(N.M.K)는 이 지식베이스가 순서대로 붙인 편의 번호다.
-- 다음 개정판은 2027-04-15부터 적용된다고 공지되어 있다. 개정판이 적용되면 목표 목록과 연결을 함께 갱신한다.
+- 다음 개정판은 2027-04-15부터 적용된다고 공지되어 있다.
 
 ## 관련 문서
 
