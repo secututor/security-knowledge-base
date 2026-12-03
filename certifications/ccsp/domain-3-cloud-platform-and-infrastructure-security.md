@@ -28,12 +28,12 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 3.2 Design a secure data center
 
-관련 문서: [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), Physical Security (작성 예정)
+관련 문서: [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 3.2.1 Logical design (e.g., tenant partitioning, access control)
-- 3.2.2 Physical design (e.g., location, buy or build)
-- 3.2.3 Environmental design (e.g., Heating, Ventilation, and Air Conditioning (HVAC), multi-vendor pathway connectivity)
-- 3.2.4 Design resilience (e.g., power, Heating, Ventilation, and Air Conditioning (HVAC), connectivity)
+- 3.2.2 Physical design (e.g., location, buy or build) → [Site & Facility Design](../../security-fundamentals/physical-security/site-facility-design.md)
+- 3.2.3 Environmental design (e.g., Heating, Ventilation, and Air Conditioning (HVAC), multi-vendor pathway connectivity) → [Power & Environmental Controls 3.5](../../security-fundamentals/physical-security/power-environmental-controls.md#35-공조와-온습도)
+- 3.2.4 Design resilience (e.g., power, Heating, Ventilation, and Air Conditioning (HVAC), connectivity) → [Power & Environmental Controls 3.3](../../security-fundamentals/physical-security/power-environmental-controls.md#33-이중-급전과-전력-분배)
 
 ### 3.3 Analyze risks associated with cloud infrastructure and platforms
 
@@ -45,9 +45,9 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 3.4 Plan and implementation of security controls
 
-관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md) (작성 예정), Physical Security (작성 예정)
+관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md) (작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
-- 3.4.1 Physical and environmental protection (e.g., on-premises)
+- 3.4.1 Physical and environmental protection (e.g., on-premises) → [Perimeter & Internal Controls](../../security-fundamentals/physical-security/perimeter-internal-controls.md), [Power & Environmental Controls](../../security-fundamentals/physical-security/power-environmental-controls.md)
 - 3.4.2 System, storage and communication protection
 - 3.4.3 Identification, authentication and authorization in cloud environments
 - 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture)

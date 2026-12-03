@@ -47,7 +47,7 @@ ISC2 AI Security 파일럿 시험 Domain 3의 목표를 빠짐없이 나열하�
 
 ### 3.4 Apply Cryptographic and Data Protection Solutions
 
-관련 문서: [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [ABAC & PBAC (속성·정책 기반 접근 통제)](../../security-fundamentals/access-control/abac-pbac.md), [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md)
+관련 문서: [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [ABAC & PBAC (속성·정책 기반 접근 통제(Access Control))](../../security-fundamentals/access-control/abac-pbac.md), [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md)
 
 - 3.4.1 Data Security Posture Management (DSPM)
 - 3.4.2 Data Loss Prevention (DLP) and semantic filtering on AI inputs/outputs

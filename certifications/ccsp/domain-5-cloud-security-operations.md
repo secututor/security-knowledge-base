@@ -27,7 +27,7 @@ ISC2 CCSP 시험 Domain 5의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 5.2 Operate and maintain physical and logical infrastructure for cloud environment
 
-관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), Network Security (작성 예정)
+관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Network Security (네트워크 보안)](../../security-fundamentals/network-security/README.md), [Secure Communication Channels](../../security-fundamentals/network-security/secure-communication-channels.md), [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md), [Network Monitoring & Operations](../../security-fundamentals/network-security/network-monitoring-operations.md)
 
 - 5.2.1 Access controls for local and remote access (e.g., Remote Desktop Protocol (RDP), secure terminal access, Secure Shell (SSH), console-based access mechanisms, jumpboxes, virtual client, Single Sign-On (SSO))
 - 5.2.2 Secure network configuration (e.g., Virtual Local Area Networks (VLAN), Transport Layer Security (TLS), Dynamic Host Configuration Protocol (DHCP), Domain Name System Security Extensions (DNSSEC), Virtual Private Network (VPN))
@@ -78,7 +78,7 @@ ISC2 CCSP 시험 Domain 5의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 5.6 Manage security operations
 
-관련 문서: [Security Operations (보안 운영)](../../security-fundamentals/security-operations/README.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [Threat Intelligence](../../security-fundamentals/security-operations/threat-intelligence.md), [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [Cloud Security Operations (클라우드 보안 운영)](../../cloud-security/cloud-security-operations/README.md) (작성 예정)
+관련 문서: [Security Operations (보안 운영)](../../security-fundamentals/security-operations/README.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [Threat Intelligence](../../security-fundamentals/security-operations/threat-intelligence.md), [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [Network Monitoring & Operations](../../security-fundamentals/network-security/network-monitoring-operations.md), [Cloud Security Operations (클라우드 보안 운영)](../../cloud-security/cloud-security-operations/README.md) (작성 예정)
 
 - 5.6.1 Security Operations Center (SOC)
 - 5.6.2 Intelligent monitoring of security controls (e.g., firewalls, Intrusion Detection Systems (IDS), Intrusion Prevention Systems (IPS), honeypots, network security groups, Artificial Intelligence (AI))

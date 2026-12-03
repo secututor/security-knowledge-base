@@ -24,7 +24,7 @@ flowchart LR
 ```
 
 1.1의 윤리와 1.2의 보안 개념은 이 도메인 전체의 출발점이다. 1.3 거버넌스가 보안의 방향과 책임자를 정하고, 1.4의 법·규제·계약 의무와 1.5의 조사 요구가 외부에서 기준을 만든다. 두 흐름이 1.6의 정책·표준·절차·지침으로 합쳐진다.
-거버넌스는 1.9에서 위험을 얼마나 감수할지 정하고, 1.10 위협 모델링이 구체적인 위협을 찾는다. 위험 관리는 외부 공급자(1.11)와 업무 연속성(1.7)으로 넓어지고, 정책은 사람을 다루는 1.8 인적 보안과 1.12 교육으로 구체화된다.
+거버넌스는 1.9에서 위험을 얼마나 감수할지 정하고, 1.10 위협 모델링이 구체적인 위협을 찾는다. 위험 관리는 외부 공급자(1.11)와 업무 연속성(BC(Business Continuity), 1.7)으로 넓어지고, 정책은 사람을 다루는 1.8 인적 보안(Personnel Security)과 1.12 교육으로 구체화된다.
 이 그림은 목표 사이의 관계를 설명하기 위한 모델이며, Outline이 정한 순서나 구조가 아니다.
 
 ## 2. 목표별 내용
@@ -42,11 +42,11 @@ flowchart LR
 
 ### 1.2 Understand and apply security concepts
 
-보안이 지키려는 속성을 정의하는 목표다. 기밀성·무결성·가용성에 진위성(Authenticity)과 부인방지(Nonrepudiation)를 더해 다섯 속성으로 본다. 각 속성은 서로 다른 통제로 지켜진다.
+보안이 지키려는 속성을 정의하는 목표다. 기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability)에 진위성(Authenticity)과 부인방지(Nonrepudiation)를 더해 다섯 속성으로 본다. 각 속성은 서로 다른 통제로 지켜진다.
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
-| 1.2.1 Confidentiality, integrity, and availability, authenticity, and nonrepudiation (5 Pillars of Information Security) | 기밀성은 허가된 주체만 정보를 보게, 무결성은 정보가 허가 없이 바뀌지 않게, 가용성은 필요할 때 쓸 수 있게 한다. 진위성은 정보나 주체가 주장대로 진짜임을, 부인방지는 행위자가 나중에 행위를 부인할 수 없음을 보장한다. 암호는 기밀성(암호화), 무결성·진위성(MAC(Message Authentication Code)·전자서명), 부인방지(전자서명과 신뢰할 수 있는 키·증거 관리)에 쓰이고, 가용성은 암호만으로 보장되지 않는다. MAC은 송신자와 수신자가 비밀키를 공유해 수신자도 같은 값을 만들 수 있으므로, 제3자에 대한 부인방지를 제공하지 않는다. 전자서명도 개인키의 독점적 통제, 인증서 신뢰성, 서명 시점과 검증 기록이 갖춰져야 부인방지 근거가 된다 | [Cryptography Overview](../../security-fundamentals/cryptography/cryptography-overview.md), [Digital Signature](../../security-fundamentals/cryptography/digital-signature.md) |
+| 1.2.1 Confidentiality, integrity, and availability, authenticity, and nonrepudiation (5 Pillars of Information Security) | 기밀성은 허가된 주체만 정보를 보게, 무결성은 정보가 허가 없이 바뀌지 않게, 가용성은 필요할 때 쓸 수 있게 한다. 진위성은 정보나 주체가 주장대로 진짜임을, 부인방지는 행위자가 나중에 행위를 부인할 수 없음을 보장한다. 암호는 기밀성(암호화), 무결성·진위성(MAC(Message Authentication Code)·디지털 서명), 부인방지(디지털 서명과 신뢰할 수 있는 키·증거 관리)에 쓰이고, 가용성은 암호만으로 보장되지 않는다. MAC은 송신자와 수신자가 비밀키를 공유해 수신자도 같은 값을 만들 수 있으므로, 제3자에 대한 부인방지를 제공하지 않는다. 디지털 서명도 개인키의 독점적 통제, 인증서 신뢰성, 서명 시점과 검증 기록이 갖춰져야 부인방지 근거가 된다 | [Cryptography Overview](../../security-fundamentals/cryptography/cryptography-overview.md), [Digital Signature](../../security-fundamentals/cryptography/digital-signature.md) |
 
 ### 1.3 Evaluate and apply security governance principles
 
@@ -56,8 +56,8 @@ flowchart LR
 |---|---|---|
 | 1.3.1 Alignment of the security function to business strategy, goals, mission, and objectives | 보안 목표를 보안팀이 혼자 정하지 않고 조직의 사명·전략·이해관계자 요구에서 끌어낸다 | [Security Governance Fundamentals 3.1 사업 목표와의 정렬](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#31-사업-목표와의-정렬) |
 | 1.3.2 Organizational processes (e.g., acquisitions, divestitures, governance committees) | 인수·합병·분할은 신뢰 관계·계정·연결이 한꺼번에 바뀌는 시점이다. 보안 위원회는 보안 결정을 조직 전체의 결정으로 만든다 | [Security Governance Fundamentals 3.3 보안 위원회와 의사결정](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#33-보안-위원회와-의사결정), [3.4 조직 변화와 보안](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#34-조직-변화와-보안) |
-| 1.3.3 Organizational roles and responsibilities | 이사회·경영진, CISO(Chief Information Security Officer), 위험·데이터·시스템 소유자, 관리 담당자(Custodian)의 책임과 위험 수용 권한을 나눈다 | [Security Governance Fundamentals 3.2 역할과 책임](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#32-역할과-책임) |
-| 1.3.4 Security control frameworks (e.g., International Organization for Standardization (ISO), National Institute of Standards and Technology (NIST), Control Objectives for Information and Related Technology (COBIT), Sherwood Applied Business Security Architecture (SABSA), Payment Card Industry (PCI), Federal Risk and Authorization Management Program (FedRAMP)) | 프레임워크는 목적이 다르다. *ISO/IEC 27001*은 정보보안 관리체계(ISMS(Information Security Management System)) 요구사항, NIST CSF(Cybersecurity Framework)는 사이버보안 결과를 기능·범주·하위 범주로 구조화한 프레임워크, *NIST SP 800-53*은 보안·개인정보 통제 카탈로그, COBIT은 기업 정보·기술의 거버넌스·관리 프레임워크, SABSA는 비즈니스 중심의 보안 아키텍처 방법론, *PCI DSS*(Payment Card Industry Data Security Standard)는 결제 카드 계정 데이터 보호를 위한 기술·운영 보안 요구사항이다. FedRAMP는 일반 보안 프레임워크라기보다, 미국 연방 기관이 쓰는 클라우드 서비스의 보안 평가·승인·지속적 모니터링을 표준화한 프로그램으로 *NIST SP 800-53* 기반 통제를 쓴다. FedRAMP의 클라우드 서비스 승인과 각 연방 기관의 시스템 사용 승인은 구분되며, 기관은 승인 자료를 재사용해도 자기 시스템의 위험을 따로 수용·승인한다 | [Control Frameworks](../../security-fundamentals/governance-risk-compliance/control-frameworks.md), [Security Architecture Fundamentals 5.3 SABSA의 계층 구조](../../security-fundamentals/security-architecture/security-architecture-fundamentals.md#53-sabsa의-계층-구조), FedRAMP는 이 페이지에서 설명 |
+| 1.3.3 Organizational roles and responsibilities | 이사회·경영진, CISO(Chief Information Security Officer), 위험·데이터·시스템 소유자, 관리 담당자(Custodian)의 책임과 위험 수용(Risk Acceptance) 권한을 나눈다 | [Security Governance Fundamentals 3.2 역할과 책임](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#32-역할과-책임) |
+| 1.3.4 Security control frameworks (e.g., International Organization for Standardization (ISO), National Institute of Standards and Technology (NIST), Control Objectives for Information and Related Technology (COBIT), Sherwood Applied Business Security Architecture (SABSA), Payment Card Industry (PCI), Federal Risk and Authorization Management Program (FedRAMP)) | 프레임워크는 목적이 다르다. *ISO/IEC 27001*은 정보보안 관리체계(ISMS(Information Security Management System)) 요구사항, NIST CSF(Cybersecurity Framework)는 사이버보안 결과를 기능·범주·하위 범주로 구조화한 프레임워크, *NIST SP 800-53*은 보안·개인정보 통제 카탈로그, COBIT은 기업 정보·기술의 거버넌스·관리 프레임워크, SABSA는 비즈니스 중심의 보안 아키텍처 방법론, *PCI DSS*(Payment Card Industry Data Security Standard)는 결제 카드 계정 데이터 보호를 위한 기술·운영 보안 요구사항(Security Requirements)이다. FedRAMP는 일반 보안 프레임워크라기보다, 미국 연방 기관이 쓰는 클라우드 서비스의 보안 평가·승인·지속적 모니터링을 표준화한 프로그램으로 *NIST SP 800-53* 기반 통제를 쓴다. FedRAMP의 클라우드 서비스 승인과 각 연방 기관의 시스템 사용 승인은 구분되며, 기관은 승인 자료를 재사용해도 자기 시스템의 위험을 따로 수용·승인한다 | [Control Frameworks](../../security-fundamentals/governance-risk-compliance/control-frameworks.md), [Security Architecture Fundamentals 5.3 SABSA의 계층 구조](../../security-fundamentals/security-architecture/security-architecture-fundamentals.md#53-sabsa의-계층-구조), FedRAMP는 이 페이지에서 설명 |
 | 1.3.5 Due care/due diligence | 조직이 보안에 합리적인 주의를 기울였는지를 따지는 개념이다. 자료마다 정의가 조금씩 다르며, 대체로 Due Diligence는 위험을 알기 위한 조사·검토, Due Care는 그에 맞는 보호 조치의 실행으로 설명된다 | [Security Governance Fundamentals 3.5 Due Care와 Due Diligence](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md#35-due-care와-due-diligence) |
 
 ### 1.4 Understand legal, regulatory, and compliance issues that pertain to information security in a holistic context
@@ -70,14 +70,14 @@ flowchart LR
 | 1.4.2 Licensing and Intellectual Property requirements | 저작권·특허·상표·영업비밀과 소프트웨어 라이선스 조건. 영업비밀은 비밀 관리 조치가 보호의 근거가 된다 | [Legal, Regulatory & Investigations 3.2 지식재산과 라이선스](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#32-지식재산과-라이선스) |
 | 1.4.3 Import/export controls | 암호 제품·침입 도구 같은 이중 용도 품목과 기술의 수출 통제. 기술 자료의 전자적 전송이나 외국인에 대한 기술 제공도 대상이 될 수 있다 | [Legal, Regulatory & Investigations 3.3 수출입 통제](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#33-수출입-통제) |
 | 1.4.4 Transborder data flow | 데이터를 다른 나라에 저장·전송할 때 보내는 나라와 받는 나라의 법이 함께 걸린다. 데이터 현지화와 정부 접근, 개인정보 국외 이전 요건을 함께 본다 | [Legal, Regulatory & Investigations 3.4 국경 간 데이터 이전](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#34-국경-간-데이터-이전), [Privacy 3.5 국외 이전](../../security-fundamentals/governance-risk-compliance/privacy.md#35-국외-이전) |
-| 1.4.5 Issues related to privacy (e.g., General Data Protection Regulation (GDPR), California Consumer Privacy Act, Personal Information Protection Law, Protection of Personal Information Act) | EU(European Union) GDPR, 미국 캘리포니아주 법, 중국 PIPL(Personal Information Protection Law), 남아공 POPIA(Protection of Personal Information Act)는 적용 범위·처리 주체 용어·정보 주체 권리·이전 요건이 서로 다르다 | [Privacy 3.3 주요 법의 구조](../../security-fundamentals/governance-risk-compliance/privacy.md#33-주요-법의-구조) |
+| 1.4.5 Issues related to privacy (e.g., General Data Protection Regulation (GDPR), California Consumer Privacy Act, Personal Information Protection Law, Protection of Personal Information Act) | EU(European Union) GDPR, 미국 캘리포니아주 법, 중국 PIPL(Personal Information Protection Law), 남아공 POPIA(Protection of Personal Information Act)는 적용 범위·처리 주체 용어·정보 주체(Data Subject) 권리·이전 요건이 서로 다르다 | [Privacy 3.3 주요 법의 구조](../../security-fundamentals/governance-risk-compliance/privacy.md#33-주요-법의-구조) |
 | 1.4.6 Contractual, legal, industry standards, and regulatory requirements | 법이 직접 요구하지 않아도 계약과 산업 표준이 보안 의무를 만든다. 산업 표준은 법령에 인용되면 법적 의무가, 계약에 편입되면 계약상 의무가 된다 | [Legal, Regulatory & Investigations 3.5 계약과 산업 표준 요구](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#35-계약과-산업-표준-요구) |
 
 ### 1.5 Understand requirements for investigation types (i.e., administrative, criminal, civil, regulatory, industry standards)
 
 조사는 유형마다 **누가 조사하고, 무엇을 입증해야 하며, 결과가 무엇인지**가 다르다. 조직 내부(행정) 조사, 형사 수사, 민사 사실 조사, 규제기관 조사와, 이와 구분되는 산업 표준·인증 기준에 따른 평가가 있다. 처음부터 법적 증거로 쓸 수 있는 수준으로 증거를 다루면 조사 유형이 바뀌어도 대응할 수 있다.
 
-관련 문서: [Legal, Regulatory & Investigations 3.6 조사의 유형](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#36-조사의-유형), [3.7 증거와 법적 보존](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#37-증거와-법적-보존), [Incident Response 3.7 디지털 포렌식과 증거 보존](../../security-fundamentals/security-operations/incident-response.md#37-디지털-포렌식과-증거-보존)
+관련 문서: [Legal, Regulatory & Investigations 3.6 조사의 유형](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#36-조사의-유형), [3.7 증거와 법적 보존(Legal Hold)](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#37-증거와-법적-보존), [Incident Response 3.7 디지털 포렌식(Digital Forensics)과 증거 보존](../../security-fundamentals/security-operations/incident-response.md#37-디지털-포렌식과-증거-보존)
 
 ### 1.6 Develop, document, and implement security policy, standards, procedures, and guidelines
 
@@ -107,7 +107,7 @@ flowchart LR
 
 ### 1.9 Understand and apply risk management concepts
 
-위험을 찾고, 분석·평가하고, 처리하고, 계속 지켜보는 목표다. 개별 위험을 다루는 방법과, 그 방법을 조직 전체에서 굴리는 위험 관리 체계(역할·위험 성향·보고·개선)를 함께 다룬다.
+위험을 찾고, 분석·평가하고, 처리하고, 계속 지켜보는 목표다. 개별 위험을 다루는 방법과, 그 방법을 조직 전체에서 굴리는 위험 관리 체계(역할·위험 성향(Risk Appetite)·보고·개선)를 함께 다룬다.
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
@@ -119,11 +119,11 @@ flowchart LR
 | 1.9.6 Continuous monitoring and measurement | 통제 상태와 위험을 위험에 맞는 빈도로 계속 확인한다. 자동화는 수집을 돕고 판단은 사람이 한다 | [Compliance & Audit 3.5 지속적 모니터링](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#35-지속적-모니터링) |
 | 1.9.7 Reporting (e.g., internal, external) | 내부로는 경영진·이사회에 위험 상태와 필요한 결정을, 외부로는 규제기관·고객에 법정 보고와 인증·보고서를 제공한다 | [Risk Management Program 3.5 위험 보고](../../security-fundamentals/governance-risk-compliance/risk-management-program.md#35-위험-보고), [Compliance & Audit 3.7 보고](../../security-fundamentals/governance-risk-compliance/compliance-audit.md#37-보고) |
 | 1.9.8 Continuous improvement (e.g., risk maturity modeling) | 위험 관리 프로그램도 평가하고 개선한다. 성숙도 모델은 단계 상승 자체가 아니라 빈틈과 개선 순서를 찾는 데 쓴다 | [Risk Management Program 3.6 성숙도와 개선](../../security-fundamentals/governance-risk-compliance/risk-management-program.md#36-성숙도와-개선), [Governance, Risk & Compliance in Practice 3.6 성숙도 평가](../../security-fundamentals/governance-risk-compliance/grc-in-practice.md#36-성숙도-평가) |
-| 1.9.9 Risk frameworks (e.g., International Organization for Standardization (ISO), National Institute of Standards and Technology (NIST), Control Objectives for Information and Related Technology (COBIT), Sherwood Applied Business Security Architecture (SABSA), Payment Card Industry (PCI)) | 위험 관리 참조 문서는 다루는 높이가 다르다. *ISO 31000*은 조직 전반, *ISO/IEC 27005*는 정보보안, *NIST SP 800-39*는 조직·업무(임무·비즈니스 기능)·정보 시스템 관점의 정보보안 위험 관리, *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework)는 시스템 생명주기에 보안·개인정보 위험 관리를 통합하는 절차를 다룬다 | [Risk Management Program 3.1 주요 참조 문서와 역할](../../security-fundamentals/governance-risk-compliance/risk-management-program.md#31-주요-참조-문서와-역할), [Control Frameworks](../../security-fundamentals/governance-risk-compliance/control-frameworks.md) |
+| 1.9.9 Risk frameworks (e.g., International Organization for Standardization (ISO), National Institute of Standards and Technology (NIST), Control Objectives for Information and Related Technology (COBIT), Sherwood Applied Business Security Architecture (SABSA), Payment Card Industry (PCI)) | 위험 관리 참조 문서는 다루는 높이가 다르다. *ISO 31000*은 조직 전반, *ISO/IEC 27005*는 정보보안, *NIST SP 800-39*는 조직·업무(임무·비즈니스 기능)·정보 시스템 관점의 정보보안 위험 관리, *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework)는 시스템 수명주기에 보안·개인정보 위험 관리를 통합하는 절차를 다룬다 | [Risk Management Program 3.1 주요 참조 문서와 역할](../../security-fundamentals/governance-risk-compliance/risk-management-program.md#31-주요-참조-문서와-역할), [Control Frameworks](../../security-fundamentals/governance-risk-compliance/control-frameworks.md) |
 
 ### 1.10 Understand and apply threat modeling concepts and methodologies
 
-시스템을 만들거나 바꿀 때 무엇이 잘못될 수 있는지를 체계적으로 찾는 목표다. STRIDE(Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) 같은 위협 분류, 공격 트리, 개인정보 위협을 보는 방법론 등이 있고, 결과는 보안 요구사항과 위험 평가로 이어진다.
+시스템을 만들거나 바꿀 때 무엇이 잘못될 수 있는지를 체계적으로 찾는 목표다. STRIDE(Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) 같은 위협 분류, 공격 트리(Attack Tree), 개인정보 위협을 보는 방법론 등이 있고, 결과는 보안 요구사항과 위험 평가로 이어진다.
 
 관련 문서: [Threat Modeling](../../security-fundamentals/threat-modeling/README.md), [Threat Modeling Methodologies](../../security-fundamentals/threat-modeling/threat-modeling-methodologies.md)
 
@@ -133,7 +133,7 @@ flowchart LR
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
-| 1.11.1 Risks associated with the acquisition of products and services from suppliers and providers (e.g., product tampering, counterfeits, implants) | Outline이 예로 든 유통 중 변조, 위조 부품, 악성 기능 삽입과, 이를 넓힌 실무 사례인 공급자 침해를 통한 악성 업데이트 같은 위험. 소프트웨어 의존성·빌드 경로와 공급자 조직 관계 양쪽에서 생긴다 | [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [Personnel & Third-Party Security 3.6 제3자 위험 관리의 수명주기](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#36-제3자-위험-관리의-수명주기) |
+| 1.11.1 Risks associated with the acquisition of products and services from suppliers and providers (e.g., product tampering, counterfeits, implants) | Outline이 예로 든 유통 중 변조, 위조 부품, 악성 기능 삽입과, 이를 넓힌 실무 사례인 공급자 침해를 통한 악성 업데이트 같은 위험. 소프트웨어 의존성·빌드 경로와 공급자 조직 관계 양쪽에서 생긴다 | [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [Personnel & Third-Party Security 3.6 제3자 위험(Third-Party Risk) 관리의 수명주기](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#36-제3자-위험-관리의-수명주기) |
 | 1.11.2 Risk mitigations (e.g., third-party assessment and monitoring, minimum security requirements, service level requirements, silicon root of trust, physically unclonable function, software bill of materials) | 공급자 평가와 지속 모니터링, 계약상 최소 보안 요구와 서비스 수준, 소프트웨어 구성요소 목록(SBOM(Software Bill of Materials))이 있다. 하드웨어 쪽에서는 하드웨어에 기반한 신뢰의 출발점(Silicon Root of Trust)이 부팅 과정에서 펌웨어 등의 무결성·진위성을 검증해 신뢰 체인을 만든다(구현에 따라 불변 코드, 보호된 키, 하드웨어 보안 기능을 씀). PUF(Physically Unclonable Function)는 반도체 제조 과정의 물리적 편차로 칩마다 고유한 응답을 만들어 기기 식별, 위조 방지, 암호 키 재료 도출에 쓰인다. 응답이 잡음·환경 변화에 영향을 받아 오류 보정이 필요할 수 있다 | [Personnel & Third-Party Security 3.7 계약상 보안 조항](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#37-계약상-보안-조항), [3.8 지속 모니터링과 종료](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#38-지속-모니터링과-종료), [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), Silicon Root of Trust·PUF는 이 페이지에서 설명 |
 
 ### 1.12 Establish and maintain a security awareness, education, and training program
@@ -155,9 +155,9 @@ flowchart LR
 | 1.2 보안 개념 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 기밀성·무결성·진위성·부인방지를 암호로 구현한다 |
 | 1.3.4 SABSA | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 보안 설계 원칙 | 비즈니스 요구에서 아키텍처로 내려가는 추적성 |
 | 1.5 조사 유형 | [Domain 7](domain-7-security-operations.md) 7.1 조사 수행 | 조사 유형의 요구가 증거 수집·처리와 보고 방식을 정한다 |
-| 1.7 업무 연속성 | [Domain 7](domain-7-security-operations.md) 7.10~7.13 복구 전략·재해 복구·연속성 계획 | BIA 결과가 복구 전략과 훈련의 기준이 된다 |
+| 1.7 업무 연속성 | [Domain 7](domain-7-security-operations.md) 7.10~7.13 복구 전략(Recovery Strategy)·재해 복구(DR(Disaster Recovery))·연속성 계획 | BIA 결과가 복구 전략과 훈련의 기준이 된다 |
 | 1.8 인적 보안 | [Domain 5](domain-5-identity-and-access-management.md) 5.5 신원·접근 수명주기 | 입사·이동·퇴사 절차가 계정 부여·회수의 출발점이다 |
-| 1.8 인적 보안 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영 기본 개념 | 직무 분리, 직무 순환, 최소 권한 |
+| 1.8 인적 보안 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영(Security Operations) 기본 개념 | 직무 분리(SoD(Separation of Duties)), 직무 순환, 최소 권한 |
 | 1.9.5 통제 평가 | [Domain 6](domain-6-security-assessment-and-testing.md) 6.1 평가·시험·감사 전략, 6.5 보안 감사 | 통제 평가 방법과 내부·외부·제3자 감사 |
 | 1.11 공급망 위험 | [Domain 8](domain-8-software-development-security.md) 8.4 도입 소프트웨어의 보안 영향 | 외부 소프트웨어·클라우드 서비스의 평가 |
 | 1.12 교육 | [Domain 7](domain-7-security-operations.md) 7.15 인원 안전·보안 | 내부자 위협, 소셜 미디어, MFA(Multi-Factor Authentication) 피로 공격에 대한 교육 |

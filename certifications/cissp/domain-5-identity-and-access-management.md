@@ -4,7 +4,7 @@
 
 ISC2 CISSP 시험 Domain 5의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 13%다.
 세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
-IAM(Identity and Access Management)은 **누구인지 확인하고(식별·인증), 무엇을 할 수 있는지 정하고(인가), 그 권한을 계정이 사라질 때까지 관리하는(수명주기)** 영역이다.
+IAM(Identity and Access Management)은 **누구인지 확인하고(식별·인증), 무엇을 할 수 있는지 정하고(인가(Authorization)), 그 권한을 계정이 사라질 때까지 관리하는(수명주기)** 영역이다.
 지식베이스에서는 [PKI & Identity](../../security-fundamentals/pki-identity/README.md)가 식별·인증을, [Access Control](../../security-fundamentals/access-control/README.md)이 인가와 권한 관리를 다룬다.
 
 ---
@@ -38,14 +38,14 @@ flowchart LR
 | 5.1.1 Information | 데이터 자체의 읽기·수정·삭제 권한. 데이터 분류 등급에 맞춰 접근 범위를 정한다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), [Data Classification & Handling 5.3 분류와 접근 통제](../../security-fundamentals/asset-data-security/data-classification.md#53-분류와-접근-통제) |
 | 5.1.2 Systems | 서버·OS(Operating System)·데이터베이스의 로그인과 관리 권한. 관리자 권한은 PAM(Privileged Access Management) 같은 수단으로 따로 통제한다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), [PAM](../../security-fundamentals/access-control/pam.md) |
 | 5.1.3 Devices | 노트북·모바일·IoT(Internet of Things) 기기의 접속 허용 여부. 기기 상태와 신뢰 수준을 접근 조건에 넣는다 | [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md) |
-| 5.1.4 Facilities | 건물·전산실·보관실 출입 통제 | Physical Security (작성 예정) |
+| 5.1.4 Facilities | 건물·전산실·보관실 출입 통제 | [Physical Security](../../security-fundamentals/physical-security/README.md) — [Perimeter & Internal Controls](../../security-fundamentals/physical-security/perimeter-internal-controls.md) |
 | 5.1.5 Applications | 애플리케이션 안의 기능·데이터 단위 인가. 서버 측에서 요청마다 확인한다 | [Access Control in Practice](../../security-fundamentals/access-control/access-control-in-practice.md), [Authorization Attacks](../../security-fundamentals/access-control/authorization-attacks.md) |
 | 5.1.6 Services | API(Application Programming Interface)·마이크로서비스·워크로드 사이의 서비스 간 접근. 사람이 아닌 주체에도 신원을 준다 | [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md) |
 
 ### 5.2 Design identification and authentication strategy (e.g., people, devices, and services)
 
 사람·기기·서비스마다 신원을 어떻게 만들고, 무엇으로 증명하게 할지 정하는 설계 목표다.
-식별(누구라고 주장)과 인증(그 주장을 증명)을 구분하고, 인증 강도, 인증 이후의 세션, 자격 증명 보관까지 하나의 전략으로 묶는다.
+식별(누구라고 주장)과 인증(그 주장을 증명)을 구분하고, 인증 강도, 인증 이후의 세션, 자격 증명(Credential) 보관까지 하나의 전략으로 묶는다.
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
@@ -75,7 +75,7 @@ flowchart LR
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
 | 5.4.1 Role-based access control | RBAC(Role-Based Access Control)는 직무 역할에 권한을 묶고, 사용자에게 역할을 준다 | [RBAC](../../security-fundamentals/access-control/rbac.md) |
-| 5.4.2 Rule based access control | 미리 정의한 규칙과 요청 조건을 비교해 허용·거부한다. 방화벽의 IP·포트 규칙, 접속 시간대 제한이 대표적이다. 널리 합의된 단일 정의가 있는 용어는 아니며, 역할에 권한을 연결하는 RBAC와 구분되지만 함께 적용할 수도 있다 | 이 페이지에서 설명 |
+| 5.4.2 Rule based access control | 미리 정의한 규칙과 요청 조건을 비교해 허용·거부한다. 방화벽(Firewall)의 IP·포트 규칙, 접속 시간대 제한이 대표적이다. 널리 합의된 단일 정의가 있는 용어는 아니며, 역할에 권한을 연결하는 RBAC와 구분되지만 함께 적용할 수도 있다 | 이 페이지에서 설명 |
 | 5.4.3 Mandatory access control | MAC(Mandatory Access Control)는 시스템이 정한 보안 등급·레이블과 중앙 정책으로 접근을 강제한다. 일반 사용자는 객체의 보안 레이블이나 접근 정책을 임의로 바꿀 수 없다 | [DAC & MAC](../../security-fundamentals/access-control/dac-mac.md) |
 | 5.4.4 Discretionary access control | DAC(Discretionary Access Control)는 객체 소유자가 다른 사용자에게 권한을 준다 | [DAC & MAC](../../security-fundamentals/access-control/dac-mac.md) |
 | 5.4.5 Attribute-based access control | ABAC(Attribute-Based Access Control)는 주체·자원·환경 속성을 조합한 정책으로 판단한다 | [ABAC & PBAC](../../security-fundamentals/access-control/abac-pbac.md) |
@@ -106,30 +106,30 @@ RADIUS(Remote Authentication Dial In User Service)와 TACACS+(Terminal Access Co
 | SAML·SSO | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
 | OAuth 2.0(인가)·OIDC(인증) | [OAuth 2.0 · OpenID Connect](../../security-fundamentals/pki-identity/oauth2-oidc.md) |
 | 인증 수단 | [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md) |
-| RADIUS·TACACS+ | Network Security (작성 예정) |
+| RADIUS·TACACS+ | [Network Access Control & Endpoint Security 3.3 AAA 프로토콜](../../security-fundamentals/network-security/network-access-control.md#33-aaa-프로토콜) |
 
 ## 3. 다른 도메인과의 연결
 
 | 이 도메인 | 연결 도메인 | 연결되는 내용 |
 |---|---|---|
-| 5.2 인증 전략 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 인증서·전자서명 기반 인증은 PKI 위에서 동작한다 |
-| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙, 3.2 보안 모델 | 최소 권한·직무 분리는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성)와 Biba(무결성)는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
-| 5.5 수명주기 | [Domain 1](domain-1-security-and-risk-management.md) 1.8 인적 보안 | 채용·이동·퇴사 절차가 계정 부여·회수의 출발점이다 |
-| 5.5 수명주기 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영 기본 개념 | Need-to-know, 직무 분리, 특권 계정 관리 |
+| 5.2 인증 전략 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 인증서·디지털 서명(Digital Signature) 기반 인증은 PKI 위에서 동작한다 |
+| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙, 3.2 보안 모델 | 최소 권한·직무 분리(SoD(Separation of Duties))는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성(Confidentiality))와 Biba(무결성(Integrity))는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
+| 5.5 수명주기 | [Domain 1](domain-1-security-and-risk-management.md) 1.8 인적 보안(Personnel Security) | 채용·이동·퇴사 절차가 계정 부여·회수의 출발점이다 |
+| 5.5 수명주기 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영(Security Operations) 기본 개념 | Need-to-know, 직무 분리, 특권 계정 관리 |
 | 5.5.1 접근 검토 | [Domain 6](domain-6-security-assessment-and-testing.md) 6.3 보안 프로세스 데이터 | 계정 관리 기록이 통제 평가의 근거가 된다 |
-| 5.1.4 시설 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.9 시설 보안 통제, [Domain 7](domain-7-security-operations.md) 7.14 물리 보안 | 출입 통제의 설계와 운영 |
+| 5.1.4 시설 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.9 시설 보안 통제(Security Control), [Domain 7](domain-7-security-operations.md) 7.14 물리 보안 | 출입 통제의 설계와 운영 |
 | 5.6 인증 시스템 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.7 암호 해독 공격 | Pass the hash와 Kerberos 악용은 암호 알고리즘 자체의 해독이라기보다 인증 자격 증명과 인증 프로토콜을 노리는 공격이며, Outline은 이를 3.7의 예로 든다 → [Identity Attacks](../../security-fundamentals/pki-identity/identity-attacks.md) |
 
 ## 4. 커버리지
 
 | 목표 | 세부 목표 수 | 지식베이스 문서 연결 | 이 페이지에서 설명 | 작성 예정 |
 |---|---:|---:|---:|---:|
-| 5.1 | 6 | 5 | 0 | 1 (5.1.4 Physical Security) |
+| 5.1 | 6 | 6 | 0 | 0 |
 | 5.2 | 8 | 8 | 0 | 0 |
 | 5.3 | 3 | 3 | 0 | 0 |
 | 5.4 | 7 | 6 | 1 (5.4.2) | 0 |
 | 5.5 | 5 | 5 | 0 | 0 |
-| 5.6 | 0 | 목표 단위 연결 | 0 | RADIUS·TACACS+ (Network Security) |
+| 5.6 | 0 | 목표 단위 연결 | 0 | 0 |
 | 합계 | 29 | 27 | 1 | 1 |
 
 5.3.2의 클라우드 IdP 설정은 Cloud IAM (작성 예정)에서 다룬다.

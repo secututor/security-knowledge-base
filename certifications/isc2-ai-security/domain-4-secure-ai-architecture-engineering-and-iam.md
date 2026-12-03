@@ -27,13 +27,13 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 ### 4.2 Architect Secure AI Infrastructure and Platforms
 
-관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정), Physical Security (작성 예정)
+관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 4.2.1 Hardening of cloud, on-premises, and hybrid AI deployments
 - 4.2.2 Isolation and sandboxing for AI training and inference workloads
 - 4.2.3 Availability controls against resource exhaustion (e.g., rate limiting, compute throttling)
 - 4.2.4 Isolated accelerator capacity
-- 4.2.5 Physical and environmental security (e.g., data center power, cooling, rack security, fire suppression)
+- 4.2.5 Physical and environmental security (e.g., data center power, cooling, rack security, fire suppression) → [Physical Security in Practice 3.4](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)
 
 ### 4.3 Secure Data and Model Deployment Pipelines (e.g., MLOps/LLMOps)
 
@@ -56,7 +56,7 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 ### 4.5 Implement AI Identification and Authentication Strategies
 
-관련 문서: [Identity Fundamentals (신원·인증·인가 기초)](../../security-fundamentals/pki-identity/identity-fundamentals.md), [Workload Identity (워크로드 신원)](../../security-fundamentals/pki-identity/workload-identity.md), [Token Security (토큰 보안)](../../security-fundamentals/pki-identity/token-security.md), [Federation & SSO (연합 인증과 SSO)](../../security-fundamentals/pki-identity/federation-sso.md), [Authentication Methods (인증 방식)](../../security-fundamentals/pki-identity/authentication-methods.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md)
+관련 문서: [Identity Fundamentals (신원·인증·인가(Authorization) 기초)](../../security-fundamentals/pki-identity/identity-fundamentals.md), [Workload Identity (워크로드 신원)](../../security-fundamentals/pki-identity/workload-identity.md), [Token Security (토큰 보안)](../../security-fundamentals/pki-identity/token-security.md), [Federation & SSO (연합 인증과 SSO)](../../security-fundamentals/pki-identity/federation-sso.md), [Authentication Methods (인증 방식)](../../security-fundamentals/pki-identity/authentication-methods.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md)
 
 - 4.5.1 Classification of human vs. non-human identities (e.g., workloads, agents, services, tools)
 - 4.5.2 Identity architectures for non-repudiation and verified accountability
