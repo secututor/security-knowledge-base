@@ -21,7 +21,7 @@ SSDLC(Secure Software Development Life Cycle)의 단계별 활동과 SSDF의 목
 ### 2.1 왜 프레임워크가 필요한가
 
 - **공통 언어**: 팀마다 "보안 리뷰"라는 말의 뜻이 다르면 비교도 개선도 어렵다. 프레임워크는 활동의 이름과 범위를 맞춘다.
-- **빈틈 찾기**: 도구 도입이나 진단처럼 눈에 띄는 활동만 하고, 교육·보안 요구사항·출시 후 대응 같은 활동을 빠뜨리기 쉽다. 목록과 대조하면 빈 곳이 보인다.
+- **빈틈 찾기**: 도구 도입이나 진단처럼 눈에 띄는 활동만 하고, 교육·보안 요구사항(Security Requirements)·출시 후 대응 같은 활동을 빠뜨리기 쉽다. 목록과 대조하면 빈 곳이 보인다.
 - **외부 설명**: 고객·감사·조달 담당자에게 "어떻게 개발하는가"를 설명할 기준이 된다. 미국 연방 조달의 자가 증명은 SSDF를 기준으로 한다([Secure Development Fundamentals 5.1 SSDF의 성격](secure-development-fundamentals.md#51-ssdf의-성격)).
 - **우선순위**: 모든 활동을 한 번에 할 수는 없다. 성숙도 모델은 현재 수준과 목표 수준의 차이로 다음에 할 일을 정하게 한다.
 
@@ -45,8 +45,8 @@ SSDF는 개발 보안 실천을 네 그룹으로 나눈다. 각 그룹은 여러
 | 그룹 | 무엇을 하는가 | 실천 예 |
 |------|---------------|---------|
 | PO(Prepare the Organization) | 조직이 개발 보안을 할 준비를 한다 | 개발 보안 요구사항 정의, 역할과 책임, 지원 도구 체계, 보안 점검 기준, 안전한 개발 환경 |
-| PS(Protect the Software) | 코드와 산출물을 변조·무단 접근에서 보호한다 | 모든 형태의 코드 보호, 릴리스 무결성 검증 수단 제공, 릴리스 보관과 보호 |
-| PW(Produce Well-Secured Software) | 취약점이 적은 소프트웨어를 만든다 | 보안 요구사항을 반영한 설계와 설계 리뷰, 검증된 구성요소 재사용, Secure Coding, 빌드 설정 강화, 코드 리뷰·분석, 실행 코드 테스트, 안전한 기본 설정 |
+| PS(Protect the Software) | 코드와 산출물을 변조·무단 접근에서 보호한다 | 모든 형태의 코드 보호, 릴리스 무결성(Integrity) 검증 수단 제공, 릴리스 보관과 보호 |
+| PW(Produce Well-Secured Software) | 취약점(Vulnerability)이 적은 소프트웨어를 만든다 | 보안 요구사항을 반영한 설계와 설계 리뷰, 검증된 구성요소 재사용, Secure Coding, 빌드 설정 강화, 코드 리뷰·분석, 실행 코드 테스트, 안전한 기본 설정 |
 | RV(Respond to Vulnerabilities) | 출시 후 취약점에 대응한다 | 지속적인 취약점 식별·확인, 평가·우선순위·수정, 근본 원인 분석 |
 
 ```mermaid
@@ -104,7 +104,7 @@ BSIMM은 여러 조직의 소프트웨어 보안 프로그램을 **관찰해, �
 |-----------|------|-------------|
 | Microsoft SDL(Security Development Lifecycle) | 한 제조사의 개발 보안 절차를 공개한 것 | 절차 설계의 참고 |
 | *ISO/IEC 27034* | 애플리케이션 보안을 조직·프로젝트 수준에서 관리하는 국제 표준 | 정보보호 관리체계와 연계 |
-| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS(Industrial Automation and Control Systems)) 제품의 보안 개발 생명주기 요구사항 | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
+| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS(Industrial Automation and Control Systems)) 제품의 보안 개발 수명주기 요구사항 | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
 | OWASP DSOMM(DevSecOps Maturity Model) | DevSecOps 파이프라인 활동의 성숙도 | 자동화 중심 조직 |
 | OWASP ASVS | 애플리케이션 단위의 보안 요구사항 검증 기준 | 제품 검증·조달 요구사항 |
 
@@ -153,7 +153,7 @@ flowchart LR
 |------|------|
 | Web·SaaS(Software as a Service) | 제품 팀별 SAMM 평가, 고객 보안 질의에 SSDF 기준으로 답변 |
 | Cloud | 플랫폼 팀의 안전한 템플릿·파이프라인을 SSDF의 조직 준비·코드 보호 실천으로 설명 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 장비 제조사의 개발·생명주기 절차가 보증 체계의 감사 대상 → [Secure Development Fundamentals 3.6 어디에 쓰이는가](secure-development-fundamentals.md#36-어디에-쓰이는가) |
+| 5G | 장비 제조사의 개발·수명주기 절차가 보증 체계의 감사 대상 → [Secure Development Fundamentals 3.6 어디에 쓰이는가](secure-development-fundamentals.md#36-어디에-쓰이는가) |
 | AI | 생성형 AI·기반 모델 개발에는 SSDF를 확장한 *NIST SP 800-218A* Community Profile → [Secure Development in Practice](secure-development-in-practice.md) |
 
 ## 4. 보안 관점 (Security Relevance)

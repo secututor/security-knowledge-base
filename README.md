@@ -7,11 +7,11 @@
 
 ## 구성
 
-- **[Security Fundamentals](security-fundamentals/README.md)** — 5G에 국한되지 않는 일반 보안 기초 (암호, PKI, Zero Trust, 위협 모델링 등)
+- **[Security Fundamentals](security-fundamentals/README.md)** — 5G에 국한되지 않는 일반 보안 기초 (암호, PKI, Zero Trust, 위협 모델링(Threat Modeling) 등)
   - **[Web & Application Security](security-fundamentals/web-app-security/README.md)** — 웹·API 보안 (OWASP Top 10, API Security Top 10 등)
-- **[5G Security](5g-security/README.md)** — 5G 보안 영역
+- **[5G Security](5g-security/README.md)** — 5G 보안 영역(Security Zone)
   - **[Fundamentals](5g-security/fundamentals/README.md)** — 5G 보안 개념/원리 (키 계층, SUCI, NAS/RRC 등)
-  - **[Security Risks](5g-security/security-risks/README.md)** — 위협/취약점 카탈로그 (UE·인증·RAN·코어·SBA·슬라이싱·NFV·O-RAN·V2X 등)
+  - **[Security Risks](5g-security/security-risks/README.md)** — 위협/취약점(Vulnerability) 카탈로그 (UE·인증·RAN·코어·SBA·슬라이싱·NFV·O-RAN·V2X 등)
   - **[References](5g-security/references/README.md)** — 표준·기관 가이드라인·논문 정의 (3GPP/O-RAN, ENISA, NIST·CISA, Papers)
 - **[Cloud Security](cloud-security/README.md)** — 클라우드 보안 (클라우드 네이티브, IAM, 데이터 보호)
 - **[AI Security](ai-security/README.md)** — AI 보안 (LLM 보안, ML 보안, AI 거버넌스)

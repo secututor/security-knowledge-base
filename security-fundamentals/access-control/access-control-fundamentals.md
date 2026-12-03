@@ -58,10 +58,10 @@ RBAC(Role-Based Access Control)는 주체의 역할을, ABAC(Attribute-Based Acc
 | 기본 거부 (Fail-safe Defaults) | 명시적으로 허용한 것만 허용한다 | 새 API를 추가했는데 인가 규칙이 없어 누구나 호출 |
 | 완전 중재 (Complete Mediation) | 모든 접근을 매번 검사한다 | 목록 화면만 검사하고 상세 조회 API는 검사하지 않음 |
 | 최소 권한 (Least Privilege) | 업무에 필요한 최소 권한만 준다 | 배치 작업 계정에 관리자 권한 부여 |
-| 권한 분리 (Separation of Privilege / Duties) | 위험한 작업은 둘 이상의 조건이나 사람을 요구한다 | 송금 요청자와 승인자가 같은 계정 |
+| 권한 분리·직무 분리 (Separation of Privilege / Duties) | 위험한 작업은 둘 이상의 조건이나 사람을 요구한다 | 송금 요청자와 승인자가 같은 계정 |
 | 실패 시 닫힘 (Fail Closed) | 판단할 수 없으면 거부한다 | PDP 장애 시 "일단 허용"으로 동작 |
 
-- "실패 시 닫힘"은 기본 거부 원칙을 장애 상황에 적용한 것이다. 가용성 때문에 열림(Fail Open)을 택하는 경우에는 그 범위를 좁히고 기록을 남긴다.
+- "실패 시 닫힘"은 기본 거부 원칙을 장애 상황에 적용한 것이다. 가용성(Availability) 때문에 열림(Fail Open)을 택하는 경우에는 그 범위를 좁히고 기록을 남긴다.
 - 최소 권한의 운영 방법(JIT(Just-In-Time) 접근, 권한 검토)은 [Least Privilege](least-privilege.md)에서 다룬다.
 
 ## 3. 상세 (Details)
@@ -135,7 +135,7 @@ flowchart LR
 |-----------|------|---------|
 | 거부 우선 (Deny-overrides) | 거부가 하나라도 있으면 거부 | AWS(Amazon Web Services) IAM(Identity and Access Management) 정책 평가: 기본은 암묵적 거부, 명시적 Deny가 Allow보다 우선 |
 | 허용 우선 (Permit-overrides) | 허용이 하나라도 있으면 허용 | 예외 허용을 쌓는 구조. 잘못 쓰면 거부 규칙이 무력해진다 |
-| 첫 일치 (First-applicable) | 순서대로 보고 처음 맞는 규칙을 따른다 | 방화벽 규칙 목록 |
+| 첫 일치 (First-applicable) | 순서대로 보고 처음 맞는 규칙을 따른다 | 방화벽(Firewall) 규칙 목록 |
 | 허용만 누적 (Additive) | 거부 규칙이 없고 허용의 합집합만 있다 | Kubernetes RBAC: Role·ClusterRole은 허용 규칙만 정의 |
 
 - 허용만 누적하는 구조에서는 "특정 권한을 빼는" 표현이 불가능하다. 권한을 줄이려면 넓은 역할을 쪼개야 한다.
@@ -186,7 +186,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | 인증만 하고 객체 소유를 확인하지 않음 | ID만 바꿔 남의 데이터 조회(IDOR·BOLA(Broken Object Level Authorization)) | 객체마다 소유·관계 확인, 추측 어려운 ID는 보조 수단일 뿐 |
 | 화면에서 버튼만 숨김 | API 직접 호출로 관리 기능 실행 | 서버 측에서 기능 단위 인가 |
 | 새 경로를 추가하며 인가 누락 | 기본 허용 상태의 엔드포인트 노출 | 프레임워크 수준의 기본 거부, 인가 누락 탐지 테스트 |
-| 클라이언트가 보낸 역할·ID를 신뢰 | 파라미터 조작으로 권한 상승 | 서버가 신뢰할 수 있는 출처에서 속성 획득 |
+| 클라이언트가 보낸 역할·ID를 신뢰 | 파라미터 조작으로 권한 상승(Privilege Escalation) | 서버가 신뢰할 수 있는 출처에서 속성 획득 |
 | PDP 장애 시 허용 | 장애를 유도해 통제 우회 | Fail Closed, 예외 시 범위 제한과 기록 |
 | 토큰에 권한을 넣고 수명을 길게 설정 | 권한 회수 후에도 접근 지속 | 짧은 수명, 요청 시점 조회, 폐기 이벤트 |
 | 허용 우선 결합에 거부 규칙 의존 | 거부 규칙이 무력화 | 결합 방식 확인, 기본은 거부 우선 |
@@ -209,7 +209,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | Complete Mediation | 모든 객체 접근을 매번 검사한다 | 캐시된 결정의 수명 제한, 우회 경로 제거 |
 | Open Design | 설계를 비밀로 해서 보안을 얻지 않는다 | 추측 어려운 URL·ID에 의존하지 않는다 |
 | Separation of Privilege | 하나가 아니라 둘 이상의 조건을 요구한다 | 이중 승인, MFA(Multi-Factor Authentication) 기반 특권 작업 |
-| Least Privilege | 필요한 최소 권한만 쓴다 | 역할 최소화, JIT 접근, 짧은 수명 자격 증명 |
+| Least Privilege | 필요한 최소 권한만 쓴다 | 역할 최소화, JIT 접근, 짧은 수명 자격 증명(Credential) |
 | Least Common Mechanism | 여러 사용자가 공유하는 장치를 최소화한다 | 멀티테넌트 자원 분리, 공유 서비스 계정 지양 |
 | Psychological Acceptability | 보호 장치가 쓰기 쉬워야 올바르게 쓰인다 | 권한 요청·승인 절차를 단순하게 만들어 우회를 줄인다 |
 

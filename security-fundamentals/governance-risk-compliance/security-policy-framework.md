@@ -12,12 +12,12 @@
 | 정책 (Policy) | 조직은 무엇을, 왜 지키는가? | 의무 | "모든 고객 데이터는 분류 등급에 따라 보호한다" |
 | 표준 (Standard) | 구체적으로 어떤 수준을 지켜야 하는가? | 의무 | "기밀 등급 데이터는 저장·전송 시 승인된 알고리즘으로 암호화한다" |
 | 절차 (Procedure) | 단계별로 어떻게 하는가? | 의무(해당 업무 수행 시) | "신규 서버 암호화 설정 절차 1~8단계" |
-| 지침 (Guideline) | 어떻게 하면 좋은가? | 권고 | "키 관리 서비스를 우선 고려한다" |
+| 지침 (Guideline) | 어떻게 하면 좋은가? | 권고 | "키 관리(Key Management) 서비스를 우선 고려한다" |
 | 기준선 (Baseline) | 최소한 어떻게 설정해야 하는가? | 의무(대상 시스템) | "Linux 서버 보안 설정 기준" |
 
 - 위 구분은 정보보호 실무에서 널리 쓰이는 설명 모델이다. *NIST SP 800-12 Rev. 1*도 정책과 함께 조직 표준(통상 의무)·지침(여러 방식으로 구현할 수 있는 방향)·절차(구체적 단계)를 구분해 설명하지만, 표준이나 NIST가 모든 조직에 같은 문서 종류와 계층을 요구하는 것은 아니다. 문서 이름·구성·구속력은 조직의 거버넌스와 내부 규정에 따라 다르다. 표준과 절차를 한 문서로 쓰기도 하고, "규정·지침·매뉴얼"처럼 다른 이름을 쓰기도 한다.
 - 기준선은 문서 계층의 한 층이라기보다 **최소 보안 설정·요구사항의 기준 집합**인 경우가 많다. 위 문서 구분에서 별도로 다루는 실무 개념이다. 표준이 "서버는 승인된 기준선을 적용한다"고 정하고, 기준선이 구체적인 설정값을 담는 식이다.
-- 이 문서의 "정책"은 조직의 관리 문서를 뜻한다. 접근 통제 시스템이 요청마다 평가하는 인가 규칙(Authorization Policy)과는 다른 뜻이다 → [Policy Engines](../access-control/policy-engines.md)
+- 이 문서의 "정책"은 조직의 관리 문서를 뜻한다. 접근 통제(Access Control) 시스템이 요청마다 평가하는 인가 규칙(Authorization Policy)과는 다른 뜻이다 → [Policy Engines](../access-control/policy-engines.md)
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -48,7 +48,7 @@ flowchart TD
     S --> G["지침<br>권고 사항"]
 ```
 
-텍스트 설명: 최상위 정보보호 정책이 보안의 목적·적용 범위·책임·기본 원칙을 정하고, 접근 통제·암호·사고 대응·허용 사용 같은 주제별 정책이 그 아래에서 영역별 원칙을 정한다.
+텍스트 설명: 최상위 정보보호 정책이 보안의 목적·적용 범위·책임·기본 원칙을 정하고, 접근 통제·암호·사고 대응(Incident Response)·허용 사용 같은 주제별 정책이 그 아래에서 영역별 원칙을 정한다.
 주제별 정책은 표준·기준선으로 구체화되고, 표준은 다시 단계별 절차와 권고 지침으로 이어진다. 그림의 층 구성은 설명을 위한 예이며 조직마다 다르다.
 
 - *ISO/IEC 27002*는 최상위 정보보호 정책과 주제별(topic-specific) 정책을 구분해 설명한다.
@@ -91,7 +91,7 @@ flowchart LR
 
 | 단계 | 할 일 | 흔한 문제 |
 |------|------|----------|
-| 작성 | 근거(법·규제·위험 평가·사고 교훈) 확인, 이해관계자 참여 | 다른 회사 정책을 그대로 복사해 실제와 맞지 않음 |
+| 작성 | 근거(법·규제·위험 평가(Risk Assessment)·사고 교훈) 확인, 이해관계자 참여 | 다른 회사 정책을 그대로 복사해 실제와 맞지 않음 |
 | 검토 | 법무(법적 효력), 인사(징계·고용 조건), 업무 부서(실행 가능성) | 보안팀만 검토해 현장에서 지킬 수 없음 |
 | 승인 | 문서 등급에 맞는 승인권자의 승인 기록 | 승인 기록 없이 게시 |
 | 배포·교육 | 대상자에게 전달, 교육, 필요 시 확인 서명 | 사내 게시판에 올리기만 함 |
@@ -110,12 +110,12 @@ flowchart LR
 |------|------|
 | 신청 | 대상, 지킬 수 없는 정책 조항, 사유, 기간 |
 | 위험 평가 | 예외로 생기는 위험과 그동안 쓸 보완 통제 |
-| 승인 | 위험 수준과 위임 권한에 맞는 승인권자. 위험 수용 한도나 권한을 넘으면 상위 권한자에게 올림 |
+| 승인 | 위험 수준과 위임 권한에 맞는 승인권자. 위험 수용(Risk Acceptance) 한도나 권한을 넘으면 상위 권한자에게 올림 |
 | 만료 | 기한을 반드시 두고, 기한이 되면 재검토 |
 | 기록 | 예외 목록을 한곳에서 관리하고 정기 보고 |
 
 - 만료 기한이 없거나 계속 갱신되는 예외는 사실상 상시적인 정책 변경과 같은 효과를 낸다. 같은 예외가 반복되면 정책이나 표준이 현실과 맞지 않는다는 신호이므로, 정식 개정이나 영구 예외 승인 절차로 바꾼다.
-- 예외 승인은 요구사항의 미준수나 대체 이행을 허용하는 결정이고, 위험 수용은 평가된 잔여 위험을 권한 있는 주체가 받아들이는 결정이다. 예외 승인에는 대개 잔여 위험 수용이 함께 따르며, 그 위험은 위험 수용 권한을 위임받은 주체가 승인한다 → [Risk Treatment 3.5 예외 관리](../threat-modeling/risk-treatment.md#35-예외-관리)
+- 예외 승인은 요구사항의 미준수나 대체 이행을 허용하는 결정이고, 위험 수용은 평가된 잔여 위험(Residual Risk)을 권한 있는 주체가 받아들이는 결정이다. 예외 승인에는 대개 잔여 위험 수용이 함께 따르며, 그 위험은 위험 수용 권한을 위임받은 주체가 승인한다 → [Risk Treatment 3.5 예외 관리](../threat-modeling/risk-treatment.md#35-예외-관리)
 
 ### 3.4 정책과 실제의 차이 줄이기
 
@@ -137,9 +137,9 @@ flowchart LR
 | 주제 | 다루는 것 | 관련 문서 |
 |------|----------|-----------|
 | 허용 사용 (Acceptable Use) | 업무 자원·인터넷·메일·생성형 AI 도구의 허용 범위 | Security Awareness & Training (작성 예정) |
-| 접근 통제 | 계정 발급·회수, 최소 권한, 권한 검토 | [Access Control](../access-control/README.md) |
+| 접근 통제 | 계정 발급·회수, 최소 권한(Least Privilege), 권한 검토 | [Access Control](../access-control/README.md) |
 | 암호·키 관리 | 승인된 알고리즘, 키 수명주기 | [Key Management](../cryptography/key-management.md) |
-| 데이터 분류·처리 | 등급 기준, 등급별 처리 요구 | [Asset & Data Security](../asset-data-security/README.md) |
+| 데이터 분류(Data Classification)·처리 | 등급 기준, 등급별 처리 요구 | [Asset & Data Security](../asset-data-security/README.md) |
 | 사고 대응 | 신고 경로, 대응 조직, 보고 의무 | [Incident Response](../security-operations/incident-response.md) |
 | 안전한 개발 | 개발 주기 보안 활동, 출시 기준 | [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
 | 취약점·패치 | 처리 기한, 예외 | [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md) |
@@ -151,7 +151,7 @@ flowchart LR
 | 영역 | 정책 체계의 모습 |
 |------|----------------|
 | Web·개발 | 안전한 코딩 표준, 출시 전 보안 기준, 오픈소스 사용 정책 → [Secure Coding](../secure-development/secure-coding.md) |
-| Cloud | 계정·조직 구조 정책, 서비스별 보안 기준선, 조직 정책·Policy as Code로 강제 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 계정·조직 구조 정책, 서비스별 보안 기준선(Security Baseline), 조직 정책·Policy as Code로 강제 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
 | 5G | 사업자의 망 보안 정책, 장비 보안 기준선, 공급자 보안 요구 → [5G Security](../../5g-security/README.md) |
 | AI | 생성형 AI 허용 사용 정책(입력 금지 정보, 승인된 도구), AI 시스템 개발·배포 기준 → [AI Security](../../ai-security/README.md) |
 
@@ -195,7 +195,7 @@ flowchart LR
 | CIS(Center for Internet Security) Benchmarks | 운영체제·클라우드·데이터베이스 등 제품별 보안 설정 권고 |
 | DISA(Defense Information Systems Agency) STIG(Security Technical Implementation Guide) | 미국 국방부 환경의 보안 요구사항과 기술·제품별 구현 지침(세부 설정 항목 포함). DISA는 SRG(Security Requirements Guide)도 함께 관리 |
 | 제조사 보안 기준선 | 운영체제·클라우드 사업자가 제공하는 권장 보안 설정 |
-| *NIST SP 800-53B* | *NIST SP 800-53* 통제의 기준선. 영향 수준별 보안 통제 기준선(Low·Moderate·High)과, 영향 수준과 관계없이 적용하는 개인정보 통제 기준선. 조정(Tailoring)·Overlay 지침 포함 |
+| *NIST SP 800-53B* | *NIST SP 800-53* 통제의 기준선. 영향 수준별 보안 통제(Security Control) 기준선(Low·Moderate·High)과, 영향 수준과 관계없이 적용하는 개인정보 통제 기준선. 조정(Tailoring)·Overlay 지침 포함 |
 
 - *NIST SP 800-53B*의 기준선은 시스템 영향 수준에 맞춰 고르는 **통제의 묶음**이고, CIS Benchmarks·STIG는 **제품·플랫폼의 구성 요구사항과 설정값**이다. 같은 "기준선"이라는 말을 서로 다른 층에서 쓴다.
 - 공개 기준을 그대로 적용하면 업무가 멈출 수 있다. 적용 전 시험하고, 바꾼 항목은 사유와 함께 기록한다.

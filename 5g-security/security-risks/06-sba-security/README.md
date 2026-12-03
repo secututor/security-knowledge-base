@@ -1,6 +1,6 @@
 # 07. SBA & Service Security
 
-서비스 기반 아키텍처(SBA)와 NF 서비스 보안 이슈를 다룬다. NF 위장/신뢰 남용, NRF 공격, SBI API 남용, OAuth 토큰 악용, HTTP/2 기반 공격 등 Cloud/API 관점 공격면이 포함된다.
+서비스 기반 아키텍처(SBA)와 NF 서비스 보안 이슈를 다룬다. NF 위장/신뢰 남용, NRF 공격, SBI API 남용, OAuth 토큰 악용, HTTP/2 기반 공격 등 Cloud/API 관점 공격 표면(Attack Surface)이 포함된다.
 
 ## 이슈 목록
 - [06-01 NF Impersonation](06-01-NF_Impersonation.md)

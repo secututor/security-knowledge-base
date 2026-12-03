@@ -9,7 +9,7 @@
 | 도구 | 키 | 제공하는 것 |
 |------|----|-------------|
 | 해시 함수 (Hash function) | 없음 | 임의 길이 데이터 → 고정 길이 지문(digest). 우연·비의도적 변경 탐지 |
-| MAC(Message Authentication Code) | 공유 비밀키 | 무결성 + 출처 인증 (키를 가진 쪽만 만들 수 있음) |
+| MAC(Message Authentication Code) | 공유 비밀키 | 무결성(Integrity) + 출처 인증 (키를 가진 쪽만 만들 수 있음) |
 | KDF(Key Derivation Function, 키 파생 함수) | 비밀 입력값 | 하나의 비밀에서 용도별 키를 안전하게 파생 |
 
 세 도구는 서로 다르다. **해시는 키가 없어 공격자도 다시 계산할 수 있으므로, 단독으로는 악의적 변조를 막지 못한다.**
@@ -72,11 +72,11 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 
 ### 3.1 MAC과 디지털 서명의 차이
 
-| 구분 | MAC | 디지털 서명 |
+| 구분 | MAC | 디지털 서명(Digital Signature) |
 |------|-----|-------------|
 | 키 | 양쪽이 같은 비밀키 공유 | 서명자 개인키 / 검증자 공개키 |
 | 검증 가능자 | 키를 가진 쪽만 | 공개키를 가진 누구나 |
-| 부인방지 | 불가 (양쪽 다 태그 생성 가능) | 가능 |
+| 부인방지(Non-repudiation) | 불가 (양쪽 다 태그 생성 가능) | 가능 |
 | 속도 | 빠름 | 상대적으로 느림 |
 
 → 서명은 [Digital Signature](digital-signature.md)에서 다룬다.
@@ -87,7 +87,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 
 | 종류 | 입력 | 용도 | 예 |
 |------|------|------|----|
-| 키 기반 KDF | 충분히 랜덤한 비밀(키 교환 결과 등) | 세션 키·용도별 키 파생 | HKDF(HMAC-based KDF) |
+| 키 기반 KDF | 충분히 랜덤한 비밀(키 교환(Key Exchange) 결과 등) | 세션 키·용도별 키 파생 | HKDF(HMAC-based KDF) |
 | 패스워드 기반 KDF | 사람이 고른 낮은 엔트로피 비밀 | 패스워드 저장, 패스워드로부터 키 생성 | PBKDF2(Password-Based KDF 2), scrypt, Argon2 |
 
 - 키 파생에는 보통 **용도 라벨(context)** 을 함께 넣어, 같은 마스터 비밀에서 나온 키라도 용도별로 서로 다른 값이 되게 한다.
@@ -99,7 +99,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 |------|------|
 | 평문 저장 | 금지 |
 | 가역 암호화 | 금지 (키 유출 시 전부 복원) |
-| 일반 해시 단독 (SHA-256 등) | 부적절. 너무 빨라 무차별 대입·사전 공격에 취약 |
+| 일반 해시 단독 (SHA-256 등) | 부적절. 너무 빨라 무차별 대입(Brute Force)·사전 공격에 취약 |
 | 일반 해시 + Salt | 레인보우 테이블은 막지만 여전히 빠름 |
 | **느린 패스워드 해시 + 고유 Salt** (Argon2, scrypt, PBKDF2 등) | 권장 방향. work factor로 공격 비용을 높인다 |
 
@@ -113,7 +113,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 | 5G | 키 계층의 각 키는 상위 키에서 KDF로 파생된다. 범용 KDF는 HMAC-SHA-256 기반이며(*3GPP TS 33.220*), 5G 키별 입력 파라미터와 FC(Function Code) 값은 *TS 33.501*이 정의한다. 즉 모든 키가 "같은 연산"으로 나오는 것이 아니라 **키마다 입력 구성이 달라 서로 다른 키가 파생**된다. NAS(Non-Access Stratum)·RRC(Radio Resource Control) 메시지 무결성은 NIA(NR(New Radio) Integrity Algorithm) 알고리즘이 담당하며 128-NIA2는 AES-CMAC 기반이다(*TS 33.501*) → [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
 | Web | 세션 토큰·JWT(JSON Web Token)의 HMAC 서명(HS256 등), 패스워드 저장 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 객체 무결성 검사(체크섬), API(Application Programming Interface) 요청 서명(HMAC 기반) → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
-| 공급망 | 배포 파일 해시 게시 — 해시만으로는 게시처가 변조되면 무의미하므로 서명과 함께 쓴다 |
+| 공급망(Supply Chain) | 배포 파일 해시 게시 — 해시만으로는 게시처가 변조되면 무의미하므로 서명과 함께 쓴다 |
 
 ## 4. 보안 관점 (Security Relevance)
 

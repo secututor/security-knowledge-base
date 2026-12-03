@@ -1,4 +1,4 @@
-# Session & Token Lifecycle (세션·토큰 생명주기)
+# Session & Token Lifecycle (세션·토큰 수명주기)
 
 > 약어: RFC=IETF 표준 문서, IETF=인터넷 표준화 기구, NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, W3C=웹 표준화 기구, 3GPP=이동통신 표준화 협력 기구
 
@@ -8,7 +8,7 @@
 
 그래서 공격자는 인증을 뚫는 대신 **인증 이후의 세션을 훔치는** 쪽을 노린다. Passkey처럼 강한 인증을 써도, 로그인 후 발급된 세션 쿠키가 탈취되면 막지 못한다 → [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md)
 
-이 문서는 세션과 토큰이 **발급 → 사용 → 갱신 → 만료·폐기**되는 전체 생명주기를 다룬다.
+이 문서는 세션과 토큰이 **발급 → 사용 → 갱신 → 만료·폐기**되는 전체 수명주기를 다룬다.
 
 | 단계 | 핵심 질문 |
 |------|-----------|
@@ -18,7 +18,7 @@
 | 갱신 | 갱신이 무한히 이어지지 않는가, 다시 인증해야 할 때를 아는가 |
 | 만료·폐기 | 로그아웃·비밀번호 변경·퇴사 시 실제로 끊기는가 |
 
-토큰 형식과 검증은 [Token Security](token-security.md), 웹 취약점 전반은 [Web & Application Security](../web-app-security/README.md)를 바탕으로 한다.
+토큰 형식과 검증은 [Token Security](token-security.md), 웹 취약점(Vulnerability) 전반은 [Web & Application Security](../web-app-security/README.md)를 바탕으로 한다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -32,7 +32,7 @@
 - 둘은 서로 배타적이지 않다. 흔한 구조는 **브라우저에는 서버 세션 쿠키, 서버 뒤쪽에서는 Access Token**이다. 브라우저 앱의 BFF(Backend for Frontend) 구조가 이렇다 → [OAuth 2.0 · OpenID Connect 3.6 앱 형태별 구현 방향](oauth2-oidc.md#36-앱-형태별-구현-방향)
 - 즉시 끊어야 하는 요구(로그아웃, 계정 정지)가 많을수록 서버가 상태를 가진 방식이 유리하다.
 
-### 2.2 세션의 생명주기
+### 2.2 세션의 수명주기
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -108,7 +108,7 @@ stateDiagram-v2
 | 기기 결합 세션 | 세션을 기기 안의 추출 불가능한 키에 묶어, 쿠키만 복사해서는 다른 기기에서 쓸 수 없게 한다 | 브라우저·플랫폼 지원이 필요하다 |
 
 - 기기 결합 세션의 대표 시도가 DBSC(Device Bound Session Credentials)다. 브라우저가 기기에서 키 쌍을 만들어 개인키를 TPM(Trusted Platform Module) 같은 보호 저장소에 두고, 서버는 세션을 그 공개키에 묶는다. 쿠키를 갱신할 때마다 브라우저가 개인키 소유를 증명하므로, 쿠키만 복사해 간 공격자는 다른 기기에서 갱신하지 못한다. W3C에서 표준화가 진행 중이고 Chrome을 중심으로 지원이 넓어지고 있지만, 브라우저 전반에서 상호운용되는 성숙한 표준은 아직 아니다(아래 5.4).
-- DBSC는 쿠키가 **기기 밖으로** 빠져나간 경우를 막는다. 악성코드가 사용자 기기 안에서 브라우저 세션을 직접 조작하는 경우나 기기 자체의 무결성은 보장하지 않는다.
+- DBSC는 쿠키가 **기기 밖으로** 빠져나간 경우를 막는다. 악성코드가 사용자 기기 안에서 브라우저 세션을 직접 조작하는 경우나 기기 자체의 무결성(Integrity)은 보장하지 않는다.
 - API 토큰 쪽의 같은 아이디어가 DPoP·mTLS 송신자 제한 토큰이다 → [Token Security 3.4 송신자 제한 토큰 (Sender-constrained Token)](token-security.md#34-송신자-제한-토큰-sender-constrained-token)
 - 동시 세션 수 제한, 활성 세션 목록과 "다른 기기에서 로그아웃" 기능은 사용자가 탈취를 스스로 발견하고 끊게 한다.
 
@@ -130,7 +130,7 @@ SSO(Single Sign-On) 환경에서 "로그아웃"은 하나가 아니다.
 | 층 | 끊어야 할 것 | 방법 |
 |----|-------------|------|
 | 서비스 세션 | 서버의 세션 레코드, 브라우저 쿠키 | 서버에서 세션 삭제 + 쿠키 삭제. **쿠키만 지우고 서버 세션을 남기면 복사된 쿠키는 계속 유효** |
-| 서비스가 가진 토큰 | Refresh Token, 장기 Access Token | 인가 서버에 폐기 요청 (*RFC 7009*) |
+| 서비스가 가진 토큰 | Refresh Token, 장기 Access Token | 인가(Authorization) 서버에 폐기 요청 (*RFC 7009*) |
 | IdP 세션 | IdP의 로그인 세션 | IdP 로그아웃으로 사용자를 보냄 (OIDC(OpenID Connect) RP-Initiated Logout) |
 | 같은 IdP를 쓰는 다른 서비스 | 각 서비스의 세션 | IdP가 각 서비스에 로그아웃을 알림 (Front-Channel / Back-Channel Logout) |
 
@@ -163,7 +163,7 @@ sequenceDiagram
 | 비밀번호 변경·재설정 | 현재 기기를 제외한 모든 세션과 Refresh Token |
 | MFA·Passkey 추가·삭제 | 민감 변경이므로 다른 세션에 알리고, 의심되면 전체 종료 |
 | 계정 정지·퇴사 | 모든 세션, 모든 토큰, 연합된 SaaS(Software as a Service) 세션 (SCIM(System for Cross-domain Identity Management) 비활성화 포함) → [Enterprise Identity](enterprise-identity.md) |
-| 세션 탈취 의심 | 해당 사용자 전체 세션, 이상 기기 차단 |
+| 세션 탈취(Session Hijacking) 의심 | 해당 사용자 전체 세션, 이상 기기 차단 |
 | 권한 축소 | 이전 권한이 담긴 토큰·세션 (자체 포함형 토큰은 만료까지 남는다) |
 
 - 서비스가 여러 개면 "누가 누구에게 알리는가"가 문제다. IdP와 서비스가 보안 이벤트(계정 정지, 세션 취소, 자격 증명 변경)를 실시간으로 주고받는 OpenID Foundation의 SSF(Shared Signals Framework)와 그 위의 프로파일 CAEP(Continuous Access Evaluation Profile)·RISC(Risk Incident Sharing and Coordination)가 이 문제를 다룬다. CAEP는 세션 종료·권한 변경 같은 접근 상태 변화를, RISC는 계정 침해 같은 위험 사건을 전한다.
@@ -172,9 +172,9 @@ sequenceDiagram
 
 ### 3.7 다른 영역에서의 사용
 
-| 영역 | 세션·토큰 생명주기의 모습 |
+| 영역 | 세션·토큰 수명주기의 모습 |
 |------|---------------------------|
-| Web | 세션 쿠키 속성, 로그아웃, 동시 세션 관리 |
+| Web | 세션 쿠키 속성, 로그아웃, 동시 세션 관리(Session Management) |
 | 기업 SSO | IdP 세션과 앱 세션의 분리, 퇴사 시 일괄 종료 → [Federation & SSO 3.5 로그아웃과 세션](federation-sso.md#35-로그아웃과-세션) |
 | 5G | NRF(Network Repository Function)가 발급한 서비스 접근 토큰은 *3GPP TS 33.501 V19.7.0 (Release 19)*에서 명시적 폐기를 지원하지 않는다. 그래서 **토큰의 만료 시간(`exp`)이 핵심 수명 통제**이고, NRF는 운영자 정책에 맞게 만료를 정한다. 다만 NF(Network Function) Service Producer의 로컬 접근 정책, 서비스 권한 변경, 인증서·신뢰 관계 변경 같은 별도 통제는 그대로 쓸 수 있다 → [Token Security](token-security.md) |
 | Cloud | 콘솔 세션 최대 시간, 임시 자격 증명 수명, 세션 취소(역할 세션 무효화) → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
@@ -259,7 +259,7 @@ sequenceDiagram
 - Logout Token은 반드시 서명한다(MUST). 암호화는 선택(MAY)이다.
 - RP는 서명, `iss`, `aud`, `iat`·`exp`, `events`를 검증한다.
 - **`nonce`가 있으면 거부한다.** ID Token을 Logout Token으로 악용하는 것을 막기 위해서다.
-- `jti` Claim은 필수지만, 같은 `jti`를 이미 받았는지 확인하는 재전송 검사는 규격상 OPTIONAL이다. 재전송 공격을 막으려면 구현에서 적용하는 것이 좋다.
+- `jti` Claim은 필수지만, 같은 `jti`를 이미 받았는지 확인하는 재전송 검사는 규격상 OPTIONAL이다. 재전송 공격(Replay Attack)을 막으려면 구현에서 적용하는 것이 좋다.
 
 ### 5.3 쿠키 규격
 
@@ -315,4 +315,4 @@ Set-Cookie: __Host-SessionID=<무작위 값>; Secure; HttpOnly; Path=/; SameSite
 | *3GPP TS 33.501 V19.7.0 (Release 19)* | 3GPP 기술 규격 | NRF 서비스 접근 토큰의 폐기 미지원 |
 | OWASP Session Management Cheat Sheet | OWASP 프로젝트 | 세션 ID 엔트로피, 로그인 시 재발급, 쿠키, 서버 측 시간 제한, `HttpOnly`의 한계 |
 
-- 생명주기 구조, 실수·대응 표는 위 자료를 바탕으로 재구성한 해설이다.
+- 수명주기 구조, 실수·대응 표는 위 자료를 바탕으로 재구성한 해설이다.

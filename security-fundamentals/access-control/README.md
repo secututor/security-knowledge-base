@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ANSI=미국 국가표준협회, INCITS=국제정보기술표준위원회, OASIS=구조화 정보 표준 촉진 기구, ISO/IEC=국제표준화기구/국제전기기술위원회, 3GPP=3세대 이동통신 표준화 기구
 
 인증을 마친 주체가 **무엇을, 어떤 조건에서 할 수 있는지** 정하고 집행하는 인가(Authorization)를 다루는 하위 영역이다.
-접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진, 최소 권한, 특권 접근 관리, 인가 공격까지 하나의 흐름으로 정리한다.
+접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진, 최소 권한(Least Privilege), 특권 접근 관리(PAM(Privileged Access Management)), 인가 공격까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 인증(Authentication, 누구인가)은 [PKI & Identity](../pki-identity/README.md)에서 다룬다.
 > 인증이 성공해도 인가가 없으면 접근할 수 없고, 인가가 잘못 설계되면 정상 로그인한 사용자가 남의 데이터를 읽는다.
@@ -44,7 +44,7 @@ sequenceDiagram
 
 텍스트 설명: 주체의 요청은 먼저 PEP가 받는다. PEP는 PDP에 "이 주체가 이 자원에 이 행위를 해도 되는가"를 묻고,
 PDP는 PAP가 배포한 정책과 PIP에서 가져온 속성으로 결정한다. PEP는 허용된 요청만 자원으로 넘긴다.
-PEP를 거치지 않는 경로가 하나라도 있으면 나머지 통제가 모두 무의미해진다(완전 중재 원칙).
+PEP를 거치지 않는 경로가 하나라도 있으면 나머지 통제가 모두 무의미해진다(완전 중재(Complete Mediation) 원칙).
 
 ### 1.2 접근 통제 모델 비교
 
@@ -74,7 +74,7 @@ PEP를 거치지 않는 경로가 하나라도 있으면 나머지 통제가 모
 | 기본 거부(Default Deny) | 명시적으로 허용하지 않은 요청은 거부한다 | 정책 누락이 곧 허용이 된다 |
 | 완전 중재(Complete Mediation) | 모든 접근 요청을 매번 검사한다 | 우회 경로, 캐시된 결정 악용 |
 | 최소 권한(Least Privilege) | 업무에 필요한 최소 권한만 준다 | 계정 하나 탈취로 피해가 커진다 |
-| 권한 분리(Separation of Duties) | 위험한 작업은 한 사람이 혼자 끝낼 수 없게 나눈다 | 내부자 부정, 단일 계정 장악 |
+| 직무 분리(Separation of Duties) | 위험한 작업은 한 사람이 혼자 끝낼 수 없게 나눈다 | 내부자 부정, 단일 계정 장악 |
 | 서버 측 집행 | 인가는 신뢰할 수 있는 서버에서 판단한다 | 클라이언트 조작으로 우회 |
 
 ---
@@ -85,13 +85,13 @@ PEP를 거치지 않는 경로가 하나라도 있으면 나머지 통제가 모
 |:---:|------|-----------|:---:|
 | 01 | [Access Control Fundamentals](access-control-fundamentals.md) | 인가의 정의, 주체·자원·행위·조건, PEP·PDP·PIP·PAP, ACL과 Capability, 기본 거부·완전 중재, 인가 결정 위치 | 핵심 |
 | 02 | [DAC & MAC](dac-mac.md) | 소유자 기반 권한, Unix 권한과 Windows ACL, 보안 등급·레이블, Bell-LaPadula·Biba 모델, SELinux·AppArmor | 핵심 |
-| 03 | [RBAC](rbac.md) | 역할·권한·사용자 관계, 역할 계층, 정적·동적 권한 분리, 역할 폭증과 역할 설계 | 핵심 |
+| 03 | [RBAC](rbac.md) | 역할·권한·사용자 관계, 역할 계층, 정적·동적 직무 분리, 역할 폭증과 역할 설계 | 핵심 |
 | 04 | [ABAC & PBAC](abac-pbac.md) | 속성 기반 정책, 환경 조건, XACML(eXtensible Access Control Markup Language) 구조, RBAC와 ABAC의 결합 | 핵심 |
 | 05 | [ReBAC](rebac.md) | 관계 그래프, 소유·공유·상속, Google Zanzibar 모델, 일관성 문제 | 핵심 |
 | 06 | [Policy Engines](policy-engines.md) | OPA/Rego, Cedar, 정책을 코드로 관리하기, 정책 테스트·배포, 중앙 PDP와 분산 PDP, 표준 인가 API | 핵심 |
 | 07 | [Least Privilege](least-privilege.md) | 최소 권한 설계, JIT(Just-In-Time) 접근, 권한 검토·재인증, 권한 누적(Privilege Creep) 제거 | 확장 |
-| 08 | [PAM](pam.md) | PAM(Privileged Access Management), 특권 계정 식별, 비밀번호 금고, 세션 중계·기록, 긴급 접근(Break-glass) | 확장 |
-| 09 | [Authorization Attacks](authorization-attacks.md) | IDOR(Insecure Direct Object Reference)·BOLA(Broken Object Level Authorization), 기능 수준 인가 누락, 수평·수직 권한 상승, Confused Deputy, 정책 설정 오류, 탐지 | 확장 |
+| 08 | [PAM](pam.md) | PAM, 특권 계정 식별, 비밀번호 금고, 세션 중계·기록, 긴급 접근(Break-glass) | 확장 |
+| 09 | [Authorization Attacks](authorization-attacks.md) | IDOR(Insecure Direct Object Reference)·BOLA(Broken Object Level Authorization), 기능 수준 인가 누락, 수평·수직 권한 상승(Privilege Escalation), Confused Deputy, 정책 설정 오류, 탐지 | 확장 |
 | 10 | [Access Control in Practice](access-control-in-practice.md) | Web·API, Kubernetes, 클라우드 IAM, 5G SBA(Service Based Architecture), AI 에이전트에 모델과 원칙을 적용하는 방법 | 확장 |
 
 - **핵심 과정(01~06)**: 접근 통제 모델과 정책 엔진의 구조를 이해하는 데 필요한 내용이다.
@@ -127,7 +127,7 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 2. **RBAC + ABAC** — 기업·클라우드 인가의 대부분을 차지하는 두 모델 (03, 04)
 3. **인가 공격** — OWASP 웹·API 위험 1순위인 인가 결함의 실제 형태 (09)
 4. **정책 엔진 + ReBAC** — 정책을 코드로 다루는 현대적 구현 (05, 06)
-5. **최소 권한 + PAM** — 계정 탈취 이후 피해를 줄이는 운영 통제 (07, 08)
+5. **최소 권한 + PAM** — 계정 탈취(Account Takeover) 이후 피해를 줄이는 운영 통제 (07, 08)
 6. **실무 적용 + Zero Trust** — 각 영역 적용과 아키텍처 연결 (10, [Security Architecture](../security-architecture/README.md))
 
 ---
@@ -139,7 +139,7 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
 | 보호 설계 원칙 | Saltzer·Schroeder, "The Protection of Information in Computer Systems" — 최소 권한·기본 거부·완전 중재 원칙의 출처 | 01, 07 |
-| 기밀성·무결성 모델 | Bell-LaPadula 모델, Biba 모델 | 02 |
+| 기밀성(Confidentiality)·무결성(Integrity) 모델 | Bell-LaPadula 모델, Biba 모델 | 02 |
 | RBAC | *ANSI INCITS 359* | 03 |
 | ABAC | *NIST SP 800-162*, *NIST SP 800-178* (XACML과 NGAC(Next Generation Access Control) 비교) | 04 |
 | 정책 언어 | *OASIS XACML 3.0* | 04, 06 |
@@ -163,7 +163,7 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 - **인증 방식, 토큰 형식과 검증(OAuth 2.0·OIDC(OpenID Connect)·JWT(JSON Web Token))** → [PKI & Identity](../pki-identity/README.md). 여기서는 토큰에 담긴 scope·claim을 **인가 판단에 쓰는 방법**만 다룬다.
 - **Zero Trust, 지속적 접근 평가 아키텍처** → [Security Architecture](../security-architecture/README.md)
 - **클라우드별 IAM 정책 문법과 설정** → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
-- **IDOR·BOLA 외 웹 취약점** → [Web & Application Security](../web-app-security/README.md)
+- **IDOR·BOLA 외 웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
 - **5G SBA 위협 상세** → [5G Security](../../5g-security/README.md)
 - **접근 로그 수집·탐지 체계** → [Security Operations](../security-operations/README.md)
 

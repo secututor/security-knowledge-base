@@ -3,11 +3,11 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, ENISA=유럽연합 사이버보안청, 3GPP=3세대 이동통신 표준화 기구
 
 시스템을 만들거나 바꾸기 전에 **무엇이 잘못될 수 있는지 체계적으로 찾고, 그중 무엇을 먼저 막을지 정하는** 방법론을 다루는 하위 영역이다.
-위협 식별(STRIDE(Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege)·Attack Tree 등)부터 위험 평가·등급화·처리까지 하나의 흐름으로 정리한다.
+위협 식별(STRIDE(Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege)·Attack Tree 등)부터 위험 평가(Risk Assessment)·등급화·처리까지 하나의 흐름으로 정리한다.
 5G·Cloud·AI·Web 각 영역의 위협 문서와 점검 문서는 모두 이 방법론 위에서 작성된다.
 
 > **구분 주의**: 위협 모델링은 "설계 단계에서 생각으로 공격해 보는" 활동이다.
-> 이미 만들어진 시스템에서 실제 취약점을 찾는 취약점 진단·모의해킹과는 목적과 시점이 다르다(아래 [1.2 비슷한 활동과의 차이](#12-비슷한-활동과의-차이)).
+> 이미 만들어진 시스템에서 실제 취약점(Vulnerability)을 찾는 취약점 진단·모의해킹과는 목적과 시점이 다르다(아래 [1.2 비슷한 활동과의 차이](#12-비슷한-활동과의-차이)).
 
 ---
 
@@ -20,10 +20,10 @@ Adam Shostack의 Four Question Framework를 Threat Modeling Manifesto가 핵심 
 
 | 질문 | 하는 일 | 산출물 | 문서 |
 |------|---------|--------|:---:|
-| ① 무엇을 만들고 있는가? | 범위를 정하고 구성요소·데이터 흐름·신뢰 경계를 그린다 | DFD(Data Flow Diagram, 데이터 흐름도), 자산 목록 | 01 |
-| ② 무엇이 잘못될 수 있는가? | 위협을 체계적으로 찾는다 | 위협 목록, 공격 트리 | 02, 03, 04 |
-| ③ 그래서 무엇을 할 것인가? | 위험을 평가해 순위를 매기고 처리 방법을 정한다 | 위험 등록부, 대응 계획 | 05, 06, 07 |
-| ④ 충분히 잘했는가? | 빠진 위협이 없는지, 대응이 실제로 반영됐는지 확인한다 | 검토 기록, 테스트 항목 | 08 |
+| ① 무엇을 만들고 있는가?<br>What are we working on? | 범위를 정하고 구성요소·데이터 흐름·신뢰 경계(Trust Boundary)를 그린다 | DFD(Data Flow Diagram, 데이터 흐름도), 자산 목록(Asset Inventory) | 01 |
+| ② 무엇이 잘못될 수 있는가?<br>What can go wrong? | 위협을 체계적으로 찾는다 | 위협 목록, 공격 트리 | 02, 03, 04 |
+| ③ 그래서 무엇을 할 것인가?<br>What are we going to do about it? | 위험을 평가해 순위를 매기고 처리 방법을 정한다 | 위험 등록부(Risk Register), 대응 계획 | 05, 06, 07 |
+| ④ 충분히 잘했는가?<br>Did we do a good enough job? | 빠진 위협이 없는지, 대응이 실제로 반영됐는지 확인한다 | 검토 기록, 테스트 항목 | 08 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -74,14 +74,14 @@ flowchart LR
 
 | 용어 | 뜻 | 예 |
 |------|----|----|
-| 자산(Asset) | 보호할 가치가 있는 것 | 고객 개인정보, 서명 키, 서비스 가용성 |
+| 자산(Asset) | 보호할 가치가 있는 것 | 고객 개인정보, 서명 키, 서비스 가용성(Availability) |
 | 위협(Threat) | 자산에 피해를 줄 수 있는 사건이나 행위 | 세션 토큰 탈취, 설정 변조 |
 | 위협 행위자(Threat Actor) | 위협을 실행하는 주체 | 외부 공격자, 악의적 내부자, 탈취된 서비스 계정 |
-| 취약점(Vulnerability) | 위협이 실현될 수 있게 하는 약점 | 인가 검사 누락, 평문 통신 |
+| 취약점(Vulnerability) | 위협이 실현될 수 있게 하는 약점 | 인가(Authorization) 검사 누락, 평문 통신 |
 | 위험(Risk) | 위협이 실현될 가능성과 그 영향의 조합 | "가능성 높음 × 영향 큼 = 높음" |
 | 신뢰 경계(Trust Boundary) | 신뢰 수준이 바뀌는 지점 | 인터넷 ↔ DMZ(Demilitarized Zone), 사용자 ↔ 서버, 테넌트 ↔ 테넌트 |
 | 공격 표면(Attack Surface) | 공격자가 입력을 넣거나 접근할 수 있는 지점의 합 | 공개 API, 관리 콘솔, 파일 업로드 |
-| 통제(Control) | 위험을 줄이는 수단 | 인증, 암호화, 입력 검증, 모니터링 |
+| 통제(Control) | 위험을 줄이는 수단 | 인증, 암호화, 입력 검증(Input Validation), 모니터링 |
 | 잔여 위험(Residual Risk) | 통제를 적용한 뒤에도 남는 위험 | 수용 여부를 책임자가 결정한다 |
 
 - 위협은 신뢰 경계를 넘는 지점에서 가장 많이 생긴다. DFD에서 경계를 먼저 그리는 이유다.
@@ -97,7 +97,7 @@ flowchart LR
 | 03 | [Attack Tree](attack-trees.md) | 공격 목표와 하위 목표, AND·OR 노드, 비용·난이도 속성, 가장 쉬운 경로 찾기 | 핵심 |
 | 04 | [Threat Modeling Methodologies](threat-modeling-methodologies.md) | PASTA, LINDDUN, OCTAVE, Kill Chain·ATT&CK·CAPEC(Common Attack Pattern Enumeration and Classification) 연계, 방법론 선택 기준 | 핵심 |
 | 05 | [Risk Assessment](risk-assessment.md) | 가능성과 영향, 정성·정량 평가, 위험 평가 절차, *NIST SP 800-30 Rev. 1*·*ISO/IEC 27005*의 구조 | 핵심 |
-| 06 | [Risk Scoring](risk-scoring.md) | CVSS(Common Vulnerability Scoring System), EPSS(Exploit Prediction Scoring System), OWASP(Open Worldwide Application Security Project) Risk Rating, DREAD(Damage Potential, Reproducibility, Exploitability, Affected users, Discoverability)의 한계, 위험 매트릭스 | 확장 |
+| 06 | [Risk Scoring](risk-scoring.md) | CVSS(Common Vulnerability Scoring System), EPSS(Exploit Prediction Scoring System), OWASP(Open Worldwide Application Security Project) Risk Rating, DREAD(Damage Potential, Reproducibility, Exploitability, Affected users, Discoverability)의 한계, 위험 매트릭스(Risk Matrix) | 확장 |
 | 07 | [Risk Treatment](risk-treatment.md) | 회피·완화·전가·수용, 잔여 위험과 수용 책임, 위험 등록부(Risk Register) 운영 | 확장 |
 | 08 | [Threat Modeling in Practice](threat-modeling-in-practice.md) | Web·API, Cloud, 5G, AI 시스템 적용 예, 도구, 개발 주기 통합, 위협 모델 검토 | 확장 |
 
@@ -132,7 +132,7 @@ flowchart LR
 2. **STRIDE** — 가장 널리 쓰이는 위협 식별 기법 (02)
 3. **위험 평가** — 찾은 위협 중 무엇을 먼저 할지 정하는 기준 (05)
 4. **Attack Tree** — 핵심 목표를 깊게 분석하는 기법 (03)
-5. **점수화 + 처리** — 취약점 우선순위와 위험 수용 결정 (06, 07)
+5. **점수화 + 처리** — 취약점 우선순위와 위험 수용(Risk Acceptance) 결정 (06, 07)
 6. **다른 방법론 + 실무 적용** — 프라이버시·조직 위험·각 영역 적용 (04, 08)
 
 ---
@@ -169,9 +169,9 @@ flowchart LR
 - **AI 시스템 위협 모델링·레드팀** → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정)
 - **AI 위험 관리 체계(*NIST AI RMF*·*ISO/IEC 42001*)** → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정)
 - **클라우드 위험평가·인증 제도(ISMS-P 등)** → [Cloud Assessment](../../cloud-security/assessment/README.md) (작성 예정), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md) (작성 예정)
-- **위협 대응을 위한 아키텍처 설계(Zero Trust·심층 방어)** → [Security Architecture](../security-architecture/README.md)
+- **위협 대응을 위한 아키텍처 설계(Zero Trust·심층 방어(Defense in Depth))** → [Security Architecture](../security-architecture/README.md)
 - **개발 주기 안의 보안 활동 전체(SSDLC(Secure Software Development Life Cycle))** → [Secure Development](../secure-development/README.md)
-- **위협 탐지·침해 대응** → [Security Operations](../security-operations/README.md)
+- **위협 탐지(Threat Detection)·사고 대응** → [Security Operations](../security-operations/README.md)
 
 ## 5. 다른 영역과의 연결
 

@@ -4,7 +4,7 @@
 
 운영 중인 시스템에서 **공격과 이상 징후를 보고, 알아차리고, 대응하고, 회복하는** 활동을 다루는 하위 영역이다.
 설계·개발 단계의 보안이 "결함을 덜 만드는 일"이라면, 보안 운영은 "그래도 일어나는 공격을 빨리 찾아 피해를 줄이는 일"이다.
-로깅, SIEM(Security Information and Event Management), 탐지, 위협 인텔리전스, 침해 사고 대응, 운영 측 취약점 관리, 위협 헌팅까지 하나의 흐름으로 정리한다.
+로깅, SIEM(Security Information and Event Management), 탐지, 위협 인텔리전스, 침해 사고 대응, 운영 측 취약점 관리(Vulnerability Management), 위협 헌팅(Threat Hunting)까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 이 영역은 **벤더·도메인에 중립인 공통 개념**을 다룬다. 클라우드 고유의 로그 원천과 탐지는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정), 5G·AI 고유의 모니터링은 각 영역에서 다룬다.
 > 제품을 만드는 쪽의 취약점 대응(접수·CVE·보안 권고)은 [Vulnerability Response](../secure-development/vulnerability-response.md)에 있고, 이 영역은 **시스템을 운영하는 쪽**의 대응을 다룬다.
@@ -17,11 +17,11 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 보기 | 무엇이 일어나고 있는지 기록되는가? | 로그 원천 선정, 수집, 시간 동기화, 보존 | 02, 03 |
-| 알아차리기 | 공격을 구별해 낼 수 있는가? | 탐지 규칙, 이상 탐지, 위협 인텔리전스, 위협 헌팅 | 04, 06, 08 |
-| 대응하기 | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존 | 05 |
-| 줄이기 | 같은 일이 덜 일어나게 하는가? | 운영 측 취약점·패치 관리, 노출 축소 | 07 |
-| 배우기 | 다음에는 더 빨리 찾고 막는가? | 사후 검토, 탐지 개선, 훈련 | 05, 08 |
+| 보기 (Visibility) | 무엇이 일어나고 있는지 기록되는가? | 로그 원천 선정, 수집, 시간 동기화, 보존 | 02, 03 |
+| 알아차리기 (Detection) | 공격을 구별해 낼 수 있는가? | 탐지 규칙(Detection Rule), 이상 탐지, 위협 인텔리전스, 위협 헌팅 | 04, 06, 08 |
+| 대응하기 (Response) | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존 | 05 |
+| 줄이기 (Exposure Reduction) | 같은 일이 덜 일어나게 하는가? | 운영 측 취약점·패치 관리(Patch Management), 노출 축소 | 07 |
+| 배우기 (Lessons Learned) | 다음에는 더 빨리 찾고 막는가? | 사후 검토, 탐지 개선, 훈련 | 05, 08 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -67,12 +67,12 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Security Operations Fundamentals](security-operations-fundamentals.md) | 보안 운영의 정의와 목표, SOC·CSIRT 기능과 역할, 사람·절차·기술, 운영 지표의 개념 | 핵심 |
-| 02 | [Security Logging](security-logging.md) | 무엇을 기록할지, 로그 원천, 형식과 시간 동기화, 보존과 무결성, 로그와 개인정보 | 핵심 |
+| 02 | [Security Logging](security-logging.md) | 무엇을 기록할지, 로그 원천, 형식과 시간 동기화, 보존과 무결성(Integrity), 로그와 개인정보 | 핵심 |
 | 03 | [SIEM & Security Data Pipeline](siem-data-pipeline.md) | 수집·정규화·저장·상관분석, SIEM과 데이터 레이크, 자동화(SOAR(Security Orchestration, Automation and Response)) | 핵심 |
-| 04 | [Threat Detection](threat-detection.md) | 시그니처·행위·이상 탐지, 탐지 엔지니어링과 규칙 관리, MITRE ATT&CK 기반 커버리지, 경보 분류와 오탐 관리 | 핵심 |
-| 05 | [Incident Response](incident-response.md) | *NIST SP 800-61 Rev. 3* 기반 대응 흐름, 준비·탐지·분석·격리·근절·복구, 디지털 포렌식과 증거 보존(Chain of Custody), 소통, 사후 검토와 재발 방지 | 핵심 |
+| 04 | [Threat Detection](threat-detection.md) | 시그니처·행위·이상 탐지, 탐지 엔지니어링과 규칙 관리, MITRE ATT&CK 기반 커버리지, 경보 분류와 오탐(False Positive) 관리 | 핵심 |
+| 05 | [Incident Response](incident-response.md) | *NIST SP 800-61 Rev. 3* 기반 대응 흐름, 준비·탐지·분석·격리·근절·복구, 디지털 포렌식(Digital Forensics)과 증거 보존(Chain of Custody), 소통, 사후 검토와 재발 방지 | 핵심 |
 | 06 | [Threat Intelligence](threat-intelligence.md) | 전략·운영·전술 인텔리전스, IoC(Indicator of Compromise)와 TTP(Tactics, Techniques, and Procedures), IoC의 수집·검증·공유(STIX·TAXII, ISAC(Information Sharing and Analysis Center)·ISAO(Information Sharing and Analysis Organization)), 정보의 신뢰도·유효기간·배포 범위 | 확장 |
-| 07 | [Vulnerability & Patch Management](vulnerability-patch-management.md) | 운영 자산의 취약점 식별·우선순위·패치·예외, 자산 목록, 노출 관리 | 확장 |
+| 07 | [Vulnerability & Patch Management](vulnerability-patch-management.md) | 운영 자산의 취약점 식별·우선순위·패치·예외, 자산 목록(Asset Inventory), 노출 관리 | 확장 |
 | 08 | [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md) | 가설 기반 헌팅, 공격자 모방과 퍼플팀, 탐지 검증 | 확장 |
 | 09 | [Security Operations in Practice](security-operations-in-practice.md) | Web·Cloud·5G·AI 운영 적용, 운영 지표와 성과 측정(MTTD(Mean Time to Detect)·MTTR(Mean Time to Respond·Recover 등, 조직마다 정의가 다름) 등의 정의와 한계), 운영 자동화, 운영 성숙도와 점검 방법 | 확장 |
 
@@ -161,7 +161,7 @@ flowchart LR
 | 영역 | 연결되는 보안 운영 개념 |
 |------|------------------------|
 | PKI & Identity | 로그인 실패·이상 위치·토큰 재사용 탐지, 세션 무효화를 대응 수단으로 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
-| Security Architecture | 로그 수집 지점과 신뢰 경계, 침해를 전제로 한 복구 → [Resilience & Recovery](../security-architecture/resilience-recovery.md) |
+| Security Architecture | 로그 수집 지점과 신뢰 경계(Trust Boundary), 침해를 전제로 한 복구 → [Resilience & Recovery](../security-architecture/resilience-recovery.md) |
 | Secure Development | 애플리케이션 보안 이벤트 기록, 파이프라인 이상 탐지, 운영에서 드러난 취약점을 개발로 되돌림 → [Vulnerability Response](../secure-development/vulnerability-response.md) |
 | Cloud | 관리 평면 로그, 계정·역할 기반 탐지, 클라우드 사고 대응 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 시그널링 이상 탐지, 사업자 간 연결 감시, 사업자 보안 운영 → [5G Security Risks](../../5g-security/security-risks/README.md) |

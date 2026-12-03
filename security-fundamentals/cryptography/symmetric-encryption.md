@@ -10,7 +10,7 @@
 대칭키 암호는 연산이 빨라 **대량 데이터 보호의 실질적인 주력**이다. 디스크·DB(Database) 암호화,
 TLS(Transport Layer Security) 데이터 구간, VPN(Virtual Private Network), 이동통신 무선 구간 암호화가 모두 대칭키 암호로 데이터를 보호한다.
 반면 "키를 어떻게 안전하게 공유하는가(키 배포 문제)"는 대칭키 암호만으로 풀 수 없어,
-공개키 암호·키 교환과 함께 쓰인다(→ [Key Exchange](key-exchange.md)).
+공개키 암호(Public-Key Cryptography)·키 교환과 함께 쓰인다(→ [Key Exchange](key-exchange.md)).
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -34,7 +34,7 @@ sequenceDiagram
 
 | 구분 | 동작 | 예 |
 |------|------|----|
-| 블록 암호 (Block cipher) | 고정 길이 블록 단위로 변환한다. 블록보다 긴 데이터는 **운용 모드**로 처리한다 | AES(Advanced Encryption Standard) |
+| 블록 암호 (Block cipher) | 고정 길이 블록 단위로 변환한다. 블록보다 긴 데이터는 **운용 모드**(Mode of Operation)로 처리한다 | AES(Advanced Encryption Standard) |
 | 스트림 암호 (Stream cipher) | 키와 Nonce(Number used once)로 키스트림을 만들어 평문과 XOR(배타적 논리합)한다 | ChaCha20 |
 
 - AES는 블록 크기 128비트, 키 길이 128/192/256비트를 쓰는 블록 암호로, *FIPS 197*에 규정되어 있다.
@@ -47,8 +47,8 @@ sequenceDiagram
 | 모드 | 특징 | 주의점 |
 |------|------|--------|
 | ECB(Electronic Codebook) | 블록을 각각 독립적으로 암호화 | 같은 평문 블록 → 같은 암호문 블록. **평문 패턴이 그대로 드러나 사용하지 않는다** |
-| CBC(Cipher Block Chaining) | 이전 암호문 블록을 다음 블록에 연쇄 | 예측 불가능한 IV(Initialization Vector) 필요. 무결성 없음. 패딩 오라클 공격 위험 |
-| CTR | 카운터를 암호화해 키스트림 생성 | 같은 키에서 **카운터/Nonce 재사용 시 기밀성 붕괴**. 무결성 없음 |
+| CBC(Cipher Block Chaining) | 이전 암호문 블록을 다음 블록에 연쇄 | 예측 불가능한 IV(Initialization Vector) 필요. 무결성(Integrity) 없음. 패딩 오라클 공격 위험 |
+| CTR | 카운터를 암호화해 키스트림 생성 | 같은 키에서 **카운터/Nonce 재사용 시 기밀성(Confidentiality) 붕괴**. 무결성 없음 |
 | GCM(Galois/Counter Mode) | CTR 암호화 + 인증 태그 | AEAD(Authenticated Encryption with Associated Data) 모드. **Nonce 재사용 시 기밀성과 무결성 모두 붕괴** |
 
 ```mermaid
@@ -113,7 +113,7 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 | 영역 | 사용처 |
 |------|--------|
 | 5G | 무선·NAS(Non-Access Stratum) 구간 암호화 알고리즘(NEA, NR(New Radio) Encryption Algorithm) 중 128-NEA2가 AES-CTR 기반이다. 무결성 알고리즘(NIA, NR Integrity Algorithm)은 별도로 적용된다(*3GPP TS 33.501*) |
-| Cloud | 저장 데이터 암호화(봉투 암호화의 데이터 키) → [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정) |
+| Cloud | 저장 데이터 암호화(봉투 암호화(Envelope Encryption)의 데이터 키) → [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정) |
 | Web | TLS 1.3 레코드 보호는 AEAD 암호만 사용한다 → [TLS Overview](tls-overview.md) |
 
 > 해설: 5G는 암호화(NEA)와 무결성(NIA)을 **분리된 알고리즘**으로 운용하는 구조라, AEAD 한 번으로 둘을 묶는 TLS 1.3과 설계가 다르다.
@@ -125,7 +125,7 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 |------|------|------|
 | ECB 모드 사용 | 평문 패턴 노출 | AEAD 모드 사용 |
 | 암호화만 하고 무결성 생략 | 암호문 조작·패딩 오라클 | AEAD 또는 Encrypt-then-MAC(MAC: Message Authentication Code) |
-| Nonce/IV 재사용 | 기밀성 붕괴, GCM은 위조 가능 | 카운터 기반 Nonce, 키 교체 주기 관리 |
+| Nonce/IV 재사용 | 기밀성 붕괴, GCM은 위조 가능 | 카운터 기반 Nonce, 키 교체(Key Rotation) 주기 관리 |
 | 키 하드코딩·소스 저장 | 키 유출 = 전체 데이터 노출 | KMS(Key Management Service)/HSM(Hardware Security Module) 사용 |
 | 직접 구현 | 부채널·구현 오류 | 검증된 라이브러리의 고수준 API 사용 |
 | 폐기 알고리즘 유지 | 해독 가능 | 알고리즘 인벤토리·교체 계획(Crypto agility) |

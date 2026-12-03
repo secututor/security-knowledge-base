@@ -67,7 +67,7 @@ flowchart LR
 
 | 기능 | 언제 일어나나 | 실패하면 |
 |------|---------------|----------|
-| 신원 증명 | 계정 생성·인증 수단 재발급 시 | 남의 명의로 계정 생성, 복구 절차를 통한 계정 탈취 |
+| 신원 증명 | 계정 생성·인증 수단 재발급 시 | 남의 명의로 계정 생성, 복구 절차를 통한 계정 탈취(Account Takeover) |
 | 인증 | 접속할 때마다 | 비밀번호 탈취·피싱으로 위장 접속 |
 | 연합 | 다른 서비스가 IdP의 인증 결과를 신뢰하는 구조를 쓸 때만 | 위조·탈취된 인증 결과(토큰·Assertion)로 접속 |
 
@@ -122,7 +122,7 @@ sequenceDiagram
 - 많은 조직에서 워크로드 신원의 수가 사람 계정보다 훨씬 많고, 관리가 더 허술하다.
 - 워크로드 신원 체계는 [Workload Identity](workload-identity.md), 클라우드 역할은 [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)에서 다룬다.
 
-### 3.3 신원 생명주기
+### 3.3 신원 수명주기
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -142,7 +142,7 @@ stateDiagram-v2
 
 - **이동(Mover)에서 권한이 쌓이는 문제**가 흔하다. 새 권한은 추가되지만 이전 부서 권한이 회수되지 않는다.
 - **퇴사(Leaver) 후 남은 계정**(Orphan account)과 그 계정이 만든 API 키·토큰이 공격 경로가 된다.
-- 워크로드 신원에도 같은 생명주기가 있다. 서비스가 사라져도 그 서비스용 키와 권한이 남는 경우가 많다.
+- 워크로드 신원에도 같은 수명주기가 있다. 서비스가 사라져도 그 서비스용 키와 권한이 남는 경우가 많다.
 
 ### 3.4 다른 영역에서의 신원
 
@@ -160,16 +160,16 @@ stateDiagram-v2
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증 성공을 곧 권한으로 취급 | 로그인한 누구나 관리 기능 접근 | 요청마다 인가 확인, 최소 권한 |
+| 인증 성공을 곧 권한으로 취급 | 로그인한 누구나 관리 기능 접근 | 요청마다 인가 확인, 최소 권한(Least Privilege) |
 | OAuth Access Token으로 로그인 처리 | 다른 서비스용 토큰으로 로그인 | 로그인은 OIDC ID Token으로, 대상(`aud`) 검증 |
 | 바뀔 수 있는 이메일을 유일 식별자로 사용 | 이메일 재사용 시 계정 탈취 | 변하지 않는 내부 고유 ID 사용 |
 | IdP가 준 속성을 검증 없이 신뢰 | "이메일 인증됨" 여부 미확인으로 계정 연결 탈취 | 신뢰할 IdP와 속성 범위 명시, 인증 여부 확인 |
 | 복구 절차가 로그인보다 약함 | SMS·이메일 재설정으로 계정 탈취 | 복구에도 강한 인증, 이상 징후 알림 |
 | 공용·공유 계정 | 행위자 추적 불가, 퇴사자도 계속 사용 | 개인별 계정, 관리자 접근은 개별 승인 |
-| 퇴사·이동 시 권한 미회수 | 주인 없는 계정·권한 누적 | 생명주기 자동화, 정기 권한 검토 |
+| 퇴사·이동 시 권한 미회수 | 주인 없는 계정·권한 누적 | 수명주기 자동화, 정기 권한 검토 |
 | 워크로드 비밀을 코드에 하드코딩 | 저장소 유출 시 서비스 권한 탈취 | 짧은 수명 자격 증명, 비밀 관리 서비스 → [Key Management](../cryptography/key-management.md) |
 
-점검 시 확인할 것: 식별자 설계(고유·불변 여부), 인증 요소 조합, 복구 절차의 강도, 인증과 인가의 분리, IdP 신뢰 범위, 계정 생명주기(입사·이동·퇴사) 처리, 공유 계정 유무, 워크로드 신원과 비밀 관리.
+점검 시 확인할 것: 식별자 설계(고유·불변 여부), 인증 요소 조합, 복구 절차의 강도, 인증과 인가의 분리, IdP 신뢰 범위, 계정 수명주기(입사·이동·퇴사) 처리, 공유 계정 유무, 워크로드 신원과 비밀 관리.
 
 ## 5. 심화 (Advanced)
 

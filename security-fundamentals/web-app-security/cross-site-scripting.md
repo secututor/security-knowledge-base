@@ -15,7 +15,7 @@ XSS(Cross-Site Scripting)는 **공격자가 만든 스크립트가 정상 사이
 
 검색어가 글자가 아니라 HTML 태그로 해석되고, 이미지 로딩 실패 이벤트에 붙은 스크립트가 실행된다. [Same-Origin Policy](browser-security-model.md#32-same-origin-policy--무엇을-막고-무엇을-막지-않는가)는 다른 Origin에 대한 접근을 제한할 뿐, 그 Origin 안에서 실행되는 스크립트 자체를 막지 않는다. XSS는 SOP를 우회하는 것이 아니라 **SOP가 신뢰하는 Origin 안에서** 공격 코드가 실행되는 것이다.
 
-OWASP(Open Worldwide Application Security Project) Top 10:2025에서는 A05 Injection에 포함된다. 출력 인코딩의 코딩 기준은 [Secure Coding 3.2 출력 인코딩](../secure-development/secure-coding.md#32-출력-인코딩), CSP(Content Security Policy)의 동작 원리는 [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한)에 있다. 이 문서는 **XSS가 생기는 경로와, 그 경로별 방어를 어떻게 겹치는지**를 다룬다.
+OWASP(Open Worldwide Application Security Project) Top 10:2025에서는 A05 Injection에 포함된다. 출력 인코딩(Output Encoding)의 코딩 기준은 [Secure Coding 3.2 출력 인코딩](../secure-development/secure-coding.md#32-출력-인코딩), CSP(Content Security Policy)의 동작 원리는 [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한)에 있다. 이 문서는 **XSS가 생기는 경로와, 그 경로별 방어를 어떻게 겹치는지**를 다룬다.
 
 ## 2. 공격 대상과 원리 (Target & Why possible)
 
@@ -30,7 +30,7 @@ XSS 스크립트는 피해자가 그 사이트에서 할 수 있는 일을 **모
 | 저장소 읽기 | 스크립트가 읽을 수 있는 쿠키, `localStorage`에 둔 Access Token |
 | 화면 조작 | 가짜 로그인 창 표시, 입력 내용 가로채기 |
 
-- `HttpOnly` 쿠키는 스크립트가 세션 쿠키를 **읽어 가는 것**만 막는다. 스크립트가 그 세션으로 **요청을 보내는 것**은 막지 못한다. XSS가 있으면 세션 탈취 없이도 사용자 권한으로 행동할 수 있다.
+- `HttpOnly` 쿠키는 스크립트가 세션 쿠키를 **읽어 가는 것**만 막는다. 스크립트가 그 세션으로 **요청을 보내는 것**은 막지 못한다. XSS가 있으면 세션 탈취(Session Hijacking) 없이도 사용자 권한으로 행동할 수 있다.
 - 관리자가 보는 화면에서 XSS가 실행되면 관리자 권한으로 행동한다. 그래서 관리자 화면에 표시되는 사용자 입력(문의 내용, 로그, 신고)이 특히 위험하다.
 
 ### 2.2 세 가지 경로
@@ -130,10 +130,10 @@ document.getElementById("greeting").textContent = "안녕하세요 " + name;
 
 | 관점 | 영향 |
 |------|------|
-| 기밀성 | 화면의 개인정보·메시지 유출, 스크립트가 읽을 수 있는 토큰·쿠키 탈취 |
-| 무결성 | 사용자 이름으로 게시·송금·설정 변경, 관리자 화면에서 실행되면 계정 생성·권한 변경 |
-| 인증 | 세션 탈취(`HttpOnly`가 없을 때), 가짜 로그인 창으로 자격 증명 수집 |
-| 가용성 | Stored XSS가 스스로 퍼지며 대량 게시(웜 형태), 화면 깨뜨리기 |
+| 기밀성(Confidentiality) | 화면의 개인정보·메시지 유출, 스크립트가 읽을 수 있는 토큰·쿠키 탈취 |
+| 무결성(Integrity) | 사용자 이름으로 게시·송금·설정 변경, 관리자 화면에서 실행되면 계정 생성·권한 변경 |
+| 인증 | 세션 탈취(`HttpOnly`가 없을 때), 가짜 로그인 창으로 자격 증명(Credential) 수집 |
+| 가용성(Availability) | Stored XSS가 스스로 퍼지며 대량 게시(웜 형태), 화면 깨뜨리기 |
 | 신뢰 | 정상 도메인에서 피싱 화면이 뜨므로 사용자가 의심하기 어렵다 |
 
 - 영향은 **실행되는 화면의 권한**에 비례한다. 같은 결함이라도 비로그인 안내 페이지보다 관리자 콘솔에서 훨씬 크다.
@@ -150,7 +150,7 @@ document.getElementById("greeting").textContent = "안녕하세요 " + name;
 | 안전한 기본값 | 안전한 DOM API | `innerHTML` 대신 `textContent`, 노드 생성 API |
 | 맥락별 처리 | 출력 맥락에 맞는 인코딩 | 템플릿이 자동으로 못 하는 맥락(URL, 속성 안의 URL)은 맥락별 인코딩 함수와 허용 스킴 확인 → [3.1 출력 맥락별로 깨지는 방식](#31-출력-맥락별로-깨지는-방식) |
 | 맥락별 처리 | HTML 정제 | 서식 있는 입력만. 검증된 정제기와 최소 허용 목록 |
-| 맥락별 처리 | 입력 검증 | 형식이 정해진 값(숫자, 날짜, 코드값)은 형식을 검증한다. 다만 자유 텍스트는 검증만으로 막을 수 없어 출력 처리가 본 방어다 |
+| 맥락별 처리 | 입력 검증(Input Validation) | 형식이 정해진 값(숫자, 날짜, 코드값)은 형식을 검증한다. 다만 자유 텍스트는 검증만으로 막을 수 없어 출력 처리가 본 방어다 |
 | 실행 제한 | CSP | Nonce·Hash 기반 정책으로 주입된 스크립트의 실행을 막는다. 출력 처리가 실패했을 때의 추가 계층이다 |
 | 실행 제한 | Trusted Types | DOM 기반 XSS의 위험한 Sink에 문자열 대신 정해진 정책을 거친 값만 넣게 강제한다 → [6.2 Trusted Types](#62-trusted-types) |
 | 피해 제한 | 쿠키 `HttpOnly`, 토큰 저장 위치 | 세션 쿠키 탈취를 막는다. 사용자 권한 행동 자체는 막지 못한다 |
@@ -179,8 +179,8 @@ document.getElementById("greeting").textContent = "안녕하세요 " + name;
 | 맥락별 수동 시험 | 입력값이 응답의 어느 맥락(본문·속성·스크립트·URL)에 나타나는지 먼저 찾고, 그 맥락을 깨는 문자를 넣는다 |
 | 저장 경로 추적 | 입력한 값이 다른 화면(관리자 콘솔, 알림, 메일, 내보내기)에 어떻게 표시되는지 확인한다 |
 | DOM 분석 | 페이지 스크립트에서 Source가 Sink로 가는 흐름을 찾는다. 브라우저 개발자 도구와 DOM 분석 도구를 쓴다 |
-| 정적 분석 | 원문 HTML 삽입 기능, 위험한 DOM API, 이스케이프를 끈 템플릿 구문 검색 |
-| 동적 분석 | 자동 스캐너는 Reflected를 잘 찾지만, Stored(다른 화면 출력)와 DOM 기반은 놓치기 쉽다 |
+| 정적 분석(Static Analysis) | 원문 HTML 삽입 기능, 위험한 DOM API, 이스케이프를 끈 템플릿 구문 검색 |
+| 동적 분석(Dynamic Analysis) | 자동 스캐너는 Reflected를 잘 찾지만, Stored(다른 화면 출력)와 DOM 기반은 놓치기 쉽다 |
 | CSP 평가 | 정책에 `'unsafe-inline'`, 넓은 도메인 허용, `base-uri` 누락이 있는지 확인 |
 
 - 점검 결과에는 "XSS 있음"보다 **입력 위치, 출력 맥락, 실행되는 화면의 권한**을 함께 적어야 위험도와 수정 위치가 분명해진다.
@@ -198,7 +198,7 @@ document.getElementById("greeting").textContent = "안녕하세요 " + name;
 | Stored | CWE-79 | CAPEC-592 Stored XSS |
 | DOM 기반 | CWE-79 | CAPEC-588 DOM-Based XSS |
 
-- 개별 취약점에는 보통 CWE-79를 쓴다. 유형별 차이는 CAPEC 공격 패턴으로 구분한다.
+- 개별 취약점(Vulnerability)에는 보통 CWE-79를 쓴다. 유형별 차이는 CAPEC 공격 패턴으로 구분한다.
 
 ### 6.2 Trusted Types
 

@@ -8,12 +8,12 @@
 새로운 개념을 설명하지 않고, "이 시스템의 이 부분은 어떤 암호 기능이 지키고 있고, 자세한 설명은 어느 문서에 있는가"를 찾는 용도로 쓴다.
 
 **왜 필요한가.** 암호 개념은 따로 배우면 추상적이지만, 실무에서는 항상 **조합**으로 나타난다.
-예를 들어 HTTPS 한 번의 접속에도 키 교환, 디지털 서명, 인증서, AEAD(Authenticated Encryption with Associated Data), 키 파생이 함께 동작한다.
+예를 들어 HTTPS 한 번의 접속에도 키 교환(Key Exchange), 디지털 서명(Digital Signature), 인증서, AEAD(Authenticated Encryption with Associated Data), 키 파생(Key Derivation)이 함께 동작한다.
 점검이나 설계를 할 때는 "어떤 알고리즘인가"보다 **"어느 지점을 어떤 기능이 보호하는가, 그 기능의 키는 어떻게 관리되는가"** 를 먼저 묻는 것이 효과적이다.
 
 | 문서 | 핵심 질문 |
 |------|-----------|
-| [01 Cryptography Overview](cryptography-overview.md) | 무엇을 보호하려는가 (기밀성·무결성·인증·부인방지) |
+| [01 Cryptography Overview](cryptography-overview.md) | 무엇을 보호하려는가 (기밀성(Confidentiality)·무결성(Integrity)·인증·부인방지(Non-repudiation)) |
 | [02 Symmetric Encryption](symmetric-encryption.md) | 대량 데이터를 어떻게 빠르게 암호화하는가 |
 | [03 Hashing & MAC](hashing-mac.md) | 변조를 어떻게 탐지하고, 키를 어떻게 파생하는가 |
 | [04 Asymmetric Encryption](asymmetric-encryption.md) | 미리 비밀을 나누지 않고 어떻게 보호하는가 |
@@ -38,15 +38,15 @@ flowchart LR
     class T1,R1,I1 aux
 ```
 
-텍스트 설명: 전송 중인 데이터는 TLS와 같은 통신 보호 프로토콜(이동통신 무선 구간은 NEA/NIA)이 지킨다. 저장된 데이터는 봉투 암호화와 KMS(Key Management Service)·HSM(Hardware Security Module)이 지킨다.
+텍스트 설명: 전송 중인 데이터는 TLS와 같은 통신 보호 프로토콜(이동통신 무선 구간은 NEA/NIA)이 지킨다. 저장된 데이터는 봉투 암호화(Envelope Encryption)와 KMS(Key Management Service)·HSM(Hardware Security Module)이 지킨다.
 "누가 보냈는가, 누가 만들었는가"는 디지털 서명, 인증서, 서명된 토큰이 보장한다. 세 지점 모두 마지막에는 **키 관리**에 의존한다.
 
 | 보호 지점 | 주로 쓰는 암호 기능 | 실패하면 |
 |-----------|---------------------|----------|
-| 전송 중 | 키 교환 + 서명·인증서 + AEAD (TLS) | 도청, 변조, 중간자 공격 |
+| 전송 중 | 키 교환 + 서명·인증서 + AEAD (TLS) | 도청, 변조, 중간자 공격(MITM(Man-in-the-Middle)) |
 | 저장 중 | 대칭키 암호(DEK(Data Encryption Key)) + 키 래핑(KEK(Key Encryption Key)) | 저장소·백업 유출 시 평문 노출 |
 | 신원·출처 | 디지털 서명, MAC(Message Authentication Code), 인증서, 서명된 토큰 | 위장, 위조 배포물, 권한 탈취 |
-| 키 자체 | 키 생명주기 관리, 암호 모듈 | 위 모든 보호가 한꺼번에 무력화 |
+| 키 자체 | 키 수명주기 관리, 암호 모듈 | 위 모든 보호가 한꺼번에 무력화 |
 
 ### 2.2 같은 질문을 반복하는 점검 틀
 
@@ -70,7 +70,7 @@ flowchart LR
 | 코어 NF(Network Function) 간 통신 | mTLS(mutual TLS)와 HTTPS | [TLS Overview 5.4 5G SBA의 TLS 요구사항](tls-overview.md#54-5g-sba의-tls-요구사항) |
 | NF 서비스 이용 권한 | 서명 또는 MAC으로 보호된 JWT(JSON Web Token) 형식 Access Token | [Digital Signature 5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token) |
 
-> 해설: 5G는 키 생명주기의 상당 부분을 **표준 절차로 고정**한 영역이다. 그래서 점검의 초점은 알고리즘 선택보다 홈 네트워크 개인키, 장기 키 K, NF 인증서 같은 **핵심 키의 보관과 설정**(예: SUCI 보호 방식이 Null로 설정되지 않았는가)에 있다.
+> 해설: 5G는 키 수명주기의 상당 부분을 **표준 절차로 고정**한 영역이다. 그래서 점검의 초점은 알고리즘 선택보다 홈 네트워크 개인키, 장기 키 K, NF 인증서 같은 **핵심 키의 보관과 설정**(예: SUCI 보호 방식이 Null로 설정되지 않았는가)에 있다.
 
 ### 3.2 Cloud
 
@@ -79,7 +79,7 @@ flowchart LR
 | 저장 데이터 (스토리지, DB(Database)) | 봉투 암호화: DEK로 데이터 암호화, KMS 안의 KEK로 DEK 래핑 | [Key Management 3.1 키 계층과 KEK/DEK](key-management.md#31-키-계층과-kekdek) |
 | 키 보관과 사용 권한 | KMS·HSM, 키 정책, 사용 감사 로그 | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례) |
 | 서명 키 | KMS·HSM 안에서 서명만 수행하고 개인키는 반출하지 않음 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
-| 서비스 간 통신 | 로드 밸런서·API(Application Programming Interface) 게이트웨이의 TLS, 서비스 메시의 mTLS | [TLS Overview 3.4 mTLS](tls-overview.md#34-mtls--클라이언트도-인증서로-인증) |
+| 서비스 간 통신 | 부하 분산기(Load Balancer)·API(Application Programming Interface) 게이트웨이의 TLS, 서비스 메시의 mTLS | [TLS Overview 3.4 mTLS](tls-overview.md#34-mtls--클라이언트도-인증서로-인증) |
 | API 요청 출처 | HMAC(Hash-based MAC) 기반 요청 서명 | [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 암호 모듈 신뢰성 | 검증된 암호 모듈(*FIPS 140-3*) 사용 여부 | [Key Management 3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것) |
 
@@ -95,7 +95,7 @@ Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-secur
 | 패스워드 | 느린 패스워드 해시 + 고유 Salt | [Hashing & MAC 3.3 패스워드 저장](hashing-mac.md#33-패스워드-저장) |
 | 비밀번호 없는 로그인 | FIDO2/WebAuthn(Web Authentication)·Passkey: 기기 개인키로 Challenge 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 
-인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정), 웹 취약점은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
+인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정), 웹 취약점(Vulnerability)은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 
 ### 3.4 AI 시스템
 
@@ -106,7 +106,7 @@ AI 시스템도 암호 관점에서는 일반 서비스와 같은 보호 지점�
 | 모델 API 호출 | TLS, 서명된 Access Token | [TLS Overview](tls-overview.md) |
 | 모델 파일·학습 데이터 저장 | 봉투 암호화, KMS 키 권한 분리 | [Key Management 3.1 키 계층과 KEK/DEK](key-management.md#31-키-계층과-kekdek) |
 | 모델·배포물의 출처 | 디지털 서명으로 배포물의 출처와 무결성 확인 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
-| 외부 서비스 API 키·토큰 | 비밀 관리 서비스·KMS 보관, 최소 권한, 교체 | [Key Management 4. 보안 관점](key-management.md#4-보안-관점-security-relevance) |
+| 외부 서비스 API 키·토큰 | 비밀 관리 서비스·KMS 보관, 최소 권한(Least Privilege), 교체 | [Key Management 4. 보안 관점](key-management.md#4-보안-관점-security-relevance) |
 
 AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
 
@@ -120,7 +120,7 @@ AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로
 
 ### 3.6 양자 전환 — 모든 영역의 공통 과제
 
-양자 컴퓨터는 RSA·ECC·DH 같은 공개키 암호를 깨뜨린다. 영역과 관계없이 전환 순서는 비슷하다.
+양자 컴퓨터는 RSA·ECC·DH 같은 공개키 암호(Public-Key Cryptography)를 깨뜨린다. 영역과 관계없이 전환 순서는 비슷하다.
 
 | 순서 | 할 일 | 자세한 설명 |
 |:---:|-------|-------------|

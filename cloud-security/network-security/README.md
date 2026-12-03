@@ -1,7 +1,7 @@
 # Cloud Network Security (클라우드 네트워크 보안)
 
 클라우드 네트워크 구조의 보안을 다루는 하위 영역입니다.
-VPC/VNet 설계, 보안 그룹·방화벽, 네트워크 세그멘테이션, 프라이빗 연결(PrivateLink 등),
+VPC/VNet 설계, 보안 그룹·방화벽(Firewall), 네트워크 세그멘테이션, 프라이빗 연결(PrivateLink 등),
 인터넷 노출 통제 등을 정리합니다.
 
 ## 문서 목록

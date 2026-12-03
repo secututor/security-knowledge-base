@@ -16,7 +16,7 @@
 - 어떻게 공유하는가 ([3.5 공유와 배포 범위](#35-공유와-배포-범위))
 - 탐지·대응·우선순위에 어떻게 쓰는가 ([3.6 활용](#36-활용))
 
-인텔리전스를 탐지 규칙으로 바꾸는 방법은 [Threat Detection](threat-detection.md), 취약점의 악용 정보를 패치 우선순위에 쓰는 방법은 [Vulnerability & Patch Management](vulnerability-patch-management.md)에서 다룬다.
+인텔리전스를 탐지 규칙(Detection Rule)으로 바꾸는 방법은 [Threat Detection](threat-detection.md), 취약점의 악용 정보를 패치 우선순위에 쓰는 방법은 [Vulnerability & Patch Management](vulnerability-patch-management.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -53,7 +53,7 @@ flowchart LR
 
 | 수준 | 질문 | 내용 예 | 주 독자 | 시간 범위 |
 |------|------|--------|---------|----------|
-| 전략(Strategic) | 어떤 위협이 우리 사업에 중요한가 | 업종을 노리는 위협 동향, 지정학적 요인, 규제 변화 | 경영진, 위험 관리 | 수개월~수년 |
+| 전략(Strategic) | 어떤 위협이 우리 사업에 중요한가 | 업종을 노리는 위협 동향, 지정학적 요인, 규제 변화 | 경영진, 위험 관리(Risk Management) | 수개월~수년 |
 | 운영(Operational) | 어떤 공격이 진행되거나 다가오는가 | 특정 캠페인, 공격 그룹의 목표와 일정, 대상 | 보안 책임자, 사고 대응 | 수일~수개월 |
 | 전술(Tactical) | 공격자는 어떻게 하는가 | TTP(Tactics, Techniques, and Procedures), 공격 도구 사용 방식 | 탐지 엔지니어, 헌터, 설계자 | 수주~수개월 |
 | 기술(Technical) | 무엇을 차단·검색하나 | IoC(Indicator of Compromise): 해시, 주소, 도메인 | SOC, 보안 장비 | 수시간~수주 |
@@ -66,13 +66,13 @@ flowchart LR
 | 구분 | IoC | TTP |
 |------|-----|-----|
 | 무엇 | 침해를 나타내는 관찰 가능한 흔적 | 공격자가 목표를 이루는 행동 방식 |
-| 예 | 악성 파일 해시, 명령·제어 서버 주소·도메인, 악성 URL(Uniform Resource Locator) | 피싱 → 매크로 실행 → 자격 증명 덤프 → 원격 실행으로 내부 이동 |
+| 예 | 악성 파일 해시, 명령·제어 서버 주소·도메인, 악성 URL(Uniform Resource Locator) | 피싱 → 매크로 실행 → 자격 증명(Credential) 덤프 → 원격 실행으로 내부 이동(Lateral Movement) |
 | 활용 | 차단 목록, 과거 로그 검색, 경보 보강 | 행위 탐지 규칙, 헌팅 가설, 통제 설계 |
 | 수명 | 짧음(공격자가 쉽게 바꿈) | 긺(바꾸는 데 비용이 큼) |
 | 표현 | 개별 값 | MITRE ATT&CK 기법 등 |
 
 - IoC는 빠르고 확실하지만 빨리 낡는다. TTP는 오래가지만 탐지로 바꾸는 데 분석과 조정이 필요하다. 지표 수준별 공격자 부담은 [Threat Detection 2.1 탐지가 어려운 이유](threat-detection.md#21-탐지가-어려운-이유)의 Pyramid of Pain에 있다.
-- *RFC 9424* (*Indicators of Compromise (IoCs) and Their Role in Attack Defence*, Informational)는 IoC의 종류와 Pyramid of Pain, 발견·평가·공유·배포·탐지·대응·수명 종료, 신뢰도·최신성·정밀도(Precision)·취약성(Fragility), 공유할 때 필요한 맥락과 오탐·미탐의 한계를 정리한다. IoC를 단순한 차단 목록이 아니라 분석·탐지·대응에 쓰는 관찰 지표로 본다.
+- *RFC 9424* (*Indicators of Compromise (IoCs) and Their Role in Attack Defence*, Informational)는 IoC의 종류와 Pyramid of Pain, 발견·평가·공유·배포·탐지·대응·수명 종료, 신뢰도·최신성·정밀도(Precision)·취약성(Fragility), 공유할 때 필요한 맥락과 오탐(False Positive)·미탐(False Negative)의 한계를 정리한다. IoC를 단순한 차단 목록이 아니라 분석·탐지·대응에 쓰는 관찰 지표로 본다.
 - 같은 관찰 값이라도 맥락이 없으면 쓸모가 줄어든다. 지표에는 **무엇과 관련된 지표인지(공격 그룹·도구·캠페인), 언제 관찰되었는지, 어떤 단계에서 쓰였는지**를 함께 붙인다.
 
 ### 3.3 출처
@@ -122,7 +122,7 @@ flowchart LR
 | TLP:GREEN | 같은 커뮤니티 안. 공개 채널에는 올리지 않음 |
 | TLP:CLEAR | 제한 없음(공개 가능) |
 
-- TLP는 공유 범위를 수신자에게 분명히 알리는 정보 취급 표시이지, 암호화·접근 통제·DLP(Data Loss Prevention) 같은 기술적 보호가 아니다. 범위를 지키려면 받은 조직이 별도의 기술적·관리적 통제를 둔다.
+- TLP는 공유 범위를 수신자에게 분명히 알리는 정보 취급 표시이지, 암호화·접근 통제(Access Control)·DLP(Data Loss Prevention) 같은 기술적 보호가 아니다. 범위를 지키려면 받은 조직이 별도의 기술적·관리적 통제를 둔다.
 - 공유 전에 **민감 정보를 제거**한다. 내부 시스템 이름, 피해자 정보, 개인정보, 아직 공개되지 않은 취약점 세부가 섞여 나가지 않게 한다.
 
 **기계 간 공유 형식**
@@ -205,7 +205,7 @@ STIX는 위협 정보를 객체와 관계로 표현한다.
 | Collection | 위협 정보 객체를 논리적으로 묶어 요청·응답 방식으로 주고받는 단위. 클라이언트가 가져오거나 올리며, 읽기·쓰기 권한을 따로 둘 수 있음 |
 
 - 계층은 Discovery → API Root → Collection이다. 한 서버가 여러 API Root를, 한 API Root가 여러 Collection을 가질 수 있어, 신뢰 그룹·접근 권한을 API Root나 Collection 단위로 나눈다.
-- TAXII는 HTTPS 위에서 동작하며, 서버 인증과 클라이언트 인증·인가는 구현과 배치에서 정한다. 공유 커뮤니티에 참여할 때는 인증 방식과 Collection별 읽기·쓰기 권한을 확인한다.
+- TAXII는 HTTPS 위에서 동작하며, 서버 인증과 클라이언트 인증·인가(Authorization)는 구현과 배치에서 정한다. 공유 커뮤니티에 참여할 때는 인증 방식과 Collection별 읽기·쓰기 권한을 확인한다.
 
 ### 5.3 출처와 정보의 신뢰도 평가
 

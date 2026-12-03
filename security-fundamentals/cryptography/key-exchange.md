@@ -177,7 +177,7 @@ flowchart LR
 ### 3.5 5G SUCI의 ECIES — 실제 적용 사례
 
 5G 단말은 영구 식별자 SUPI(Subscription Permanent Identifier)를 평문으로 보내지 않고, **홈 네트워크 공개키로 은닉한 SUCI**로 보낸다.
-이때 쓰는 ECIES(Elliptic Curve Integrated Encryption Scheme)는 ECDH 키 합의 + KDF + 대칭 암호 + MAC을 묶은 방식이다.
+이때 쓰는 ECIES(Elliptic Curve Integrated Encryption Scheme)는 ECDH 키 합의 + KDF + 대칭 암호(Symmetric Cryptography) + MAC을 묶은 방식이다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -222,7 +222,7 @@ sequenceDiagram
 | 상대 공개 값 검증 생략 | 잘못된 곡선 점을 이용한 개인키 유출(Invalid curve attack) | 공개 값 유효성 검증, 검증된 라이브러리 |
 | 약한 DH 그룹·짧은 파라미터 | 공유 비밀 계산 가능 | 표준 그룹·곡선 사용 |
 | 장기 보호 트래픽에 ECDH만 사용 | Harvest Now, Decrypt Later | 하이브리드 키 교환(X25519MLKEM768 등) 도입 검토 |
-| 5G 홈 네트워크 개인키 관리 소홀 | 과거·미래 SUCI 복호화로 가입자 추적 | HSM(Hardware Security Module) 보관, 키 교체 절차 |
+| 5G 홈 네트워크 개인키 관리 소홀 | 과거·미래 SUCI 복호화로 가입자 추적 | HSM(Hardware Security Module) 보관, 키 교체(Key Rotation) 절차 |
 
 점검 시 확인할 것: TLS 버전과 허용 그룹(하이브리드 포함 여부), 정적 키 교환 사용 여부, PFS 보장, 키 교환 인증 방식, KDF 사용, 공개 값 검증, 장기 키 보관 위치.
 
@@ -301,11 +301,11 @@ X25519 단독 key_share는 32바이트다.
 
 | 구분 | 규격 | 지위 / 버전 | 인용 위치 |
 |------|------|-------------|-----------|
-| TLS 1.3 | *IETF RFC 9846* (*RFC 8446* 대체) | Standards Track | 정적 RSA 키 교환 제거, (EC)DHE, HKDF 키 스케줄, 정적 RSA 공격 |
+| TLS 1.3 | *IETF RFC 9846* (*RFC 8446* 대체) | Standards Track — Proposed Standard | 정적 RSA 키 교환 제거, (EC)DHE, HKDF 키 스케줄, 정적 RSA 공격 |
 | TLS 하이브리드 키 교환 | *RFC 10024* "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3" | Standards Track / Proposed Standard | 그룹 정의, key_share 크기, 공유 비밀 결합 순서 |
 | 하이브리드 설계 프레임워크 | *RFC 9954* "Hybrid Key Exchange in TLS 1.3" | Informational | 공유 비밀 연결 구조 (일반 설계) |
 | HKDF | *RFC 5869* | Informational | Extract-then-Expand 구조 |
-| ML-KEM | *NIST FIPS 203* | Final | 키·암호문 크기. https://doi.org/10.6028/NIST.FIPS.203 |
+| ML-KEM | *NIST FIPS 203* | Final | 키·암호문 크기. [https://doi.org/10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203) |
 | 5G SUCI ECIES | *3GPP TS 33.501 V19.7.0 (Release 19)* | — | Profile A·B의 곡선, AES-128-CTR, HMAC-SHA-256, 64비트 MAC 태그 |
 
 - 그 외 내용은 키 교환의 일반 원리를 재구성한 해설이다.

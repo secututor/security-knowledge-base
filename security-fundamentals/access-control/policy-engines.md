@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-정책 엔진(Policy Engine)은 **인가 판단을 애플리케이션 밖에서 대신 해 주는 소프트웨어**다.
+정책 엔진(Policy Engine)은 **인가(Authorization) 판단을 애플리케이션 밖에서 대신 해 주는 소프트웨어**다.
 애플리케이션은 "이 요청을 허용해도 되는가"를 묻고, 엔진은 미리 배포된 정책과 데이터로 답한다. 판단 구조로 보면 엔진이 PDP(Policy Decision Point)이고, 묻는 애플리케이션이 PEP(Policy Enforcement Point)다 → [Access Control Fundamentals 2.2 판단과 집행의 분리](access-control-fundamentals.md#22-판단과-집행의-분리)
 
 | 엔진 | 정책 언어 | 성격 | 대표 사용처 |
@@ -133,7 +133,7 @@ unless { context.mfa_authenticated == true };
 |------|----------|-------|
 | 범위 | 범용 (인가, Admission, 설정 검사 등) | 애플리케이션 인가 |
 | 결정 형태 | 자유로운 JSON 결과 | 허용·거부 (+ 어떤 정책이 결정했는지) |
-| 기본 판단 | 정책에서 `default`로 정한다 | 기본 거부, 금지 우선이 언어에 내장 |
+| 기본 판단 | 정책에서 `default`로 정한다 | 기본 거부(Default Deny), 금지 우선이 언어에 내장 |
 | 표현력 | 반복·집계 등 강력하다 | 의도적으로 제한해 분석하기 쉽다 |
 | 정책 분석 | 테스트 중심 | 스키마 검증과 정책 분석 도구 |
 | 학습 비용 | 높은 편 | 낮은 편 |
@@ -200,13 +200,13 @@ flowchart LR
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | `default` 거부 없이 정책 작성, undefined를 허용으로 처리 | 정책이 맞지 않는 요청이 통과 | 기본 거부 명시, PEP는 거부·오류·undefined를 모두 거부로 |
-| 엔진 연결 실패 시 허용 | 엔진 장애 유도로 우회 | Fail Closed, 엔진 가용성 확보 |
+| 엔진 연결 실패 시 허용 | 엔진 장애 유도로 우회 | Fail Closed, 엔진 가용성(Availability) 확보 |
 | 클라이언트 값을 그대로 `input`에 넣음 | 입력 조작으로 판단 왜곡 | 검증된 토큰·서버 데이터로 입력 구성 |
 | 엔진 관리 API를 인증 없이 노출 | 누구나 정책·데이터 교체 | 관리 API 인증·인가 설정, 로컬 바인딩, 네트워크 차단 |
 | 서명 없는 정책 번들 | 배포 경로에서 정책 바꿔치기 | 번들 서명·검증, 배포 서버 보호 |
 | 정책 저장소 쓰기 권한 관리 소홀 | 정책 수정으로 모든 통제 무력화 | 보호된 브랜치, 필수 검토, 변경 감사 |
 | 테스트 없이 정책 배포 | 숨은 허용·과잉 차단 | 허용·거부 테스트, 기록 모드 선행 |
-| Kubernetes Admission Webhook을 호출 실패 시 통과(`failurePolicy: Ignore`)로 설정 | Webhook 장애 동안 정책 우회 | 보안 정책은 기본값인 `Fail` 유지, Webhook 가용성 확보 |
+| Kubernetes Admission Webhook을 호출 실패 시 통과(`failurePolicy: Ignore`)로 설정 | Webhook 장애 동안 정책 우회 | 보안 정책(Security Policy)은 기본값인 `Fail` 유지, Webhook 가용성 확보 |
 | 결정 로그에 토큰·개인정보 기록 | 로그 유출 시 2차 피해 | 민감 필드 마스킹 |
 | 엔진마다 정책 버전이 다름 | 서비스별 판단 불일치 | 배포 상태 모니터링, 버전 확인 |
 
@@ -250,7 +250,7 @@ flowchart LR
 | 단위 테스트 | 정해진 입력에 기대한 결정이 나오는가 |
 | 속성 기반 테스트 | 무작위 입력에서도 불변 조건("관리자 아닌 사람은 삭제 불가")이 지켜지는가 |
 | 변경 영향 분석 | 정책 변경 전후로 결정이 달라지는 요청이 무엇인가 (과거 결정 로그 재생) |
-| 정적 분석·정형 검증 | 충돌, 도달 불가능한 규칙, 허용 범위 확대 여부 |
+| 정적 분석(Static Analysis)·정형 검증 | 충돌, 도달 불가능한 규칙, 허용 범위 확대 여부 |
 | 커버리지 | 테스트가 정책의 어느 규칙을 실행했는가 |
 
 - 과거 결정 로그를 새 정책으로 다시 평가해 차이를 보는 방법은 운영 환경의 실제 요청을 기준으로 하므로 효과가 크다. 로그의 민감 정보 처리와 함께 설계한다.
@@ -263,7 +263,7 @@ flowchart LR
 | Kyverno | Kubernetes 리소스 형태(YAML)로 정책을 쓴다. 검증(Validate), 변경(Mutate), 생성(Generate), 이미지 검증(Verify Images)을 지원하며 CEL 기반 정책 리소스도 있다 |
 | ValidatingAdmissionPolicy | Kubernetes 내장 기능. 외부 Webhook 없이 API Server 안에서 CEL(Common Expression Language) 식으로 검증한다. 정책(ValidatingAdmissionPolicy)과 적용 범위(ValidatingAdmissionPolicyBinding)를 함께 만들어야 적용된다 |
 
-- Admission 정책은 "누가 요청했는가"보다 "**무엇을 만들려 하는가**"(특권 컨테이너, 호스트 경로 마운트, 다른 Service Account 지정 등)를 검사한다. RBAC가 못 막는 위험한 설정을 여기서 막는다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지)
+- Admission 정책은 "누가 요청했는가"보다 "**무엇을 만들려 하는가**"(특권 컨테이너, 호스트 경로 마운트, 다른 Service Account 지정 등)를 검사한다. RBAC가 못 막는 위험한 설정을 여기서 막는다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승(Privilege Escalation) 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지)
 - `failurePolicy`는 두 곳에서 뜻이 다르다.
   - Admission Webhook: Webhook **호출이 실패**했을 때(응답 없음, 오류)의 처리. 기본값은 `Fail`(거부)이고 `Ignore`면 요청을 통과시킨다. Webhook이 정상 응답으로 거부(`allowed: false`)를 돌려주면 `Ignore`여도 거부된다.
   - ValidatingAdmissionPolicy: 정책 설정 오류나 CEL **평가 오류**의 처리.

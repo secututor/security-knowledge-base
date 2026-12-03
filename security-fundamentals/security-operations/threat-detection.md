@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 위협 탐지(Threat Detection)는 **수집한 로그와 텔레메트리에서 공격이나 그 징후를 골라내, 사람이 확인해야 할 경보로 만드는 일**이다.
-탐지 엔지니어링(Detection Engineering)은 탐지를 **요구 정의 → 작성 → 시험 → 배포 → 운영 → 개선·폐기**의 수명주기로 다루는 실무 분야다. 탐지 규칙을 소프트웨어처럼 설계하고, 검증하고, 버전을 관리한다.
+탐지 엔지니어링(Detection Engineering)은 탐지를 **요구 정의 → 작성 → 시험 → 배포 → 운영 → 개선·폐기**의 수명주기로 다루는 실무 분야다. 탐지 규칙(Detection Rule)을 소프트웨어처럼 설계하고, 검증하고, 버전을 관리한다.
 
 화재 감지기에 비유하면, 연기 감지기·열 감지기·가스 감지기는 각각 다른 신호를 본다. 너무 예민하면 요리할 때마다 울려 사람들이 감지기를 떼어 버리고, 너무 둔하면 불이 번진 뒤에야 울린다. 감지기를 단 뒤 실제로 울리는지 시험하지 않으면, 달려 있다는 사실만으로는 안전을 말할 수 없다.
 
@@ -13,7 +13,7 @@
 - 탐지 방식에는 무엇이 있는가 ([3.1 탐지 방식](#31-탐지-방식))
 - 무엇을 탐지할지 어떻게 정하고 범위를 재는가 ([3.2 무엇을 탐지할지 정하기](#32-무엇을-탐지할지-정하기), [3.3 탐지 커버리지](#33-탐지-커버리지))
 - 탐지를 어떻게 만들고 관리하는가 ([3.4 탐지 엔지니어링 수명주기](#34-탐지-엔지니어링-수명주기), [3.5 Detection-as-Code와 Sigma](#35-detection-as-code와-sigma))
-- 경보의 품질과 오탐을 어떻게 관리하는가 ([3.6 경보 품질과 오탐 관리](#36-경보-품질과-오탐-관리))
+- 경보의 품질과 오탐(False Positive)을 어떻게 관리하는가 ([3.6 경보 품질과 오탐 관리](#36-경보-품질과-오탐-관리))
 - 경보를 어떻게 분류하는가 ([3.7 경보 분류](#37-경보-분류))
 
 로그 수집과 상관분석의 구조는 [SIEM & Security Data Pipeline](siem-data-pipeline.md), 경보가 사고로 이어진 뒤의 대응은 [Incident Response](incident-response.md), 분석가가 가설을 세워 능동적으로 찾는 활동은 [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md)에서 다룬다.
@@ -31,7 +31,7 @@ Pyramid of Pain은 David Bianco가 제시한 개념으로, 탐지·차단된 지
 
 | 수준 | 예 | 공격자가 바꾸기 |
 |------|----|----------------|
-| TTP(Tactics, Techniques, and Procedures) | 자격 증명 덤프 후 원격 실행으로 내부 이동 | 매우 어려움(Tough) |
+| TTP(Tactics, Techniques, and Procedures) | 자격 증명(Credential) 덤프 후 원격 실행으로 내부 이동(Lateral Movement) | 매우 어려움(Tough) |
 | 도구 | 특정 공격 도구 | 어려움(Challenging) |
 | 네트워크·호스트 흔적 | 특이한 User-Agent, 레지스트리 키, 파일 경로 | 번거로움(Annoying) |
 | 도메인 이름 | 명령·제어 도메인 | 간단함(Simple) |
@@ -229,7 +229,7 @@ flowchart TD
 
 | 영역 | 탐지 적용 |
 |------|----------|
-| Web·API | 자격 증명 대입, 비정상 API 호출 패턴, 계정 탈취 후 행위, 업무 논리 악용 → [Web & Application Security](../web-app-security/README.md) |
+| Web·API | 자격 증명 대입, 비정상 API 호출 패턴, 계정 탈취(Account Takeover) 후 행위, 업무 논리 악용 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 관리 평면의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
 | 5G | 시그널링 이상(비정상 등록·인증 요청 폭주), 사업자 간 연결의 이상 메시지, 가상화 인프라 침해 징후 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입 시도, 비정상 도구 호출, 모델 남용. AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |

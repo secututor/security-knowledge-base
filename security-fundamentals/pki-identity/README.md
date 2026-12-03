@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, RFC=IETF 표준 문서, IETF=인터넷 표준화 기구, W3C=웹 표준화 기구, OASIS=구조화 정보 표준 촉진 기구, ISO/IEC=국제표준화기구/국제전기기술위원회
 
 공개키 기반구조 PKI(Public Key Infrastructure)와 **디지털 신원·인증**을 다루는 하위 영역이다.
-사용자 인증, 토큰, 연합 인증, 서비스 간 인증, 인증 공격, 디지털 자격 증명까지 현대 인증 체계를 하나의 흐름으로 정리한다.
+사용자 인증, 토큰, 연합 인증, 서비스 간 인증, 인증 공격, 디지털 자격 증명(Credential)까지 현대 인증 체계를 하나의 흐름으로 정리한다.
 
 > **구분 주의**: Authentication(인증, 누구인가) ≠ Authorization(인가, 무엇을 할 수 있나).
 > 인가 모델은 [Access Control](../access-control/README.md), Zero Trust 설계는 [Zero Trust](../security-architecture/zero-trust.md)와 [Identity-Centric Architecture](../security-architecture/identity-centric-architecture.md)에서 다룬다.
@@ -23,7 +23,7 @@
 | SAML(Security Assertion Markup Language) 2.0 | 연합 인증 | 조직 간 인증·속성 정보(Assertion) 교환, 기업 SSO(Single Sign-On) |
 | FIDO2 | 사용자 인증 | 기기의 개인키로 서명하는 **공개키 기반 인증** |
 | WebAuthn(Web Authentication) | 웹 API 표준 | 브라우저에서 FIDO2 공개키 인증을 수행하는 API |
-| Passkey | 사용 형태 | FIDO2/WebAuthn 자격증명을 기기·계정 간 사용하는 비밀번호 없는 로그인 |
+| Passkey | 사용 형태 | FIDO2/WebAuthn 자격 증명을 기기·계정 간 사용하는 비밀번호 없는 로그인 |
 | mTLS(mutual TLS) | 상호 인증 | 양쪽이 인증서로 서로를 인증 (주로 서비스 간) |
 | Kerberos | 네트워크 인증 | 티켓 기반 인증 (기업 디렉터리 환경) |
 | VC(Verifiable Credentials) | 디지털 자격 증명 | 발급자가 서명한 주장을 사용자가 지갑에 보관했다가 직접 제시 |
@@ -49,16 +49,16 @@ API 뒤의 서비스 간 통신은 mTLS나 SPIFFE(Secure Production Identity Fra
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | [Identity Fundamentals](identity-fundamentals.md) | 신원·인증·인가·기록 구분, 인증 요소, 신원 증명·인증·연합, 사람·워크로드 신원, 생명주기 | 핵심 |
+| 01 | [Identity Fundamentals](identity-fundamentals.md) | 신원·인증·인가·기록 구분, 인증 요소, 신원 증명·인증·연합, 사람·워크로드 신원, 수명주기 | 핵심 |
 | 02 | [Authentication Methods](authentication-methods.md) | Password, SMS(Short Message Service) OTP(One-Time Password), TOTP(Time-based One-Time Password)/HOTP(HMAC-based One-Time Password), Push, 인증서, FIDO2, MFA 조합, Risk-based 인증, 계정 복구, 피싱 저항성 | 핵심 |
 | 03 | [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md) | 등록·인증 흐름, Origin 기반 피싱 저항성, 동기화·기기 고정 Passkey, Cross-device, Attestation | 핵심 |
-| 04 | [PKI & Certificates](pki-certificates.md) | 신뢰 체인과 신뢰 앵커, X.509, 발급(CSR(Certificate Signing Request)·ACME(Automatic Certificate Management Environment)), 만료와 폐기(CRL(Certificate Revocation List)·OCSP(Online Certificate Status Protocol)), 공개·사설 CA(Certificate Authority), CT(Certificate Transparency) | 핵심 |
+| 04 | [PKI & Certificates](pki-certificates.md) | 신뢰 체인과 신뢰 앵커(Trust Anchor), X.509, 발급(CSR(Certificate Signing Request)·ACME(Automatic Certificate Management Environment)), 만료와 폐기(CRL(Certificate Revocation List)·OCSP(Online Certificate Status Protocol)), 공개·사설 CA(Certificate Authority), CT(Certificate Transparency) | 핵심 |
 | 05 | [OAuth 2.0 · OpenID Connect](oauth2-oidc.md) | 권한 위임과 인증의 차이, Authorization Code + PKCE(Proof Key for Code Exchange), ID Token vs Access Token, Grant 유형, OAuth 2.1 방향, 5G SBA(Service Based Architecture)의 OAuth | 핵심 |
-| 06 | [Token Security](token-security.md) | JWT·JWS(JSON Web Signature)·JWE(JSON Web Encryption), JWKS(JSON Web Key Set)와 키 교체, 검증 순서, Refresh Token Rotation, DPoP(Demonstrating Proof of Possession)·mTLS 송신자 제한, 폐기·Introspection, 저장 위치 | 핵심 |
+| 06 | [Token Security](token-security.md) | JWT·JWS(JSON Web Signature)·JWE(JSON Web Encryption), JWKS(JSON Web Key Set)와 키 교체(Key Rotation), 검증 순서, Refresh Token Rotation, DPoP(Demonstrating Proof of Possession)·mTLS 송신자 제한, 폐기·Introspection, 저장 위치 | 핵심 |
 | 07 | [Federation & SSO](federation-sso.md) | SAML 2.0 흐름과 Assertion, 메타데이터 신뢰, SAML과 OIDC 비교, 프로비저닝, 로그아웃, XSW(XML Signature Wrapping)·Golden SAML | 확장 |
 | 08 | [Enterprise Identity](enterprise-identity.md) | LDAP(Lightweight Directory Access Protocol), Active Directory, Kerberos, NTLM(NT LAN Manager) 레거시, SCIM(System for Cross-domain Identity Management), 계층 모델, AD CS(Active Directory Certificate Services) 설정 오류, 하이브리드 신원 | 확장 |
 | 09 | [Workload Identity](workload-identity.md) | Secret Zero, API Key의 한계, Kubernetes Service Account, 메타데이터 서비스와 SSRF(Server-Side Request Forgery), Workload Identity Federation, mTLS, SPIFFE/SPIRE(SPIFFE Runtime Environment) | 확장 |
-| 10 | [Session & Token Lifecycle](session-token-lifecycle.md) | 세션 발급·갱신·만료·폐기, 쿠키 속성, 세션 탈취 방어와 기기 결합, OIDC 로그아웃, 강제 종료, NIST 재인증 기준 | 확장 |
+| 10 | [Session & Token Lifecycle](session-token-lifecycle.md) | 세션 발급·갱신·만료·폐기, 쿠키 속성, 세션 탈취(Session Hijacking) 방어와 기기 결합, OIDC 로그아웃, 강제 종료, NIST 재인증 기준 | 확장 |
 | 11 | [Identity Attacks](identity-attacks.md) | 비밀번호 추측, AiTM(Adversary-in-the-Middle) 피싱, MFA 우회, 세션·토큰 탈취, Pass-the-Hash·Kerberoasting, 발급자 장악, 탐지 신호, MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)·OWASP(Open Worldwide Application Security Project) 대응 | 확장 |
 | 12 | [Digital Credentials](digital-credentials.md) | 발급자·소지자·검증자 모델, DID(Decentralized Identifier), VC, SD-JWT(Selective Disclosure for JWT)·mdoc(mobile document) 선택적 공개, 연결 불가능성, 상태 목록, 지갑 보안, 발급·제시 프로토콜 | 확장 |
 
@@ -178,7 +178,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 - **인가 모델(RBAC(Role-Based Access Control)·ABAC(Attribute-Based Access Control)·ReBAC(Relationship-Based Access Control)·PBAC(Policy-Based Access Control)·OPA(Open Policy Agent)·Cedar 등), PAM(Privileged Access Management)** → [Access Control](../access-control/README.md)
 - **Zero Trust, Continuous Authentication, Risk-based Access 설계** → [Security Architecture](../security-architecture/README.md). 여기서는 인증 요소로서의 Risk-based 인증만 다룬다.
 - **공개키·서명·해시의 원리** → [Cryptography](../cryptography/README.md)
-- **쿠키·세션 이외의 웹 취약점** → [Web & Application Security](../web-app-security/README.md)
+- **쿠키·세션 이외의 웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
 - **클라우드 IAM(Identity and Access Management) Role, 클라우드별 Workload Identity 설정** → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
 - **5G 가입자 인증(5G-AKA(Authentication and Key Agreement)), SBA 위협** → [5G Security](../../5g-security/README.md)
 

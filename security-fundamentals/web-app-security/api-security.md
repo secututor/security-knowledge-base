@@ -22,7 +22,7 @@ OWASP(Open Worldwide Application Security Project) API Security Top 10 2023이 �
 
 ### 2.1 API 스타일별 공격 표면
 
-| 스타일 | 구조 | 공격 표면의 특징 |
+| 스타일 | 구조 | 공격 표면(Attack Surface)의 특징 |
 |--------|------|-----------------|
 | REST(Representational State Transfer) | 자원마다 URL, HTTP 메서드로 동작 구분 (`GET /orders/1001`) | 경로의 객체 ID, 메서드별 인가 차이, 엔드포인트 수가 많아 누락이 생김 |
 | GraphQL | 하나의 엔드포인트에 질의 언어로 필요한 필드·관계를 요청 | 엔드포인트 단위 통제가 무의미, 필드·관계마다 인가 필요, 한 요청의 비용이 질의에 따라 크게 달라짐, 스키마 조회(Introspection) |
@@ -74,11 +74,11 @@ BFLA(Broken Function Level Authorization)는 일반 사용자가 **관리자 기
 | 버전·채널 차이 | 웹 API는 확인하지만 모바일 전용·이전 버전 API는 확인하지 않는 배포 환경 간 인가 정책 불일치 |
 | 관리 기능의 공용 경로 | 관리 기능이 일반 API와 같은 경로 아래에 섞여 있어 인가 규칙이 하나로 적용됨 |
 
-- 방어는 **기본 거부와 중앙화된 기능 인가**다. 모든 엔드포인트·메서드 조합에 역할 규칙을 두고, 규칙이 없는 조합은 거부한다 → [Authorization Attacks 5.1 예방](../access-control/authorization-attacks.md#51-예방)
+- 방어는 **기본 거부(Default Deny)와 중앙화된 기능 인가**다. 모든 엔드포인트·메서드 조합에 역할 규칙을 두고, 규칙이 없는 조합은 거부한다 → [Authorization Attacks 5.1 예방](../access-control/authorization-attacks.md#51-예방)
 
 ### 3.4 제한 없는 자원 소비
 
-API4:2023 Unrestricted Resource Consumption은 **한 호출자가 쓸 수 있는 자원의 양에 한도가 없어** 서비스 거부나 비용 폭증이 일어나는 결함이다.
+API4:2023 Unrestricted Resource Consumption은 **한 호출자가 쓸 수 있는 자원의 양에 한도가 없어** 서비스 거부(DoS(Denial of Service))나 비용 폭증이 일어나는 결함이다.
 
 | 자원 | 남용 예 |
 |------|--------|
@@ -130,14 +130,14 @@ API10:2023 Unsafe Consumption of APIs는 **우리가 호출하는 외부·파트
 | 평문 통신 | 외부 API와 TLS(Transport Layer Security) 없이 통신하거나 인증서 검증을 끔 |
 | 침해된 제3자 | 신뢰하던 외부 서비스가 침해되어 악성 데이터를 보냄 |
 
-- 외부 응답도 **신뢰 경계 밖의 입력**으로 검증한다(스키마·크기·형식) → [Web Security Fundamentals 3.4 신뢰 경계](web-security-fundamentals.md#34-신뢰-경계--어디서부터-믿지-않는가)
+- 외부 응답도 **신뢰 경계(Trust Boundary) 밖의 입력**으로 검증한다(스키마·크기·형식) → [Web Security Fundamentals 3.4 신뢰 경계](web-security-fundamentals.md#34-신뢰-경계--어디서부터-믿지-않는가)
 - 시간 제한·크기 제한, 리다이렉트 제한, TLS와 인증서 검증, 외부 서비스별 허용 목록을 둔다.
 
 ### 3.8 그 밖의 API 위험
 
 | 위험 | 이 지식베이스의 위치 |
 |------|---------------------|
-| API2:2023 Broken Authentication — 토큰 검증 누락, 약한 API 키, 자격 증명 대입 | [Token Security](../pki-identity/token-security.md), [Identity Attacks](../pki-identity/identity-attacks.md) |
+| API2:2023 Broken Authentication — 토큰 검증 누락, 약한 API 키, 자격 증명(Credential) 대입 | [Token Security](../pki-identity/token-security.md), [Identity Attacks](../pki-identity/identity-attacks.md) |
 | API6:2023 Unrestricted Access to Sensitive Business Flows — 구매·예약·가입 흐름의 자동화 남용 | [Business Logic & Automated Threats](business-logic-automated-threats.md) |
 | API7:2023 Server Side Request Forgery | [Request Forgery 3.2 SSRF 시나리오](request-forgery.md#32-ssrf-시나리오) |
 | API8:2023 Security Misconfiguration — CORS(Cross-Origin Resource Sharing) 설정 오류, 상세 오류, 불필요한 메서드 | [Browser Security Model 3.4 CORS](browser-security-model.md#34-cors--읽기를-허용하는-예외), [Web Security Fundamentals](web-security-fundamentals.md) |
@@ -148,9 +148,9 @@ API10:2023 Unsafe Consumption of APIs는 **우리가 호출하는 외부·파트
 
 | 관점 | 영향 |
 |------|------|
-| 기밀성 | ID 열거로 전체 고객 데이터 수집(BOLA), 응답에 숨은 민감 필드 유출(BOPLA) |
-| 무결성 | 권한 자가 부여(대량 할당), 관리 기능 실행(BFLA), 외부 응답을 통한 주입 |
-| 가용성 | 무거운 질의·대량 요청으로 서비스 거부, 외부 유료 서비스 비용 폭증 |
+| 기밀성(Confidentiality) | ID 열거로 전체 고객 데이터 수집(BOLA), 응답에 숨은 민감 필드 유출(BOPLA) |
+| 무결성(Integrity) | 권한 자가 부여(대량 할당), 관리 기능 실행(BFLA), 외부 응답을 통한 주입 |
+| 가용성(Availability) | 무거운 질의·대량 요청으로 서비스 거부, 외부 유료 서비스 비용 폭증 |
 | 가시성 | 관리되지 않는 이전 버전·비운영 API가 공격 경로로 남음 |
 | 법·규제 | 대량 개인정보 유출 신고 의무, 파트너 계약상 데이터 보호 위반 |
 

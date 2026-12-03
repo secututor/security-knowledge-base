@@ -3,11 +3,11 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, NIST IR=NIST 내부·기관 보고서, ISO/IEC=국제표준화기구/국제전기기술위원회, ISACA=정보시스템 감사·통제 전문가 단체(COBIT 관리), AICPA=미국 공인회계사회, EU=유럽연합
 
 보안을 **누가 결정하고, 어떤 기준으로 통제하며, 그것이 지켜지는지 어떻게 확인하는가**를 다루는 하위 영역이다.
-앞선 하위 영역이 "어떻게 지키는가"(암호, 인증, 접근 통제, 개발·운영)를 다뤘다면, 이 영역은 그 활동을 조직의 목표·위험·법적 의무에 맞춰 **방향을 정하고 책임을 나누고 증명하는 체계**를 다룬다.
-거버넌스(방향과 책임), 위험 관리(무엇을 얼마나 지킬지), 컴플라이언스(지켜야 할 의무와 그 증명)를 하나의 순환으로 정리한다.
+앞선 하위 영역이 "어떻게 지키는가"(암호, 인증, 접근 통제(Access Control), 개발·운영)를 다뤘다면, 이 영역은 그 활동을 조직의 목표·위험·법적 의무에 맞춰 **방향을 정하고 책임을 나누고 증명하는 체계**를 다룬다.
+거버넌스(방향과 책임), 위험 관리(Risk Management, 무엇을 얼마나 지킬지), 컴플라이언스(지켜야 할 의무와 그 증명)를 하나의 순환으로 정리한다.
 
 > **구분 주의**: 개별 위험을 식별·평가·점수화·처리하는 **방법**은 [Threat Modeling](../threat-modeling/README.md)의 [Risk Assessment](../threat-modeling/risk-assessment.md)·[Risk Scoring](../threat-modeling/risk-scoring.md)·[Risk Treatment](../threat-modeling/risk-treatment.md)에 있다.
-> 이 영역은 그 방법을 조직 전체에서 굴리는 **위험 관리 체계**(역할, 위험 성향, 보고, 경영 위험 관리와의 연결)를 다룬다. 업무 연속성 계획과 재해 복구는 별도 하위 영역(Business Continuity, 작성 예정)에서 다룬다.
+> 이 영역은 그 방법을 조직 전체에서 굴리는 **위험 관리 체계**(역할, 위험 성향(Risk Appetite), 보고, 경영 위험 관리와의 연결)를 다룬다. 업무 연속성 계획과 재해 복구(DR(Disaster Recovery))는 별도 하위 영역(Business Continuity, 작성 예정)에서 다룬다.
 
 ---
 
@@ -17,11 +17,11 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 방향 | 보안이 무엇을 위해 존재하고 누가 책임지는가? | 사업 목표와의 정렬, 역할·책임, 보안 위원회, 위험 성향 결정 | 01, 04 |
-| 기준 | 조직은 무엇을 지키기로 약속했는가? | 정책·표준·절차·지침, 통제 프레임워크 선택 | 02, 03 |
-| 의무 | 밖에서 무엇을 요구하는가? | 법·규제·계약·산업 표준, 개인정보 보호 의무 | 05, 06 |
-| 사람 | 사람과 외부 조직을 어떻게 통제하는가? | 인적 보안, 외주·공급자 계약, 인식 교육 | 07, 08 |
-| 확인 | 실제로 지켜지는지 어떻게 아는가? | 통제 평가, 내부·외부 감사, 인증, 지속적 모니터링, 보고 | 09, 10 |
+| 방향 (Direction) | 보안이 무엇을 위해 존재하고 누가 책임지는가? | 사업 목표와의 정렬, 역할·책임, 보안 위원회, 위험 성향 결정 | 01, 04 |
+| 기준 (Policy·Framework) | 조직은 무엇을 지키기로 약속했는가? | 정책·표준·절차·지침, 통제 프레임워크(Control Framework) 선택 | 02, 03 |
+| 의무 (Obligations) | 밖에서 무엇을 요구하는가? | 법·규제·계약·산업 표준, 개인정보 보호 의무 | 05, 06 |
+| 사람 (People·Third Parties) | 사람과 외부 조직을 어떻게 통제하는가? | 인적 보안(Personnel Security), 외주·공급자 계약, 인식 교육 | 07, 08 |
+| 확인 (Assurance) | 실제로 지켜지는지 어떻게 아는가? | 통제 평가, 내부·외부 감사(External Audit), 인증, 지속적 모니터링, 보고 | 09, 10 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -45,7 +45,7 @@ flowchart LR
 |----|---------|----------|-----|
 | 거버넌스 (Governance) | 방향 설정, 책임 부여, 결과 감독. 위험 관리 체계에서는 감수할 위험 수준(위험 성향)을 정하는 일도 이사회·경영진의 역할로 둔다 | 이사회·경영진, 보안 위원회 | "고객 데이터 유출 위험은 낮은 수준까지만 감수한다" |
 | 관리 (Management) | 거버넌스가 정한 방향을 계획·조직·통제로 옮김 | CISO(Chief Information Security Officer)와 보안 조직, 업무 책임자 | 정책 제정, 통제 프레임워크 선택, 예산·인력 배분 |
-| 운영 (Operations) | 관리 활동이 실제 통제 수행으로 이어지는 실행 영역 | 시스템·보안 운영 담당자 | 접근 권한 검토, 패치, 로그 감시 |
+| 운영 (Operations) | 관리 활동이 실제 통제 수행으로 이어지는 실행 영역 | 시스템·보안 운영(Security Operations) 담당자 | 접근 권한 검토, 패치, 로그 감시 |
 
 - 거버넌스와 관리의 구분은 COBIT의 구조에 기댄 것이다. COBIT은 거버넌스 목적을 평가·지시·감시(EDM(Evaluate, Direct and Monitor)), 관리 목적을 계획·구축·운영·감시(Plan, Build, Run and Monitor)로 나눈다. 세 번째 층인 운영은 COBIT의 공식 분류가 아니라 이 지식베이스가 이해를 돕기 위해 덧붙인 실행 영역이며, 조직마다 경계와 명칭이 다르다.
 - NIST CSF(Cybersecurity Framework) 2.0은 이전 판(1.1)의 다섯 기능(Identify·Protect·Detect·Respond·Recover)에 Govern을 더해 여섯 기능으로 구성한다. Govern은 사이버보안 위험 관리 전략·기대·정책을 수립·전달·감독하는 기능이며, 다른 다섯 기능과 같은 수준의 Core 기능이다.
@@ -57,8 +57,8 @@ flowchart LR
 |-----------|-------------------------------------|
 | [Threat Modeling](../threat-modeling/README.md) | 개별 위험의 식별·평가·점수·처리 방법 → 이 영역은 그것을 조직 단위로 운영하는 체계 |
 | [Security Architecture](../security-architecture/README.md) | 정책이 요구하는 통제를 설계로 구현 |
-| [Access Control](../access-control/README.md) | 직무 분리·최소 권한·접근 검토는 정책과 감사의 단골 대상 → [Least Privilege](../access-control/least-privilege.md) |
-| [Secure Development](../secure-development/README.md) | 개발 보안 정책, 보안 요구사항의 출처(법·규제) → [Security Requirements](../secure-development/security-requirements.md) |
+| [Access Control](../access-control/README.md) | 직무 분리(SoD(Separation of Duties))·최소 권한·접근 검토는 정책과 감사의 단골 대상 → [Least Privilege](../access-control/least-privilege.md) |
+| [Secure Development](../secure-development/README.md) | 개발 보안 정책(Security Policy), 보안 요구사항의 출처(법·규제) → [Security Requirements](../secure-development/security-requirements.md) |
 | [Security Operations](../security-operations/README.md) | 통제 운영의 증거(로그·사고 기록), 침해 신고 의무와 사고 대응 → [Incident Response](../security-operations/incident-response.md) |
 
 ---
@@ -67,14 +67,14 @@ flowchart LR
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | [Security Governance Fundamentals](security-governance-fundamentals.md) | 거버넌스와 관리의 구분, 사업 목표와의 정렬, 조직의 역할·책임(경영진·CISO·위험 소유자·데이터 소유자 등), 보안 위원회, 인수·합병·분할 같은 조직 변화, Due Care·Due Diligence | 핵심 |
+| 01 | [Security Governance Fundamentals](security-governance-fundamentals.md) | 거버넌스와 관리의 구분, 사업 목표와의 정렬, 조직의 역할·책임(경영진·CISO·위험 소유자(Risk Owner)·데이터 소유자(Data Owner) 등), 보안 위원회, 인수·합병·분할 같은 조직 변화, Due Care·Due Diligence | 핵심 |
 | 02 | [Security Policy Framework](security-policy-framework.md) | 정책·표준·절차·지침의 계층과 차이(계층 구성은 조직의 문서 체계에 따라 다름), 최소 보안 설정·요구사항을 정하는 기준선(Baseline)과의 관계, 작성·승인·배포·예외·검토 주기, 정책과 실제의 차이 관리 | 핵심 |
 | 03 | [Control Frameworks](control-frameworks.md) | 통제의 분류(구현 영역에 따른 관리·기술·물리, 위험에 작용하는 기능에 따른 예방·탐지·교정 등. 두 축은 교차 적용되며 표준마다 명칭과 구성이 다름), *ISO/IEC 27001*·*ISO/IEC 27002*, NIST CSF 2.0, *NIST SP 800-53 Rev. 5*, COBIT, CIS Controls, 프레임워크 간 매핑과 선택 | 핵심 |
-| 04 | [Risk Management Program](risk-management-program.md) | 조직 수준 위험 관리와 정보보안 위험 관리의 주요 참조 문서와 그 역할 차이(*NIST SP 800-39* 조직·업무 프로세스·정보 시스템 계층, *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework) 생명주기 절차, *ISO 31000* 조직 전반의 일반 위험 관리 지침, *ISO/IEC 27005* 정보보안 위험 관리 지침), 위험 성향·허용 수준, 경영 위험 관리(ERM(Enterprise Risk Management))와의 연결, 위험 보고와 성숙도 | 핵심 |
+| 04 | [Risk Management Program](risk-management-program.md) | 조직 수준 위험 관리와 정보보안 위험 관리의 주요 참조 문서와 그 역할 차이(*NIST SP 800-39* 조직·업무 프로세스·정보 시스템 계층, *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework) 수명주기 절차, *ISO 31000* 조직 전반의 일반 위험 관리 지침, *ISO/IEC 27005* 정보보안 위험 관리 지침), 위험 성향·허용 수준, 경영 위험 관리(ERM(Enterprise Risk Management))와의 연결, 위험 보고와 성숙도 | 핵심 |
 | 05 | [Legal, Regulatory & Investigations](legal-regulatory-investigations.md) | 사이버 범죄와 침해 신고, 지식재산·라이선스, 수출입 통제, 국경 간 데이터 이전, 계약·산업 표준 요구(PCI DSS(Payment Card Industry Data Security Standard) 등), 조사의 유형(조직 내부(행정) 조사, 형사 수사, 민사상 사실 조사, 규제기관 조사)과 요구 차이, 이와 구분되는 표준·인증 기준에 따른 적합성 평가·감사 | 핵심 |
 | 06 | [Privacy](privacy.md) | 개인정보 보호 원칙, 주요 법(GDPR(General Data Protection Regulation)·미국 캘리포니아주 법·중국 PIPL(Personal Information Protection Law of the People's Republic of China)·남아공 POPIA(Protection of Personal Information Act)·한국 개인정보 보호법(PIPA(Personal Information Protection Act))), 처리 주체의 역할, 영향 평가(PIA(Privacy Impact Assessment), GDPR이 명시적으로 쓰는 DPIA(Data Protection Impact Assessment), 한국 법의 개인정보 영향평가), Privacy by Design, NIST Privacy Framework | 확장 |
-| 07 | [Personnel & Third-Party Security](personnel-third-party-security.md) | 채용 심사, 고용 계약과 정책 동의, 입사·이동·퇴사 절차, 외주·컨설턴트·공급자 계약과 통제, 제3자 위험 관리(평가·모니터링·계약 조항) | 확장 |
-| 08 | [Security Awareness & Training](security-awareness-training.md) | 인식·교육·훈련의 구분, 프로그램 설계(대상별 내용, 사회공학·피싱 훈련, Security Champion), 신기술 주제의 주기적 갱신, 효과 측정 | 확장 |
+| 07 | [Personnel & Third-Party Security](personnel-third-party-security.md) | 채용 심사, 고용 계약과 정책 동의, 입사·이동·퇴사 절차, 외주·컨설턴트·공급자 계약과 통제, 제3자 위험(Third-Party Risk) 관리(평가·모니터링·계약 조항) | 확장 |
+| 08 | [Security Awareness & Training](security-awareness-training.md) | 인식·교육·훈련의 구분, 프로그램 설계(대상별 내용, 사회공학(Social Engineering)·피싱 훈련, Security Champion), 신기술 주제의 주기적 갱신, 효과 측정 | 확장 |
 | 09 | [Compliance & Audit](compliance-audit.md) | 통제 평가(*NIST SP 800-53A Rev. 5*), 내부·외부·제3자 감사, 외부 인증(*ISO/IEC 27001* 인증, ISMS-P 인증)과 보증 보고서(SOC(System and Organization Controls) 2)의 차이, 증거 관리, 지속적 모니터링과 보고, 발견사항의 시정 | 확장 |
 | 10 | [Governance, Risk & Compliance in Practice](grc-in-practice.md) | Web·Cloud·5G·AI의 거버넌스·규제 적용, GRC 도구와 자동화의 역할과 한계, 성숙도 평가와 점검 방법 | 확장 |
 
@@ -86,7 +86,7 @@ flowchart LR
 
 | 주제 | 나누는 기준 |
 |------|------------|
-| 위험 | 04는 조직 단위의 체계(역할·성향·보고·ERM 연결), [Risk Assessment](../threat-modeling/risk-assessment.md)·[Risk Treatment](../threat-modeling/risk-treatment.md)는 개별 위험의 평가·처리 방법과 위험 등록부 |
+| 위험 | 04는 조직 단위의 체계(역할·성향·보고·ERM 연결), [Risk Assessment](../threat-modeling/risk-assessment.md)·[Risk Treatment](../threat-modeling/risk-treatment.md)는 개별 위험의 평가·처리 방법과 위험 등록부(Risk Register) |
 | 통제 | 03은 통제 분류와 프레임워크, [Defense in Depth](../security-architecture/defense-in-depth.md)는 통제를 계층으로 배치하는 설계 |
 | 법과 개인정보 | 05는 보안 전반의 법·규제·조사, 06은 개인정보 보호 법과 원칙 |
 | 침해 신고 | 05는 신고 의무의 법적 근거, [Incident Response](../security-operations/incident-response.md)는 대응 중의 보고·소통 절차 |
@@ -139,14 +139,14 @@ flowchart LR
 | 정보·기술 거버넌스 | COBIT — ISACA가 개발·관리하는 기업 정보 및 기술(Enterprise I&T)의 거버넌스·관리 프레임워크 | 01, 03 |
 | 통제 목록 | *NIST SP 800-53 Rev. 5*, CIS Controls | 03 |
 | 통제 평가 | *NIST SP 800-53A Rev. 5* | 09 |
-| 위험 관리 | *NIST SP 800-39* (조직·업무 프로세스·정보 시스템 계층의 정보보안 위험 관리), *NIST SP 800-37 Rev. 2* (RMF 생명주기 절차), *NIST IR 8286 Rev. 1* 등 IR 8286 시리즈 (사이버보안 위험 관리와 ERM 통합), *ISO 31000* (일반 위험 관리 지침), *ISO/IEC 27005* (정보보안 위험 관리 지침) | 04 |
+| 위험 관리 | *NIST SP 800-39* (조직·업무 프로세스·정보 시스템 계층의 정보보안 위험 관리), *NIST SP 800-37 Rev. 2* (RMF 수명주기 절차), *NIST IR 8286 Rev. 1* 등 IR 8286 시리즈 (사이버보안 위험 관리와 ERM 통합), *ISO 31000* (일반 위험 관리 지침), *ISO/IEC 27005* (정보보안 위험 관리 지침) | 04 |
 | 제3자·공급망 위험 | *NIST SP 800-161 Rev. 1* — Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations (C-SCRM(Cybersecurity Supply Chain Risk Management)) | 07 |
 | 인식·교육 | *NIST SP 800-50 Rev. 1* — Building a Cybersecurity and Privacy Learning Program (개인정보 학습 프로그램 포함) | 08 |
 | 개인정보 | NIST Privacy Framework (개인정보 위험을 관리하는 자발적 프레임워크. 1.0 정식판, 1.1은 초안), *ISO/IEC 27701* (개인정보 관리체계(PIMS(Privacy Information Management System)) 요구사항·지침), GDPR, 한국 개인정보 보호법 | 06 |
 | 산업 표준 | *PCI DSS v4.0.1* | 05, 09 |
 | 사이버 범죄 | 유럽평의회 사이버범죄협약(Budapest Convention) — 범죄 구성요건, 전자 증거 확보 절차, 국제 공조 | 05 |
 | 수출 통제 | 바세나르 체제(Wassenaar Arrangement) — 재래식 무기와 이중 용도 품목·기술의 수출 통제 협력 체제. 조약이 아니며 참가국이 자국 법으로 이행 | 05 |
-| 보증 보고서 | SOC 2 — 독립 회계사가 AICPA Trust Services Criteria(보안·가용성·처리 무결성·기밀성·개인정보)를 기준으로 수행하는 검증 업무와 그 보고서 | 09 |
+| 보증 보고서 | SOC 2 — 독립 회계사가 AICPA Trust Services Criteria(보안·가용성(Availability)·처리 무결성(Integrity)·기밀성(Confidentiality)·개인정보)를 기준으로 수행하는 검증 업무와 그 보고서 | 09 |
 | 국내 인증 | ISMS-P (정보보호 및 개인정보보호 관리체계 인증) — 평가 기준·법적 근거·산출물이 *ISO/IEC 27001* 인증, SOC 2와 다름 | 09 |
 
 - 이 표의 자료는 목적과 강제력이 같지 않다. 법률·규제는 준수 의무를 부과할 수 있고, 국제 표준·산업 표준·프레임워크는 각각 요구사항, 통제 지침, 위험 관리 방법론, 평가 기준을 제공한다. 적용 여부와 강제력은 관할 법령, 계약, 인증 제도, 조직의 채택에 따라 달라진다.
@@ -161,8 +161,8 @@ flowchart LR
 
 - **개별 위험의 식별·평가·점수·처리와 위험 등록부** → [Risk Assessment](../threat-modeling/risk-assessment.md), [Risk Scoring](../threat-modeling/risk-scoring.md), [Risk Treatment](../threat-modeling/risk-treatment.md)
 - **업무 영향 분석(BIA), 업무 연속성 계획, 재해 복구** → [Business Continuity](../business-continuity/README.md)
-- **자산·데이터 분류, 데이터 수명주기와 역할** → [Asset & Data Security](../asset-data-security/README.md)
-- **사고 대응 절차와 디지털 포렌식** → [Incident Response](../security-operations/incident-response.md)
+- **자산·데이터 분류(Data Classification), 데이터 수명주기(Data Lifecycle)와 역할** → [Asset & Data Security](../asset-data-security/README.md)
+- **사고 대응 절차와 디지털 포렌식(Digital Forensics)** → [Incident Response](../security-operations/incident-response.md)
 - **소프트웨어 공급망(의존성·SBOM·서명)** → [Software Supply Chain Security](../secure-development/software-supply-chain.md)
 - **보안 요구사항 도출과 ASVS** → [Security Requirements](../secure-development/security-requirements.md)
 - **클라우드 컴플라이언스(CSPM·ISMS-P·CSAP·*ISO/IEC 27017*)** → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)

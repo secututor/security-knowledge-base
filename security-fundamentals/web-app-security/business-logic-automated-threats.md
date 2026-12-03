@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-업무 논리 결함(Business Logic Flaw)은 **모든 요청이 문법상 정상이고 인증·인가도 통과하는데, 애플리케이션이 업무 규칙을 지키지 않아 공격자가 이득을 보는 결함**이다. 주입도 스크립트도 없다. 마이너스 수량으로 주문하거나, 결제 단계를 건너뛰거나, 쿠폰 하나를 동시에 열 번 쓰는 식이다.
+업무 논리 결함(Business Logic Flaw)은 **모든 요청이 문법상 정상이고 인증·인가(Authorization)도 통과하는데, 애플리케이션이 업무 규칙을 지키지 않아 공격자가 이득을 보는 결함**이다. 주입도 스크립트도 없다. 마이너스 수량으로 주문하거나, 결제 단계를 건너뛰거나, 쿠폰 하나를 동시에 열 번 쓰는 식이다.
 자동화 위협(Automated Threat)은 **정상 기능을 프로그램으로 대량·고속으로 써서** 서비스 제공자나 다른 사용자에게 피해를 주는 것이다. 한정판 상품 싹쓸이, 가격 정보 대량 수집, 유출된 계정 목록 대입이 여기에 든다.
 
 | 구분 | 무엇이 깨지는가 | 예 |
@@ -14,10 +14,10 @@
 | 동시성 | "한 번만"이라는 규칙 | 같은 쿠폰을 병렬 요청으로 여러 번 사용 |
 | 자동화 | 사람이 쓰는 속도와 규모라는 가정 | 봇이 예약을 선점하고 되팔기 |
 
-업무 논리 결함(규칙 자체가 잘못 설계되었거나 검증되지 않음), 경쟁 조건(동시 실행으로 1회성·한도 규칙이 깨짐), 자동화 위협(정상 기능의 대량 사용으로 사업 피해)은 서로 겹칠 수 있지만 같은 개념은 아니다. 리셀 봇이 구매 흐름을 자동화하는 것은 자동화 위협, 재고 차감의 경쟁 조건으로 재고가 음수가 되는 것은 경쟁 조건, 결제 전 가격 변경이 허용되는 것은 업무 논리 결함이다.
+업무 논리 결함(규칙 자체가 잘못 설계되었거나 검증되지 않음), 경쟁 조건(Race Condition, 동시 실행으로 1회성·한도 규칙이 깨짐), 자동화 위협(정상 기능의 대량 사용으로 사업 피해)은 서로 겹칠 수 있지만 같은 개념은 아니다. 리셀 봇이 구매 흐름을 자동화하는 것은 자동화 위협, 재고 차감의 경쟁 조건으로 재고가 음수가 되는 것은 경쟁 조건, 결제 전 가격 변경이 허용되는 것은 업무 논리 결함이다.
 
-두 주제가 한 문서에 있는 이유는 **둘 다 취약점 스캐너가 잘 못 찾고, 업무 맥락을 알아야만 보이기** 때문이다. OWASP(Open Worldwide Application Security Project) Top 10:2025의 A06 Insecure Design, API(Application Programming Interface) Security Top 10 2023의 API6:2023 Unrestricted Access to Sensitive Business Flows와 이어진다. 두 분류는 대체 관계가 아니라 서로 보완한다.
-설계 단계에서 오용을 찾는 방법은 [Security Requirements 3.3 오용 사례](../secure-development/security-requirements.md#33-오용-사례)와 [Threat Modeling](../threat-modeling/README.md), 요청 수·자원 한도는 [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비), 자격 증명 대입의 원리는 [Identity Attacks](../pki-identity/identity-attacks.md)에 있다. 이 문서는 **운영 중인 업무 흐름이 악용되는 방식과 그 방어**를 다룬다.
+두 주제가 한 문서에 있는 이유는 **둘 다 취약점(Vulnerability) 스캐너가 잘 못 찾고, 업무 맥락을 알아야만 보이기** 때문이다. OWASP(Open Worldwide Application Security Project) Top 10:2025의 A06 Insecure Design, API(Application Programming Interface) Security Top 10 2023의 API6:2023 Unrestricted Access to Sensitive Business Flows와 이어진다. 두 분류는 대체 관계가 아니라 서로 보완한다.
+설계 단계에서 오용을 찾는 방법은 [Security Requirements 3.3 오용 사례](../secure-development/security-requirements.md#33-오용-사례)와 [Threat Modeling](../threat-modeling/README.md), 요청 수·자원 한도는 [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비), 자격 증명(Credential) 대입의 원리는 [Identity Attacks](../pki-identity/identity-attacks.md)에 있다. 이 문서는 **운영 중인 업무 흐름이 악용되는 방식과 그 방어**를 다룬다.
 
 ## 2. 공격 대상과 원리 (Target & Why possible)
 
@@ -135,12 +135,12 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 관점 | 영향 |
 |------|------|
 | 재무 | 무료·할인 주문, 초과 환불, 쿠폰·포인트 남용, 결제 대행 수수료·차지백 |
-| 가용성 | 재고·좌석을 묶어 정상 고객이 못 삼(Denial of Inventory), 대량 요청 부하 |
+| 가용성(Availability) | 재고·좌석을 묶어 정상 고객이 못 삼(Denial of Inventory), 대량 요청 부하 |
 | 공정성·신뢰 | 한정 상품 재판매, 평점·후기 조작, 정상 고객의 불만 |
-| 기밀성 | 가격·재고·고객 정보 대량 수집, 계정 존재 여부 노출 |
-| 계정 | 자격 증명 대입으로 계정 탈취 후 포인트·결제 수단 악용 |
+| 기밀성(Confidentiality) | 가격·재고·고객 정보 대량 수집, 계정 존재 여부 노출 |
+| 계정 | 자격 증명 대입으로 계정 탈취(Account Takeover) 후 포인트·결제 수단 악용 |
 
-- 피해가 보안 사고가 아니라 **매출·운영 지표의 이상**으로 먼저 드러나는 경우가 많다. 보안 팀과 업무 담당이 같은 지표를 본다.
+- 피해가 보안 사고(Security Incident)가 아니라 **매출·운영 지표의 이상**으로 먼저 드러나는 경우가 많다. 보안 팀과 업무 담당이 같은 지표를 본다.
 
 ## 5. 대응 방안 (Countermeasure)
 
@@ -162,7 +162,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 설계 | 오용 사례 | 기능 설계 때 "이 규칙을 어기면 누가 무엇을 얻는가"를 오용 사례로 정리 → [Security Requirements 3.3 오용 사례](../secure-development/security-requirements.md#33-오용-사례) |
 
 - **사람 확인 장치(CAPTCHA(Completely Automated Public Turing test to tell Computers and Humans Apart))는 단독 방어가 아니다.** 자동 인식, 사람이 대신 풀어 주는 풀이 대행으로 통과될 수 있고(OAT-009), 장애가 있는 사용자에게 장벽이 된다. W3C 문서는 CAPTCHA의 접근성 문제와, 사용자 상호작용이 없는 방식도 사용자 데이터 수집이라는 프라이버시 대가가 있을 수 있음을 지적한다. CAPTCHA가 무효라는 뜻은 아니며, 위험이 높은 요청에 접근 가능한 대안·다른 위험 기반 방어와 함께 쓴다.
-- 기기·브라우저 신호를 조합한 식별(핑거프린팅)은 사용자 재식별·추적에 쓰일 수 있어 프라이버시 문제가 된다. 법률상 개인정보에 해당하는지는 식별 가능성·목적·결합 정보·적용 법률에 따라 판단하며, 수집 범위·보존 기간·목적을 정하고 개인정보 처리 방침에 반영한다.
+- 기기·브라우저 신호를 조합한 식별(핑거프린팅)은 사용자 재식별·추적에 쓰일 수 있어 프라이버시 문제가 된다. 법률상 개인정보에 해당하는지는 식별 가능성·목적·결합 정보·적용 법률에 따라 판단하며, 수집 범위·보존 기간(Retention Period)·목적을 정하고 개인정보 처리 방침에 반영한다.
 - 멱등 키를 HTTP 헤더로 표준화하려는 IETF 작업은 아직 Internet-Draft 단계다. 구현은 서비스마다 다르므로 키의 범위(사용자·기능)·보존 기간·같은 키 다른 본문 처리를 정한다.
 
 ### 5.2 탐지
@@ -191,7 +191,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 자동화 저항 | 정해진 시간 안에 반복 가능한 횟수, 사람 확인 장치의 우회 가능성, 업무 식별자 기준 한도 |
 | 콜백 | 결제 대행사·외부 서비스 콜백 위조, 순서 바꾸기, 재전송 |
 
-- OWASP WSTG(Web Security Testing Guide) 안정판 4.2는 업무 논리 시험 범주에서 데이터 검증, 요청 위조 능력, 무결성 검사, 처리 시간, 기능 사용 횟수 제한, 흐름 우회, 애플리케이션 오용 대응, 예상치 못한 파일 형식 업로드, 악성 파일 업로드의 9개 항목을 다룬다. 개발 중인 판에는 결제 기능 시험 항목이 추가되어 있다.
+- OWASP WSTG(Web Security Testing Guide) 안정판 4.2는 업무 논리 시험 범주에서 데이터 검증, 요청 위조 능력, 무결성(Integrity) 검사, 처리 시간, 기능 사용 횟수 제한, 흐름 우회, 애플리케이션 오용 대응, 예상치 못한 파일 형식 업로드, 악성 파일 업로드의 9개 항목을 다룬다. 개발 중인 판에는 결제 기능 시험 항목이 추가되어 있다.
 - 동시 요청 시험은 실제 쿠폰·재고·잔액을 소모한다. 시험 환경이나 시험용 데이터로 하고, 운영에서는 승인된 범위에서만 한다.
 
 ## 6. 심화 (Advanced)

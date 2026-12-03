@@ -52,9 +52,9 @@ PASTA(Process for Attack Simulation and Threat Analysis)는 사업 목표에서 
 
 | 단계 | 이름 | 하는 일 |
 |:---:|------|---------|
-| 1 | Define Objectives | 사업 목표, 규제 요건, 위험 허용 수준을 정한다 |
+| 1 | Define Objectives | 사업 목표, 규제 요건, 위험 허용 수준(Risk Tolerance)을 정한다 |
 | 2 | Define Technical Scope | 기술 범위(구성요소, 인프라, 의존성)를 정한다 |
-| 3 | Application Decomposition | DFD(Data Flow Diagram)·신뢰 경계·자산으로 시스템을 분해한다 |
+| 3 | Application Decomposition | DFD(Data Flow Diagram)·신뢰 경계(Trust Boundary)·자산으로 시스템을 분해한다 |
 | 4 | Threat Analysis | 위협 정보(공격 동향, 사고 사례)로 현실적인 위협을 고른다 |
 | 5 | Vulnerability Analysis | 기존 진단 결과와 약점을 위협에 연결한다 |
 | 6 | Attack Modeling | 공격 트리 등으로 공격을 시뮬레이션한다 |
@@ -73,12 +73,12 @@ STRIDE처럼 DFD 위에서 요소별로 위협 유형을 대입한다.
 | 유형 | 의미 | 예 |
 |------|------|----|
 | **L**inking (연결) | 서로 다른 데이터·행동이 같은 사람의 것임을 이어 붙인다 | 여러 서비스의 방문 기록을 같은 기기 식별자로 묶음 |
-| **I**dentifying (식별) | 데이터로 특정 개인을 알아낸다 | 익명 처리한 위치 기록에서 집·회사 위치로 사람을 특정 |
+| **I**dentifying (식별) | 데이터로 특정 개인을 알아낸다 | 익명 처리(Anonymization)한 위치 기록에서 집·회사 위치로 사람을 특정 |
 | **N**on-repudiation (부인 불가) | 개인이 자신의 행위를 부인할 수 없게 된다 | 내부 고발 시스템이 제보자를 증명 가능하게 기록 |
 | **D**etecting (탐지) | 어떤 데이터가 존재한다는 사실만으로 정보가 드러난다 | 특정 질환 상담 서비스에 계정이 있다는 사실 자체 |
 | **D**ata Disclosure (데이터 노출) | 필요 이상의 개인정보를 수집·저장·공유한다 | 배송에 필요 없는 생년월일 수집 |
 | **U**nawareness & Unintervenability (인지·개입 불가) | 개인이 처리 사실을 모르거나 통제할 수 없다 | 동의 철회·삭제 요청 기능 없음 |
-| **N**on-compliance (규정 미준수) | 개인정보 보호 법규·정책을 지키지 않는다 | 보존 기간 초과 보관 |
+| **N**on-compliance (규정 미준수) | 개인정보 보호 법규·정책을 지키지 않는다 | 보존 기간(Retention Period) 초과 보관 |
 
 - 위 표는 현재 LINDDUN 공식 명칭이다. 초기 연구는 Linkability·Identifiability·Non-repudiation·Detectability·Disclosure of Information·Unawareness·Non-compliance처럼 명사형 이름을 썼다. 초기 문헌을 인용할 때는 그 문헌의 표기를 따른다.
 - **Non-repudiation이 STRIDE와 반대 방향**이라는 점에 주의한다. STRIDE에서 부인방지는 지켜야 할 속성이지만, LINDDUN에서는 개인의 행위가 그 개인에게 **과도하거나 부적절하게 귀속**되는 것이 프라이버시 위협이다(예: 민감한 서비스 이용 사실을 부인할 수 없게 기록). 모든 책임 추적 기능이 곧 프라이버시 위협이라는 뜻은 아니다. 같은 시스템에서 두 요구가 부딪히면 어느 쪽이 우선인지 명시적으로 결정한다.
@@ -91,7 +91,7 @@ STRIDE처럼 DFD 위에서 요소별로 위협 유형을 대입한다.
 
 ### 3.3 OCTAVE 계열
 
-OCTAVE(Operationally Critical Threat, Asset, and Vulnerability Evaluation)는 Carnegie Mellon University SEI(Software Engineering Institute)가 만든 **조직 중심의 정보보안 위험 평가** 프레임워크다.
+OCTAVE(Operationally Critical Threat, Asset, and Vulnerability Evaluation)는 Carnegie Mellon University SEI(Software Engineering Institute)가 만든 **조직 중심의 정보보안 위험 평가(Risk Assessment)** 프레임워크다.
 개별 시스템의 설계보다 "조직이 어떤 정보 자산에 기대고 있고, 그것이 어떻게 위협받는가"를 본다.
 
 | 변형 | 특징 |
@@ -123,7 +123,7 @@ flowchart LR
 
 - 핵심 아이디어는 **어느 한 단계만 끊어도 공격이 실패한다**는 것이다. 방어자는 단계마다 탐지·차단 통제를 배치한다.
 - 위협 모델링에서는 "우리 시스템에서 각 단계가 어디서 일어나고, 어디서 끊을 수 있는가"를 묻는 데 쓴다.
-- 한계: 외부 공격자의 침투 과정을 이해하는 데 유용하지만, 내부자 위협, 클라우드 관리 평면 악용, 여러 조직에 걸친 공급망 침해, 침투 후 반복되는 권한 상승·내부 확산처럼 반복·분기·동시 진행이 많은 공격을 **하나의 선형 흐름**으로 표현하는 데 한계가 있다. 이런 공격도 단계에 대응시켜 볼 수는 있지만, 세부 분석은 ATT&CK 같은 행동 중심 프레임워크로 보완한다.
+- 한계: 외부 공격자의 침투 과정을 이해하는 데 유용하지만, 내부자 위협, 클라우드 관리 평면 악용, 여러 조직에 걸친 공급망(Supply Chain) 침해, 침투 후 반복되는 권한 상승(Privilege Escalation)·내부 확산처럼 반복·분기·동시 진행이 많은 공격을 **하나의 선형 흐름**으로 표현하는 데 한계가 있다. 이런 공격도 단계에 대응시켜 볼 수는 있지만, 세부 분석은 ATT&CK 같은 행동 중심 프레임워크로 보완한다.
 
 ### 3.5 MITRE ATT&CK
 
@@ -139,7 +139,7 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)은 **실제 
 - 절차는 전술·기법처럼 별도의 분류 계층이라기보다, 기법·하위 기법의 실제 사용 사례다.
 - 하나의 기법이 여러 전술에 걸칠 수 있다. 예: T1078 Valid Accounts는 초기 접근·지속성·권한 상승·방어 회피에 모두 쓰인다.
 - Enterprise(Windows·Linux·macOS·클라우드·컨테이너 등), Mobile, ICS(Industrial Control System) 영역별 매트릭스가 있다.
-- 기법마다 **탐지 방법과 완화 방법**이 연결되어 있어, 위협 모델의 위협을 운영 단계의 탐지 규칙으로 이어 준다.
+- 기법마다 **탐지 방법과 완화 방법**이 연결되어 있어, 위협 모델의 위협을 운영 단계의 탐지 규칙(Detection Rule)으로 이어 준다.
 - 위협 모델링에서의 쓰임:
   - STRIDE·Attack Tree로 찾은 위협이 실제로 쓰이는 기법인지 확인
   - "침투 이후"(권한 상승, 내부 확산, 지속성, 유출)처럼 설계 분석에서 빠지기 쉬운 단계 점검
@@ -198,7 +198,7 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 | 방법론 하나를 모든 상황에 강제 | 작은 변경엔 과하고, 핵심 시스템엔 부족 | 상황별 주 방법론 + 보조 관점 |
 | PASTA를 작은 기능마다 적용 | 일정 부담으로 위협 모델링 자체가 생략됨 | 기능 단위는 STRIDE, 핵심 시스템만 PASTA |
 | 개인정보 시스템에 STRIDE만 적용 | 연결·식별·과도한 수집 위협 누락 | LINDDUN 병행 |
-| STRIDE 부인방지와 LINDDUN 부인 불가의 충돌을 방치 | 감사 요구와 개인정보 보호가 서로 모순된 설계 | 우선순위와 범위(가명 처리 등)를 명시적으로 결정 |
+| STRIDE 부인방지와 LINDDUN 부인 불가의 충돌을 방치 | 감사 요구와 개인정보 보호가 서로 모순된 설계 | 우선순위와 범위(가명 처리(Pseudonymization) 등)를 명시적으로 결정 |
 | ATT&CK 매트릭스를 위협 모델로 착각 | 설계 고유 결함을 찾지 않음 | 설계 분석은 STRIDE·Attack Tree, ATT&CK은 보강·탐지 연결 |
 | Kill Chain만으로 클라우드·내부자 위협 분석 | 관리 평면 악용·내부자 경로 누락 | ATT&CK Cloud 기법, 내부자 공격자 가정 추가 |
 | 지식 베이스 항목을 근거 없이 나열 | 시스템과 무관한 위협 목록 | DFD 요소·경로에 연결된 항목만 채택 |
@@ -215,11 +215,11 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 |:---:|-------------|
 | 1 | 사업 목표, 규제 요건, 위험 허용 수준, 영향 기준 |
 | 2 | 기술 구성요소·인프라·외부 의존성 목록 |
-| 3 | DFD, 신뢰 경계, 사용 사례와 오용 사례, 자산 목록 |
+| 3 | DFD, 신뢰 경계, 사용 사례와 오용 사례, 자산 목록(Asset Inventory) |
 | 4 | 대상에 맞는 위협 시나리오, 위협 정보 근거 |
 | 5 | 위협과 연결된 약점·취약점 목록(CWE·CVE(Common Vulnerabilities and Exposures)·진단 결과) |
 | 6 | 공격 트리, 공격 시나리오, 시뮬레이션·테스트 결과 |
-| 7 | 위험 등급, 사업 영향, 대응 계획과 잔여 위험 |
+| 7 | 위험 등급, 사업 영향, 대응 계획과 잔여 위험(Residual Risk) |
 
 - 5단계는 취약점 진단, 6단계는 모의해킹 결과를 입력으로 받을 수 있다. 운영 중인 시스템에 PASTA를 적용할 때 이 연결이 특히 쓸모 있다.
 
@@ -233,7 +233,7 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 | 프로세스 | 권한 밖의 일을 할 수 있는가? | 여러 출처 데이터를 결합해 개인을 식별하는가? |
 
 - 한 번의 워크숍에서 두 질문 목록을 함께 돌리면 DFD를 두 번 그릴 필요가 없다.
-- 가명화·최소 수집 같은 프라이버시 통제는 [Cryptography](../cryptography/README.md)의 기법과 데이터 거버넌스로 이어진다.
+- 가명 처리(Pseudonymization)·최소 수집 같은 프라이버시 통제는 [Cryptography](../cryptography/README.md)의 기법과 데이터 거버넌스로 이어진다.
 
 ### 5.3 ATT&CK을 위협 모델에 연결하는 방법
 

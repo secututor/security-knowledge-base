@@ -7,7 +7,7 @@
 PKI(Public Key Infrastructure, 공개키 기반구조)는 **"이 공개키가 정말 그 주체의 것인가"를 보증하는 체계**다.
 그 보증을 담은 전자 문서가 인증서(Certificate)이고, 인증서를 발급하고 서명하는 기관이 CA(Certificate Authority)다.
 
-**왜 필요한가.** 공개키 암호와 디지털 서명은 "이 공개키의 짝인 개인키로 서명했다"는 것까지만 증명한다(→ [Digital Signature 3.4 서명의 신뢰는 공개키의 신뢰에서 나온다](../cryptography/digital-signature.md#34-서명의-신뢰는-공개키의-신뢰에서-나온다)).
+**왜 필요한가.** 공개키 암호(Public-Key Cryptography)와 디지털 서명은 "이 공개키의 짝인 개인키로 서명했다"는 것까지만 증명한다(→ [Digital Signature 3.4 서명의 신뢰는 공개키의 신뢰에서 나온다](../cryptography/digital-signature.md#34-서명의-신뢰는-공개키의-신뢰에서-나온다)).
 공격자가 자기 공개키를 "은행 서버의 공개키"라고 속여 건네면, 서명 검증도 TLS(Transport Layer Security) 연결도 모두 성공한다.
 PKI는 **신뢰할 수 있는 제3자(CA)가 "이 공개키는 이 이름의 주인 것"이라고 서명해 주는 방식**으로 이 문제를 푼다.
 
@@ -104,7 +104,7 @@ flowchart LR
 |------|----|-------------|
 | Subject Alternative Name (SAN) | 인증서가 유효한 도메인·IP·이메일 목록 | 이름 확인의 기준. 와일드카드 범위 |
 | Basic Constraints | 이 인증서가 CA인지, 아래로 몇 단계까지 발급할 수 있는지 | 말단 인증서가 CA로 표시되면 안 됨 |
-| Key Usage / Extended Key Usage | 키를 쓸 수 있는 용도 (서명, 키 교환, 서버 인증, 클라이언트 인증, 코드 서명 등) | 용도 외 사용 차단 |
+| Key Usage / Extended Key Usage | 키를 쓸 수 있는 용도 (서명, 키 교환(Key Exchange), 서버 인증, 클라이언트 인증, 코드 서명 등) | 용도 외 사용 차단 |
 | CRL Distribution Points | CRL을 받을 위치 | 폐기 확인 가능 여부 |
 | Authority Information Access | OCSP 응답 서버, 상위 CA 인증서 위치 | 폐기 확인, 체인 구축 |
 | Subject / Authority Key Identifier | 주체·발급자 키의 식별자 | 같은 이름의 CA가 여러 개일 때 체인 구축 |
@@ -141,7 +141,7 @@ CA는 신청자가 그 이름의 정당한 주인인지(웹 인증서라면 도�
 | 언제 | 정해진 유효 기간이 끝났을 때 | 유효 기간 중이라도 더 이상 믿으면 안 될 때 |
 | 이유 | 계획된 수명 종료 | 개인키 유출, 잘못된 발급, 주체 정보 변경, 사용 중지 |
 | 확인 방법 | 인증서 안의 notAfter만 보면 됨 | CA에 물어봐야 함 (CRL·OCSP) |
-| 실패하면 | 서비스 중단 (가용성 문제) | 유출된 키로 위장 가능 (보안 문제) |
+| 실패하면 | 서비스 중단 (가용성(Availability) 문제) | 유출된 키로 위장 가능 (보안 문제) |
 
 **폐기 확인 방식**
 
@@ -181,15 +181,15 @@ CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 
 | Web | HTTPS 서버 인증서 → [TLS Overview](../cryptography/tls-overview.md) |
 | 서비스 간 통신 | mTLS 클라이언트·서버 인증서, 서비스 메시의 자동 발급 인증서 → [TLS Overview 3.4 mTLS](../cryptography/tls-overview.md#34-mtls--클라이언트도-인증서로-인증) |
 | 5G | 5G 코어의 NF는 인증서로 서로를 인증한다. *3GPP TS 33.501*은 SBA(Service Based Architecture) 인증서로 *3GPP TS 33.310*의 프로파일을 참조하며, *TS 33.310*은 X.509 v3 사용, SHA-256 지원(SHA-384 권고), MD5(Message Digest 5)·SHA-1 비지원, RSA(Rivest-Shamir-Adleman)·ECDSA(Elliptic Curve Digital Signature Algorithm) 지원(신규 인증서는 ECDSA 권고) 같은 공통 규칙을 정한다 → [TLS Overview 5.4 5G SBA의 TLS 요구사항](../cryptography/tls-overview.md#54-5g-sba의-tls-요구사항) |
-| 소프트웨어 공급망 | 코드 서명 인증서, 서명 시점을 증명하는 타임스탬프 → [Digital Signature 3.5 시간과 키 폐기](../cryptography/digital-signature.md#35-시간과-키-폐기) |
-| 기기·IoT(Internet of Things) | 제조 시 기기 인증서를 넣어 기기 신원으로 사용 |
-| Cloud | 관리형 인증서 서비스, 사설 CA 서비스, 로드 밸런서의 인증서 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| 소프트웨어 공급망(Software Supply Chain) | 코드 서명 인증서, 서명 시점을 증명하는 타임스탬프 → [Digital Signature 3.5 시간과 키 폐기](../cryptography/digital-signature.md#35-시간과-키-폐기) |
+| 기기·IoT(Internet of Things) | 제조 시 기기 인증서를 넣어 기기 신원(Identity)으로 사용 |
+| Cloud | 관리형 인증서 서비스, 사설 CA 서비스, 부하 분산기(Load Balancer)의 인증서 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
 
 ## 4. 보안 관점 (Security Relevance)
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증서 검증 비활성화·자체 서명 인증서 무조건 신뢰 | 중간자 공격 | 검증 강제, 테스트는 사설 CA 루트를 명시적으로 신뢰 |
+| 인증서 검증 비활성화·자체 서명 인증서 무조건 신뢰 | 중간자 공격(MITM(Man-in-the-Middle)) | 검증 강제, 테스트는 사설 CA 루트를 명시적으로 신뢰 |
 | 서명만 검증하고 체인·이름·용도는 미확인 | 아무 CA나 만든 인증서로 위장 | 검증된 라이브러리의 전체 검증 사용 |
 | 중간 인증서 누락 | 일부 클라이언트 연결 실패 | 전체 체인 구성, 외부 도구로 확인 |
 | 인증서 만료 방치 | 서비스 중단 | ACME 등 자동 갱신, 만료 모니터링 |

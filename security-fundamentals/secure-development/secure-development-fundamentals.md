@@ -11,7 +11,7 @@ SSDLC(Secure Software Development Life Cycle)는 **소프트웨어를 만드는 
 완공 뒤 점검에서 구조 결함이 나오면 벽을 허물어야 하지만, 도면 단계에서 찾으면 선 몇 개를 고치면 된다.
 
 *NIST SP 800-218* SSDF(Secure Software Development Framework)는 이런 활동의 목표를 세 가지로 정리한다.
-- 출시되는 소프트웨어의 취약점 수를 줄인다.
+- 출시되는 소프트웨어의 취약점(Vulnerability) 수를 줄인다.
 - 발견되지 않았거나 해결되지 않은 취약점이 악용될 때의 영향을 줄인다.
 - 취약점의 근본 원인을 해결해 같은 유형이 다시 생기지 않게 한다.
 
@@ -38,8 +38,8 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 
 | 구분 | 의미 | 예 | 주로 찾는 방법 |
 |------|------|----|----------------|
-| 설계 결함(Flaw) | 구조나 요구사항 자체가 잘못됨 | 인가 검사를 클라이언트에만 둠, 관리 기능을 일반 API(Application Programming Interface)와 같은 경로에 노출, 비밀번호 재설정 절차가 본인 확인을 생략 | 위협 모델링, 설계 리뷰, 수동 침투 테스트 |
-| 구현 결함(Bug) | 설계는 맞으나 코드가 잘못됨 | 문자열을 이어 붙여 만든 SQL(Structured Query Language) 질의, 경계 검사 누락, 출력 인코딩 누락 | 코드 리뷰, SAST(Static Application Security Testing), Fuzzing, DAST(Dynamic Application Security Testing) |
+| 설계 결함(Flaw) | 구조나 요구사항 자체가 잘못됨 | 인가(Authorization) 검사를 클라이언트에만 둠, 관리 기능을 일반 API(Application Programming Interface)와 같은 경로에 노출, 비밀번호 재설정 절차가 본인 확인을 생략 | 위협 모델링(Threat Modeling), 설계 리뷰, 수동 침투 테스트 |
+| 구현 결함(Bug) | 설계는 맞으나 코드가 잘못됨 | 문자열을 이어 붙여 만든 SQL(Structured Query Language) 질의, 경계 검사 누락, 출력 인코딩(Output Encoding) 누락 | 코드 리뷰, SAST(Static Application Security Testing), Fuzzing, DAST(Dynamic Application Security Testing) |
 
 - 자동화 분석 도구는 코드 수준의 구현 결함 탐지에 상대적으로 강하다. 시스템 구조·신뢰 관계·업무 권한 모델과 관련된 설계 결함은 위협 모델링과 아키텍처 리뷰 같은 사람의 맥락 분석이 중요하다. 도구가 설계 관련 문제를 전혀 찾지 못하는 것은 아니지만, 도구만으로는 부족하다. 그래서 SSDLC는 도구와 함께 설계 단계의 활동을 둔다.
 - *NIST SP 800-218*도 취약점의 원인으로 코드 오류만이 아니라 잘못된 신뢰 가정, 보안 설정, 갱신되지 않은 위험 분석 등을 함께 본다.
@@ -62,12 +62,12 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 
 | 단계 | 보안 활동 | 산출물 | 주 담당 |
 |------|-----------|--------|---------|
-| 요구사항 | 데이터 분류, 규제·계약 요구 확인, 보안 요구사항과 오용 사례 작성, 검증 수준 선택 | 보안 요구사항 목록 | 제품 책임자, 보안 담당 |
-| 설계 | 위협 모델링, 신뢰 경계 확인, 보안 설계 리뷰, 사용할 보안 구성요소(인증·암호 라이브러리) 결정 | 위협 모델, 설계 리뷰 기록 | 설계자, 보안 담당 |
-| 구현 | Secure Coding 기준 적용, 동료 코드 리뷰, IDE(Integrated Development Environment)·커밋 단계 검사, 비밀 정보 하드코딩 방지 | 리뷰 기록, 정적 분석 결과 | 개발자 |
+| 요구사항 | 데이터 분류(Data Classification), 규제·계약 요구 확인, 보안 요구사항(Security Requirements)과 오용 사례 작성, 검증 수준 선택 | 보안 요구사항 목록 | 제품 책임자, 보안 담당 |
+| 설계 | 위협 모델링, 신뢰 경계(Trust Boundary) 확인, 보안 설계 리뷰, 사용할 보안 구성요소(인증·암호 라이브러리) 결정 | 위협 모델, 설계 리뷰 기록 | 설계자, 보안 담당 |
+| 구현 | Secure Coding 기준 적용, 동료 코드 리뷰, IDE(Integrated Development Environment)·커밋 단계 검사, 비밀 정보 하드코딩 방지 | 리뷰 기록, 정적 분석(Static Analysis) 결과 | 개발자 |
 | 빌드·통합 | 의존성 분석(SCA(Software Composition Analysis)), SBOM(Software Bill of Materials) 생성, 빌드 환경 보호, 산출물 서명 | SBOM, 빌드 기록, 서명 | 플랫폼·DevOps |
-| 검증 | 동적 분석, Fuzzing, 보안 요구사항 기반 테스트, 침투 테스트 | 테스트 결과, 발견사항 목록 | QA(Quality Assurance), 보안 담당 |
-| 릴리스 | 남은 발견사항 판단, 잔여 위험 승인, 출고 설정 점검(디버그 기능·기본 계정 제거) | 릴리스 승인 기록 | 제품 책임자 |
+| 검증 | 동적 분석(Dynamic Analysis), Fuzzing, 보안 요구사항 기반 테스트, 침투 테스트 | 테스트 결과, 발견사항 목록 | QA(Quality Assurance), 보안 담당 |
+| 릴리스 | 남은 발견사항 판단, 잔여 위험(Residual Risk) 승인, 출고 설정 점검(디버그 기능·기본 계정 제거) | 릴리스 승인 기록 | 제품 책임자 |
 | 운영·대응 | 취약점 접수, 분석·수정·공지, 근본 원인 분석, 결과를 요구사항·기준에 반영 | 보안 권고, 원인 분석 기록 | 제품 보안 조직, 개발자 |
 
 - 모든 활동을 모든 변경에 똑같이 적용하지 않는다. 새 기능·인증 흐름 변경·외부 노출 API처럼 위험이 큰 변경에 무거운 활동(위협 모델링·침투 테스트)을 집중하고, 일상 변경은 자동 검사와 코드 리뷰로 다룬다.
@@ -93,7 +93,7 @@ Shift Left는 보안 활동과 검증을 개발 주기의 앞쪽으로 당기려
 
 | 함정 | 결과 |
 |------|------|
-| 도구를 많이 붙이고 결과를 개발자에게 그대로 넘김 | 오탐에 지쳐 경고를 무시하게 됨 |
+| 도구를 많이 붙이고 결과를 개발자에게 그대로 넘김 | 오탐(False Positive)에 지쳐 경고를 무시하게 됨 |
 | 결과를 고치는 방법을 알려 주지 않음 | 같은 결함 반복, 보안팀 의존 |
 | 앞쪽 활동만 두고 운영 피드백이 없음 | 운영 설정·새 취약점·실제 공격을 놓침 |
 | 모든 발견사항으로 빌드를 막음 | 개발 지연, 게이트 우회와 예외 남발 |
@@ -138,12 +138,12 @@ flowchart LR
 | 보안 챔피언(Security Champion) | 개발 팀 안에서 보안 질문의 첫 창구, 위협 모델링·리뷰 참여 | 시간 배정 없이 이름만 지정 |
 | 애플리케이션 보안 담당(AppSec(Application Security)) | 기준·도구 선정, 결과 분류 지원, 고위험 변경 검토, 예외 판단 지원 | 모든 검토를 혼자 맡아 병목 |
 | 플랫폼·DevOps | 파이프라인·빌드 환경 보호, 안전한 템플릿·공통 구성요소 제공 | 파이프라인 권한 과다 |
-| 제품 책임자 | 보안 활동 일정 확보, 위험 소유자로 지정된 경우 잔여 위험 승인 | 일정 압박으로 보안 항목을 계속 미룸 |
+| 제품 책임자 | 보안 활동 일정 확보, 위험 소유자(Risk Owner)로 지정된 경우 잔여 위험 승인 | 일정 압박으로 보안 항목을 계속 미룸 |
 | 제품 보안 조직(PSIRT(Product Security Incident Response Team)) | 출시 후 취약점 접수·처리·공지 | 접수 창구 부재, 개발과 연결 안 됨 |
 
 - 보안 챔피언은 공식 자격이나 직책이 아니라 업계에서 널리 쓰는 조직 운영 실천이다. 보안 담당이 모든 팀을 직접 지원할 수 없을 때 개발 팀과 보안 팀을 잇고 지식을 팀 안으로 옮긴다.
-- 잔여 위험의 **수용·승인 권한**은 보안 담당에게 자동으로 있는 것이 아니라, 조직의 위험 관리 정책이 지정한 위험 소유자 또는 승인 권한자에게 둔다. 제품·사업·시스템 책임자 중 누가 맡을지는 조직마다 다르다. 보안 담당은 위험 분석과 통제 대책을 제시하고, 승인 권한자가 조직의 위험 허용 수준을 고려해 수용 여부를 결정한다.
-- *ISO/IEC 27005*는 위험 소유자를 위험을 관리할 책임과 권한을 가진 사람 또는 조직으로 본다. 미국 연방기관이 쓰는 NIST RMF(Risk Management Framework, *NIST SP 800-37 Rev. 2*)에서는 시스템의 위험 수용을 AO(Authorizing Official)가 결정하며, 이 명시적 위험 수용은 다른 사람에게 위임할 수 없다.
+- 잔여 위험의 **수용·승인 권한**은 보안 담당에게 자동으로 있는 것이 아니라, 조직의 위험 관리(Risk Management) 정책이 지정한 위험 소유자 또는 승인 권한자에게 둔다. 제품·사업·시스템 책임자 중 누가 맡을지는 조직마다 다르다. 보안 담당은 위험 분석과 통제 대책을 제시하고, 승인 권한자가 조직의 위험 허용 수준(Risk Tolerance)을 고려해 수용 여부를 결정한다.
+- *ISO/IEC 27005*는 위험 소유자를 위험을 관리할 책임과 권한을 가진 사람 또는 조직으로 본다. 미국 연방기관이 쓰는 NIST RMF(Risk Management Framework, *NIST SP 800-37 Rev. 2*)에서는 시스템의 위험 수용(Risk Acceptance)을 AO(Authorizing Official)가 결정하며, 이 명시적 위험 수용은 다른 사람에게 위임할 수 없다.
 - 위험 처리와 승인은 [Risk Treatment](../threat-modeling/risk-treatment.md)에 있다.
 
 ### 3.5 보안 게이트와 예외
@@ -164,7 +164,7 @@ flowchart TD
 텍스트 설명: 발견사항이 차단 기준에 해당하지 않으면 백로그에 올려 정해진 기한 안에 고친다.
 차단 기준에 해당하면 수정 후 다시 검사한다. 기한 안에 고칠 수 없으면 보완 통제·만료 기한·책임자를 적은 예외를 요청하고, 위험 소유자 등 지정된 승인 권한자가 승인한다.
 
-- **차단 기준**은 심각도 점수 하나보다 악용 가능성·노출 여부·데이터 민감도를 함께 본다. 점수와 우선순위의 결합은 [Risk Scoring](../threat-modeling/risk-scoring.md)에 있다.
+- **차단 기준**은 심각도 점수 하나보다 악용 가능성(Exploitability)·노출 여부·데이터 민감도를 함께 본다. 점수와 우선순위의 결합은 [Risk Scoring](../threat-modeling/risk-scoring.md)에 있다.
 - 예외에는 **만료 기한**을 둔다. 기한 없는 예외는 사실상 영구 허용이다.
 - 처음부터 모든 기준으로 막지 않는다. 새 도구는 경고만 내는 단계로 시작해 오탐을 줄인 뒤 차단 기준을 적용한다.
 
@@ -173,8 +173,8 @@ flowchart TD
 | 영역 | SSDLC 적용 |
 |------|-----------|
 | Web·API | 인증·인가·입력 처리를 공통 구성요소로 제공, API 명세 기반 테스트, 외부 노출 엔드포인트 변경 시 리뷰 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | IaC(Infrastructure as Code) 검사, 컨테이너 이미지 검사, 배포 파이프라인의 최소 권한 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | GSMA NESAS(Network Equipment Security Assurance Scheme)는 이동통신 장비 제조사의 개발·제품 생명주기 절차 감사와 장비 제품의 보안 평가를 결합한 보증 체계다. 제품 평가는 해당 제품 유형의 3GPP SCAS(Security Assurance Specification)가 정한 보안 요구사항과 평가 기준을 쓴다 → [5G Security](../../5g-security/README.md) |
+| Cloud | IaC(Infrastructure as Code) 검사, 컨테이너 이미지 검사, 배포 파이프라인의 최소 권한(Least Privilege) → [Cloud Security](../../cloud-security/README.md) |
+| 5G | GSMA NESAS(Network Equipment Security Assurance Scheme)는 이동통신 장비 제조사의 개발·제품 수명주기 절차 감사와 장비 제품의 보안 평가를 결합한 보증 체계다. 제품 평가는 해당 제품 유형의 3GPP SCAS(Security Assurance Specification)가 정한 보안 요구사항과 평가 기준을 쓴다 → [5G Security](../../5g-security/README.md) |
 | AI | AI 코딩 도구가 만든 코드도 같은 리뷰·검사 대상, 모델·데이터·프롬프트를 개발 산출물로 관리 → [Secure Development in Practice](secure-development-in-practice.md) |
 
 ## 4. 보안 관점 (Security Relevance)

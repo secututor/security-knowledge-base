@@ -29,7 +29,7 @@ SSO(Single Sign-On)는 **한 번 로그인하면 여러 서비스를 다시 로�
 | 퇴사자 계정을 서비스마다 지워야 한다 | IdP 계정을 막으면 새 로그인이 모두 막힌다 |
 | 외부 협력사 직원에게 계정을 새로 만들어 준다 | 협력사 IdP를 신뢰해 그 직원 계정으로 접속시킨다 |
 
-- 대신 **IdP가 단일 실패 지점**이 된다. IdP가 뚫리거나 서명 키가 유출되면 연결된 모든 서비스가 함께 뚫린다(4장의 Golden SAML).
+- 대신 **IdP가 단일 실패 지점(SPOF(Single Point of Failure))**이 된다. IdP가 뚫리거나 서명 키가 유출되면 연결된 모든 서비스가 함께 뚫린다(4장의 Golden SAML).
 - IdP 계정을 막아도 **이미 만들어진 서비스 세션**은 남아 있을 수 있다. 서비스 세션 수명과 로그아웃 처리를 함께 설계해야 한다(3.5).
 
 ### 2.2 신뢰는 어떻게 맺어지나 — 메타데이터
@@ -88,7 +88,7 @@ sequenceDiagram
 | 요소 | 뜻 | SP가 확인할 것 |
 |------|----|----------------|
 | `Issuer` | 발급한 IdP의 Entity ID | 신뢰하는 IdP인지 |
-| `Signature` | XML(Extensible Markup Language) 전자서명 | 메타데이터의 IdP 인증서로 검증, **검증한 바로 그 요소의 값**을 사용하는지 |
+| `Signature` | XML(Extensible Markup Language) 디지털 서명(Digital Signature) | 메타데이터의 IdP 인증서로 검증, **검증한 바로 그 요소의 값**을 사용하는지 |
 | `Subject` / `NameID` | 사용자 식별자 | 영구 식별자인지, 형식이 기대와 같은지 |
 | `SubjectConfirmation` | 이 Assertion을 제시할 수 있는 조건 (수신 주소 `Recipient`, 만료 `NotOnOrAfter`, 요청 ID `InResponseTo`) | 자신의 ACS 주소, 만료, 자신이 보낸 요청 ID와 일치하는지 |
 | `Conditions` | 유효 기간(`NotBefore`·`NotOnOrAfter`), 대상(`AudienceRestriction`) | 자신의 Entity ID가 대상에 포함되는지 |
@@ -117,11 +117,11 @@ sequenceDiagram
 | 구분 | SAML 2.0 | OIDC |
 |------|----------|------|
 | 메시지 형식 | XML | JSON(JavaScript Object Notation), JWT(JSON Web Token) |
-| 서명 | XML 전자서명 (XML Signature) | JWS(JSON Web Signature) |
+| 서명 | XML 디지털 서명 (XML Signature) | JWS(JSON Web Signature) |
 | 주 사용처 | 기업 SSO, 대학 연합, 오래된 업무 시스템 | 소비자 로그인, 모바일 앱, 최신 SaaS(Software as a Service) |
 | 모바일·SPA(Single Page Application) | 브라우저 POST 전제라 불편 | 잘 맞는다 |
 | API 권한 위임 | 없음 (인증·속성 전달만) | OAuth 2.0과 함께 Access Token 사용 |
-| 구현 난이도 | XML 서명 처리가 복잡하고 취약점이 잦다 | 상대적으로 단순하지만 검증 누락은 여전히 흔하다 |
+| 구현 난이도 | XML 서명 처리가 복잡하고 취약점(Vulnerability)이 잦다 | 상대적으로 단순하지만 검증 누락은 여전히 흔하다 |
 
 - 새로 만드는 서비스는 OIDC를 우선 고려하는 경우가 많다. 다만 기업 고객이 SAML을 요구하는 경우가 많아, B2B(Business to Business) 서비스는 둘 다 지원하는 경우가 흔하다.
 - 두 방식 모두 **IdP의 서명 키를 믿는 구조**라는 점은 같다. 보안 원칙도 대부분 겹친다.
@@ -172,13 +172,13 @@ SSO 환경에는 세션이 여러 겹 있다.
 | `Destination`·`Audience`·`Recipient`·`InResponseTo`·유효기간 미검증 | 다른 SP용 Assertion 재사용, 재전송 | 조건 전부 검증, 사용한 Assertion ID를 제시 기한까지 저장해 재사용 차단 |
 | IdP 시작 흐름 무조건 허용 | 로그인 CSRF, 가로챈 Response 재전송 | SP 시작 우선, 짧은 유효기간과 재전송 방지 |
 | `RelayState`를 검증 없이 리다이렉트 | 열린 리다이렉터로 피싱 | 허용 목록 내부 주소로만 이동 |
-| 이메일 속성으로 기존 계정 자동 연결 | 다른 IdP·조작된 속성으로 계정 탈취 | Entity ID + 영구 식별자로 연결, IdP별 허용 도메인 제한 |
+| 이메일 속성으로 기존 계정 자동 연결 | 다른 IdP·조작된 속성으로 계정 탈취(Account Takeover) | Entity ID + 영구 식별자로 연결, IdP별 허용 도메인 제한 |
 | IdP 서명 키·연합 신뢰 설정 보호 미흡 | **Golden SAML**: 서명 키를 훔치거나 연합 신뢰에 공격자 인증서를 추가해, 임의 사용자·권한의 Assertion을 직접 만들어 모든 SP에 접속 (MFA도 우회) | 서명 키를 HSM(Hardware Security Module)에 보관, IdP 서버 관리자 권한 최소화, 연합 신뢰 설정 변경 감시, 서명 인증서 교체·폐기 절차, IdP 발급 기록과 SP 로그인 대조, 비정상 MFA Claim 탐지 |
 | 메타데이터를 검증 없이 원격에서 자동 갱신 | 위조 메타데이터로 공격자 인증서 신뢰 | 서명된 메타데이터, 신뢰 경로 고정, 변경 알림 |
 | 인증서 만료 대응 부재 | 서명 인증서 만료 시 SSO 전체 중단 | 만료 모니터링, 새 인증서 병행 게시 후 교체 |
 | IdP 차단 후 SP 세션 방치 | 퇴사자가 기존 세션으로 계속 접근 | 짧은 SP 세션, SCIM 비활성화, 세션 강제 종료 |
 
-> 해설: Golden SAML은 2017년 CyberArk Labs가 공개한 공격 기법이다. 사용자 비밀번호나 MFA를 건드리지 않고, IdP의 서명 키를 손에 넣어 "IdP가 인증했다"는 증명을 직접 만든다. 2020년 SolarWinds 공급망 침해 사건에서는 공격자가 AD FS(Active Directory Federation Services) 서명 인증서를 탈취하거나 연합 신뢰 설정을 조작해 유효한 SAML 토큰을 만들고 클라우드 자원에 접근한 것으로 Microsoft와 CISA(Cybersecurity and Infrastructure Security Agency)가 보고했다.
+> 해설: Golden SAML은 2017년 CyberArk Labs가 공개한 공격 기법이다. 사용자 비밀번호나 MFA를 건드리지 않고, IdP의 서명 키를 손에 넣어 "IdP가 인증했다"는 증명을 직접 만든다. 2020년 SolarWinds 공급망(Supply Chain) 침해 사건에서는 공격자가 AD FS(Active Directory Federation Services) 서명 인증서를 탈취하거나 연합 신뢰 설정을 조작해 유효한 SAML 토큰을 만들고 클라우드 자원에 접근한 것으로 Microsoft와 CISA(Cybersecurity and Infrastructure Security Agency)가 보고했다.
 > 핵심은 **서명 검증이 성공해도 IdP가 안전하다는 뜻은 아니라는 것**이다. 연합 구조에서 IdP 서명 키는 모든 서비스의 마스터 키와 같다.
 
 점검 시 확인할 것: Assertion·Response 서명 요구와 검증 인증서 출처, 사용 중인 SAML 라이브러리와 버전(XSW·주석 공격 패치 여부), XML 파서 설정, `Audience`·`Recipient`·`InResponseTo`·유효기간 검증, Assertion ID 재사용 차단, IdP 시작 흐름 허용 여부, `RelayState` 처리, 계정 연결 기준, IdP별 도메인 제한, IdP 서명 키 보관 방식, 메타데이터 갱신 경로, 인증서 만료 관리, 퇴사 시 SP 세션 처리.

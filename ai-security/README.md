@@ -18,7 +18,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | 00 | **[Fundamentals](fundamentals/README.md)** | AI/ML/LLM 구조, AI Lifecycle, Attack Surface, Threat Model, Security vs Safety |
 | 01 | **[LLM Security](llm-security/README.md)** | Prompt Injection · RAG · AI Agent · OWASP LLM Top 10 |
 | 02 | **[ML Security](ml-security/README.md)** | Adversarial ML · Poisoning · Model Theft · Evasion |
-| 03 | **[AI Infrastructure Security](ai-infrastructure-security/README.md)** | AI 플랫폼 · GPU · 모델 서빙 · API · 클라우드 · AI 공급망 |
+| 03 | **[AI Infrastructure Security](ai-infrastructure-security/README.md)** | AI 플랫폼 · GPU · 모델 서빙 · API · 클라우드 · AI 공급망(Supply Chain) |
 | 04 | **[AI Governance & Risk](ai-governance/README.md)** | *NIST AI RMF* · *ISO/IEC 42001* · EU AI Act · 위험평가 |
 | 05 | **[AI Security Assessment](ai-security-assessment/README.md)** | OWASP AISVS · Threat Modeling · Red Teaming · 체크리스트 · 보고서 양식 |
 | 06 | **[Telecom AI Security](telecom-ai-security/README.md)** | 5G/O-RAN AI 연계 (본문은 `5g-security` 교차 참조 인덱스) |
@@ -32,7 +32,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 
 | 프레임워크 | 역할 | 활용 |
 |-----------|------|------|
-| **OWASP** | AI 시스템의 취약점·보안 검증 기준 | LLM Top 10 · ML Top 10 · AISVS |
+| **OWASP** | AI 시스템의 취약점(Vulnerability)·보안 검증 기준 | LLM Top 10 · ML Top 10 · AISVS |
 | **MITRE ATLAS** | 실제 공격자의 전술·기법(TTP)·사례 | AI Attack Matrix · Case Studies |
 | **NIST** | AI 위험관리·신뢰성 체계 | *AI RMF* · Generative AI Profile |
 | **ISO/IEC** | 기업 AI 관리체계 구축·운영 | *42001* · *23894* · *22989* |
@@ -48,13 +48,13 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 
 | 프레임워크 | 기준 버전 | 상태 | 공식 출처 |
 |-----------|-----------|------|-----------|
-| OWASP LLM Top 10 | **2026** | released (2026-08-04) | https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ |
-| OWASP AISVS | **1.01** | latest-stable | https://github.com/OWASP/AISVS |
-| OWASP AISVS (차기) | 1.02 | development (기준에서 제외) | https://github.com/OWASP/AISVS |
-| OWASP ML Top 10 | — | — | https://owasp.org/www-project-machine-learning-security-top-10/ |
-| MITRE ATLAS | — | — | https://atlas.mitre.org/ |
-| *NIST AI RMF* | 1.0 | released | https://www.nist.gov/itl/ai-risk-management-framework |
-| *ISO/IEC 42001* | 2023 | released (유료 표준) | https://www.iso.org/standard/81230.html |
+| OWASP LLM Top 10 | **2026** | released (2026-08-04) | [https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) |
+| OWASP AISVS | **1.01** | latest-stable | [https://github.com/OWASP/AISVS](https://github.com/OWASP/AISVS) |
+| OWASP AISVS (차기) | 1.02 | development (기준에서 제외) | [https://github.com/OWASP/AISVS](https://github.com/OWASP/AISVS) |
+| OWASP ML Top 10 | — | — | [https://owasp.org/www-project-machine-learning-security-top-10/](https://owasp.org/www-project-machine-learning-security-top-10/) |
+| MITRE ATLAS | — | — | [https://atlas.mitre.org/](https://atlas.mitre.org/) |
+| *NIST AI RMF* | 1.0 | released | [https://www.nist.gov/itl/ai-risk-management-framework](https://www.nist.gov/itl/ai-risk-management-framework) |
+| *ISO/IEC 42001* | 2023 | released (유료 표준) | [https://www.iso.org/standard/81230.html](https://www.iso.org/standard/81230.html) |
 
 > 각 버전은 공식 링크에서 확인할 수 있다. 개발 중인 버전은 기준에서 제외한다.
 
@@ -68,7 +68,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 |------|------|
 | Concept | 원리·유형 |
 | Threat | 공격 시나리오 (Mermaid 등) |
-| Defense | 방어 아키텍처·보안 통제 |
+| Defense | 방어 아키텍처·보안 통제(Security Control) |
 | Assessment | 검증 테스트·점검 체크리스트 |
 | Reference | OWASP · MITRE ATLAS · AISVS · NIST · ISO 링크 |
 

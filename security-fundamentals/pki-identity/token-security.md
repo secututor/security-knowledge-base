@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-토큰(Token)은 **인증이나 인가의 결과를 담아 다른 곳에 제시하는 자격 증명**이다.
+토큰(Token)은 **인증이나 인가(Authorization)의 결과를 담아 다른 곳에 제시하는 자격 증명(Credential)**이다.
 [OAuth 2.0 · OpenID Connect](oauth2-oidc.md)에서 본 Access Token, Refresh Token, ID Token이 대표적이며, 5G 코어의 NF(Network Function) 간 호출이나 클라우드 API(Application Programming Interface) 호출에도 같은 구조가 쓰인다.
 
 토큰 보안은 세 가지 질문으로 정리된다.
@@ -27,7 +27,7 @@
 | 토큰 안에 든 것 | 사용자·권한·만료 등 정보 전체 | 의미 없는 무작위 문자열 |
 | 대표 예 | JWT | Opaque Token |
 | 검증 | 발급자의 공개키로 자원 서버가 직접 검증 | 인가 서버에 상태 조회 (Introspection) |
-| 네트워크 의존 | 낮음 | 높음 (인가 서버 가용성에 의존) |
+| 네트워크 의존 | 낮음 | 높음 (인가 서버 가용성(Availability)에 의존) |
 | 즉시 폐기 | **어렵다** | 쉽다 |
 | 확장성 | 분산 환경에 유리 | 중앙 관리에 유리 |
 | 주요 약점 | 폐기와 상태 동기화 | 조회 부하, 인가 서버 장애 영향 |
@@ -69,7 +69,7 @@ flowchart LR
 
 | 구분 | JWS | JWE |
 |------|-----|-----|
-| 목적 | 무결성·발급자 확인 | 기밀성 |
+| 목적 | 무결성(Integrity)·발급자 확인 | 기밀성(Confidentiality) |
 | 구성 | 3부분 (헤더.페이로드.서명) | 5부분 (헤더.암호화된 키.IV.암호문.인증 태그) |
 | 일반적인 사용 | 대부분의 Access Token, 모든 ID Token | 토큰에 민감한 속성을 담아야 할 때 |
 
@@ -82,11 +82,11 @@ JWS의 `alg`에는 두 종류가 섞여 있다. 이름은 비슷하지만 **누�
 
 | 종류 | 예 | 키 | 검증하는 쪽이 할 수 있는 것 |
 |------|----|----|------------------------------|
-| MAC (대칭 키) | HS256 (HMAC(Hash-based MAC) + SHA(Secure Hash Algorithm)-256) | 발급자와 검증자가 **같은 비밀 키**를 공유 | 검증할 수 있으면 **토큰도 만들 수 있다** |
-| 디지털 서명 (비대칭 키) | RS256, PS256, ES256, EdDSA | 발급자는 개인키, 검증자는 공개키 | 검증만 할 수 있고 토큰은 만들 수 없다 |
+| MAC (대칭키) | HS256 (HMAC(Hash-based MAC) + SHA(Secure Hash Algorithm)-256) | 발급자와 검증자가 **같은 비밀키**를 공유 | 검증할 수 있으면 **토큰도 만들 수 있다** |
+| 디지털 서명(Digital Signature) (비대칭 키) | RS256, PS256, ES256, EdDSA | 발급자는 개인키, 검증자는 공개키 | 검증만 할 수 있고 토큰은 만들 수 없다 |
 
 - HS256을 쓰면 그 키를 가진 모든 자원 서버가 사실상 발급자가 될 수 있다. 자원 서버 하나만 털려도 전체 토큰 체계가 위조된다.
-- 검증하는 서비스가 늘어날수록 비밀 키를 배포·교체해야 하는 곳도 늘어난다. 비대칭 서명은 공개키만 배포하면 된다.
+- 검증하는 서비스가 늘어날수록 비밀키를 배포·교체해야 하는 곳도 늘어난다. 비대칭 서명은 공개키만 배포하면 된다.
 - 여러 서비스가 검증하는 토큰에는 **비대칭 서명**(ES256, RS256 등)을 쓴다. HS256은 발급자와 검증자가 같은 시스템일 때 등 제한된 경우에만 쓴다.
 - MAC과 서명의 차이는 [Hashing & MAC 3.1 MAC과 디지털 서명의 차이](../cryptography/hashing-mac.md#31-mac과-디지털-서명의-차이) 참조.
 
@@ -224,7 +224,7 @@ API를 호출할 때마다 클라이언트는 요청 주소·메서드·토큰 �
 | 영역 | 사용 예 |
 |------|---------|
 | 5G | 아래 표 참조 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
-| Cloud | 클라우드 STS(Security Token Service)가 발급하는 짧은 수명의 임시 자격 증명, 워크로드 신원 토큰 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 클라우드 STS(Security Token Service)가 발급하는 짧은 수명의 임시 자격 증명, 워크로드 신원(Identity) 토큰 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
 | Web·API | JWT Access Token, API Gateway의 토큰 검증 → [API Security](../web-app-security/api-security.md) |
 | AI | AI 에이전트가 사용자 대신 도구·API를 호출할 때 범위와 대상이 제한된 짧은 수명 토큰 사용, 토큰을 프롬프트·로그에 남기지 않기 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
@@ -242,7 +242,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 추가 Scope | 허용된 자원과 작업 |
 
 - S-NSSAI(Single Network Slice Selection Assistance Information), NF Set ID 같은 슬라이스·NF 집합 정보가 더 들어갈 수 있다.
-- 토큰은 JWS의 **디지털 서명 또는 MAC**으로 보호된다. MAC 방식이면 NRF와 NF Service Producer가 비밀 키를 공유하므로, 검증하는 Producer도 같은 키로 토큰을 만들 수 있다(2.4의 HS256 문제와 같다).
+- 토큰은 JWS의 **디지털 서명 또는 MAC**으로 보호된다. MAC 방식이면 NRF와 NF Service Producer가 비밀키를 공유하므로, 검증하는 Producer도 같은 키로 토큰을 만들 수 있다(2.4의 HS256 문제와 같다).
 - Producer는 발급자, 서명·MAC, `sub`가 실제 요청한 NF인지, `aud`가 자신인지, Scope와 추가 Scope, 만료를 확인한다. 직접 통신에서는 `sub`의 NF Instance ID를 Consumer TLS 클라이언트 인증서의 subjectAltName과 대조한다.
 - 이 서비스 접근 토큰은 **폐기(Revocation)를 지원하지 않는다.** 만료 시간과 운영자 정책으로 유효기간을 관리하는 것이 중요하다.
 
@@ -251,8 +251,8 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | `alg=none` 허용 | 서명 없는 위조 토큰 통과 | 허용 알고리즘 목록 고정, `none` 거부 |
-| 알고리즘 혼동 (RS256 공개키를 HS256 비밀 키로 사용) | 공개키를 아는 누구나 토큰 위조 | 키마다 알고리즘을 고정, 헤더의 `alg`로 검증 방식을 고르지 않음 |
-| 약한 HS256 비밀 키, 사람이 고른 비밀번호를 키로 사용 | 오프라인 무차별 대입으로 키 복원 후 위조 | 충분한 엔트로피의 무작위 키, 가능하면 비대칭 서명 |
+| 알고리즘 혼동 (RS256 공개키를 HS256 비밀키로 사용) | 공개키를 아는 누구나 토큰 위조 | 키마다 알고리즘을 고정, 헤더의 `alg`로 검증 방식을 고르지 않음 |
+| 약한 HS256 비밀키, 사람이 고른 비밀번호를 키로 사용 | 오프라인 무차별 대입(Brute Force)으로 키 복원 후 위조 | 충분한 엔트로피의 무작위 키, 가능하면 비대칭 서명 |
 | 여러 서비스가 HS256 키 공유 | 한 서비스 침해로 전체 토큰 위조 | 비대칭 서명, 검증자에게는 공개키만 배포 |
 | 헤더의 `jku`·`x5u`·`kid`를 그대로 신뢰 | 공격자 키로 검증, SSRF(Server-Side Request Forgery), `kid`를 통한 경로·SQL(Structured Query Language)·LDAP(Lightweight Directory Access Protocol) 주입 | 발급자에 귀속된 JWKS 주소만 사용(허용 목록), `kid`는 조회용 값으로만 취급하고 쿼리에 직접 넣지 않음 |
 | `aud` 미검증 | 다른 API용 토큰 재사용 | 자신이 대상인지 확인 |
@@ -260,7 +260,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | `exp` 미검증·과도한 수명 | 유출 토큰 장기 사용 | 짧은 수명, 시계 오차 최소 허용 |
 | ID Token을 Access Token으로 수용 | 다른 용도 토큰으로 API 접근 | `typ` 확인 (`at+jwt`), 용도별 검증 규칙 분리 |
 | 페이로드에 민감 정보 | 디코딩만으로 정보 노출 | 최소 Claim, 필요하면 JWE 또는 참조형 토큰 |
-| Refresh Token 재사용 미탐지 | 탈취된 Refresh Token으로 장기 접근 | Rotation + 재사용 시 전체 폐기, 또는 송신자 제한 |
+| Refresh Token 재사용 미탐(False Negative) | 탈취된 Refresh Token으로 장기 접근 | Rotation + 재사용 시 전체 폐기, 또는 송신자 제한 |
 | 로그아웃·계정 정지 후 토큰 유효 | 접근 차단 실패 | Refresh Token 폐기, 짧은 Access Token 수명, 필요 시 Introspection |
 | 토큰을 URL·로그·브라우저 저장소에 보관 | 광범위한 유출 | 헤더 전송, 로그 마스킹, BFF·OS 키 저장소 |
 | 서명 키를 코드·설정 파일에 보관 | 키 유출 시 무제한 위조 | HSM·KMS, 정기·긴급 교체 절차 |
@@ -291,7 +291,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 
 ### 5.2 *RFC 8725* JWT 보안 모범 사례
 
-*RFC 8725*(JSON Web Token Best Current Practices, BCP 225)는 JWT 구현에서 반복된 취약점을 정리한 현행 지침이다.
+*RFC 8725*(JSON Web Token Best Current Practices, BCP 225)는 JWT 구현에서 반복된 취약점(Vulnerability)을 정리한 현행 지침이다.
 
 | 권고 | 수준 | 막는 공격 |
 |------|:---:|-----------|
@@ -300,7 +300,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 키 하나에 알고리즘 하나 | MUST | 알고리즘 혼동 (같은 RSA 키를 RS256과 HS256 검증에 함께 쓰는 경우 등) |
 | 암호학적으로 안전한 알고리즘만 허용 | MUST | 약한 알고리즘 |
 | 애플리케이션 정책에 맞지 않는 알고리즘의 JWT 거부 | SHOULD | 약한 알고리즘 |
-| 모든 암호 연산 검증 (중첩된 JWT 포함), 암호학적 입력값 검증 | MUST | 검증 누락, 잘못된 곡선 점 공격 |
+| 모든 암호 연산 검증 (중첩된 JWT 포함), 암호학적 입력 검증(Input Validation) | MUST | 검증 누락, 잘못된 곡선 점 공격 |
 | 충분한 키 엔트로피, 사람이 고른 비밀번호를 HMAC 키로 직접 사용 금지 | MUST / MUST NOT | 키 무차별 대입 |
 | 발급자와 키의 소유 관계, `sub` 유효성 검증 | MUST | 다른 발급자의 키로 서명된 토큰 수용 |
 | 필요한 경우 `aud` 존재와 일치 검증 | MUST | 다른 대상의 토큰 재사용 |

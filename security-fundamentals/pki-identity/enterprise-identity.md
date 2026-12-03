@@ -63,7 +63,7 @@ flowchart LR
 
 | 구성 요소 | 역할 | 보안 의미 |
 |-----------|------|-----------|
-| DC | 디렉터리 데이터베이스 보관, Kerberos KDC(Key Distribution Center) 역할 | 모든 계정의 비밀 키를 가진다. **DC를 장악하면 도메인 전체를 장악**한다 |
+| DC | 디렉터리 데이터베이스 보관, Kerberos KDC(Key Distribution Center) 역할 | 모든 계정의 비밀키를 가진다. **DC를 장악하면 도메인 전체를 장악**한다 |
 | 그룹 정책 (GPO(Group Policy Object)) | 도메인 컴퓨터에 설정·스크립트를 일괄 배포 | GPO 수정 권한은 연결된 모든 컴퓨터의 관리자 권한과 같다 |
 | 특권 그룹 | Domain Admins, Enterprise Admins 등 | 구성원 수를 최소화하고 변경을 감시한다 |
 | 트러스트 | 다른 도메인·포리스트의 사용자 인증 허용 | 신뢰한 쪽이 뚫리면 이쪽도 영향받는다 |
@@ -112,13 +112,13 @@ NTLM(NT LAN Manager)은 Kerberos 이전의 Windows 인증 방식으로, 서버�
 
 | 공격 | 원리 | 핵심 |
 |------|------|------|
-| Pass-the-Hash | 탈취한 NT 해시로 비밀번호 원문 없이 인증 | NT 해시 자체가 자격 증명처럼 쓰인다. 주로 내부망 횡적 이동(Lateral Movement)에 악용 |
+| Pass-the-Hash | 탈취한 NT 해시로 비밀번호 원문 없이 인증 | NT 해시 자체가 자격 증명(Credential)처럼 쓰인다. 주로 내부망 내부 이동(Lateral Movement)에 악용 |
 | NTLM Relay | 피해자의 NTLM 인증 메시지를 공격자가 다른 서버로 실시간 중계 | 해시를 훔치지 않아도 피해자 권한으로 접근한다. SMB·LDAP 서명, 채널 바인딩, EPA(Extended Protection for Authentication)로 막는다 |
 
 - Kerberos를 쓸 수 없는 경우(IP(Internet Protocol) 주소로 접속, 도메인 외부 등) 자동으로 NTLM으로 내려가는 경우가 많다.
 - **폐기 현황**: Microsoft는 NTLM을 Deprecated로 분류하고 Kerberos 중심으로 전환하는 단계적 계획을 추진하고 있다. NTLMv1은 Windows 11 24H2와 Windows Server 2025에서 제거됐고, NTLMv2는 아직 동작하지만 Deprecated 상태다. 다음 주요 Windows Server 릴리스에서는 네트워크 NTLM을 기본 비활성화할 계획이며, 이 단계에서도 정책으로 다시 켤 수 있다. "NTLM이 이미 제거됐다"는 설명은 정확하지 않다.
 
-### 2.5 SCIM — 계정 생명주기 자동화
+### 2.5 SCIM — 계정 수명주기 자동화
 
 [Identity Fundamentals](identity-fundamentals.md)에서 본 입사–이동–퇴사(Joiner–Mover–Leaver) 흐름을 수십 개 SaaS에 일일이 반영하기는 어렵다. SCIM은 이를 **표준 REST(Representational State Transfer) API로 자동화**한다.
 
@@ -145,7 +145,7 @@ flowchart LR
 | 그룹 관리 | `/Groups` 자원으로 구성원 추가·제거 |
 
 - [Federation & SSO 3.4 계정 연결과 프로비저닝](federation-sso.md#34-계정-연결과-프로비저닝)에서 본 JIT 방식은 퇴사를 반영하지 못한다. SCIM은 **비활성화까지 전달**하므로 퇴사자 계정 정리에 유리하다.
-- SCIM 엔드포인트는 계정을 만들고 권한 그룹을 바꿀 수 있는 강력한 API다. 접근 토큰을 짧은 수명·최소 권한으로 관리하고, 요청 출처를 제한한다.
+- SCIM 엔드포인트는 계정을 만들고 권한 그룹을 바꿀 수 있는 강력한 API다. 접근 토큰을 짧은 수명·최소 권한(Least Privilege)으로 관리하고, 요청 출처를 제한한다.
 
 ## 3. 상세 (Details)
 
@@ -162,7 +162,7 @@ AD 침해의 대부분은 **관리자 계정이 덜 안전한 컴퓨터에 로�
 - **상위 계층 계정은 하위 계층 시스템에 로그인하지 않는다.** 직원 PC가 악성코드에 감염되어도 도메인 관리자 자격 증명이 그 PC 메모리에 남지 않게 하기 위해서다.
 - 관리 작업은 전용 관리 단말(PAW(Privileged Access Workstation))에서 한다.
 - Microsoft는 이 계층 모델을 폐기하지 않고, 클라우드·SaaS·API·자동화까지 포함하는 Enterprise Access Model로 확장했다. 대략 Tier 0은 Control Plane, Tier 1은 Management Plane과 Data/Workload Plane, Tier 2는 일반 사용자·애플리케이션 접근 경로(User and App Access)에 대응한다.
-- 특권 접근 관리 전반은 [Access Control](../access-control/README.md)에서 다룬다.
+- 특권 접근 관리(PAM(Privileged Access Management)) 전반은 [Access Control](../access-control/README.md)에서 다룬다.
 
 ### 3.2 서비스 계정 관리
 
@@ -275,7 +275,7 @@ SpecterOps가 2021년 발표한 연구 "Certified Pre-Owned: Abusing Active Dire
 
 ### 5.2 공격 기법과 MITRE ATT&CK 대응
 
-MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise의 기법 분류와 대응시키면 탐지 규칙과 점검 항목을 맞추기 쉽다.
+MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise의 기법 분류와 대응시키면 탐지 규칙(Detection Rule)과 점검 항목을 맞추기 쉽다.
 
 | 공격 | ATT&CK 기법 | 탐지 단서 |
 |------|-------------|-----------|
@@ -299,7 +299,7 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise�
 | *RFC 7643* | 핵심 스키마 (User, Group, Enterprise User 확장) |
 | *RFC 7644* | 프로토콜 (HTTP(Hypertext Transfer Protocol) 메서드, 필터, 페이지 처리, 일괄 요청) |
 
-- SCIM은 인증·인가 방식을 스스로 정의하지 않는다. TLS 클라이언트 인증(mTLS), HTTP 표준 인증, OAuth 2.0 Bearer Token 등을 쓸 수 있으며, 규격의 예시가 Bearer Token을 쓰는 것은 구현 관행을 반영한 것이지 필수 요구가 아니다 → [Token Security](token-security.md)
+- SCIM은 인증·인가(Authorization) 방식을 스스로 정의하지 않는다. TLS 클라이언트 인증(mTLS), HTTP 표준 인증, OAuth 2.0 Bearer Token 등을 쓸 수 있으며, 규격의 예시가 Bearer Token을 쓰는 것은 구현 관행을 반영한 것이지 필수 요구가 아니다 → [Token Security](token-security.md)
 - `active`를 `false`로 바꾸는 것은 삭제가 아니라 **비활성화**다. 계정과 이력은 남고 로그인만 막힌다.
 
 ```text
@@ -333,7 +333,7 @@ Content-Type: application/scim+json
 - 다음: [Workload Identity](workload-identity.md)
 - 인증 공격 유형: [Identity Attacks](identity-attacks.md)
 - 인증서 발급 서버: [PKI & Certificates](pki-certificates.md)
-- 생명주기: [Identity Fundamentals](identity-fundamentals.md)
+- 수명주기: [Identity Fundamentals](identity-fundamentals.md)
 - 로드맵: [PKI & Identity](README.md)
 
 ## 출처
@@ -349,4 +349,4 @@ Content-Type: application/scim+json
 | SpecterOps, "Certified Pre-Owned: Abusing Active Directory Certificate Services" (2021) | 보안 연구 | AD CS 설정 오류(ESC1) |
 | MITRE ATT&CK Enterprise | — | 공격 기법 분류 |
 
-- 계층 모델, 서비스 계정 관리, 프로토콜 보호 설정은 위 규격과 AD 보안 운영의 일반 원칙을 재구성한 해설이다.
+- 계층 모델, 서비스 계정 관리, 프로토콜 보호 설정은 위 규격과 AD 보안 운영(Security Operations)의 일반 원칙을 재구성한 해설이다.

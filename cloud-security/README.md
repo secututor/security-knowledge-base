@@ -17,8 +17,8 @@
 |------|-----------|-------------|
 | 00 | **[Fundamentals](fundamentals/README.md)** | 공동 책임 모델, 클라우드 아키텍처, 클라우드 위협 모델, 자산·경계 |
 | 01 | **[Cloud Native Security](cloud-native/README.md)** | 컨테이너·Kubernetes·서비스 메시·오케스트레이션 |
-| 02 | **[Identity & Access Management](iam/README.md)** | 자격 증명·권한·정책·최소 권한·권한 상승 |
-| 03 | **[Data Protection](data-protection/README.md)** | 저장/전송 암호화·KMS·데이터 분류 |
+| 02 | **[Identity & Access Management](iam/README.md)** | 자격 증명(Credential)·권한·정책·최소 권한(Least Privilege)·권한 상승(Privilege Escalation) |
+| 03 | **[Data Protection](data-protection/README.md)** | 저장/전송 암호화·KMS·데이터 분류(Data Classification) |
 | 04 | **[Network Security](network-security/README.md)** | VPC·보안 그룹·세그멘테이션·프라이빗 연결 |
 | 05 | **[Posture & Compliance](posture-compliance/README.md)** | CSPM·설정 점검·ISMS-P·CSAP·ISO 27017 |
 | 06 | **[Assessment](assessment/README.md)** | 점검 체크리스트·위험평가·침투테스트·보고서 양식 |
@@ -33,7 +33,7 @@
 |-----------|------|------|
 | **CSA CCM** | 클라우드 보안 **통제·평가의 중심 기준** | CCM · CAIQ · 통제 매핑 |
 | **CIS Benchmarks** | 실제 시스템 설정·Hardening 기준 | AWS · Azure · GCP · Kubernetes |
-| **NIST** | 보안 통제·클라우드 보안 원칙 | *SP 800-53* · *SP 800-144* · *SP 800-210* |
+| **NIST** | 보안 통제(Security Control)·클라우드 보안 원칙 | *SP 800-53* · *SP 800-144* · *SP 800-210* |
 | **MITRE ATT&CK (Cloud)** | 공격 시나리오·탐지·대응 연계 | IaaS · SaaS · Identity Provider |
 | **ISO/IEC** | 클라우드 보안 관리체계·통제 지침 | *27017* · *27018* |
 | **국내(KISA)** | 국내 인증·규제 대응 | ISMS-P · CSAP |
@@ -56,14 +56,14 @@
 
 | 프레임워크 | 기준 버전 | 공식 출처 |
 |-----------|-----------|-----------|
-| CSA CCM | **4.1** (207 통제 / 17 영역, CAIQ v4.1 동반) | https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1 |
-| *ISO/IEC 27017* | **2026** (Edition 2) | https://www.iso.org/standard/27017 |
-| *ISO/IEC 27018* | 최신판 | https://www.iso.org/standard/76559.html |
-| CSAP 해설서 | **2026년 해설서** | https://www.isms-p.or.kr/ |
-| ISMS-P | 최신 고시 | https://www.isms-p.or.kr/ |
-| CIS Benchmarks | CSP·서비스별 최신판 | https://www.cisecurity.org/cis-benchmarks |
-| *NIST SP 800-53* | Rev.5 | https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final |
-| MITRE ATT&CK (Cloud) | 최신판 | https://attack.mitre.org/matrices/enterprise/cloud/ |
+| CSA CCM | **4.1** (207 통제 / 17 영역, CAIQ v4.1 동반) | [https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1](https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1) |
+| *ISO/IEC 27017* | **2026** (Edition 2) | [https://www.iso.org/standard/27017](https://www.iso.org/standard/27017) |
+| *ISO/IEC 27018* | 최신판 | [https://www.iso.org/standard/76559.html](https://www.iso.org/standard/76559.html) |
+| CSAP 해설서 | **2026년 해설서** | [https://www.isms-p.or.kr/](https://www.isms-p.or.kr/) |
+| ISMS-P | 최신 고시 | [https://www.isms-p.or.kr/](https://www.isms-p.or.kr/) |
+| CIS Benchmarks | CSP·서비스별 최신판 | [https://www.cisecurity.org/cis-benchmarks](https://www.cisecurity.org/cis-benchmarks) |
+| *NIST SP 800-53* | Rev.5 | [https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) |
+| MITRE ATT&CK (Cloud) | 최신판 | [https://attack.mitre.org/matrices/enterprise/cloud/](https://attack.mitre.org/matrices/enterprise/cloud/) |
 
 > 각 버전은 공식 링크에서 확인할 수 있다.
 > CSAP 해설서는 보안인증기준 자체의 개정이 아니다.
@@ -84,7 +84,7 @@
 |------|------|------|
 | 1 | Fundamentals | 공동 책임 모델·클라우드 아키텍처·위협 모델 |
 | 2 | References | CSA CCM·CIS·NIST·MITRE·ISO·ISMS-P·CSAP (인용 체계 먼저) |
-| 3 | IAM | 침해 주요 경로(자격증명·권한)라 cloud-native보다 선행 |
+| 3 | IAM | 침해 주요 경로(자격 증명·권한)라 cloud-native보다 선행 |
 | 4 | Cloud Native | Container·Kubernetes·Service Mesh |
 | 5 | Cloud Security Operations | Logging·Detection·IR (ATT&CK Cloud 연계) |
 | 6 | Posture & Compliance | CSPM·ISMS-P·CSAP·ISO 27017 |

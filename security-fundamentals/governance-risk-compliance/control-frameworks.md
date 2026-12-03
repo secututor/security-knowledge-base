@@ -25,9 +25,9 @@
 
 | 구현 영역 → / 기능 ↓ | 관리적 (Administrative) | 기술적 (Technical) | 물리적 (Physical) |
 |------|------|------|------|
-| 예방 (Preventive) | 직무 분리, 채용 심사 | 접근 통제, 암호화, MFA(Multi-Factor Authentication) | 출입문 잠금, 울타리 |
+| 예방 (Preventive) | 직무 분리(SoD(Separation of Duties)), 채용 심사 | 접근 통제(Access Control), 암호화, MFA(Multi-Factor Authentication) | 출입문 잠금, 울타리 |
 | 탐지 (Detective) | 접근 권한 정기 검토(회수는 교정), 감사 | 로그 감시, 침입 탐지 | CCTV(Closed-Circuit Television), 출입 기록 |
-| 교정 (Corrective) | 사고 대응 절차, 징계 | 확인된 취약점 패치, 격리, 악성코드 제거 | 손상 설비 교체 |
+| 교정 (Corrective) | 사고 대응(Incident Response) 절차, 징계 | 확인된 취약점(Vulnerability) 패치, 격리, 악성코드 제거 | 손상 설비 교체 |
 
 | 기능 | 하는 일 |
 |------|--------|
@@ -65,7 +65,7 @@ flowchart LR
 
 | 문서 | 성격 | 핵심 |
 |------|------|------|
-| *ISO/IEC 27001:2022* | ISMS(Information Security Management System) **요구사항**. 인증 심사의 기준 | 관리체계(조직 상황·범위, 리더십, 위험 평가·처리 기획, 지원, 운영, 성과 평가, 개선)를 수립·구현·유지·개선한다. 위험 처리로 필요한 통제를 정한 뒤 참조 통제 목록과 비교해 빠진 통제가 없는지 확인한다 |
+| *ISO/IEC 27001:2022* | ISMS(Information Security Management System) **요구사항**. 인증 심사의 기준 | 관리체계(조직 상황·범위, 리더십, 위험 평가·처리 기획, 지원, 운영, 성과 평가, 개선)를 수립·구현·유지·개선한다. 위험 처리(Risk Treatment)로 필요한 통제를 정한 뒤 참조 통제 목록과 비교해 빠진 통제가 없는지 확인한다 |
 | *ISO/IEC 27002:2022* | 정보보안 **통제 지침**. 그 자체로 인증 기준은 아님 | 27001이 참조하는 통제마다 속성, 목적, 구현 지침을 설명한다. 통제를 조직·인적·물리적·기술적 네 주제로 묶는다 |
 
 - 27001은 참조 통제를 모두 적용하라고 요구하지 않는다. 참조 목록은 누락을 확인하는 기준이지 고정 목록이 아니다. 조직은 위험 처리 결과로 고른 통제와 선정 근거, 구현 여부, 제외한 참조 통제의 사유를 **적용성 보고서(SoA(Statement of Applicability))**에 적는다. 참조 목록에 없는 통제라도 위험 처리상 필요하면 SoA에 넣는다 → [Risk Treatment](../threat-modeling/risk-treatment.md)
@@ -87,7 +87,7 @@ CSF는 **달성할 결과(Outcome)**를 기능(Function)·범주(Category)·하�
 
 | 기능 | 다루는 것 (요약) |
 |------|-----------------|
-| Govern | 위험 관리 전략·기대·정책의 수립·전달·감독 → [Security Governance Fundamentals](security-governance-fundamentals.md) |
+| Govern | 위험 관리(Risk Management) 전략·기대·정책의 수립·전달·감독 → [Security Governance Fundamentals](security-governance-fundamentals.md) |
 | Identify | 자산·위험·개선 기회 파악 |
 | Protect | 위험을 관리하기 위한 보호 조치 |
 | Detect | 공격·이상 징후의 발견과 분석 |
@@ -95,7 +95,7 @@ CSF는 **달성할 결과(Outcome)**를 기능(Function)·범주(Category)·하�
 | Recover | 사고로 영향받은 자산·운영의 복구 |
 
 - 여섯 기능은 순서대로 밟는 단계가 아니라 함께, 계속 수행하는 기능이다.
-- **Profile**: 조직의 현재 상태(Current Profile)와 목표 상태(Target Profile)를 CSF 결과로 표현하고, 그 차이로 개선 계획을 세운다. Profile은 점수표가 아니라 업무 목적·위험 허용 수준·자원을 반영해 고른 결과의 묶음이다.
+- **Profile**: 조직의 현재 상태(Current Profile)와 목표 상태(Target Profile)를 CSF 결과로 표현하고, 그 차이로 개선 계획을 세운다. Profile은 점수표가 아니라 업무 목적·위험 허용 수준(Risk Tolerance)·자원을 반영해 고른 결과의 묶음이다.
 - **Tier**: 조직의 사이버보안 위험 거버넌스와 위험 관리 관행이 얼마나 엄격한지(rigor)를 Partial → Risk Informed → Repeatable → Adaptive 네 단계로 설명한다. 성숙도 점수나 보안 수준 점수로 읽지 않는다.
 - CSF는 다른 통제 목록을 대체하지 않는다. 결과마다 *NIST SP 800-53*·*ISO/IEC 27001*·CIS Controls 같은 참조 자료(Informative References)를 연결해 쓴다. 참조 자료는 결과 달성을 돕는 연결이며, 해당 표준의 준수나 인증을 뜻하지 않는다.
 
@@ -113,7 +113,7 @@ CSF는 **달성할 결과(Outcome)**를 기능(Function)·범주(Category)·하�
 CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 우선순위대로** 정리한 실행 목록이다. 18개 통제(Control)와 그 아래 세부 조치(Safeguard)로 구성된다.
 
 - 조직의 위험 프로파일과 구현 자원에 따라 구현 그룹(IG(Implementation Group) 1~3)을 고른다. 규모만으로 정하는 등급이 아니다. IG1은 모든 조직이 먼저 갖출 기본 위생(essential cyber hygiene)이고, IG2·IG3으로 갈수록 범위가 넓어진다.
-- 자산 목록, 소프트웨어 목록, 데이터 보호, 안전한 구성, 계정·접근 관리처럼 **기초부터** 시작하게 되어 있어, 처음 보안 체계를 세우는 조직에 쓰기 좋다.
+- 자산 목록(Asset Inventory), 소프트웨어 목록, 데이터 보호, 안전한 구성, 계정·접근 관리처럼 **기초부터** 시작하게 되어 있어, 처음 보안 체계를 세우는 조직에 쓰기 좋다.
 - 제품 설정 기준인 CIS Benchmarks와는 다른 자료다.
 
 ### 3.5 COBIT과 그 밖의 프레임워크
@@ -152,7 +152,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 
 | 영역 | 프레임워크 적용 |
 |------|----------------|
-| Web·개발 | 개발 보안 통제를 *ISO/IEC 27002*·*NIST SP 800-53*의 개발 관련 통제와 매핑, 검증 요구사항은 ASVS → [Security Requirements](../secure-development/security-requirements.md) |
+| Web·개발 | 개발 보안 통제(Security Control)를 *ISO/IEC 27002*·*NIST SP 800-53*의 개발 관련 통제와 매핑, 검증 요구사항은 ASVS → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 공동 책임 모델로 통제를 사업자·고객에 나누고, 사업자의 인증·보증 보고서로 물려받는 통제를 확인 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
 | 5G | 통신 사업자 보안 통제와 장비 보안 보증(GSMA NESAS(Network Equipment Security Assurance Scheme)와 그 제품 평가에 쓰는 3GPP SCAS(Security Assurance Specification))를 함께 운영 → [5G Security](../../5g-security/README.md) |
 | AI | AI 위험 관리 프레임워크와 기존 통제 체계 통합 → [AI Security](../../ai-security/README.md) |

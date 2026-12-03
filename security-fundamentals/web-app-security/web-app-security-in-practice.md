@@ -40,11 +40,11 @@ flowchart LR
 | 브라우저 | 페이지의 Origin, 스크립트 출처, 쿠키 속성 | 서버의 업무 규칙 | 교차 출처 읽기 차단, 서버가 지시한 CSP(Content Security Policy)·HSTS(HTTP Strict Transport Security) 집행 |
 | 경계 (WAF·게이트웨이) | 요청의 문법, 알려진 공격 패턴, 호출 빈도, 토큰의 유효성 | 이 사용자가 이 객체의 주인인지, 업무 단계 순서 | 알려진 패턴 차단, 속도 제한, 스키마 검증, TLS(Transport Layer Security) 종료 |
 | 런타임 (RASP) | 입력이 실제로 어느 질의·명령·파일 경로에 들어가는지 | 업무 규칙, 객체 소유 관계 | 주입·경로 조작의 실행 시점 차단 |
-| 애플리케이션 코드 | 사용자·객체·기능·업무 흐름 | — | 인가, 업무 규칙, 출력 맥락별 인코딩, 매개변수화 |
-| 운영 | 여러 요청·사용자에 걸친 패턴 | 개별 요청의 의도 | 열거·자동화·계정 탈취 탐지, 사고 대응 |
+| 애플리케이션 코드 | 사용자·객체·기능·업무 흐름 | — | 인가(Authorization), 업무 규칙, 출력 맥락별 인코딩, 매개변수화 |
+| 운영 | 여러 요청·사용자에 걸친 패턴 | 개별 요청의 의도 | 열거·자동화·계정 탈취(Account Takeover) 탐지, 사고 대응(Incident Response) |
 
 - 이 표는 역할의 경향을 정리한 것이다. 제품에 따라 경계 장비가 세션·사용자 정보를 받아 일부 업무 규칙을 집행하기도 하고, 게이트웨이에서 인가 정책 엔진을 호출하기도 한다. 그래도 **객체 수준 인가와 업무 규칙은 애플리케이션 데이터가 있어야 판단할 수 있다**는 점은 같다 → [API Security 5.1 예방](api-security.md#51-예방)
-- 방어 계층을 겹치는 이유와 단일 실패 지점을 없애는 설계는 [Defense in Depth](../security-architecture/defense-in-depth.md)에 있다.
+- 방어 계층을 겹치는 이유와 단일 실패 지점(SPOF(Single Point of Failure))을 없애는 설계는 [Defense in Depth](../security-architecture/defense-in-depth.md)에 있다.
 
 ### 2.2 WAF — 경계에서 요청을 검사
 
@@ -54,7 +54,7 @@ WAF는 HTTP(Hypertext Transfer Protocol) 요청과 응답을 검사해 알려진
 |-----------|------|------|
 | 부정 모델 (차단 목록) | 알려진 공격 문자열·구조와 일치하면 차단 | 범용 규칙 집합으로 바로 적용할 수 있다. 처음 보는 변형과 업무 논리 공격은 놓친다 |
 | 긍정 모델 (허용 목록) | 경로·메서드·파라미터 형식을 정해 두고 벗어나면 차단 | 정확하지만 애플리케이션이 바뀔 때마다 규칙도 바꿔야 한다. API 명세 기반 스키마 검증이 이 방식에 가깝다 |
-| 점수 방식 (Anomaly Scoring) | 여러 규칙의 일치 점수를 합해 기준을 넘으면 차단 | 규칙 하나의 오탐으로 차단되는 일을 줄인다 |
+| 점수 방식 (Anomaly Scoring) | 여러 규칙의 일치 점수를 합해 기준을 넘으면 차단 | 규칙 하나의 오탐(False Positive)으로 차단되는 일을 줄인다 |
 
 - 세 방식은 서로 배타적인 표준 분류가 아니라 설명을 위한 구분이다. 실제 제품은 이를 조합해 쓴다. API 명세 기반 스키마 검증은 긍정 모델에 가까운 통제지만 모든 WAF에 내장된 기능은 아니며, API 게이트웨이나 WAAP(Web Application and API Protection) 제품이 따로 제공하기도 한다.
 
@@ -73,7 +73,7 @@ WAF가 못 하는 것:
 
 ### 2.3 RASP — 애플리케이션 안에서 실행을 감시
 
-RASP는 애플리케이션 런타임에 계측 에이전트나 라이브러리로 보안 기능을 넣고, **SQL 실행·명령 실행·파일 접근·역직렬화·동적 코드 실행 같은 민감한 실행 지점에서 입력과 실행 맥락을 분석**해 공격을 탐지·차단하는 보호 기능이다. 어느 지점을 어떻게 감시하는지는 제품마다 다르다. IAST(Interactive Application Security Testing)도 런타임 내부 정보를 쓰지만, IAST는 테스트 중 취약점 위치와 데이터 흐름을 찾아 보고하는 것이 목적이고 RASP는 운영 중 공격을 막는 것이 목적이다 → [Security Testing 3.3 IAST](../secure-development/security-testing.md#33-iast)
+RASP는 애플리케이션 런타임에 계측 에이전트나 라이브러리로 보안 기능을 넣고, **SQL 실행·명령 실행·파일 접근·역직렬화(Deserialization)·동적 코드 실행 같은 민감한 실행 지점에서 입력과 실행 맥락을 분석**해 공격을 탐지·차단하는 보호 기능이다. 어느 지점을 어떻게 감시하는지는 제품마다 다르다. IAST(Interactive Application Security Testing)도 런타임 내부 정보를 쓰지만, IAST는 테스트 중 취약점 위치와 데이터 흐름을 찾아 보고하는 것이 목적이고 RASP는 운영 중 공격을 막는 것이 목적이다 → [Security Testing 3.3 IAST](../secure-development/security-testing.md#33-iast)
 
 | 구분 | WAF | RASP |
 |------|-----|------|
@@ -121,16 +121,16 @@ flowchart LR
     class N aux
 ```
 
-텍스트 설명: 점검 범위와 허용되는 시험 방식을 합의하고, 공격 표면(호스트·경로·API·역할)을 수집한다. 자동 검사로 넓게 훑은 뒤 인가와 업무 논리는 수동으로 시험한다.
+텍스트 설명: 점검 범위와 허용되는 시험 방식을 합의하고, 공격 표면(Attack Surface, 호스트·경로·API·역할)을 수집한다. 자동 검사로 넓게 훑은 뒤 인가와 업무 논리는 수동으로 시험한다.
 발견사항은 재현해 확인하고 위험을 평가해 보고하며, 수정 후 같은 시험으로 재검사한다. 이 흐름은 여러 점검 활동을 묶어 정리한 실무 절차이며, OWASP WSTG 등 특정 표준이 정한 고정 단계는 아니다.
 
 | 단계 | 할 일 | 관련 문서 |
 |------|------|-----------|
-| 범위·규칙 합의 | 대상 호스트·API·환경, 허용 시간·속도, 금지 시험(서비스 거부, 실제 결제), 데이터 처리, 연락 체계. 운영 환경이면 서면 허가 | [Security Testing 5.4 침투 테스트 기준](../secure-development/security-testing.md#54-침투-테스트-기준) |
+| 범위·규칙 합의 | 대상 호스트·API·환경, 허용 시간·속도, 금지 시험(서비스 거부(DoS(Denial of Service)), 실제 결제), 데이터 처리, 연락 체계. 운영 환경이면 서면 허가 | [Security Testing 5.4 침투 테스트 기준](../secure-development/security-testing.md#54-침투-테스트-기준) |
 | 정보 수집 | 하위 도메인·경로·API 명세·이전 버전·관리 화면, 역할 목록, 업무 흐름 | [Web Security Fundamentals 3.5 공격 표면 찾기](web-security-fundamentals.md#35-공격-표면-찾기) |
 | 자동 검사 | 인증된 DAST(Dynamic Application Security Testing), 보안 헤더·TLS 설정, 알려진 취약 구성요소 | [Security Testing 3.2 DAST](../secure-development/security-testing.md#32-dast) |
-| 수동 검사 | 두 계정·여러 역할로 객체·속성·기능 인가, 업무 흐름 우회·경쟁 조건, 파일·파서, SSRF(Server-Side Request Forgery) | [API Security 5.3 시험](api-security.md#53-시험), [Business Logic & Automated Threats 5.3 시험](business-logic-automated-threats.md#53-시험) |
-| 검증·위험 평가 | 재현 절차와 증거, 영향 범위, 악용 조건, 위험 등급 | [Risk Scoring](../threat-modeling/risk-scoring.md) |
+| 수동 검사 | 두 계정·여러 역할로 객체·속성·기능 인가, 업무 흐름 우회·경쟁 조건(Race Condition), 파일·파서, SSRF(Server-Side Request Forgery) | [API Security 5.3 시험](api-security.md#53-시험), [Business Logic & Automated Threats 5.3 시험](business-logic-automated-threats.md#53-시험) |
+| 검증·위험 평가(Risk Assessment) | 재현 절차와 증거, 영향 범위, 악용 조건, 위험 등급 | [Risk Scoring](../threat-modeling/risk-scoring.md) |
 | 보고·재검사 | 발견사항·근거·권고, 수정 확인 | [3.3 발견사항 정리 예](#33-발견사항-정리-예) |
 
 - **시험 계정이 점검의 질을 정한다.** 권한 수준이 다른 계정, 같은 권한의 두 계정, 다른 테넌트의 계정과 각자의 객체가 있어야 인가 결함을 찾을 수 있다.
@@ -145,7 +145,7 @@ flowchart LR
 | 원 서버 직접 접근 가능 | WAF를 거치지 않고 원 서버 주소로 요청 시 정상 응답 | 경계 방어 전체 우회 | 원 서버는 WAF·CDN 출발지에서 온 요청만 허용 | [2.2 WAF — 경계에서 요청을 검사](#22-waf--경계에서-요청을-검사) |
 | 쿠폰 동시 사용 | 같은 쿠폰으로 동시 요청 10건 중 4건 성공 | 금전 손실 | 원자적 조건부 갱신, 사용 기록 고유 제약 | [Business Logic & Automated Threats](business-logic-automated-threats.md) |
 | URL 미리보기 기능으로 내부 주소 접근 | 내부 관리 주소를 입력하자 응답 내용이 미리보기에 표시 | 내부 서비스·메타데이터 노출 | 목적지 허용 목록, 검증한 주소로 연결 고정, 출구 네트워크 제한 | [Request Forgery — CSRF·SSRF](request-forgery.md) |
-| CSP 없음, 사용자 입력이 HTML로 렌더링 | 게시글 미리보기에서 스크립트 실행 | 세션 내 임의 동작 | 맥락별 출력 인코딩, HTML 정제, CSP | [Cross-Site Scripting](cross-site-scripting.md) |
+| CSP 없음, 사용자 입력이 HTML로 렌더링 | 게시글 미리보기에서 스크립트 실행 | 세션 내 임의 동작 | 맥락별 출력 인코딩(Output Encoding), HTML 정제, CSP | [Cross-Site Scripting](cross-site-scripting.md) |
 | WAF가 탐지 전용 모드 | 설정상 차단 비활성, 공격 요청이 애플리케이션에 도달 | 가상 패치·알려진 공격 차단 효과 없음 | 오탐 조정 후 차단 모드 전환, 규칙 예외 관리 | [5.1 WAF 운영 점검](#51-waf-운영-점검) |
 
 - 위 표의 사례는 설명을 위한 예시다. 실제 보고서에는 재현 절차, 요청·응답 증거, 시험 시각과 계정, 영향 범위를 함께 적는다.
@@ -154,8 +154,8 @@ flowchart LR
 
 | 주제 | 적용 |
 |------|------|
-| 경계 | 관리형 WAF·CDN·API 게이트웨이를 쓰고, 원 서버(로드 밸런서·함수 URL·객체 저장소 주소)를 직접 열지 않는다 |
-| SSRF | 서버가 메타데이터 서비스에 접근해 임시 자격 증명을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| 경계 | 관리형 WAF·CDN·API 게이트웨이를 쓰고, 원 서버(부하 분산기(Load Balancer)·함수 URL·객체 저장소 주소)를 직접 열지 않는다 |
+| SSRF | 서버가 메타데이터 서비스에 접근해 임시 자격 증명(Credential)을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 업로드 | 사전 서명 URL로 객체 저장소에 직접 올리게 할 때도 저장소·객체 키(서버가 만든 고유 키, 기존 객체 덮어쓰기 방지)·허용 메서드·짧은 만료 시간을 서버가 정한다. 크기·형식은 가능하면 업로드 요청 단계에서 제한한다. 예를 들어 AWS S3의 POST 정책은 크기 범위 조건을 걸 수 있지만, 사전 서명 PUT URL에는 같은 방식의 크기 조건이 없어 다른 계층의 제한이 필요하다. 실제 파일 내용은 업로드 후 처리 전에 검사한다 → [File & Parser Attacks](file-parser-attacks.md) |
 | 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 보고 구조·타입·범위·크기·출처를 검증하며, 중복·재전송 이벤트에도 안전하게 처리한다. 이벤트 출처(API 게이트웨이, 저장소, 큐)에 따라 신뢰 수준이 다르다 |
 | 권한 | 애플리케이션 결함이 클라우드 권한으로 번지지 않게 실행 역할을 최소화한다 → [Least Privilege](../access-control/least-privilege.md) |
@@ -191,7 +191,7 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | 이미지 출처 제한 | 응답에 넣은 외부 이미지 주소로 대화 내용이 새어 나갈 수 있다. CSP `img-src`로 이미지 출처를 제한하면 이 경로는 줄지만, fetch·폼 제출 같은 다른 요청으로도 유출될 수 있어 `connect-src`·`form-action`·`default-src`를 함께 설계한다 → [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한) |
 | 자원 한도 | 요청 하나의 비용이 크므로 사용자·키 단위 한도와 비용 한도를 둔다 → [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비) |
 
-- 프롬프트 주입은 문법상 정상인 자연어이고, 사용자 입력뿐 아니라 검색 문서·웹 페이지·도구 응답으로도 들어온다. 그래서 요청 문자열의 패턴을 보는 WAF 규칙으로 안정적으로 걸러 내기 어렵다. WAF는 요청 크기·빈도·접근 제어 같은 주변 공격 표면을 보호하는 보조 수단이다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
+- 프롬프트 주입은 문법상 정상인 자연어이고, 사용자 입력뿐 아니라 검색 문서·웹 페이지·도구 응답으로도 들어온다. 그래서 요청 문자열의 패턴을 보는 WAF 규칙으로 안정적으로 걸러 내기 어렵다. WAF는 요청 크기·빈도·접근 통제(Access Control) 같은 주변 공격 표면을 보호하는 보조 수단이다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
 - AI 고유 위협은 [LLM Security](../../ai-security/llm-security/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)
@@ -203,7 +203,7 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | 오탐이 나는 규칙을 통째로 끔 | 그 규칙이 막던 공격 전체에 노출 | 경로·파라미터 단위의 좁은 예외, 예외 목록 검토 |
 | 원 서버가 인터넷에 직접 열려 있음 | WAF·CDN 우회 | 원 서버는 경계 장비 출발지만 허용 |
 | 가상 패치를 영구 해결로 간주 | 우회 변형에 노출, 결함 방치 | 기한을 두고 코드 수정으로 대체 |
-| 점검을 자동 스캐너 결과로만 판단 | BOLA·업무 논리 미탐 | 여러 역할 계정으로 수동 인가·업무 논리 시험 |
+| 점검을 자동 스캐너 결과로만 판단 | BOLA·업무 논리 미탐(False Negative) | 여러 역할 계정으로 수동 인가·업무 논리 시험 |
 | Top 10 항목만 점검 범위로 정함 | 목록 밖 결함 누락 | ASVS 요구사항으로 범위, WSTG로 방법 |
 | 점검 결과를 보고서로만 전달 | 같은 결함 재발 | 근본 원인별 공통 구성요소·회귀 테스트로 연결 |
 | 모델 출력을 그대로 렌더링·실행 | XSS·주입·SSRF | 모델 출력도 외부 입력으로 검증·인코딩 |
@@ -250,7 +250,7 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 
 | 문서 | 핵심 질문 |
 |------|----------|
-| [Web Security Fundamentals](web-security-fundamentals.md) | 공격 표면 목록(호스트·경로·API·역할)이 있고, 신뢰 경계 밖의 헤더 값을 믿지 않는가 |
+| [Web Security Fundamentals](web-security-fundamentals.md) | 공격 표면 목록(호스트·경로·API·역할)이 있고, 신뢰 경계(Trust Boundary) 밖의 헤더 값을 믿지 않는가 |
 | [Browser Security Model](browser-security-model.md) | CORS(Cross-Origin Resource Sharing) 허용 Origin이 목록으로 제한되고, CSP·HSTS·클릭재킹 방어·쿠키 속성이 설정되었는가 |
 | [Injection](injection.md) | 모든 질의·명령이 매개변수화되거나 허용 목록으로 제한되는가 |
 | [Cross-Site Scripting](cross-site-scripting.md) | 출력 맥락별 인코딩·자동 이스케이프가 기본이고, 예외 사용처가 관리되는가 |

@@ -6,7 +6,7 @@ AI 관점에서 통신 영역 위협을 묶는 **인덱스·해설** 역할을 �
 
 - AI/ML in 5G, O-RAN AI/ML Security
 - AI/ML Model Poisoning → `5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md` 참조
-- AI in Network Operations, AI 기반 네트워크 위협 탐지
+- AI in Network Operations, AI 기반 네트워크 위협 탐지(Threat Detection)
 - 통신 인프라를 위한 AI 보안
 
 ## 문서 목록

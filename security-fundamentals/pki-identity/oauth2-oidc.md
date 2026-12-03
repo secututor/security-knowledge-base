@@ -153,7 +153,7 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 | Scope ≠ 인가 정책 | Scope는 "앱에 위임된 범위"일 뿐이다. 자원 서버는 **그 사용자가 그 자원에 접근할 수 있는지**도 따로 확인해야 한다 |
 
 > 해설: 세 가지를 따로 확인해야 한다. Scope는 **어떤 종류의 작업**인가, Audience는 **어느 자원 서버**에서 쓸 수 있는가, 객체 단위 인가는 **이 객체에 접근할 수 있는가**다.
-> Scope `users.read`가 있다고 모든 사용자의 정보를 읽을 수 있는 것은 아니다. `GET /users/1001`에 접근할 수 있다고 `GET /users/1002`에도 접근할 수 있는 것도 아니다. 이를 혼동하면 [OWASP API Security Top 10](../web-app-security/README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)의 BOLA(Broken Object Level Authorization) 취약점이 된다.
+> Scope `users.read`가 있다고 모든 사용자의 정보를 읽을 수 있는 것은 아니다. `GET /users/1001`에 접근할 수 있다고 `GET /users/1002`에도 접근할 수 있는 것도 아니다. 이를 혼동하면 [OWASP API Security Top 10](../web-app-security/README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)의 BOLA(Broken Object Level Authorization) 취약점(Vulnerability)이 된다.
 
 ### 3.5 redirect URI, state, nonce
 
@@ -214,7 +214,7 @@ OAuth 2.1은 *RFC 6749* 이후 쌓인 보안 권고를 하나로 정리하는 �
 
 | 영역 | 사용 예 |
 |------|---------|
-| 5G | SBA(Service Based Architecture)의 NF(Network Function) 간 서비스 접근 제어. 아래 3.9 참조 |
+| 5G | SBA(Service Based Architecture)의 NF(Network Function) 간 서비스 접근 통제(Access Control). 아래 3.9 참조 |
 | Web | 소셜 로그인(OIDC), 외부 앱 연동(OAuth) |
 | 기업 | IdP 기반 SSO(Single Sign-On) (OIDC 또는 SAML(Security Assertion Markup Language)) → [Federation & SSO](federation-sso.md) |
 | Cloud | 워크로드가 외부 IdP 토큰으로 클라우드 자격 증명을 얻는 Workload Identity Federation → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
@@ -256,7 +256,7 @@ sequenceDiagram
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| Access Token으로 로그인 처리 | 다른 앱용 토큰으로 계정 탈취 | 로그인은 OIDC ID Token으로, `aud`·`iss`·`nonce` 검증 |
+| Access Token으로 로그인 처리 | 다른 앱용 토큰으로 계정 탈취(Account Takeover) | 로그인은 OIDC ID Token으로, `aud`·`iss`·`nonce` 검증 |
 | redirect URI 접두사·와일드카드 비교 | 인가 코드·토큰이 공격자에게 전달 | 정확한 문자열 일치, 열린 리다이렉터 제거 |
 | ID Token 서명·Claim 미검증, `alg=none` 허용 | 위조된 로그인 결과 수용 | 서명과 `iss`·`aud`·`exp`·`nonce` 검증, `none` 거부 |
 | PKCE 미적용 또는 `plain` 방식 | 인가 코드 가로채기·주입 | 모든 클라이언트에 PKCE `S256` |

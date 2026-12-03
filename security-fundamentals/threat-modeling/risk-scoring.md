@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-위험 점수화(Risk Scoring)는 위협이나 취약점에 **비교 가능한 등급·점수**를 붙여, 무엇을 먼저 처리할지 정하는 방법이다.
+위험 점수화(Risk Scoring)는 위협이나 취약점(Vulnerability)에 **비교 가능한 등급·점수**를 붙여, 무엇을 먼저 처리할지 정하는 방법이다.
 [Risk Assessment](risk-assessment.md)가 "가능성과 영향을 따져 위험을 판단한다"는 원리라면, 이 문서는 실무에서 그 판단을 빠르고 일관되게 하도록 돕는 **도구들**을 다룬다.
 
 가장 많이 쓰이는 도구는 셋이다.
@@ -15,7 +15,7 @@
 | EPSS(Exploit Prediction Scoring System) | 이 취약점이 곧 **악용될 가능성**은? | 0~1 확률 |
 | KEV(Known Exploited Vulnerabilities) 목록 | 이 취약점이 **실제로 악용되었는가**? | 목록에 있음 / 없음 |
 
-여기에 애플리케이션 위협을 평가하는 OWASP(Open Worldwide Application Security Project) Risk Rating, 결정 트리로 조치 수준을 정하는 SSVC(Stakeholder-Specific Vulnerability Categorization), 그리고 조직이 직접 설계하는 위험 매트릭스가 더해진다.
+여기에 애플리케이션 위협을 평가하는 OWASP(Open Worldwide Application Security Project) Risk Rating, 결정 트리로 조치 수준을 정하는 SSVC(Stakeholder-Specific Vulnerability Categorization), 그리고 조직이 직접 설계하는 위험 매트릭스(Risk Matrix)가 더해진다.
 
 핵심은 하나다. **심각도는 위험이 아니다.** CVSS 9.8짜리 취약점도 인터넷에서 닿지 않는 시험 서버에 있으면 급하지 않고, 6.5짜리도 실제로 악용되고 있고 고객 데이터가 걸려 있으면 가장 급하다.
 
@@ -30,7 +30,7 @@
 | 점수 | 반영하는 것 | 반영하지 않는 것 |
 |------|-------------|------------------|
 | CVSS Base | 취약점 자체의 기술적 특성 | 우리 환경의 노출, 자산 가치, 실제 악용 여부 |
-| EPSS | 전체 인터넷에서의 악용 가능성 | 우리 조직이 표적인지, 우리 자산의 중요도 |
+| EPSS | 전체 인터넷에서의 악용 가능성(Exploitability) | 우리 조직이 표적인지, 우리 자산의 중요도 |
 | KEV | 실제 악용 사실 | 아직 목록에 오르지 않은 악용, 우리 환경의 영향 |
 
 그래서 실무에서는 여러 신호를 **겹쳐서** 우선순위를 정한다.
@@ -51,7 +51,7 @@ flowchart LR
 | 대상 | 성격 | 주로 쓰는 도구 |
 |------|------|----------------|
 | 알려진 취약점(CVE(Common Vulnerabilities and Exposures) 번호가 있는 것) | 제품의 결함, 패치로 해결 | CVSS, EPSS, KEV, SSVC |
-| 설계·애플리케이션 위협(위협 모델링 결과, 진단 발견사항) | 우리 시스템 고유의 문제 | OWASP Risk Rating, 위험 매트릭스, CVSS(진단 보고서 관행) |
+| 설계·애플리케이션 위협(위협 모델링(Threat Modeling) 결과, 진단 발견사항) | 우리 시스템 고유의 문제 | OWASP Risk Rating, 위험 매트릭스, CVSS(진단 보고서 관행) |
 
 - 위협 모델링으로 찾은 설계 위협에는 CVE도 EPSS 값도 없다. 이런 위협은 [Risk Assessment](risk-assessment.md)의 가능성·영향 판단이나 OWASP Risk Rating으로 평가한다.
 
@@ -89,7 +89,7 @@ CVSS는 FIRST(Forum of Incident Response and Security Teams)가 관리하는 **�
 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 ```
 
-네트워크로(AV:N), 쉽게(AC:L), 특별한 조건 없이(AT:N), 권한 없이(PR:N), 사용자 개입 없이(UI:N) 공격할 수 있고, 취약한 시스템의 기밀성·무결성·가용성이 모두 크게 깨지며(VC/VI/VA:H), 다른 시스템으로는 영향이 없다(SC/SI/SA:N)는 뜻이다. 이 벡터의 CVSS-B 점수는 9.3으로 Critical 등급이다.
+네트워크로(AV:N), 쉽게(AC:L), 특별한 조건 없이(AT:N), 권한 없이(PR:N), 사용자 개입 없이(UI:N) 공격할 수 있고, 취약한 시스템의 기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability)이 모두 크게 깨지며(VC/VI/VA:H), 다른 시스템으로는 영향이 없다(SC/SI/SA:N)는 뜻이다. 이 벡터의 CVSS-B 점수는 9.3으로 Critical 등급이다.
 
 - FIRST도 CVSS Base 점수는 **심각도**를 나타낼 뿐 위험 평가의 전부로 쓰면 안 된다고 명시한다. 우리 환경의 위험을 보려면 Threat·Environmental 지표를 채우거나 다른 신호와 결합한다.
 
@@ -149,8 +149,8 @@ CISA 버전은 아래 판단 요소를 차례로 물어 네 가지 결정 중 �
 | CVSS High 이상 + 내부 자산, 악용 신호 없음 | 중간 | 정기 패치 주기 |
 | CVSS Medium 이하 + 노출 없음 | 낮음 | 다음 정기 점검 |
 
-- 기한 값은 조직의 위험 수용 기준([Risk Assessment 3.1 시작 전에 정할 것: 위험 기준](risk-assessment.md#31-시작-전에-정할-것-위험-기준))에서 정한다. 위 표의 기한은 예시다.
-- 자산 목록과 노출 정보가 없으면 이 결합을 할 수 없다. 점수 체계보다 **자산 목록**이 먼저다.
+- 기한 값은 조직의 위험 수용(Risk Acceptance) 기준([Risk Assessment 3.1 시작 전에 정할 것: 위험 기준](risk-assessment.md#31-시작-전에-정할-것-위험-기준))에서 정한다. 위 표의 기한은 예시다.
+- 자산 목록(Asset Inventory)과 노출 정보가 없으면 이 결합을 할 수 없다. 점수 체계보다 **자산 목록**이 먼저다.
 
 ### 3.6 OWASP Risk Rating Methodology
 
@@ -158,9 +158,9 @@ OWASP Risk Rating은 애플리케이션 위협(진단 발견사항, 위협 모�
 
 | 축 | 요인 묶음 | 요인 |
 |----|-----------|------|
-| 가능성 | 위협 행위자 | 기술 수준, 동기, 기회, 규모 |
+| 가능성 | 위협 행위자(Threat Actor) | 기술 수준, 동기, 기회, 규모 |
 | 가능성 | 취약점 | 발견 용이성, 악용 용이성, 알려진 정도, 침입 탐지 |
-| 영향 | 기술적 영향 | 기밀성·무결성·가용성 손실, 책임 추적성 손실 |
+| 영향 | 기술적 영향 | 기밀성·무결성·가용성 손실, 책임추적성 손실 |
 | 영향 | 사업 영향 | 금전 피해, 평판 피해, 규정 미준수, 개인정보 침해 |
 
 - 요인마다 0~9로 매기고, 가능성과 영향 각각의 평균을 낮음(0~3 미만)·중간(3~6 미만)·높음(6~9)으로 나눈 뒤 매트릭스로 전체 심각도를 정한다.
@@ -208,7 +208,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | Web·API | 진단·버그 바운티 발견사항의 심각도(CVSS 또는 OWASP Risk Rating), 조치 기한 |
 | Cloud | 보안 설정 점검 도구(CSPM(Cloud Security Posture Management))가 내는 발견사항의 등급, 컨테이너 이미지 취약점의 EPSS·KEV 기반 우선순위 |
 | 5G | 망 장비·NF(Network Function) 소프트웨어 취약점의 CVSS 평가, 장비 공급사 보안 권고의 조치 우선순위 |
-| AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
+| AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -286,7 +286,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | 개인정보 침해 | 7 | 수만 명 이상 |
 | **영향 평균(사업 영향)** | **6.5 → 높음** | |
 
-가능성 높음 × 영향 높음 → 전체 심각도 **Critical**. 이 결과는 [Risk Assessment 3.7 위협 모델에서 위험 등록부로](risk-assessment.md#37-위협-모델에서-위험-등록부로)의 R-01과 같은 결론이다.
+가능성 높음 × 영향 높음 → 전체 심각도 **Critical**. 이 결과는 [Risk Assessment 3.7 위협 모델에서 위험 등록부(Risk Register)로](risk-assessment.md#37-위협-모델에서-위험-등록부로)의 R-01과 같은 결론이다.
 
 ### 5.5 SSVC를 조직에 맞게 쓰기
 

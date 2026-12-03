@@ -13,7 +13,7 @@
 - 서버가 다른 Origin의 읽기를 허용하는 방법 ([3.4 CORS](#34-cors--읽기를-허용하는-예외))
 - 서버가 응답 헤더로 브라우저에 추가 방어를 지시하는 방법 ([3.5 CSP](#35-csp--실행할-수-있는-것을-제한), [3.6 클릭재킹 방어](#36-클릭재킹-방어--다른-사이트에-끼워-넣기-막기), [3.7 HSTS](#37-hsts--https로만-접속하게-하기), [3.8 기타 보안 응답 헤더](#38-기타-보안-응답-헤더))
 
-요청의 구조와 신뢰 경계는 [Web Security Fundamentals](web-security-fundamentals.md), 세션 쿠키의 발급·갱신·만료는 [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md)에 있다. 이 모델의 빈틈을 노리는 공격은 [Cross-Site Scripting](cross-site-scripting.md)과 [Request Forgery — CSRF·SSRF](request-forgery.md)에서 다룬다.
+요청의 구조와 신뢰 경계(Trust Boundary)는 [Web Security Fundamentals](web-security-fundamentals.md), 세션 쿠키의 발급·갱신·만료는 [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md)에 있다. 이 모델의 빈틈을 노리는 공격은 [Cross-Site Scripting](cross-site-scripting.md)과 [Request Forgery — CSRF·SSRF](request-forgery.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -42,7 +42,7 @@ flowchart LR
 텍스트 설명: 브라우저는 기본 규칙인 Same-Origin Policy로 다른 Origin의 응답을 스크립트가 읽지 못하게 한다. 서버는 응답 헤더로 이 규칙을 조정한다.
 CORS(Cross-Origin Resource Sharing)는 특정 Origin에 읽기를 **허용하는 예외**이고, CSP(Content Security Policy)·프레임 제한·HSTS(HTTP Strict Transport Security)·쿠키 속성은 브라우저에 **더 강한 제한**을 걸도록 지시한다.
 
-- **브라우저 보안 모델은 브라우저 안에서만 동작한다.** curl 같은 도구나 서버 간 호출에는 적용되지 않는다. 서버는 이 규칙을 자기 보호 수단으로 믿지 않고, 인증·인가를 스스로 한다.
+- **브라우저 보안 모델은 브라우저 안에서만 동작한다.** curl 같은 도구나 서버 간 호출에는 적용되지 않는다. 서버는 이 규칙을 자기 보호 수단으로 믿지 않고, 인증·인가(Authorization)를 스스로 한다.
 - 응답 헤더로 켜는 방어는 **서버가 보내지 않으면 없다.** 기본값이 안전하지 않은 항목이 많아 명시적으로 설정한다.
 
 ## 3. 상세 (Details)
@@ -125,7 +125,7 @@ sequenceDiagram
 | `Access-Control-Allow-Credentials: true` | 쿠키 등 자격 증명을 붙인 요청의 응답도 읽게 허용. 값은 정확히 `true`여야 하고, 이때 허용 Origin은 `*`일 수 없음 |
 | `Access-Control-Allow-Methods`·`-Headers` | 사전 요청에 대한 허용 메서드·헤더 |
 
-- **CORS는 서버의 접근 통제가 아니다.** 브라우저가 응답을 스크립트에 넘길지를 정할 뿐이며, 단순한 요청은 CORS 판단 전에 이미 서버에 닿아 처리된다. API의 인증·인가는 따로 한다.
+- **CORS는 서버의 접근 통제(Access Control)가 아니다.** 브라우저가 응답을 스크립트에 넘길지를 정할 뿐이며, 단순한 요청은 CORS 판단 전에 이미 서버에 닿아 처리된다. API의 인증·인가는 따로 한다.
 - 흔한 잘못된 설정:
 
 | 설정 | 문제 |
@@ -152,7 +152,7 @@ Content-Security-Policy: script-src 'nonce-r4nd0m' 'strict-dynamic'; object-src 
 | Hash 기반 | 내용의 해시가 일치하는 인라인 스크립트만 실행 | 정적인 인라인 스크립트에 적합 |
 | `'unsafe-inline'` | 인라인 스크립트 전체 허용 | 단독으로 쓰면 XSS 방어 효과를 대부분 잃음. CSP Level 2 이상 브라우저는 Nonce·Hash가 함께 있으면 이 값을 무시하므로, 구형 브라우저 호환용으로만 함께 둔다 |
 
-- **CSP는 출력 인코딩을 대신하지 않는다.** 근본 방어는 XSS 자체를 만들지 않는 것이고, CSP는 그것이 실패했을 때 피해를 줄인다. XSS 방어 안에서의 CSP 설계는 [Cross-Site Scripting](cross-site-scripting.md)에서 다룬다.
+- **CSP는 출력 인코딩(Output Encoding)을 대신하지 않는다.** 근본 방어는 XSS 자체를 만들지 않는 것이고, CSP는 그것이 실패했을 때 피해를 줄인다. XSS 방어 안에서의 CSP 설계는 [Cross-Site Scripting](cross-site-scripting.md)에서 다룬다.
 - 처음부터 차단 모드로 켜면 정상 기능이 깨질 수 있다. `Content-Security-Policy-Report-Only` 헤더로 차단 없이 위반만 관찰해 정책을 다듬은 뒤 적용한다. 보고를 받으려면 보고 수신처 설정이 필요하고, Report-Only 정책은 `<meta>` 태그로 전달할 수 없다.
 
 ### 3.6 클릭재킹 방어 — 다른 사이트에 끼워 넣기 막기
@@ -205,7 +205,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 | Web·API | SPA(Single-Page Application)와 API가 다른 Origin에 있으면 CORS 설정이 핵심 점검 대상이 된다. 관리자 화면에는 `frame-ancestors 'none'`과 엄격한 CSP |
 | 신원 | 연합 로그인·임베디드 위젯은 교차 사이트 쿠키(`SameSite=None`)가 필요해 CSRF 방어를 따로 한다. 브라우저의 제3자 쿠키 제한도 영향을 준다 → [Federation & SSO](../pki-identity/federation-sso.md) |
 | Cloud | 객체 저장소·CDN에 CORS를 설정해 웹에서 직접 파일을 올리고 받는 구조에서, 허용 Origin을 넓게 열면 데이터가 노출된다 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | SBI(Service Based Interface)의 NF 간 통신은 브라우저를 거치지 않아 SOP·CORS·`SameSite`·CSP가 적용되지 않는다. 그렇다고 통제가 필요 없는 것은 아니며 TLS, NF 간 인증·인가(OAuth 2.0 토큰), API 입력 검증으로 보호한다. 운영 관리용 웹 콘솔에는 브라우저 보안 모델이 그대로 적용된다 → [5G Security](../../5g-security/README.md) |
+| 5G | SBI(Service Based Interface)의 NF 간 통신은 브라우저를 거치지 않아 SOP·CORS·`SameSite`·CSP가 적용되지 않는다. 그렇다고 통제가 필요 없는 것은 아니며 TLS, NF 간 인증·인가(OAuth 2.0 토큰), API 입력 검증(Input Validation)으로 보호한다. 운영 관리용 웹 콘솔에는 브라우저 보안 모델이 그대로 적용된다 → [5G Security](../../5g-security/README.md) |
 | AI | 챗 화면이 모델 출력의 Markdown을 HTML로 그릴 때, 출력에 공격자가 정한 외부 이미지 주소가 섞이면 브라우저가 그 주소로 요청하면서 주소에 담긴 정보가 외부로 나갈 수 있다. CSP `img-src`를 신뢰하는 출처로 제한하면 허용되지 않은 외부 이미지 요청을 막아 이 위험을 줄인다. 단, `img-src *`나 공격자가 쓸 수 있는 이미지 프록시를 허용하면 효과가 약해지고, CSP는 이미지 요청만 제한할 뿐 XSS 방어·Markdown 렌더링의 입력 처리·링크 클릭 같은 다른 외부 통신을 대신하지 않는다 → [LLM Security](../../ai-security/llm-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)

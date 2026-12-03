@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-키 관리(Key Management)는 **암호키를 만들고, 나눠 주고, 보관하고, 쓰고, 바꾸고, 없애는 전 과정(키 생명주기)을 안전하게 통제하는 일**이다.
+키 관리(Key Management)는 **암호키를 만들고, 나눠 주고, 보관하고, 쓰고, 바꾸고, 없애는 전 과정(키 수명주기)을 안전하게 통제하는 일**이다.
 
 **왜 필요한가.** Kerckhoffs 원칙에 따르면 암호 시스템의 안전성은 알고리즘이 아니라 **키의 비밀**에 달려 있다(→ [Cryptography Overview 2.2 Kerckhoffs의 원칙](cryptography-overview.md#22-kerckhoffs의-원칙)).
 AES(Advanced Encryption Standard)나 ML-KEM이 아무리 강해도, 키가 소스코드에 박혀 있거나 백업 파일로 새어 나가면 보호는 사라진다.
@@ -15,13 +15,13 @@ AES(Advanced Encryption Standard)나 ML-KEM이 아무리 강해도, 키가 소�
 | 질문 | 기준 | 이 문서의 절 |
 |------|------|--------------|
 | 키를 **어떻게 관리해야** 하는가 | *NIST SP 800-57* (키 관리 권고) | [2. 배경 / 원리](key-management.md#2-배경--원리-why--how), [3.1~3.4](key-management.md#31-키-계층과-kekdek) |
-| 키를 다루는 **장치·소프트웨어(암호 모듈)는 믿을 만한가** | *FIPS 140-3* (암호 모듈 보안 요구사항·검증) | [3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것), [5.2 *FIPS 140-3* 문서 체계](key-management.md#52-fips-140-3-문서-체계) |
+| 키를 다루는 **장치·소프트웨어(암호 모듈)는 믿을 만한가** | *FIPS 140-3* (암호 모듈 보안 요구사항(Security Requirements)·검증) | [3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것), [5.2 *FIPS 140-3* 문서 체계](key-management.md#52-fips-140-3-문서-체계) |
 
 둘은 같은 개념이 아니다. 좋은 키 관리 절차도 검증되지 않은 모듈 위에서는 약해지고, 검증된 HSM을 써도 키 관리 절차가 없으면 사고가 난다.
 
 ## 2. 배경 / 원리 (Why & How)
 
-### 2.1 키 생명주기
+### 2.1 키 수명주기
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -46,13 +46,13 @@ stateDiagram-v2
 
 | 단계 | 하는 일 | 핵심 원칙 |
 |------|---------|-----------|
-| 생성 (Generation) | 승인된 난수 생성기로 키를 만든다 | 예측 불가능한 난수, 충분한 보안 강도 |
+| 생성 (Generation) | 승인된 난수 생성기(RNG(Random Number Generator))로 키를 만든다 | 예측 불가능한 난수, 충분한 보안 강도 |
 | 분배 (Distribution) | 키를 사용할 주체에게 전달한다 | 평문 전송 금지. 키 교환(→ [Key Exchange](key-exchange.md))이나 키 래핑으로 보호 |
 | 저장 (Storage) | 사용 전·후 키를 보관한다 | 평문 저장 금지. HSM(Hardware Security Module)·KMS(Key Management Service) 또는 KEK로 암호화해 보관 |
-| 사용 (Usage) | 정해진 용도로만 키를 쓴다 | **한 키 한 용도**(암호화·서명·키 래핑 분리), 최소 권한 |
+| 사용 (Usage) | 정해진 용도로만 키를 쓴다 | **한 키 한 용도**(암호화·서명·키 래핑 분리), 최소 권한(Least Privilege) |
 | 교체 (Rotation) | 사용 기간(cryptoperiod)이 끝나면 새 키로 바꾼다 | 사용량·노출 위험에 따른 주기 설정 |
-| 백업·복구 (Backup/Recovery) | 키 분실에 대비해 사본을 보관한다 | 복호화 키는 백업 필요, **서명용 개인키는 원칙적으로 백업하지 않는다**(부인방지 유지) |
-| Revocation | 더 이상 신뢰하지 않도록 알린다 | 인증서 폐기, 토큰 무효화, 키 상태 변경 전파 |
+| 백업·복구 (Backup/Recovery) | 키 분실에 대비해 사본을 보관한다 | 복호화 키는 백업 필요, **서명용 개인키는 원칙적으로 백업하지 않는다**(부인방지(Non-repudiation) 유지) |
+| Revocation | 더 이상 신뢰하지 않도록 알린다 | 인증서 폐기(Certificate Revocation), 토큰 무효화, 키 상태 변경 전파 |
 | 파기 (Destruction) | 키를 복구할 수 없게 없앤다 | 모든 사본·백업 포함, 메모리 잔존값 제거 |
 
 ### 2.3 사용 기간 (Cryptoperiod)
@@ -126,7 +126,7 @@ flowchart LR
 |------|---------------------|
 | 봉투 암호화 | 스토리지·DB(Database) 암호화가 데이터 키(DEK)를 KMS 키(KEK)로 래핑 |
 | 교체 | KMS 키 자동 교체 옵션, 이전 버전 키는 복호화용으로 유지 |
-| 접근 통제 | 키 정책·IAM(Identity and Access Management)으로 "누가 어떤 키로 무엇을 할 수 있나" 제한 |
+| 접근 통제(Access Control) | 키 정책·IAM(Identity and Access Management)으로 "누가 어떤 키로 무엇을 할 수 있나" 제한 |
 | 감사 | 키 사용 이력을 로그로 남김 |
 | 고객 키 관리 | BYOK(Bring Your Own Key) 등 고객이 키를 직접 제공·통제하는 방식 |
 
@@ -134,7 +134,7 @@ flowchart LR
 
 #### 5G AKA·NAS·AS 키 관리
 
-5G는 표준이 키 생명주기의 상당 부분을 **절차로 고정**해 둔 사례다.
+5G는 표준이 키 수명주기의 상당 부분을 **절차로 고정**해 둔 사례다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -154,7 +154,7 @@ flowchart LR
 |--------------|---------------|
 | 생성·저장 | 장기 키 K는 USIM과 홈 네트워크(UDM(Unified Data Management)/ARPF(Authentication credential Repository and Processing Function))에만 저장 |
 | 분배 | 상위 키를 직접 보내지 않고, 각 노드가 받은 키에서 **하위 키를 파생**해 사용 |
-| 용도 분리 | NAS 암호화·무결성, RRC(Radio Resource Control)·UP(User Plane) 키를 서로 다른 입력으로 따로 파생 |
+| 용도 분리 | NAS 암호화·무결성(Integrity), RRC(Radio Resource Control)·UP(User Plane) 키를 서로 다른 입력으로 따로 파생 |
 | 교체 | 재인증으로 상위 키를 새로 만들고, 핸드오버 시 기지국 키를 새로 파생 |
 | 파기 | 세션·연결 종료 시 하위 키 폐기 |
 
@@ -189,7 +189,7 @@ HSM·암호 라이브러리처럼 키를 실제로 다루는 장치·소프트�
 | 키 인벤토리 없음 | 침해 대응·양자 전환 불가 | 키 인벤토리·소유자·용도·위치 관리 |
 | KMS 키 권한 과다 | 내부자·탈취 계정의 대량 복호화 | 최소 권한 키 정책, 사용 감사 |
 | "FIPS 호환"을 검증으로 오인 | 검증되지 않은 모듈 사용 | CMVP(Cryptographic Module Validation Program) 검증 인증서·버전·운영 모드 확인 |
-| 5G 장기 키·홈 네트워크 키 보호 소홀 | 가입자 인증 위조, SUCI(Subscription Concealed Identifier) 복호화 | HSM 보관, 접근 통제, 키 교체 절차 |
+| 5G 장기 키·홈 네트워크 키 보호 소홀 | 가입자 인증 위조, SUCI(Subscription Concealed Identifier) 복호화 | HSM 보관, 접근 통제, 키 교체(Key Rotation) 절차 |
 
 점검 시 확인할 것: 키 인벤토리, 키별 용도·소유자·위치, 생성 방식, 저장 보호(HSM·KMS·KEK), 교체 주기, 백업·복구 절차, 폐기 기록, 침해 대응 절차, 사용 중인 암호 모듈의 검증 상태.
 
@@ -209,7 +209,7 @@ HSM·암호 라이브러리처럼 키를 실제로 다루는 장치·소프트�
 - Rev. 6 초안의 내용은 최종본이 나올 때까지 본문 기준으로 쓰지 않는다.
 
 **Part 1 Rev. 5가 다루는 주요 주제**: 키 사용 목적과 제한, 사용 기간(Cryptoperiod)의 결정 요인과 키 유형별 권장 사용 기간(권장값이며 환경·위험에 따라 조정 가능),
-알고리즘별 보안 강도 비교(→ [Asymmetric Encryption 5.1 보안 강도 대응표](asymmetric-encryption.md#51-보안-강도-대응표)), 해시 함수의 보안 강도, 알고리즘 조합의 실질 보안 강도, 보안 강도의 적용 가능 기간, 키 상태와 전이.
+알고리즘별 보안 강도 비교(→ [Asymmetric Encryption 5.1 보안 강도 대응표](asymmetric-encryption.md#51-보안-강도-대응표)), 해시 함수(Hash Function)의 보안 강도, 알고리즘 조합의 실질 보안 강도, 보안 강도의 적용 가능 기간, 키 상태와 전이.
 
 ### 5.2 FIPS 140-3 문서 체계
 
@@ -248,12 +248,12 @@ IG는 이 전체를 실제 검증에서 어떻게 해석할지 설명하는 지�
 **현재 상태 — *FIPS 140-2*와의 관계**
 - *FIPS 140-3*은 *FIPS 140-2*를 **대체**하는 후속 표준이다. 신규 검증은 *FIPS 140-3* 기준으로 진행된다.
 - *FIPS 140-2* 검증 모듈은 **2026-09-21**까지 신규 시스템에 사용할 수 있었고, **2026-09-22부터 Active 목록에서 Historical 목록으로 이동**했다.
-- **Historical은 Revoked(취소)와 다르다.** 이미 운영 중인 기존 시스템에서 계속 쓸지는 기관의 위험 평가에 따른다.
+- **Historical은 Revoked(취소)와 다르다.** 이미 운영 중인 기존 시스템에서 계속 쓸지는 기관의 위험 평가(Risk Assessment)에 따른다.
 - 따라서 지금 "*FIPS 140-2* 인증"으로 표시된 제품은 **신규 도입 기준으로는 충족하지 않는다**고 보고, *FIPS 140-3* 검증 여부를 확인해야 한다.
 
 ### 5.3 5G 키 계층 기준
 
-기준: *3GPP TS 33.501 V19.7.0*, Release 19. 키 계층 구조, 네트워크 엔티티와 UE(User Equipment)의 키 파생·분배, 키 설정·식별·수명을 규정한다.
+기준: *3GPP TS 33.501 V19.7.0*, Release 19. 키 계층 구조, 네트워크 엔티티와 UE(User Equipment)의 키 파생(Key Derivation)·분배, 키 설정·식별·수명을 규정한다.
 
 - 키 계층의 중심 흐름: K → CK/IK → K_AUSF → K_SEAF → K_AMF → K_NASenc/K_NASint, 그리고 K_AMF → K_gNB → AS 키(RRC·UP).
 
@@ -269,15 +269,15 @@ IG는 이 전체를 실제 검증에서 어떻게 해석할지 설명하는 지�
 
 | 문서 | 지위 | 이 문서에서의 사용 | 공식 링크 |
 |------|------|-------------------|-----------|
-| *NIST SP 800-57 Part 1 Rev. 5* "Recommendation for Key Management: Part 1 – General" | **최종본 (핵심 기준)** | 키 사용 목적, 사용 기간, 보안 강도, 키 상태와 전이 | https://doi.org/10.6028/NIST.SP.800-57pt1r5 |
-| *NIST SP 800-57 Part 1 Rev. 6* | **Initial Public Draft (최종본 아님, 참고만)** | 인용하지 않음 | https://doi.org/10.6028/NIST.SP.800-57pt1r6.ipd |
-| *NIST SP 800-57 Part 2 Rev. 1* "Best Practices for Key Management Organizations" | 최종본 (NIST 검토 중) | 조직 차원의 키 관리 | https://doi.org/10.6028/NIST.SP.800-57pt2r1 |
-| *NIST SP 800-57 Part 3 Rev. 1* "Application-Specific Key Management Guidance" | 최종본 (NIST 검토 중) | 응용별 키 관리 | https://doi.org/10.6028/NIST.SP.800-57pt3r1 |
-| *FIPS 140-3* "Security Requirements for Cryptographic Modules" | 최종 표준 | 암호 모듈 보안 요구사항·검증 | https://doi.org/10.6028/NIST.FIPS.140-3 |
-| *ISO/IEC 19790:2012* / *ISO/IEC 24759:2017* | 국제 표준 (유료) | *FIPS 140-3*이 참조하는 요구사항·시험 요구사항 | https://www.iso.org/ |
+| *NIST SP 800-57 Part 1 Rev. 5* "Recommendation for Key Management: Part 1 – General" | **최종본 (핵심 기준)** | 키 사용 목적, 사용 기간, 보안 강도, 키 상태와 전이 | [https://doi.org/10.6028/NIST.SP.800-57pt1r5](https://doi.org/10.6028/NIST.SP.800-57pt1r5) |
+| *NIST SP 800-57 Part 1 Rev. 6* | **Initial Public Draft (최종본 아님, 참고만)** | 인용하지 않음 | [https://doi.org/10.6028/NIST.SP.800-57pt1r6.ipd](https://doi.org/10.6028/NIST.SP.800-57pt1r6.ipd) |
+| *NIST SP 800-57 Part 2 Rev. 1* "Best Practices for Key Management Organizations" | 최종본 (NIST 검토 중) | 조직 차원의 키 관리 | [https://doi.org/10.6028/NIST.SP.800-57pt2r1](https://doi.org/10.6028/NIST.SP.800-57pt2r1) |
+| *NIST SP 800-57 Part 3 Rev. 1* "Application-Specific Key Management Guidance" | 최종본 (NIST 검토 중) | 응용별 키 관리 | [https://doi.org/10.6028/NIST.SP.800-57pt3r1](https://doi.org/10.6028/NIST.SP.800-57pt3r1) |
+| *FIPS 140-3* "Security Requirements for Cryptographic Modules" | 최종 표준 | 암호 모듈 보안 요구사항·검증 | [https://doi.org/10.6028/NIST.FIPS.140-3](https://doi.org/10.6028/NIST.FIPS.140-3) |
+| *ISO/IEC 19790:2012* / *ISO/IEC 24759:2017* | 국제 표준 (유료) | *FIPS 140-3*이 참조하는 요구사항·시험 요구사항 | [https://www.iso.org/](https://www.iso.org/) |
 | *NIST SP 800-140*, *140A~140F* | Final | *ISO/IEC 19790·24759* 요구사항 보완·수정 | NIST CMVP Publications 목록 |
-| NIST CMVP, *FIPS 140-3* Implementation Guidance | 수시 개정 지침 | 검증 시 해석·적용 | https://csrc.nist.gov/projects/cryptographic-module-validation-program |
-| NIST CMVP, *FIPS 140-2* 전환 안내 | 공식 공지 | *FIPS 140-2* 모듈 상태 | https://csrc.nist.gov/projects/cryptographic-module-validation-program |
+| NIST CMVP, *FIPS 140-3* Implementation Guidance | 수시 개정 지침 | 검증 시 해석·적용 | [https://csrc.nist.gov/projects/cryptographic-module-validation-program](https://csrc.nist.gov/projects/cryptographic-module-validation-program) |
+| NIST CMVP, *FIPS 140-2* 전환 안내 | 공식 공지 | *FIPS 140-2* 모듈 상태 | [https://csrc.nist.gov/projects/cryptographic-module-validation-program](https://csrc.nist.gov/projects/cryptographic-module-validation-program) |
 | *3GPP TS 33.501 V19.7.0 (Release 19)* | — | 5G 키 계층·파생·분배·수명 | ETSI 배포본 (*ETSI TS 133 501 V19.7.0*) |
 
 - 그 외 내용은 키 관리의 일반 원리를 재구성한 해설이다. ISO/IEC 표준은 유료이므로 명칭과 역할만 적었다.

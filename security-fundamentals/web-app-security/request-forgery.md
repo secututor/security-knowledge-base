@@ -9,7 +9,7 @@
 | 공격 | 대신 요청하는 쪽 | 빌려 쓰는 권한 | 예 |
 |------|----------------|---------------|-----|
 | CSRF(Cross-Site Request Forgery) | 피해자의 **브라우저** | 피해자의 로그인 상태(쿠키) | 악성 페이지를 연 피해자의 브라우저가 은행에 송금 요청 |
-| SSRF(Server-Side Request Forgery) | 애플리케이션 **서버** | 서버의 네트워크 위치와 자격 증명 | 이미지 URL 가져오기 기능으로 서버가 내부 관리 화면·클라우드 메타데이터 서비스에 요청 |
+| SSRF(Server-Side Request Forgery) | 애플리케이션 **서버** | 서버의 네트워크 위치와 자격 증명(Credential) | 이미지 URL 가져오기 기능으로 서버가 내부 관리 화면·클라우드 메타데이터 서비스에 요청 |
 
 두 공격은 권한을 가진 대리인(deputy)이 요청의 출처를 확인하지 않고 공격자의 의도대로 행동하는 **Confused Deputy** 구조로 함께 설명할 수 있다. 다만 대리인이 다르다. CSRF에서는 피해자의 브라우저가 사용자 권한으로, SSRF에서는 취약한 서버가 서버 자신의 네트워크 권한으로 요청한다. 이 공통 구조는 설명 모델이며, 분류는 각각의 CWE(Common Weakness Enumeration) 항목을 쓴다 → [6.1 분류 대응표](#61-분류-대응표)
 
@@ -127,9 +127,9 @@ sequenceDiagram
 
 | 관점 | CSRF | SSRF |
 |------|------|------|
-| 기밀성 | 직접 읽기는 어렵다. 이메일 변경 → 비밀번호 재설정으로 계정 탈취 후 노출 | 내부 데이터·서버 파일·클라우드 자격 증명 유출 |
-| 무결성 | 피해자 이름으로 송금·설정 변경·권한 부여 | 내부 관리 API로 데이터·설정 변경 |
-| 가용성 | 계정 삭제, 서비스 해지 | 내부 서비스에 대량 요청, 내부 관리 기능으로 중단 |
+| 기밀성(Confidentiality) | 직접 읽기는 어렵다. 이메일 변경 → 비밀번호 재설정으로 계정 탈취(Account Takeover) 후 노출 | 내부 데이터·서버 파일·클라우드 자격 증명 유출 |
+| 무결성(Integrity) | 피해자 이름으로 송금·설정 변경·권한 부여 | 내부 관리 API로 데이터·설정 변경 |
+| 가용성(Availability) | 계정 삭제, 서비스 해지 | 내부 서비스에 대량 요청, 내부 관리 기능으로 중단 |
 | 확산 | 관리자 대상이면 시스템 전체 설정 변경 | 탈취한 클라우드 자격 증명으로 다른 자원 접근, 내부망 확산 |
 
 - SSRF로 얻은 클라우드 자격 증명의 피해 범위는 **그 인스턴스·함수에 붙은 역할의 권한**이 정한다. 워크로드 역할의 최소 권한이 마지막 방어선이다 → [Least Privilege](../access-control/least-privilege.md)
@@ -149,7 +149,7 @@ sequenceDiagram
 | Origin·Referer 확인 | 상태 변경 요청의 `Origin`(없으면 `Referer`)이 신뢰하는 Origin인지 확인 | 보완책. 헤더가 없는 경우의 처리를 정한다 |
 | `SameSite` 쿠키 | 세션 쿠키에 `Lax` 또는 `Strict` | 추가 계층. 같은 Site의 하위 도메인과 `GET` 탐색은 막지 못한다 → [Browser Security Model 3.3 Site와 쿠키 전송](browser-security-model.md#33-site와-쿠키-전송--samesite) |
 | 메서드 규칙 | `GET`·`HEAD`로 상태를 바꾸지 않는다 | 다른 방어가 `POST` 등에만 적용되는 경우가 많다 |
-| 민감 작업 재확인 | 송금·이메일 변경·권한 부여는 재인증·추가 확인 | CSRF뿐 아니라 세션 탈취에도 효과 |
+| 민감 작업 재확인 | 송금·이메일 변경·권한 부여는 재인증·추가 확인 | CSRF뿐 아니라 세션 탈취(Session Hijacking)에도 효과 |
 
 - 로그인 요청에도 CSRF 방어를 적용한다. 인증 전 세션(pre-session)을 만들어 로그인 폼에 토큰을 넣고, 로그인에 성공하면 그 세션을 그대로 쓰지 말고 폐기한 뒤 새 세션을 발급한다.
 - 엄격한 `Content-Type` 허용 목록(단순 형식 거부)은 유효한 방어지만, 서버가 **실제로 다른 형식을 거부하는지** 확인해야 하고 단독으로 모든 CSRF를 막는다고 보지 않는다. 토큰 등과 함께 쓴다.
@@ -167,7 +167,7 @@ sequenceDiagram
 | 애플리케이션 검증 | 리다이렉트·재시도 | 리다이렉트를 따라가지 않거나, 따라갈 때마다 같은 검증을 다시 한다. 재시도·대체 연결에도 같은 정책을 적용한다 |
 | 애플리케이션 검증 | 검증 결과 = 실제 목적지 | 검증에 쓴 파싱 결과와 실제 연결 목적지가 달라지지 않게 한다. 같은 파서를 쓰는 것이 출발점이지만, 같은 파서라도 DNS 재조회·리다이렉트를 허용하면 우회된다 |
 | 애플리케이션 검증 | 응답 처리 | 가져온 원본 응답을 사용자에게 그대로 돌려주지 않는다. 기대한 형식(이미지 등)인지 확인하고 크기·시간 제한 |
-| 네트워크 차단 | 외부 요청 전용 구성 | 외부 주소를 가져오는 기능을 내부망과 분리된 별도 서비스·네트워크에서 실행하고, 그 구간의 송신을 방화벽·프록시로 제한한다 |
+| 네트워크 차단 | 외부 요청 전용 구성 | 외부 주소를 가져오는 기능을 내부망과 분리된 별도 서비스·네트워크에서 실행하고, 그 구간의 송신을 방화벽(Firewall)·프록시로 제한한다 |
 | 네트워크 차단 | 메타데이터 서비스 보호 | 토큰이 필요한 방식(AWS IMDS(Instance Metadata Service)v2 등)을 강제하고, 필요 없는 워크로드는 메타데이터 접근을 막는다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 피해 제한 | 내부 서비스 인증 | 내부 API도 인증·인가를 요구한다. "내부망이면 신뢰"를 없앤다 |
 | 피해 제한 | 워크로드 역할 최소 권한 | 메타데이터로 자격 증명이 새도 할 수 있는 일을 줄인다 |
@@ -186,7 +186,7 @@ sequenceDiagram
 | 인스턴스 역할 자격 증명이 그 인스턴스가 아닌 곳(외부 IP)에서 사용됨 | 메타데이터 자격 증명 탈취 |
 | 외부 요청 전용 구간에서 허용되지 않은 목적지로의 연결 차단 기록 | 송신 제한이 SSRF를 막은 흔적 |
 
-- 클라우드 사업자의 위협 탐지 서비스는 인스턴스 자격 증명이 클라우드 밖에서 사용되는 신호를 제공하기도 한다(예: Amazon GuardDuty의 `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS`). 이는 SSRF 자체가 아니라 탈취 후 사용이라는 후속 징후다 → [Cloud Security](../../cloud-security/README.md)
+- 클라우드 사업자의 위협 탐지(Threat Detection) 서비스는 인스턴스 자격 증명이 클라우드 밖에서 사용되는 신호를 제공하기도 한다(예: Amazon GuardDuty의 `UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS`). 이는 SSRF 자체가 아니라 탈취 후 사용이라는 후속 징후다 → [Cloud Security](../../cloud-security/README.md)
 
 ### 5.4 시험
 
@@ -252,7 +252,7 @@ sequenceDiagram
 | OWASP Top 10:2025 | A01:2025 Broken Access Control에 CSRF·SSRF 포함 |
 | OWASP API Security Top 10 2023 | API7:2023 Server Side Request Forgery |
 | OWASP Cross-Site Request Forgery Prevention Cheat Sheet | 토큰, 서명된 Double-Submit, 사용자 정의 헤더, Fetch Metadata, Origin 확인, 로그인 CSRF |
-| OWASP Server Side Request Forgery Prevention Cheat Sheet | 허용 목록, 해석 후 검증, 리다이렉트, 네트워크 분리 |
+| OWASP Server Side Request Forgery Prevention Cheat Sheet | 허용 목록, 해석 후 검증, 리다이렉트, 네트워크 분리(Network Segmentation) |
 | OWASP WSTG | CSRF·SSRF 시험 방법 |
 | MITRE CWE, MITRE CAPEC | CWE-352·918·441, CAPEC-62·664 |
 

@@ -22,11 +22,11 @@
 
 | 질문 | 원칙·패턴 | 문서 |
 |------|-----------|------|
-| 무엇을 지키고, 무엇을 나누는가 | 보안 요구사항, 보안 영역과 신뢰 경계, 통제 매핑 | [01](security-architecture-fundamentals.md) |
-| 한 겹이 뚫리면 무엇이 남는가 | 서로 다른 종류의 통제 여러 겹, 계층 간 독립성, 단일 실패 지점 제거 | [02](defense-in-depth.md) |
-| 무엇을 근거로 접근을 허용하는가 | 위치가 아닌 신원·기기·맥락, 자원·세션 단위 판단, PEP(Policy Enforcement Point)·PDP(Policy Decision Point) 배치 | [03](zero-trust.md) |
+| 무엇을 지키고, 무엇을 나누는가 | 보안 요구사항(Security Requirements), 보안 영역(Security Zone)과 신뢰 경계(Trust Boundary), 통제 매핑 | [01](security-architecture-fundamentals.md) |
+| 한 겹이 뚫리면 무엇이 남는가 | 서로 다른 종류의 통제 여러 겹, 계층 간 독립성, 단일 실패 지점(SPOF(Single Point of Failure)) 제거 | [02](defense-in-depth.md) |
+| 무엇을 근거로 접근을 허용하는가 | 위치가 아닌 신원(Identity)·기기·맥락, 자원·세션 단위 판단, PEP(Policy Enforcement Point)·PDP(Policy Decision Point) 배치 | [03](zero-trust.md) |
 | 침해가 어디까지 번지는가 | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, 관리망 분리 | [04](network-segmentation.md) |
-| 처음부터 안전하게 만들었는가 | 안전한 기본값, 공격 표면 축소, 취약점 유형 제거 | [05](secure-by-design.md) |
+| 처음부터 안전하게 만들었는가 | 안전한 기본값, 공격 표면(Attack Surface) 축소, 취약점(Vulnerability) 유형 제거 | [05](secure-by-design.md) |
 | 신원 체계는 튼튼한가 | SSO(Single Sign-On), 조건부 접근, 지속적 접근 평가, 기기 신뢰, 신원 평면 보호 | [06](identity-centric-architecture.md) |
 | 막지 못하면 어떻게 되돌아오는가 | 이중화, 격리 백업, 신뢰 기반 우선 복구, 장애 시 동작 | [07](resilience-recovery.md) |
 
@@ -59,19 +59,19 @@ flowchart LR
     B["백업<br>별도 영역"] --- D
 ```
 
-텍스트 설명: 사용자 요청은 공개 접점의 웹 방화벽과 게이트웨이를 지나며, 게이트웨이는 IdP가 발급한 토큰을 확인한다.
-각 서비스는 자기 자원에 대해 객체 단위 인가를 다시 판단하고, 데이터는 저장 시 암호화된다. 로그는 서비스와 분리된 영역으로 보내고, 백업도 별도 영역에 둔다.
+텍스트 설명: 사용자 요청은 공개 접점의 웹 방화벽(Firewall)과 게이트웨이를 지나며, 게이트웨이는 IdP가 발급한 토큰을 확인한다.
+각 서비스는 자기 자원에 대해 객체 단위 인가(Authorization)를 다시 판단하고, 데이터는 저장 시 암호화된다. 로그는 서비스와 분리된 영역으로 보내고, 백업도 별도 영역에 둔다.
 
 | 결정 | 패턴 | 흔한 빈틈 |
 |------|------|-----------|
 | 인증 | 외부 IdP와 SSO, 게이트웨이에서 토큰 검증 | 서비스가 게이트웨이의 검증만 믿고 토큰을 다시 보지 않음 |
 | 인가 | 게이트웨이는 거친 판단, 서비스는 객체 단위 판단 | 객체 소유 확인 누락(남의 주문 ID로 조회) |
 | 영역 | 공개 접점 → 서비스 → 데이터, 관리 API는 별도 경로 | 관리 API가 공개 API와 같은 엔드포인트·접근 경로를 쓰면서 별도의 인증·인가, 네트워크 접근 제한이 없음 |
-| 데이터 | 저장 시 암호화, 키는 키 관리 서비스, DB 계정 최소 권한 | 애플리케이션 계정이 DB 관리자 권한 |
+| 데이터 | 저장 시 암호화, 키는 키 관리(Key Management) 서비스, DB 계정 최소 권한(Least Privilege) | 애플리케이션 계정이 DB 관리자 권한 |
 | 기본값 | 디버그 기능 제거, 보안 헤더, 안전한 오류 메시지 | 오류 응답에 내부 정보 노출 |
 | 복원력 | 요청 제한, 이중화, 격리 백업 | 백업이 운영 계정으로 삭제 가능 |
 
-- 게이트웨이가 검증한 사용자 정보를 헤더로 넘기는 구조라면, 서비스는 그 헤더를 무조건 믿지 않는다. 게이트웨이를 거치지 않는 경로를 막고, 서비스까지의 통신 경로와 전달된 인증 정보의 무결성(위변조 방지)을 확인한다.
+- 게이트웨이가 검증한 사용자 정보를 헤더로 넘기는 구조라면, 서비스는 그 헤더를 무조건 믿지 않는다. 게이트웨이를 거치지 않는 경로를 막고, 서비스까지의 통신 경로와 전달된 인증 정보의 무결성(Integrity, 위변조 방지)을 확인한다.
 - 인가 구조의 세부는 [Access Control in Practice 3.1 Web·API](../access-control/access-control-in-practice.md#31-webapi)에 있다.
 
 ### 3.2 Cloud
@@ -86,7 +86,7 @@ flowchart LR
 | 관찰 | 관리 API 로그를 별도 보안 계정에 수집, 설정 변경 탐지 | 로그가 같은 계정에 있어 삭제 가능 |
 | 복원력 | 여러 가용 영역, 별도 계정의 백업과 백업 삭제 권한 분리, 변경 불가 백업, 복구 권한 통제, IaC(Infrastructure as Code)로 재구축 | 백업이 같은 계정·같은 관리자 |
 
-- 클라우드에서는 네트워크 위치만으로 신뢰를 판단하지 않으며, **계정 경계와 사용자·워크로드 신원이 핵심적인 통제 경계**로 작동한다. 네트워크 경계도 여전히 한 겹으로 중요하지만, 네트워크 분리만 보고 계정·역할 경계를 놓치기 쉽다.
+- 클라우드에서는 네트워크 위치만으로 신뢰를 판단하지 않으며, **계정 경계와 사용자·워크로드 신원이 핵심적인 통제 경계**로 작동한다. 네트워크 경계도 여전히 한 겹으로 중요하지만, 네트워크 분리(Network Segmentation)만 보고 계정·역할 경계를 놓치기 쉽다.
 - 클라우드 영역 세부는 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
 
 ### 3.3 5G
@@ -96,7 +96,7 @@ flowchart LR
 | 무선 구간 | UE(User Equipment)–gNB(next generation Node B, 5G 기지국) 구간의 AS(Access Stratum) 보안, UE–AMF(Access and Mobility Management Function) 사이의 NAS(Non-Access Stratum) 보안 | [UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md), [Authentication & NAS Security](../../5g-security/security-risks/02-auth-nas/README.md) |
 | RAN–Core 연결 | 전송망과 RAN(Radio Access Network)–Core 인터페이스(N2 등) 보호, 기지국 신원 확인. 인터페이스마다 보호 방식(IPsec, DTLS(Datagram Transport Layer Security) 등)과 적용 조건이 다르다 | [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md) |
 | 코어 내부 | SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security)로 채널을 보호하고 상호 인증으로 상대 NF의 신원을 확인하며, OAuth 2.0 액세스 토큰으로 서비스 접근 권한을 판단. NF 등록·탐색을 맡는 NRF(Network Repository Function) 보호 | [SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
-| 사업자 간 연결 | 로밍 연결을 사업자 경계의 SEPP(Security Edge Protection Proxy)로 한정하고 메시지를 필터링·보호. SEPP 하나로 끝나지 않고 사업자 간 인터페이스(N32) 보호와 사업자 간 보안 정책을 함께 둔다 | [Core Network Security](../../5g-security/security-risks/05-core-security/README.md) |
+| 사업자 간 연결 | 로밍 연결을 사업자 경계의 SEPP(Security Edge Protection Proxy)로 한정하고 메시지를 필터링·보호. SEPP 하나로 끝나지 않고 사업자 간 인터페이스(N32) 보호와 사업자 간 보안 정책(Security Policy)을 함께 둔다 | [Core Network Security](../../5g-security/security-risks/05-core-security/README.md) |
 | 영역 | RAN·전송·코어·운영관리(OAM(Operations, Administration and Maintenance))망 분리, 슬라이스 격리. 슬라이스는 논리적으로 분리된 서비스이며 물리 자원까지 항상 분리되지는 않으므로 격리 수준을 따로 확인한다 | [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
 | 클라우드 기반 | 가상화·컨테이너 플랫폼 위의 NF 격리, 플랫폼 관리 평면 보호 | [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | 복원력 | 코어 NF 지역 이중화, 장애 시 서비스 지속 | — |
@@ -152,10 +152,10 @@ flowchart LR
 |------|------|--------|
 | 1 준비 | 범위, 보안 요구사항, 기존 위협 모델, 관련 규제를 확인하고 설계 자료를 받는다 | 리뷰 범위서, 자료 목록 |
 | 2 이해 | 설계자가 맥락도·영역 경계도·데이터 흐름·신원 흐름을 설명한다 | 리뷰어가 다시 그린 구조도 |
-| 3 분석 | [3.7 리뷰 질문](#37-리뷰-질문)과 대표 공격 경로(외부 침투, 내부 이동, 관리 권한 탈취, 백업 제거)를 구조 위에서 따라간다 | 질문·답변 기록, 경로별 통과 겹 목록 |
+| 3 분석 | [3.7 리뷰 질문](#37-리뷰-질문)과 대표 공격 경로(외부 침투, 내부 이동(Lateral Movement), 관리 권한 탈취, 백업 제거)를 구조 위에서 따라간다 | 질문·답변 기록, 경로별 통과 겹 목록 |
 | 4 확인 | 설계 문서와 실제 구성(인프라 설정, 방화벽·정책, 신원 설정)을 대조한다 | 차이 목록 |
 | 5 정리 | 발견사항을 위험 수준과 함께 정리하고 권고를 낸다 | 리뷰 보고서 |
-| 6 추적 | 조치를 작업 항목으로 연결하고, 수용한 위험은 승인을 받으며, 재검토 시점을 정한다 | 조치 계획, 위험 수용 기록 |
+| 6 추적 | 조치를 작업 항목으로 연결하고, 수용한 위험은 승인을 받으며, 재검토 시점을 정한다 | 조치 계획, 위험 수용(Risk Acceptance) 기록 |
 
 - **4단계를 건너뛰지 않는다.** 설계 문서만 보는 리뷰는 존재하지 않는 시스템을 검토하는 셈이다. 설계와 실제의 차이가 가장 흔한 발견사항이다.
 - 발견사항의 위험 평가와 처리 결정은 [Risk Assessment](../threat-modeling/risk-assessment.md)와 [Risk Treatment](../threat-modeling/risk-treatment.md)를 따른다.
@@ -167,7 +167,7 @@ flowchart LR
 | 영역 | 질문 |
 |------|------|
 | 요구사항·영역 (01) | 보안 요구사항이 검증 가능한 문장으로 있는가, 영역과 신뢰 경계가 그려져 있는가, 요구사항이 통제·구성요소로 매핑되는가 |
-| 겹 (02) | 주요 공격 경로마다 서로 다른 종류의 통제가 둘 이상 있는가, 겹들이 같은 자격 증명·관리 콘솔·키를 공유하지 않는가, 단일 실패 지점 목록이 있는가 |
+| 겹 (02) | 주요 공격 경로마다 서로 다른 종류의 통제가 둘 이상 있는가, 겹들이 같은 자격 증명(Credential)·관리 콘솔·키를 공유하지 않는가, 단일 실패 지점 목록이 있는가 |
 | 접근 판단 (03) | 네트워크 위치가 허용 근거로 남은 경로가 있는가, 모든 자원 접근이 PEP를 지나는가, PDP 장애 시 동작이 정해져 있는가 |
 | 분리 (04) | 영역 간 허용 흐름이 목록으로 있는가, 넓은 허용 규칙이나 Egress 무제한이 있는가, 관리 경로와 백업 영역이 분리되어 있는가 |
 | 기본값 (05) | 출고·배포 상태가 안전한가, 기본 계정·디버그 기능이 남아 있지 않은가, 공격 표면이 지난 릴리스보다 늘었는가 |
@@ -232,7 +232,7 @@ flowchart LR
 ## 8. 재리뷰 조건
 ```
 
-- 위협 모델 문서 템플릿([Threat Modeling in Practice 5.1 위협 모델 문서 템플릿](../threat-modeling/threat-modeling-in-practice.md#51-위협-모델-문서-템플릿))과 같은 구조도·자산 목록을 공유하면 두 산출물을 함께 관리하기 쉽다.
+- 위협 모델 문서 템플릿([Threat Modeling in Practice 5.1 위협 모델 문서 템플릿](../threat-modeling/threat-modeling-in-practice.md#51-위협-모델-문서-템플릿))과 같은 구조도·자산 목록(Asset Inventory)을 공유하면 두 산출물을 함께 관리하기 쉽다.
 
 ### 5.2 요구사항에서 구성요소까지의 추적
 
@@ -259,7 +259,7 @@ flowchart LR
 
 ### 5.3 클라우드 사업자의 아키텍처 원칙
 
-주요 클라우드 사업자는 Well-Architected 같은 이름으로 보안 설계 원칙과 점검 질문을 공개한다. 세부 구성과 용어는 사업자마다 다르지만, 강한 신원 기반 접근 통제, 심층 방어, 보안 활동의 추적 가능성, 보안 통제 자동화, 데이터 보호, 보안 사고 대응과 복구 준비 같은 공통 방향을 강조한다.
+주요 클라우드 사업자는 Well-Architected 같은 이름으로 보안 설계 원칙과 점검 질문을 공개한다. 세부 구성과 용어는 사업자마다 다르지만, 강한 신원 기반 접근 통제, 심층 방어, 보안 활동의 추적 가능성, 보안 통제(Security Control) 자동화, 데이터 보호, 보안 사고(Security Incident) 대응(Incident Response)과 복구 준비 같은 공통 방향을 강조한다.
 사람이 민감 데이터에 직접 접근하는 일의 최소화처럼, 어떤 원칙은 특정 사업자(예: AWS의 보안 설계 원칙)에서 더 명시적으로 드러난다. 한 사업자의 원칙 목록을 모든 사업자의 공통 목록으로 쓰지 않는다.
 
 - 사업자 자료는 해당 플랫폼의 구현 방법을 구체적으로 보여 주는 장점이 있지만, 그 사업자의 서비스를 전제로 한다. 리뷰에서는 이 문서의 원칙·질문을 기준으로 두고, 사업자 자료는 플랫폼별 확인 방법으로 쓴다.

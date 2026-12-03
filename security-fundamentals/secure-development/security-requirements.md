@@ -24,10 +24,10 @@
 
 | 조건 | 나쁜 예 | 좋은 예 |
 |------|---------|---------|
-| 구체적 | 비밀번호를 안전하게 저장한다 | 비밀번호는 승인된 비밀번호 해시 함수와 사용자별 Salt로 저장하고, 원문·가역 암호문으로 저장하지 않는다 |
-| 검증 가능 | 무차별 대입을 막는다 | 같은 계정에 연속 실패가 기준 횟수를 넘으면 지연·추가 확인을 적용하고, 그 동작을 테스트로 확인한다 |
+| 구체적 | 비밀번호를 안전하게 저장한다 | 비밀번호는 승인된 비밀번호 해시 함수(Hash Function)와 사용자별 Salt로 저장하고, 원문·가역 암호문으로 저장하지 않는다 |
+| 검증 가능 | 무차별 대입(Brute Force)을 막는다 | 같은 계정에 연속 실패가 기준 횟수를 넘으면 지연·추가 확인을 적용하고, 그 동작을 테스트로 확인한다 |
 | 범위가 분명 | 모든 데이터를 암호화한다 | 개인정보 필드는 저장 시 암호화하고, 외부 구간 통신은 TLS(Transport Layer Security)로 보호한다 |
-| 근거가 있음 | (근거 없음) | 위협 모델의 "계정 탈취" 위협, 규제의 접근 기록 의무에서 도출 |
+| 근거가 있음 | (근거 없음) | 위협 모델의 "계정 탈취(Account Takeover)" 위협, 규제의 접근 기록 의무에서 도출 |
 | 추적 가능 | (번호 없음) | 고유 ID를 붙여 설계·코드·테스트·증거와 연결 |
 
 - 요구사항은 "무엇을"을 적고, "어떻게"는 가능한 한 설계에 맡긴다. 다만 조직이 특정 라이브러리·알고리즘을 표준으로 정했다면 요구사항에 명시할 수 있다.
@@ -38,11 +38,11 @@
 | 종류 | 의미 | 예 |
 |------|------|----|
 | 보안 기능 요구사항 | 시스템이 제공해야 하는 보안 기능 | 로그인, MFA, 권한 관리 화면, 감사 로그 조회 |
-| 보안 품질(비기능) 요구사항 | 모든 기능이 지켜야 하는 성질 | 모든 입력은 서버에서 검증, 모든 API(Application Programming Interface)는 인가 검사 후 처리, 오류 응답에 내부 정보 미포함 |
+| 보안 품질(비기능) 요구사항 | 모든 기능이 지켜야 하는 성질 | 모든 입력은 서버에서 검증, 모든 API(Application Programming Interface)는 인가(Authorization) 검사 후 처리, 오류 응답에 내부 정보 미포함 |
 | 제약 | 설계·구현 선택을 제한하는 조건 | 승인된 암호 라이브러리만 사용, 특정 지역에만 데이터 저장 |
 
 - 보안 기능은 화면과 기능 명세에 드러나 빠뜨리기 어렵다. 보안 품질 요구사항은 기능 명세에 드러나지 않아 쉽게 빠진다.
-- 보안 요구사항이 빠지거나 충분히 구체화되지 않으면 설계·구현·운영 단계에서 통제가 빠지거나 잘못 적용될 수 있다. 취약점의 원인은 요구사항 누락 외에도 설계 결함, 구현 결함, 구성 오류, 운영 문제, 공급망 문제 등 여러 가지다. 그래서 보안 요구사항은 기능 요구사항과 함께 초기부터 정의하고 설계·구현·검증 단계에서 추적한다.
+- 보안 요구사항이 빠지거나 충분히 구체화되지 않으면 설계·구현·운영 단계에서 통제가 빠지거나 잘못 적용될 수 있다. 취약점(Vulnerability)의 원인은 요구사항 누락 외에도 설계 결함, 구현 결함, 구성 오류, 운영 문제, 공급망(Supply Chain) 문제 등 여러 가지다. 그래서 보안 요구사항은 기능 요구사항과 함께 초기부터 정의하고 설계·구현·검증 단계에서 추적한다.
 
 ## 3. 상세 (Details)
 
@@ -61,11 +61,11 @@ flowchart LR
     R --> V["테스트·검증"]
 ```
 
-텍스트 설명: 보안 요구사항은 하나의 출처에서 나오지 않는다. 데이터 분류, 위협 모델, 규제·계약, ASVS 같은 표준, 조직 정책, 과거 사고와 취약점에서 모아 하나의 목록으로 정리하고, 그 목록이 설계·구현과 테스트·검증의 기준이 된다.
+텍스트 설명: 보안 요구사항은 하나의 출처에서 나오지 않는다. 데이터 분류(Data Classification), 위협 모델, 규제·계약, ASVS 같은 표준, 조직 정책, 과거 사고와 취약점에서 모아 하나의 목록으로 정리하고, 그 목록이 설계·구현과 테스트·검증의 기준이 된다.
 
 | 출처 | 얻는 것 | 예 |
 |------|---------|----|
-| 데이터 분류 | 데이터별 보호 수준 | 개인정보·결제정보 필드의 암호화·마스킹·보존 기간 |
+| 데이터 분류 | 데이터별 보호 수준 | 개인정보·결제정보 필드의 암호화·마스킹·보존 기간(Retention Period) |
 | 위협 모델 | 이 시스템 고유의 위협에 대한 대응 | 결제 금액 변조 위협 → 서버 측 금액 재계산 → [Threat Modeling](../threat-modeling/README.md) |
 | 규제·계약 | 법적·계약상 의무 | 접근 기록 보관, 개인정보 처리 제한, 고객 계약의 보안 조항 |
 | 표준·기준 | 일반적으로 필요한 통제의 목록 | OWASP ASVS, 모바일은 OWASP MASVS(Mobile Application Security Verification Standard) |
@@ -86,7 +86,7 @@ flowchart LR
 | 6. 합의 | 제품 책임자·개발·보안 담당 검토, 제외 항목은 사유와 승인 기록 | 승인된 목록, 제외 기록 |
 
 - 애자일 개발에서는 이 절차를 한 번에 끝내지 않는다. 기준선은 프로젝트 초기에 정하고, 고유 요구사항은 기능마다 사용자 스토리의 수용 기준으로 추가한다.
-- 기준선에서 제외한 요구사항은 그 이유와 승인자를 기록한다. 제외는 잔여 위험의 수용이다 → [Risk Treatment](../threat-modeling/risk-treatment.md).
+- 기준선에서 제외한 요구사항은 그 이유와 승인자를 기록한다. 제외는 잔여 위험(Residual Risk)의 수용이다 → [Risk Treatment](../threat-modeling/risk-treatment.md).
 
 ### 3.3 오용 사례
 
@@ -128,7 +128,7 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 |------|------|------------|
 | Level 1 | 최소 출발점. 일반적인 공격을 막는 기본적이고 중요한 첫 번째 방어 계층 | 모든 애플리케이션의 출발점 |
 | Level 2 | 대부분의 애플리케이션이 목표로 삼아야 하는 수준. 일반적인 공격에 대한 더 깊은 보호와 덜 흔한 공격에 대한 방어 포함 | 민감한 데이터·중요한 업무를 다루는 대부분의 애플리케이션 |
-| Level 3 | 가장 높은 보안 수준을 추구하는 경우. 심층 방어와 구현이 까다로운 추가 통제 포함 | 결제·의료·핵심 기반 시설처럼 침해 영향이 매우 큰 애플리케이션 |
+| Level 3 | 가장 높은 보안 수준을 추구하는 경우. 심층 방어(Defense in Depth)와 구현이 까다로운 추가 통제 포함 | 결제·의료·핵심 기반 시설처럼 침해 영향이 매우 큰 애플리케이션 |
 
 - 수준은 누적된다. Level 2를 달성하려면 Level 1과 Level 2의 요구사항을, Level 3은 Level 1~3의 요구사항을 모두 충족해야 한다.
 - ASVS 5.0에서는 Level 1도 외부 침투 테스트만으로 검증할 수 있다고 보장하지 않는다. 문서·설계 정보·소스 코드 접근이 필요한 요구사항이 있다. 이전 판(4.0)의 "Level 1은 블랙박스 침투 테스트로 검증할 수 있는 수준"이라는 설명은 5.0에는 맞지 않는다.
@@ -152,7 +152,7 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 - 재설정 요청·검증·변경·세션 무효화 결과를 감사 로그에 남기되, 비밀번호와 원본 토큰은 기록하지 않는다.
 ```
 
-- 토큰·응답·세션·알림 기준은 OWASP Forgot Password Cheat Sheet의 권고를 따른 것이다. 감사 로그 기준은 그 Cheat Sheet의 직접 권고가 아니라 일반적인 보안 운영 통제로 덧붙였다.
+- 토큰·응답·세션·알림 기준은 OWASP Forgot Password Cheat Sheet의 권고를 따른 것이다. 감사 로그 기준은 그 Cheat Sheet의 직접 권고가 아니라 일반적인 보안 운영(Security Operations) 통제로 덧붙였다.
 - 보안 수용 기준을 완료 정의(Definition of Done)와 함께 관리하면, 기준을 통과하지 못한 스토리는 완료로 처리되지 않는다.
 
 ### 3.6 요구사항과 테스트 연결
@@ -162,9 +162,9 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 | 요구사항 | 검증 방법 | 증거 |
 |----------|-----------|------|
 | 모든 API는 인가 검사 후 처리 | 다른 사용자 토큰으로 접근하는 자동 테스트, 코드 리뷰 | 테스트 결과, 리뷰 기록 |
-| 질의는 매개변수화 | 정적 분석 규칙, 코드 리뷰 | 분석 결과 |
+| 질의는 매개변수화 | 정적 분석(Static Analysis) 규칙, 코드 리뷰 | 분석 결과 |
 | 재설정 토큰 1회용 | 같은 토큰 재사용 테스트 | 테스트 결과 |
-| 오류 응답에 내부 정보 미포함 | 동적 분석, 오류 유발 테스트 | 스캔 결과 |
+| 오류 응답에 내부 정보 미포함 | 동적 분석(Dynamic Analysis), 오류 유발 테스트 | 스캔 결과 |
 | 관리자 기능 MFA 필수 | MFA 미완료 세션으로 호출하는 테스트 | 테스트 결과 |
 
 - 검증 방법이 정해지지 않은 요구사항은 대개 너무 모호하다. 다시 써야 한다는 신호다.
@@ -175,7 +175,7 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 
 | 영역 | 보안 요구사항 예 |
 |------|-----------------|
-| Web·API | ASVS 기반 기준선, 객체 단위 인가, 입력 검증, 세션 관리 → [Web & Application Security](../web-app-security/README.md) |
+| Web·API | ASVS 기반 기준선, 객체 단위 인가, 입력 검증(Input Validation), 세션 관리(Session Management) → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 저장소 비공개 기본값, 저장 시 암호화, 관리 API 접근 제한, 데이터 저장 지역 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 3GPP는 네트워크 제품 유형마다 SCAS(Security Assurance Specification)를 두어 그 제품의 보안 요구사항과 평가 기준을 정의한다. 일반적인 보안 보증 요구사항은 *3GPP TS 33.117*이 다룬다 → [5G Security](../../5g-security/README.md) |
 | AI | 프롬프트 주입 대응, 모델 출력의 검증, 도구 실행 권한 제한, 학습 데이터 출처 관리 → [AI Security](../../ai-security/README.md) |
@@ -208,7 +208,7 @@ ASVS 5.0은 요구사항을 다음과 같은 주제의 장(Chapter)으로 묶는
 |------|----|
 | 입력·출력 | Encoding and Sanitization, Validation and Business Logic, File Handling |
 | 프런트엔드·API | Web Frontend Security, API and Web Service, WebRTC |
-| 신원·세션·인가 | Authentication, Session Management, Authorization, Self-contained Tokens, OAuth and OIDC |
+| 신원(Identity)·세션·인가 | Authentication, Session Management, Authorization, Self-contained Tokens, OAuth and OIDC |
 | 암호·통신·데이터 | Cryptography, Secure Communication, Data Protection |
 | 구성·코드·로깅 | Configuration, Secure Coding and Architecture, Security Logging and Error Handling |
 
@@ -224,7 +224,7 @@ ASVS 5.0은 요구사항을 다음과 같은 주제의 장(Chapter)으로 묶는
 | 오용 사례(Misuse Case) | 사용 사례를 확장해 시스템을 악의적·부적절하게 쓰는 행위를 표현하고 보안 요구사항을 도출하는 방법. Guttorm Sindre와 Andreas L. Opdahl이 체계화했다 |
 | Abuse Case | 공격자가 시스템을 악용하는 상호작용을 기술하는 방법. Gary McGraw, Paco Hope 등이 소프트웨어 보안 실천에 적용해 소개했다(용어를 처음 만들었다는 뜻은 아니다) |
 | SQUARE(Security Quality Requirements Engineering) | 카네기멜런대 SEI(Software Engineering Institute)가 개발한 보안 요구사항 공학 방법론. 9단계 절차로 프로젝트 초기에 보안 요구사항을 도출·분류·우선순위화하고 이해관계자와 검토·합의한다 |
-| *ISO/IEC 27034* | 조직 수준의 ONF(Organization Normative Framework)에 모은 애플리케이션 보안 통제를, 애플리케이션 수준의 ANF(Application Normative Framework)에서 그 애플리케이션의 위험과 환경에 맞게 선택·적용하고 결과와 검증 증거를 기록하는 관리 체계 |
+| *ISO/IEC 27034* | 조직 수준의 ONF(Organization Normative Framework)에 모은 애플리케이션 보안 통제(Security Control)를, 애플리케이션 수준의 ANF(Application Normative Framework)에서 그 애플리케이션의 위험과 환경에 맞게 선택·적용하고 결과와 검증 증거를 기록하는 관리 체계 |
 | *NIST SP 800-160 Vol. 1 Rev. 1* (Engineering Trustworthy Secure Systems) | 이해관계자의 보호 필요와 보안 요구사항을 도출하고 이를 시스템 보안 요구사항으로 구체화하는 시스템 보안 공학 과정 |
 
 ### 5.3 추적표
@@ -245,7 +245,7 @@ ASVS 5.0은 요구사항을 다음과 같은 주제의 장(Chapter)으로 묶는
 - 이전: [SSDF & Maturity Models](ssdf-maturity-models.md)
 - 다음: [Secure Coding](secure-coding.md)
 - 위협에서 요구사항으로: [Threat Modeling Fundamentals](../threat-modeling/threat-modeling-fundamentals.md), [STRIDE](../threat-modeling/stride.md)
-- 제외 요구사항과 위험 수용: [Risk Treatment](../threat-modeling/risk-treatment.md)
+- 제외 요구사항과 위험 수용(Risk Acceptance): [Risk Treatment](../threat-modeling/risk-treatment.md)
 - 로드맵: [Secure Development](README.md)
 
 ## 출처

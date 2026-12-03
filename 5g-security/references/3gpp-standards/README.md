@@ -11,7 +11,7 @@
 
 | 표준 | 제목 / 내용 | 관련 이슈 영역 |
 |------|-------------|----------------|
-| ***TS 33.501*** | 5G System 보안 아키텍처 및 절차 (핵심 보안 규격) | 인증, NAS/AS 보안, 키 관리, SUCI, SBA 보안 전반 |
+| ***TS 33.501*** | 5G System 보안 아키텍처 및 절차 (핵심 보안 규격) | 인증, NAS/AS 보안, 키 관리(Key Management), SUCI, SBA 보안 전반 |
 | ***TR 33.809*** | False Base Station(FBS) 대응 보안 강화 연구 | FBS, Rogue gNB, IMSI/SUPI catching |
 | ***TS 33.536*** | V2X 서비스 보안 | V2X 메시지 위조, Sybil, Replay |
 | ***TS 33.117*** | 보안 보증(SCAS) 카탈로그 | Supply Chain |
@@ -83,8 +83,8 @@
 
 ## 공식 접근 경로
 
-- 3GPP Specification Search: `https://www.3gpp.org/specifications-technologies/specifications-search`
-- 3GPP FTP (전체 규격 저장소): `https://www.3gpp.org/ftp/Specs/archive/`
+- 3GPP Specification Search: [https://www.3gpp.org/specifications-technologies/specifications-search](https://www.3gpp.org/specifications-technologies/specifications-search)
+- 3GPP FTP (전체 규격 저장소): [https://www.3gpp.org/ftp/Specs/archive/](https://www.3gpp.org/ftp/Specs/archive/)
   - 팁: `33 series`(Security) 폴더에서 33.501, 33.809 등 핵심 보안 규격 확인
 - O-RAN Alliance 규격: O-RAN Alliance 공식 사이트의 Specifications
 

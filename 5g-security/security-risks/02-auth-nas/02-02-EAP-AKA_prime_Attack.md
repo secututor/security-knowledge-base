@@ -1,7 +1,7 @@
 # 02-02. EAP-AKA' Attack
 
 ## 개요
-EAP 기반 인증 절차의 오용 또는 구현 취약점
+EAP 기반 인증 절차의 오용 또는 구현 취약점(Vulnerability)
 
 ## 관련 US 가이드라인
 US-1

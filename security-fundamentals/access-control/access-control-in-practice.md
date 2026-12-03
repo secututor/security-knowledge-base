@@ -9,7 +9,7 @@
 
 | 앞선 문서 | 이 문서에서 쓰는 내용 |
 |-----------|----------------------|
-| [Access Control Fundamentals](access-control-fundamentals.md) | 판단·집행 분리, 기본 거부, 완전 중재, 판단 계층 |
+| [Access Control Fundamentals](access-control-fundamentals.md) | 판단·집행 분리, 기본 거부(Default Deny), 완전 중재(Complete Mediation), 판단 계층 |
 | [DAC & MAC](dac-mac.md) | 운영체제·컨테이너의 파일 권한과 MAC(Mandatory Access Control) 프로필 |
 | [RBAC](rbac.md) | 직무 역할, 범위가 있는 역할 배정, Kubernetes·클라우드 RBAC(Role-Based Access Control) |
 | [ABAC & PBAC](abac-pbac.md) | 속성 조건, 태그 기반 정책, 속성의 신뢰 |
@@ -37,7 +37,7 @@ flowchart LR
 서비스가 데이터베이스를 읽을 때는 행·테넌트 필터가, 클라우드 자원을 쓸 때는 서비스 계정의 IAM(Identity and Access Management) 정책이, 그 아래에서는 운영체제의 파일 권한과 MAC가 다시 작동한다.
 
 - 각 겹은 **볼 수 있는 정보가 다르다.** 게이트웨이는 객체 소유를 모르고, 데이터 계층은 업무 규칙을 모른다. 그래서 "어느 겹이 무엇을 최종 책임지는가"를 정해 두어야 한다 → [Access Control Fundamentals 3.2 인가는 어느 계층에서 하는가](access-control-fundamentals.md#32-인가는-어느-계층에서-하는가)
-- 위쪽 겹은 **사용자의 권한**, 아래쪽 겹은 **서비스의 권한**으로 판단한다. 서비스 계정의 권한이 넓으면, 위쪽 인가가 한 번 뚫릴 때 아래쪽이 막아 주지 못한다. 서비스 계정 최소 권한이 심층 방어의 바닥이다.
+- 위쪽 겹은 **사용자의 권한**, 아래쪽 겹은 **서비스의 권한**으로 판단한다. 서비스 계정의 권한이 넓으면, 위쪽 인가가 한 번 뚫릴 때 아래쪽이 막아 주지 못한다. 서비스 계정 최소 권한이 심층 방어(Defense in Depth)의 바닥이다.
 
 ### 2.2 모델 고르기
 
@@ -94,7 +94,7 @@ flowchart LR
 | 판단 근거 | 사용자·그룹·Service Account, 요청한 자원·동사, 생성하려는 객체 내용 |
 | 자주 뚫리는 곳 | `cluster-admin` 바인딩, `system:masters` 그룹 인증서 발급, `bind`·`escalate`·`impersonate`, Pod·워크로드 생성·수정 권한으로 같은 네임스페이스의 더 높은 권한 Service Account 사용, 토큰 자동 마운트 방치, 특권 컨테이너, Admission 예외 범위 |
 
-- RBAC는 **누가** 요청하는지를, Admission 정책은 **무엇을** 만들려는지를 본다. 둘 중 하나만 있으면 다른 쪽 경로로 권한이 새어 나간다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지), [Policy Engines 5.4 Kubernetes Admission 정책](policy-engines.md#54-kubernetes-admission-정책)
+- RBAC는 **누가** 요청하는지를, Admission 정책은 **무엇을** 만들려는지를 본다. 둘 중 하나만 있으면 다른 쪽 경로로 권한이 새어 나간다 → [RBAC 5.2 Kubernetes RBAC의 권한 상승(Privilege Escalation) 방지](rbac.md#52-kubernetes-rbac의-권한-상승-방지), [Policy Engines 5.4 Kubernetes Admission 정책](policy-engines.md#54-kubernetes-admission-정책)
 - 워크로드 쪽은 Service Account 분리, 토큰 자동 마운트 해제, root가 아닌 실행, capability 최소화를 기본으로 둔다 → [Least Privilege 3.5 프로그램·서비스의 최소 권한](least-privilege.md#35-프로그램서비스의-최소-권한)
 
 ### 3.3 클라우드
@@ -146,7 +146,7 @@ flowchart LR
 |------|------|
 | PEP | 애플리케이션, 운영체제, 파일 서버, 데이터베이스, 관리 콘솔, 데이터 플랫폼 |
 | PDP | 디렉터리 그룹·역할 정책, 애플리케이션 정책, PAM(Privileged Access Management) 정책, 데이터베이스 권한·행 수준 보안 |
-| 모델 | 디렉터리 그룹을 활용한 RBAC, 파일·폴더 ACL 기반 DAC(Discretionary Access Control), 데이터 분류·사용자·환경 속성을 정책에서 평가하는 마스킹·접근 정책(ABAC), 특권 계정은 PAM으로 통제. 태그를 분류 표시로만 쓰고 정책 평가에 쓰지 않는다면 ABAC가 아니다 |
+| 모델 | 디렉터리 그룹을 활용한 RBAC, 파일·폴더 ACL 기반 DAC(Discretionary Access Control), 데이터 분류(Data Classification)·사용자·환경 속성을 정책에서 평가하는 마스킹·접근 정책(ABAC), 특권 계정은 PAM으로 통제. 태그를 분류 표시로만 쓰고 정책 평가에 쓰지 않는다면 ABAC가 아니다 |
 | 자주 뚫리는 곳 | 입사·이동·퇴사 시 권한 회수 누락, 장기 미사용 계정, 공유 계정, 특권 계정과 업무 계정 미분리, 관리자 권한 상시 부여, 그룹 중첩으로 숨은 권한, Everyone·전체 공유, 동일 로컬 관리자 비밀번호, 애플리케이션 DB 계정의 과도한 권한, 데이터 웨어하우스의 넓은 분석가 권한 |
 
 - 데이터 계층의 인가를 애플리케이션 로그인만으로 대신하지 않는다. DB 권한과 행 수준 보안을 함께 둔다 → [Authorization Attacks 6.3 데이터 접근 계층에서 막기](authorization-attacks.md#63-데이터-접근-계층에서-막기)

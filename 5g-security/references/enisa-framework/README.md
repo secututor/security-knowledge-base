@@ -12,7 +12,7 @@
 
 | 코드 | 자료 | 다루는 문제 |
 |------|------|-------------|
-| **EU-1** | ENISA 5G Threat Landscape | 5G 자산·위협·취약점·공격 가능성·보안통제를 종합한 기본 위협 지형 자료 |
+| **EU-1** | ENISA 5G Threat Landscape | 5G 자산·위협·취약점(Vulnerability)·공격 가능성·보안통제를 종합한 기본 위협 지형 자료 |
 | **EU-2** | ENISA 5G Security Controls Matrix | 상세 보안통제 매트릭스 (399개 통제, 110개 자산 유형, 2개 5G 아키텍처, 3개 클라우드 배포 모델) |
 | **EU-3** | ENISA Security in 5G Specifications | 3GPP 보안 규격과 주요 security control 해설 |
 
@@ -38,7 +38,7 @@
 
 ## 공식 접근 경로
 
-- ENISA Publications Portal: `https://www.enisa.europa.eu/publications`
+- ENISA Publications Portal: [https://www.enisa.europa.eu/publications](https://www.enisa.europa.eu/publications)
   - 검색어: `5G Threat Landscape`, `5G Security Controls Matrix`, `Security in 5G Specifications`
 
 ---

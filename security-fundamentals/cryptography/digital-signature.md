@@ -4,10 +4,10 @@
 
 ## 1. 개요 (What)
 
-디지털 서명(Digital Signature)은 **개인키로 데이터에 서명하고, 누구나 공개키로 그 서명을 검증할 수 있게 하는 공개키 암호 기능**이다.
+디지털 서명(Digital Signature)은 **개인키로 데이터에 서명하고, 누구나 공개키로 그 서명을 검증할 수 있게 하는 공개키 암호(Public-Key Cryptography) 기능**이다.
 서명이 검증되면 "이 데이터는 개인키 소유자가 만들었고, 그 뒤로 바뀌지 않았다"는 것을 확인할 수 있다.
 
-**왜 필요한가.** MAC(Message Authentication Code)도 무결성과 출처를 확인해 주지만, 비밀키를 공유한 양쪽 모두 같은 태그를 만들 수 있다.
+**왜 필요한가.** MAC(Message Authentication Code)도 무결성(Integrity)과 출처를 확인해 주지만, 비밀키를 공유한 양쪽 모두 같은 태그를 만들 수 있다.
 그래서 제3자에게 "누가 만들었는지"를 증명하지 못하고, 키를 공유하지 않은 사람은 검증조차 할 수 없다(→ [Hashing & MAC 3.1 MAC과 디지털 서명의 차이](hashing-mac.md#31-mac과-디지털-서명의-차이)).
 디지털 서명은 **서명은 한 사람만, 검증은 누구나** 할 수 있어 이 한계를 넘는다.
 
@@ -41,7 +41,7 @@ flowchart LR
 ### 2.2 왜 해시한 뒤 서명하는가 (Hash-then-Sign)
 
 - 공개키 연산은 느리고 입력 크기가 제한된다. 긴 데이터 대신 **고정 길이 해시값**에 서명한다.
-- 그 결과 서명의 안전성은 **서명 알고리즘과 해시 함수 둘 다**에 달려 있다.
+- 그 결과 서명의 안전성은 **서명 알고리즘과 해시 함수(Hash Function) 둘 다**에 달려 있다.
   해시 충돌을 만들 수 있으면, 서로 다른 두 문서가 같은 해시를 가져 한쪽에 받은 서명을 다른 쪽에 그대로 쓸 수 있다.
   이 때문에 충돌 공격이 실용화된 MD5(Message Digest 5)·SHA(Secure Hash Algorithm)-1은 서명에 쓰지 않는다(→ [Hashing & MAC 2.2 대표 해시 계열](hashing-mac.md#22-대표-해시-계열)).
 
@@ -49,7 +49,7 @@ flowchart LR
 
 RSA(Rivest-Shamir-Adleman)에서는 서명 연산이 수학적으로 복호화와 비슷해 "개인키로 암호화하는 것"이라고 설명하는 경우가 많다. 하지만 정확하지 않다.
 
-- 서명은 **기밀성을 제공하지 않는다.** 메시지는 그대로 보이며, 공개키를 가진 누구나 검증한다.
+- 서명은 **기밀성(Confidentiality)을 제공하지 않는다.** 메시지는 그대로 보이며, 공개키를 가진 누구나 검증한다.
 - ECDSA(Elliptic Curve Digital Signature Algorithm)·EdDSA(Edwards-curve Digital Signature Algorithm)·ML-DSA 같은 서명 방식에는 대응하는 "암호화" 연산 자체가 없다.
 - 서명과 암호화는 **별도의 기능**으로 보고, 키도 용도별로 분리한다.
 
@@ -69,7 +69,7 @@ RSA(Rivest-Shamir-Adleman)에서는 서명 연산이 수학적으로 복호화�
 ### 3.2 ECDSA의 Nonce 문제
 
 ECDSA는 서명할 때마다 일회용 비밀 값(Nonce k)을 새로 만든다. 이 값이 두 서명에서 같거나 일부라도 예측 가능하면, **공개된 서명 두 개로 개인키를 계산**할 수 있다.
-난수 생성기 결함으로 실제 개인키가 유출된 사례가 있다.
+난수 생성기(RNG(Random Number Generator)) 결함으로 실제 개인키가 유출된 사례가 있다.
 
 - 대응 1: **Deterministic ECDSA** — Nonce를 난수 생성기 대신 개인키와 메시지로부터 정해진 절차로 만든다. 같은 메시지에는 같은 값, 다른 메시지에는 예측할 수 없는 다른 값이 나온다. 검증 방법은 기존과 같다. → [5.2 Deterministic ECDSA](digital-signature.md#52-deterministic-ecdsa--rfc-6979와-fips-186-5의-관계)
 - 대응 2: 처음부터 Deterministic Nonce를 쓰도록 설계된 **EdDSA**
@@ -96,7 +96,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption
 서명 검증이 성공해도 그것은 "**이 공개키의 짝인 개인키**로 서명했다"는 뜻일 뿐이다. 그 공개키가 정말 주장하는 주체의 것인지는 별개의 문제다.
 
 - 공격자가 자신의 공개키를 상대방 것인 척 건네면, 공격자가 서명한 위조 데이터도 검증을 통과한다.
-- 그래서 공개키를 주체 신원과 묶어 주는 **인증서와 CA(Certificate Authority)** 가 필요하다. 인증서 자체도 CA의 디지털 서명이다.
+- 그래서 공개키를 주체 신원(Identity)과 묶어 주는 **인증서와 CA(Certificate Authority)** 가 필요하다. 인증서 자체도 CA의 디지털 서명이다.
   → [PKI & Certificates](../pki-identity/pki-certificates.md)
 
 ### 3.5 시간과 키 폐기
@@ -112,7 +112,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption
 | PKI | X.509 인증서는 CA가 주체 공개키에 서명한 데이터다 → [PKI & Certificates](../pki-identity/pki-certificates.md) |
 | Web·API | JWT의 서명(RS256=RSA, ES256=ECDSA, EdDSA). HS256은 서명이 아니라 HMAC(Hash-based MAC)이다 → [Hashing & MAC](hashing-mac.md) |
 | 인증 | FIDO2/WebAuthn(Web Authentication)·Passkey는 서버가 보낸 Challenge에 기기의 개인키로 서명해 로그인한다 |
-| 소프트웨어 공급망 | 코드 서명, 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
+| 소프트웨어 공급망(Software Supply Chain) | 코드 서명, 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
 | 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) (작성 예정) |
 | Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 서명 키를 보관하고, 개인키를 반출하지 않은 채 서명 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정) |
 
@@ -126,7 +126,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption
 | 서명 검증 생략·검증 결과 무시 | 위조 데이터 수용 | 검증 실패 시 반드시 거부, 검증 경로 테스트 |
 | JWT `alg` 헤더를 그대로 신뢰 | `none` 알고리즘 허용, RS256 공개키를 HS256 비밀키로 쓰는 알고리즘 혼동 공격 | 서버가 허용 알고리즘을 고정, 키와 알고리즘을 묶어 관리 |
 | 공개키 출처 미확인 | 공격자 공개키로 검증 통과 | 인증서 체인 검증, key pinning 검토 |
-| 개인키를 소스·서버 파일에 저장 | 키 유출로 서명 위조 | HSM/KMS 보관, 접근 통제와 로깅 |
+| 개인키를 소스·서버 파일에 저장 | 키 유출로 서명 위조 | HSM/KMS 보관, 접근 통제(Access Control)와 로깅 |
 | 한 키를 서명·암호화에 겸용 | 용도 간 공격 전이 | 용도별 키 분리 |
 | 유출 키 폐기 지연 | 유출 뒤 위조 서명 계속 유효 | 폐기 절차·인증서 수명 단축 |
 | 장기 서명에 기존 알고리즘만 사용 | 양자 컴퓨터 등장 후 위조 가능 | 서명 인벤토리 작성, PQC·하이브리드 전환 계획 |
@@ -215,12 +215,12 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption
 
 | 문서 | 판 / 지위 | 인용 위치 | 공식 링크 |
 |------|-----------|-----------|-----------|
-| *NIST FIPS 186-5* "Digital Signature Standard (DSS)" | Final | 승인 알고리즘, DSA 지위, Deterministic ECDSA | https://doi.org/10.6028/NIST.FIPS.186-5 |
-| *NIST FIPS 204* "Module-Lattice-Based Digital Signature Standard" | Final | 파라미터별 크기 | https://doi.org/10.6028/NIST.FIPS.204 |
-| *NIST FIPS 205* "Stateless Hash-Based Digital Signature Standard" | Final | 파라미터별 크기 | https://doi.org/10.6028/NIST.FIPS.205 |
+| *NIST FIPS 186-5* "Digital Signature Standard (DSS)" | Final | 승인 알고리즘, DSA 지위, Deterministic ECDSA | [https://doi.org/10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5) |
+| *NIST FIPS 204* "Module-Lattice-Based Digital Signature Standard" | Final | 파라미터별 크기 | [https://doi.org/10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204) |
+| *NIST FIPS 205* "Stateless Hash-Based Digital Signature Standard" | Final | 파라미터별 크기 | [https://doi.org/10.6028/NIST.FIPS.205](https://doi.org/10.6028/NIST.FIPS.205) |
 | *NIST FIPS 206* (FN-DSA) | 개발 중 | — | — |
-| *IETF RFC 6979* | Informational | Deterministic Nonce 생성 절차 | https://www.rfc-editor.org/rfc/rfc6979 |
-| *IETF RFC 7515* (JWS) | Standards Track | — | https://www.rfc-editor.org/rfc/rfc7515 |
+| *IETF RFC 6979* | Informational | Deterministic Nonce 생성 절차 | [https://www.rfc-editor.org/rfc/rfc6979](https://www.rfc-editor.org/rfc/rfc6979) |
+| *IETF RFC 7515* (JWS) | Standards Track | — | [https://www.rfc-editor.org/rfc/rfc7515](https://www.rfc-editor.org/rfc/rfc7515) |
 | *3GPP TS 33.501* | V19.7.0, Release 19 | SBA Access Token | 위 [5.4](digital-signature.md#54-5g-sba-access-token) 표 참조 |
 
 - 그 외 내용은 디지털 서명의 일반 원리를 재구성한 해설이다.

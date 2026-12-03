@@ -11,7 +11,7 @@ FIDO(Fast IDentity Online)2는 **비밀번호 대신 공개키 서명으로 로�
 - **WebAuthn(Web Authentication)**: 웹 사이트(서버)와 브라우저 사이의 API(Application Programming Interface). W3C 규격이다.
 - **CTAP(Client to Authenticator Protocol)**: 브라우저·OS(Operating System)와 외부 보안 키·휴대폰 같은 인증기(Authenticator) 사이의 통신 규약. FIDO Alliance 규격이다.
 
-**Passkey**는 이 FIDO 자격증명(Credential)을 비밀번호를 대신하는 로그인 수단으로 쓰는 형태를 가리키는 이름이다.
+**Passkey**는 이 FIDO 자격 증명(Credential)을 비밀번호를 대신하는 로그인 수단으로 쓰는 형태를 가리키는 이름이다.
 클라우드 계정을 통해 여러 기기에 **동기화되는 Passkey**와, 보안 키처럼 **한 기기에 고정된 Passkey**가 있다.
 
 이 문서는 [Authentication Methods](authentication-methods.md)에서 피싱 저항성이 가장 강한 방식으로 분류한 FIDO2의 동작 원리와 도입 시 판단 기준을 다룬다.
@@ -57,7 +57,7 @@ sequenceDiagram
     S->>S: 검증 후 공개키 저장
 ```
 
-텍스트 설명: 서버가 Challenge와 사이트 정보를 보내면, 브라우저는 인증기에 키 생성을 요청한다. 인증기는 지문이나 PIN(Personal Identification Number)으로 사용자를 확인한 뒤 이 사이트 전용 키 쌍을 만들고 공개키와 자격증명 ID(Credential ID)를 돌려준다.
+텍스트 설명: 서버가 Challenge와 사이트 정보를 보내면, 브라우저는 인증기에 키 생성을 요청한다. 인증기는 지문이나 PIN(Personal Identification Number)으로 사용자를 확인한 뒤 이 사이트 전용 키 쌍을 만들고 공개키와 자격 증명 ID(Credential ID)를 돌려준다.
 브라우저는 실제 접속 중인 Origin과 Challenge를 응답에 기록해 서버로 보내고, 서버는 이를 확인한 뒤 공개키를 사용자 계정에 저장한다.
 
 ### 2.3 인증 (Authentication)
@@ -116,16 +116,16 @@ sequenceDiagram
 | 적합한 곳 | 일반 소비자 서비스, 비밀번호 대체 | 관리자 계정, 고보증 환경(규제·정부) |
 
 - 동기화 Passkey도 피싱 저항성은 그대로 갖는다. 달라지는 것은 **키가 어디에 존재할 수 있는가**다.
-- 동기화 Passkey의 위험은 피싱이 아니라 **동기화 계정 탈취**와 그 계정의 복구 절차다. 따라서 제공자 계정 자체를 강하게 보호해야 한다.
+- 동기화 Passkey의 위험은 피싱이 아니라 **동기화 계정 탈취(Account Takeover)**와 그 계정의 복구 절차다. 따라서 제공자 계정 자체를 강하게 보호해야 한다.
 - 서버는 인증기 데이터의 백업 관련 플래그로 동기화 가능 여부를 알 수 있다(아래 5.1). 고보증 계정에 기기 고정 키만 허용하는 정책에 쓸 수 있다.
 
 ### 3.3 사용자 이름 없는 로그인
 
-인증기 안에 사용자 정보까지 저장하는 자격증명을 **Discoverable Credential**(예전 이름 Resident Key·Resident Credential)이라 한다. WebAuthn API에는 하위 호환을 위해 `residentKey` 같은 예전 명칭이 남아 있다. Passkey는 보통 이 형태다.
+인증기 안에 사용자 정보까지 저장하는 자격 증명을 **Discoverable Credential**(예전 이름 Resident Key·Resident Credential)이라 한다. WebAuthn API에는 하위 호환을 위해 `residentKey` 같은 예전 명칭이 남아 있다. Passkey는 보통 이 형태다.
 
 - 사용자는 아이디를 입력하지 않고 "Passkey로 로그인"만 누르면, 인증기가 이 사이트용 계정 목록을 보여준다.
 - 로그인 입력란의 자동 완성 목록에 Passkey를 함께 보여주는 방식(Conditional UI(User Interface))도 쓰인다. WebAuthn의 Conditional Mediation 기능으로, RP가 인증 요청에 `mediation: "conditional"`을 지정하면 브라우저가 인증 창을 바로 띄우지 않고 사용자가 입력란을 선택할 때 Passkey를 제시한다. 비밀번호에서 Passkey로 자연스럽게 옮겨 가게 한다.
-- Discoverable이 아닌 자격증명은 서버가 먼저 사용자를 식별한 뒤 그 사용자의 Credential ID 목록을 인증기에 보내야 한다. 보안 키를 2단계 인증용으로만 쓰던 예전 방식이 이렇다.
+- Discoverable이 아닌 자격 증명은 서버가 먼저 사용자를 식별한 뒤 그 사용자의 Credential ID 목록을 인증기에 보내야 한다. 보안 키를 2단계 인증용으로만 쓰던 예전 방식이 이렇다.
 
 ### 3.4 다른 기기로 로그인 (Cross-device)
 
@@ -189,13 +189,13 @@ PC에 Passkey가 없어도 휴대폰의 Passkey로 PC 브라우저에 로그인�
 | 서버가 Origin 검증 생략 | 다른 사이트에서 만든 서명 수용 → 피싱 저항성 상실 | 허용 Origin 목록과 정확히 비교 |
 | RP ID 해시 검증 생략 | 다른 RP용 응답 수용 | 인증기 데이터의 RP ID 해시 확인 |
 | UV 요구 후 UV 플래그 미확인 | 지문·PIN 없이 통과 | 정책에 맞게 UP·UV 플래그 검증 |
-| Credential ID와 사용자 연결 미확인 | 다른 사용자의 자격증명으로 로그인 | 서명 검증에 쓴 공개키가 그 계정 소유인지 확인 |
+| Credential ID와 사용자 연결 미확인 | 다른 사용자의 자격 증명으로 로그인 | 서명 검증에 쓴 공개키가 그 계정 소유인지 확인 |
 | 비밀번호·SMS 로그인 경로 유지 | Passkey를 우회해 약한 경로로 탈취 | 약한 경로 단계적 제거, 고위험 계정은 Passkey 전용 |
 | 복구 절차가 약함 | 복구 경로로 계정 탈취 | 예비 Passkey·보안 키, 강한 복구 절차 |
 | 고보증 계정에 동기화 Passkey 허용 | 제공자 계정 탈취 시 키 복제 | 백업 플래그·Attestation으로 기기 고정 키만 허용 |
 | 검증 로직 직접 구현 | 파싱·검증 누락 | 검증된 WebAuthn 서버 라이브러리 사용 |
 
-점검 시 확인할 것: Challenge 생성·1회성·만료, Origin·RP ID 해시 검증, UP·UV 플래그 정책과 검증, 자격증명-계정 연결, 서명 카운터 처리, 비밀번호 등 대체 로그인 경로 존재 여부, 복구 절차, 고보증 계정의 인증기 제한(기기 고정·Attestation), 사용 중인 WebAuthn 라이브러리 버전.
+점검 시 확인할 것: Challenge 생성·1회성·만료, Origin·RP ID 해시 검증, UP·UV 플래그 정책과 검증, 자격 증명-계정 연결, 서명 카운터 처리, 비밀번호 등 대체 로그인 경로 존재 여부, 복구 절차, 고보증 계정의 인증기 제한(기기 고정·Attestation), 사용 중인 WebAuthn 라이브러리 버전.
 
 ## 5. 심화 (Advanced)
 
@@ -210,28 +210,28 @@ PC에 Passkey가 없어도 휴대폰의 Passkey로 PC 브라우저에 로그인�
 | RP ID 해시 | 32바이트 | RP ID의 SHA(Secure Hash Algorithm)-256 해시 |
 | 플래그 | 1바이트 | 아래 표 |
 | 서명 카운터 (Sign Count) | 4바이트 | 인증기가 서명할 때마다 늘리는 값 (부호 없는 big-endian 정수). 지원하지 않으면 0 |
-| 자격증명 데이터 (Attested Credential Data) | 가변 | 등록 시에만(AT=1): AAGUID, Credential ID, 공개키. 인증 응답에는 포함되지 않는다 |
+| 자격 증명 데이터 (Attested Credential Data) | 가변 | 등록 시에만(AT=1): AAGUID, Credential ID, 공개키. 인증 응답에는 포함되지 않는다 |
 | 확장 데이터 | 가변 | 확장 기능 사용 시 |
 
 | 플래그 | 뜻 |
 |--------|----|
 | UP | User Presence 수행 |
 | UV | User Verification 수행 |
-| BE(Backup Eligibility) | 이 자격증명이 백업(동기화)될 수 있는 종류인지 |
+| BE(Backup Eligibility) | 이 자격 증명이 백업(동기화)될 수 있는 종류인지 |
 | BS(Backup State) | 현재 백업(동기화)된 상태인지 |
-| AT(Attested credential data) | 자격증명 데이터 포함 (등록 시) |
+| AT(Attested credential data) | 자격 증명 데이터 포함 (등록 시) |
 | ED(Extension Data) | 확장 데이터 포함 |
 
 | BE | BS | 의미 |
 |:---:|:---:|------|
-| 0 | 0 | 단일 기기 자격증명 (Single-device credential) |
+| 0 | 0 | 단일 기기 자격 증명 (Single-device credential) |
 | 0 | 1 | 허용되지 않는 조합 |
-| 1 | 0 | 다중 기기 자격증명, 현재 백업되지 않음 |
-| 1 | 1 | 다중 기기 자격증명, 현재 백업됨 |
+| 1 | 0 | 다중 기기 자격 증명, 현재 백업되지 않음 |
+| 1 | 1 | 다중 기기 자격 증명, 현재 백업됨 |
 
-- BE는 자격증명 생성 시 정해지고 바뀌지 않는다. BS는 현재 백업 상태를 나타내므로 바뀔 수 있다.
-- BE=0이면 단일 기기 자격증명으로 볼 수 있다. 다만 이 플래그가 나타내는 것은 **백업 가능성**이며, 이를 "개인키가 어떤 방법으로도 복제될 수 없다"는 보증으로 확대해석하지 않는다. 하드웨어 보관을 확인하려면 Attestation이 필요하다(3.6).
-- 저장된 카운터와 새 카운터가 모두 0이 아니고 새 값이 이전 값 이하라면 인증기 복제를 **의심할 수 있는 신호**다. 확정 증거는 아니다. 기기 오작동이나 응답 처리 순서의 경쟁 상태(Race Condition)도 원인이 될 수 있다.
+- BE는 자격 증명 생성 시 정해지고 바뀌지 않는다. BS는 현재 백업 상태를 나타내므로 바뀔 수 있다.
+- BE=0이면 단일 기기 자격 증명으로 볼 수 있다. 다만 이 플래그가 나타내는 것은 **백업 가능성**이며, 이를 "개인키가 어떤 방법으로도 복제될 수 없다"는 보증으로 확대해석하지 않는다. 하드웨어 보관을 확인하려면 Attestation이 필요하다(3.6).
+- 저장된 카운터와 새 카운터가 모두 0이 아니고 새 값이 이전 값 이하라면 인증기 복제를 **의심할 수 있는 신호**다. 확정 증거는 아니다. 기기 오작동이나 응답 처리 순서의 경쟁 조건(Race Condition)도 원인이 될 수 있다.
 - 카운터를 지원하지 않는 인증기는 계속 0을 보낸다. 동기화 Passkey도 0인 경우가 흔하지만 항상 그렇지는 않다.
 
 ### 5.2 서버 검증 절차 (요약)

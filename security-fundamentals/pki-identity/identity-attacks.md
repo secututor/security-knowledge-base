@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-신원 공격(Identity Attack)은 **시스템을 부수는 대신 정상 사용자로 로그인하는** 공격이다. 공격자는 취약점을 찾기보다 비밀번호, MFA(Multi-Factor Authentication) 승인, 세션 쿠키, 토큰, 해시처럼 **"인증된 사용자임을 증명하는 자료"** 를 얻으려 한다. 그것을 얻으면 방화벽과 접근 통제는 공격자를 정상 사용자로 본다.
+신원 공격(Identity Attack)은 **시스템을 부수는 대신 정상 사용자로 로그인하는** 공격이다. 공격자는 취약점(Vulnerability)을 찾기보다 비밀번호, MFA(Multi-Factor Authentication) 승인, 세션 쿠키, 토큰, 해시처럼 **"인증된 사용자임을 증명하는 자료"** 를 얻으려 한다. 그것을 얻으면 방화벽(Firewall)과 접근 통제(Access Control)는 공격자를 정상 사용자로 본다.
 
 | 공격자가 노리는 것 | 대표 공격 | 이 문서 |
 |-------------------|-----------|---------|
@@ -40,7 +40,7 @@ flowchart TD
 텍스트 설명: 공격자는 먼저 비밀번호 등 자격 증명을 얻고(추측, 유출 목록, 피싱), MFA를 우회해 인증을 통과한다. 인증 결과로 받은 세션·토큰을 확보한 뒤, 내부에서 해시·티켓 같은 대체 인증 자료를 훔쳐 더 높은 권한으로 이동한다. 마지막으로 자기 MFA 수단을 등록하거나 OAuth 앱을 등록하거나 발급자(IdP(Identity Provider), 서명 키)를 장악해 비밀번호가 바뀌어도 다시 들어올 수 있게 한다.
 
 - 방어도 이 흐름에 맞춰 **여러 단계에** 둔다. 앞 단계(비밀번호)만 막으면 피싱·세션 탈취로 우회되고, 뒤 단계(세션)만 막으면 계정 자체가 넘어간다.
-- 마지막 단계(지속성)는 비밀번호 재설정만으로 끝나지 않는다. 사고 대응 때는 등록된 MFA 수단, OAuth 앱 동의, 발급된 토큰, 연합 신뢰 설정까지 확인해야 한다.
+- 마지막 단계(지속성)는 비밀번호 재설정만으로 끝나지 않는다. 사고 대응(Incident Response) 때는 등록된 MFA 수단, OAuth 앱 동의, 발급된 토큰, 연합 신뢰 설정까지 확인해야 한다.
 
 ## 3. 상세 (Details)
 
@@ -54,7 +54,7 @@ flowchart TD
 | 오프라인 크래킹 | 유출된 비밀번호 해시를 공격자 장비에서 대입 | 느리지 않은 해시, Salt 없음 | 서버에서 보이지 않는다. 해시 유출 자체를 탐지해야 한다 |
 
 - **계정 잠금만으로는 Spraying을 막지 못한다.** 계정마다 한두 번만 시도하기 때문이다. 출발지·전체 실패율 기준의 속도 제한과 이상 탐지가 함께 있어야 한다.
-- **계정 잠금은 공격 도구가 되기도 한다.** 잠금 임계값이 낮으면 공격자가 일부러 실패를 일으켜 정상 사용자를 잠근다(가용성 공격). 영구 잠금보다 점진적 지연, 봇 탐지 챌린지(CAPTCHA(Completely Automated Public Turing test to tell Computers and Humans Apart) 등), 위험 기반 추가 인증이 낫다. 잠긴 상태에서도 정상 사용자가 복구 절차로 들어올 길을 남겨 둔다.
+- **계정 잠금은 공격 도구가 되기도 한다.** 잠금 임계값이 낮으면 공격자가 일부러 실패를 일으켜 정상 사용자를 잠근다(가용성(Availability) 공격). 영구 잠금보다 점진적 지연, 봇 탐지 챌린지(CAPTCHA(Completely Automated Public Turing test to tell Computers and Humans Apart) 등), 위험 기반 추가 인증이 낫다. 잠긴 상태에서도 정상 사용자가 복구 절차로 들어올 길을 남겨 둔다.
 - Credential Stuffing 방어의 핵심은 **MFA**(가능하면 피싱 저항 인증)와 **유출 비밀번호 차단 목록**이다. 여기에 속도 제한, 봇 탐지, IP 평판, 기기·연결 특성 분석을 겹쳐 쓴다. IP 하나를 차단하는 방식은 프록시 네트워크로 쉽게 우회되고, 클라이언트 지문은 위조할 수 있어 단독 방어로 쓰지 않는다.
 - 오프라인 크래킹 방어는 저장 방식이다. 느린 비밀번호 해시와 Salt를 쓴다 → [Hashing & MAC](../cryptography/hashing-mac.md)
 - 비밀번호 정책의 표준 요구는 [Authentication Methods 5.1 NIST SP 800-63B-4의 비밀번호 요구사항](authentication-methods.md#51-nist-sp-800-63b-4의-비밀번호-요구사항)을 참조한다.
@@ -145,7 +145,7 @@ sequenceDiagram
 | 워크로드 자격 증명 탈취 | SSRF(Server-Side Request Forgery)로 메타데이터 서비스 호출, CI/CD 토큰·Service Account 토큰 탈취 | 클라우드 권한 획득 → [Workload Identity](workload-identity.md) |
 
 - Golden SAML 조사는 IdP 인증 로그만 보지 않는다. 토큰을 받아들인 SP·클라우드 서비스의 로그인 기록(발급자, 토큰 수명, 위치, Claim 이상), IdP 서버의 서명 키·인증서 접근·변경 기록을 함께 분석한다.
-- 발급자 장악은 **사용자 비밀번호 재설정으로 끝나지 않는다.** 서명 키 교체, 신뢰 설정 점검, 이미 발급된 토큰·세션 폐기가 함께 필요하다.
+- 발급자 장악은 **사용자 비밀번호 재설정으로 끝나지 않는다.** 서명 키 교체(Key Rotation), 신뢰 설정 점검, 이미 발급된 토큰·세션 폐기가 함께 필요하다.
 - 서명 키는 HSM(Hardware Security Module) 등 추출 불가능한 보관소에 두고, 연합·신뢰 설정 변경을 최고 등급 탐지 이벤트로 다룬다 → [Key Management](../cryptography/key-management.md)
 
 ### 3.7 탐지 신호
@@ -185,20 +185,20 @@ sequenceDiagram
 | 유출 비밀번호 대조 없음 | Credential Stuffing 성공 | 로그인·변경 시 유출 목록 대조 |
 | OTP·Push MFA면 충분하다고 판단 | AiTM·MFA Fatigue로 우회 | 중요 계정·관리자에 피싱 저항 인증 |
 | Push 승인에 번호 일치·맥락 표시 없음 | 무심코 승인 | 번호 일치, 위치·앱 표시, 요청 속도 제한 |
-| SMS OTP를 주요 수단·복구 수단으로 사용 | SIM Swap으로 계정 탈취 | SMS를 보조로만, 복구 수단 강화 |
-| 헬프데스크가 전화만으로 MFA 초기화 | 사회공학으로 계정 장악 | 강한 신원 확인, 관리자 승인, 초기화 알림 |
+| SMS OTP를 주요 수단·복구 수단으로 사용 | SIM Swap으로 계정 탈취(Account Takeover) | SMS를 보조로만, 복구 수단 강화 |
+| 헬프데스크가 전화만으로 MFA 초기화 | 사회공학(Social Engineering)으로 계정 장악 | 강한 신원 확인, 관리자 승인, 초기화 알림 |
 | 사용자가 아무 OAuth 앱에나 동의 가능 | 동의 피싱으로 메일·파일 접근 | 사용자 동의 제한, 관리자 승인 |
 | Device Code 흐름을 전 사용자에게 허용 | Device Code 피싱 | 필요한 기기·사용자만 허용 |
 | 레거시 인증 경로가 열려 있음 | MFA 없이 로그인 | 레거시 인증 차단 |
 | 로그인 후 MFA 수단 추가에 재인증·알림 없음 | 공격자 지속성 확보 | 재인증, 알림, 등록 이벤트 탐지 |
 | 세션 쿠키·토큰 탈취 이후 방어 없음 | 강한 인증 우회 | 짧은 수명, 기기 결합, 송신자 제한, 이상 탐지 |
 | 서비스 계정에 사람이 정한 비밀번호 + RC4 | Kerberoasting | gMSA·dMSA, 긴 무작위 비밀번호, 불필요한 SPN 제거, AES 사용 (AES만으로는 부족) |
-| 관리자가 일반 PC에 로그인 | Pass-the-Hash·Pass-the-Ticket로 권한 상승 | 계층 모델, 특권 접근 전용 단말 |
+| 관리자가 일반 PC에 로그인 | Pass-the-Hash·Pass-the-Ticket로 권한 상승(Privilege Escalation) | 계층 모델, 특권 접근 전용 단말 |
 | IdP 서명 키를 일반 서버 파일로 보관 | Golden SAML, 토큰 위조 | HSM, 접근 감사, 키 교체 절차 |
 | 사고 후 비밀번호만 재설정 | 등록된 MFA·앱 동의·토큰·신뢰 설정으로 재침입 | 지속성 수단 전체 점검과 폐기 |
 | 인증 이벤트를 모으지 않음 | 공격을 모름 | 인증·MFA·세션·관리 이벤트 중앙 수집, 상관 분석 |
 
-점검 시 확인할 것: 로그인 속도 제한과 잠금 정책(출발지·계정·전체 기준), 유출 비밀번호 대조, 계정별 MFA 적용 범위와 예외, 관리자 계정의 피싱 저항 인증 적용, Push 승인의 번호 일치, SMS OTP 사용 범위, 헬프데스크 MFA 초기화 절차, OAuth 앱 동의 정책, Device Code 흐름 허용 범위, 레거시 인증 차단, MFA 수단 등록 시 재인증·알림, 세션·토큰 탈취 대비(수명·기기 결합·송신자 제한), 서비스 계정 비밀번호와 Kerberos 암호화 방식, 특권 계정 로그인 위치 제한, IdP·인가 서버 서명 키 보관, 인증 관련 로그 수집과 탐지 규칙, 계정 장악 사고 대응 절차의 범위.
+점검 시 확인할 것: 로그인 속도 제한과 잠금 정책(출발지·계정·전체 기준), 유출 비밀번호 대조, 계정별 MFA 적용 범위와 예외, 관리자 계정의 피싱 저항 인증 적용, Push 승인의 번호 일치, SMS OTP 사용 범위, 헬프데스크 MFA 초기화 절차, OAuth 앱 동의 정책, Device Code 흐름 허용 범위, 레거시 인증 차단, MFA 수단 등록 시 재인증·알림, 세션·토큰 탈취 대비(수명·기기 결합·송신자 제한), 서비스 계정 비밀번호와 Kerberos 암호화 방식, 특권 계정 로그인 위치 제한, IdP·인가 서버 서명 키 보관, 인증 관련 로그 수집과 탐지 규칙(Detection Rule), 계정 장악 사고 대응 절차의 범위.
 
 ## 5. 심화 (Advanced)
 
@@ -236,7 +236,7 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise�
 
 | OWASP(Open Worldwide Application Security Project) 자료 | 관련 공격 |
 |--------------------------------------------------|-----------|
-| OWASP Top 10:2025 A07:2025 Authentication Failures (2021판 A07 Identification and Authentication Failures에서 이름 변경) | Credential Stuffing, Brute Force, 약한 복구 절차, 세션 관리 실패 |
+| OWASP Top 10:2025 A07:2025 Authentication Failures (2021판 A07 Identification and Authentication Failures에서 이름 변경) | Credential Stuffing, Brute Force, 약한 복구 절차, 세션 관리(Session Management) 실패 |
 | OWASP API Security Top 10 2023 API2 Broken Authentication | 로그인 API 대입, 토큰 탈취·오용, 약한 토큰 검증, 로그인과 같은 수준으로 보호되지 않은 비밀번호 재설정·복구 API |
 | Credential Stuffing Prevention Cheat Sheet | Stuffing·Spraying 방어: MFA(가장 효과적, 가능하면 피싱 저항), 유출 비밀번호 대조, 속도 제한, 봇 탐지·CAPTCHA, IP 평판, 기기·연결 지문(단독 사용 금지), 이상 로그인 알림. 필수 목록이 아니라 계층적 방어 전략으로 제시 |
 | Authentication Cheat Sheet | 인증 오류 메시지, 재인증, 잠금 정책이 다른 사용자를 일부러 잠그는 DoS에 악용되지 않게 할 것(점진적 지연, 잠금 중 복구 경로) |

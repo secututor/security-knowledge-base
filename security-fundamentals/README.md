@@ -1,9 +1,9 @@
 # Security Fundamentals (일반 보안 기초)
 
 5G·AI·Cloud에 국한되지 않는 **일반 보안 지식**을 다루는 영역입니다.
-암호학, PKI·신원, 접근통제, 위협 모델링, 보안 아키텍처 등 **모든 보안 도메인의 공통 이론**을 정리합니다.
+암호학, PKI·신원(Identity), 접근 통제(Access Control), 위협 모델링(Threat Modeling), 보안 아키텍처 등 **모든 보안 도메인의 공통 이론**을 정리합니다.
 
-> 이 영역은 특정 취약점 카탈로그가 아니라 **전체 Security Knowledge Base의 공통 지식**입니다.
+> 이 영역은 특정 취약점(Vulnerability) 카탈로그가 아니라 **전체 Security Knowledge Base의 공통 지식**입니다.
 > 5G·AI·Cloud 등 각 영역 문서는 여기서 설명한 개념을 링크로 활용합니다.
 > (예: 5G SUCI/키 계층 → [Cryptography](cryptography/README.md), Cloud IAM → [Access Control](access-control/README.md)·[PKI & Identity](pki-identity/README.md),
 > AI 앱 보안 → [Web & Application Security](web-app-security/README.md))
@@ -22,12 +22,14 @@
 | 06 | **[Secure Development](secure-development/README.md)** | SSDLC, Secure Coding, SAST/DAST/SCA |
 | 07 | **[Security Operations](security-operations/README.md)** | 로깅·SIEM·탐지·IR **공통 개념** (도메인 특화는 각 영역) |
 | 08 | **[Web & Application Security](web-app-security/README.md)** | HTTP·Web·API 보안, OWASP |
-| 09 | **[Governance, Risk & Compliance](governance-risk-compliance/README.md)** | 거버넌스·정책·통제 프레임워크, 위험 관리 체계, 법·규제·개인정보, 인적·제3자 보안, 인식 교육, 감사·인증 |
-| 10 | **[Asset & Data Security](asset-data-security/README.md)** | 자산 목록·소유권, 데이터 분류, 데이터 수명주기, 상태별 보호 통제, 매체 관리·삭제 |
-| 11 | **[Business Continuity](business-continuity/README.md)** | 업무 영향 분석, 복구 전략·복구 사이트, 업무 연속성·재해 복구 계획, 시험·훈련 |
+| 09 | **[Governance, Risk & Compliance](governance-risk-compliance/README.md)** | 거버넌스·정책·통제 프레임워크(Control Framework), 위험 관리(Risk Management) 체계, 법·규제·개인정보, 인적·제3자 보안, 인식 교육, 감사·인증 |
+| 10 | **[Asset & Data Security](asset-data-security/README.md)** | 자산 목록(Asset Inventory)·소유권, 데이터 분류(Data Classification), 데이터 수명주기(Data Lifecycle), 상태별 보호 통제, 매체 관리·삭제 |
+| 11 | **[Business Continuity](business-continuity/README.md)** | 업무 영향 분석(BIA(Business Impact Analysis)), 복구 전략(Recovery Strategy)·복구 사이트, 업무 연속성·재해 복구(DR(Disaster Recovery)) 계획, 시험·훈련 |
+| 12 | **[Network Security](network-security/README.md)** | 네트워크 모델·보안 프로토콜, 장비, 접속 통제, 원격·제3자 통신 경로, 무선, 가상 네트워크, 네트워크 공격과 운영 |
+| 13 | **[Physical Security](physical-security/README.md)** | 시설 설계와 구역, 외곽·내부 출입 통제, 전원·공조·환경, 화재 보호, 비상 관리와 사람의 안전, 물리 보안 운영 |
 | — | **[References](references/README.md)** | NIST SP·FIPS·OWASP 등 공통 표준 정의집 (경량) |
 
-> **인증 vs 인가 vs PKI vs 접근통제 구분**: Authentication(누구인가) / Authorization(무엇을 할 수 있나) /
+> **인증 vs 인가 vs PKI vs 접근 통제 구분**: Authentication(누구인가) / Authorization(무엇을 할 수 있나) /
 > PKI(인증서 기반 신뢰·공개키 관리) / Access Control(자원 접근 통제 모델)은 서로 다른 개념이다.
 > OAuth 2.0은 **권한 위임** 프레임워크, OIDC는 OAuth 2.0 기반 **인증 계층**이다.
 
@@ -60,6 +62,8 @@
 9. Governance, Risk & Compliance
 10. Asset & Data Security
 11. Business Continuity
+12. Network Security
+13. Physical Security
 
 ## 문서 목록
 

@@ -3,8 +3,8 @@
 ## 1. 개요 (What)
 
 STRIDE는 위협을 **여섯 가지 유형**으로 나눠, 설계의 각 요소에 "이 유형의 위협이 있는가"를 차례로 묻게 하는 위협 식별 기법이다.
-이름은 여섯 유형의 머리글자다. Spoofing(위장), Tampering(변조), Repudiation(부인), Information disclosure(정보 노출), Denial of service(서비스 거부), Elevation of privilege(권한 상승).
-Microsoft의 Loren Kohnfelder와 Praerit Garg가 제품 위협을 분류하려고 만들었고, 이후 Microsoft SDL(Security Development Lifecycle)과 여러 위협 모델링 도구의 기본 분류가 되었다.
+이름은 여섯 유형의 머리글자다. Spoofing(위장), Tampering(변조), Repudiation(부인), Information disclosure(정보 노출), Denial of service(서비스 거부), Elevation of privilege(권한 상승(Privilege Escalation)).
+Microsoft의 Loren Kohnfelder와 Praerit Garg가 제품 위협을 분류하려고 만들었고, 이후 Microsoft SDL(Security Development Lifecycle)과 여러 위협 모델링(Threat Modeling) 도구의 기본 분류가 되었다.
 
 "무엇이 잘못될 수 있는가?"를 백지에서 떠올리면 아는 공격만 나오고 나머지는 빠진다.
 STRIDE는 빈칸이 여섯 개인 점검표처럼 작동해서, 경험이 적은 개발자도 빠짐없이 질문하게 만든다.
@@ -20,11 +20,11 @@ STRIDE의 여섯 유형은 각각 지키려는 보안 속성 하나를 깨뜨리
 | 위협 | 깨지는 속성 | 질문 | 대응 방향 |
 |------|-------------|------|-----------|
 | **S**poofing (위장) | 인증(Authentication) | 다른 누군가인 척할 수 있는가? | 인증 강화 |
-| **T**ampering (변조) | 무결성(Integrity) | 데이터·코드·설정을 몰래 바꿀 수 있는가? | 무결성 보호, 접근 통제 |
-| **R**epudiation (부인) | 부인방지(Non-repudiation), 책임 추적성 | 한 일을 안 했다고 잡아뗄 수 있는가? | 감사 로그, 서명 |
+| **T**ampering (변조) | 무결성(Integrity) | 데이터·코드·설정을 몰래 바꿀 수 있는가? | 무결성 보호, 접근 통제(Access Control) |
+| **R**epudiation (부인) | 부인방지(Non-repudiation), 책임추적성 | 한 일을 안 했다고 잡아뗄 수 있는가? | 감사 로그, 서명 |
 | **I**nformation disclosure (정보 노출) | 기밀성(Confidentiality) | 볼 권한 없는 정보를 볼 수 있는가? | 암호화, 접근 통제, 최소 노출 |
 | **D**enial of service (서비스 거부) | 가용성(Availability) | 정상 사용자가 서비스를 못 쓰게 만들 수 있는가? | 용량·속도 제한, 이중화 |
-| **E**levation of privilege (권한 상승) | 인가(Authorization) | 허락되지 않은 일을 할 수 있는가? | 인가 검사, 최소 권한 |
+| **E**levation of privilege (권한 상승) | 인가(Authorization) | 허락되지 않은 일을 할 수 있는가? | 인가 검사, 최소 권한(Least Privilege) |
 
 - 첫 세 속성(기밀성·무결성·가용성)은 CIA(Confidentiality, Integrity, Availability)이고, STRIDE는 여기에 인증·부인방지·인가를 더해 여섯 개를 다룬다.
 - 하나의 공격이 여러 유형에 걸칠 수 있다. 세션 토큰 탈취는 정보 노출(I)이면서 그 토큰으로 위장(S)하는 공격으로 이어진다. 분류를 정확히 맞히는 것보다 **빠뜨리지 않는 것**이 목적이다.
@@ -76,7 +76,7 @@ flowchart LR
 
 **Repudiation (부인)** — 한 행위를 했다는 증거가 없어서 "안 했다"고 주장할 수 있다.
 - 예: 공용 관리자 계정으로 설정 변경, 로그가 없는 송금 승인, 로그를 지울 수 있는 운영자
-- 대응: 개인별 계정, 감사 로그(누가·언제·무엇을·결과), 로그의 별도 저장과 변경 방지, 중요한 거래는 전자 서명
+- 대응: 개인별 계정, 감사 로그(누가·언제·무엇을·결과), 로그의 별도 저장과 변경 방지, 중요한 거래는 디지털 서명
 - 공격자 입장에서는 흔적 지우기와 같은 위협이다. 탐지·사고 조사가 불가능해진다.
 
 **Information disclosure (정보 노출)** — 볼 권한이 없는 사람에게 정보가 보인다.
@@ -91,7 +91,7 @@ flowchart LR
 
 **Elevation of privilege (권한 상승)** — 받은 권한보다 많은 일을 한다.
 - 예: 일반 사용자가 관리자 API 호출, 다른 사용자의 객체 수정, 입력 값으로 코드 실행, 컨테이너 탈출, 과도한 권한의 서비스 계정 악용
-- 대응: 서버 측 인가, 기본 거부, 최소 권한, 입력 검증, 샌드박스·격리
+- 대응: 서버 측 인가, 기본 거부(Default Deny), 최소 권한, 입력 검증(Input Validation), 샌드박스·격리
 - 관련: [Authorization Attacks](../access-control/authorization-attacks.md), [Least Privilege](../access-control/least-privilege.md)
 
 - 각 유형의 대응은 **출발점**이지 그것 하나로 충분한 통제가 아니다. 인증을 붙여도 인증 수단의 강도와 세션·토큰 보호가 약하면 Spoofing이 남고, 로그를 남겨도 로그의 무결성·시각 동기화·보존·행위자 식별이 없으면 Repudiation이 남는다. 속도 제한 하나로 모든 DoS가, RBAC(Role-Based Access Control) 하나로 모든 권한 상승이 막히지도 않는다.
@@ -103,7 +103,7 @@ flowchart LR
 
 | 요소 | 유형 | 위협 | 대응 |
 |------|:----:|------|------|
-| 고객 브라우저(외부 엔터티) | S | 탈취한 자격 증명으로 다른 고객으로 로그인한다 | MFA, 비정상 로그인 탐지 |
+| 고객 브라우저(외부 엔터티) | S | 탈취한 자격 증명(Credential)으로 다른 고객으로 로그인한다 | MFA, 비정상 로그인 탐지 |
 | 고객 브라우저(외부 엔터티) | R | 고객이 주문을 하고 나서 하지 않았다고 주장한다 | 주문 확인 기록, 주문 시점의 인증 정보 기록 |
 | 고객 → 주문 API(흐름) | T | 요청 본문의 결제 금액을 바꿔 싸게 주문한다 | 금액은 서버가 장바구니에서 다시 계산 |
 | 주문 API(프로세스) | E | 주문 ID만 바꿔 다른 고객의 주문을 취소한다 | 객체 소유자 확인(객체 단위 인가) |
@@ -142,16 +142,16 @@ flowchart LR
 |------|------|----|
 | 완화(Mitigate) | 통제를 추가해 가능성이나 영향을 줄인다 | 서버 측 금액 재계산 추가 |
 | 제거(Eliminate) | 기능이나 경로를 없애 위협 자체를 없앤다 | 쓰지 않는 관리 API 삭제 |
-| 전가(Transfer) | 다른 주체에게 책임을 넘긴다 | 카드 정보 저장을 결제사 토큰화로 대체 |
+| 전가(Transfer) | 다른 주체에게 책임을 넘긴다 | 카드 정보 저장을 결제사 토큰화(Tokenization)로 대체 |
 | 수용(Accept) | 위험을 알고 받아들인다(책임자 승인) | 내부 통계 화면의 낮은 가용성 위협 |
 
-- 결정과 잔여 위험 관리는 [Risk Treatment](risk-treatment.md)에서 자세히 다룬다.
+- 결정과 잔여 위험(Residual Risk) 관리(Risk Management)는 [Risk Treatment](risk-treatment.md)에서 자세히 다룬다.
 - 대응은 "보안을 강화한다"가 아니라 **검증 가능한 문장**으로 쓴다. 예: "주문 취소 API는 요청자와 주문 소유자가 같은지 서버에서 확인한다." 이 문장이 그대로 테스트 항목이 된다.
 
 ### 3.5 진행 방법
 
 1. DFD를 준비한다(Level 0 또는 Context Diagram부터).
-2. 신뢰 경계를 넘는 흐름과 그 흐름을 받는 프로세스부터 시작한다. 위협이 가장 많은 곳이다.
+2. 신뢰 경계(Trust Boundary)를 넘는 흐름과 그 흐름을 받는 프로세스부터 시작한다. 위협이 가장 많은 곳이다.
 3. 요소마다 STRIDE-per-element 표의 해당 질문을 던진다.
 4. "그렇다"면 위협 문장으로 적고, 이미 있는 통제를 확인한다.
 5. 통제가 없거나 약하면 대응 결정을 적고 담당자·추적 번호를 붙인다.
@@ -161,7 +161,7 @@ flowchart LR
 
 | 영역 | STRIDE로 본 대표 위협 |
 |------|------------------------|
-| Web·API | S: 세션 탈취 / T: 파라미터 변조 / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
+| Web·API | S: 세션 탈취(Session Hijacking) / T: 파라미터 변조 / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
 | Cloud | S: 유출된 액세스 키 사용 / T: 관리 평면에서 보안 그룹 변경 / R: 감사 로그 비활성화 / I: 공개 버킷 / E: 과도한 IAM(Identity and Access Management) 역할 위임 |
 | 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md) / I: [SUPI 노출](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) / E: [OAuth 토큰 오용](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | AI | S: 다른 사용자·시스템 지시로 위장한 프롬프트 / T: 학습·검색 데이터 오염 / I: 시스템 프롬프트·다른 사용자 대화 노출 / D: 토큰 과소비 유발 / E: 에이전트가 사용자 권한을 넘는 도구 호출 |

@@ -7,12 +7,12 @@
 
 | 목적 | 의미 | 대표 수단 |
 |------|------|-----------|
-| 기밀성 (Confidentiality) | 허가받지 않은 자가 내용을 알 수 없다 | 대칭키·공개키 암호 |
-| 무결성 (Integrity) | 데이터가 변조되지 않았음을 확인할 수 있다 | 해시, MAC(Message Authentication Code), 디지털 서명 |
-| 인증 (Authentication) | 데이터·통신 상대의 출처/신원을 확인할 수 있다 | MAC, 디지털 서명, 인증서 |
+| 기밀성 (Confidentiality) | 허가받지 않은 자가 내용을 알 수 없다 | 대칭키·공개키 암호(Public-Key Cryptography) |
+| 무결성 (Integrity) | 데이터가 변조되지 않았음을 확인할 수 있다 | 해시, MAC(Message Authentication Code), 디지털 서명(Digital Signature) |
+| 인증 (Authentication) | 데이터·통신 상대의 출처/신원(Identity)을 확인할 수 있다 | MAC, 디지털 서명, 인증서 |
 | 부인방지 (Non-repudiation) | 행위자가 나중에 자신의 행위를 부인할 수 없다 | 디지털 서명 |
 
-이 문서는 암호학 하위 영역의 **출발점**으로, 이후 문서(대칭키·해시·공개키·서명·키 교환·키 관리·TLS(Transport Layer Security))가
+이 문서는 암호학 하위 영역의 **출발점**으로, 이후 문서(대칭키·해시·공개키·서명·키 교환(Key Exchange)·키 관리(Key Management)·TLS(Transport Layer Security))가
 공통으로 사용하는 용어와 사고방식을 고정한다. 개별 알고리즘의 내부 동작은 각 문서에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -86,8 +86,8 @@ flowchart TD
 | 내용을 숨긴다 | 암호화(대칭/공개키) | 암호화만 하면 변조도 막힌다? → 아니다. 무결성 별도 필요(AEAD(Authenticated Encryption with Associated Data) 권장) |
 | 변조를 탐지한다 | MAC, 서명 | 해시만으로는 키가 없어 공격자가 해시를 다시 계산할 수 있다 |
 | 누가 보냈는지 증명한다 | 서명, 인증서 | MAC은 비밀키를 공유한 양쪽 모두 만들 수 있어 부인방지가 안 된다 |
-| 비밀번호를 저장한다 | 패스워드 해시(느린 KDF) | 일반 해시(SHA(Secure Hash Algorithm)-2 등)를 단독으로 쓰면 무차별 대입에 취약하다 |
-| 안전하게 키를 합의한다 | 키 교환(DH(Diffie-Hellman)/ECDH(Elliptic Curve Diffie-Hellman)) | 인증 없는 키 교환은 중간자 공격에 취약하다 |
+| 비밀번호를 저장한다 | 패스워드 해시(느린 KDF) | 일반 해시(SHA(Secure Hash Algorithm)-2 등)를 단독으로 쓰면 무차별 대입(Brute Force)에 취약하다 |
+| 안전하게 키를 합의한다 | 키 교환(DH(Diffie-Hellman)/ECDH(Elliptic Curve Diffie-Hellman)) | 인증 없는 키 교환은 중간자 공격(MITM(Man-in-the-Middle))에 취약하다 |
 
 ### 3.2 인코딩·난독화와의 구분
 
@@ -112,8 +112,8 @@ flowchart TD
 
 ## 4. 보안 관점 (Security Relevance)
 
-- 암호는 **다른 모든 통제의 전제**다. 인증·접근통제·전송 보안·저장 보호가 모두 암호 기능 위에서 동작한다.
-- 보안 사고의 상당수는 알고리즘 해독이 아니라 **구현·설정·키 관리 오류**에서 비롯된다.
+- 암호는 **다른 모든 통제의 전제**다. 인증·접근 통제(Access Control)·전송 보안·저장 보호가 모두 암호 기능 위에서 동작한다.
+- 보안 사고(Security Incident)의 상당수는 알고리즘 해독이 아니라 **구현·설정·키 관리 오류**에서 비롯된다.
   따라서 점검 시에는 "어떤 알고리즘인가"뿐 아니라 "어떻게, 어떤 키로, 어떻게 관리하며 쓰는가"를 함께 본다.
 - 이 영역의 개념은 각 도메인에서 다음과 같이 사용된다.
 

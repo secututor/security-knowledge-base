@@ -9,8 +9,8 @@ RBAC(Role-Based Access Control, 역할 기반 접근 통제)는 권한을 사람
 > 예: "회계 담당자" 역할에 "전표 조회·전표 작성" 권한을 묶고, 회계팀에 새로 온 직원에게는 이 역할만 배정한다.
 > 직원이 다른 팀으로 옮기면 역할 배정만 바꾸면 되고, 권한 하나하나를 찾아 지울 필요가 없다.
 
-기업 업무 시스템, 데이터베이스, Kubernetes, 클라우드 IAM(Identity and Access Management) 등 대부분의 시스템이 RBAC를 기본 인가 모델로 쓴다.
-NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층·권한 분리 제약을 정의한다.
+기업 업무 시스템, 데이터베이스, Kubernetes, 클라우드 IAM(Identity and Access Management) 등 대부분의 시스템이 RBAC를 기본 인가(Authorization) 모델로 쓴다.
+NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층·직무 분리(SoD(Separation of Duties)) 제약을 정의한다.
 
 DAC(Discretionary Access Control)가 "소유자가 정한다", MAC(Mandatory Access Control)가 "등급 레이블로 강제한다"였다면, RBAC는 **"조직 안에서 맡은 일로 정한다"** 이다 → [DAC & MAC](dac-mac.md)
 
@@ -49,9 +49,9 @@ flowchart LR
 | 사용자 (User) | 사람 또는 서비스 계정 | `alice`, `ci-bot` |
 | 역할 (Role) | 조직 안의 직무·책임 | 회계 담당자, 배포 담당자, 읽기 전용 감사자 |
 | 권한 (Permission) | 자원에 대한 행위 허가 | 전표 작성, Pod 조회, 버킷 객체 읽기 |
-| 세션 (Session) | 사용자가 역할을 활성화해 작업하는 단위 | 로그인 한 번, 관리자 권한 상승 한 번 |
+| 세션 (Session) | 사용자가 역할을 활성화해 작업하는 단위 | 로그인 한 번, 관리자 권한 상승(Privilege Escalation) 한 번 |
 
-- **세션에서 필요한 역할만 켠다**는 생각이 최소 권한과 이어진다. 평소에는 일반 역할로 일하고, 관리 작업을 할 때만 관리자 역할을 활성화한다.
+- **세션에서 필요한 역할만 켠다**는 생각이 최소 권한(Least Privilege)과 이어진다. 평소에는 일반 역할로 일하고, 관리 작업을 할 때만 관리자 역할을 활성화한다.
 - 인가 판단 자체는 "활성 역할 중 하나라도 이 권한을 가졌는가"다. 역할끼리는 허용이 누적되며, 거부 규칙은 기본 모델에 없다.
 
 ### 2.3 역할 계층 — 상위 역할은 하위 역할의 권한을 물려받는다
@@ -69,18 +69,18 @@ flowchart BT
 - 역할 계층은 편리하지만, **상위 역할에 쌓이는 권한이 보이지 않게** 된다. 관리자 역할 하나에 얼마나 많은 권한이 모였는지 주기적으로 펼쳐서 확인한다.
 - 계층이 깊어지면 "왜 이 사람이 이 권한을 가졌는가"를 추적하기 어려워진다. 실무에서는 2~3단계 정도로 얕게 둔다.
 
-### 2.4 권한 분리 제약
+### 2.4 직무 분리 제약
 
-RBAC는 역할 배정에 **제약(Constraint)** 을 걸어 권한 분리(Separation of Duties)를 강제한다.
+RBAC는 역할 배정에 **제약(Constraint)** 을 걸어 직무 분리(Separation of Duties)를 강제한다.
 
 | 종류 | 막는 시점 | 예 |
 |------|-----------|----|
-| 정적 권한 분리 SSD(Static Separation of Duty) | **역할 배정** 시점 | "구매 요청자"와 "구매 승인자" 역할을 한 사람에게 함께 배정할 수 없다 |
-| 동적 권한 분리 DSD(Dynamic Separation of Duty) | **세션 활성화** 시점 | 두 역할을 모두 배정받을 수는 있지만, 한 세션에서 동시에 켤 수는 없다 |
+| 정적 직무 분리 SSD(Static Separation of Duty) | **역할 배정** 시점 | "구매 요청자"와 "구매 승인자" 역할을 한 사람에게 함께 배정할 수 없다 |
+| 동적 직무 분리 DSD(Dynamic Separation of Duty) | **세션 활성화** 시점 | 두 역할을 모두 배정받을 수는 있지만, 한 세션에서 동시에 켤 수는 없다 |
 
 - SSD는 단순하고 감사하기 쉽지만 경직적이다. 작은 조직에서 한 사람이 여러 업무를 맡아야 하면 DSD를 쓴다.
 - 실제 부정을 막으려면 역할 제약만으로 부족할 때가 많다. "자기가 요청한 건은 자기가 승인할 수 없다"처럼 **같은 거래 단위**로 확인해야 하는 규칙은 애플리케이션 로직이나 ABAC(Attribute-Based Access Control) 조건으로 구현한다.
-- 권한 분리의 고전적 근거는 Clark-Wilson 모델이다 → [DAC & MAC 5.1 Bell-LaPadula와 Biba의 규칙](dac-mac.md#51-bell-lapadula와-biba의-규칙)
+- 직무 분리의 고전적 근거는 Clark-Wilson 모델이다 → [DAC & MAC 5.1 Bell-LaPadula와 Biba의 규칙](dac-mac.md#51-bell-lapadula와-biba의-규칙)
 
 ## 3. 상세 (Details)
 
@@ -135,7 +135,7 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 애플리케이션 | 앱 역할 | 앱 기능 | IdP(Identity Provider)가 토큰의 역할 claim으로 전달. 예: Microsoft Entra ID는 앱에 정의한 역할을 사용자 로그인 시 ID Token의 `roles`, API 호출 시 그 API를 대상(`aud`)으로 한 Access Token의 `roles`에 담는다. API는 자기 앞으로 발급된 토큰의 역할만 신뢰한다 |
 | 5G SBA(Service Based Architecture) | NF(Network Function) 유형 | 접근 가능한 NF 서비스(scope) | NRF(Network Repository Function)가 Access Token 발급 시 확인 |
 
-- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
+- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명(Credential)이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
 - 5G SBA는 엄밀한 RBAC는 아니지만, "어떤 NF 유형이 어떤 서비스를 쓸 수 있는가"를 NRF가 정책으로 판단하는 구조라 역할 기반 판단과 닮았다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20)
 - **그룹과 역할의 차이**: 그룹은 "사용자의 모음", 역할은 "권한의 모음"이다. 실무에서는 그룹에 역할을 배정하고 사람을 그룹에 넣는 방식으로 함께 쓴다.
 
@@ -148,13 +148,13 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 직무 이동 후 옛 역할 유지 (Privilege Creep) | 권한이 누적되어 과잉 권한 | 이동·퇴사 시 자동 회수, 정기 권한 검토 |
 | 역할 폭증 | 역할의 의미를 아무도 모름, 검토 불가 | 직무 단위 역할 + 속성 조건, 사용 안 하는 역할 정리 |
 | 사용자에게 권한 직접 부여 | 역할 기반 감사에서 누락 | 직접 부여 금지 또는 예외 기록·만료 |
-| 권한 분리 제약 미적용 | 한 사람이 요청·승인을 모두 수행 | SSD·DSD 정의, 거래 단위 검증 |
+| 직무 분리 제약 미적용 | 한 사람이 요청·승인을 모두 수행 | SSD·DSD 정의, 거래 단위 검증 |
 | 역할만 확인하고 객체 소유 미확인 | 같은 역할의 다른 사용자 데이터 접근 (IDOR·BOLA) | 객체 단위 인가를 함께 수행 |
 | 클라이언트가 보낸 역할 값을 신뢰 | 요청 조작으로 권한 상승 | 서버가 신뢰할 수 있는 출처(검증된 토큰·디렉터리)의 역할만 사용 |
 | Kubernetes에서 `bind`·`escalate`·`impersonate` 동사를 넓게 허용 | 자기 권한을 스스로 키우는 경로 | 이 동사는 관리자에게만, 정기 점검 |
 | `cluster-admin`을 일반 사용자·Service Account에 바인딩 | 클러스터 전체 장악 | 네임스페이스 범위 Role 사용, ClusterRoleBinding 점검 |
 
-점검 시 확인할 것: 관리자 역할 보유자 수와 실제 사용 여부, 와일드카드 권한, 사용하지 않는 역할과 배정, 직접 부여된 권한, 권한 분리 대상 업무와 제약 여부, 역할 소유자 지정, 역할 판단 근거의 출처, Kubernetes의 ClusterRoleBinding과 위험 동사.
+점검 시 확인할 것: 관리자 역할 보유자 수와 실제 사용 여부, 와일드카드 권한, 사용하지 않는 역할과 배정, 직접 부여된 권한, 직무 분리 대상 업무와 제약 여부, 역할 소유자 지정, 역할 판단 근거의 출처, Kubernetes의 ClusterRoleBinding과 위험 동사.
 
 ## 5. 심화 (Advanced)
 

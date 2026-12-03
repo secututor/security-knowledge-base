@@ -3,8 +3,8 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, CISA=미국 사이버보안·인프라보안청, ISO/IEC=국제표준화기구/국제전기기술위원회, 3GPP=3세대 이동통신 표준화 기구
 
 시스템 전체를 **어떤 구조로 나누고, 어디에 어떤 통제를 두어, 한 곳이 뚫려도 전체가 무너지지 않게 할지** 정하는 설계를 다루는 하위 영역이다.
-암호·신원·인가·위협 모델링이 각각의 부품이라면, 보안 아키텍처는 그 부품을 **어디에 어떻게 배치할지 정하는 설계도**다.
-심층 방어, Zero Trust, 네트워크 분리, Secure by Design, 신원 중심 설계, 복원력까지 하나의 흐름으로 정리한다.
+암호·신원(Identity)·인가(Authorization)·위협 모델링(Threat Modeling)이 각각의 부품이라면, 보안 아키텍처는 그 부품을 **어디에 어떻게 배치할지 정하는 설계도**다.
+심층 방어(Defense in Depth), Zero Trust, 네트워크 분리(Network Segmentation), Secure by Design, 신원 중심 설계, 복원력까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 개별 통제의 원리는 각 하위 영역에서 다룬다. 인증과 토큰은 [PKI & Identity](../pki-identity/README.md), 인가 모델은 [Access Control](../access-control/README.md), 무엇을 막아야 하는지 찾는 방법은 [Threat Modeling](../threat-modeling/README.md)에 있다.
 > 이 영역은 그것들을 **조합하는 구조와 원칙**을 다룬다.
@@ -19,9 +19,9 @@
 
 | 층 | 질문 | 예 | 문서 |
 |----|------|----|:---:|
-| 원칙 | 어떤 기준으로 설계하는가? | 최소 권한, 기본 거부, 완전 중재, 심층 방어, 실패 시 안전 | 01, 02 |
-| 패턴 | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | 03, 04, 06, 07 |
-| 통제 | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽, 정책 엔진, 암호화, 로그 | 각 하위 영역 |
+| 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 기본 거부(Default Deny), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | 01, 02 |
+| 패턴 (Patterns) | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | 03, 04, 06, 07 |
+| 통제 (Controls) | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽(Firewall), 정책 엔진, 암호화, 로그 | 각 하위 영역 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -45,7 +45,7 @@ flowchart LR
 |------|----------------------|------------|
 | 신뢰의 기준 | 네트워크 위치·경계 통과 여부를 중요한 근거로 삼는 경향 | 네트워크 위치만으로 암묵적 신뢰를 주지 않고, 신원·기기 상태·맥락을 정책으로 평가 |
 | 주된 통제 위치 | 외곽 방화벽·VPN(Virtual Private Network) 같은 경계에 집중되는 경향 | 사용자·기기·서비스·자원 접근 지점에 분산된 PEP(Policy Enforcement Point) |
-| 내부 이동 | 경계 안에서는 상대적으로 넓은 연결이 허용되기 쉽다 | 서비스·자원 간 접근을 개별 정책으로 제한해 내부 확산을 억제 |
+| 내부 이동(Lateral Movement) | 경계 안에서는 상대적으로 넓은 연결이 허용되기 쉽다 | 서비스·자원 간 접근을 개별 정책으로 제한해 내부 확산을 억제 |
 | 약점 | 경계 안 한 곳이 침해되면 내부 확산·권한 남용에 취약할 수 있다 | 정책·신원·기기·PEP·로그 체계의 복잡도와 운영 부담. 잘못된 정책, 탈취된 신원, 과도한 권한에는 여전히 취약 |
 | 상대적으로 잘 맞는 환경 | 경계가 명확한 단일 사옥·단일 데이터센터 | 클라우드, 원격 근무, 협력사, 여러 위치에 분산된 자원 |
 
@@ -63,10 +63,10 @@ flowchart LR
 | 기본 거부(Fail-safe Defaults) | 명시적으로 허용한 것만 허용 (허용 근거로 판단) | 규칙 누락이 곧 허용 | Saltzer·Schroeder |
 | 완전 중재(Complete Mediation) | 모든 접근을 매번 검사 | 우회 경로, 캐시된 판단 악용 | Saltzer·Schroeder |
 | 단순성(Economy of Mechanism) | 보안 장치는 작고 단순하게 | 검증할 수 없는 복잡한 통제 | Saltzer·Schroeder |
-| 권한 분리(Separation of Privilege) | 중요한 작업은 둘 이상의 독립된 조건을 요구 | 한 사람·한 자격 증명으로 위험한 작업 완료 | Saltzer·Schroeder |
+| 권한 분리(Separation of Privilege) | 중요한 작업은 둘 이상의 독립된 조건을 요구 | 한 사람·한 자격 증명(Credential)으로 위험한 작업 완료 | Saltzer·Schroeder |
 | 심층 방어(Defense in Depth) | 서로 다른 종류의 통제를 여러 겹 둔다 | 통제 하나가 뚫리면 바로 피해 | 일반 보안 설계 원칙 |
-| 영역 분리·격리(Segmentation, Compartmentalization) | 신뢰 수준이 다른 것을 나누고 경계에서 통제 | 내부 확산(Lateral Movement) | 일반 보안 설계 원칙 |
-| 공격 표면 최소화 | 필요 없는 기능·포트·계정을 없앤다 | 쓰지 않는 기능이 침입 경로가 됨 | 일반 보안 설계 원칙 |
+| 영역 분리·격리(Segmentation, Compartmentalization) | 신뢰 수준이 다른 것을 나누고 경계에서 통제 | 내부 이동(Lateral Movement) | 일반 보안 설계 원칙 |
+| 공격 표면(Attack Surface) 최소화 | 필요 없는 기능·포트·계정을 없앤다 | 쓰지 않는 기능이 침입 경로가 됨 | 일반 보안 설계 원칙 |
 | 기본 보안 설정(Secure by Default) | 처음 설치한 상태가 안전한 상태 | 사용자가 안전하게 설정하지 않으면 노출 | 일반 보안 설계 원칙 |
 | 복원력(Resilience) | 침해·장애를 전제로 버티고 회복 | 한 번의 사고가 장기 중단으로 | 시스템 보안·사이버 복원력 공학 |
 
@@ -79,13 +79,13 @@ flowchart LR
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | [Security Architecture Fundamentals](security-architecture-fundamentals.md) | 보안 아키텍처의 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계와 보안 영역, 아키텍처 산출물 | 핵심 |
-| 02 | [Defense in Depth](defense-in-depth.md) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점 제거 | 핵심 |
+| 01 | [Security Architecture Fundamentals](security-architecture-fundamentals.md) | 보안 아키텍처의 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계(Trust Boundary)와 보안 영역(Security Zone), 아키텍처 산출물 | 핵심 |
+| 02 | [Defense in Depth](defense-in-depth.md) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점(SPOF(Single Point of Failure)) 제거 | 핵심 |
 | 03 | [Zero Trust](zero-trust.md) | *NIST SP 800-207*의 원칙과 논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 |
 | 04 | [Network Segmentation](network-segmentation.md) | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, East-West 트래픽 통제, 관리망 분리 | 핵심 |
 | 05 | [Secure by Design](secure-by-design.md) | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 |
 | 06 | [Identity-Centric Architecture](identity-centric-architecture.md) | 신원을 경계로 삼는 설계, SSO(Single Sign-On)·조건부 접근, 지속적 접근 평가, 기기 신뢰 | 확장 |
-| 07 | [Resilience & Recovery](resilience-recovery.md) | 가용성 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 |
+| 07 | [Resilience & Recovery](resilience-recovery.md) | 가용성(Availability) 설계, 백업·복구와 격리, 랜섬웨어 대비, 장애 시 안전한 동작, 사이버 복원력 | 확장 |
 | 08 | [Security Architecture in Practice](security-architecture-in-practice.md) | Web·Cloud·5G·AI 아키텍처 패턴, 참조 아키텍처, 아키텍처 리뷰 방법 | 확장 |
 
 - **핵심 과정(01~05)**: 보안 설계의 원칙과 대표 패턴이다.
@@ -152,9 +152,9 @@ flowchart LR
 
 - **인증 방식, 토큰, 세션, 지속적 접근 평가 이벤트(CAEP(Continuous Access Evaluation Profile))의 동작** → [PKI & Identity](../pki-identity/README.md). 여기서는 그것을 **아키텍처 안에 배치하는 방법**을 다룬다.
 - **인가 모델과 정책 엔진** → [Access Control](../access-control/README.md)
-- **위협 식별과 위험 평가** → [Threat Modeling](../threat-modeling/README.md)
+- **위협 식별과 위험 평가(Risk Assessment)** → [Threat Modeling](../threat-modeling/README.md)
 - **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md)
-- **탐지·로깅·침해 대응 체계** → [Security Operations](../security-operations/README.md)
+- **탐지·로깅·사고 대응(Incident Response) 체계** → [Security Operations](../security-operations/README.md)
 - **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정), [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
 - **5G SBA·RAN 보안 상세** → [5G Security](../../5g-security/README.md)
 

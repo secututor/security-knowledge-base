@@ -11,8 +11,8 @@
 
 - 웹 애플리케이션이 어떤 구성 요소로 이루어지고 요청이 어떤 경로로 흐르는가 ([2.1 요청이 지나는 경로](#21-요청이-지나는-경로))
 - HTTP(Hypertext Transfer Protocol) 요청·응답의 구조와, 상태가 없는 프로토콜 위에서 로그인 상태를 유지하는 방법 ([3.1 HTTP 요청과 응답](#31-http-요청과-응답), [3.3 상태 관리](#33-상태-관리--쿠키와-토큰))
-- 신뢰 경계와 공격 표면을 어떻게 찾는가 ([3.4 신뢰 경계](#34-신뢰-경계--어디서부터-믿지-않는가), [3.5 공격 표면](#35-공격-표면-찾기))
-- OWASP(Open Worldwide Application Security Project) Top 10, CWE(Common Weakness Enumeration), CAPEC(Common Attack Pattern Enumeration and Classification), CVE(Common Vulnerabilities and Exposures)가 서로 어떻게 다른가 ([3.6 취약점 분류 체계](#36-취약점-분류-체계--top-10cwecapeccve))
+- 신뢰 경계(Trust Boundary)와 공격 표면(Attack Surface)을 어떻게 찾는가 ([3.4 신뢰 경계](#34-신뢰-경계--어디서부터-믿지-않는가), [3.5 공격 표면](#35-공격-표면-찾기))
+- OWASP(Open Worldwide Application Security Project) Top 10, CWE(Common Weakness Enumeration), CAPEC(Common Attack Pattern Enumeration and Classification), CVE(Common Vulnerabilities and Exposures)가 서로 어떻게 다른가 ([3.6 취약점(Vulnerability) 분류 체계](#36-취약점-분류-체계--top-10cwecapeccve))
 
 브라우저가 지켜 주는 경계(Origin·쿠키 전송 규칙·보안 헤더)는 [Browser Security Model](browser-security-model.md)에서, 개별 공격은 이어지는 문서에서 다룬다. 이 문서는 그 바탕이 되는 **요청의 구조와 신뢰의 위치**를 다룬다.
 
@@ -37,15 +37,15 @@ sequenceDiagram
     Note over C,E: 요청 내용은 보내는 쪽이 정함
 ```
 
-텍스트 설명: 브라우저가 보낸 HTTPS(Hypertext Transfer Protocol Secure) 요청은 CDN(Content Delivery Network)이나 WAF(Web Application Firewall) 같은 경계 장비, 리버스 프록시·로드 밸런서를 지나 애플리케이션에 닿는다.
+텍스트 설명: 브라우저가 보낸 HTTPS(Hypertext Transfer Protocol Secure) 요청은 CDN(Content Delivery Network)이나 WAF(Web Application Firewall) 같은 경계 장비, 리버스 프록시·부하 분산기(Load Balancer)를 지나 애플리케이션에 닿는다.
 애플리케이션은 데이터베이스나 내부 API(Application Programming Interface)를 호출해 결과를 만들고, 응답은 같은 경로를 거꾸로 지나 브라우저로 돌아간다. 실제 구성은 조직마다 다르며 일부 구성 요소가 없거나 더 많을 수 있다.
 
 | 구성 요소 | 하는 일 | 보안상 주의 |
 |-----------|---------|------------|
-| 브라우저·클라이언트 | 요청을 만들고 응답을 해석·실행 | 공격자가 완전히 통제할 수 있다. 클라이언트 쪽 검증은 사용 편의일 뿐 보안 통제가 아니다 |
+| 브라우저·클라이언트 | 요청을 만들고 응답을 해석·실행 | 공격자가 완전히 통제할 수 있다. 클라이언트 쪽 검증은 사용 편의일 뿐 보안 통제(Security Control)가 아니다 |
 | CDN·WAF | 캐시, 알려진 공격 패턴 차단, 트래픽 분산 | 우회 경로(원본 서버 직접 접속)가 있으면 효과가 없다. 애플리케이션 결함을 고치지 못한다 |
-| 리버스 프록시·로드 밸런서·API 게이트웨이 | TLS(Transport Layer Security) 종료, 전달, 인증·속도 제한 일부 | 원래 접속 주소 같은 정보를 헤더로 덧붙인다. 구성 요소마다 요청을 해석하는 방식이 다를 수 있다 |
-| 애플리케이션 서버 | 인증·인가, 업무 처리 | 대부분의 웹 취약점이 생기는 곳 |
+| 리버스 프록시·부하 분산기·API 게이트웨이 | TLS(Transport Layer Security) 종료, 전달, 인증·속도 제한 일부 | 원래 접속 주소 같은 정보를 헤더로 덧붙인다. 구성 요소마다 요청을 해석하는 방식이 다를 수 있다 |
+| 애플리케이션 서버 | 인증·인가(Authorization), 업무 처리 | 대부분의 웹 취약점이 생기는 곳 |
 | 데이터베이스·해석기 | 질의, 명령, 템플릿 처리 | 외부 데이터가 코드 부분으로 들어가면 주입 공격이 된다 |
 | 내부 서비스 | 다른 API, 메타데이터 서비스, 관리 기능 | 서버가 대신 요청을 보내면 외부에서 닿지 않던 곳에 닿는다 |
 | 제3자 구성 요소 | 외부 스크립트, 라이브러리, 외부 API | 내 페이지·서버 안에서 내 권한으로 실행된다 |
@@ -62,9 +62,9 @@ sequenceDiagram
 
 | 원칙 | 웹에서의 의미 |
 |------|--------------|
-| 서버에서 판단한다 | 인증·인가·입력 검증·가격 계산은 서버에서 한다. 클라이언트가 보낸 판단 결과(`isAdmin=true`, 계산된 금액)를 믿지 않는다 |
+| 서버에서 판단한다 | 인증·인가·입력 검증(Input Validation)·가격 계산은 서버에서 한다. 클라이언트가 보낸 판단 결과(`isAdmin=true`, 계산된 금액)를 믿지 않는다 |
 | 데이터와 코드를 분리한다 | 매개변수화된 질의, 출력 맥락에 맞는 인코딩, 문자열 결합 대신 안전한 API |
-| 기본 거부 | 정해진 형식·값·목적지만 허용하고 나머지는 거부 |
+| 기본 거부(Default Deny) | 정해진 형식·값·목적지만 허용하고 나머지는 거부 |
 | 요청마다 인가 | 로그인했는지가 아니라 이 사용자가 **이 객체·이 기능**을 쓸 수 있는지 매번 확인 → [Authorization Attacks](../access-control/authorization-attacks.md) |
 | 경계 장비는 보조 | WAF·게이트웨이는 시간을 벌고 잡음을 줄이지만, 애플리케이션의 결함을 대신 고치지 않는다 |
 
@@ -102,7 +102,7 @@ Content-Type: application/json
 
 | 헤더 | 흔한 오용 | 결과 | 대응 |
 |------|----------|------|------|
-| `X-Forwarded-For`·`Forwarded` | 이 값을 클라이언트 IP로 보고 접근 통제·속도 제한 | 공격자가 값을 바꿔 차단 우회, 로그 위조 | 신뢰 경계 밖에서 온 값은 믿지 않는다. 신뢰하는 프록시를 명시하고, 그 프록시가 추가·정규화한 값만 클라이언트 주소 판단에 쓴다. 프록시와 애플리케이션 사이 구간도 보호한다 |
+| `X-Forwarded-For`·`Forwarded` | 이 값을 클라이언트 IP로 보고 접근 통제(Access Control)·속도 제한 | 공격자가 값을 바꿔 차단 우회, 로그 위조 | 신뢰 경계 밖에서 온 값은 믿지 않는다. 신뢰하는 프록시를 명시하고, 그 프록시가 추가·정규화한 값만 클라이언트 주소 판단에 쓴다. 프록시와 애플리케이션 사이 구간도 보호한다 |
 | `Host` | 이 값으로 비밀번호 재설정 링크·리다이렉트 주소 생성 | 공격자 도메인을 가리키는 재설정 링크가 피해자에게 발송될 수 있음 | 허용된 호스트 목록으로 검증하거나 설정값으로 주소 생성 |
 | `Referer`·`Origin` | 유일한 인가 근거로 사용 | 위조·누락 상황을 처리하지 못함 | 인가는 세션·토큰으로 하고, Origin 확인은 CSRF(Cross-Site Request Forgery) 방어의 보조 수단으로 |
 | 내부 전용 헤더 (`X-User-Id`, `X-Internal`) | 게이트웨이가 붙인다고 가정하고 그대로 신뢰 | 외부에서 같은 헤더를 보내면 다른 사용자로 위장 | 경계에서 외부 요청의 해당 헤더를 제거하고, 내부 구간은 따로 인증 |
@@ -154,7 +154,7 @@ flowchart LR
 | 애플리케이션 → 해석기 | — | 매개변수화된 질의, 안전한 API, 출력 맥락별 인코딩 |
 | 애플리케이션 → 브라우저(응답) | — | HTML·JavaScript·URL 맥락에 맞는 인코딩, 보안 응답 헤더 |
 | 외부 API·파일 → 애플리케이션 | 사용자 입력과 같은 수준으로 검증 (신뢰하는 업체의 응답이라도) | — |
-| 애플리케이션 → 내부 서비스 | — | 목적지 허용 목록, 서비스 간 인증, 최소 권한 |
+| 애플리케이션 → 내부 서비스 | — | 목적지 허용 목록, 서비스 간 인증, 최소 권한(Least Privilege) |
 
 - **"내부에서 왔으니 안전하다"는 가정이 가장 흔한 실수다.** 데이터베이스에 저장된 값도 처음에는 사용자가 넣은 것이다(Stored XSS·2차 SQL 주입의 원인). 내부 API도 공격자가 SSRF(Server-Side Request Forgery)로 부르면 외부 요청과 같다.
 - 신뢰 경계를 그리는 방법은 [Threat Modeling](../threat-modeling/README.md)의 데이터 흐름도, 영역 분리 설계는 [Security Architecture Fundamentals](../security-architecture/security-architecture-fundamentals.md)에서 다룬다.
@@ -210,14 +210,14 @@ flowchart LR
 | Cloud | 클라우드 콘솔과 관리 API도 웹 애플리케이션이다. 서버가 대신 요청을 보내는 기능은 메타데이터 서비스로 이어질 수 있다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 5G | 5G 코어 제어 평면의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md) |
 | AI | LLM(Large Language Model) 애플리케이션에서는 모델 출력과 검색해 온 문서도 신뢰 경계 밖에서 온 데이터로 다룬다 → [LLM Security](../../ai-security/llm-security/README.md) |
-| 보안 운영 | 요청 ID·인증 결과·인가 실패를 남겨 경로 전체를 추적한다 → [Security Logging](../security-operations/security-logging.md) |
+| 보안 운영(Security Operations) | 요청 ID·인증 결과·인가 실패를 남겨 경로 전체를 추적한다 → [Security Logging](../security-operations/security-logging.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | 클라이언트 쪽 검증만 함 | 프록시 도구로 요청을 바꿔 검증 우회 | 같은 검증을 서버에서 다시 한다 |
-| 숨긴 필드·클라이언트 계산값을 믿음 (가격, 권한, 사용자 ID) | 가격 조작, 권한 상승, 다른 사용자로 위장 | 서버가 가진 값으로 다시 계산·조회 |
+| 숨긴 필드·클라이언트 계산값을 믿음 (가격, 권한, 사용자 ID) | 가격 조작, 권한 상승(Privilege Escalation), 다른 사용자로 위장 | 서버가 가진 값으로 다시 계산·조회 |
 | 화면에서 메뉴만 숨김 | API를 직접 호출하면 기능 실행 | API마다 서버에서 기능 수준 인가 |
 | `GET` 요청으로 상태 변경 | 링크·이미지 태그로 동작 유도, 주소가 로그·기록에 남음 | 상태 변경은 `POST` 등 안전하지 않은 메서드로, CSRF 방어 적용 |
 | `X-Forwarded-For`를 그대로 신뢰 | IP 기반 차단·속도 제한 우회, 로그 위조 | 신뢰하는 프록시가 추가·정규화한 값만 사용 |
@@ -265,7 +265,7 @@ HTTP는 버전과 관계없는 **의미(Semantics)** 와 버전별 **전송 형�
 | `PATCH` | 아니오 | 아니오 | 부분 수정 (*RFC 5789*). 특정 PATCH 요청을 멱등하게 설계할 수는 있지만 메서드 자체가 멱등을 보장하지 않는다 |
 
 - **안전**은 클라이언트가 서버 상태 변경을 요청하지 않는다는 **의미상 약속**이다. 로그 기록·통계 증가 같은 부수 효과까지 금지하지는 않는다. 서버 구현이 실제로 상태를 바꾸지 않는다는 보장은 아니며, 그 약속을 지키게 구현하는 것은 개발자의 몫이다.
-- **멱등**은 같은 요청을 여러 번 보내도 의도한 효과가 한 번 보낸 것과 같다는 뜻이다. 로그·감사 기록처럼 요청마다 달라지는 서버 내부 동작까지 같다는 뜻은 아니다. 재시도 안전성과 관련 있고, 중복 결제 같은 업무 논리 문제와 이어진다 → [Business Logic & Automated Threats 3.3 경쟁 조건](business-logic-automated-threats.md#33-경쟁-조건-race-condition)
+- **멱등**은 같은 요청을 여러 번 보내도 의도한 효과가 한 번 보낸 것과 같다는 뜻이다. 로그·감사 기록처럼 요청마다 달라지는 서버 내부 동작까지 같다는 뜻은 아니다. 재시도 안전성과 관련 있고, 중복 결제 같은 업무 논리 문제와 이어진다 → [Business Logic & Automated Threats 3.3 경쟁 조건(Race Condition)](business-logic-automated-threats.md#33-경쟁-조건-race-condition)
 - 프레임워크가 메서드를 덮어쓰는 기능(`X-HTTP-Method-Override` 헤더, `_method` 파라미터 등)을 지원하면, 메서드 기준 접근 통제가 우회될 수 있다. 예를 들어 접근 통제가 원래 메서드(`POST`)로 권한을 확인한 뒤 프레임워크가 메서드를 `DELETE`로 바꿔 실행하면 둘이 어긋난다. 실제 우회 여부는 미들웨어 처리 순서에 달려 있다. 쓰지 않으면 끄고, 쓴다면 **실제로 실행되는 메서드**를 기준으로 권한을 확인하며 프록시·WAF·애플리케이션의 메서드 처리를 일치시킨다.
 
 ### 5.3 같은 취약점을 체계별로 보면
@@ -278,7 +278,7 @@ HTTP는 버전과 관계없는 **의미(Semantics)** 와 버전별 **전송 형�
 | SSRF | A01 Broken Access Control | CWE-918 | CAPEC-664 |
 | 경로 조작 (Path Traversal) | A01 Broken Access Control | CWE-22 | CAPEC-126 |
 | 사용자가 바꿀 수 있는 키로 인가 우회 (IDOR(Insecure Direct Object Reference)) | A01 Broken Access Control | CWE-639 | 직접 대응하는 단일 항목을 지정하지 않음 |
-| 신뢰할 수 없는 데이터의 역직렬화 | A08 Software or Data Integrity Failures | CWE-502 | CAPEC-586 |
+| 신뢰할 수 없는 데이터의 역직렬화(Deserialization) | A08 Software or Data Integrity Failures | CWE-502 | CAPEC-586 |
 
 - 표는 대표 연결 예다. Top 10은 공격 이름별로 범주를 정하는 체계가 아니라 범주마다 CWE 목록을 묶는다. 실제 범주는 그 범주의 공식 CWE 매핑 목록과 대조해 정하고, CAPEC의 관련 CWE도 각 프로젝트의 공식 목록에서 확인한다.
 - 경로 조작은 세분화된 항목도 있다(상대 경로 조작은 CWE-23, CAPEC-139). 표는 일반 항목 기준이다.

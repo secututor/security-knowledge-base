@@ -35,7 +35,7 @@
 | 계층 간 불일치 | 게이트웨이와 백엔드가 경로·파라미터를 다르게 해석한다 |
 | 간접 경로 | 내보내기·검색·보고서·일괄 처리 API에는 같은 확인을 하지 않는다 |
 
-설계 원칙 관점에서는 기본 거부와 완전 중재가 깨진 것이다 → [Access Control Fundamentals 2.3 기본 원칙](access-control-fundamentals.md#23-기본-원칙)
+설계 원칙 관점에서는 기본 거부(Default Deny)와 완전 중재(Complete Mediation)가 깨진 것이다 → [Access Control Fundamentals 2.3 기본 원칙](access-control-fundamentals.md#23-기본-원칙)
 
 ## 3. 공격 유형과 시나리오 (Attack Scenario)
 
@@ -143,7 +143,7 @@ sequenceDiagram
 확인한 시점과 실제로 쓰는 시점 사이에 상태가 바뀌면 인가가 틀어진다. TOCTOU(Time-Of-Check to Time-Of-Use) 문제다.
 
 - 권한을 확인한 뒤 긴 작업을 시작했는데, 그 사이 권한이 회수되어도 작업이 끝까지 진행된다.
-- 쿠폰·한도 확인 후 사용 처리 전에 같은 요청을 동시에 여러 번 보내 한도를 넘긴다(경쟁 조건).
+- 쿠폰·한도 확인 후 사용 처리 전에 같은 요청을 동시에 여러 번 보내 한도를 넘긴다(경쟁 조건(Race Condition)).
 - 대응: 확인과 변경을 하나의 트랜잭션·원자적 연산으로 묶고, 긴 작업은 단계마다 다시 확인한다. 권한 데이터의 최신성 문제는 [ReBAC 3.3 일관성 — "새로운 적" 문제](rebac.md#33-일관성--새로운-적-문제)에서 다룬다.
 
 ### 3.9 위임 경로 악용 — Confused Deputy
@@ -152,7 +152,7 @@ sequenceDiagram
 
 | 형태 | 예 |
 |------|----|
-| 서버 측 요청 위조 | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
+| 서버 측 요청 위조(SSRF(Server-Side Request Forgery)) | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 교차 계정 위임 | 외부 서비스에 역할을 위임했는데, 다른 고객이 내 계정 자원을 지정해 그 서비스를 움직임 |
 | AI 에이전트 | 문서·웹페이지에 숨긴 지시(프롬프트 인젝션)가 에이전트를 움직여, 사용자가 시키지 않은 도구 호출 실행 |
 
@@ -169,9 +169,9 @@ sequenceDiagram
 
 | 관점 | 영향 |
 |------|------|
-| 기밀성 | 다른 고객의 개인정보·주문·의료·금융 정보 대량 유출 |
-| 무결성 | 다른 사용자 데이터 수정·삭제, 가격·잔액 조작, 권한 자가 부여 |
-| 가용성 | 다른 사용자 계정·자원 삭제, 관리 기능 악용으로 서비스 중단 |
+| 기밀성(Confidentiality) | 다른 고객의 개인정보·주문·의료·금융 정보 대량 유출 |
+| 무결성(Integrity) | 다른 사용자 데이터 수정·삭제, 가격·잔액 조작, 권한 자가 부여 |
+| 가용성(Availability) | 다른 사용자 계정·자원 삭제, 관리 기능 악용으로 서비스 중단 |
 | 프라이버시 | 순차 ID 열거로 전체 사용자 데이터 수집, 테넌트 간 데이터 혼재 |
 | 법·규제 | 개인정보 유출 신고 의무, 계약상 테넌트 격리 위반 |
 
@@ -242,7 +242,7 @@ sequenceDiagram
 | 확인-사용 시점 문제 | — | CWE-367 |
 
 - OWASP Top 10:2025의 A01 Broken Access Control은 위 유형 대부분을 포괄하는 웹 범주다.
-- CWE-285(Improper Authorization)는 CWE-862·CWE-863을 아우르는 상위 개념이라, CWE가 개별 취약점 매핑에는 쓰지 않도록 권고한다. 인가 검사가 없으면 CWE-862, 있는데 틀리면 CWE-863을 우선 검토한다.
+- CWE-285(Improper Authorization)는 CWE-862·CWE-863을 아우르는 상위 개념이라, CWE가 개별 취약점(Vulnerability) 매핑에는 쓰지 않도록 권고한다. 인가 검사가 없으면 CWE-862, 있는데 틀리면 CWE-863을 우선 검토한다.
 - 대량 할당이 모두 인가 결함은 아니다. `role`, `isAdmin`, `ownerId`처럼 **보호해야 할 속성**을 바꿀 수 있을 때 인가 우회가 된다.
 
 ### 6.2 GraphQL의 인가

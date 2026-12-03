@@ -17,7 +17,7 @@ NIST의 5G Cybersecurity 백서 시리즈입니다. "Applying 5G Cybersecurity a
 |------|------|-------------|
 | **US-1** | *NIST CSWP 36* (시리즈 전체) | 5G Cybersecurity & Privacy 전체 개요 |
 | **US-2** | *NIST CSWP 36A* | SUCI — 가입자 식별자(SUPI) 보호 |
-| **US-3** | *NIST CSWP 36B* | Hardware(-enabled) Root of Trust / 플랫폼 무결성 |
+| **US-3** | *NIST CSWP 36B* | Hardware(-enabled) Root of Trust / 플랫폼 무결성(Integrity) |
 | **US-4** | *NIST CSWP 36C* | Temporary Identity(GUTI 등) 재할당 |
 | **US-5** | *NIST CSWP 36D* | No-SUPI-based Paging (Paging 시 SUPI 노출 방지) |
 | **US-6** | *NIST CSWP 36E* | 5G Network Security Design Principles |
@@ -56,8 +56,8 @@ NIST의 5G Cybersecurity 백서 시리즈입니다. "Applying 5G Cybersecurity a
 
 문서의 정적 URL은 자주 바뀌므로 공식 검색/라이브러리를 통해 접근하는 것을 권장합니다.
 
-- NIST CSRC Publications: `https://csrc.nist.gov/publications` — 검색어 `CSWP 36` 또는 `Applying 5G Cybersecurity`
-- CISA 5G Resource Library: `https://www.cisa.gov/5g-library`
+- NIST CSRC Publications: [https://csrc.nist.gov/publications](https://csrc.nist.gov/publications) — 검색어 `CSWP 36` 또는 `Applying 5G Cybersecurity`
+- CISA 5G Resource Library: [https://www.cisa.gov/5g-library](https://www.cisa.gov/5g-library)
 
 ---
 

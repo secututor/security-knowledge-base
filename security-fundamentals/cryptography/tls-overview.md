@@ -12,8 +12,8 @@ TLS(Transport Layer Security)는 **네트워크로 주고받는 데이터를 도
 
 | 보안 목적 | TLS가 제공하는 방식 | 바탕이 되는 문서 |
 |-----------|---------------------|------------------|
-| 기밀성 | 세션 키로 데이터를 암호화 | [Symmetric Encryption](symmetric-encryption.md) |
-| 무결성 | AEAD(Authenticated Encryption with Associated Data)로 변조 탐지 | [Symmetric Encryption 2.4 인증 암호화 (AEAD)](symmetric-encryption.md#24-인증-암호화-aead) |
+| 기밀성(Confidentiality) | 세션 키로 데이터를 암호화 | [Symmetric Encryption](symmetric-encryption.md) |
+| 무결성(Integrity) | AEAD(Authenticated Encryption with Associated Data)로 변조 탐지 | [Symmetric Encryption 2.4 인증 암호화 (AEAD)](symmetric-encryption.md#24-인증-암호화-aead) |
 | 서버 인증 (선택적으로 클라이언트 인증) | 인증서와 디지털 서명으로 상대가 누구인지 확인 | [Digital Signature](digital-signature.md) |
 
 세션 키는 통신할 때마다 키 교환으로 새로 만든다(→ [Key Exchange](key-exchange.md)).
@@ -58,7 +58,7 @@ sequenceDiagram
 클라이언트는 인증서를 검증한 뒤 Finished로 핸드셰이크를 마친다. 한 번의 왕복(1-RTT, Round Trip Time)으로 데이터 전송을 시작할 수 있다.
 
 - 키 교환의 세부(공유 비밀 계산, PFS(Perfect Forward Secrecy), 하이브리드 키 교환) → [Key Exchange 3.3 TLS 1.3 핸드셰이크에서의 키 교환](key-exchange.md#33-tls-13-핸드셰이크에서의-키-교환)
-- **서명이 빠지면 키 교환은 중간자 공격에 무력하다.** TLS에서 "상대가 누구인가"를 보장하는 것은 인증서와 CertificateVerify 서명이다.
+- **서명이 빠지면 키 교환은 중간자 공격(MITM(Man-in-the-Middle))에 무력하다.** TLS에서 "상대가 누구인가"를 보장하는 것은 인증서와 CertificateVerify 서명이다.
 
 ### 2.3 TLS 1.2와 무엇이 달라졌나
 
@@ -169,7 +169,7 @@ TLS 1.3은 이전에 접속한 적이 있으면 PSK로 **세션을 재개**할 �
 |------|--------|
 | Web | HTTPS. HSTS(HTTP Strict Transport Security)로 브라우저가 항상 HTTPS로만 접속하게 강제한다 → [Web & Application Security](../web-app-security/README.md) |
 | 5G | 5G 코어의 SBA(Service Based Architecture)에서 모든 NF는 SBI(Service Based Interface)에 mTLS와 HTTPS를 지원해야 한다. HTTP/2(Hypertext Transfer Protocol 2) 위에서 동작한다(*3GPP TS 33.501*). 세부 요구사항은 아래 5.4 → [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) (작성 예정) |
-| Cloud | 로드 밸런서·API 게이트웨이의 TLS 종료, 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 부하 분산기(Load Balancer)·API 게이트웨이의 TLS 종료, 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
 | 양자 전환 | TLS 1.3 하이브리드 키 교환(X25519MLKEM768)으로 Harvest Now, Decrypt Later에 대비 → [Key Exchange 3.4 양자내성 하이브리드 키 교환](key-exchange.md#34-양자내성-하이브리드-키-교환) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -182,8 +182,8 @@ TLS 1.3은 이전에 접속한 적이 있으면 PSK로 **세션을 재개**할 �
 | TLS 1.2에서 CBC·RC4·정적 RSA 스위트 허용 | 패딩 오라클, PFS 상실 | ECDHE + AEAD 스위트만 허용 |
 | 중간 CA 인증서 누락 | 일부 클라이언트 연결 실패 | 전체 체인 구성, 외부 점검 도구로 확인 |
 | 인증서 만료 방치 | 서비스 중단 | 발급·갱신 자동화, 만료 모니터링 |
-| 서버 개인키 평문 보관·공유 | 위장·트래픽 복호화 | HSM(Hardware Security Module)·KMS(Key Management Service) 보관, 키 교체 → [Key Management](key-management.md) |
-| 0-RTT 무분별 허용 | 재전송 공격 | 기본 비활성화, 멱등 요청에만 제한 |
+| 서버 개인키 평문 보관·공유 | 위장·트래픽 복호화 | HSM(Hardware Security Module)·KMS(Key Management Service) 보관, 키 교체(Key Rotation) → [Key Management](key-management.md) |
+| 0-RTT 무분별 허용 | 재전송 공격(Replay Attack) | 기본 비활성화, 멱등 요청에만 제한 |
 | HTTPS 강제 없음 | 첫 접속을 평문으로 가로채는 공격 | HTTP→HTTPS 리다이렉트 + HSTS |
 | 내부망이라 평문 허용 | 내부 침입 후 도청·변조 | 내부 서비스 간에도 TLS·mTLS |
 
@@ -227,7 +227,7 @@ TLS 1.2를 유지해야 한다면 다음 조건을 모두 만족하는 스위트
 
 | 문서 | 내용 | 지위 |
 |------|------|------|
-| *RFC 9846* | TLS 1.3 (*RFC 8446*·*RFC 5246* 대체) | Standards Track |
+| *RFC 9846* | TLS 1.3 (*RFC 8446*·*RFC 5246* 대체) | Standards Track — Proposed Standard |
 | *RFC 5246* | TLS 1.2 원래 규격 | Proposed Standard, *RFC 9846*에 의해 Obsoleted. TLS 1.2 프로토콜 사용 자체가 금지된 것은 아님 |
 | *RFC 8996* | TLS 1.0·1.1 폐기 | BCP 195 |
 | *RFC 9325* | TLS·DTLS(Datagram TLS) 안전한 사용 권고 | BCP 195. *RFC 9852*·*RFC 10015*가 갱신 |
@@ -268,17 +268,17 @@ TLS 1.2의 SHA-1·DSA(Digital Signature Algorithm)·정적 키 교환·RSA 키 �
 
 | 문서 | 지위 / 버전 | 이 문서에서의 사용 | 공식 링크 |
 |------|-------------|-------------------|-----------|
-| *IETF RFC 9846* | Standards Track (*RFC 8446*·*RFC 5246* 대체) | TLS 1.3 핸드셰이크, 기본 암호 스위트와 구현 요구 수준, 0-RTT | https://www.rfc-editor.org/rfc/rfc9846 |
-| *IETF RFC 5246* | Proposed Standard, Obsoleted | TLS 1.2 구조 비교 | https://www.rfc-editor.org/rfc/rfc5246 |
-| *IETF RFC 8996* | BCP 195 | TLS 1.0·1.1 폐기 | https://www.rfc-editor.org/rfc/rfc8996 |
-| *IETF RFC 9325* | BCP 195 | TLS 1.2·1.3 권장 구성 | https://www.rfc-editor.org/rfc/rfc9325 |
-| *IETF RFC 9852* | — | 신규 프로토콜의 TLS 1.3 요구 | https://www.rfc-editor.org/rfc/rfc9852 |
-| *IETF RFC 10015* | — | TLS 1.2의 오래된 키 교환 폐기 | https://www.rfc-editor.org/rfc/rfc10015 |
-| *IETF RFC 9150* | — | 인증·무결성 전용 스위트 구분 | https://www.rfc-editor.org/rfc/rfc9150 |
-| *IETF RFC 5280* | Standards Track | 인증서 검증 항목 | https://www.rfc-editor.org/rfc/rfc5280 |
-| *IETF RFC 6066* | Proposed Standard | SNI, OCSP stapling 요청 | https://www.rfc-editor.org/rfc/rfc6066 |
-| *IETF RFC 6797* | Proposed Standard | HSTS | https://www.rfc-editor.org/rfc/rfc6797 |
-| *NIST SP 800-52 Rev. 2* | Final (개정 예정) | TLS 구성 지침 | https://csrc.nist.gov/ |
+| *IETF RFC 9846* | Standards Track — Proposed Standard (*RFC 8446*·*RFC 5246* 대체) | TLS 1.3 핸드셰이크, 기본 암호 스위트와 구현 요구 수준, 0-RTT | [https://www.rfc-editor.org/rfc/rfc9846](https://www.rfc-editor.org/rfc/rfc9846) |
+| *IETF RFC 5246* | Proposed Standard, Obsoleted | TLS 1.2 구조 비교 | [https://www.rfc-editor.org/rfc/rfc5246](https://www.rfc-editor.org/rfc/rfc5246) |
+| *IETF RFC 8996* | BCP 195 | TLS 1.0·1.1 폐기 | [https://www.rfc-editor.org/rfc/rfc8996](https://www.rfc-editor.org/rfc/rfc8996) |
+| *IETF RFC 9325* | BCP 195 | TLS 1.2·1.3 권장 구성 | [https://www.rfc-editor.org/rfc/rfc9325](https://www.rfc-editor.org/rfc/rfc9325) |
+| *IETF RFC 9852* | — | 신규 프로토콜의 TLS 1.3 요구 | [https://www.rfc-editor.org/rfc/rfc9852](https://www.rfc-editor.org/rfc/rfc9852) |
+| *IETF RFC 10015* | — | TLS 1.2의 오래된 키 교환 폐기 | [https://www.rfc-editor.org/rfc/rfc10015](https://www.rfc-editor.org/rfc/rfc10015) |
+| *IETF RFC 9150* | — | 인증·무결성 전용 스위트 구분 | [https://www.rfc-editor.org/rfc/rfc9150](https://www.rfc-editor.org/rfc/rfc9150) |
+| *IETF RFC 5280* | Standards Track | 인증서 검증 항목 | [https://www.rfc-editor.org/rfc/rfc5280](https://www.rfc-editor.org/rfc/rfc5280) |
+| *IETF RFC 6066* | Proposed Standard | SNI, OCSP stapling 요청 | [https://www.rfc-editor.org/rfc/rfc6066](https://www.rfc-editor.org/rfc/rfc6066) |
+| *IETF RFC 6797* | Proposed Standard | HSTS | [https://www.rfc-editor.org/rfc/rfc6797](https://www.rfc-editor.org/rfc/rfc6797) |
+| *NIST SP 800-52 Rev. 2* | Final (개정 예정) | TLS 구성 지침 | [https://csrc.nist.gov/](https://csrc.nist.gov/) |
 | *3GPP TS 33.501 V19.7.0 (Release 19)* | — | 5G SBA의 mTLS·HTTPS 요구사항 | ETSI 배포본 |
 | *3GPP TS 33.210* / *3GPP TS 33.310* | — | 3GPP TLS 프로파일 / SBA 인증서 프로파일 | ETSI 배포본 |
 

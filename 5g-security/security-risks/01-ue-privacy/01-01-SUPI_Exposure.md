@@ -6,7 +6,7 @@ SUPI Exposure는 5G 가입자의 유일한 영구 식별자인 **SUPI(Subscripti
 
 이를 위해 5G는 **SUCI(Subscription Concealed Identifier)**를 도입했다. SUCI는 비대칭 암호화(ECIES)로 SUPI를 은폐한 식별자로, 평문 IMSI를 무선 구간에 그대로 노출했던 4G의 구조적 결함을 해결한다. 5G 표준은 초기 접속 시 오직 암호화된 SUCI만 전송하도록 규정한다.
 
-그럼에도 설정 오류(Null-Scheme), 초기 비암호화 시그널링 구간, 가짜 기지국 유인 등으로 SUPI가 노출되면 그 파급력은 크다. 단순 개인정보 유출을 넘어 5G 신뢰 모델이 무력화되고, 위치·신원 추적, Paging Attack·Targeted DoS·Signaling Spoofing 같은 고도화된 후속 표적 공격의 발판이 마련된다.
+그럼에도 설정 오류(Null-Scheme), 초기 비암호화 시그널링 구간, 가짜 기지국 유인 등으로 SUPI가 노출되면 그 파급력은 크다. 단순 개인정보 유출을 넘어 5G 신뢰 모델이 무력화되고, 위치·신원(Identity) 추적, Paging Attack·Targeted DoS·Signaling Spoofing 같은 고도화된 후속 표적 공격의 발판이 마련된다.
 
 ### 1.1 가입자 식별자 포맷 및 필드 구조
 
@@ -151,7 +151,7 @@ SUPI는 영구 식별자이므로 한 번 노출되면 재발급이 어렵고, �
 **탐지·운영 통제**
 - SUCI가 아닌 평문 SUPI 전송 여부 모니터링 (설정 오류 조기 탐지)
 - 비정상 셀·Identity Request 패턴 모니터링으로 FBS 유인 탐지
-- SBA/Zero Trust 원칙 적용 — 하드웨어 신뢰 뿌리(Root of Trust)와 결합해 가상화·클라우드 인프라 취약점까지 통합 관리
+- SBA/Zero Trust 원칙 적용 — 하드웨어 신뢰 뿌리(Root of Trust)와 결합해 가상화·클라우드 인프라 취약점(Vulnerability)까지 통합 관리
 
 ## 7. 3GPP / O-RAN 표준
 
@@ -182,7 +182,7 @@ EU-1
 
 P1, P2
 
-> 상세 정의는 [15. 참조 논문](../../references/research-papers/README.md) 참조. 5G SA 공격 표면 분석 논문에서 SUPI/SUCI 노출 및 식별자 추적 계열 공격을 다룬다.
+> 상세 정의는 [15. 참조 논문](../../references/research-papers/README.md) 참조. 5G SA 공격 표면(Attack Surface) 분석 논문에서 SUPI/SUCI 노출 및 식별자 추적 계열 공격을 다룬다.
 
 ---
 

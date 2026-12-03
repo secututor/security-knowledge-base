@@ -30,7 +30,7 @@ K_gNB에서 다시 RRC·사용자 평면 보호 키가 파생된다.
 ## 설명
 
 - **K**: USIM과 홈망(UDM/ARPF)이 공유하는 루트 키.
-- **CK/IK**: 인증 과정에서 생성되는 암호화/무결성 키.
+- **CK/IK**: 인증 과정에서 생성되는 암호화/무결성(Integrity) 키.
 - **K_AUSF → K_SEAF → K_AMF**: 홈망·서빙망·AMF 단계로 내려오며 파생되는 앵커 키 계열.
 - **K_NASint/enc**: AMF와 UE 사이 NAS 시그널링 보호 키.
 - **K_gNB**: 기지국(gNB)용 키. 여기서 다시 AS(Access Stratum) 키가 파생된다.

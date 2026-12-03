@@ -229,7 +229,7 @@ flowchart LR
 - 읽는 법: 약 128비트 보안 강도는 RSA 3072비트 또는 ECC 256비트 이상의 키 크기에 대응한다.
 - ECC 값은 키 크기 범위이며, 실제 강도는 곡선과 파라미터에 따라 달라진다. 특정 곡선을 예로 들 때는 해당 곡선 규격을 따로 확인한다.
 - IFC(Integer Factorization Cryptography)는 RSA처럼 소인수분해에 기반한 방식, ECC는 타원곡선 기반 방식을 말한다.
-- 같은 권고는 해시 함수의 보안 강도, 여러 알고리즘을 조합했을 때의 실질 강도, 강도별 사용 가능 기간도 따로 정한다(→ [Key Management 5.1 *SP 800-57* 문서 구성과 지위](key-management.md#51-sp-800-57-문서-구성과-지위)).
+- 같은 권고는 해시 함수(Hash Function)의 보안 강도, 여러 알고리즘을 조합했을 때의 실질 강도, 강도별 사용 가능 기간도 따로 정한다(→ [Key Management 5.1 *SP 800-57* 문서 구성과 지위](key-management.md#51-sp-800-57-문서-구성과-지위)).
 - 이 강도는 고전 컴퓨터 기준이다. 양자 컴퓨터에 대해서는 [3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향)을 참고한다.
 
 ## 관련 문서
@@ -243,5 +243,5 @@ flowchart LR
 
 - PQC 표준: NIST, *FIPS 203 / FIPS 204 / FIPS 205*, *FIPS 206*·HQC 진행 상황.
 - 5G SUCI 보호 방식: 3GPP, *TS 33.501 V19.7.0 (Release 19)* (세부는 [Key Exchange 5.3 5G SUCI ECIES 프로파일](key-exchange.md#53-5g-suci-ecies-프로파일)).
-- 보안 강도 대응: *NIST SP 800-57 Part 1 Rev. 5*. https://doi.org/10.6028/NIST.SP.800-57pt1r5
+- 보안 강도 대응: *NIST SP 800-57 Part 1 Rev. 5*. [https://doi.org/10.6028/NIST.SP.800-57pt1r5](https://doi.org/10.6028/NIST.SP.800-57pt1r5)
 - 그 외 내용은 공개키 암호의 일반 원리를 재구성한 해설이다.

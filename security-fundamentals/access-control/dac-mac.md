@@ -9,7 +9,7 @@ DAC(Discretionary Access Control, 임의적 접근 통제)와 MAC(Mandatory Acce
 | DAC | 자원의 **소유자** | "내 파일은 내가 누구에게 열어 줄지 정한다" | Unix 파일 권한, Windows 파일 ACL, 문서 공유 링크 |
 | MAC | **시스템(보안 관리자의 정책)** | "소유자라도 정책을 넘어서 열어 줄 수 없다" | 군·정부의 비밀 등급, SELinux(Security-Enhanced Linux), AppArmor |
 
-두 용어는 미국 국방부의 컴퓨터 보안 평가 기준인 TCSEC(Trusted Computer System Evaluation Criteria, 일명 Orange Book)에서 보안 통제 유형으로 체계화되었다. 개념 자체는 그 이전의 보안 모델 연구에서 나왔고, TCSEC가 평가 기준으로 정리한 것이다.
+두 용어는 미국 국방부의 컴퓨터 보안 평가 기준인 TCSEC(Trusted Computer System Evaluation Criteria, 일명 Orange Book)에서 보안 통제(Security Control) 유형으로 체계화되었다. 개념 자체는 그 이전의 보안 모델 연구에서 나왔고, TCSEC가 평가 기준으로 정리한 것이다.
 지금도 거의 모든 운영체제는 DAC를 기본으로 쓰고, 그 위에 MAC를 **추가 방어선**으로 얹는다.
 이후 문서의 RBAC·ABAC·ReBAC는 이 두 모델의 한계를 보완하는 방향으로 발전했다.
 
@@ -65,7 +65,7 @@ flowchart LR
 
 - **파일 삭제는 파일이 아니라 디렉터리 권한으로 정해진다.** 디렉터리에 w(항목 변경)와 x(검색)가 있으면, 파일 자체에 쓰기 권한이 없어도 일반적으로 지울 수 있다. 단, Sticky bit, 파일 시스템의 변경 불가(immutable) 속성, MAC 정책 등이 이를 추가로 막을 수 있다.
 - 공유 디렉터리(`/tmp`)는 **Sticky bit**를 켠다. 그러면 그 안의 파일은 **파일 소유자, 디렉터리 소유자, 특권 프로세스**만 지우거나 이름을 바꿀 수 있다.
-- **setuid·setgid**: 실행 파일에 붙이면 실행한 사용자가 아니라 **파일 소유자(또는 그룹)의 권한으로** 실행된다. `passwd`처럼 꼭 필요한 경우에만 쓰며, root 소유 setuid 파일의 취약점은 곧 권한 상승이다.
+- **setuid·setgid**: 실행 파일에 붙이면 실행한 사용자가 아니라 **파일 소유자(또는 그룹)의 권한으로** 실행된다. `passwd`처럼 꼭 필요한 경우에만 쓰며, root 소유 setuid 파일의 취약점(Vulnerability)은 곧 권한 상승(Privilege Escalation)이다.
 - 새 파일의 기본 권한은 `umask`로 정해진다. 기본값이 느슨하면 만들어지는 모든 파일이 과하게 열린다.
 - 세 범주로 부족하면 POSIX(Portable Operating System Interface) ACL(`setfacl`·`getfacl`)로 사용자·그룹별 권한을 추가한다.
 - **root는 DAC를 무시한다.** 파일 권한 검사는 root에게 거의 적용되지 않으므로, root로 실행되는 서비스가 탈취되면 DAC는 방어가 되지 못한다. 이 빈틈을 MAC와 Linux capabilities로 메운다 → [5.4 root 권한 쪼개기 — Linux capabilities](#54-root-권한-쪼개기--linux-capabilities)
@@ -105,7 +105,7 @@ MAC의 이론적 기반은 두 고전 모델이다. 둘은 방향이 정반대�
 
 | 모델 | 지키는 것 | 읽기 규칙 | 쓰기 규칙 |
 |------|-----------|-----------|-----------|
-| Bell-LaPadula | **기밀성** (비밀이 아래로 새지 않게) | 자기보다 **높은** 등급은 읽을 수 없다 (No Read Up) | 자기보다 **낮은** 등급에 쓸 수 없다 (No Write Down) |
+| Bell-LaPadula | **기밀성**(Confidentiality) (비밀이 아래로 새지 않게) | 자기보다 **높은** 등급은 읽을 수 없다 (No Read Up) | 자기보다 **낮은** 등급에 쓸 수 없다 (No Write Down) |
 | Biba | **무결성** (오염된 정보가 위로 올라오지 않게) | 자기보다 **낮은** 무결성은 읽을 수 없다 (No Read Down) | 자기보다 **높은** 무결성에 쓸 수 없다 (No Write Up) |
 
 ```mermaid
@@ -142,7 +142,7 @@ flowchart LR
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| `chmod 777`, 누구나 쓸 수 있는 디렉터리 | 다른 사용자가 파일 변조·삭제, 실행 파일 바꿔치기 | 최소 권한 비트, 공유 디렉터리는 Sticky bit, 정기 점검 |
+| `chmod 777`, 누구나 쓸 수 있는 디렉터리 | 다른 사용자가 파일 변조·삭제, 실행 파일 바꿔치기 | 최소 권한(Least Privilege) 비트, 공유 디렉터리는 Sticky bit, 정기 점검 |
 | 불필요한 root 소유 setuid 파일 | 그 프로그램 취약점이 곧 root 권한 상승 | setuid 목록 점검·제거, capabilities로 대체 |
 | 느슨한 `umask` | 새로 만든 설정·키 파일이 다른 사용자에게 노출 | 서비스별 `umask` 설정, 키 파일 권한 확인 |
 | 서비스를 root로 실행 | 탈취 시 DAC 무력화 | 전용 계정으로 실행, capabilities 최소화 |
@@ -164,7 +164,7 @@ flowchart LR
 
 | 규칙 | 내용 |
 |------|------|
-| Simple Security Property | 주체는 자기 비밀취급 인가 등급보다 높은 객체를 읽을 수 없다 (No Read Up) |
+| Simple Security Property | 주체는 자기 비밀취급 인가(Authorization) 등급보다 높은 객체를 읽을 수 없다 (No Read Up) |
 | *-Property (Star Property) | 주체는 자기 등급보다 낮은 객체에 쓸 수 없다 (No Write Down) |
 | Discretionary Security Property | 위 두 규칙을 만족해도, 접근 통제 행렬에 그 주체의 해당 접근이 명시적으로 허용되어 있어야 한다 |
 
@@ -190,8 +190,8 @@ flowchart LR
 | IVP(Integrity Verification Procedure) | CDI가 유효한 상태인지 확인하는 절차 | 잔액과 거래 내역의 정합성 검증 |
 
 - 사용자는 CDI를 직접 고칠 수 없고, 허용된 TP를 통해서만 바꾼다. UDI는 TP를 거쳐야 CDI가 된다.
-- 업무를 나눠 한 사람이 혼자 처리하지 못하게 한다(권한 분리).
-- 은행 거래·회계처럼 "누가, 어떤 절차로" 바꿨는지가 중요한 시스템의 설계 원리이며, RBAC의 권한 분리와 이어진다.
+- 업무를 나눠 한 사람이 혼자 처리하지 못하게 한다(직무 분리(SoD(Separation of Duties))).
+- 은행 거래·회계처럼 "누가, 어떤 절차로" 바꿨는지가 중요한 시스템의 설계 원리이며, RBAC의 직무 분리와 이어진다.
 
 ### 5.2 Unix 권한 비트와 특수 비트
 
