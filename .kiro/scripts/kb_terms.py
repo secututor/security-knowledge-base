@@ -53,9 +53,13 @@ def load_glossary() -> list[tuple[str, str, str]]:
 
 
 def mask(line: str) -> str:
-    """인라인 코드·링크 대상을 같은 길이의 공백으로 가린다 (위치 보존)."""
+    """인라인 코드·링크 대상·링크 글자를 같은 길이의 공백으로 가린다 (위치 보존).
+
+    링크 글자는 대상 헤딩과 같아야 하므로 병기·치환 대상에서 뺀다. 첫 등장 판단도 링크 밖 본문 기준이다.
+    """
     line = re.sub(r"(`+)(.+?)\1", lambda m: " " * len(m.group(0)), line)
     line = re.sub(r"\]\(([^)]*)\)", lambda m: "](" + " " * len(m.group(1)) + ")", line)
+    line = re.sub(r"\[([^\]]*)\]\(", lambda m: "[" + " " * len(m.group(1)) + "](", line)
     line = re.sub(r"<[^>]+>", lambda m: " " * len(m.group(0)), line)
     return line
 

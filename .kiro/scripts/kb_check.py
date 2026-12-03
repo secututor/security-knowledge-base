@@ -7,6 +7,7 @@
   ERROR  링크 대상 파일 없음, 앵커 없음, 대소문자 불일치, %20 링크, SUMMARY 대상 없음,
          금지 패턴(조항 번호·확인 예정·내부 메모·작업 날짜·적대자), U+FFFD, Mermaid init 누락,
          자격증 맵 누락(ai/{cert}-outline.tsv의 목표·세부 목표 번호가 도메인 페이지에 없음)
+  (WARN) 자격증 맵 명칭 불일치(번호 뒤 영문 명칭이 Outline 목록과 다름)
   WARN   SUMMARY 미등록 문서, 내용이 있는 문서 링크 뒤에 남은 "(작성 예정)"(준비 중 스텁 링크는 정상),
          GitBook 전용 #id- 앵커,
          Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔),
@@ -354,7 +355,9 @@ def check_cert_maps(rep: Report) -> int:
         for n, raw in enumerate(read_text(tsv).splitlines(), 1):
             if not raw.strip() or raw.startswith("#"):
                 continue
-            code = raw.split("\t", 1)[0].strip()
+            cols = raw.split("\t")
+            code = cols[0].strip()
+            name = cols[1].strip() if len(cols) > 1 else ""
             if code.startswith("D"):
                 domain = code[1:]
                 found = sorted(cdir.glob(f"domain-{domain}-*.md"))
@@ -378,6 +381,15 @@ def check_cert_maps(rep: Report) -> int:
                 kind = "세부 목표"
             if not rx.search(pages[domain]):
                 rep.add("ERROR", Path(pages[domain + "@path"]), 0, f"자격증 맵 누락({kind}): {code} ({tsv.name})")
+            elif name:
+                # 번호 뒤 명칭이 Outline 목록과 글자 그대로 같은지 (공백만 정규화)
+                nm = re.escape(re.sub(r"\s+", " ", name)).replace(r"\ ", r"\s+")
+                if code.count(".") == 1:
+                    rx2 = re.compile(rf"(?m)^###\s+{re.escape(code)}\s+{nm}\s*$")
+                else:
+                    rx2 = re.compile(rf"(?m)^(?:-\s+|\|\s*){re.escape(code)}\s+{nm}\s*(?:\||→|$)")
+                if not rx2.search(pages[domain]):
+                    rep.add("WARN", Path(pages[domain + "@path"]), 0, f"자격증 맵 명칭 불일치({kind}): {code} — Outline: {name[:80]} ({tsv.name})")
     return checked
 
 
