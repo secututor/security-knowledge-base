@@ -2,7 +2,7 @@
 """Kiro Stop 훅 — 턴이 끝날 때 바뀐 공개 문서를 점검한다.
 
 대상: git 기준으로 바뀌었거나 새로 생긴 공개 문서(.md)
-      (security-fundamentals/, 5g-security/, cloud-security/, ai-security/, certifications/, README.md, SUMMARY.md)
+      (security-fundamentals/, 5g-security/, cloud-security/, ai-security/, pqc-security/, certifications/, README.md, SUMMARY.md)
 점검: kb_check.py — ERROR 전부, 그리고 용어 WARN(영어 병기 누락·이형 표기)
 결과: 문제가 있으면 stderr에 요약을 쓰고 exit 1 → 에이전트가 한 번 더 작업한다(턴당 1회).
       문제가 없거나 바뀐 공개 문서가 없으면 exit 0, 출력 없음.
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PUBLIC_DIRS = ("security-fundamentals/", "5g-security/", "cloud-security/", "ai-security/", "certifications/")
+PUBLIC_DIRS = ("security-fundamentals/", "5g-security/", "cloud-security/", "ai-security/", "pqc-security/", "certifications/")
 PUBLIC_FILES = ("README.md", "SUMMARY.md")
 TERM_MARKS = ("영어 병기 누락", "이형 표기")
 MAX_LINES = 40

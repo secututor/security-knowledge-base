@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Security Knowledge Base 정적 점검 스크립트.
 
-공개 문서(security-fundamentals/, 5g-security/, cloud-security/, ai-security/, certifications/, README.md, SUMMARY.md)를
+공개 문서(security-fundamentals/, 5g-security/, cloud-security/, ai-security/, pqc-security/, certifications/, README.md, SUMMARY.md)를
 대상으로 아래를 점검한다. 파일은 수정하지 않는다.
 
   ERROR  링크 대상 파일 없음, 앵커 없음, 대소문자 불일치, %20 링크, SUMMARY 대상 없음,
@@ -42,7 +42,7 @@ try:
     _VARS = sorted(((v, c) for c, vs in kb_terms_consistency.load_variants() for v in vs), key=lambda t: -len(t[0]))
 except Exception:
     _VARS = []
-PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "certifications"]
+PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "pqc-security", "certifications"]
 PUBLIC_FILES = ["README.md", "SUMMARY.md"]
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")

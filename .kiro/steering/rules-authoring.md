@@ -81,6 +81,15 @@ security-knowledge-base/
 │   ├── ai-security-assessment/     #   [하위영역] AISVS·Threat Modeling·Red Teaming·체크리스트
 │   ├── telecom-ai-security/        #   [하위영역] 5G/O-RAN AI 연계 (5g-security 교차참조)
 │   └── references/                 #   [하위영역] OWASP·MITRE ATLAS·NIST·ISO 정의집
+├── pqc-security/                   # [영역] 양자 전환 보안 (알고리즘 원리는 security-fundamentals/cryptography)
+│   ├── README.md                   #   지도·기준 표준과 지위·범위 경계·로드맵
+│   ├── fundamentals/               #   [하위영역] 양자 위협 모델·HNDL·위협 시점 판단
+│   ├── standards-policy/           #   [하위영역] NIST 표준·후속 표준화, 미국·유럽·한국 정책과 일정
+│   ├── protocols-pki/              #   [하위영역] TLS·IKEv2/IPsec·SSH·X.509·코드 서명
+│   ├── migration/                  #   [하위영역] 암호 자산 목록·우선순위·Crypto Agility·검증·거버넌스
+│   ├── domain-applications/        #   [하위영역] 5G·Cloud·AI·IoT/OT 전환 (각 영역 교차참조)
+│   ├── assessment/                 #   [하위영역] 양자 준비도 점검
+│   └── references/                 #   [하위영역] NIST·CISA·NSA·IETF·ETSI·국내 자료 정의집
 ├── certifications/                 # [영역] 자격증 맵 (지식베이스 문서로의 색인, 시험 대비 자료 아님)
 │   ├── README.md                   #   자격증 맵 개요
 │   ├── cissp/                      #   README + domain-1~8 (도메인당 한 페이지)
@@ -120,7 +129,7 @@ security-knowledge-base/
 > (5G는 참조 블록이 3GPP/EU/US/논문 4종으로 구체화된 형태). 기존 문서는 그대로 유효하다.
 
 ### 규칙
-- **최상위는 영역**(`security-fundamentals/`, `5g-security/`, `cloud-security/`, `ai-security/`, `certifications/`)이다. 최상위에 번호 폴더를 두지 않는다.
+- **최상위는 영역**(`security-fundamentals/`, `5g-security/`, `cloud-security/`, `ai-security/`, `pqc-security/`, `certifications/`)이다. 최상위에 번호 폴더를 두지 않는다.
 - **폴더 번호는 `security-risks/` 하위 카테고리에서만** `NN-{kebab-case-name}/` 형식으로 쓴다. `NN`은 2자리 0-padding.
   `security-fundamentals/` 하위영역의 순서(01 Cryptography … 08 Web)는 폴더명이 아니라 README·`ai/CURRICULUM.md`의 코드로만 관리한다.
 - `security-risks` 카테고리 번호는 `subject/subject-list.md`의 섹션(A~J) 분류 체계와 순서를 맞춘다.
@@ -404,7 +413,7 @@ NN-MM-{Issue_Name}.md
 - 범위 기준은 **공식 Exam Outline 현행판**이다. 모든 목표·세부 목표를 빠짐없이 싣는다. 공식 번호는 목표(N.M)까지이고, 세부 목표 번호(N.M.K)는 글머리표 순서에 붙인 편의 번호임을 페이지 도입에 밝힌다. 목표 명칭은 영문 유지, 설명은 직접 쓴 한국어.
 - 목표 목록은 `ai/{cert}-outline.tsv`에 데이터로 두고, `kb_check.py`가 모든 번호(목표=`### N.M`, 세부=`- N.M.K` 또는 표 `| N.M.K`)가 페이지에 있는지 점검한다.
 - 설명은 직접 쓴 문장만 쓴다. 교재·강의의 구성·표현을 따르지 않고, 시험 요령·문제·해설은 넣지 않는다(§6.6).
-- **링크는 한 방향이다.** 자격증 맵이 지식베이스 문서를 링크하고, 지식베이스 문서(`security-fundamentals/`·`5g-security/`·`cloud-security/`·`ai-security/`)는 자격증 이름(CISSP·CCSP 등)을 언급하거나 `certifications/`를 링크하지 않는다. 자격증 범위에서 출발한 하위영역도 일반 보안 지식으로 쓴다(`kb_check`가 점검).
+- **링크는 한 방향이다.** 자격증 맵이 지식베이스 문서를 링크하고, 지식베이스 문서(`security-fundamentals/`·`5g-security/`·`cloud-security/`·`ai-security/`·`pqc-security/`)는 자격증 이름(CISSP·CCSP 등)을 언급하거나 `certifications/`를 링크하지 않는다. 자격증 범위에서 출발한 하위영역도 일반 보안 지식으로 쓴다(`kb_check`가 점검).
 - 연결할 지식베이스 문서가 없는 목표는 짧은 설명을 페이지에 직접 쓴다. 한 줄 요약이 문단으로 길어지면 지식베이스 문서로 옮긴다.
 
 ---
@@ -419,9 +428,10 @@ NN-MM-{Issue_Name}.md
 
 ```markdown
 ## Security Fundamentals   # security-fundamentals/
-## 5G Security             # 5g-security/
 ## Cloud Security          # cloud-security/
 ## AI Security             # ai-security/
+## PQC Security            # pqc-security/
+## 5G Security             # 5g-security/
 ## Certification Maps      # certifications/
 ## About                   # about/ (계획)
 ```
@@ -487,6 +497,15 @@ NN-MM-{Issue_Name}.md
   - 다른 문서: `[Key Exchange 3.4 양자내성 하이브리드 키 교환](key-exchange.md#34-양자내성-하이브리드-키-교환)`
   - 앵커는 GitHub 헤딩 앵커 규칙(소문자, 공백→`-`, 문장부호 제거)을 따른다. 헤딩을 바꾸면 그 앵커를 쓰는 링크도 함께 고친다.
   - 링크 대상이 아직 내용이 없는 로드맵·준비 중 페이지면 링크 뒤에 `(작성 예정)` 또는 `(로드맵, 문서 작성 예정)`을 붙인다.
+- **사업자·제품 중립으로 쓴다.** (cloud·security-fundamentals·pqc 등 모든 영역 공통)
+  - **공통 개념 우선**: 본문은 기능의 목적과 보안 동작을 설명하는 일반 용어로 쓴다. 예: 역할 수임(Role Assumption), 서비스 신원 연결, 자격 증명 발급, 신뢰 관계(Trust Relationship), 자원 기반 정책, 조직 수준 권한 상한 정책, 서명 기반 접근 URL.
+  - **사업자 기능명을 일반 설계 요소처럼 쓰지 않는다.** 한 사업자의 기능·서비스·API·권한·정책 이름(예: 특정 사업자의 역할 전달 권한명, 조직 정책명)을 공통 개념의 이름으로 쓰지 않는다. 다른 구현 방식이 있음을 함께 적는다.
+    - 사례로 꼭 필요하면 본문 개념이 아니라 **사례로만** 쓰고, 사업자를 밝히고 그 사업자의 공식 문서를 근거로 하며, 원문 명칭을 번역하거나 다른 사업자의 유사 기능명으로 바꾸지 않는다.
+    - Cloud 영역(`cloud-security/`)은 사업자 기능명 없이 쓴다(사례 미기재가 기본).
+  - **공통 원리와 구현 차이 분리**: 비슷한 기능이라도 권한 모델·적용 범위·신뢰 조건·평가 방식·예외가 다르면 같은 기능으로 단정하지 않는다. 특정 사업자에서만 확인된 기능·동작은 "해당 기능을 지원하는 서비스에서는", "사업자별 구현에 따라"처럼 조건을 붙인다.
+  - **공격 경로의 성립 조건 명시**: 권한 상승·지속성·우회 경로는 필요한 권한 조합, 신뢰 설정, 실행 조건, 자원 구성을 함께 적는다. 기능을 쓸 수 있다는 사실만으로 공격이 성립한다고 쓰지 않는다.
+  - **표준·업계 관행·구현 구분**: 표준이 정의한 개념, 업계의 일반적 설계 패턴, 특정 사업자·제품의 구현을 구별한다. 사업자 문서의 동작·제약을 표준의 보편 요구사항처럼 쓰지 않는다. PQC는 표준 알고리즘과 구현체·제품 기능을 구분한다.
+  - **일반화 검증**: 사업자 중립 일반화 문장은 가능하면 주요 사업자 둘 이상의 공식 자료를 비교해 검증하도록 검증 요청에 포함한다. 비교 근거가 부족하면 공통 원리로 단정하지 않는다.
 - **용어는 실무에서 통용되는 형태를 쓴다.** 업계에서 영어로 그대로 쓰는 용어는 억지로 한글화하지 않는다.
   - 영어 유지 예: Nonce, Deterministic ECDSA, PFS(Perfect Forward Secrecy), textbook RSA, trapdoor, Harvest Now, Decrypt Later, Revocation, Approved mode, work factor, constant-time, key pinning, ciphertext-only
   - 한글 사용 예: 공격자(Adversary — 생소한 영어는 한글로), 중간자 공격, 무차별 대입, 부인방지, 운용 모드, 봉투 암호화
@@ -609,6 +628,7 @@ NN-MM-{Issue_Name}.md
 - [ ] 원문 요약과 작성자 해설이 구분되는가 (§6.2)
 - [ ] 약어가 문서 내 첫 등장 시 풀네임과 함께 병기되었는가 (§5) — 표준 기관 약어는 제목 아래 약어 안내 한 줄로 대체
 - [ ] 한글로 쓴 보안 용어의 첫 등장에 영어 명칭을 병기했는가 (§5, `ai/term-glossary.tsv`)
+- [ ] 사업자 기능명을 일반 개념처럼 쓰지 않았는가, 공격 경로에 성립 조건을 적었는가 (§5 사업자·제품 중립)
 - [ ] 작업 날짜(확인일·작성일·갱신일)를 넣지 않았는가 — 규격 연도·발행일·개정일은 허용 (§5)
 - [ ] 공개 문서에 내부 작성 메모(규칙 참조·콘텐츠 타입·작성 지침·확인 경위)가 없는가 (§5)
 - [ ] 표준 조항·절·표·부록 번호를 쓰지 않았는가 (§6.1.1), 표준·권고 문서명을 이탤릭으로 썼는가 (§5)

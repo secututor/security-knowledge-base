@@ -27,7 +27,7 @@ from kbedit import edit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 GLOSSARY = ROOT / "ai" / "term-glossary.tsv"
-PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "certifications"]
+PUBLIC_DIRS = ["security-fundamentals", "5g-security", "cloud-security", "ai-security", "pqc-security", "certifications"]
 PUBLIC_FILES = ["README.md"]
 
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
