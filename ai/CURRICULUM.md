@@ -247,13 +247,111 @@
 - 완성 샘플: `01-01-SUPI_Exposure.md`, `01-05-False_Base_Station.md`, `02-01-5G-AKA_Attack_Surface.md`.
 - 순서: 로드맵 5단계(마지막). 대표 문서 → 나머지 스텁 순.
 
-## 3. Cloud Security (`cloud-security/`) — ⬜
+## 3. Cloud Security (`cloud-security/`) — 🟡 (3단계, CCSP 범위)
 
-로드맵(README 5. 콘텐츠 로드맵): Fundamentals → References → IAM → Cloud Native → Cloud Security Operations → Posture & Compliance → Assessment → Network / Data Protection 심화.
+로드맵(README 4. 콘텐츠 로드맵): Fundamentals → References → IAM → Cloud Native → Cloud Security Operations → Posture & Compliance → Assessment → Data Protection · Network Security.
+범위 근거: CCSP Outline 세부 목표 184개 갭 분석(D1·D2 C13/P34/G13, D3·D4 C21/P25/G2, D5·D6 C18/P48/G10). C=기존 문서로 충분, P=일반 개념만 있고 클라우드 내용 없음, G=없음. 공개 문서에는 자격증 이름을 쓰지 않는다.
+원칙: 일반 개념은 Security Fundamentals로 링크, 클라우드 문서는 "클라우드에서 달라지는 것 + 책임 주체"만. 사업자 이름 대신 일반화한 기능 이름. 국내 인증(ISMS-P·CSAP) 클라우드 항목은 나중에 추가(사용자 결정).
+
+| 코드 | 하위영역 | 상태 | 문서 |
+|:---:|---|:---:|:---:|
+| 00 | Fundamentals | ✅ | 7/7 |
+| — | References | ✅ | 1/1 (검증 반영) |
+| 02 | IAM | ✅ | 4/4 |
+| 01 | Cloud Native | 🟡 ← 현재 | 3/5 (README 검증 반영) |
+| 07 | Cloud Security Operations | ⬜ | 0/5 |
+| 05 | Posture & Compliance | ⬜ | 0/6 |
+| 06 | Assessment | ⬜ | 0/4 |
+| 03 | Data Protection | ⬜ | 0/5 |
+| 04 | Network Security | ⬜ | 0/2 |
+
+### 00 Fundamentals (`cloud-security/fundamentals/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 대상 세부 목표 | 상태 |
+|:---:|---|---|---|:---:|
+| 01 | `cloud-computing-concepts.md` | 정의·필수 특성·멀티 테넌시, 역할, 활동·기능 유형, 서비스 범주, 배포 모델, 구성 기술 | 1.1.1~1.1.4, 1.2.1~1.2.4 | ✅ 검증 반영 |
+| 02 | `shared-responsibility-model.md` | 범주별 책임 분담과 한계, 서비스·계약으로 경계 확인, 상속 통제·고객 통제, 운영 책임 vs 확인 책임 | 1.4.5, 1.1.2 보강 | ✅ 검증 반영 |
+| 03 | `cloud-infrastructure-components.md` | 지역·가용 영역, 사업자 시설, 연산·저장·네트워크 구성요소, 테넌트 분리, 사업자 데이터센터 확인 | 3.1.1~3.1.5, 3.2.1 | ✅ 검증 반영 |
+| 04 | `virtualization-security.md` | 하이퍼바이저 1·2형, VM 탈출, 가상 하드웨어 격리, 게스트 도구, 임시 연산, HSM·TPM·vTPM 경계, 클러스터 HA·자원 재배치·유지보수 모드, 게스트 가용성, 하드웨어 감시 | 1.3.5(일부), 3.1.4, 5.1.1, 5.1.4, 5.1.5, 5.2.6, 5.2.7, 5.2.9 | ✅ 검증 반영 |
+| 05 | `management-plane-security.md` | 관리 평면 구성, 일정·오케스트레이션·유지보수, 관리 도구 설치·구성, 위협, 보호 원칙 | 3.1.6, 5.1.3, 5.2.11 | ✅ 검증 반영 |
+| 06 | `cloud-threats-risks.md` (공격 유형 템플릿) | 클라우드 고유 위험(공유 기술·사업자 내부자·가시성·관할), 대표 공격 유형과 시나리오, 대응 | 1.3.6, 3.3.2, 4.3.1 | ✅ 검증 반영 |
+| 07 | `secure-cloud-design.md` | 공통 고려사항, 기능적 보안 요구·종속, 설계 원칙·참조 아키텍처·아키텍처 프레임워크, 관련 기술 영향, 비용·편익(CBA·ROI) | 1.2.5, 1.2.6, 1.4.3, 1.4.4, 1.4.6 | ✅ 검증 반영 |
+
+문서별 메모:
+- 01: *NIST SP 800-145*(5 특성·3 서비스 모델·4 배포 모델)과 *ISO/IEC 22123*(멀티 테넌시 포함, 역할·활동·기능 유형) 분류를 구분해 쓴다. 멀티 클라우드는 정의 밖 용어. *NIST SP 500-292* 행위자 5종.
+- 04: *SP 800-125*, *SP 800-125A Rev. 1*, *SP 800-125B*.
+- 07: 사업자 아키텍처 프레임워크(Well-Architected 계열)는 일반화. SANS 원칙·CSA Enterprise Architecture는 명칭만.
+
+### 02 IAM (`cloud-security/iam/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 대상 세부 목표 | 상태 |
+|:---:|---|---|---|:---:|
+| 01 | `cloud-iam-fundamentals.md` | 신원 유형(사람·그룹·역할·서비스 신원·사업자 서비스 신원), 장기·임시 자격 증명, 계정·조직 구조·관리 계정, 정책 유형(신원·자원·조직 상한·권한 경계·세션)과 조건, 평가 논리, 식별·인증·인가, 책임 분담 | 1.3.2, 3.4.3 | ✅ 검증 반영 |
+| 02 | `cloud-federation-workload-identity.md` | IdP 연합(SAML·OIDC), SSO·MFA 적용 위치, 프로비저닝·회수(SCIM), SaaS 테넌트 신원 연동, 교차 계정 위임·외부 식별자, 실행 환경 서비스 신원·메타데이터, 외부 워크로드 토큰 교환 | 4.7.1~4.7.4(클라우드 보강), 1.3.2(서비스 접근) | ✅ 검증 반영 |
+| 03 | `cloud-privileged-access.md` | 최고 권한 계정, 관리 접근 경로(콘솔·API·RDP·SSH·직렬 콘솔·세션 관리·점프 서버·가상 클라이언트), 필요 시점 권한·승인, 비상 접근, 세션 기록 | 5.2.1, 3.1.6(접근), 1.3.2(특권 접근) | ✅ 검증 반영 |
+| 04 | `cloud-iam-attacks.md` (공격 유형 템플릿) | 권한 상승 경로, 장기 키 유출, 메타데이터 악용, Confused Deputy, 교차 계정 신뢰 오용, 연합 신뢰 변조, 백도어 신원 지속성, 예방·탐지·시험 | 1.3.2, 3.4.3 | ✅ 검증 반영 |
+
+문서별 메모:
+- 정책 언어·평가 논리는 사업자별 정의(공통 표준 없음) → 여러 사업자에 공통인 형태로 일반화, 사업자 동작은 예시로만. 기존 SF 문서(rbac 3.x·access-control-in-practice 3.3)에 AWS 예시가 있으므로 그 문장과 충돌하지 않게.
+- 4.7.5 CASB는 `asset-data-security/data-protection-technologies.md` 3.3, 4.7.6은 Data Protection(비밀·키·인증서).
+- 04 ATT&CK은 기법명만(ID는 PROGRESS).
+
+### 01 Cloud Native (`cloud-security/cloud-native/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 대상 세부 목표 | 상태 |
+|:---:|---|---|---|:---:|
+| 01 | `cloud-application-development.md` | 클라우드 개발 기초, 흔한 실수, 인프라 코드·구성 관리·버전, 설정 차이(드리프트), CI/CD 기능·비기능 시험, 외부 소프트웨어(마켓플레이스 이미지·템플릿·SaaS 연동) 관리 | 4.1.1, 4.1.2, 4.3.5, 4.4.1, 4.5.3 | ✅ 검증 반영 |
+| 02 | `container-security.md` | OCI 규격 역할, 이미지·기반 이미지·검사·서명, 레지스트리·배포 시점 확인, 이미지 안 비밀 값, 컨테이너 격리·권한 축소, 컨테이너 탈출, 샌드박스, 호스트 강화, 컨테이너 단위 런타임 감시, 불변 인프라 | 1.3.5, 1.3.7(불변·강화), 4.6.3, 4.6.4 | ✅ 검증 반영 |
+| 03 | `kubernetes-security.md` | 제어 평면·API 서버 접근, 인증·클러스터 RBAC, 서비스 계정·클라우드 IAM 연결, 어드미션 제어·Pod 보안 기준, 네트워크 정책, Secret, 노드, 감사 로그, 클러스터 단위 런타임 탐지, 관리형 K8s 책임 분담(서비스 모드별)·두 관리 영역(사업자 API·K8s API)과 IAM 연동 | 4.6.4 | ✅ 검증 반영 |
+| 04 | `serverless-security.md` | 함수 실행 모델·책임, 이벤트 입력, 함수 권한, 실행 환경 재사용·상태 잔존, 의존성·계층, 실행 시간·동시성, 비용 남용, 관측성 | 1.3.5(서버리스) | ⬜ |
+| 05 | `microservices-service-mesh.md` | 마이크로서비스 위험, 서비스 신원·mTLS, 서비스 간 인가, 게이트웨이 vs 메시, 프록시 배치, 메시 제어 평면(인증서 발급·갱신·정책 배포·권한·변경 감시), 내부 흐름 관찰 | 4.6.4(마이크로서비스) | ⬜ |
+
+문서별 메모:
+- 제품명(컨테이너 엔진·런타임·메시·샌드박스 구현) 미기재, Kubernetes는 오픈소스 프로젝트 자체 개념으로. 관리형 K8s 차이는 책임 분담으로만 일반화(rules-authoring 5절 사업자·제품 중립).
+- 기준: SP 800-190, 800-204·204A·204B·204C·204D, 800-218, NSA·CISA Kubernetes Hardening Guide, OCI 규격, Pod Security Standards, CIS, CCM 4.1, CNCF 백서, ATT&CK Containers.
+- 5G 08-nfv-cloud(위협 문서)와 중복 서술 없이 링크.
+- 배치(README 검증 반영): 이미지 빌드=01 파이프라인, 검사·서명·레지스트리·배포 시점 확인=02, 런타임 감시 02 컨테이너/03 클러스터.
+
+### 이후 하위영역 계획 (README 큰그림 때 확정)
+
+| 하위영역 | 계획 문서 | 대상 세부 목표 |
+|---|---|---|
+| References | `references/README.md` 경량 정의집 | — |
+| IAM | `cloud-iam-fundamentals` (신원 유형·계정·조직 구조·정책 모델·평가 논리), `cloud-federation-workload-identity` (인력 연합·교차 계정 위임·워크로드 연합), `cloud-privileged-access` (최고 권한 계정·관리 접근 경로·점프 서버·세션 관리·직렬 콘솔·비상 접근), `cloud-iam-attacks` (권한 상승·키 유출·Confused Deputy·교차 계정 신뢰 오용) | 1.3.2, 3.4.3, 5.2.1, 3.1.6(접근) |
+| Cloud Native | `cloud-application-development` (개발 기초·흔한 실수·IaC·아티팩트 버전·드리프트·CI/CD 기능·비기능 시험·마켓플레이스·SaaS 연동), `container-security` (이미지·레지스트리·런타임·샌드박스·불변 인프라), `kubernetes-security`, `serverless-security`, `microservices-service-mesh` | 4.1.1, 4.1.2, 4.3.5, 4.4.1, 4.5.3, 4.6.3, 4.6.4, 1.3.5, 1.3.7(불변) |
+| Cloud Security Operations | `cloud-logging-monitoring` (로그 원천·이벤트 속성·수집·보관·분석·성능·용량), `cloud-threat-detection` (네이티브 탐지·ML·SOC 원천·ATT&CK Cloud), `cloud-incident-response` (격리 수단·SOAR·사업자·고객·파트너·규제기관 소통), `cloud-forensics` (수집·증거 관리·스냅숏·메모리·27037/27041/27042/27043·CSA), `cloud-service-management` (ITIL·*ISO/IEC 20000-1* 12개 프로세스의 클라우드 적용) | 1.6.1, 1.6.3, 2.8.1~2.8.3, 3.4.4, 5.2.8, 5.3.x, 5.4.x, 5.5.1~5.5.3, 5.6.1~5.6.4, 6.1.5 |
+| Posture & Compliance | `cloud-secure-configuration` (기본 보안 설정·가드레일·기준선·골든 이미지·드리프트·CIS), `cspm-continuous-compliance` (지속 점검·워크로드 취약점 평가), `cloud-assurance-certifications` (기준 대조·CSA STAR·CAIQ·27017·27018·CC·FIPS 140·보고서 종류·범위 제한), `cloud-audit` (감사 요구 영향·감사 권리 제약·갭 분석·RCSA·감사 계획·클라우드 정책·분산 IT·규제 산업), `cloud-legal-privacy` (관할 충돌·법적 위험·eDiscovery(27050)·27018·통지 연계), `cloud-contracts-vendor-management` (SLA·MSA·SOW·종속·존속 가능성·에스크로·계약 조항·위험 환경) | 1.3.7, 1.5.x, 5.1.2, 5.2.4, 5.6.5, 6.1.1, 6.1.2, 6.1.4, 6.2.4, 6.3.2~6.3.7, 6.3.10, 6.3.12, 6.3.13, 6.4.3, 6.4.7, 6.5.1~6.5.3 |
+| Assessment | `cloud-risk-assessment` (공동 책임·보증 자료·가시성 반영, 처리·출구 전략, 사업자 위험 프로그램 평가), `cloud-security-checklist`, `cloud-penetration-testing` (사업자 정책·범위), `cloud-assessment-report` | 3.3.1, 3.3.3, 5.6.6, 6.4.1 |
+| Data Protection | `cloud-storage-security` (저장소 유형·위협·분산·공개 설정·스냅숏), `cloud-encryption-key-management` (서버·클라이언트 측 암호화·사업자/고객 관리 키·BYOK·HYOK·키 관리 서비스·클라우드 HSM), `cloud-secrets-certificates`, `cloud-data-governance` (단계별 통제·지역·계정 간 흐름·반정형 데이터 발견·데이터 매핑·SaaS IRM), `cloud-backup-archive-retention` (스냅숏·이미지 백업·아카이브 계층·객체 잠금·법적 보존) | 1.3.1, 1.4.1, 2.1.2, 2.1.3, 2.2.x, 2.3.1, 2.3.6, 2.4.3, 2.5.2, 2.6.x, 2.7.3, 2.7.4, 3.1.5, 3.4.2, 4.7.6, 5.2.10 |
+| Network Security | `cloud-network-architecture` (가상 사설 네트워크·서브넷·라우팅·피어링·전송 허브·사설 엔드포인트·DHCP 옵션·DNS·사업자 VPN·전용 회선), `cloud-network-controls` (보안 그룹·네트워크 ACL·클라우드 방화벽·트래픽 미러링·인라인 검사·지오펜싱·점프 서버·관리형 WAF·LB·API 게이트웨이·DAM·XML 방화벽·DDoS 방어) | 1.3.4, 3.1.2, 4.6.1, 5.2.2, 5.2.3 |
+| AI Security (4단계) | ML 데이터·모델 보호, AI 윤리·규제 — CCSP 맵은 4단계 전까지 페이지 안 짧은 설명 | 1.6.2, 1.6.4, 1.6.5, 2.9.1, 2.9.2 |
+
+### Security Fundamentals 보강 (클라우드와 무관한 일반 공백)
+
+| 대상 문서 | 보강 내용 | 세부 목표 |
+|---|---|---|
+| `secure-development/secure-development-fundamentals.md` | 폭포수와 애자일 방법론 비교 | 4.2.2 |
+| `threat-modeling/threat-modeling-methodologies.md` | ATASM | 4.3.2 |
+| `secure-development/secure-coding.md` | SAFECode 실천 지침 | 4.3.4 |
+| `secure-development/security-testing.md` | QA와 보안 검증의 관계 | 4.4.3 |
+| `network-security/network-components.md` | DAM·XML 방화벽(일반 개념) | 4.6.1 |
+| `governance-risk-compliance/privacy.md` | 계약상·규제상 개인정보 구분(PHI·PII), FERPA·PIPEDA·HIPAA·DPDP, GAPP | 6.2.1, 6.2.2, 6.2.4 |
+| `governance-risk-compliance/compliance-audit.md` | 감사 계획, SSAE·ISAE 보고서 체계, 갭 분석·RCSA | 6.3.4~6.3.7 |
+| `governance-risk-compliance/legal-regulatory-investigations.md` | SOX, *ISO/IEC 27050*, 27041·27042·27043, 규제 산업(NERC CIP·HITECH) | 6.1.4, 6.1.5, 6.3.12, 6.4.3 |
+| `governance-risk-compliance/personnel-third-party-security.md` | MSA·SOW, 종속·존속 가능성·에스크로, 사이버 보험 | 6.5.1~6.5.3 |
+
+- 보강은 해당 클라우드 하위영역을 쓸 때 함께 한다(클라우드 문서가 링크할 일반 개념을 먼저 채움).
 
 ## 4. AI Security (`ai-security/`) — ⬜
 
 로드맵(README 5. 콘텐츠 로드맵): Phase 1 Fundamentals → 2 LLM Security(OWASP LLM Top 10 2026) → 3 AI Security Assessment(AISVS 1.01) → 4 AI Governance & Risk → 5 ML Security & AI Infrastructure → 6 Telecom AI Security.
+
+## 4-P. PQC Security (`pqc-security/`) — 🟡
+
+- 영역 README 큰그림 ✅(작성, 검증 대기), 하위영역 README 스텁 7개(fundamentals·standards-policy·protocols-pki·migration·domain-applications·assessment·references).
+- 로드맵(README 5절): Fundamentals → Standards & Policy · References → Protocols & PKI → Migration → Domain Applications → Assessment. 하위영역 README·문서 목록은 해당 하위영역 시작 때 확정.
+- 범위 경계: 알고리즘 원리·파라미터·하이브리드 키 교환 원리는 `security-fundamentals/cryptography/`(Asymmetric Encryption 3.4·3.5, Key Exchange 3.4, Digital Signature 3.3·5.3, Cryptography in Practice 3.6)에 두고 링크만 한다. QKD는 범위 밖.
+- README 2절 지위는 외부 검증 반영 완료(PROGRESS PQC 절). 하위영역 문서 작성 때 다시 확인할 것: *SP 1800-38* 권별 지위, 복합(Composite) ML-DSA RFC 번호, CNSA 2.0 프로그램별 일정, 국내 정책 문서명.
 
 ## 5. 정리·결정 대기 (영역 공통)
 
