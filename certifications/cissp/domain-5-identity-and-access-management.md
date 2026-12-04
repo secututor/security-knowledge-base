@@ -132,7 +132,7 @@ flowchart LR
 | 5.6 | 0 | 목표 단위 연결 | 0 | 0 |
 | 합계 | 29 | 28 | 1 | 0 |
 
-5.3.2는 [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md)로 연결되며, 클라우드 IdP 설정은 [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)에서 보강한다.
+5.3.2는 [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md)로 연결되며, 클라우드 IdP 설정은 [Cloud IAM](../../cloud-security/iam/README.md)에서 보강한다.
 
 ## 관련 문서
 

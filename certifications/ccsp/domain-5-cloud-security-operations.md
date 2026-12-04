@@ -17,29 +17,29 @@ ISC2 CCSP 시험 Domain 5의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 5.1 Build and implement physical and logical infrastructure for cloud environment
 
-관련 문서: [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Cloud Native Security (클라우드 네이티브 보안)](../../cloud-security/cloud-native/README.md) (작성 예정)
+관련 문서: [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Cloud Native Security (클라우드 네이티브 보안)](../../cloud-security/cloud-native/README.md)
 
-- 5.1.1 Hardware specific security configuration requirements (e.g., Hardware Security Module (HSM) and Trusted Platform Module (TPM))
+- 5.1.1 Hardware specific security configuration requirements (e.g., Hardware Security Module (HSM) and Trusted Platform Module (TPM)) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
 - 5.1.2 Secure by default
-- 5.1.3 Installation and configuration of management plane tools
-- 5.1.4 Virtual hardware specific security configuration requirements (e.g., network, storage, memory, Central Processing Unit (CPU), Hypervisor type 1 and 2)
-- 5.1.5 Installation of guest Operating System (OS) virtualization toolsets
+- 5.1.3 Installation and configuration of management plane tools → [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md)
+- 5.1.4 Virtual hardware specific security configuration requirements (e.g., network, storage, memory, Central Processing Unit (CPU), Hypervisor type 1 and 2) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
+- 5.1.5 Installation of guest Operating System (OS) virtualization toolsets → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
 
 ### 5.2 Operate and maintain physical and logical infrastructure for cloud environment
 
-관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Network Security (네트워크 보안)](../../security-fundamentals/network-security/README.md), [Secure Communication Channels](../../security-fundamentals/network-security/secure-communication-channels.md), [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md), [Network Monitoring & Operations](../../security-fundamentals/network-security/network-monitoring-operations.md)
+관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Network Security (네트워크 보안)](../../security-fundamentals/network-security/README.md), [Secure Communication Channels](../../security-fundamentals/network-security/secure-communication-channels.md), [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md), [Network Monitoring & Operations](../../security-fundamentals/network-security/network-monitoring-operations.md), [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md)
 
-- 5.2.1 Access controls for local and remote access (e.g., Remote Desktop Protocol (RDP), secure terminal access, Secure Shell (SSH), console-based access mechanisms, jumpboxes, virtual client, Single Sign-On (SSO))
+- 5.2.1 Access controls for local and remote access (e.g., Remote Desktop Protocol (RDP), secure terminal access, Secure Shell (SSH), console-based access mechanisms, jumpboxes, virtual client, Single Sign-On (SSO)) → [Cloud Privileged Access](../../cloud-security/iam/cloud-privileged-access.md)
 - 5.2.2 Secure network configuration (e.g., Virtual Local Area Networks (VLAN), Transport Layer Security (TLS), Dynamic Host Configuration Protocol (DHCP), Domain Name System Security Extensions (DNSSEC), Virtual Private Network (VPN))
 - 5.2.3 Network security controls (e.g., firewalls, Intrusion Detection Systems (IDS), Intrusion Prevention Systems (IPS), honeypots, vulnerability assessments, network security groups, bastion host, segmentation)
 - 5.2.4 Operating System (OS) hardening through the application of baselines, monitoring and remediation (e.g., Windows, Linux, VMware)
 - 5.2.5 Patch management
-- 5.2.6 Availability of clustered hosts (e.g., distributed resource scheduling, dynamic optimization, storage clusters, maintenance mode, High Availability (HA))
-- 5.2.7 Availability of guest Operating System (OS)
+- 5.2.6 Availability of clustered hosts (e.g., distributed resource scheduling, dynamic optimization, storage clusters, maintenance mode, High Availability (HA)) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
+- 5.2.7 Availability of guest Operating System (OS) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
 - 5.2.8 Performance and capacity monitoring (e.g., network, compute, storage, response time)
-- 5.2.9 Hardware monitoring (e.g., disk, Central Processing Unit (CPU), fan speed, temperature)
+- 5.2.9 Hardware monitoring (e.g., disk, Central Processing Unit (CPU), fan speed, temperature) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
 - 5.2.10 Configuration of host and guest Operating System (OS) backup and restore functions
-- 5.2.11 Management plane (e.g., scheduling, orchestration, maintenance)
+- 5.2.11 Management plane (e.g., scheduling, orchestration, maintenance) → [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md)
 
 ### 5.3 Implement operational controls and standards (e.g., National Institute Of Standards And Technology (NIST), International Organization For Standardization (ISO), Health Insurance Portability and Accountability Act (HIPPA), Control Objectives For Information And Related Technology (COBIT), Center For Internet Security (CIS) Controls, Comittee Of Sponsoring Organizations (COSO), Information Technology Infrastructure Library (ITIL) International Organization For Standardization/International Electrotechnical Commission (ISO/IEC) 20000-1)
 

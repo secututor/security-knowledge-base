@@ -11,5 +11,5 @@
 | 자격증 | 다루는 범위 | 주로 연결되는 영역 | 상태 |
 |---|---|---|---|
 | [CISSP](cissp/README.md) | 보안 관리·설계·운영 전반, 8개 도메인 | [Security Fundamentals](../security-fundamentals/README.md) | 설명 완료 |
-| [CCSP](ccsp/README.md) | 클라우드 보안, 6개 도메인 | [Cloud Security](../cloud-security/README.md) (로드맵, 문서 작성 예정), [Security Fundamentals](../security-fundamentals/README.md) | 목표·문서 연결 |
+| [CCSP](ccsp/README.md) | 클라우드 보안, 6개 도메인 | [Cloud Security](../cloud-security/README.md), [Security Fundamentals](../security-fundamentals/README.md) | 목표·문서 연결 |
 | [ISC2 AI Security](isc2-ai-security/README.md) | AI 보안(파일럿 시험), 6개 도메인 | [AI Security](../ai-security/README.md) (로드맵, 문서 작성 예정), [Security Fundamentals](../security-fundamentals/README.md) | 목표·문서 연결 |

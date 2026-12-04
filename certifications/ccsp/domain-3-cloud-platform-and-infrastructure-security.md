@@ -17,18 +17,18 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 3.1 Comprehend cloud infrastructure components
 
-관련 문서: [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md) (작성 예정), [Cloud Network Security (클라우드 네트워크 보안)](../../cloud-security/network-security/README.md) (작성 예정)
+관련 문서: [Cloud Infrastructure Components](../../cloud-security/fundamentals/cloud-infrastructure-components.md), [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md), [Cloud Network Security (클라우드 네트워크 보안)](../../cloud-security/network-security/README.md) (작성 예정)
 
 - 3.1.1 Physical environment
 - 3.1.2 Network and communications
 - 3.1.3 Compute
-- 3.1.4 Virtualization
+- 3.1.4 Virtualization → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
 - 3.1.5 Storage
-- 3.1.6 Management plane
+- 3.1.6 Management plane → [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Cloud Privileged Access](../../cloud-security/iam/cloud-privileged-access.md)
 
 ### 3.2 Design a secure data center
 
-관련 문서: [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
+관련 문서: [Cloud Infrastructure Components](../../cloud-security/fundamentals/cloud-infrastructure-components.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 3.2.1 Logical design (e.g., tenant partitioning, access control)
 - 3.2.2 Physical design (e.g., location, buy or build) → [Site & Facility Design](../../security-fundamentals/physical-security/site-facility-design.md)
@@ -37,19 +37,19 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 3.3 Analyze risks associated with cloud infrastructure and platforms
 
-관련 문서: [Risk Assessment (위험 평가)](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Treatment (위험 처리)](../../security-fundamentals/threat-modeling/risk-treatment.md)
+관련 문서: [Risk Assessment (위험 평가)](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Treatment (위험 처리)](../../security-fundamentals/threat-modeling/risk-treatment.md), [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
 
 - 3.3.1 Risk assessment (e.g., identification, analysis)
-- 3.3.2 Cloud vulnerabilities, threats and attacks
+- 3.3.2 Cloud vulnerabilities, threats and attacks → [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
 - 3.3.3 Risk treatment strategies
 
 ### 3.4 Plan and implementation of security controls
 
-관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md) (작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md)
+관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 3.4.1 Physical and environmental protection (e.g., on-premises) → [Perimeter & Internal Controls](../../security-fundamentals/physical-security/perimeter-internal-controls.md), [Power & Environmental Controls](../../security-fundamentals/physical-security/power-environmental-controls.md)
 - 3.4.2 System, storage and communication protection
-- 3.4.3 Identification, authentication and authorization in cloud environments
+- 3.4.3 Identification, authentication and authorization in cloud environments → [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md)
 - 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture)
 
 ### 3.5 Plan Business Continuity (BC) and Disaster Recovery (DR)
@@ -70,7 +70,7 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 | 목표 | 세부 목표 수 | 상태 |
 |---|---:|---|
-| 3.1 | 6 | 작성 예정 |
+| 3.1 | 6 | 연결 + 보강 예정 |
 | 3.2 | 4 | 연결 + 보강 예정 |
 | 3.3 | 3 | 연결 |
 | 3.4 | 4 | 연결 + 보강 예정 |

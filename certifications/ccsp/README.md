@@ -12,16 +12,16 @@ CCSP는 ISC2가 운영하는 클라우드 보안 자격으로, 클라우드 보�
 
 | 도메인 | 출제 비중 | 목표 / 세부 목표 | 주로 연결되는 지식베이스 영역 | 상태 |
 |---|---:|---:|---|---|
-| [Domain 1. Cloud Concepts, Architecture and Design](domain-1-cloud-concepts-architecture-and-design.md) | 17% | 6 / 31 | [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정), [Security Architecture](../../security-fundamentals/security-architecture/README.md) | 목표·문서 연결 |
+| [Domain 1. Cloud Concepts, Architecture and Design](domain-1-cloud-concepts-architecture-and-design.md) | 17% | 6 / 31 | [Cloud Security](../../cloud-security/README.md), [Security Architecture](../../security-fundamentals/security-architecture/README.md) | 목표·문서 연결 |
 | [Domain 2. Cloud Data Security](domain-2-cloud-data-security.md) | 20% | 9 / 29 | [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md), [Cryptography](../../security-fundamentals/cryptography/README.md) | 목표·문서 연결 |
-| [Domain 3. Cloud Platform and Infrastructure Security](domain-3-cloud-platform-and-infrastructure-security.md) | 17% | 5 / 20 | [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md) | 목표·문서 연결 |
+| [Domain 3. Cloud Platform and Infrastructure Security](domain-3-cloud-platform-and-infrastructure-security.md) | 17% | 5 / 20 | [Cloud Security](../../cloud-security/README.md), [Physical Security](../../security-fundamentals/physical-security/README.md), [Business Continuity](../../security-fundamentals/business-continuity/README.md) | 목표·문서 연결 |
 | [Domain 4. Cloud Application Security](domain-4-cloud-application-security.md) | 16% | 7 / 28 | [Secure Development](../../security-fundamentals/secure-development/README.md), [Web & Application Security](../../security-fundamentals/web-app-security/README.md) | 목표·문서 연결 |
-| [Domain 5. Cloud Security Operations](domain-5-cloud-security-operations.md) | 17% | 6 / 42 | [Security Operations](../../security-fundamentals/security-operations/README.md), [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) | 목표·문서 연결 |
+| [Domain 5. Cloud Security Operations](domain-5-cloud-security-operations.md) | 17% | 6 / 42 | [Security Operations](../../security-fundamentals/security-operations/README.md), [Cloud Security](../../cloud-security/README.md) | 목표·문서 연결 |
 | [Domain 6. Legal, Risk and Compliance](domain-6-legal-risk-and-compliance.md) | 13% | 5 / 34 | [Governance, Risk & Compliance](../../security-fundamentals/governance-risk-compliance/README.md) | 목표·문서 연결 |
 
 - 상태: "목표·문서 연결"은 목표 목록과 관련 문서 연결까지, "설명 완료"는 도메인 지도·목표별 설명·커버리지까지 갖춘 페이지다.
 - 목표 수는 합계 38개, 세부 목표는 184개다.
-- 클라우드에 고유한 내용(참조 아키텍처, 플랫폼·인프라, 클라우드 운영)은 [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
+- 클라우드에 고유한 내용(참조 아키텍처, 플랫폼·인프라, 클라우드 운영)은 [Cloud Security](../../cloud-security/README.md)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
 
 ## 2. 도메인 페이지 읽는 법
 
