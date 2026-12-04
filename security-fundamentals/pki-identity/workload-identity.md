@@ -91,7 +91,7 @@ metadata:
 automountServiceAccountToken: false
 ```
 - Kubernetes Service Account 토큰은 클러스터 밖의 클라우드 IAM에 페더레이션(3.4)해, 클라우드 자원 접근에도 쓸 수 있다.
-- 컨테이너·Kubernetes 보안 전반은 [Cloud Native](../../cloud-security/cloud-native/README.md) (작성 예정)에서 다룬다.
+- 컨테이너·Kubernetes 보안 전반은 [Cloud Native](../../cloud-security/cloud-native/README.md)에서 다룬다.
 
 ### 3.3 클라우드 워크로드 신원과 메타데이터 서비스
 
@@ -108,7 +108,7 @@ automountServiceAccountToken: false
 | 추가 방어 | 없음 | `X-Forwarded-For`가 붙은 PUT 거부, 기본 응답 Hop Limit 1 |
 
 - IMDSv2는 URL만 조작할 수 있는 SSRF를 크게 어렵게 만드는 **추가 방어 계층**이다. 공격자가 HTTP 메서드와 헤더까지 마음대로 정할 수 있는 SSRF라면 위험이 남으므로, 애플리케이션의 SSRF 방어를 함께 적용한다.
-- 클라우드별 신원·역할 설계는 [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)에서 다룬다.
+- 클라우드별 신원·역할 설계는 [Cloud IAM](../../cloud-security/iam/README.md)에서 다룬다.
 
 ### 3.4 Workload Identity Federation — 장기 키 없이 외부 워크로드 연결
 
@@ -191,7 +191,7 @@ sequenceDiagram
 | 영역 | 사용 예 |
 |------|---------|
 | 5G | 5G 코어의 NF(Network Function)는 각자 인증서를 갖고 mTLS로 서로를 인증하며, NRF(Network Repository Function)가 발급한 Access Token으로 서비스 단위 인가를 받는다. 직접 통신에서 서비스를 제공하는 NF는 Access Token의 `sub`에 든 NF Instance ID가 상대 TLS 클라이언트 인증서 SAN(Subject Alternative Name)의 NF Instance ID와 **일치하는지 확인해야 한다.** 인증서 기반 신원과 토큰 기반 권한이 같은 NF를 가리키는지 보는 절차다. 신원이 일치해도 발급자, 서명·MAC(Message Authentication Code), 대상, Scope, 만료, 슬라이스·NF Set 제한은 따로 확인한다. 간접 통신·로밍 시나리오는 절차가 달라 그대로 단순화하지 않는다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md) |
-| Cloud | 역할 기반 워크로드 신원, Workload Identity Federation, 서비스 메시 mTLS → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 역할 기반 워크로드 신원, Workload Identity Federation, 서비스 메시 mTLS → [Cloud IAM](../../cloud-security/iam/README.md) |
 | CI/CD | 파이프라인의 OIDC 토큰으로 배포 권한 획득, 장기 배포 키 제거 |
 | AI | AI 에이전트를 **별도의 워크로드 신원**으로 다루고, 사용자 대신 행동할 때는 위임 토큰으로 권한을 좁힌다. 에이전트에 장기 API Key를 주지 않는다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
@@ -307,7 +307,7 @@ AWS 신뢰 정책에서 특정 저장소의 `main` 브랜치만 허용하는 예
 - 인증서·mTLS: [PKI & Certificates](pki-certificates.md), [TLS Overview](../cryptography/tls-overview.md)
 - 토큰: [Token Security](token-security.md), [OAuth 2.0 · OpenID Connect](oauth2-oidc.md)
 - 비밀 관리: [Key Management](../cryptography/key-management.md)
-- 클라우드: [Cloud IAM](../../cloud-security/iam/README.md), [Cloud Native](../../cloud-security/cloud-native/README.md) (작성 예정)
+- 클라우드: [Cloud IAM](../../cloud-security/iam/README.md), [Cloud Native](../../cloud-security/cloud-native/README.md)
 - 로드맵: [PKI & Identity](README.md)
 
 ## 출처

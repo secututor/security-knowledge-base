@@ -157,7 +157,7 @@ SSO 환경에는 세션이 여러 겹 있다.
 | 영역 | 사용 예 |
 |------|---------|
 | 기업 | 사내 IdP 하나로 업무 SaaS 전체 SSO, 협력사 IdP와의 연합 |
-| Cloud | 클라우드 콘솔에 기업 IdP로 SAML·OIDC 로그인, 역할(Role)로 매핑 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 클라우드 콘솔에 기업 IdP로 SAML·OIDC 로그인, 역할(Role)로 매핑 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | 교육·연구 | 기관 간 다자간 연합으로 다른 기관 서비스 이용 |
 | 통신 운영 | 5G 코어·운영 관리 포털의 운영자 로그인을 기업 IdP와 연합 (가입자 인증인 5G-AKA(Authentication and Key Agreement)와는 다른 영역) |
 

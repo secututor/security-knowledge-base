@@ -217,7 +217,7 @@ OAuth 2.1은 *RFC 6749* 이후 쌓인 보안 권고를 하나로 정리하는 �
 | 5G | SBA(Service Based Architecture)의 NF(Network Function) 간 서비스 접근 통제(Access Control). 아래 3.9 참조 |
 | Web | 소셜 로그인(OIDC), 외부 앱 연동(OAuth) |
 | 기업 | IdP 기반 SSO(Single Sign-On) (OIDC 또는 SAML(Security Assertion Markup Language)) → [Federation & SSO](federation-sso.md) |
-| Cloud | 워크로드가 외부 IdP 토큰으로 클라우드 자격 증명을 얻는 Workload Identity Federation → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 워크로드가 외부 IdP 토큰으로 클라우드 자격 증명을 얻는 Workload Identity Federation → [Cloud IAM](../../cloud-security/iam/README.md) |
 | AI | AI 에이전트가 사용자 대신 외부 API를 호출할 때의 권한 위임. 에이전트에 사용자 비밀번호나 넓은 권한 토큰을 주지 않고, 범위가 제한된 위임 토큰을 쓴다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
 ### 3.9 5G SBA의 OAuth 2.0

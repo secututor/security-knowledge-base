@@ -166,7 +166,7 @@ flowchart LR
 | 영역 | 분류·처리 적용 |
 |------|---------------|
 | Web·개발 | API(Application Programming Interface) 응답·로그·오류 메시지에 포함되는 데이터의 등급, 개발·시험 환경에 운영 데이터를 쓸 때 등급에 따른 마스킹, 저장소와 산출물의 등급 → [Secure Development](../secure-development/README.md) |
-| Cloud | 자원 태그로 등급 표시, 태그를 접근 정책·암호화·백업 정책의 조건으로 사용, 저장소 공개 설정을 등급으로 제한 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 자원 태그로 등급 표시, 태그를 접근 정책·암호화·백업 정책의 조건으로 사용, 저장소 공개 설정을 등급으로 제한 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자·위치·통신 기록·과금 데이터를 높은 등급으로 관리, 망 설정·키 자료의 등급, 운영 데이터를 외부 분석에 쓸 때 집적 재평가 → [5G Security](../../5g-security/README.md) |
 | AI | 학습·평가 데이터셋의 등급과 출처, 여러 원천을 모은 학습 데이터의 집적 재평가, 프롬프트·응답 기록의 등급, 등급이 높은 데이터를 외부 모델 API로 보내는 것을 제한 → [AI Security](../../ai-security/README.md) |
 

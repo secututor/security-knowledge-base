@@ -186,7 +186,7 @@ flowchart LR
 | 영역 | 인적·제3자 보안 적용 |
 |------|-------------------|
 | Web·개발 | 외주 개발사의 저장소·배포 권한 제한, 계약 종료 시 비밀 값 교체, 보안 요구사항의 계약 반영 → [Security Requirements](../secure-development/security-requirements.md) |
-| Cloud | 사업자 인증·보증 보고서 검토, 고객 책임 통제 확인, SaaS 도입 시 위탁 평가 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 사업자 인증·보증 보고서 검토, 고객 책임 통제 확인, SaaS 도입 시 위탁 평가 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 장비 공급자의 원격 유지보수 접근(개인별 계정, 승인 기반·시간 제한 접속, 점프 서버, 세션 기록, 작업 후 회수), 장비 보안 보증 결과의 범위·버전·구성 확인, 소프트웨어·펌웨어의 출처와 무결성(Integrity), 공급자 다양성과 집중 위험 → [5G Security](../../5g-security/README.md) |
 | AI | 외부 모델·API 사업자의 데이터 조건(입력·출력 보관, 학습 사용, 재위탁, 국외 처리, 삭제, 로그 보존), 데이터 라벨링 외주 인력의 비밀 유지·최소 권한·작업 환경·반출 통제 → [AI Security](../../ai-security/README.md) |
 

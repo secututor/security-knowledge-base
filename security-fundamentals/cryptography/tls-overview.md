@@ -169,7 +169,7 @@ TLS 1.3은 이전에 접속한 적이 있으면 PSK로 **세션을 재개**할 �
 |------|--------|
 | Web | HTTPS. HSTS(HTTP Strict Transport Security)로 브라우저가 항상 HTTPS로만 접속하게 강제한다 → [Web & Application Security](../web-app-security/README.md) |
 | 5G | 5G 코어의 SBA(Service Based Architecture)에서 모든 NF는 SBI(Service Based Interface)에 mTLS와 HTTPS를 지원해야 한다. HTTP/2(Hypertext Transfer Protocol 2) 위에서 동작한다(*3GPP TS 33.501*). 세부 요구사항은 아래 5.4 → [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) (작성 예정) |
-| Cloud | 부하 분산기(Load Balancer)·API 게이트웨이의 TLS 종료, 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 부하 분산기(Load Balancer)·API 게이트웨이의 TLS 종료, 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) |
 | 양자 전환 | TLS 1.3 하이브리드 키 교환(X25519MLKEM768)으로 Harvest Now, Decrypt Later에 대비 → [Key Exchange 3.4 양자내성 하이브리드 키 교환](key-exchange.md#34-양자내성-하이브리드-키-교환) |
 
 ## 4. 보안 관점 (Security Relevance)

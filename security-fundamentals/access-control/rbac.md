@@ -135,7 +135,7 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 애플리케이션 | 앱 역할 | 앱 기능 | IdP(Identity Provider)가 토큰의 역할 claim으로 전달. 예: Microsoft Entra ID는 앱에 정의한 역할을 사용자 로그인 시 ID Token의 `roles`, API 호출 시 그 API를 대상(`aud`)으로 한 Access Token의 `roles`에 담는다. API는 자기 앞으로 발급된 토큰의 역할만 신뢰한다 |
 | 5G SBA(Service Based Architecture) | NF(Network Function) 유형 | 접근 가능한 NF 서비스(scope) | NRF(Network Repository Function)가 Access Token 발급 시 확인 |
 
-- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명(Credential)이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
+- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명(Credential)이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md)
 - 5G SBA는 엄밀한 RBAC는 아니지만, "어떤 NF 유형이 어떤 서비스를 쓸 수 있는가"를 NRF가 정책으로 판단하는 구조라 역할 기반 판단과 닮았다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20)
 - **그룹과 역할의 차이**: 그룹은 "사용자의 모음", 역할은 "권한의 모음"이다. 실무에서는 그룹에 역할을 배정하고 사람을 그룹에 넣는 방식으로 함께 쓴다.
 

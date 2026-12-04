@@ -151,7 +151,7 @@ flowchart LR
 | 영역 | 정책 체계의 모습 |
 |------|----------------|
 | Web·개발 | 안전한 코딩 표준, 출시 전 보안 기준, 오픈소스 사용 정책 → [Secure Coding](../secure-development/secure-coding.md) |
-| Cloud | 계정·조직 구조 정책, 서비스별 보안 기준선(Security Baseline), 조직 정책·Policy as Code로 강제 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 계정·조직 구조 정책, 서비스별 보안 기준선(Security Baseline), 조직 정책·Policy as Code로 강제 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 사업자의 망 보안 정책, 장비 보안 기준선, 공급자 보안 요구 → [5G Security](../../5g-security/README.md) |
 | AI | 생성형 AI 허용 사용 정책(입력 금지 정보, 승인된 도구), AI 시스템 개발·배포 기준 → [AI Security](../../ai-security/README.md) |
 

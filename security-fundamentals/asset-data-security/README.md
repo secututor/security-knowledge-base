@@ -153,7 +153,7 @@ flowchart LR
 - **자산 거버넌스 체계, 통제 책임과 감사 증거** → [Governance, Risk & Compliance](../governance-risk-compliance/README.md)
 - **백업 설계와 복구** → [Resilience & Recovery](../security-architecture/resilience-recovery.md), [Business Continuity](../business-continuity/README.md)
 - **운영 자산의 취약점·패치** → [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md)
-- **클라우드 보안 아키텍처, 사업자별 상세 기능, 클라우드 데이터 보호 서비스** → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- **클라우드 보안 아키텍처, 사업자별 상세 기능, 클라우드 데이터 보호 서비스** → [Cloud Security](../../cloud-security/README.md)
 - **물리 매체 보관 시설과 출입 통제** → [Physical Security](../physical-security/README.md)
 
 ## 5. 다른 영역과의 연결

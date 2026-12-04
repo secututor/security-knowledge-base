@@ -170,7 +170,7 @@ flowchart LR
 | 영역 | 매체 삭제 적용 |
 |------|-------------|
 | Web·개발 | 교체·폐기 서버의 디스크, 개발자 노트북 반납, 시험 환경 가상 디스크와 스냅숏 정리 → [Secure Development](../secure-development/README.md) |
-| Cloud | 고객이 물리 매체를 못 다루므로 논리 삭제·고객 관리 키 암호 삭제·사업자 절차 확인, 사업자의 매체 삭제 통제는 감사 보고서로 확인 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 고객이 물리 매체를 못 다루므로 논리 삭제·고객 관리 키 암호 삭제·사업자 절차 확인, 사업자의 매체 삭제 통제는 감사 보고서로 확인 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 기지국·코어 장비 교체 시 설정·인증서·키·가입자 데이터 삭제, 반납·매각 장비의 초기화 확인, 단말 회수·재사용 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 서버·GPU(Graphics Processing Unit) 노드의 로컬 디스크, 데이터셋 사본이 있던 저장소, 임대한 연산 자원 반납 전 삭제 → [AI Security](../../ai-security/README.md) |
 

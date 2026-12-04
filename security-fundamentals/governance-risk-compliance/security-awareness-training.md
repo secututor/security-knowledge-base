@@ -159,7 +159,7 @@ flowchart LR
 | 영역 | 인식·교육 적용 |
 |------|---------------|
 | Web·개발 | 개발자 Secure Coding 교육, 취약점 사례 학습, Security Champion 네트워크 → [Secure Development](../secure-development/README.md) |
-| Cloud | 관리자 콘솔·키 관리 교육, 공유 설정 실수 사례, 클라우드 계정 피싱 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 관리자 콘솔·키 관리 교육, 공유 설정 실수 사례, 클라우드 계정 피싱 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 운영·유지보수 인력의 원격 접속·작업 절차 교육, 장비 공급자 인력 안내, 가입자 정보 취급자 교육, 고객센터 대상 유심 재발급·번호 이동 사칭 대응 → [5G Security](../../5g-security/README.md) |
 | AI | 생성형 AI 사용 규칙(입력 정보 제한, 출력 검증), 딥페이크 사칭 대응, AI 개발자의 프롬프트 인젝션·데이터 보호 교육 → [AI Security](../../ai-security/README.md) |
 

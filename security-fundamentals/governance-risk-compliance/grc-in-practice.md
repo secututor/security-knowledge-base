@@ -92,7 +92,7 @@ flowchart LR
 | 확인 | 사업자 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 설정의 지속적 점검 |
 
 - **사업자의 인증·보증 보고서는 고객의 실제 설정을 대신 보증하지 않는다.** 보고서는 그 범위와 전제조건에 따라 사업자 통제와, 고객이 갖춰야 할 보완 통제(CUEC(Complementary User Entity Controls))나 하위 서비스 조직의 통제 포함 여부를 설명한다. 고객이 맡은 계정·권한·데이터·서비스 설정 통제는 고객이 운영하고 증명한다. 공통 통제의 상속은 서비스 범위, 책임 분담, 고객 측 보완 통제의 이행을 확인한 뒤 인정한다 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](control-frameworks.md#33-nist-sp-800-53-rev-5)
-- 클라우드 고유의 컴플라이언스(설정 점검, 국내 클라우드 보안 인증, 클라우드 보안 통제(Security Control) 표준) → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- 클라우드 고유의 컴플라이언스(설정 점검, 국내 클라우드 보안 인증, 클라우드 보안 통제(Security Control) 표준) → [Cloud Security](../../cloud-security/README.md)
 
 ### 3.3 5G
 

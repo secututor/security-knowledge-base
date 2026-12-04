@@ -174,7 +174,7 @@ flowchart LR
 | 영역 | 자산·데이터 관리 적용 |
 |------|---------------------|
 | Web·개발 | 서비스별 데이터 목록(API가 반환하는 데이터, 로그·캐시), 소스 저장소와 의존성 목록, 개발·시험 환경의 운영 데이터 사본 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
-| Cloud | 계정·구독·프로젝트와 지역 전체의 자원 목록, 태그로 소유자·등급 표시, 자동 생성 자원과 미사용 자원 정리, SaaS 사용 파악 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 계정·구독·프로젝트와 지역 전체의 자원 목록, 태그로 소유자·등급 표시, 자동 생성 자원과 미사용 자원 정리, SaaS 사용 파악 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 망 기능(가상화·컨테이너 기반 포함)·장비·관리 시스템 목록, 장비 소프트웨어 버전과 지원 기간, 가입자 식별자·위치·통신 기록 같은 민감 데이터의 위치와 책임자 → [5G Security](../../5g-security/README.md) |
 | AI | 모델·학습·평가 데이터셋·프롬프트 템플릿·벡터 저장소를 자산으로 등록, 데이터 출처와 소유자, 외부 모델·API 의존 → [AI Security](../../ai-security/README.md) |
 

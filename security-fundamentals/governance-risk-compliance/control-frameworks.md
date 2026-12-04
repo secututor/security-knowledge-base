@@ -123,7 +123,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 | COBIT (ISACA) | 기업 정보·기술(I&T, Information and Technology) 전반의 거버넌스·관리 프레임워크. 보안 전용 아님. 버전마다 목표·구조·평가 방법이 달라 구분해서 본다 | IT 거버넌스와 감사 체계 안에 보안을 넣을 때 → [Security Governance Fundamentals 5.2 COBIT의 거버넌스·관리 목적 구조](security-governance-fundamentals.md#52-cobit의-거버넌스관리-목적-구조) |
 | *PCI DSS v4.0.1* (Payment Card Industry Data Security Standard) | 결제 계정 데이터를 저장·처리·전송하거나 그 환경의 보안에 영향을 주는 조직의 산업 보안 표준. 일반 관리체계 인증 표준이 아님 | 카드 결제 환경 |
 | AICPA SOC(System and Organization Controls) 2 | Trust Services Criteria를 기준으로 독립 회계사가 서비스 조직의 시스템·통제를 검증하는 보증 업무와 보고서. 인증(certification)이 아님. Type 1은 특정 시점의 설계·구현, Type 2는 일정 기간의 운영 효과까지 본다 | 고객에게 통제 수준을 보여줄 때 → [Compliance & Audit](compliance-audit.md) |
-| CSA CCM(Cloud Controls Matrix) | 클라우드 통제 프레임워크와 다른 프레임워크 매핑. 구현 여부를 묻는 질문서는 CAIQ(Consensus Assessments Initiative Questionnaire) | 클라우드 사업자·고객 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| CSA CCM(Cloud Controls Matrix) | 클라우드 통제 프레임워크와 다른 프레임워크 매핑. 구현 여부를 묻는 질문서는 CAIQ(Consensus Assessments Initiative Questionnaire) | 클라우드 사업자·고객 → [Cloud Security](../../cloud-security/README.md) |
 | ISMS-P 인증 기준 | 국내 정보보호·개인정보보호 관리체계 인증 기준 | 국내 인증 대상 기업 |
 
 ### 3.6 프레임워크 매핑과 선택
@@ -153,7 +153,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 | 영역 | 프레임워크 적용 |
 |------|----------------|
 | Web·개발 | 개발 보안 통제(Security Control)를 *ISO/IEC 27002*·*NIST SP 800-53*의 개발 관련 통제와 매핑, 검증 요구사항은 ASVS → [Security Requirements](../secure-development/security-requirements.md) |
-| Cloud | 공동 책임 모델로 통제를 사업자·고객에 나누고, 사업자의 인증·보증 보고서로 물려받는 통제를 확인 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 공동 책임 모델로 통제를 사업자·고객에 나누고, 사업자의 인증·보증 보고서로 물려받는 통제를 확인 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자 보안 통제와 장비 보안 보증(GSMA NESAS(Network Equipment Security Assurance Scheme)와 그 제품 평가에 쓰는 3GPP SCAS(Security Assurance Specification))를 함께 운영 → [5G Security](../../5g-security/README.md) |
 | AI | AI 위험 관리 프레임워크와 기존 통제 체계 통합 → [AI Security](../../ai-security/README.md) |
 

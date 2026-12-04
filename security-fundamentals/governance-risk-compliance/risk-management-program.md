@@ -188,7 +188,7 @@ flowchart BT
 | 영역 | 위험 관리 프로그램 적용 |
 |------|----------------------|
 | Web·개발 | 출시 승인 기준을 허용 수준에서 끌어오고, 남은 발견사항을 등록부로 추적 → [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
-| Cloud | 공동 책임 모델의 고객 몫 위험과 사업자 의존 위험을 등록부에 함께 관리 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 공동 책임 모델의 고객 몫 위험과 사업자 의존 위험을 등록부에 함께 관리 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 망 장애·보안 위험을 통신 서비스 연속성과 규제 의무 관점의 경영 위험으로 연결 → [5G Security](../../5g-security/README.md) |
 | AI | AI 위험(오작동·편향·오남용)을 기존 위험 관리 체계와 같은 성향·보고 구조에 통합 → [AI Security](../../ai-security/README.md) |
 

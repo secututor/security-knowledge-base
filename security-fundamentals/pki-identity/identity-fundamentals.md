@@ -120,7 +120,7 @@ sequenceDiagram
 | 바람직한 방향 | 피싱에 강한 인증(FIDO2) | 짧은 수명의 자동 발급 자격 증명, 비밀 없는 신원(Workload Identity) |
 
 - 많은 조직에서 워크로드 신원의 수가 사람 계정보다 훨씬 많고, 관리가 더 허술하다.
-- 워크로드 신원 체계는 [Workload Identity](workload-identity.md), 클라우드 역할은 [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)에서 다룬다.
+- 워크로드 신원 체계는 [Workload Identity](workload-identity.md), 클라우드 역할은 [Cloud IAM](../../cloud-security/iam/README.md)에서 다룬다.
 
 ### 3.3 신원 수명주기
 
@@ -149,7 +149,7 @@ stateDiagram-v2
 | 영역 | 신원·인증의 모습 |
 |------|------------------|
 | 5G | 가입자 영구 식별자 SUPI와 은닉 식별자 SUCI(Subscription Concealed Identifier), 가입자 인증(5G-AKA(Authentication and Key Agreement)), NF(Network Function)는 인증서와 mTLS로 서로 인증 → [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md), [5G-AKA Attack Surface](../../5g-security/security-risks/02-auth-nas/02-01-5G-AKA_Attack_Surface.md) |
-| Cloud | 사용자 계정과 역할(Role), 워크로드에 부여되는 클라우드 신원, 키 정책 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 사용자 계정과 역할(Role), 워크로드에 부여되는 클라우드 신원, 키 정책 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | Web | 로그인 세션, 소셜 로그인(OIDC), Passkey |
 | AI | AI 에이전트가 사용자 대신 API를 호출할 때의 권한 위임, 에이전트용 서비스 계정 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 

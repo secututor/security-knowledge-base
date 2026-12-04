@@ -178,7 +178,7 @@ flowchart LR
 | 영역 | 보존·폐기 적용 |
 |------|-------------|
 | Web·개발 | 탈퇴 회원 데이터의 처분(법정 보존 항목은 분리), 논리 삭제 후 물리 삭제 주기, 로그·캐시·검색 색인의 보존 기간, 시험 환경 사본 정리 → [Secure Development](../secure-development/README.md) |
-| Cloud | 저장소 수명주기 규칙, 스냅숏·백업 보존 정책, 버전 관리·삭제 보호 기능과 법적 보존 기능, 계정 종료 시 데이터 반환·삭제 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 저장소 수명주기 규칙, 스냅숏·백업 보존 정책, 버전 관리·삭제 보호 기능과 법적 보존 기능, 계정 종료 시 데이터 반환·삭제 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 기록·위치 기록·과금 데이터의 법정 보존과 그 이후 처분, 가입 해지 고객 데이터, 망 장비 교체 시 설정·로그 처분 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 데이터·프롬프트·응답 기록의 보존 기간, 외부 모델 사업자의 입력 데이터 보존 조건, 학습된 모델의 삭제 요청 대응 → [AI Security](../../ai-security/README.md) |
 

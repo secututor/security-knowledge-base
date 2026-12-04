@@ -160,7 +160,7 @@ flowchart LR
 | 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 보고 구조·타입·범위·크기·출처를 검증하며, 중복·재전송 이벤트에도 안전하게 처리한다. 이벤트 출처(API 게이트웨이, 저장소, 큐)에 따라 신뢰 수준이 다르다 |
 | 권한 | 애플리케이션 결함이 클라우드 권한으로 번지지 않게 실행 역할을 최소화한다 → [Least Privilege](../access-control/least-privilege.md) |
 
-- 클라우드 고유 설정과 공동 책임 모델은 [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
+- 클라우드 고유 설정과 공동 책임 모델은 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
 
 ### 3.5 5G SBA
 

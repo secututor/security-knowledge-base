@@ -173,7 +173,7 @@ sequenceDiagram
 |------|------------------|
 | Web·API | 로그인 API를 겨냥한 Credential Stuffing, 토큰 탈취, 인증 우회 → [API Security 3.8 그 밖의 API 위험](../web-app-security/api-security.md#38-그-밖의-api-위험) |
 | 기업 | Spraying → MFA Fatigue → 내부 확산(Pass-the-Hash·Kerberoasting) → 도메인 장악으로 이어지는 흐름 → [Enterprise Identity](enterprise-identity.md) |
-| Cloud | 유출된 장기 Access Key, 콘솔 세션 쿠키 탈취, 메타데이터 서비스 악용, 악성 OAuth 앱 동의 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 유출된 장기 Access Key, 콘솔 세션 쿠키 탈취, 메타데이터 서비스 악용, 악성 OAuth 앱 동의 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | 5G | 가입자 인증 메시지의 중계, NF(Network Function) 간 서비스 접근 토큰의 탈취·재사용 → [Authentication Relay](../../5g-security/security-risks/02-auth-nas/02-04-Authentication_Relay.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | AI | AI 에이전트가 가진 토큰을 프롬프트 인젝션으로 유출·오용하게 하는 공격, 에이전트에 과한 위임 권한 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 

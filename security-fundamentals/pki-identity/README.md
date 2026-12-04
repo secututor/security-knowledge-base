@@ -179,7 +179,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 - **Zero Trust, Continuous Authentication, Risk-based Access 설계** → [Security Architecture](../security-architecture/README.md). 여기서는 인증 요소로서의 Risk-based 인증만 다룬다.
 - **공개키·서명·해시의 원리** → [Cryptography](../cryptography/README.md)
 - **쿠키·세션 이외의 웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
-- **클라우드 IAM(Identity and Access Management) Role, 클라우드별 Workload Identity 설정** → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
+- **클라우드 IAM(Identity and Access Management) Role, 클라우드별 Workload Identity 설정** → [Cloud IAM](../../cloud-security/iam/README.md)
 - **5G 가입자 인증(5G-AKA(Authentication and Key Agreement)), SBA 위협** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결

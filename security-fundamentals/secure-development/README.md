@@ -174,7 +174,7 @@ flowchart LR
 - **암호 알고리즘 선택과 키 관리** → [Cryptography in Practice](../cryptography/cryptography-in-practice.md), [Key Management](../cryptography/key-management.md)
 - **파이프라인·워크로드의 신원과 토큰** → [Workload Identity](../pki-identity/workload-identity.md)
 - **운영 중 탐지·사고 대응(Incident Response)** → [Security Operations](../security-operations/README.md)
-- **컨테이너 이미지·클라우드 설정 점검** → [Cloud Native](../../cloud-security/cloud-native/README.md) (작성 예정), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md) (작성 예정)
+- **컨테이너 이미지·클라우드 설정 점검** → [Cloud Native](../../cloud-security/cloud-native/README.md), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md) (작성 예정)
 - **AI 모델·데이터 공급망** → [AI Infrastructure Security](../../ai-security/ai-infrastructure-security/README.md) (작성 예정)
 
 ## 5. 다른 영역과의 연결

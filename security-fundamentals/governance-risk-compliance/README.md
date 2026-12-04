@@ -165,7 +165,7 @@ flowchart LR
 - **사고 대응 절차와 디지털 포렌식(Digital Forensics)** → [Incident Response](../security-operations/incident-response.md)
 - **소프트웨어 공급망(의존성·SBOM·서명)** → [Software Supply Chain Security](../secure-development/software-supply-chain.md)
 - **보안 요구사항 도출과 ASVS** → [Security Requirements](../secure-development/security-requirements.md)
-- **클라우드 컴플라이언스(CSPM·ISMS-P·CSAP·*ISO/IEC 27017*)** → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- **클라우드 컴플라이언스(CSPM·ISMS-P·CSAP·*ISO/IEC 27017*)** → [Cloud Security](../../cloud-security/README.md)
 - **AI 거버넌스(NIST AI RMF·*ISO/IEC 42001*·EU AI Act)** → [AI Security](../../ai-security/README.md)
 
 ## 5. 다른 영역과의 연결

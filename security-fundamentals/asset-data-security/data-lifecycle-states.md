@@ -194,7 +194,7 @@ flowchart LR
 | 영역 | 수명주기·상태별 적용 |
 |------|-------------------|
 | Web·개발 | API가 필요한 필드만 반환, 로그·오류 메시지·캐시에 민감 데이터를 남기지 않음, 내부 서비스 간 TLS, 개발 환경의 운영 데이터 사본 통제 → [Secure Development](../secure-development/README.md) |
-| Cloud | 저장소·데이터베이스 기본 암호화와 고객 관리 키 선택, 지역 제한과 복제 위치, 공개 설정 통제, 관리형 서비스의 TLS 종료 지점 확인, 기밀 컴퓨팅 인스턴스 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 저장소·데이터베이스 기본 암호화와 고객 관리 키 선택, 지역 제한과 복제 위치, 공개 설정 통제, 관리형 서비스의 TLS 종료 지점 확인, 기밀 컴퓨팅 인스턴스 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 무선 구간과 망 내부 인터페이스의 암호화·무결성 보호, 가입자 식별자를 평문으로 보내지 않는 설계, 통신 기록·위치 데이터의 저장 위치와 접근 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 데이터의 수집 최소화와 계보, 프롬프트·응답 기록의 저장과 접근, 추론 중 데이터를 외부 모델 API로 보내는 흐름, 학습·추론 환경의 사용 중 데이터 보호 → [AI Security](../../ai-security/README.md) |
 

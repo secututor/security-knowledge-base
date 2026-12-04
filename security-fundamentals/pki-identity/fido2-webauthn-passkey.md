@@ -178,7 +178,7 @@ PC에 Passkey가 없어도 휴대폰의 Passkey로 PC 브라우저에 로그인�
 |------|---------|
 | Web | 소비자 서비스의 Passkey 로그인, 비밀번호 대체 |
 | 기업 | IdP(Identity Provider) 로그인에 보안 키·Passkey 적용, 관리자 계정의 피싱 저항 MFA |
-| Cloud | 클라우드 콘솔 관리자 계정의 MFA 수단 → [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정) |
+| Cloud | 클라우드 콘솔 관리자 계정의 MFA 수단 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | 통신 장비 운영 | 5G 코어·O-RAN(Open Radio Access Network) 관리 포털 같은 운영 접속의 관리자 인증 (가입자 인증인 5G-AKA(Authentication and Key Agreement)와는 다른 영역) |
 
 ## 4. 보안 관점 (Security Relevance)

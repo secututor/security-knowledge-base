@@ -254,7 +254,7 @@ SELinux 레이블은 `사용자:역할:유형:수준` 네 필드로 이루어진
 
 - 이전: [Access Control Fundamentals](access-control-fundamentals.md)
 - 다음: [RBAC](rbac.md)
-- 컨테이너·호스트 강화: [Cloud Native Security](../../cloud-security/cloud-native/README.md) (작성 예정)
+- 컨테이너·호스트 강화: [Cloud Native Security](../../cloud-security/cloud-native/README.md)
 - 로드맵: [Access Control](README.md)
 
 ## 출처

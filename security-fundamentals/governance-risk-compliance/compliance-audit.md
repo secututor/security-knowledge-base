@@ -177,7 +177,7 @@ flowchart LR
 | 영역 | 컴플라이언스·감사 적용 |
 |------|----------------------|
 | Web·개발 | 카드 결제 환경의 *PCI DSS* 평가, 검증 요구사항 기준의 애플리케이션 점검, 개발 보안 활동의 증거(리뷰·시험 기록) → [Security Requirements](../secure-development/security-requirements.md) |
-| Cloud | 사업자의 인증서·보증 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 클라우드 설정의 지속적 점검 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 사업자의 인증서·보증 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 클라우드 설정의 지속적 점검 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 관리체계 인증, 장비 보안 보증 결과 확인. GSMA(GSM Association) NESAS(Network Equipment Security Assurance Scheme)는 제조사의 개발·생산 프로세스 평가와, 3GPP SCAS(Security Assurance Specification) 기반 시험을 쓰는 제품 평가로 구성된 보증 체계이며 제조사나 장비를 인증하는 제도가 아니다 → [5G Security](../../5g-security/README.md) |
 | AI | 독립 인증기관의 AI 관리체계 인증(*ISO/IEC 42001* — 조직의 관리체계 인증이며 특정 AI 제품의 안전성·공정성·보안성 전체를 보증하지 않음), 법이 요구하는 적합성 평가, 모델 평가 기록을 증거로 관리 → [AI Security](../../ai-security/README.md) |
 

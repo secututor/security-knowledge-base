@@ -171,7 +171,7 @@ flowchart LR
 | 영역 | 법·규제·조사 적용 |
 |------|------------------|
 | Web·개발 | 오픈소스 라이선스 의무 관리, 보안 점검의 사전 허가, 버그 바운티의 허용 범위 정의 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
-| Cloud | 데이터 저장 지역과 국외 이전, 사업자 국적에 따른 정부 접근, 법적 보존 시 사업자 지원 범위 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 데이터 저장 지역과 국외 이전, 사업자 국적에 따른 정부 접근, 법적 보존 시 사업자 지원 범위 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 침해 신고 의무, 법률상 권한과 절차에 따른 적법한 감청(Lawful Interception) 지원과 감청 관련 인터페이스·정보의 보호(3GPP가 요구사항·구조·프로토콜 규격을 둠), 통신 장비·소프트웨어·기술 자료의 수출 통제. 구체적 의무는 국가 법률·사업자 유형·서비스 범위에 따라 다르다 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 데이터의 저작권·라이선스, AI 규제(EU AI Act 등)의 적용 판단 → [AI Security](../../ai-security/README.md) |
 

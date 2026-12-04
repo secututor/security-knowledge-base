@@ -153,7 +153,7 @@ flowchart LR
 - **키 백업과 복구** → [Key Management](../cryptography/key-management.md)
 - **시설 설계, 전원·공조·화재 대비, 대피·시설 비상 관리의 구체적 절차** → [Physical Security](../physical-security/README.md). 인명 안전을 최우선 전제로 두는 것과 비상 대응에서 업무 재개로의 연계는 이 영역에서도 다룬다
 - **네트워크 이중화 구성과 프로토콜** → [Network Security](../network-security/README.md)
-- **클라우드 사업자별 가용 영역·지역 구성과 백업 서비스 상세** → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- **클라우드 사업자별 가용 영역·지역 구성과 백업 서비스 상세** → [Cloud Security](../../cloud-security/README.md)
 
 ## 5. 다른 영역과의 연결
 

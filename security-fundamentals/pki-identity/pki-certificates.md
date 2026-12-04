@@ -183,7 +183,7 @@ CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 
 | 5G | 5G 코어의 NF는 인증서로 서로를 인증한다. *3GPP TS 33.501*은 SBA(Service Based Architecture) 인증서로 *3GPP TS 33.310*의 프로파일을 참조하며, *TS 33.310*은 X.509 v3 사용, SHA-256 지원(SHA-384 권고), MD5(Message Digest 5)·SHA-1 비지원, RSA(Rivest-Shamir-Adleman)·ECDSA(Elliptic Curve Digital Signature Algorithm) 지원(신규 인증서는 ECDSA 권고) 같은 공통 규칙을 정한다 → [TLS Overview 5.4 5G SBA의 TLS 요구사항](../cryptography/tls-overview.md#54-5g-sba의-tls-요구사항) |
 | 소프트웨어 공급망(Software Supply Chain) | 코드 서명 인증서, 서명 시점을 증명하는 타임스탬프 → [Digital Signature 3.5 시간과 키 폐기](../cryptography/digital-signature.md#35-시간과-키-폐기) |
 | 기기·IoT(Internet of Things) | 제조 시 기기 인증서를 넣어 기기 신원(Identity)으로 사용 |
-| Cloud | 관리형 인증서 서비스, 사설 CA 서비스, 부하 분산기(Load Balancer)의 인증서 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 관리형 인증서 서비스, 사설 CA 서비스, 부하 분산기(Load Balancer)의 인증서 → [Cloud Security](../../cloud-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

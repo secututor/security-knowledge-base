@@ -155,7 +155,7 @@ flowchart LR
 - **위협 식별과 위험 평가(Risk Assessment)** → [Threat Modeling](../threat-modeling/README.md)
 - **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md)
 - **탐지·로깅·사고 대응(Incident Response) 체계** → [Security Operations](../security-operations/README.md)
-- **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정), [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)
+- **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정), [Cloud IAM](../../cloud-security/iam/README.md)
 - **5G SBA·RAN 보안 상세** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결

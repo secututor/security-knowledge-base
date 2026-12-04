@@ -166,7 +166,7 @@ DMZ 설계의 요점:
 |------|-------------|
 | 사내 IT | 사용자망·서버망·관리망·DMZ·백업 영역 분리, 단말 간 통신 차단 |
 | Cloud | 계정·구독 단위 분리, VPC(Virtual Private Cloud)·서브넷, 보안 그룹, 비공개 연결, 관리 API 접근 제한 → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정) |
-| Kubernetes | 네임스페이스와 네트워크 정책으로 파드 간 흐름 제한, 서비스 메시로 서비스 간 인증 → [Cloud Native Security](../../cloud-security/cloud-native/README.md) (작성 예정) |
+| Kubernetes | 네임스페이스와 네트워크 정책으로 파드 간 흐름 제한, 서비스 메시로 서비스 간 인증 → [Cloud Native Security](../../cloud-security/cloud-native/README.md) |
 | 5G | RAN(Radio Access Network)·전송망·코어·운영관리(OAM(Operations, Administration and Maintenance))망 분리, 사업자 간 연결 지점 한정, 슬라이스별 자원 격리 → [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
 | AI | 학습 데이터·학습 환경·추론 서비스 분리, 에이전트 도구 실행 환경의 외부 출구 제한(내부 자원과 메타데이터 엔드포인트 접근 차단) |
 | OT | 업무망과 제어망 분리, 영역과 연결 통로 모델 → [Security Architecture Fundamentals 5.4 영역과 연결 통로 모델](security-architecture-fundamentals.md#54-영역과-연결-통로-모델) |

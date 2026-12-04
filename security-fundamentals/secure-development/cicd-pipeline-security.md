@@ -142,7 +142,7 @@ flowchart LR
 텍스트 설명: 리뷰와 필수 검사를 통과해야 병합되고, 빌드 단계에서 SBOM·서명·출처 증명을 만들어 산출물 저장소에 올린다.
 운영 배포는 승인을 거친 뒤, 배포 단계에서 서명·출처 증명·검사 결과를 다시 확인하고 통과한 산출물만 운영에 들어간다.
 
-- Kubernetes 환경에서는 Admission Controller(Validating Admission Policy, 또는 OPA(Open Policy Agent) Gatekeeper·Kyverno 같은 외부 정책 엔진의 Admission Webhook)로 리소스 생성·변경 시점에 이미지 출처·서명·보안 설정을 검증하고 위반 요청을 거부할 수 있다 → [Cloud Native](../../cloud-security/cloud-native/README.md) (작성 예정).
+- Kubernetes 환경에서는 Admission Controller(Validating Admission Policy, 또는 OPA(Open Policy Agent) Gatekeeper·Kyverno 같은 외부 정책 엔진의 Admission Webhook)로 리소스 생성·변경 시점에 이미지 출처·서명·보안 설정을 검증하고 위반 요청을 거부할 수 있다 → [Cloud Native](../../cloud-security/cloud-native/README.md).
 
 ### 3.6 IaC 검사
 

@@ -110,7 +110,7 @@ flowchart LR
 - 계정·구독·프로젝트를 환경별로 나누는 것이 가장 강한 경계다. 그 위에 조직 수준의 권한 제한 정책을 두고, 그 아래에서 역할을 좁힌다.
 - 권한을 주는 정책과 권한의 상한만 정하는 정책은 평가 방식이 다르다. 예를 들어 AWS에서 같은 계정 안의 신원 정책과 자원 정책은 대체로 허용을 합쳐서 보지만, 조직 정책(SCP(Service Control Policy)·RCP(Resource Control Policy))과 Permissions Boundary는 허용 범위를 줄이는 쪽으로만 작동하고, 명시적 거부는 허용보다 우선한다. 세부 예외는 제공자 문서로 확인한다.
 - 태그 기반 정책을 쓰면 태그를 누가 바꿀 수 있는지가 곧 권한이다 → [ABAC & PBAC 5.4 클라우드 ABAC 예시](abac-pbac.md#54-클라우드-abac-예시)
-- 클라우드별 세부 설정은 [Cloud IAM](../../cloud-security/iam/README.md) (작성 예정)에서 다룬다.
+- 클라우드별 세부 설정은 [Cloud IAM](../../cloud-security/iam/README.md)에서 다룬다.
 
 ### 3.4 5G 코어 (SBA)
 

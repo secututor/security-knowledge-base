@@ -168,7 +168,7 @@ flowchart LR
 - **채용·퇴직 절차, 외부 인력 계약, 보안 인식 교육(Security Awareness Training) 프로그램** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md), [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md)
 - **인증 수단의 원리와 권한 모델** → [Authentication Methods](../pki-identity/authentication-methods.md), [Access Control](../access-control/README.md)
 - **하드웨어 변조·위조 부품 같은 공급망(Supply Chain) 위험** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
-- **클라우드 사업자별 데이터센터 운영과 보증 보고서의 상세** → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- **클라우드 사업자별 데이터센터 운영과 보증 보고서의 상세** → [Cloud Security](../../cloud-security/README.md)
 - **5G 기지국·RAN 장비의 위협과 3GPP 보안 기능** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결

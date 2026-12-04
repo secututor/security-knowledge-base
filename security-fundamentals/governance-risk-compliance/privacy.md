@@ -203,7 +203,7 @@ flowchart LR
 | 영역 | 개인정보 보호 적용 |
 |------|------------------|
 | Web·개발 | 수집 항목 최소화, 동의·거부 상태 관리, 권리 요청 처리 기능, 로그·분석 도구로의 개인정보 유입 차단 → [Security Requirements](../secure-development/security-requirements.md) |
-| Cloud | 사업자와의 처리 위탁 계약, 데이터 저장 지역과 국외 이전, 삭제 요청의 백업·복제본 반영 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | 사업자와의 처리 위탁 계약, 데이터 저장 지역과 국외 이전, 삭제 요청의 백업·복제본 반영 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자(SUPI(Subscription Permanent Identifier)) 보호, 위치 정보, 단말 추적 방지 → [5G UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md) |
 | AI | 학습 데이터의 개인정보, 모델을 통한 정보 노출, 자동화된 결정의 설명 → [AI Security](../../ai-security/README.md) |
 

@@ -77,7 +77,7 @@
 | 보존·삭제 | 저장소 수명주기 규칙, 스냅숏·백업 보존, 법적 보존 기능, 계정 종료 시 반환·삭제 | [05 3.7 공급자·클라우드 사업자의 삭제](data-retention-disposal.md#37-공급자클라우드-사업자의-삭제) |
 | 매체 삭제 | 고객 관리 키를 쓸 수 있는 서비스에서는 암호 삭제(Cryptographic Erase) 조건 확인. 사업자 매체 처리는 계약상 삭제 의무, 백업·복제본 처리, 삭제 확인 절차, 감사 보고서의 통제 범위를 함께 확인(감사 보고서만으로 개별 매체의 삭제를 확인할 수는 없음) | [06 3.3 암호 삭제](media-sanitization.md#33-암호-삭제) |
 
-- 고객은 일반적으로 데이터의 분류·보호 요구·사용자 접근 정책·보존과 삭제 정책을 정하고 데이터 거버넌스 책임을 유지한다. 암호화 구현·키 관리(Key Management)·삭제의 실행 책임은 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS), 서비스별 기능, 고객이 고른 키 관리 방식, 계약에 따라 사업자와 나뉜다. 어느 쪽이 무엇을 하는지 서비스마다 확인한다 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정)
+- 고객은 일반적으로 데이터의 분류·보호 요구·사용자 접근 정책·보존과 삭제 정책을 정하고 데이터 거버넌스 책임을 유지한다. 암호화 구현·키 관리(Key Management)·삭제의 실행 책임은 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS), 서비스별 기능, 고객이 고른 키 관리 방식, 계약에 따라 사업자와 나뉜다. 어느 쪽이 무엇을 하는지 서비스마다 확인한다 → [Cloud Security](../../cloud-security/README.md)
 
 ### 3.3 5G
 

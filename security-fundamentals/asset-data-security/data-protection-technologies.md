@@ -187,7 +187,7 @@ CASB는 **사용자와 클라우드 서비스 사이에서 이용 현황을 보�
 | 영역 | 보호 기술 적용 |
 |------|-------------|
 | Web·개발 | 운영 데이터 대신 마스킹·합성 데이터로 시험, API 응답의 부분 가림, 로그 마스킹, 결제 정보 토큰화 → [Secure Development](../secure-development/README.md) |
-| Cloud | API 연동 CASB·DSPM으로 저장소 노출과 공유 설정 점검, 클라우드 DLP, 관리형 마스킹·토큰화 서비스 → [Cloud Security](../../cloud-security/README.md) (로드맵, 문서 작성 예정) |
+| Cloud | API 연동 CASB·DSPM으로 저장소 노출과 공유 설정 점검, 클라우드 DLP, 관리형 마스킹·토큰화 서비스 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자·위치 데이터를 분석·외부 제공할 때 가명 처리와 일반화, 운영자 조회 화면의 동적 마스킹, 과금·통신 기록 접근 모니터링 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 데이터의 마스킹·가명 처리, 프롬프트에 포함된 민감 데이터의 탐지·차단(외부 모델 API로 보내기 전), 응답의 민감 정보 필터링, 합성 데이터의 재식별 위험 평가 → [AI Security](../../ai-security/README.md) |
 
