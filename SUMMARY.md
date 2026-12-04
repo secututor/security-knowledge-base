@@ -135,6 +135,57 @@
     * [Physical Security in Practice](security-fundamentals/physical-security/physical-security-in-practice.md)
   * [References](security-fundamentals/references/README.md)
 
+## Cloud Security
+
+* [Cloud Security](cloud-security/README.md)
+  * [Fundamentals](cloud-security/fundamentals/README.md)
+    * [Cloud Computing Concepts](cloud-security/fundamentals/cloud-computing-concepts.md)
+    * [Shared Responsibility Model](cloud-security/fundamentals/shared-responsibility-model.md)
+    * [Cloud Infrastructure Components](cloud-security/fundamentals/cloud-infrastructure-components.md)
+    * [Virtualization Security](cloud-security/fundamentals/virtualization-security.md)
+    * [Management Plane Security](cloud-security/fundamentals/management-plane-security.md)
+    * [Cloud Threats & Risks](cloud-security/fundamentals/cloud-threats-risks.md)
+    * [Secure Cloud Design](cloud-security/fundamentals/secure-cloud-design.md)
+  * [Cloud Native Security](cloud-security/cloud-native/README.md)
+    * [Cloud Application Development](cloud-security/cloud-native/cloud-application-development.md)
+    * [Container Security](cloud-security/cloud-native/container-security.md)
+    * [Kubernetes Security](cloud-security/cloud-native/kubernetes-security.md)
+  * [Identity & Access Management](cloud-security/iam/README.md)
+    * [Cloud IAM Fundamentals](cloud-security/iam/cloud-iam-fundamentals.md)
+    * [Cloud Federation & Workload Identity](cloud-security/iam/cloud-federation-workload-identity.md)
+    * [Cloud Privileged Access](cloud-security/iam/cloud-privileged-access.md)
+    * [Cloud IAM Attacks](cloud-security/iam/cloud-iam-attacks.md)
+  * [Data Protection](cloud-security/data-protection/README.md)
+  * [Network Security](cloud-security/network-security/README.md)
+  * [Posture & Compliance](cloud-security/posture-compliance/README.md)
+  * [Assessment](cloud-security/assessment/README.md)
+  * [Cloud Security Operations](cloud-security/cloud-security-operations/README.md)
+  * [References](cloud-security/references/README.md)
+
+## AI Security
+
+* [AI Security](ai-security/README.md)
+  * [Fundamentals](ai-security/fundamentals/README.md)
+  * [LLM Security](ai-security/llm-security/README.md)
+    * [Risks](ai-security/llm-security/risks/README.md)
+  * [ML Security](ai-security/ml-security/README.md)
+  * [AI Infrastructure Security](ai-security/ai-infrastructure-security/README.md)
+  * [AI Governance & Risk](ai-security/ai-governance/README.md)
+  * [AI Security Assessment](ai-security/ai-security-assessment/README.md)
+  * [Telecom AI Security](ai-security/telecom-ai-security/README.md)
+  * [References](ai-security/references/README.md)
+
+## PQC Security
+
+* [PQC Security](pqc-security/README.md)
+  * [PQC Fundamentals](pqc-security/fundamentals/README.md)
+  * [Standards & Policy](pqc-security/standards-policy/README.md)
+  * [Protocols & PKI](pqc-security/protocols-pki/README.md)
+  * [Migration](pqc-security/migration/README.md)
+  * [Domain Applications](pqc-security/domain-applications/README.md)
+  * [PQC Assessment](pqc-security/assessment/README.md)
+  * [PQC References](pqc-security/references/README.md)
+
 ## 5G Security
 
 * [5G Security](5g-security/README.md)
@@ -256,32 +307,6 @@
     * [EU Framework (ENISA)](5g-security/references/enisa-framework/README.md)
     * [US Guidelines (NIST & CISA)](5g-security/references/nist-series/README.md)
     * [Research Papers](5g-security/references/research-papers/README.md)
-
-## Cloud Security
-
-* [Cloud Security](cloud-security/README.md)
-  * [Fundamentals](cloud-security/fundamentals/README.md)
-  * [Cloud Native Security](cloud-security/cloud-native/README.md)
-  * [Identity & Access Management](cloud-security/iam/README.md)
-  * [Data Protection](cloud-security/data-protection/README.md)
-  * [Network Security](cloud-security/network-security/README.md)
-  * [Posture & Compliance](cloud-security/posture-compliance/README.md)
-  * [Assessment](cloud-security/assessment/README.md)
-  * [Cloud Security Operations](cloud-security/cloud-security-operations/README.md)
-  * [References](cloud-security/references/README.md)
-
-## AI Security
-
-* [AI Security](ai-security/README.md)
-  * [Fundamentals](ai-security/fundamentals/README.md)
-  * [LLM Security](ai-security/llm-security/README.md)
-    * [Risks](ai-security/llm-security/risks/README.md)
-  * [ML Security](ai-security/ml-security/README.md)
-  * [AI Infrastructure Security](ai-security/ai-infrastructure-security/README.md)
-  * [AI Governance & Risk](ai-security/ai-governance/README.md)
-  * [AI Security Assessment](ai-security/ai-security-assessment/README.md)
-  * [Telecom AI Security](ai-security/telecom-ai-security/README.md)
-  * [References](ai-security/references/README.md)
 
 ## Certification Maps
 
