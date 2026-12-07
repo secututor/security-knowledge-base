@@ -156,7 +156,7 @@ flowchart TB
 - 보고서와 인증은 **범위와 기간**을 먼저 본다. 인증서가 있어도 우리가 쓰는 지역이나 서비스가 범위 밖이면 근거가 되지 않는다 → [Personnel & Third-Party Security 5.3 SOC 2 보고서를 읽는 법](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#53-soc-2-보고서를-읽는-법)
 - 사업자가 코로케이션 시설을 빌려 쓰면 물리 통제의 일부는 시설 운영자가 한다. 보고서가 그 하위 서비스 조직을 제외 방식(Carve-out)으로 다루면, 그 조직의 통제 목표와 관련 통제는 보고서의 시스템 설명과 감사인의 절차 범위 밖이다. 하위 조직이 통제를 하지 않는다는 뜻은 아니므로, 보고서에 적힌 하위 조직과 그 서비스, 하위 조직에 기대하는 통제(CSOC(Complementary Subservice Organization Controls)), 사업자의 감독 통제, 하위 조직의 별도 보증 자료를 확인한다.
 - 데이터센터 등급·평가 체계는 발행 기관마다 평가 대상, 분류 기준, 인증 범위가 다르다. 설계 적합성 인증은 실제 구축 상태를, 구축 시설 인증은 지속적인 운영 품질과 보안 수준을 자동으로 보장하지 않는다. 운영 상태는 운영 절차·유지보수·인력·장애 대응과 지속 평가 결과로 함께 확인한다 → [Site & Facility Design 3.5 서버실과 데이터센터](../../security-fundamentals/physical-security/site-facility-design.md#35-서버실과-데이터센터)
-- 보증 보고서와 인증의 종류, 평가 체계는 [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)에서 다룬다.
+- 보증 보고서와 인증의 종류, 평가 체계는 [Cloud Posture & Compliance](../posture-compliance/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)
 

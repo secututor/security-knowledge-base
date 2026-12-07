@@ -163,7 +163,7 @@ flowchart TD
 | 범위와 권한 | 수집 범위와 법적 근거(개인정보, 임직원 단말, 해외 시스템)를 법무와 확인 |
 
 - 서둘러 전원을 끄면 메모리 속 증거(실행 중인 악성 코드, 암호 키, 네트워크 연결)가 사라진다. 반대로 켜 둔 채 두면 파괴가 진행될 수 있다. **격리와 증거 확보의 순서는 Playbook에 미리 정한다.**
-- 클라우드에서는 디스크 스냅숏, 관리 평면 로그, 사업자가 보관하는 기록처럼 수집 방법과 접근 경로가 다르다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정).
+- 클라우드에서는 디스크 스냅숏, 관리 평면 로그, 사업자가 보관하는 기록처럼 수집 방법과 접근 경로가 다르다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md).
 - 로그 증거의 무결성과 접근 통제(Access Control)는 [Security Logging 3.7 무결성과 접근 통제](security-logging.md#37-무결성과-접근-통제)에 있다.
 
 #### 아티팩트
@@ -220,7 +220,7 @@ flowchart TD
 | 영역 | 사고 대응 적용 |
 |------|---------------|
 | Web·API | 계정 탈취 대량 발생 시 세션 일괄 폐기·강제 재인증, 취약 기능 임시 중단, 웹 셸 탐색 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
-| Cloud | 노출된 접근 키 즉시 폐기, 관리 평면 로그 보존, 사업자와의 공동 책임에 따른 역할 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 노출된 접근 키 즉시 폐기, 관리 평면 로그 보존, 사업자와의 공동 책임에 따른 역할 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 사업자 간 연결을 통한 공격, 가입자 정보 유출, 망 기능 침해 시 규제 보고와 사업자 간 협력 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입으로 인한 데이터 유출, 모델·학습 데이터 오염 의심 시 모델 버전 되돌리기와 영향 분석 → [AI Security](../../ai-security/README.md) |
 | 공급망 | 사용 중인 소프트웨어·서비스 사업자의 침해 통보 대응, 영향 범위 확인 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |

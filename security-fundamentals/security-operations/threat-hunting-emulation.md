@@ -175,7 +175,7 @@ flowchart TD
 | 영역 | 헌팅·모방 적용 |
 |------|---------------|
 | Web·API | 정상 계정으로 한 이상 API 사용 패턴 헌팅, 계정 탈취(Account Takeover) 시나리오 재현 → [Identity Attacks](../pki-identity/identity-attacks.md) |
-| Cloud | 관리 평면 활동에서 비정상 역할 사용·지속성 흔적 헌팅, 클라우드 기법 재현 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 관리 평면 활동에서 비정상 역할 사용·지속성 흔적 헌팅, 클라우드 기법 재현 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 사업자 망에서의 시그널링 이상 헌팅, 시험망에서의 공격 재현 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입·도구 남용 시나리오의 레드팀, AI 시스템 대상 기법(MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)) 재현 → [AI Security](../../ai-security/README.md) |
 | 특권 접근 | 특권 계정의 비정상 사용 헌팅, 권한 상승(Privilege Escalation) 경로 재현 → [PAM](../access-control/pam.md) |

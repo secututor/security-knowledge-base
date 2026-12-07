@@ -85,7 +85,7 @@ flowchart LR
 | 특권 접근 | [PAM](../../security-fundamentals/access-control/pam.md)은 특권 접근 관리 일반, 03은 클라우드의 최고 권한 계정과 관리 접근 경로 |
 | 비밀과 키 | 01·02는 자격 증명을 줄이고 임시화하는 신원 설계, [Data Protection](../data-protection/README.md) (작성 예정)는 비밀 관리 서비스·키 관리(Key Management) 서비스·인증서 관리 |
 | 공격 | [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md)는 클라우드 위협 지도와 대표 시나리오, 04는 신원·권한 경로의 세부 공격과 통제, [Identity Attacks](../../security-fundamentals/pki-identity/identity-attacks.md)는 피싱·자격 증명 공격 일반 |
-| 탐지와 로그 | 04는 신원 공격의 탐지 신호, [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)는 로그 수집·탐지 규칙(Detection Rule)·대응 절차 |
+| 탐지와 로그 | 04는 신원 공격의 탐지 신호, [Cloud Security Operations](../cloud-security-operations/README.md)는 로그 수집·탐지 규칙(Detection Rule)·대응 절차 |
 | 사용 현황 가시성 | 02는 SaaS 신원 연동, [Data Protection Technologies 3.3 CASB](../../security-fundamentals/asset-data-security/data-protection-technologies.md#33-casb)는 CASB(Cloud Access Security Broker)의 이용 가시성·정책 집행 |
 
 ### 문서 간 의존 관계
@@ -142,8 +142,8 @@ flowchart LR
 - **Kubernetes 서비스 계정·클러스터 RBAC·서비스 메시 신원** → [Cloud Native Security](../cloud-native/README.md)
 - **비밀 관리 서비스, 키 관리 서비스, 인증서 관리** → [Data Protection](../data-protection/README.md) (작성 예정)
 - **보안 그룹·사설 엔드포인트처럼 네트워크로 접근을 제한하는 통제** → [Cloud Network Security](../network-security/README.md) (작성 예정)
-- **신원 관련 로그 수집·탐지 규칙·사고 대응(Incident Response) 절차** → [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)
-- **IAM 설정의 지속 점검과 기준선(Baseline)** → [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)
+- **신원 관련 로그 수집·탐지 규칙·사고 대응(Incident Response) 절차** → [Cloud Security Operations](../cloud-security-operations/README.md)
+- **IAM 설정의 지속 점검과 기준선(Baseline)** → [Cloud Posture & Compliance](../posture-compliance/README.md)
 
 ## 5. 다른 영역과의 연결
 

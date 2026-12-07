@@ -110,7 +110,7 @@ flowchart LR
 | 확인 | 실제 설정을 기준과 비교(3.5) |
 
 - 인프라 코드를 쓰면 **저장소 변경 권한과 파이프라인 수정·실행 권한이 클라우드 배포 신원과 연결되어 인프라 변경 권한의 일부**가 된다. 실제로 바꿀 수 있는 범위는 파이프라인의 실행 조건·승인 구조와 배포 신원의 권한에 따라 다르다. 저장소 읽기 권한만으로는 대개 배포할 수 없지만, 쓰기 권한이 자동 배포와 이어지거나 파이프라인 정의를 바꿀 수 있으면 배포 신원을 쓰거나 노출시킬 수 있고, 상태 정보 쓰기 권한은 이후 변경 계획에 영향을 줄 수 있다. 저장소 쓰기·파이프라인 변경·실행 승인·배포 신원 권한을 나눠 관리하고, 운영 인프라를 바꾸는 배포 신원은 특권으로 관리하며 보호 브랜치·승인 규칙을 우회할 수 없게 한다 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md)
-- 같은 보안 정책(Security Policy)을 적용 전 검사와 운영 중 설정 점검에 함께 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)
+- 같은 보안 정책(Security Policy)을 적용 전 검사와 운영 중 설정 점검에 함께 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../posture-compliance/README.md)
 
 ### 3.4 버전 관리
 

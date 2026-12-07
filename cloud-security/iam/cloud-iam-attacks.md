@@ -198,7 +198,7 @@ sequenceDiagram
 
 - 각 신호는 단독으로 공격을 확정하지 않는다. 권한 변경은 관리자의 정상 작업이기도 하므로, **누가, 어떤 경로로(변경 관리(Change Management) 절차 밖인가), 어떤 신원에 대해** 했는지를 함께 보고, 평소 기준선과 비교한다.
 - 감사 로그가 모든 자격 증명·세션·서비스 내부 동작을 같은 수준으로 기록하지는 않는다. 서비스별 로그 활성화 여부, 기록되는 이벤트 종류, 보존 기간, 세션 안의 실제 행위가 남는지도 점검 대상이다.
-- 탐지 규칙(Detection Rule)의 설계와 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다.
+- 탐지 규칙(Detection Rule)의 설계와 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다.
 
 ### 5.3 시험
 

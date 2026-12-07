@@ -166,7 +166,7 @@ Kubernetes 기본 동작에서 **Pod는 격리되지 않는다.** 모든 Pod가 
 | 양방향 | 두 Pod 사이 연결이 되려면 송신 쪽의 송신 허용과 수신 쪽의 수신 허용이 모두 필요(둘 다 격리된 경우) |
 | 선택 방식 | Pod 라벨, 네임스페이스 라벨, 주소 대역, 포트. 허용된 연결의 응답 트래픽, 노드와 Pod 사이 통신은 별도 고려가 필요 |
 | 플러그인 의존 | 네트워크 플러그인이 정책을 구현해야 동작. 지원하지 않으면 정책을 만들어도 효과 없음 |
-| 계층 | 주소·포트 수준. 서비스 신원 기반 인가나 요청 내용 검사는 아님 → Microservices & Service Mesh (작성 예정) |
+| 계층 | 주소·포트 수준. 서비스 신원 기반 인가나 요청 내용 검사는 아님 → [Microservices & Service Mesh](microservices-service-mesh.md) |
 
 - 네임스페이스마다 **기본 거부(Default Deny) 정책**을 두고 필요한 통신만 허용한다. 송신도 제한해 메타데이터 서비스·외부 인터넷·다른 네임스페이스로의 통신을 필요한 것만 연다.
 - 라벨로 대상을 고르므로, 라벨을 바꿀 수 있는 권한이 있으면 정책 적용 대상도 바꿀 수 있다. 라벨 변경 권한과 네임스페이스 라벨은 보호한다 → [Network Segmentation](../../security-fundamentals/security-architecture/network-segmentation.md)
@@ -223,7 +223,7 @@ API 서버 감사 로그는 **누가, 언제, 어느 자원에, 어떤 작업을
 | 감사 정책·로그 설정 변경 | 흔적 제거 |
 
 - 컨테이너 안의 행위(프로세스·시스템 호출)는 감사 로그에 보이지 않는다. 클러스터 단위 탐지는 감사 로그로, 컨테이너 단위 행위는 런타임 감시로 보고 둘을 연결한다 → [Container Security 3.7 컨테이너 단위 런타임 감시](container-security.md#37-컨테이너-단위-런타임-감시)
-- 탐지 규칙(Detection Rule)과 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다.
+- 탐지 규칙(Detection Rule)과 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다.
 
 ### 3.9 네임스페이스와 멀티 테넌시
 
@@ -323,7 +323,7 @@ Kubernetes 침해는 **API 서버에 닿는 자격 증명과 넓은 RBAC**, 그�
 ## 관련 문서
 
 - 이전: [Container Security](container-security.md)
-- 다음: Serverless Security (작성 예정)
+- 다음: [Serverless Security](serverless-security.md)
 - 워크로드 신원: [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)
 - 클라우드 IAM: [Identity & Access Management](../iam/README.md)
 - 5G 위협: [08-08. Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/08-08-Orchestrator_Compromise.md)

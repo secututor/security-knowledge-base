@@ -6,7 +6,7 @@
 설계·개발 단계의 보안이 "결함을 덜 만드는 일"이라면, 보안 운영은 "그래도 일어나는 공격을 빨리 찾아 피해를 줄이는 일"이다.
 로깅, SIEM(Security Information and Event Management), 탐지, 위협 인텔리전스, 침해 사고 대응, 운영 측 취약점 관리(Vulnerability Management), 위협 헌팅(Threat Hunting)까지 하나의 흐름으로 정리한다.
 
-> **구분 주의**: 이 영역은 **벤더·도메인에 중립인 공통 개념**을 다룬다. 클라우드 고유의 로그 원천과 탐지는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정), 5G·AI 고유의 모니터링은 각 영역에서 다룬다.
+> **구분 주의**: 이 영역은 **벤더·도메인에 중립인 공통 개념**을 다룬다. 클라우드 고유의 로그 원천과 탐지는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md), 5G·AI 고유의 모니터링은 각 영역에서 다룬다.
 > 제품을 만드는 쪽의 취약점 대응(접수·CVE·보안 권고)은 [Vulnerability Response](../secure-development/vulnerability-response.md)에 있고, 이 영역은 **시스템을 운영하는 쪽**의 대응을 다룬다.
 
 ---
@@ -147,7 +147,7 @@ flowchart LR
 
 ## 4. 범위 경계
 
-- **클라우드 고유의 로그 원천·탐지·대응** → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정)
+- **클라우드 고유의 로그 원천·탐지·대응** → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md)
 - **5G·AI 고유의 모니터링과 위협** → [5G Security](../../5g-security/README.md), [AI Security](../../ai-security/README.md)
 - **제품 제조사의 취약점 대응(접수·CVE·보안 권고·VEX)** → [Vulnerability Response](../secure-development/vulnerability-response.md)
 - **취약점 점수와 우선순위 신호(CVSS·EPSS·KEV·SSVC)의 동작** → [Risk Scoring](../threat-modeling/risk-scoring.md)

@@ -21,7 +21,7 @@
 | 관리 평면은 어떻게 공격받고, 어떻게 지키는가? | [3.4](#34-관리-평면-위협), [3.5](#35-보호-원칙) |
 | 관리 평면이 멈추면 무엇이 멈추는가? | [3.6](#36-관리-평면의-가용성) |
 
-- 클라우드 신원 유형, 정책 모델, 권한 상승(Privilege Escalation) 경로의 세부는 [Identity & Access Management](../iam/README.md), 관리 평면 활동을 감사 로그로 감시하고 대응하는 방법은 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다. 특권 접근 관리 일반은 [PAM](../../security-fundamentals/access-control/pam.md)에 있다.
+- 클라우드 신원 유형, 정책 모델, 권한 상승(Privilege Escalation) 경로의 세부는 [Identity & Access Management](../iam/README.md), 관리 평면 활동을 감사 로그로 감시하고 대응하는 방법은 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다. 특권 접근 관리 일반은 [PAM](../../security-fundamentals/access-control/pam.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -204,7 +204,7 @@ flowchart LR
 | 네트워크 규칙에서 관리 포트를 전체 인터넷에 공개 | 공격 경로 개방 |
 | 조직 수준 정책 변경, 계정의 조직 이탈 | 상위 통제 무력화 |
 
-- 탐지 규칙(Detection Rule)의 설계와 공격 기법 대응은 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다.
+- 탐지 규칙(Detection Rule)의 설계와 공격 기법 대응은 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다.
 
 ### 5.2 계층별 책임과 확인 항목
 

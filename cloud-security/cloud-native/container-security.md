@@ -180,7 +180,7 @@ flowchart TB
 
 - 감시는 호스트 커널의 이벤트를 보는 에이전트, 런타임 기록, 사업자 위협 탐지(Threat Detection) 기능 등으로 한다. 에이전트는 관측 범위와 수집 방식에 따라 호스트·커널·런타임에 대한 높은 권한(호스트 프로세스 공간 접근, 커널 이벤트 관측, 런타임 소켓 접근 등)이 필요할 수 있다. 그런 에이전트는 특권 구성요소로 다루고 권한·업데이트·통신·설정 변경을 따로 보호한다. 권한을 좁힌 수집 방식이나 사업자의 에이전트 없는 감시도 있다.
 - 컨테이너는 짧게 살므로 탐지 시점의 증거(이미지 다이제스트, 프로세스·네트워크 기록)를 바로 밖으로 보낸다. 컨테이너가 사라지면 로컬 흔적도 사라진다.
-- 클러스터·워크로드 단위의 탐지(감사 로그, 배포 변경)는 [Kubernetes Security](kubernetes-security.md), 탐지 규칙(Detection Rule)과 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다.
+- 클러스터·워크로드 단위의 탐지(감사 로그, 배포 변경)는 [Kubernetes Security](kubernetes-security.md), 탐지 규칙(Detection Rule)과 대응 절차는 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다.
 
 ### 3.8 불변 인프라
 

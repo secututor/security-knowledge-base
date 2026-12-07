@@ -43,9 +43,9 @@ ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 �
 - 1.3.2 Identity and access control (e.g., user access, privilege access, service access) → [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md), [Cloud Privileged Access](../../cloud-security/iam/cloud-privileged-access.md), [Cloud IAM Attacks](../../cloud-security/iam/cloud-iam-attacks.md)
 - 1.3.3 Data and media sanitization (e.g., overwriting, cryptographic erase)
 - 1.3.4 Network security (e.g., network security groups, traffic inspection, geofencing)
-- 1.3.5 Virtualization security (e.g., hypervisor security, container security, ephemeral computing, serverless technology, isolation) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Container Security](../../cloud-security/cloud-native/container-security.md)
+- 1.3.5 Virtualization security (e.g., hypervisor security, container security, ephemeral computing, serverless technology, isolation) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Container Security](../../cloud-security/cloud-native/container-security.md), [Serverless Security](../../cloud-security/cloud-native/serverless-security.md)
 - 1.3.6 Common cloud threats → [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
-- 1.3.7 Security hygiene (e.g., patching, baselining, immutable architecture, hardening) → [Container Security 3.8 불변 인프라](../../cloud-security/cloud-native/container-security.md#38-불변-인프라), [3.6 호스트 운영체제 강화](../../cloud-security/cloud-native/container-security.md#36-호스트-운영체제-강화)
+- 1.3.7 Security hygiene (e.g., patching, baselining, immutable architecture, hardening) → [Cloud Secure Configuration 3.2 보안 위생](../../cloud-security/posture-compliance/cloud-secure-configuration.md#32-보안-위생), [Container Security 3.8 불변 인프라](../../cloud-security/cloud-native/container-security.md#38-불변-인프라), [3.6 호스트 운영체제 강화](../../cloud-security/cloud-native/container-security.md#36-호스트-운영체제-강화)
 
 ### 1.4 Understand design principles of secure cloud computing
 
@@ -63,16 +63,16 @@ ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md), [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md)
 
-- 1.5.1 Verification against criteria
-- 1.5.2 System/subsystem product certifications (e.g., Common Criteria (CC), Federal Information Processing Standard (FIPS) 140-2)
+- 1.5.1 Verification against criteria → [Cloud Assurance & Certifications 3.1 기준 대조](../../cloud-security/posture-compliance/cloud-assurance-certifications.md#31-기준-대조), [3.2 범위 확인](../../cloud-security/posture-compliance/cloud-assurance-certifications.md#32-범위-확인)
+- 1.5.2 System/subsystem product certifications (e.g., Common Criteria (CC), Federal Information Processing Standard (FIPS) 140-2) → [Cloud Assurance & Certifications 3.5 제품과 암호 모듈 인증](../../cloud-security/posture-compliance/cloud-assurance-certifications.md#35-제품과-암호-모듈-인증)
 
 ### 1.6 Comprehend Artificial Intelligence (AI)/Machine Learning (ML)
 
 관련 문서: [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md) (작성 예정)
 
-- 1.6.1 Cloud threat detection and analysis
+- 1.6.1 Cloud threat detection and analysis → [Cloud Threat Detection](../../cloud-security/cloud-security-operations/cloud-threat-detection.md), [3.6 기계 학습·AI 기반 탐지의 쓰임과 한계](../../cloud-security/cloud-security-operations/cloud-threat-detection.md#36-기계-학습ai-기반-탐지의-쓰임과-한계)
 - 1.6.2 Data source validation and verification
-- 1.6.3 Security Orchestration, Automation And Response (SOAR)
+- 1.6.3 Security Orchestration, Automation And Response (SOAR) → [Cloud Incident Response 3.4 대응 자동화](../../cloud-security/cloud-security-operations/cloud-incident-response.md#34-대응-자동화)
 - 1.6.4 Ethical concerns
 - 1.6.5 Regulatory requirements
 

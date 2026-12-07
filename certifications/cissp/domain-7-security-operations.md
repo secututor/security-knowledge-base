@@ -238,7 +238,7 @@ flowchart TD
 | 7.15 | 4 | 4 | 0 | 0 |
 | 합계 | 58 | 58 | 0 | 0 |
 
-구성 관리(7.3)와 변경 관리(7.9)는 독립 문서 없이 여러 문서의 해당 절로 연결된다. 구성 관리는 네트워크 운영·보안 정책 체계의 기준선·단말 통제·CI/CD(Continuous Integration/Continuous Delivery) 파이프라인·패치 검증 문서로, 변경 관리는 네트워크 운영·패치 조치·다중 처리 사이트·직무 분리 문서로 이어진다. 클라우드 환경의 증거 수집과 로그 원천은 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정)에서 보강한다.
+구성 관리(7.3)와 변경 관리(7.9)는 독립 문서 없이 여러 문서의 해당 절로 연결된다. 구성 관리는 네트워크 운영·보안 정책 체계의 기준선·단말 통제·CI/CD(Continuous Integration/Continuous Delivery) 파이프라인·패치 검증 문서로, 변경 관리는 네트워크 운영·패치 조치·다중 처리 사이트·직무 분리 문서로 이어진다. 클라우드 환경의 증거 수집과 로그 원천은 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md)에서 보강한다.
 
 ## 관련 문서
 

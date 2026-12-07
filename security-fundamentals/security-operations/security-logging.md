@@ -126,7 +126,7 @@ flowchart LR
 | 보안 도구 | 백신, 메일 보안, WAF(Web Application Firewall) 탐지 결과 | 각 도구가 탐지하는 공격 |
 
 - **모든 원천을 한 번에 연결하려 하지 않는다.** 보통 신원, 외부 노출 시스템, 특권 접근, 단말 순으로 공격 경로의 핵심부터 연결한다. 우선순위는 조직의 위협과 자산에 따라 다르다.
-- 클라우드 고유의 로그 원천은 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정), 파이프라인 감사 로그는 [CI/CD Pipeline Security 3.8 로깅과 감사](../secure-development/cicd-pipeline-security.md#38-로깅과-감사), 특권 세션 기록은 [PAM](../access-control/pam.md)에서 다룬다.
+- 클라우드 고유의 로그 원천은 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md), 파이프라인 감사 로그는 [CI/CD Pipeline Security 3.8 로깅과 감사](../secure-development/cicd-pipeline-security.md#38-로깅과-감사), 특권 세션 기록은 [PAM](../access-control/pam.md)에서 다룬다.
 
 ### 3.4 형식
 
@@ -230,7 +230,7 @@ flowchart LR
 | 영역 | 보안 로깅 적용 |
 |------|---------------|
 | Web·API | 인증·인가 결과, 비정상 요청, 업무 이벤트를 구조화 로그로. 요청 ID로 서비스 간 연결 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면 활동 기록을 별도 계정·저장소로 모으고 수정·삭제를 제한 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 관리 평면 활동 기록을 별도 계정·저장소로 모으고 수정·삭제를 제한 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 망 기능 간 시그널링, 관리 인터페이스 접근, 가상화 인프라 로그. 가입자 식별 정보가 많아 개인정보 보호가 특히 중요 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트·응답·도구 호출 기록. 사용자 입력에 민감 정보가 섞이므로 최소 수집·마스킹·보존 제한 → [AI Security](../../ai-security/README.md) |
 | 신원 | 로그인·토큰·세션 이벤트 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |

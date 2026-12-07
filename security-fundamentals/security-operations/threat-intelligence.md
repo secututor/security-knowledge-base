@@ -156,7 +156,7 @@ flowchart LR
 | 영역 | 인텔리전스 적용 |
 |------|---------------|
 | Web·API | 자격 증명 대입에 쓰이는 주소·도구 정보, 유출 계정 정보로 선제 비밀번호 재설정 → [Identity Attacks](../pki-identity/identity-attacks.md) |
-| Cloud | 클라우드 계정을 노리는 기법과 악용되는 서비스 정보 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 클라우드 계정을 노리는 기법과 악용되는 서비스 정보 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 이동통신 사업자 간 시그널링 공격 정보, 통신 분야 정보 공유 조직 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | AI 시스템 대상 공격 기법(MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)), 악성 모델·데이터셋 정보 → [AI Security](../../ai-security/README.md) |
 | 공급망 | 침해된 패키지·업데이트 서버 정보 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |

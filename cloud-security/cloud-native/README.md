@@ -87,8 +87,8 @@ flowchart LR
 | 01 | [Cloud Application Development](cloud-application-development.md) | 클라우드 개발 기초(관리형 서비스 API·SDK(Software Development Kit) 사용, 서비스 신원, 확장과 장애를 전제한 설계), 흔한 실수(하드코딩한 자격 증명(Credential), 공개 설정, 과도한 권한, 사업자 기능의 기본값 가정), 인프라 코드와 구성 관리·버전 관리, 배포 후 설정 차이, CI/CD의 기능·비기능 시험, 외부 소프트웨어(마켓플레이스 이미지·템플릿·SaaS 연동)의 관리 | 핵심 |
 | 02 | [Container Security](container-security.md) | OCI 규격의 역할, 이미지 구성과 기반 이미지, 이미지 검사와 서명, 레지스트리 접근 통제·보관·배포 시점 확인, 이미지 안의 비밀 값, 컨테이너 격리(커널 공유, 커널 격리 기능, 권한 축소), 컨테이너 탈출, 샌드박스 방식, 호스트 운영체제 강화, 컨테이너 단위 런타임 감시, 불변 인프라 | 핵심 |
 | 03 | [Kubernetes Security](kubernetes-security.md) | 제어 평면 구성요소와 API 서버 접근, 인증과 클러스터 RBAC, 서비스 계정과 클라우드 IAM 연결, 배포 허용 정책(어드미션 제어)과 Pod 보안 기준, 네트워크 정책, Secret 보호, 노드 보안, 감사 로그, 클러스터·워크로드 단위 런타임 탐지, 관리형 Kubernetes의 책임 분담과 두 관리 영역(사업자 관리 API를 통한 클러스터·인프라 관리 권한과 Kubernetes API를 통한 클러스터 내부 자원 관리 권한, 사업자별 IAM 연동에 따른 두 영역의 연결) | 핵심 |
-| 04 | Serverless Security (작성 예정) | 함수 실행 모델과 책임 분담, 이벤트 출처별 입력 위험, 함수별 최소 권한(Least Privilege), 짧은 실행 환경의 재사용과 상태 잔존, 의존성과 계층 관리, 실행 시간·동시성 제한, 비용 남용, 함수 관측성 | 확장 |
-| 05 | Microservices & Service Mesh (작성 예정) | 마이크로서비스 구조의 보안 문제(넓어진 내부 통신 표면, 분산된 인가), 서비스 신원과 mTLS, 서비스 간 인가 정책, API 게이트웨이(외부 진입)와 서비스 메시(내부 흐름)의 역할 분담, 프록시 배치 방식, 메시 제어 평면(인증서 발급·갱신, 정책 배포, 제어 평면 권한, 설정 변경 감시), 내부 흐름 관찰 | 확장 |
+| 04 | [Serverless Security](serverless-security.md) | 함수 실행 모델과 책임 분담, 이벤트 출처별 입력 위험, 함수별 최소 권한(Least Privilege), 짧은 실행 환경의 재사용과 상태 잔존, 의존성과 계층 관리, 실행 시간·동시성 제한, 비용 남용, 함수 관측성 | 확장 |
+| 05 | [Microservices & Service Mesh](microservices-service-mesh.md) | 마이크로서비스 구조의 보안 문제(넓어진 내부 통신 표면, 분산된 인가), 서비스 신원과 mTLS, 서비스 간 인가 정책, API 게이트웨이(외부 진입)와 서비스 메시(내부 흐름)의 역할 분담, 프록시 배치 방식, 메시 제어 평면(인증서 발급·갱신, 정책 배포, 제어 평면 권한, 설정 변경 감시), 내부 흐름 관찰 | 확장 |
 
 - 이미지의 빌드는 01의 파이프라인에서, 빌드된 이미지의 검사·서명·레지스트리·배포 시점 확인은 02에서 다룬다. 런타임 감시는 02가 컨테이너 단위, 03이 클러스터·워크로드 단위를 맡는다.
 - **핵심 과정(01~03)**: 만들고 배포하는 경로(01)를 먼저 보고, 실행 단위인 컨테이너(02)와 그것을 움직이는 오케스트레이터(03)로 넘어간다.
@@ -106,8 +106,8 @@ flowchart LR
 | 함수 권한 | [Cloud IAM Attacks](../iam/cloud-iam-attacks.md)는 함수를 이용한 권한 상승(Privilege Escalation) 경로, 04는 함수 자체의 권한 설계와 입력·실행 환경 위험 |
 | 서비스 간 인증 | [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)는 mTLS·SPIFFE(Secure Production Identity Framework for Everyone)의 원리, 05는 서비스 메시에서의 적용과 운영 |
 | API 진입점 | [API Security](../../security-fundamentals/web-app-security/api-security.md)는 API 취약점과 대응, 05는 게이트웨이와 메시의 역할 분담, [Cloud Network Security](../network-security/README.md) (작성 예정)는 관리형 게이트웨이·부하 분산기(Load Balancer)·웹 애플리케이션 방화벽(Firewall) 배치 |
-| 설정 기준과 지속 점검 | 01·02·03은 각 계층의 안전한 설정, [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)는 기준선(Baseline)과 지속적 설정 점검 |
-| 탐지와 대응 | 02·03은 런타임 감시와 감사 로그의 원천, [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)는 탐지 규칙(Detection Rule)·사고 대응(Incident Response)·포렌식 |
+| 설정 기준과 지속 점검 | 01·02·03은 각 계층의 안전한 설정, [Cloud Posture & Compliance](../posture-compliance/README.md)는 기준선(Baseline)과 지속적 설정 점검 |
+| 탐지와 대응 | 02·03은 런타임 감시와 감사 로그의 원천, [Cloud Security Operations](../cloud-security-operations/README.md)는 탐지 규칙(Detection Rule)·사고 대응(Incident Response)·포렌식 |
 | 5G 위협 | [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md)는 5G 망 기능 환경의 위협 문서(컨테이너 탈출, 이미지 변조, 오케스트레이터 침해 등), 이 하위 영역은 일반 클라우드 네이티브 환경의 통제 |
 
 ### 문서 간 의존 관계
@@ -167,8 +167,8 @@ flowchart LR
 - **클라우드 계정의 신원·정책·권한 상승 경로** → [Identity & Access Management](../iam/README.md)
 - **가상 사설 네트워크·보안 그룹·관리형 게이트웨이와 방화벽** → [Cloud Network Security](../network-security/README.md) (작성 예정)
 - **비밀 관리 서비스·키 관리(Key Management) 서비스·인증서 관리** → [Data Protection](../data-protection/README.md) (작성 예정)
-- **기준선과 지속적 설정 점검** → [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)
-- **로그 수집·탐지 규칙·사고 대응·포렌식** → [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)
+- **기준선과 지속적 설정 점검** → [Cloud Posture & Compliance](../posture-compliance/README.md)
+- **로그 수집·탐지 규칙·사고 대응·포렌식** → [Cloud Security Operations](../cloud-security-operations/README.md)
 - **AI 모델 서빙·학습 플랫폼 고유의 위험** → [AI Security](../../ai-security/README.md)
 
 ## 5. 다른 영역과의 연결

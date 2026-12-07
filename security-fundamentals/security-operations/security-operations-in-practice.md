@@ -23,7 +23,7 @@
 - 운영 자동화의 범위와 안전장치 ([3.6 운영 자동화](#36-운영-자동화))
 - 성숙도와 점검 방법 ([3.7 운영 성숙도와 점검](#37-운영-성숙도와-점검))
 
-클라우드 고유의 로그 원천·탐지·대응의 상세는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정), 5G·AI 고유 위협의 상세는 각 영역 문서에서 다룬다.
+클라우드 고유의 로그 원천·탐지·대응의 상세는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md), 5G·AI 고유 위협의 상세는 각 영역 문서에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 

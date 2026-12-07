@@ -78,9 +78,9 @@ ISC2 CCSP 시험 Domain 2의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Incident Response](../../security-fundamentals/security-operations/incident-response.md), [Digital Signature (디지털 서명)](../../security-fundamentals/cryptography/digital-signature.md)
 
-- 2.8.1 Definition of event sources and requirement of event attributes (e.g., identity, Internet Protocol (IP) address, geolocation)
-- 2.8.2 Logging, storage and analysis of data events
-- 2.8.3 Chain of custody and non-repudiation
+- 2.8.1 Definition of event sources and requirement of event attributes (e.g., identity, Internet Protocol (IP) address, geolocation) → [Cloud Logging & Monitoring 3.2 이벤트 출처 정의와 이벤트 속성](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md#32-이벤트-출처-정의와-이벤트-속성)
+- 2.8.2 Logging, storage and analysis of data events → [Cloud Logging & Monitoring 3.3 데이터 이벤트의 추적성과 책임추적성](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md#33-데이터-이벤트의-추적성과-책임추적성)
+- 2.8.3 Chain of custody and non-repudiation → [Cloud Forensics 3.4 증거 관리와 관리 연속성](../../cloud-security/cloud-security-operations/cloud-forensics.md#34-증거-관리와-관리-연속성), [3.5 부인방지와 기록의 한계](../../cloud-security/cloud-security-operations/cloud-forensics.md#35-부인방지와-기록의-한계)
 
 ### 2.9 Comprehend data protection of Artificial Intelligence (AI) and Machine Learning (ML) data
 

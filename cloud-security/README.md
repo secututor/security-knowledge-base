@@ -18,13 +18,13 @@
 | 코드 | 하위 영역 | 질문 | 다루는 내용 |
 |:---:|-----------|------|-------------|
 | 00 | **[Cloud Security Fundamentals](fundamentals/README.md)** | 클라우드는 무엇이고, 책임은 어떻게 나뉘는가? | 정의·필수 특성·역할, 서비스 범주·배포 모델, 공동 책임 모델(Shared Responsibility Model), 인프라·가상화·관리 평면(Management Plane), 클라우드 위협, 설계 고려사항 |
-| 01 | **[Cloud Native Security](cloud-native/README.md)** (작성 예정) | 클라우드에 맞게 만든 애플리케이션을 어떻게 지키는가? | 클라우드 개발 기초와 흔한 실수, 컨테이너·Kubernetes, 서버리스, 마이크로서비스·서비스 메시, 샌드박스 |
+| 01 | **[Cloud Native Security](cloud-native/README.md)** | 클라우드에 맞게 만든 애플리케이션을 어떻게 지키는가? | 클라우드 개발 기초와 흔한 실수, 컨테이너·Kubernetes, 서버리스, 마이크로서비스·서비스 메시, 샌드박스 |
 | 02 | **[Identity & Access Management](iam/README.md)** | 누가 클라우드 자원을 무엇으로 움직이는가? | 클라우드 신원 유형, 계정·조직 구조, 정책 모델, 연합과 워크로드 신원, 특권·관리 접근, 권한 상승(Privilege Escalation) 경로 |
 | 03 | **[Data Protection](data-protection/README.md)** (작성 예정) | 클라우드에 둔 데이터를 어떻게 지키는가? | 저장소 유형과 위협, 암호화와 키 관리(Key Management) 방식, 비밀·인증서 관리, 클라우드 데이터 거버넌스, 백업·보관·삭제 |
 | 04 | **[Cloud Network Security](network-security/README.md)** (작성 예정) | 가상 네트워크를 어떻게 나누고 검사하는가? | 가상 사설 네트워크 구조, 사설 연결, 보안 그룹과 네트워크 ACL(Access Control List), 트래픽 검사, 관리형 보안 구성요소 |
-| 05 | **[Cloud Posture & Compliance](posture-compliance/README.md)** (작성 예정) | 설정이 기준대로이고, 사업자를 믿을 근거가 있는가? | 안전한 설정과 기준선(Baseline), 지속적 설정 점검, 사업자 보증·인증, 클라우드 감사, 법·개인정보, 계약·공급자 관리 |
+| 05 | **[Cloud Posture & Compliance](posture-compliance/README.md)** | 설정이 기준대로이고, 사업자를 믿을 근거가 있는가? | 안전한 설정과 기준선(Baseline), 지속적 설정 점검, 사업자 보증·인증, 클라우드 감사, 법·개인정보, 계약·공급자 관리 |
 | 06 | **[Cloud Security Assessment](assessment/README.md)** (작성 예정) | 실제로 점검하고 평가하려면 어떻게 하는가? | 클라우드 위험 평가(Risk Assessment), 점검 체크리스트, 침투 시험, 보고서 양식 |
-| 07 | **[Cloud Security Operations](cloud-security-operations/README.md)** (작성 예정) | 클라우드에서 무엇을 보고, 어떻게 대응하는가? | 로그 원천과 감시, 탐지, 사고 대응(Incident Response), 포렌식, 서비스 관리 프로세스 |
+| 07 | **[Cloud Security Operations](cloud-security-operations/README.md)** | 클라우드에서 무엇을 보고, 어떻게 대응하는가? | 로그 원천과 감시, 탐지, 사고 대응(Incident Response), 포렌식, 서비스 관리 프로세스 |
 | — | **[Cloud Security References](references/README.md)** | 어떤 기준을 인용하는가? | CSA CCM(Cloud Controls Matrix) · CIS Benchmarks · NIST · MITRE ATT&CK · ISO/IEC · 국내 인증 정의집 |
 
 ```mermaid

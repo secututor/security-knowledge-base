@@ -39,9 +39,9 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Risk Assessment (위험 평가)](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Treatment (위험 처리)](../../security-fundamentals/threat-modeling/risk-treatment.md), [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
 
-- 3.3.1 Risk assessment (e.g., identification, analysis)
+- 3.3.1 Risk assessment (e.g., identification, analysis) → [Cloud Risk Assessment 3.2 위험 식별](../../cloud-security/assessment/cloud-risk-assessment.md#32-위험-식별), [3.3 위험 분석](../../cloud-security/assessment/cloud-risk-assessment.md#33-위험-분석)
 - 3.3.2 Cloud vulnerabilities, threats and attacks → [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
-- 3.3.3 Risk treatment strategies
+- 3.3.3 Risk treatment strategies → [Cloud Risk Assessment 3.4 위험 처리 전략](../../cloud-security/assessment/cloud-risk-assessment.md#34-위험-처리-전략), [3.5 잔여 위험과 수용](../../cloud-security/assessment/cloud-risk-assessment.md#35-잔여-위험과-수용)
 
 ### 3.4 Plan and implementation of security controls
 
@@ -50,7 +50,7 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 - 3.4.1 Physical and environmental protection (e.g., on-premises) → [Perimeter & Internal Controls](../../security-fundamentals/physical-security/perimeter-internal-controls.md), [Power & Environmental Controls](../../security-fundamentals/physical-security/power-environmental-controls.md)
 - 3.4.2 System, storage and communication protection
 - 3.4.3 Identification, authentication and authorization in cloud environments → [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md)
-- 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture)
+- 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture) → [Cloud Logging & Monitoring 3.6 감사 수단: 상관분석과 패킷 수집](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md#36-감사-수단-상관분석과-패킷-수집)
 
 ### 3.5 Plan Business Continuity (BC) and Disaster Recovery (DR)
 

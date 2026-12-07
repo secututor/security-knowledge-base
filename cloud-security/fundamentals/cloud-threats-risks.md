@@ -73,7 +73,7 @@
 | 지나치게 넓은 신원 정책(모든 작업·모든 자원 허용) | 한 신원 침해가 환경 전체로 확산 |
 | 감사 로그 미설정 | 사고 여부와 범위를 확인할 수 없음 |
 
-- 설정 오류는 공격이 아니라 **공격의 입구**다. 그래서 대응의 중심은 배포 전 검사와 지속적인 설정 점검이다 → [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)
+- 설정 오류는 공격이 아니라 **공격의 입구**다. 그래서 대응의 중심은 배포 전 검사와 지속적인 설정 점검이다 → [Cloud Posture & Compliance](../posture-compliance/README.md)
 
 ### 3.2 자격 증명 탈취와 관리 평면 악용
 
@@ -179,7 +179,7 @@ sequenceDiagram
 | 대량 데이터 읽기·외부 계정으로의 복사 | 데이터 접근 로그, 흐름 기록 |
 
 - 각 신호는 단독으로 공격을 확정하지 않는다. 정상 변경 작업과 비교해 위험도를 판단하는 신호다.
-- 탐지 규칙(Detection Rule)의 설계와 운영은 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)에서 다룬다. 로그가 공격자 손이 닿지 않는 곳에 있어야 탐지가 성립한다 → [Management Plane Security 3.5 보호 원칙](management-plane-security.md#35-보호-원칙)
+- 탐지 규칙(Detection Rule)의 설계와 운영은 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)과 [Cloud Security Operations](../cloud-security-operations/README.md)에서 다룬다. 로그가 공격자 손이 닿지 않는 곳에 있어야 탐지가 성립한다 → [Management Plane Security 3.5 보호 원칙](management-plane-security.md#35-보호-원칙)
 
 ### 5.3 시험
 
@@ -191,7 +191,7 @@ sequenceDiagram
 | 탐지 시험 | 3.2의 단계(로그 중지, 키 생성, 신뢰 추가)를 시험 환경에서 재현해 경보가 울리는지 확인 |
 | 복구 시험 | 계정 침해를 가정해 별도 계정 백업으로 복구 |
 
-- 점검 절차와 보고 양식은 [Cloud Security Assessment](../assessment/README.md) (작성 예정), 위협 모델링으로 시나리오를 고르는 방법은 [Threat Modeling in Practice 3.2 Cloud](../../security-fundamentals/threat-modeling/threat-modeling-in-practice.md#32-cloud)에 있다.
+- 점검 절차와 보고 양식은 [Cloud Security Assessment](../assessment/README.md), 위협 모델링으로 시나리오를 고르는 방법은 [Threat Modeling in Practice 3.2 Cloud](../../security-fundamentals/threat-modeling/threat-modeling-in-practice.md#32-cloud)에 있다.
 
 ## 6. 심화 (Advanced)
 

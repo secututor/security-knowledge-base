@@ -192,7 +192,7 @@ flowchart LR
 | 영역 | 보안 운영 적용 |
 |------|---------------|
 | Web·API | 인증 실패·비정상 요청 패턴 감시, WAF(Web Application Firewall)·애플리케이션 로그 연계, 계정 탈취(Account Takeover) 대응 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면 로그와 계정·역할 활동 감시, 공동 책임에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 관리 평면 로그와 계정·역할 활동 감시, 공동 책임에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 시그널링 이상 감시, 사업자 간 연결(로밍) 감시, 가상화된 망 기능과 관리 인터페이스 감시 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트·도구 호출 기록, 오남용 탐지, AI를 쓰는 분석 도구 결과의 사람 검증 → [AI Security](../../ai-security/README.md) |
 | 신원 | 로그인 이상·토큰 재사용 탐지, 세션 무효화를 대응 수단으로 → [Identity Attacks](../pki-identity/identity-attacks.md), [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |

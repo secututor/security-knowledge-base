@@ -157,7 +157,7 @@ IaC는 서버·네트워크·권한 같은 인프라를 코드(Terraform, Kubern
 | 드리프트 탐지 | 코드와 실제 인프라의 차이(누군가 콘솔에서 직접 바꾼 설정)를 찾는다 |
 | 컨테이너 이미지 | 기본 이미지의 취약 구성요소, 이미지 안의 비밀, 불필요한 패키지 |
 
-- IaC 검사는 PR 단계에 두어 개발자가 바로 고치게 하고, 같은 정책을 운영 중인 클라우드 설정 점검(CSPM(Cloud Security Posture Management))에도 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md) (작성 예정).
+- IaC 검사는 PR 단계에 두어 개발자가 바로 고치게 하고, 같은 정책을 운영 중인 클라우드 설정 점검(CSPM(Cloud Security Posture Management))에도 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md).
 - 클라우드 설정의 세부 기준은 Cloud 영역에서 다룬다. 여기서는 파이프라인 안의 검사 배치만 다룬다.
 
 ### 3.7 외부 작업과 도구

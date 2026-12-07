@@ -65,7 +65,7 @@ ISC2 CCSP 시험 Domain 4의 목표를 빠짐없이 나열하고, 목표마다 �
 - 4.6.1 Supplemental security components (e.g., Web Application Firewall (WAF), Database Activity Monitoring (DAM), Extensible Markup Language (XML) firewalls, Application Programming Interface (API) gateway, load balancer)
 - 4.6.2 Cryptography
 - 4.6.3 Sandboxing → [Container Security 3.5 샌드박스](../../cloud-security/cloud-native/container-security.md#35-샌드박스)
-- 4.6.4 Application virtualization and orchestration (e.g., microservices, containers, docker, Kubernetes) → [Container Security](../../cloud-security/cloud-native/container-security.md), [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md)
+- 4.6.4 Application virtualization and orchestration (e.g., microservices, containers, docker, Kubernetes) → [Container Security](../../cloud-security/cloud-native/container-security.md), [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md), [Microservices & Service Mesh](../../cloud-security/cloud-native/microservices-service-mesh.md)
 
 ### 4.7 Design appropriate Identity and Access Management (IAM) solutions
 

@@ -66,9 +66,9 @@ flowchart TB
 | [Cloud Network Security](../network-security/README.md) (작성 예정) | 03의 네트워크 구성요소를 가상 사설 네트워크 구조와 통제로 구체화 |
 | [Data Protection](../data-protection/README.md) (작성 예정) | 03의 저장 구성요소와 04의 하드웨어 기반 보호를 저장소·키 관리(Key Management)로 구체화 |
 | [Cloud Native Security](../cloud-native/README.md) | 04의 격리를 컨테이너·서버리스 수준으로 이어 감 |
-| [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정) | 02의 책임 분담을 보증 자료·감사·계약으로 확인 |
-| [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정) | 05의 관리 평면 활동을 감사 로그로 감시, 06의 위협을 탐지·대응 |
-| [Cloud Security Assessment](../assessment/README.md) (작성 예정) | 06의 위협과 02의 책임 분담을 위험 평가(Risk Assessment)의 입력으로 사용 |
+| [Cloud Posture & Compliance](../posture-compliance/README.md) | 02의 책임 분담을 보증 자료·감사·계약으로 확인 |
+| [Cloud Security Operations](../cloud-security-operations/README.md) | 05의 관리 평면 활동을 감사 로그로 감시, 06의 위협을 탐지·대응 |
+| [Cloud Security Assessment](../assessment/README.md) | 06의 위협과 02의 책임 분담을 위험 평가(Risk Assessment)의 입력으로 사용 |
 
 ---
 
@@ -91,7 +91,7 @@ flowchart TB
 
 | 주제 | 나누는 기준 |
 |------|------------|
-| 책임 분담과 보증 | 02는 책임이 어떻게 나뉘는지와 확인할 대상, [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)는 보증 보고서·인증의 종류와 읽는 법, [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md)는 공급자 관리 일반 |
+| 책임 분담과 보증 | 02는 책임이 어떻게 나뉘는지와 확인할 대상, [Cloud Posture & Compliance](../posture-compliance/README.md)는 보증 보고서·인증의 종류와 읽는 법, [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md)는 공급자 관리 일반 |
 | 물리 시설 | [Site & Facility Design](../../security-fundamentals/physical-security/site-facility-design.md)은 시설 설계 일반, 03은 고객이 직접 볼 수 없는 사업자 시설을 어떻게 확인하는가 |
 | 가상화와 컨테이너 | 04는 가상 머신과 하이퍼바이저 계층의 격리, [Cloud Native Security](../cloud-native/README.md)는 컨테이너 이미지·런타임·Kubernetes, [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md)는 가상 네트워크와 망 기능 가상화 |
 | 관리 평면과 IAM | 05는 관리 평면이 무엇이고 왜 위험한가, [Identity & Access Management](../iam/README.md)는 그 접근을 통제하는 신원·정책·특권 접근 |
@@ -156,9 +156,9 @@ flowchart LR
 - **가상 사설 네트워크·보안 그룹·사설 연결의 설계** → [Cloud Network Security](../network-security/README.md) (작성 예정)
 - **저장소 보호, 클라우드 키 관리 서비스, 비밀·인증서 관리** → [Data Protection](../data-protection/README.md) (작성 예정)
 - **컨테이너·Kubernetes·서버리스 워크로드 보안** → [Cloud Native Security](../cloud-native/README.md)
-- **보증 보고서·인증, 감사, 법·개인정보, 계약** → [Cloud Posture & Compliance](../posture-compliance/README.md) (작성 예정)
-- **로그·탐지·사고 대응(Incident Response)·포렌식** → [Cloud Security Operations](../cloud-security-operations/README.md) (작성 예정)
-- **위험 평가 절차와 점검 체크리스트** → [Cloud Security Assessment](../assessment/README.md) (작성 예정)
+- **보증 보고서·인증, 감사, 법·개인정보, 계약** → [Cloud Posture & Compliance](../posture-compliance/README.md)
+- **로그·탐지·사고 대응(Incident Response)·포렌식** → [Cloud Security Operations](../cloud-security-operations/README.md)
+- **위험 평가 절차와 점검 체크리스트** → [Cloud Security Assessment](../assessment/README.md)
 - **시설 설계·출입 통제·전원·화재 일반** → [Physical Security](../../security-fundamentals/physical-security/README.md)
 - **업무 영향 분석(BIA(Business Impact Analysis))·복구 전략(Recovery Strategy)·연속성 계획 일반** → [Business Continuity](../../security-fundamentals/business-continuity/README.md)
 - **망 기능 가상화와 5G 코어의 클라우드 네이티브 위협** → [5G Security](../../5g-security/README.md)

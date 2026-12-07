@@ -35,8 +35,8 @@ Cloud Security의 문서들이 인용하는 통제 기준·설정 기준·지침
 | 자료 | 역할 | 지위 | 주요 인용 문서 | 공식 링크 |
 |------|------|------|----------------|-----------|
 | CSA CCM | 클라우드용 통제 프레임워크(Control Framework). 보안 통제(Security Control)를 도메인으로 묶고, 통제마다 사업자·고객 사이의 역할과 책임 분담 안내(SSRM(Shared Security Responsibility Model)), 다른 표준·규제와의 매핑, 구현 지침을 둔다. 구현 지침은 주로 사업자가 할 일을 다루고, 일부 통제에서는 고객에게도 지침을 준다 | 기준판 4.1 | Shared Responsibility Model · Management Plane Security | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
-| CAIQ(Consensus Assessments Initiative Questionnaire) | CCM 통제를 평가하는 질문서. 예·아니오로 답하는 질문에 설명과 추가 정보를 덧붙이는 구조이며, 사업자가 통제 이행 상태를 스스로 평가·기술해 고객·평가자에게 제공하는 데 쓴다. CCM과 함께 배포되는 참조용 질문서와 STAR 등록부 제출용 질문서는 구분된다 | CCM과 함께 발행 | (Posture & Compliance에서 다룰 예정) | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
-| CSA STAR(Security, Trust, Assurance and Risk) | 클라우드 서비스의 보안·개인정보 보호 수준을 공개하고 보증하는 프로그램과 등록부. Level 1은 CAIQ 기반 자가 평가다. Level 2는 제3자 검증으로, *ISO/IEC 27001* 인증 범위에 CCM을 포함하는 인증(Certification) 경로와 SOC 2 같은 제3자 보증 보고서에 CCM을 결합하는 보증(Attestation) 경로가 있다 | 지속 운영 | (Posture & Compliance에서 다룰 예정) | [CSA](https://cloudsecurityalliance.org/star) |
+| CAIQ(Consensus Assessments Initiative Questionnaire) | CCM 통제를 평가하는 질문서. 예·아니오로 답하는 질문에 설명과 추가 정보를 덧붙이는 구조이며, 사업자가 통제 이행 상태를 스스로 평가·기술해 고객·평가자에게 제공하는 데 쓴다. CCM과 함께 배포되는 참조용 질문서와 STAR 등록부 제출용 질문서는 구분된다 | CCM과 함께 발행 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
+| CSA STAR(Security, Trust, Assurance and Risk) | 클라우드 서비스의 보안·개인정보 보호 수준을 공개하고 보증하는 프로그램과 등록부. Level 1은 CAIQ 기반 자가 평가다. Level 2는 제3자 검증으로, *ISO/IEC 27001* 인증 범위에 CCM을 포함하는 인증(Certification) 경로와 SOC 2 같은 제3자 보증 보고서에 CCM을 결합하는 보증(Attestation) 경로가 있다 | 지속 운영 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CSA](https://cloudsecurityalliance.org/star) |
 | CSA *Security Guidance for Critical Areas of Focus in Cloud Computing* | 클라우드 보안의 영역별 지침. 관리 평면, 인프라, 가상화, 데이터 보호 같은 주제를 클라우드 관점에서 해설 | 판 고정 안 함 | Fundamentals 01·03~07 | [CSA](https://cloudsecurityalliance.org/research/guidance) |
 | CSA Top Threats | 클라우드 보안 위협을 조사해 정리한 보고서 | 판마다 항목과 순서가 다름. 판 고정 안 함 | Cloud Threats & Risks | [CSA](https://cloudsecurityalliance.org/research/working-groups/top-threats) |
 | CSA Enterprise Architecture | 클라우드 환경의 비즈니스 운영·기술·운영 지원·보안을 잇는 엔터프라이즈 아키텍처 프레임워크이자 방법론. 비즈니스 운영 지원(BOSS(Business Operation Support Services)), IT 운영·지원(ITOS(Information Technology Operation and Support)), 기술 솔루션 서비스(TSS(Technology Solution Services)), 보안·위험 관리(SRM(Security and Risk Management)) 도메인으로 구성된다. 보안 설계만을 위한 기술 아키텍처가 아니다 | Reference Guide로 공개 | Secure Cloud Design | [CSA](https://cloudsecurityalliance.org/artifacts) (Enterprise Architecture Reference Guide로 검색) |
@@ -57,7 +57,7 @@ flowchart LR
 
 | 자료 | 역할 | 지위 | 주요 인용 문서 | 공식 링크 |
 |------|------|------|----------------|-----------|
-| CIS Benchmarks | 특정 제품·서비스(클라우드 서비스, Kubernetes, 운영체제 등)의 안전한 설정 권고. 보안 전문가 커뮤니티의 합의 과정으로 만든다. 권고를 프로필로 나누며, Level 1은 운영 영향과 균형을 맞춘 기본 강화 권고(제품의 기본 설정을 뜻하지 않음), Level 2는 더 높은 보안 수준을 위한 강화 권고다. 일부 Benchmark는 STIG(Security Technical Implementation Guide) 프로필을 따로 둔다. 모든 Benchmark가 모든 프로필을 제공하지는 않는다 | 대상별 발행, 판 고정 안 함 | (Posture & Compliance에서 다룰 예정) | [CIS](https://www.cisecurity.org/cis-benchmarks) |
+| CIS Benchmarks | 특정 제품·서비스(클라우드 서비스, Kubernetes, 운영체제 등)의 안전한 설정 권고. 보안 전문가 커뮤니티의 합의 과정으로 만든다. 권고를 프로필로 나누며, Level 1은 운영 영향과 균형을 맞춘 기본 강화 권고(제품의 기본 설정을 뜻하지 않음), Level 2는 더 높은 보안 수준을 위한 강화 권고다. 일부 Benchmark는 STIG(Security Technical Implementation Guide) 프로필을 따로 둔다. 모든 Benchmark가 모든 프로필을 제공하지는 않는다 | 대상별 발행, 판 고정 안 함 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CIS](https://www.cisecurity.org/cis-benchmarks) |
 | MITRE ATT&CK (Enterprise) | 실제 관찰된 공격자 행동의 전술·기법 지식베이스. 클라우드 관련 기법은 Office Suite, Identity Provider, SaaS(Software as a Service), IaaS(Infrastructure as a Service) 플랫폼에 있고, Cloud Matrix는 이 네 플랫폼의 전술·기법을 모아 보여 주는 보기이며, 클라우드 공격 기법 전체를 빠짐없이 분류한 별도 체계가 아니다. 컨테이너 관련 기법은 Cloud Matrix 밖의 Enterprise 플랫폼인 Containers에 있다 | 지속 갱신 | Management Plane Security · Cloud Threats & Risks | [MITRE](https://attack.mitre.org/matrices/enterprise/cloud/) |
 
 - CIS Benchmarks는 대상별 설정 권고이고, 같은 기관의 CIS Controls는 조직이 갖출 보호 조치를 우선순위로 묶은 별개의 자료다. Benchmarks는 Controls와 매핑되어 통제 이행을 기술 설정 수준에서 뒷받침하지만, 둘을 같은 것으로 인용하지 않는다.
@@ -82,7 +82,7 @@ flowchart LR
 | 자료 | 역할 | 지위 | 주요 인용 문서 | 공식 링크 |
 |------|------|------|----------------|-----------|
 | *ISO/IEC 27017* | 클라우드 서비스의 정보보안 통제 지침. 고객과 사업자를 모두 대상으로 통제와 구현 지침을 두며, 통제마다 적용 주체와 책임이 다를 수 있다 | 국제표준(유료), 기준판 2026 | Shared Responsibility Model · Management Plane Security | [ISO](https://www.iso.org/standard/27017) |
-| *ISO/IEC 27018* | 퍼블릭 클라우드에서 개인정보(PII(Personally Identifiable Information)) 처리자(PII Processor) 역할을 하는 사업자의 개인정보 보호 지침. 역할과 관계없이 모든 사업자에게 같은 방식으로 적용되는 표준이 아니다 | 국제표준(유료) | (Posture & Compliance에서 다룰 예정) | [ISO](https://www.iso.org/standard/76559.html) |
+| *ISO/IEC 27018* | 퍼블릭 클라우드에서 개인정보(PII(Personally Identifiable Information)) 처리자(PII Processor) 역할을 하는 사업자의 개인정보 보호 지침. 역할과 관계없이 모든 사업자에게 같은 방식으로 적용되는 표준이 아니다 | 국제표준(유료) | [Cloud Posture & Compliance](../posture-compliance/README.md) | [ISO](https://www.iso.org/standard/76559.html) |
 | *ISO/IEC 22123* 시리즈 | Part 1 용어, Part 2 개념, Part 3 참조 아키텍처(역할·하위 역할·활동·기능 구성요소). Part 1이 *ISO/IEC 17788*을, Part 3이 *ISO/IEC 17789*를 대체 | 국제표준(유료) | Cloud Computing Concepts · Cloud Infrastructure Components · Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=22123) |
 | *ISO/IEC 19941-1* | 클라우드 컴퓨팅의 상호 운용성(Interoperability)과 이식성(Portability)의 개요·용어·개념 | 국제표준(유료) | Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=19941) |
 | *ISO/IEC 19086* 시리즈 | 클라우드 서비스 수준 계약(SLA(Service Level Agreement))의 개념, 측정 지표 모델, 핵심 적합성 요구, 보안·개인정보 보호 구성요소. 모든 서비스에 공통 SLA 구조나 특정 지표 집합을 강제하지 않는다 | 국제표준(유료) | Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=19086) |
@@ -102,8 +102,8 @@ flowchart LR
 
 | 자료 | 역할 | 주요 인용 문서 | 공식 링크 |
 |------|------|----------------|-----------|
-| ISMS-P | 국내 정보보호 및 개인정보보호 관리체계 인증. KISA가 제도를 운영하고, 지정된 인증기관·심사기관 체계에 따라 인증 심사가 이루어진다 → [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) | (Posture & Compliance에서 다룰 예정) | [KISA](https://www.isms-p.or.kr/) |
-| CSAP | 국내 클라우드 서비스 보안인증. 과학기술정보통신부가 정책을, KISA가 인증기관 역할을 맡고, 지정 평가기관이 평가를 수행한다. 공공기관 등이 이용할 클라우드 서비스가 보안 기준을 충족하는지 평가·인증한다 | (Posture & Compliance에서 다룰 예정) | [KISA](https://www.isms-p.or.kr/) |
+| ISMS-P | 국내 정보보호 및 개인정보보호 관리체계 인증. KISA가 제도를 운영하고, 지정된 인증기관·심사기관 체계에 따라 인증 심사가 이루어진다 → [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) | [Cloud Posture & Compliance](../posture-compliance/README.md) | [KISA](https://www.isms-p.or.kr/) |
+| CSAP | 국내 클라우드 서비스 보안인증. 과학기술정보통신부가 정책을, KISA가 인증기관 역할을 맡고, 지정 평가기관이 평가를 수행한다. 공공기관 등이 이용할 클라우드 서비스가 보안 기준을 충족하는지 평가·인증한다 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [KISA](https://www.isms-p.or.kr/) |
 
 - 클라우드 이용 조직이 받는 관리체계 인증과 사업자의 서비스가 받는 클라우드 인증은 대상이 다르다. ISMS-P는 조직의 관리체계를, CSAP는 사업자가 제공하는 특정 클라우드 서비스를 평가한다. 사업자가 인증을 받았다고 해서 그 서비스를 이용하는 조직의 인증 요구가 자동으로 충족되지는 않는다. 다만 사업자 인증은 이용 조직의 공급자 평가와 위험 평가에서 근거로 쓸 수 있다.
 

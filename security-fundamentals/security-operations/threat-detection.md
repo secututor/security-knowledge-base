@@ -230,7 +230,7 @@ flowchart TD
 | 영역 | 탐지 적용 |
 |------|----------|
 | Web·API | 자격 증명 대입, 비정상 API 호출 패턴, 계정 탈취(Account Takeover) 후 행위, 업무 논리 악용 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) (작성 예정) |
+| Cloud | 관리 평면의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 시그널링 이상(비정상 등록·인증 요청 폭주), 사업자 간 연결의 이상 메시지, 가상화 인프라 침해 징후 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입 시도, 비정상 도구 호출, 모델 남용. AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |
 | 신원 | 이상 위치 로그인, 토큰 재사용, 다단계 인증 피로 공격 → [Identity Attacks](../pki-identity/identity-attacks.md) |
