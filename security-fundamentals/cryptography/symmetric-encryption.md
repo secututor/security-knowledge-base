@@ -81,7 +81,7 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 
 - 잘 설계된 대칭키 암호는 키 길이 n비트일 때 약 n비트 보안 강도를 목표로 한다(전수 조사가 최선의 공격이 되도록).
 - 키 길이가 같아도 알고리즘이 다르면 강도가 같다고 단정하지 않는다. 공개키 암호와 비교할 때는 특히 그렇다(→ [Cryptography Overview 2.4 안전성의 개념](cryptography-overview.md#24-안전성의-개념)).
-- 양자 컴퓨터의 Grover 알고리즘은 대칭키 전수 조사를 제곱근 수준으로 가속한다고 알려져 있어,
+- 양자 컴퓨터(Quantum Computer)의 Grover 알고리즘은 대칭키 전수 조사를 제곱근 수준으로 가속한다고 알려져 있어,
   장기 보호 데이터에는 더 긴 키(예: 256비트)를 고려하는 논의가 있다. 구체적 권고는 기관 표준을 따른다.
 
 ### 3.2 IV / Nonce 관리
@@ -113,7 +113,7 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 | 영역 | 사용처 |
 |------|--------|
 | 5G | 무선·NAS(Non-Access Stratum) 구간 암호화 알고리즘(NEA, NR(New Radio) Encryption Algorithm) 중 128-NEA2가 AES-CTR 기반이다. 무결성 알고리즘(NIA, NR Integrity Algorithm)은 별도로 적용된다(*3GPP TS 33.501*) |
-| Cloud | 저장 데이터 암호화(봉투 암호화(Envelope Encryption)의 데이터 키) → [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정) |
+| Cloud | 저장 데이터 암호화(봉투 암호화(Envelope Encryption)의 데이터 키) → [Data Protection](../../cloud-security/data-protection/README.md) |
 | Web | TLS 1.3 레코드 보호는 AEAD 암호만 사용한다 → [TLS Overview](tls-overview.md) |
 
 > 해설: 5G는 암호화(NEA)와 무결성(NIA)을 **분리된 알고리즘**으로 운용하는 구조라, AEAD 한 번으로 둘을 묶는 TLS 1.3과 설계가 다르다.

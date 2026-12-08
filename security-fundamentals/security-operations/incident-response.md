@@ -60,7 +60,7 @@ flowchart LR
 | 연락 체계 | 내부 담당자·경영진·법무·홍보 연락처, 외부 기관·사업자·보험사·사고 대응 전문 업체 연락처 |
 | 절차서 | 사고 유형별 Playbook(랜섬웨어, 계정 탈취(Account Takeover), 데이터 유출, 내부자, 공급망(Supply Chain) 등) |
 | 가시성 | 핵심 자산의 로그 수집, 필요한 보존 기간(Retention Period) → [Security Logging](security-logging.md) |
-| 도구와 접근 | 포렌식 도구, 증거 저장소, 대응자용 계정(평소 비활성), 비상 접근 절차 |
+| 도구와 접근 | 포렌식 도구, 증거 저장소, 대응자용 계정(평소 비활성), 비상 접근(Break-glass Access) 절차 |
 | 대체 소통 수단 | 회사 메일·메신저가 침해되었을 때 쓸 별도 연락 수단 |
 | 복구 기반 | 격리된 백업, 복구 절차서의 오프라인 사본 → [Resilience & Recovery 3.2 백업과 격리](../security-architecture/resilience-recovery.md#32-백업과-격리) |
 | 외부 지원 | 사고 대응 전문 업체와의 사전 계약, 클라우드·관리형 서비스 사업자의 사고 지원 절차 |
@@ -79,7 +79,7 @@ flowchart LR
 | 기술 책임자 | 분석·격리·근절 작업의 기술적 지휘 |
 | 기록 담당 | 시간순 사건 기록, 결정과 근거, 조치 내역 |
 | 소통 책임자 | 내부 공지, 외부 소통 문안 조정 |
-| 법무·개인정보 담당 | 법적 의무, 신고·통지 판단, 증거 보존 요구 |
+| 법무·개인정보 담당 | 법적 의무, 신고·통지 판단, 증거 보존(Evidence Preservation) 요구 |
 | 시스템 담당자 | 격리·복구 실행, 정상 동작 설명 |
 
 - 위 역할은 실무에서 흔히 쓰는 구성이며 NIST가 정한 고정 직책 목록이 아니다. 역할과 책임은 조직의 규모, 사고 유형, 운영 구조, 외부 서비스 이용 여부에 따라 달라진다. 한 사람이 여러 역할을 겸하거나 외부 전문기관이 일부를 맡을 수 있다. 핵심은 **한 사람이 전체를 조율하고, 기술 작업과 소통·기록이 분리**되는 것이다.
@@ -137,7 +137,7 @@ flowchart TD
 
 - 악성 프로그램, 공격자가 만든 계정·예약 작업·서비스·원격 접속 도구 같은 지속성 확보 수단을 제거한다.
 - 침투에 쓰인 취약점을 패치하거나 완화하고, 잘못된 설정을 고친다.
-- **자격 증명(Credential)을 교체한다.** 사용자 비밀번호만이 아니라 서비스 계정, API(Application Programming Interface) 키, 인증서·서명 키, 클라우드 접근 키 등 공격자가 접근했을 수 있는 비밀 정보를 범위에 넣는다. 모든 사고에서 목록 전체를 무조건 바꾸는 것이 아니라, 침해 범위와 노출 가능성으로 영향받은 자격 증명을 찾아 비활성화·폐기·교체한다. 인증서는 교체뿐 아니라 폐기(Revocation)와 신뢰 체계 검토가 필요할 수 있다.
+- **자격 증명(Credential)을 교체한다.** 사용자 비밀번호만이 아니라 서비스 계정(Service Account), API(Application Programming Interface) 키, 인증서·서명 키, 클라우드 접근 키 등 공격자가 접근했을 수 있는 비밀 정보를 범위에 넣는다. 모든 사고에서 목록 전체를 무조건 바꾸는 것이 아니라, 침해 범위와 노출 가능성으로 영향받은 자격 증명을 찾아 비활성화·폐기·교체한다. 인증서는 교체뿐 아니라 폐기(Revocation)와 신뢰 체계 검토가 필요할 수 있다.
 - 감염 정도가 깊거나 확인이 어려운 시스템은 정리하기보다 **신뢰할 수 있는 이미지로 다시 구축**한다.
 - 근절이 끝났다고 판단하기 전에, 찾은 지표·기법으로 전체를 다시 검색해 남은 흔적이 없는지 확인한다.
 
@@ -163,7 +163,7 @@ flowchart TD
 | 범위와 권한 | 수집 범위와 법적 근거(개인정보, 임직원 단말, 해외 시스템)를 법무와 확인 |
 
 - 서둘러 전원을 끄면 메모리 속 증거(실행 중인 악성 코드, 암호 키, 네트워크 연결)가 사라진다. 반대로 켜 둔 채 두면 파괴가 진행될 수 있다. **격리와 증거 확보의 순서는 Playbook에 미리 정한다.**
-- 클라우드에서는 디스크 스냅숏, 관리 평면 로그, 사업자가 보관하는 기록처럼 수집 방법과 접근 경로가 다르다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md).
+- 클라우드에서는 디스크 스냅숏, 관리 평면(Management Plane) 로그, 사업자가 보관하는 기록처럼 수집 방법과 접근 경로가 다르다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md).
 - 로그 증거의 무결성과 접근 통제(Access Control)는 [Security Logging 3.7 무결성과 접근 통제](security-logging.md#37-무결성과-접근-통제)에 있다.
 
 #### 아티팩트
@@ -174,7 +174,7 @@ flowchart TD
 |------|--------------|
 | 파일 | 문서·데이터베이스 파일, 생성·수정 시각 같은 메타데이터, 삭제된 파일의 흔적 |
 | 운영체제 | 운영체제 로그, 사용자 계정, 예약 작업·서비스 같은 지속성 흔적, 실행 중 프로세스·네트워크 연결 |
-| 네트워크 트래픽 | 흐름 기록·패킷, 방화벽(Firewall)·프록시·이름 해석 기록 → [Network Monitoring & Operations 3.1 가시성 데이터 원천](../network-security/network-monitoring-operations.md#31-가시성-데이터-원천) |
+| 네트워크 트래픽 | 흐름 기록(Flow Log)·패킷, 방화벽(Firewall)·프록시·이름 해석 기록 → [Network Monitoring & Operations 3.1 가시성 데이터 원천](../network-security/network-monitoring-operations.md#31-가시성-데이터-원천) |
 | 애플리케이션 | 애플리케이션 로그·설정, 데이터베이스 레코드, 브라우저·메일 기록 |
 | 컴퓨터 | 메모리 이미지, 디스크 전체 이미지 |
 | 모바일 기기 | 기기 저장소·앱 데이터·통신과 위치 기록, 클라우드에 동기화된 사본 |
@@ -222,7 +222,7 @@ flowchart TD
 | Web·API | 계정 탈취 대량 발생 시 세션 일괄 폐기·강제 재인증, 취약 기능 임시 중단, 웹 셸 탐색 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
 | Cloud | 노출된 접근 키 즉시 폐기, 관리 평면 로그 보존, 사업자와의 공동 책임에 따른 역할 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 사업자 간 연결을 통한 공격, 가입자 정보 유출, 망 기능 침해 시 규제 보고와 사업자 간 협력 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트 주입으로 인한 데이터 유출, 모델·학습 데이터 오염 의심 시 모델 버전 되돌리기와 영향 분석 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트 주입으로 인한 데이터 유출, 모델·학습 데이터(Training Data) 오염 의심 시 모델 버전 되돌리기와 영향 분석 → [AI Security](../../ai-security/README.md) |
 | 공급망 | 사용 중인 소프트웨어·서비스 사업자의 침해 통보 대응, 영향 범위 확인 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
 | 제품 취약점 | 자사 제품의 취약점이 악용된 경우 제품 보안 조직(PSIRT(Product Security Incident Response Team))과 연계 → [Vulnerability Response](../secure-development/vulnerability-response.md) |
 
@@ -302,7 +302,7 @@ NIST는 관리 연속성을 증거를 취급한 사람, 수집·이전 시각, �
 | 세션·갱신 토큰 | 비밀번호 변경 후에도 유지될 수 있음 → 명시적 폐기 |
 | 인증서·서명 키 | 탈취 시 위장·악성 서명 가능 → 폐기와 재발급 |
 | 디렉터리의 핵심 비밀 | Active Directory의 Kerberos 티켓 서명 계정(krbtgt) 등. 암호 해시가 탈취되면 유효한 티켓을 위조하는 Golden Ticket 공격으로 재침투 가능. Microsoft 공식 절차는 krbtgt 암호를 **두 번** 재설정하고, 두 재설정 사이에 티켓 수명만큼(기본 설정 기준 최소 10시간) 기다리는 것이다. 도메인 전체 인증에 영향을 주므로 도메인 컨트롤러 복제 상태와 복구 계획을 검토한 뒤 수행 |
-| 클라우드 접근 키·역할 신뢰 관계 | 공격자가 추가한 키·신뢰 관계가 남을 수 있음 |
+| 클라우드 접근 키·역할 신뢰 관계(Trust Relationship) | 공격자가 추가한 키·신뢰 관계가 남을 수 있음 |
 
 - 교체 시점도 중요하다. 공격자가 아직 시스템을 통제하는 상태에서 교체하면 새 비밀 정보도 탈취될 수 있으므로, 신뢰할 수 있는 관리 환경을 확보하고 공격자의 접근·지속성을 차단하는 것과 함께 계획한다. 다만 탈취된 계정의 접근을 즉시 끊어야 하면 비밀번호 변경·계정 비활성화·토큰 폐기를 격리와 병행하거나 먼저 할 수 있다.
 

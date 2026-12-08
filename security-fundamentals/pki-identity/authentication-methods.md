@@ -249,7 +249,7 @@ flowchart LR
 | 조합 규칙 | 대·소문자·숫자·특수문자 조합 강제 금지 | SHALL NOT |
 | 주기적 변경 | 정기 변경 강제 금지 | SHALL NOT |
 | 침해 증거가 있을 때 | 변경 요구 | SHALL |
-| 차단 목록 | 흔하거나 예상 가능하거나 유출된 비밀번호 차단 | SHALL |
+| 차단 목록(Denylist) | 흔하거나 예상 가능하거나 유출된 비밀번호 차단 | SHALL |
 | 힌트·지식 기반 질문(KBA(Knowledge-Based Authentication)) | 사용 금지 | SHALL NOT |
 | 비밀번호 관리자·자동 입력 | 허용 | SHALL |
 | 붙여넣기 | 허용 | SHOULD |

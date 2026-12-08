@@ -50,7 +50,7 @@
 | 축 | 질문 | 예 |
 |----|------|----|
 | 거칠기 | 얼마나 잘게 나누는가 | 큰 영역(사용자망·서버망·관리망) → 서비스별 → 워크로드별 |
-| 집행 위치 | 어디서 흐름을 통제하는가 | 네트워크 장비(방화벽(Firewall)·라우터), 호스트(호스트 방화벽·에이전트), 플랫폼(클라우드 보안 그룹, Kubernetes 네트워크 정책), 애플리케이션 계층(서비스 메시) |
+| 집행 위치 | 어디서 흐름을 통제하는가 | 네트워크 장비(방화벽(Firewall)·라우터), 호스트(호스트 방화벽·에이전트), 플랫폼(클라우드 보안 그룹(Security Group), Kubernetes 네트워크 정책), 애플리케이션 계층(서비스 메시) |
 
 - 잘게 나눌수록 피해 반경(Blast Radius)은 줄지만 규칙 수와 운영 부담이 는다. 자산의 가치에 맞춰 거칠기를 정한다.
 
@@ -67,7 +67,7 @@
 | 사용자망 | 직원 단말 | 서버망으로는 업무 서비스 포트만, 단말끼리의 통신은 최소화 |
 | 서버(애플리케이션)망 | 업무 서비스 | 필요한 서비스 간 흐름만, 데이터 영역으로는 지정 계정·포트만 |
 | 데이터 영역 | DB, 파일 저장소 | 애플리케이션 영역의 지정 서비스에서만 |
-| 관리망 | 관리 콘솔, 점프 서버, 배포 도구, 장비 관리 포트 | 관리 전용 기기·경로에서만 |
+| 관리망 | 관리 콘솔, 점프 서버(Jump Server), 배포 도구, 장비 관리 포트 | 관리 전용 기기·경로에서만 |
 | 백업 영역 | 백업 저장소 | 백업 흐름만, 운영 영역에서 백업을 삭제·변경할 수 없게 |
 | 외부 연동 | 협력사·외부 서비스 연결 | 연결 지점과 허용 흐름을 계약 단위로 한정 |
 | 특수 장비 | OT(Operational Technology)·IoT(Internet of Things)·패치할 수 없는 장비 | 필요한 관리·데이터 흐름만, 외부와 직접 연결 금지 |
@@ -165,10 +165,10 @@ DMZ 설계의 요점:
 | 영역 | 분리의 형태 |
 |------|-------------|
 | 사내 IT | 사용자망·서버망·관리망·DMZ·백업 영역 분리, 단말 간 통신 차단 |
-| Cloud | 계정·구독 단위 분리, VPC(Virtual Private Cloud)·서브넷, 보안 그룹, 비공개 연결, 관리 API 접근 제한 → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정) |
+| Cloud | 계정·구독 단위 분리, VPC(Virtual Private Cloud)·서브넷, 보안 그룹, 비공개 연결, 관리 API 접근 제한 → [Cloud Network Security](../../cloud-security/network-security/README.md) |
 | Kubernetes | 네임스페이스와 네트워크 정책으로 파드 간 흐름 제한, 서비스 메시로 서비스 간 인증 → [Cloud Native Security](../../cloud-security/cloud-native/README.md) |
 | 5G | RAN(Radio Access Network)·전송망·코어·운영관리(OAM(Operations, Administration and Maintenance))망 분리, 사업자 간 연결 지점 한정, 슬라이스별 자원 격리 → [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
-| AI | 학습 데이터·학습 환경·추론 서비스 분리, 에이전트 도구 실행 환경의 외부 출구 제한(내부 자원과 메타데이터 엔드포인트 접근 차단) |
+| AI | 학습 데이터(Training Data)·학습 환경·추론(Inference) 서비스 분리, 에이전트 도구 실행 환경의 외부 출구 제한(내부 자원과 메타데이터 엔드포인트 접근 차단) |
 | OT | 업무망과 제어망 분리, 영역과 연결 통로 모델 → [Security Architecture Fundamentals 5.4 영역과 연결 통로 모델](security-architecture-fundamentals.md#54-영역과-연결-통로-모델) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -177,7 +177,7 @@ DMZ 설계의 요점:
 |------|------|------|
 | 평평한 내부망 | 한 대 침해가 전체로 확산 | 신뢰 수준·민감도 기준 영역 분리 |
 | "any → any" 같은 넓은 허용 규칙 | 분리가 있어도 사실상 평평한 구조 | 흐름 단위 허용, 넓은 규칙의 정기 검토·제거 |
-| 나가는 흐름을 통제하지 않음 | 명령 서버 통신, 데이터 유출, 서버 측 요청 위조(SSRF(Server-Side Request Forgery))로 내부 자원 접근 | Egress 허용 목록, 프록시 경유 |
+| 나가는 흐름을 통제하지 않음 | 명령 서버 통신, 데이터 유출, 서버 측 요청 위조(SSRF(Server-Side Request Forgery))로 내부 자원 접근 | Egress 허용 목록(Allowlist), 프록시 경유 |
 | DMZ에 핵심 데이터 저장소를 두거나 DMZ에서 내부로 넓은 접근을 허용 | 공개 서비스 침해가 곧 데이터 침해 | 핵심 데이터는 내부에, DMZ → 내부 흐름은 지정 서비스로 최소화 |
 | 관리 포트·BMC가 서비스망·인터넷에 노출 | 관리 권한 탈취 | 관리망 분리, 점프 서버, PAW |
 | 백업이 운영망에서 쓰기·삭제 가능 | 랜섬웨어가 백업까지 암호화 | 백업 영역 분리, 운영 계정으로 백업 삭제 불가 |
@@ -203,7 +203,7 @@ DMZ 설계의 요점:
 | 애플리케이션 방화벽 | 애플리케이션 프로토콜의 내용 | 처리 부하, 암호화 트래픽은 복호화 필요 |
 | 애플리케이션 프록시 게이트웨이 | 연결을 중계하며 내용 검사 | 지원하는 프로토콜에 한정 |
 
-- 이 지침은 위 네 가지 외에도 전용 프록시 서버, VPN, 네트워크 접근 통제(NAC(Network Access Control)), 통합 위협 관리(UTM(Unified Threat Management)), 웹 애플리케이션 방화벽, 가상 인프라용 방화벽을 함께 다룬다.
+- 이 지침은 위 네 가지 외에도 전용 프록시 서버, VPN, 네트워크 접근 통제(NAC(Network Access Control)), 통합 위협 관리(UTM(Unified Threat Management)), 웹 애플리케이션 방화벽(WAF(Web Application Firewall)), 가상 인프라용 방화벽을 함께 다룬다.
 
 - 정책은 기본 거부를 바탕으로 하고, 명시적으로 허용하지 않은 들어오는 흐름과 나가는 흐름을 모두 차단한다.
 - 차세대 방화벽(NGFW(Next-Generation Firewall))은 상태 추적에 애플리케이션 식별, 사용자 식별, 침입 방지 등을 결합한 방화벽 제품군을 가리키는 업계 용어다. NIST 용어집과 *NIST SP 800-215*에도 쓰이지만, 기능과 성능을 하나로 규정한 표준 규격은 아니어서 제품마다 지원 범위(애플리케이션 식별, TLS 검사 등)가 다르다.

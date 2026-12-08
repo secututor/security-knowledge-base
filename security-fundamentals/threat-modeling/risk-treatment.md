@@ -187,7 +187,7 @@ flowchart TD
 | 결제 대행·토큰화 | 카드 정보 저장·처리 | 연동 구간의 보안, 토큰의 오용 |
 
 - 사이버 보험은 상품과 약관에 따라 MFA·백업·패치 관리(Patch Management) 같은 보안 통제(Security Control)를 가입 요건이나 계속 유지할 의무로 요구할 수 있다. 이 의무를 지키지 않거나 가입 시 보안 상태를 사실과 다르게 알린 경우, 약관에 따라 보장이 제한되거나 보험금 지급이 거절될 수 있다. 보험이 통제를 대신할 수 없다.
-- 클라우드의 책임 경계는 [Cloud Security](../../cloud-security/README.md)의 공동 책임 모델에서 다룬다.
+- 클라우드의 책임 경계는 [Cloud Security](../../cloud-security/README.md)의 공동 책임 모델(Shared Responsibility Model)에서 다룬다.
 
 ### 3.9 어디에 쓰이는가
 

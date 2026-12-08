@@ -23,7 +23,7 @@
 | 전원·환경 (Power & Environmental Controls) | 설비가 멈추거나 환경이 바뀌면 어떻게 되는가? | 전원 이상의 종류, 무정전 전원 장치(UPS(Uninterruptible Power Supply))·발전기·이중 급전, 공조(HVAC(Heating, Ventilation, and Air Conditioning))와 온습도, 누수·수해, 자연재해와 인위적 재해 대비 | 04 |
 | 화재 (Fire Protection) | 불을 어떻게 막고, 알고, 끄는가? | 화재 예방, 감지기 종류와 경보, 스프링클러 방식, 가스계 소화 설비, 소화와 장비·사람의 안전 사이의 균형 | 05 |
 | 사람의 안전 (Personnel Safety) | 비상·위협 상황에서 사람을 어떻게 지키는가? | 비상 관리(대피·인원 확인·비상 연락·훈련), 협박 상황(Duress) 대응, 출장·여행 중 보안, 근무자 안전과 관련 교육의 연결 | 06 |
-| 운영 (Operations) | 통제가 실제로 동작하는가? | 출입 기록 검토, 경보 감시·대응, 출입 수단의 발급·회수, 설비 점검과 시험, 승인된 물리 침투 시험, 물리 보안 사고(Security Incident) 대응, 시설 공급자 관리 | 07 |
+| 운영 (Operations) | 통제가 실제로 동작하는가? | 출입 기록 검토, 경보 감시·대응, 출입 수단의 발급·회수, 설비 점검과 시험, 승인된 물리 침투 시험(Penetration Testing), 물리 보안 사고(Security Incident) 대응, 시설 공급자 관리 | 07 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -168,7 +168,7 @@ flowchart LR
 - **채용·퇴직 절차, 외부 인력 계약, 보안 인식 교육(Security Awareness Training) 프로그램** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md), [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md)
 - **인증 수단의 원리와 권한 모델** → [Authentication Methods](../pki-identity/authentication-methods.md), [Access Control](../access-control/README.md)
 - **하드웨어 변조·위조 부품 같은 공급망(Supply Chain) 위험** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
-- **클라우드 사업자별 데이터센터 운영과 보증 보고서의 상세** → [Cloud Security](../../cloud-security/README.md)
+- **클라우드 사업자별 데이터센터 운영과 보증 보고서(Assurance Report)의 상세** → [Cloud Security](../../cloud-security/README.md)
 - **5G 기지국·RAN 장비의 위협과 3GPP 보안 기능** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결
@@ -177,5 +177,5 @@ flowchart LR
 |------|------------------------|
 | Cloud | 퍼블릭 클라우드에서는 일반적으로 사업자가 데이터센터 시설과 물리 기반 인프라의 보안을 맡는다. 고객은 서비스 모델과 계약에 따라 감사 보고서·인증 같은 보증 자료로 사업자 통제를 확인하되, 보고서의 평가 범위·기간·제외 항목·고객 측 보완 통제를 함께 읽는다. 계정·접근 권한·단말·사무실·고객 소유 연결 장비는 고객 책임이며, 코로케이션·엣지처럼 시설을 나눠 쓰는 형태에서는 물리 보안 책임 분담을 계약과 서비스 구조로 따로 확인한다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 기지국·엣지 장비는 옥외 함체, 실내 통신실, 무인 국사, 통신사 국사, 고객 구내 등 설치 환경이 다양하다. 원격지·무인 시설의 장비는 현장 대응이 늦을 수 있어 위험 수준에 따라 함체 잠금·개방 감지·원격 감시·전원 장애 대비를 둔다. 현장 장비의 물리 접근은 콘솔·디버그 인터페이스, 저장 매체, 초기화 기능, 키 보호와 이어질 수 있으며, 실제 영향은 보안 부팅·키 보호 하드웨어 같은 기술적 보호에 따라 다르다 → [5G Security](../../5g-security/README.md) |
-| AI | 고밀도 연산 장비는 전력과 냉각 요구가 커서 설비 용량과 이중화가 가용성을 좌우한다. 모델 가중치와 학습 데이터를 담은 장비·매체의 반출 통제도 물리 보안의 대상이다 → [AI Security](../../ai-security/README.md) |
+| AI | 고밀도 연산 장비는 전력과 냉각 요구가 커서 설비 용량과 이중화가 가용성을 좌우한다. 모델 가중치(Weight)와 학습 데이터(Training Data)를 담은 장비·매체의 반출 통제도 물리 보안의 대상이다 → [AI Security](../../ai-security/README.md) |
 | 사무실·원격 근무 | 근무 구역의 클린 데스크와 화면 잠금, 출력물과 이동식 매체, 집·공용 장소에서 쓰는 단말의 분실·엿보기 → [Network Security](../network-security/README.md), [Asset & Data Security](../asset-data-security/README.md) |

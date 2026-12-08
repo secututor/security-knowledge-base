@@ -22,7 +22,7 @@ VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레
 | CDN과 엣지는 무엇을 지키는가? | [3.9 CDN](#39-cdn), [3.10 엣지 네트워크](#310-엣지-네트워크) |
 | 저장·메모리 통신이 네트워크로 오면? | [3.11 융합 프로토콜](#311-융합-프로토콜) |
 
-- 영역을 어떻게 나눌지(신뢰 수준별 영역, DMZ, 마이크로 세그멘테이션, East-West 통제, 관리망)는 [Network Segmentation](../security-architecture/network-segmentation.md)이 다룬다. 이 문서는 그 설계를 **구현하는 기술의 동작과 약점**을 다룬다. 클라우드 사업자별 구성 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정)에 있다.
+- 영역을 어떻게 나눌지(신뢰 수준별 영역, DMZ, 마이크로 세그멘테이션, East-West 통제, 관리망)는 [Network Segmentation](../security-architecture/network-segmentation.md)이 다룬다. 이 문서는 그 설계를 **구현하는 기술의 동작과 약점**을 다룬다. 클라우드 사업자별 구성 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -101,7 +101,7 @@ flowchart LR
 |------|------|
 | VXLAN(Virtual eXtensible Local Area Network) | 이더넷 프레임을 UDP(User Datagram Protocol)로 감쌈. 24비트 망 번호로 VLAN보다 훨씬 많은 망을 만듦 (*RFC 7348*, Informational) |
 | GENEVE(Generic Network Virtualization Encapsulation) | 확장 가능한 옵션 필드를 둔 캡슐화 형식 (*RFC 8926*) |
-| EVPN(Ethernet VPN) | 장비가 학습한 링크 주소·IP 도달 정보와 망 정보를 BGP(Border Gateway Protocol)로 다른 장비에 배포하는 제어 평면(Control Plane). 로컬 주소 학습은 데이터 평면에서 할 수 있다 (*RFC 7432*, VXLAN 등 오버레이 적용은 *RFC 8365*) |
+| EVPN(Ethernet VPN) | 장비가 학습한 링크 주소·IP 도달 정보와 망 정보를 BGP(Border Gateway Protocol)로 다른 장비에 배포하는 제어 평면(Control Plane). 로컬 주소 학습은 데이터 평면(Data Plane)에서 할 수 있다 (*RFC 7432*, VXLAN 등 오버레이 적용은 *RFC 8365*) |
 
 - **VXLAN·GENEVE 헤더 자체에는 암호화와 인증이 없다.** 다른 오버레이 형식은 프로토콜마다 보호 기능을 확인한다. 언더레이에 접근한 공격자는 감싼 패킷을 엿보거나 바꾸거나 새로 넣을 수 있고, 터널 끝점의 상대 확인·매핑 통제가 약하면 다른 테넌트 망에 패킷을 넣을 수 있다. 언더레이를 신뢰 영역으로 엄격히 분리하고, 터널 끝점이 허용된 상대에게서 온 패킷만 받게 한다. 신뢰할 수 없는 구간을 지나면 터널 끝점 사이를 IPsec으로 보호한다. MACsec(Media Access Control Security)은 이더넷 링크 한 구간만 보호하므로 여러 라우팅 구간을 지나는 터널 전체를 보호하지는 못한다.
 - 감싼 트래픽은 기존 경계 방화벽·IDS(Intrusion Detection System)가 안쪽 내용을 보지 못할 수 있다. 검사는 터널 끝점이나 호스트에서 하거나, 캡슐화를 이해하는 장비를 둔다([Secure Network Protocols 2.2 다층 프로토콜과 캡슐화의 영향](secure-network-protocols.md#22-다층-프로토콜과-캡슐화의-영향)).
@@ -177,10 +177,10 @@ VPC는 **클라우드 사업자의 물리 네트워크 위에 고객마다 논�
 | 라우팅 표 | 어떤 서브넷이 인터넷·다른 VPC·사내망으로 갈 수 있는지 정함. 경로 하나가 노출 범위를 바꿈 |
 | 접근 규칙 | 자원(인스턴스) 단위의 상태 추적(Stateful Inspection) 규칙과 서브넷 단위의 무상태 규칙을 함께 제공하는 것이 대표적인 구현 형태. 상태 추적 여부·적용 범위·평가 방식은 사업자마다 다르며 VPC의 표준 정의가 아님 |
 | 다른 망과의 연결 | VPC 사이 연결, 사내망과의 VPN·전용 연결, 사업자 서비스로의 비공개 연결 |
-| 흐름 기록 | 허용·거부된 흐름의 메타데이터 기록. 패킷 내용은 담지 않으며, 기록 항목과 상세 수준은 서비스마다 다름 |
+| 흐름 기록(Flow Log) | 허용·거부된 흐름의 메타데이터 기록. 패킷 내용은 담지 않으며, 기록 항목과 상세 수준은 서비스마다 다름 |
 
 - VPC 격리는 사업자가 운영하는 가상화 계층에 기댄다. 물리 네트워크와 가상화 계층은 사업자가, VPC 구성은 고객이 책임지는 것이 일반적이며, 책임 범위는 서비스 유형마다 다르다.
-- 사업자별 규칙 평가 방식과 연결 기능의 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정)에 있다.
+- 사업자별 규칙 평가 방식과 연결 기능의 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md)에 있다.
 
 ### 3.9 CDN
 
@@ -230,13 +230,13 @@ flowchart LR
 | CXL | 프로세서·메모리·가속기 사이의 PCIe 기반 고속 연결 | 서버 안이나 랙 안의 연결이 공유 메모리로 확장됨. 규격은 PCIe IDE(Integrity and Data Encryption) 기반 링크 보호(기밀성·무결성·재전송 방지)를 정의하지만, 어떤 데이터·제어 정보가 암호화·무결성 보호되는지는 CXL 프로토콜과 동작 모드에 따라 다름. 장치·플랫폼의 지원 범위와 실제 활성화 확인 |
 
 - 저장·고속 연산망은 성능 때문에 암호화를 끄는 경우가 많다. 그렇다면 **물리 또는 논리 분리와 접근 통제가 주된 보호**이므로 업무망과 섞지 않는다.
-- AI 학습·추론 클러스터의 고속 연결망이 대표적인 예다 → [AI Security](../../ai-security/README.md).
+- AI 학습·추론(Inference) 클러스터의 고속 연결망이 대표적인 예다 → [AI Security](../../ai-security/README.md).
 
 ### 3.12 어디에 쓰이는가
 
 | 영역 | 이 문서의 개념이 쓰이는 곳 |
 |------|---------------------------|
-| Web·개발 | CDN·WAF 뒤의 원본 보호, 개발·운영 환경의 VPC 분리, 인프라 코드로 만드는 네트워크 정책의 검토 → [Secure Development](../secure-development/README.md) |
+| Web·개발 | CDN·WAF 뒤의 원본 보호, 개발·운영 환경의 VPC 분리, 인프라 코드(IaC(Infrastructure as Code))로 만드는 네트워크 정책의 검토 → [Secure Development](../secure-development/README.md) |
 | Cloud | VPC·서브넷·라우팅·접근 규칙, 클라우드 간·사내망 연결, 흐름 기록, 쿠버네티스 네트워크 정책 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | NFV·클라우드 네이티브 코어, 네트워크 슬라이스의 논리 분리, 사업자 간 Peering, 운영관리망의 대역 외 관리 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 클러스터의 RDMA 고속망 분리, 추론 엔드포인트의 CDN·엣지 보호, 외부 모델 API로 나가는 Egress 통제 → [AI Security](../../ai-security/README.md) |

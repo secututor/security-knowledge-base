@@ -104,7 +104,7 @@ flowchart LR
 
 | 종류 | 의미 | 예 |
 |------|------|----|
-| 기능 요구사항 | 시스템이 **해야 하는** 보안 동작 | 관리자 로그인은 피싱 저항 인증을 요구한다, 고객 데이터는 저장 시 암호화한다 |
+| 기능 요구사항 | 시스템이 **해야 하는** 보안 동작 | 관리자 로그인은 피싱 저항 인증을 요구한다, 고객 데이터는 저장 시 암호화(Encryption at Rest)한다 |
 | 보증 요구사항 | 그 동작을 **얼마나 믿을 수 있어야** 하는가 | 인가 로직은 독립 검토를 거친다, 키는 하드웨어 보호 모듈에서 꺼낼 수 없어야 한다 |
 
 - "보안 강화" 같은 모호한 문장은 요구사항이 아니다. **검증할 수 있는 문장**으로 쓴다.
@@ -118,8 +118,8 @@ flowchart LR
 
 | 원칙 | 아키텍처 수준의 해석 | 흔한 위반 |
 |------|----------------------|-----------|
-| 최소 권한(Least Privilege) | 사람뿐 아니라 서비스 계정, CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, AI 에이전트에도 적용한다. 상시 권한 대신 필요할 때만 주는 JIT(Just-In-Time) 권한과 짧은 수명의 자격 증명을 쓰고, 권한 범위를 자원 단위로 좁힌다 | 서비스 계정 하나에 계정 전체 관리자 권한 |
-| 안전한 기본값(Fail-safe Defaults) | 접근 판단을 "막을 조건"이 아니라 "허용할 근거"로 한다. 정책의 기본값은 거부이고, 명시적인 허용 정책이 있을 때만 통과시킨다. 새 자원은 비공개 상태로 생성한다 | 저장소를 공개 상태로 만드는 기본 템플릿, 차단 목록에 없으면 허용하는 정책 |
+| 최소 권한(Least Privilege) | 사람뿐 아니라 서비스 계정(Service Account), CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, AI 에이전트에도 적용한다. 상시 권한 대신 필요할 때만 주는 JIT(Just-In-Time) 권한과 짧은 수명의 자격 증명을 쓰고, 권한 범위를 자원 단위로 좁힌다 | 서비스 계정 하나에 계정 전체 관리자 권한 |
+| 안전한 기본값(Fail-safe Defaults) | 접근 판단을 "막을 조건"이 아니라 "허용할 근거"로 한다. 정책의 기본값은 거부이고, 명시적인 허용 정책이 있을 때만 통과시킨다. 새 자원은 비공개 상태로 생성한다 | 저장소를 공개 상태로 만드는 기본 템플릿, 차단 목록(Denylist)에 없으면 허용하는 정책 |
 | 완전 중재(Complete Mediation) | 입구의 게이트웨이 한 번으로 끝내지 않고, 각 서비스가 자기 자원에 대한 접근을 다시 판단한다. 판단 결과를 캐시하면 유효 시간을 짧게 두고 권한 회수가 반영되게 한다 | "게이트웨이를 통과했으니" 내부 API는 인가 생략 |
 | 단순성(Economy of Mechanism) | 인증·인가·암호처럼 틀리기 쉬운 기능은 검증된 공통 구성요소로 모으고 직접 구현하지 않는다. 대신 그 공통 구성요소는 많은 서비스가 의존하므로 가용성(Availability)과 보호를 더 높인다 | 서비스마다 다른 자체 인증·토큰 검증 구현 |
 | 권한 분리(Separation of Privilege) | 위험한 작업에는 독립된 조건을 둘 이상 요구한다. MFA, 배포·권한 변경의 2인 승인, 키를 쓰는 권한과 키를 관리하는 권한의 분리 | 한 계정으로 코드 작성·승인·운영 배포까지 완료 |
@@ -160,7 +160,7 @@ flowchart LR
 | 공개 접점(DMZ(Demilitarized Zone)) | 웹 게이트웨이, 리버스 프록시, 공개 API 입구 | 트래픽 필터링, TLS(Transport Layer Security) 종료, 요청 제한 |
 | 애플리케이션 | 업무 로직을 처리하는 서비스 | 서비스 간 인증·인가, 필요한 흐름만 허용 |
 | 데이터 | DB, 파일 저장소, 키 저장소 | 애플리케이션 영역에서 오는 지정된 흐름만 허용, 저장 시 암호화, 접근 기록 |
-| 관리 | 관리 콘솔, 배포 파이프라인, 점프 서버, 모니터링 | 강한 인증, 별도 경로, 세션 기록. 다른 영역보다 엄격 |
+| 관리 | 관리 콘솔, 배포 파이프라인, 점프 서버(Jump Server), 모니터링 | 강한 인증, 별도 경로, 세션 기록(Session Recording). 다른 영역보다 엄격 |
 | 협력사·외부 연동 | 외부 업체 연결, 제3자 SaaS(Software as a Service) 연동 | 연결 지점 한정, 전용 자격 증명, 계약상 책임 구분 |
 
 ```mermaid
@@ -238,7 +238,7 @@ flowchart LR
 | 영역 | 대표적인 보안 영역·경계 | 아키텍처의 핵심 결정 |
 |------|------------------------|----------------------|
 | Web·API | 공개 접점 ↔ 애플리케이션 ↔ 데이터, 사용자 ↔ 사용자(객체 소유) | 게이트웨이와 각 서비스의 인가 분담, 관리 API 분리 |
-| Cloud | 조직 ↔ 계정·구독·프로젝트, VPC(Virtual Private Cloud), 관리 평면 ↔ 데이터 평면 | 계정 단위 격리, 관리 API 자격 증명 보호, 공동 책임 경계 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 조직 ↔ 계정·구독·프로젝트, VPC(Virtual Private Cloud), 관리 평면(Management Plane) ↔ 데이터 평면(Data Plane) | 계정 단위 격리, 관리 API 자격 증명 보호, 공동 책임 경계 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | UE(User Equipment) ↔ RAN(Radio Access Network) ↔ Core, NF(Network Function) ↔ NF, 홈망 ↔ 방문망 | NF 간 상호 인증과 토큰 인가, 사업자 간 연결 지점 보호, 관리망 분리 → [5G Security](../../5g-security/README.md) |
 | AI | 사용자 입력 ↔ 에이전트 ↔ 모델, 모델 ↔ 도구, 검색 문서 ↔ 모델 | 도구 실행 지점마다 인가, 검색 데이터의 권한 필터, 모델 출력을 신뢰하지 않는 구조 → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |
 
@@ -300,7 +300,7 @@ SABSA(Sherwood Applied Business Security Architecture)는 비즈니스 요구에
 |------|------|-----------|
 | Contextual | 비즈니스 | 업무 목표, 업무 위험, 이해관계자 |
 | Conceptual | 아키텍트 | 보안 목표와 정책 방향, 위험 관리 전략 |
-| Logical | 설계자 | 보안 서비스, 정보 흐름, 영역과 신뢰 관계 |
+| Logical | 설계자 | 보안 서비스, 정보 흐름, 영역과 신뢰 관계(Trust Relationship) |
 | Physical | 구축자 | 보안 메커니즘, 플랫폼, 인프라 |
 | Component | 기술 구현 담당(Tradesman) | 제품, 도구, 표준, 설정 |
 | Operational | 서비스 운영·관리자 | 보안 서비스의 운영·관리·측정·유지 |

@@ -26,7 +26,7 @@
 |------|---------|---------|
 | 구체적 | 비밀번호를 안전하게 저장한다 | 비밀번호는 승인된 비밀번호 해시 함수(Hash Function)와 사용자별 Salt로 저장하고, 원문·가역 암호문으로 저장하지 않는다 |
 | 검증 가능 | 무차별 대입(Brute Force)을 막는다 | 같은 계정에 연속 실패가 기준 횟수를 넘으면 지연·추가 확인을 적용하고, 그 동작을 테스트로 확인한다 |
-| 범위가 분명 | 모든 데이터를 암호화한다 | 개인정보 필드는 저장 시 암호화하고, 외부 구간 통신은 TLS(Transport Layer Security)로 보호한다 |
+| 범위가 분명 | 모든 데이터를 암호화한다 | 개인정보 필드는 저장 시 암호화(Encryption at Rest)하고, 외부 구간 통신은 TLS(Transport Layer Security)로 보호한다 |
 | 근거가 있음 | (근거 없음) | 위협 모델의 "계정 탈취(Account Takeover)" 위협, 규제의 접근 기록 의무에서 도출 |
 | 추적 가능 | (번호 없음) | 고유 ID를 붙여 설계·코드·테스트·증거와 연결 |
 
@@ -80,7 +80,7 @@ flowchart LR
 |------|------|--------|
 | 1. 범위 | 시스템 경계, 사용자 유형, 외부 연동, 처리 데이터 확인 | 범위 정의 |
 | 2. 분류 | 데이터와 기능의 민감도 분류 | 데이터·기능 분류표 |
-| 3. 기준선 | 민감도에 맞는 ASVS 수준과 조직 정책 선택 | 기본 요구사항 목록 |
+| 3. 기준선(Baseline) | 민감도에 맞는 ASVS 수준과 조직 정책 선택 | 기본 요구사항 목록 |
 | 4. 고유 위협 | 위협 모델링과 오용 사례로 시스템 고유 요구사항 추가 | 추가 요구사항 |
 | 5. 정리 | 중복 제거, ID 부여, 우선순위, 수용 기준 작성 | 보안 요구사항 목록 |
 | 6. 합의 | 제품 책임자·개발·보안 담당 검토, 제외 항목은 사유와 승인 기록 | 승인된 목록, 제외 기록 |
@@ -178,7 +178,7 @@ ASVS는 요구사항을 세 수준으로 나눈다.
 | Web·API | ASVS 기반 기준선, 객체 단위 인가, 입력 검증(Input Validation), 세션 관리(Session Management) → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 저장소 비공개 기본값, 저장 시 암호화, 관리 API 접근 제한, 데이터 저장 지역 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 3GPP는 네트워크 제품 유형마다 SCAS(Security Assurance Specification)를 두어 그 제품의 보안 요구사항과 평가 기준을 정의한다. 일반적인 보안 보증 요구사항은 *3GPP TS 33.117*이 다룬다 → [5G Security](../../5g-security/README.md) |
-| AI | 프롬프트 주입 대응, 모델 출력의 검증, 도구 실행 권한 제한, 학습 데이터 출처 관리 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트 주입 대응, 모델 출력의 검증, 도구 실행 권한 제한, 학습 데이터(Training Data) 출처 관리 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

@@ -21,7 +21,7 @@
 | 기준 (Policy·Framework) | 조직은 무엇을 지키기로 약속했는가? | 정책·표준·절차·지침, 통제 프레임워크(Control Framework) 선택 | 02, 03 |
 | 의무 (Obligations) | 밖에서 무엇을 요구하는가? | 법·규제·계약·산업 표준, 개인정보 보호 의무 | 05, 06 |
 | 사람 (People·Third Parties) | 사람과 외부 조직을 어떻게 통제하는가? | 인적 보안(Personnel Security), 외주·공급자 계약, 인식 교육 | 07, 08 |
-| 확인 (Assurance) | 실제로 지켜지는지 어떻게 아는가? | 통제 평가, 내부·외부 감사(External Audit), 인증, 지속적 모니터링, 보고 | 09, 10 |
+| 확인 (Assurance) | 실제로 지켜지는지 어떻게 아는가? | 통제 평가, 내부·외부 감사(External Audit), 인증, 지속적 모니터링(Continuous Monitoring), 보고 | 09, 10 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -174,6 +174,6 @@ flowchart LR
 |------|------------------------------------------|
 | Security Operations | 통제 운영의 증거, 침해 신고 의무를 대응 절차에 반영 → [Incident Response](../security-operations/incident-response.md) |
 | Secure Development | 개발 보안 정책과 예외 승인, 규제에서 나온 보안 요구사항 → [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
-| Cloud | 공동 책임 모델에 따른 통제 책임 분담, 사업자 인증·보증 보고서 활용 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에 따른 통제 책임 분담, 사업자 인증·보증 보고서 활용 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 망 보안 규제와 장비 보안 인증, 사업자 간 계약 → [5G Security](../../5g-security/README.md) |
 | AI | AI 위험 관리와 규제 대응을 기존 위험 관리 체계에 통합 → [AI Security](../../ai-security/README.md) |

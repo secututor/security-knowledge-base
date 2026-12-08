@@ -58,7 +58,7 @@ flowchart LR
 | Govern | 운영의 권한과 책임, 위험 허용 수준(Risk Tolerance), 보고 체계를 정한다 | 사고 선언 권한, 외부 보고 책임자 |
 | Identify | 무엇을 지킬지, 어떤 취약점이 있는지, 무엇을 개선할지 안다 | 자산 목록, 취약점 관리(Vulnerability Management), 사후 검토 결과 반영 |
 | Protect | 공격을 막고 기록을 남길 기반을 둔다 | 접근 통제(Access Control), 로그 설정, 백업 |
-| Detect | 공격과 이상 징후를 찾고 분석한다 | 지속적 모니터링, 경보 분석 |
+| Detect | 공격과 이상 징후를 찾고 분석한다 | 지속적 모니터링(Continuous Monitoring), 경보 분석 |
 | Respond | 확인된 사고를 관리하고 피해를 줄인다 | 분석, 격리, 내외부 소통 |
 | Recover | 영향받은 자산과 운영을 되살린다 | 복구 계획 실행, 복구 상황 소통 |
 
@@ -106,7 +106,7 @@ flowchart LR
 | 로그 수집과 플랫폼 운영 | 로그 원천 연결, 수집 누락 감시, 저장·검색 성능 유지 | [Security Logging](security-logging.md), [SIEM & Security Data Pipeline](siem-data-pipeline.md) |
 | 모니터링과 경보 분류 | 경보 확인, 오탐 판정, 우선순위 지정, 에스컬레이션 | [Threat Detection](threat-detection.md) |
 | 탐지 엔지니어링 | 탐지 규칙 작성·시험·조정·폐기, 탐지 커버리지 관리 | [Threat Detection](threat-detection.md) |
-| 사고 대응 | 분석, 격리, 근절, 복구, 증거 보존, 소통, 사후 검토 | [Incident Response](incident-response.md) |
+| 사고 대응 | 분석, 격리, 근절, 복구, 증거 보존(Evidence Preservation), 소통, 사후 검토 | [Incident Response](incident-response.md) |
 | 위협 인텔리전스 | 위협 정보 수집·검증·공유, 탐지와 우선순위에 반영 | [Threat Intelligence](threat-intelligence.md) |
 | 운영 측 취약점 관리 | 운영 자산의 취약점 식별·우선순위·패치 추적 | [Vulnerability & Patch Management](vulnerability-patch-management.md) |
 | 위협 헌팅과 탐지 검증 | 가설 기반 탐색, 공격자 모방으로 탐지 확인 | [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md) |
@@ -192,9 +192,9 @@ flowchart LR
 | 영역 | 보안 운영 적용 |
 |------|---------------|
 | Web·API | 인증 실패·비정상 요청 패턴 감시, WAF(Web Application Firewall)·애플리케이션 로그 연계, 계정 탈취(Account Takeover) 대응 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면 로그와 계정·역할 활동 감시, 공동 책임에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
+| Cloud | 관리 평면(Management Plane) 로그와 계정·역할 활동 감시, 공동 책임에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 시그널링 이상 감시, 사업자 간 연결(로밍) 감시, 가상화된 망 기능과 관리 인터페이스 감시 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트·도구 호출 기록, 오남용 탐지, AI를 쓰는 분석 도구 결과의 사람 검증 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트·도구 호출(Tool Calling) 기록, 오남용 탐지, AI를 쓰는 분석 도구 결과의 사람 검증 → [AI Security](../../ai-security/README.md) |
 | 신원 | 로그인 이상·토큰 재사용 탐지, 세션 무효화를 대응 수단으로 → [Identity Attacks](../pki-identity/identity-attacks.md), [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
 | 특권 접근 | 특권 계정 사용과 권한 변경 감시 → [PAM](../access-control/pam.md) |
 

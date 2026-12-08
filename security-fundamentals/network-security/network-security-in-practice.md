@@ -68,9 +68,9 @@
 | 연결 | 사내망·다른 VPC(Virtual Private Cloud)·다른 클라우드와의 연결 목록, 연결 방식에 맞는 터널 보호·경로 필터링, 연결된 영역의 범위 | [05 3.2 VPN](secure-communication-channels.md#32-vpn), [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
 | 관리 | 관리 콘솔·API는 계정·인증·권한·다중 인증(MFA(Multi-Factor Authentication))이 주 통제임을 반영했는가. 관리 경로를 전용 경로·VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)로 제한하는 네트워크 통제는 보조로 유효하지만, 네트워크 위치만으로 관리 권한을 주지 않는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
 | 출구 | 서버의 외부 목적지가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
-| 가시성 | 흐름 기록이 켜져 있고 중앙에 모이는가 | [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
+| 가시성 | 흐름 기록(Flow Log)이 켜져 있고 중앙에 모이는가 | [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
 
-- 사업자별 구성 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정)에 있다.
+- 사업자별 구성 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md)에 있다.
 
 ### 3.3 5G
 
@@ -88,9 +88,9 @@
 
 | 볼 곳 | 확인할 것 | 문서 |
 |-------|-----------|------|
-| 학습·추론 클러스터 | 고속 연결망(RDMA(Remote Direct Memory Access) 등)이 업무망과 분리되었는가 | [07 3.11 융합 프로토콜](network-virtualization-edge.md#311-융합-프로토콜) |
+| 학습·추론(Inference) 클러스터 | 고속 연결망(RDMA(Remote Direct Memory Access) 등)이 업무망과 분리되었는가 | [07 3.11 융합 프로토콜](network-virtualization-edge.md#311-융합-프로토콜) |
 | 추론 엔드포인트 | 공개 범위, 인증·요청량 제한, 대량 요청 대비, CDN·게이트웨이 뒤 추론 서버의 직접 노출 방지 | [07 3.9 CDN](network-virtualization-edge.md#39-cdn), [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭) |
-| 모델·데이터 저장소 | 모델 가중치·체크포인트·학습 데이터 저장소에 닿는 네트워크 경로와 외부 반출 경로가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크), [AI Security](../../ai-security/README.md) |
+| 모델·데이터 저장소 | 모델 가중치(Weight)·체크포인트·학습 데이터(Training Data) 저장소에 닿는 네트워크 경로와 외부 반출 경로가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크), [AI Security](../../ai-security/README.md) |
 | 외부 모델 API | 나가는 흐름의 목적지 제한과 기록 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크), [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
 | 데이터·모델 공급자 | 데이터·모델 공급자의 연결 경로와 범위 | [05 3.7 제3자 연결](secure-communication-channels.md#37-제3자-연결) |
 
@@ -130,7 +130,7 @@ flowchart LR
 
 | ID | 발견 | 근거 | 영향 | 권고 | 관련 문서 |
 |----|------|------|------|------|-----------|
-| N-01 | 사용자망에서 서버망 관리 포트(원격 관리)로 직접 접속 가능 | 영역 간 도달성 시험 결과, 방화벽 규칙 번호 | 사용자 단말이 침해되면 관리 서비스의 취약점(Vulnerability) 악용이나 관리 계정 탈취(Account Takeover)를 거쳐 서버 관리 권한으로 번질 가능성 | 관리 접근을 승인된 점프 서버나 전용 관리망 경유로 제한하고, 사용자망에서 관리 포트로 가는 불필요한 규칙 제거. 관리 계정에 다중 인증과 접근 기록 적용 | [05 3.4](secure-communication-channels.md#34-관리-기능의-원격-접근), [Network Segmentation](../security-architecture/network-segmentation.md) |
+| N-01 | 사용자망에서 서버망 관리 포트(원격 관리)로 직접 접속 가능 | 영역 간 도달성 시험 결과, 방화벽 규칙 번호 | 사용자 단말이 침해되면 관리 서비스의 취약점(Vulnerability) 악용이나 관리 계정 탈취(Account Takeover)를 거쳐 서버 관리 권한으로 번질 가능성 | 관리 접근을 승인된 점프 서버(Jump Server)나 전용 관리망 경유로 제한하고, 사용자망에서 관리 포트로 가는 불필요한 규칙 제거. 관리 계정에 다중 인증과 접근 기록 적용 | [05 3.4](secure-communication-channels.md#34-관리-기능의-원격-접근), [Network Segmentation](../security-architecture/network-segmentation.md) |
 | N-02 | 회의실 유선 포트가 인증 없이 사용자망에 연결 | 포트 접속 시험, 스위치 설정 | 포트가 연결된 영역의 통제 수준에 따라 외부인 기기가 내부 자원에 접근할 위험 | 업무용 유선 포트에 *IEEE 802.1X* 기반 사용자·기기 인증 적용, 인증이 어려운 예외 기기는 별도 제한 영역과 접근 정책으로 격리, 미사용 포트 비활성화 | [04 3.1](network-access-control.md#31-포트-기반-접근-통제) |
 | N-03 | 유지보수 업체 VPN 계정이 쓰지 않는 기간에도 활성, 업체 공용 계정 사용, 접속 출발지 제한 없음 | VPN 계정 목록, 접속 기록 | 업체 계정이 탈취되면 지속적인 무단 접근 경로가 될 수 있고, 공용 계정이라 행위자 추적이 어려움 | 작업 승인·유지보수 일정에 연동한 기한부 활성화, 기술자 개인 계정·다중 인증, 접속 출발지·대상 시스템·허용 시간 제한, 세션·작업 기록 보관 | [05 3.7](secure-communication-channels.md#37-제3자-연결) |
 | N-04 | 서버망에서 인터넷으로 나가는 흐름 전체 허용 | 출구 방화벽 규칙, 흐름 기록 | 서버가 침해되면 명령 서버 통신·데이터 유출·외부 스캔에 악용될 수 있음 | 서버의 업무 목적에 필요한 외부 목적지·포트·프로토콜만 허용, 가능한 웹 통신은 승인된 프록시·보안 게이트웨이 경유, 직접 인터넷 접속과 우회 경로 점검, 예외 규칙은 승인·기록 | [07 3.10](network-virtualization-edge.md#310-엣지-네트워크) |
@@ -164,7 +164,7 @@ flowchart LR
 
 | 문서 | 핵심 점검 질문 |
 |------|---------------|
-| [01 Network Security Fundamentals](network-security-fundamentals.md) | IPv6가 쓰이는 구간과 주소 배정·경로·방화벽 정책을 파악하고 있으며, IPv4(Internet Protocol version 4)와 일관된 수준의 접근 통제와 감시가 적용되는가? 해당 구조의 데이터·제어·관리 평면이 적절히 분리·보호되는가? East-West와 Egress 흐름과 그 통제 지점이 정의되어 있는가? |
+| [01 Network Security Fundamentals](network-security-fundamentals.md) | IPv6가 쓰이는 구간과 주소 배정·경로·방화벽 정책을 파악하고 있으며, IPv4(Internet Protocol version 4)와 일관된 수준의 접근 통제와 감시가 적용되는가? 해당 구조의 데이터·제어·관리 평면(Management Plane)이 적절히 분리·보호되는가? East-West와 Egress 흐름과 그 통제 지점이 정의되어 있는가? |
 | [02 Secure Network Protocols](secure-network-protocols.md) | 평문 관리·파일 전송 프로토콜이 불필요하게 쓰이지 않는가? 불가피한 예외는 접근 제한·전용망·보완 암호화로 보호되는가? 각 보호가 끝나는 지점 뒤의 구간은 따로 보호되는가? DNS·시간 동기화·라우팅마다 해당 보안 설정이 적용되고 검증되는가? |
 | [03 Network Components & Devices](network-components.md) | 통제 장비를 우회하는 경로가 없는가? 방화벽·IPS(Intrusion Prevention System)·인증 시스템 같은 주요 통제의 장애 시 동작(fail-open·fail-closed)을 기능·트래픽별로 정하고, 승인된 시험 범위와 복구 계획에 따라 가용성과 보안 영향을 검증했는가? 지원이 끝난 장비는 보완 통제와 교체 계획이 관리되는가? 기본 계정과 관리 평면의 불필요한 노출이 없는가? |
 | [04 Network Access Control & Endpoint Security](network-access-control.md) | 사용자 유선 포트와 무선 접속에 적절한 인증·접근 통제가 적용되는가? 802.1X 적용이 어려운 예외 기기는 별도 제한 영역과 보완 통제로 관리되는가? EAP(Extensible Authentication Protocol) 인증에서 단말이 인증 서버 인증서를 검증하고, AAA 통신 구간은 보호되는가? |

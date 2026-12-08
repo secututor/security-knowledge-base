@@ -29,9 +29,9 @@ ISC2 AI Security 파일럿 시험 Domain 2의 목표를 빠짐없이 나열하�
 
 관련 문서: [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md) (작성 예정)
 
-- 2.2.1 Core Responsible AI principles (e.g., fairness, reliability, safety, privacy, inclusiveness, transparency)
+- 2.2.1 Core Responsible AI principles (e.g., fairness, reliability, safety, privacy, inclusiveness, transparency) → [AI Security vs Safety 3.2 Responsible AI 원칙](../../ai-security/fundamentals/ai-security-vs-safety.md#32-responsible-ai-원칙)
 - 2.2.2 Algorithmic bias mitigation and fairness across protected groups
-- 2.2.3 AI transparency and explainability
+- 2.2.3 AI transparency and explainability → [AI Security vs Safety 3.2 Responsible AI 원칙](../../ai-security/fundamentals/ai-security-vs-safety.md#32-responsible-ai-원칙)
 - 2.2.4 Systemic impacts, sustainability, and societal tradeoffs of AI deployments
 
 ### 2.3 Implement AI Risk Management and Assessments
@@ -68,7 +68,7 @@ ISC2 AI Security 파일럿 시험 Domain 2의 목표를 빠짐없이 나열하�
 
 관련 문서: [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md), [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md) (작성 예정)
 
-- 2.6.1 Human-in-the-Loop (HITL) and Human-on-the-Loop (HOTL) oversight
+- 2.6.1 Human-in-the-Loop (HITL) and Human-on-the-Loop (HOTL) oversight → [Misinformation 5.1 예방](../../ai-security/llm-security/misinformation.md#51-예방)
 - 2.6.2 Intervention, override, and sign-off authorities
 - 2.6.3 Shadow AI detection and management
 - 2.6.4 Governance artifacts (e.g., model documentation, decision logs, exception records)

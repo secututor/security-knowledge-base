@@ -254,7 +254,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 알고리즘 혼동 (RS256 공개키를 HS256 비밀키로 사용) | 공개키를 아는 누구나 토큰 위조 | 키마다 알고리즘을 고정, 헤더의 `alg`로 검증 방식을 고르지 않음 |
 | 약한 HS256 비밀키, 사람이 고른 비밀번호를 키로 사용 | 오프라인 무차별 대입(Brute Force)으로 키 복원 후 위조 | 충분한 엔트로피의 무작위 키, 가능하면 비대칭 서명 |
 | 여러 서비스가 HS256 키 공유 | 한 서비스 침해로 전체 토큰 위조 | 비대칭 서명, 검증자에게는 공개키만 배포 |
-| 헤더의 `jku`·`x5u`·`kid`를 그대로 신뢰 | 공격자 키로 검증, SSRF(Server-Side Request Forgery), `kid`를 통한 경로·SQL(Structured Query Language)·LDAP(Lightweight Directory Access Protocol) 주입 | 발급자에 귀속된 JWKS 주소만 사용(허용 목록), `kid`는 조회용 값으로만 취급하고 쿼리에 직접 넣지 않음 |
+| 헤더의 `jku`·`x5u`·`kid`를 그대로 신뢰 | 공격자 키로 검증, SSRF(Server-Side Request Forgery), `kid`를 통한 경로·SQL(Structured Query Language)·LDAP(Lightweight Directory Access Protocol) 주입 | 발급자에 귀속된 JWKS 주소만 사용(허용 목록(Allowlist)), `kid`는 조회용 값으로만 취급하고 쿼리에 직접 넣지 않음 |
 | `aud` 미검증 | 다른 API용 토큰 재사용 | 자신이 대상인지 확인 |
 | `iss` 미검증 (여러 발급자 신뢰) | 다른 발급자의 토큰 수용 | 발급자별 키·설정 분리 |
 | `exp` 미검증·과도한 수명 | 유출 토큰 장기 사용 | 짧은 수명, 시계 오차 최소 허용 |

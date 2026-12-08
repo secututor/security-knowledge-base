@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 네트워크 모니터링과 운영(Network Monitoring & Operations)은 **네트워크에서 무슨 일이 일어나는지 보고, 이상한 흐름과 장애를 찾아 대응하고, 구성이 의도한 대로 유지되는지 계속 확인하는 일**이다.
-흐름 기록·패킷·DNS(Domain Name System) 로그 같은 데이터 수집, IDS(Intrusion Detection System)·IPS(Intrusion Prevention System)의 운영과 조정, 허니팟, 외부 보안 서비스, 용량과 장애 관리, 구성 관리(Configuration Management)가 모두 여기에 든다.
+흐름 기록(Flow Log)·패킷·DNS(Domain Name System) 로그 같은 데이터 수집, IDS(Intrusion Detection System)·IPS(Intrusion Prevention System)의 운영과 조정, 허니팟, 외부 보안 서비스, 용량과 장애 관리, 구성 관리(Configuration Management)가 모두 여기에 든다.
 
 앞선 문서들이 길을 내고 문을 다는 일이었다면, 이 문서는 **CCTV를 달고, 순찰하고, 문이 제대로 닫혀 있는지 매일 확인하는 일**이다. 문을 아무리 잘 달아도 아무도 보지 않으면 열린 문을 알 수 없다.
 
@@ -53,7 +53,7 @@ flowchart LR
     V --> C
 ```
 
-텍스트 설명: 운영은 흐름·패킷·로그를 수집하고, 탐지 규칙(Detection Rule)과 평소 기준선으로 분석해 경보를 만들고, 경보를 분류해 차단·격리·복구로 대응한 뒤, 그 결과로 규칙과 구성을 고쳐 다시 수집으로 돌아가는 고리다. 구성을 바꿀 때마다 의도한 정책과 실제 설정을 비교하는 검증이 따로 붙는다. 이 그림은 설명용 모델이며, 조직마다 단계 이름과 담당 조직이 다르다.
+텍스트 설명: 운영은 흐름·패킷·로그를 수집하고, 탐지 규칙(Detection Rule)과 평소 기준선(Baseline)으로 분석해 경보를 만들고, 경보를 분류해 차단·격리·복구로 대응한 뒤, 그 결과로 규칙과 구성을 고쳐 다시 수집으로 돌아가는 고리다. 구성을 바꿀 때마다 의도한 정책과 실제 설정을 비교하는 검증이 따로 붙는다. 이 그림은 설명용 모델이며, 조직마다 단계 이름과 담당 조직이 다르다.
 
 - 네트워크 운영 조직(NOC(Network Operations Center))은 가용성(Availability)과 성능을, 보안 관제 조직(SOC(Security Operations Center))은 위협을 주로 본다. 같은 데이터를 보는 경우가 많으므로, 장애처럼 보이는 공격과 공격처럼 보이는 장애를 서로 넘겨 확인하는 절차를 둔다.
 
@@ -70,7 +70,7 @@ flowchart LR
 | TLS(Transport Layer Security) 메타데이터 | 접속 서버 이름, 인증서 정보, 핸드셰이크 특징 | 내용을 풀지 않고도 이상한 접속 탐지 | TLS 1.3에서는 서버 인증서 등 핸드셰이크 뒷부분이 암호화되어 수동 관찰로 인증서 내용을 보기 어려움. ECH(Encrypted Client Hello)를 쓰지 않으면 접속 서버 이름(SNI(Server Name Indication))은 보이고, 쓰면 실제 서버 이름이 숨겨짐. 어느 경우든 IP 주소·시각·트래픽 패턴은 보임 |
 | 장비 상태 | 인터페이스 사용률·오류, CPU·메모리, 경로 변경, 설정 변경 기록 | 장애와 공격의 구분, 용량 관리 | 수집 주기 사이의 짧은 급변은 놓칠 수 있음 |
 
-- 수집 위치가 가시성을 정한다. 인터넷 경계만 보면 East-West 흐름을 놓치고, 데이터센터 안만 보면 지점과 원격 사용자를 놓친다. 클라우드에서는 사업자의 흐름 기록과 트래픽 미러링 기능을 쓴다. 센서 배치 방식(미러 포트·탭)은 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
+- 수집 위치가 가시성을 정한다. 인터넷 경계만 보면 East-West 흐름을 놓치고, 데이터센터 안만 보면 지점과 원격 사용자를 놓친다. 클라우드에서는 사업자의 흐름 기록과 트래픽 미러링(Traffic Mirroring) 기능을 쓴다. 센서 배치 방식(미러 포트·탭)은 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
 - 모든 기록의 시각이 맞아야 연결할 수 있다. 장비와 수집 서버의 시간 동기화는 [Secure Network Protocols](secure-network-protocols.md)의 시간 동기화 보안을 따른다.
 - 네트워크 감시는 직원과 고객의 통신 정보를 다룬다. 감시 범위와 보존 기간(Retention Period)을 정책으로 정하고, 법적 근거와 고지 여부를 확인한다. 개인정보 관련 원칙은 [Privacy](../governance-risk-compliance/privacy.md)에 있다.
 
@@ -96,7 +96,7 @@ flowchart LR
 | 상태 기반 프로토콜 분석 (Stateful Protocol Analysis) | 프로토콜 정의와 다른 동작을 찾음 | 프로토콜 악용을 잡음 | 프로토콜마다 분석 모듈이 필요하고 처리 부담이 큼 |
 
 - 같은 지침은 이와 별도의 축으로, IDPS(Intrusion Detection and Prevention System)를 보는 위치에 따라 네트워크 기반, 무선, 네트워크 행위 분석(NBA(Network Behavior Analysis)), 호스트 기반의 네 유형으로 나눈다. 탐지 방식 3종과 유형 4종은 서로 다른 분류다. 장비 유형과 배치는 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
-- 기계 학습(ML(Machine Learning))을 쓰는 도구도 이상 탐지나 분류의 한 형태로, 기준선과 학습 데이터가 정확하고 대표성이 있어야 오탐·미탐(False Negative)이 줄어든다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
+- 기계 학습(ML(Machine Learning))을 쓰는 도구도 이상 탐지나 분류의 한 형태로, 기준선과 학습 데이터(Training Data)가 정확하고 대표성이 있어야 오탐·미탐(False Negative)이 줄어든다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
 
 **조정 (Tuning)**
 
@@ -151,7 +151,7 @@ flowchart LR
 | 활동 | 내용 | 보안과의 관계 |
 |------|------|---------------|
 | 트래픽 우선순위 (QoS(Quality of Service)) | 음성·관리 트래픽 같은 중요한 흐름을 먼저 보냄 | 공격·폭주 때도 관리 접속과 중요 서비스가 살아 있게 함 |
-| 속도 제한 (Rate Limiting) | 흐름·출발지별 최대 속도를 정함. 한도를 넘는 패킷을 버리거나 다른 등급으로 표시(Policing)하거나, 대기열로 늦춰 설정된 속도에 맞춤(Shaping, 대기열이 차면 버려질 수 있음) | 서비스 거부의 영향 축소, 장비 제어 평면 보호 |
+| 속도 제한 (Rate Limiting) | 흐름·출발지별 최대 속도를 정함. 한도를 넘는 패킷을 버리거나 다른 등급으로 표시(Policing)하거나, 대기열로 늦춰 설정된 속도에 맞춤(Shaping, 대기열이 차면 버려질 수 있음) | 서비스 거부의 영향 축소, 장비 제어 평면(Control Plane) 보호 |
 | 용량 관리 | 회선·장비 사용률 추세를 보고 여유를 유지 | 평소 여유가 없으면 작은 공격이나 정상 폭주에도 서비스가 멈춤 |
 | 기준선 (Baseline) | 시간대·요일별 평소 사용량을 기록 | 이상 탐지의 기준, 장애와 공격 구분 |
 
@@ -184,7 +184,7 @@ flowchart LR
 | 차이 탐지 (Drift Detection) | 실제 설정을 기준과 승인된 변경 이력에 자동으로 비교해, 승인 없는 변경과 기준 이탈을 찾음 |
 | 규칙 정리 | 쓰이지 않는 규칙, 너무 넓은 규칙, 만료된 예외를 주기적으로 찾아 정리 |
 
-- 설정을 코드로 관리하면(인프라 코드) 검토·시험·이력이 쉬워지지만, 저장소와 배포 파이프라인이 곧 네트워크 전체를 바꾸는 권한이 된다 → [CI/CD Pipeline Security](../secure-development/cicd-pipeline-security.md).
+- 설정을 코드로 관리하면(인프라 코드(IaC(Infrastructure as Code))) 검토·시험·이력이 쉬워지지만, 저장소와 배포 파이프라인이 곧 네트워크 전체를 바꾸는 권한이 된다 → [CI/CD Pipeline Security](../secure-development/cicd-pipeline-security.md).
 - 장비 취약점과 펌웨어 패치는 [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md)에, 장비 강화 항목은 [Network Components & Devices 3.7 장비 강화와 관리 평면 보호](network-components.md#37-장비-강화와-관리-평면-보호)에 있다.
 
 ### 3.10 어디에 쓰이는가
@@ -194,7 +194,7 @@ flowchart LR
 | Web·개발 | CDN·WAF(Web Application Firewall) 기록과 원본 서버 흐름의 연결, 인프라 코드의 변경 검증, 배포 뒤 서비스 점검 → [Secure Development](../secure-development/README.md) |
 | Cloud | 사업자 흐름 기록·트래픽 미러링, 클라우드 네트워크 구성의 차이 탐지, 관리형 DDoS 방어 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 코어·RAN(Radio Access Network) 장비의 상태 감시, 신호 트래픽 이상 탐지, 운영관리망의 구성 관리 → [5G Security](../../5g-security/README.md) |
-| AI | 모델 API로 나가는 흐름 감시, 학습 클러스터 고속망 사용률 관리, 추론 엔드포인트의 대량 요청 탐지 → [AI Security](../../ai-security/README.md) |
+| AI | 모델 API로 나가는 흐름 감시, 학습 클러스터 고속망 사용률 관리, 추론(Inference) 엔드포인트의 대량 요청 탐지 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

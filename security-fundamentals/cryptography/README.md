@@ -5,7 +5,7 @@
 보안의 토대가 되는 **암호학**을 구조 중심으로 정리하는 하위 영역이다.
 알고리즘 나열이 아니라 **목적 → 수단 → 적용** 흐름으로 구성한다. 기밀성(Confidentiality)·무결성(Integrity)·인증·부인방지(Non-repudiation)라는 목적에서 출발해 대칭키·해시·공개키·서명·키 교환(Key Exchange)이라는 수단을 다루고, 키 관리(Key Management)와 TLS(Transport Layer Security)를 거쳐 5G·Cloud·Web·AI의 실제 사용처로 연결한다.
 
-> 이 영역의 개념은 [5G 키 계층](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md), [Cloud 데이터 보호](../../cloud-security/data-protection/README.md) (작성 예정),
+> 이 영역의 개념은 [5G 키 계층](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md), [Cloud 데이터 보호](../../cloud-security/data-protection/README.md),
 > [PKI & Identity](../pki-identity/README.md)의 인증서·토큰 서명 등 다른 영역에서 기반 지식으로 쓰인다.
 
 ---
@@ -19,7 +19,7 @@
 | 03 | [Hashing & MAC](hashing-mac.md) | 해시 성질(충돌·역상 저항), SHA(Secure Hash Algorithm)-2/SHA-3, MAC(Message Authentication Code)·HMAC(Hash-based MAC), KDF(Key Derivation Function), 패스워드 저장 | 01 |
 | 04 | [Asymmetric Encryption](asymmetric-encryption.md) | 공개키 원리, RSA(Rivest-Shamir-Adleman)·ECC(Elliptic Curve Cryptography), 공개키 암호화와 KEM(Key Encapsulation Mechanism) 구분, 키 크기와 보안 강도, 양자 위협과 PQC(Post-Quantum Cryptography, 양자내성암호) 지형도 | 02 |
 | 05 | [Digital Signature](digital-signature.md) | 서명·검증 원리, RSA·ECDSA(Elliptic Curve Digital Signature Algorithm)·EdDSA(Edwards-curve Digital Signature Algorithm), ML-DSA(Module-Lattice-Based Digital Signature Algorithm)·SLH-DSA(Stateless Hash-Based Digital Signature Algorithm), 서명 실수와 대응 | 03, 04 |
-| 06 | [Key Exchange](key-exchange.md) | DH(Diffie-Hellman)·ECDH(Elliptic Curve Diffie-Hellman)·KEM·HKDF(HMAC-based Key Derivation Function) 구분, PFS(Perfect Forward Secrecy), 인증된 키 교환, ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism)과 하이브리드 키 교환, 5G SUCI(Subscription Concealed Identifier)의 ECIES(Elliptic Curve Integrated Encryption Scheme) | 04 |
+| 06 | [Key Exchange](key-exchange.md) | DH(Diffie-Hellman)·ECDH(Elliptic Curve Diffie-Hellman)·KEM·HKDF(HMAC-based Key Derivation Function) 구분, PFS(Perfect Forward Secrecy), 인증된 키 교환, ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism)과 하이브리드 키 교환(Hybrid Key Exchange), 5G SUCI(Subscription Concealed Identifier)의 ECIES(Elliptic Curve Integrated Encryption Scheme) | 04 |
 | 07 | [Key Management](key-management.md) | 키 수명주기(생성·저장·회전·폐기), KEK(Key Encryption Key)/DEK(Data Encryption Key)·봉투 암호화(Envelope Encryption), HSM(Hardware Security Module)·KMS(Key Management Service), 침해 대응 | 05, 06 |
 | 08 | [TLS Overview](tls-overview.md) | 핸드셰이크와 레코드, TLS 1.2/1.3 비교, 암호 스위트, 인증서 검증, mTLS(mutual TLS), 0-RTT(Zero Round Trip Time), 설정 실수와 대응 | 05, 06 |
 | 09 | [Cryptography in Practice](cryptography-in-practice.md) | 5G·Cloud·Web·AI·공급망(Supply Chain)별 암호 적용 지도, 공통 점검 질문, 양자 전환 순서 | 07, 08 |
@@ -94,7 +94,7 @@ flowchart LR
 - **TLS 서버 설정 점검·웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
 - **위협 모델링 방법론** → [Threat Modeling](../threat-modeling/README.md). 여기서는 암호 관점의 공격자 능력만 다룬다.
 - **5G 키 계층·SUCI 상세** → [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md). 여기서는 일반 원리만 다룬다.
-- **Cloud KMS 서비스별 구성** → [Cloud Data Protection](../../cloud-security/data-protection/README.md) (작성 예정)
+- **Cloud KMS 서비스별 구성** → [Cloud Data Protection](../../cloud-security/data-protection/README.md)
 
 ## 4. 다른 영역과의 연결
 

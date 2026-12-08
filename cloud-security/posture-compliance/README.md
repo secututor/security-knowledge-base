@@ -16,11 +16,11 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(패치·기준선·불변 인프라·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일, 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | 01 |
+| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(Security Hygiene, 패치·기준선·불변 인프라(Immutable Infrastructure)·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일, 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | 01 |
 | 지키기 (Continuous Posture) | 기준에서 벗어난 것을 어떻게 찾고 고치는가? | 클라우드 보안 태세 관리(CSPM(Cloud Security Posture Management))의 개념, 설정 점검과 시정, 워크로드 취약점(Vulnerability) 평가, 예외 관리, 지속적 컴플라이언스 증거 | 02 |
-| 사업자 확인 (Assurance) | 사업자를 믿을 근거는 어디까지 유효한가? | 평가 기준 대조, 보증 자료의 종류(인증·보증 보고서·자가 평가), CSA STAR·CAIQ, 클라우드 보안·개인정보 지침의 쓰임, 제품 인증(Common Criteria·*FIPS 140*), 보고서의 범위와 제한, 지속 확인 | 03 |
+| 사업자 확인 (Assurance) | 사업자를 믿을 근거는 어디까지 유효한가? | 평가 기준 대조, 보증 자료의 종류(인증·보증 보고서(Assurance Report)·자가 평가), CSA STAR·CAIQ, 클라우드 보안·개인정보 지침의 쓰임, 제품 인증(Common Criteria·*FIPS 140*), 보고서의 범위와 제한, 지속 확인 | 03 |
 | 감사받기 (Audit) | 클라우드에서 감사는 무엇이 달라지는가? | 감사 요구의 영향, 감사 권리의 제약과 보고서 활용, 가상화·클라우드 보증의 어려움, 갭 분석·위험 통제 자가 평가(RCSA(Risk and Control Self-Assessment)), 감사 계획, 내부 관리체계·내부 통제와 클라우드, 클라우드 정책, 이해관계자, 규제 산업 요구, 분산된 IT의 영향 | 04 |
-| 법·개인정보 (Legal & Privacy) | 여러 관할에 걸친 데이터에 어떤 법이 적용되는가? | 국가 간 법 충돌, 클라우드 고유의 법적 위험, 전자 증거 개시(eDiscovery), 개인정보 보호 기준(클라우드 개인정보 지침·개인정보 원칙·GDPR(General Data Protection Regulation)), 투명성 요구(침해 통지·재무 보고 규제) | 05 |
+| 법·개인정보 (Legal & Privacy) | 여러 관할에 걸친 데이터에 어떤 법이 적용되는가? | 국가 간 법 충돌, 클라우드 고유의 법적 위험, 전자 증거 개시(eDiscovery), 개인정보 보호 기준(클라우드 개인정보 지침·개인정보 원칙·GDPR(General Data Protection Regulation)), 투명성(Transparency) 요구(침해 통지·재무 보고 규제) | 05 |
 | 계약으로 묶기 (Contracts) | 계약으로 무엇을 확보하는가? | 업무 요구 문서(SLA(Service Level Agreement)·MSA(Master Service Agreement)·SOW(Statement of Work)), 공급자 평가·종속(Lock-in)·존속 가능성·에스크로, 계약 조항(감사권·지표·정의·해지·분쟁·보증·준수·데이터 접근과 소유·보안 요구·사이버 보험), 위험 환경 평가 | 06 |
 
 - 이 표의 여섯 단계는 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제로는 순서대로 한 번 진행하는 것이 아니라 계약·감사 결과가 다시 기준과 점검으로 돌아가는 순환이다. 여섯 영역은 서로 배타적이지 않다. 예를 들어 설정 점검에서 찾은 공개 저장소는 보안 태세 문제이면서 개인정보 규제 위반 위험이고 계약상 통지 의무와도 이어지므로, 문서끼리 서로 링크해 연결한다.
@@ -72,12 +72,12 @@ flowchart LR
 | 일반 개념 | 기본 설명 | 이 하위 영역에서 더하는 것 |
 |-----------|-----------|---------------------------|
 | 안전한 기본 설정 | [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md) | 클라우드 서비스 기본값의 확인과 조직 기준선 |
-| 패치·취약점 관리(Vulnerability Management) | [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md) | 클라우드 워크로드의 취약점 평가와 이미지 단위 시정 |
+| 패치·취약점 관리(Vulnerability Management) | [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md) | 클라우드 워크로드의 취약점 평가(Vulnerability Assessment)와 이미지 단위 시정 |
 | 통제 프레임워크 | [Control Frameworks](../../security-fundamentals/governance-risk-compliance/control-frameworks.md) | 클라우드 통제 기준(CCM 등)과 매핑의 쓰임 |
 | 감사·인증·보증 | [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) | 사업자 보증 자료의 범위 제한, 감사 권리의 제약, 클라우드 감사 계획 |
 | 법·조사 | [Legal, Regulatory & Investigations](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md) | 관할 충돌, 클라우드 고유 법적 위험, 클라우드에서의 전자 증거 개시 |
 | 개인정보 | [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md) | 클라우드 사업자의 처리 역할과 클라우드 개인정보 지침 |
-| 공급자·계약 | [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md) | 클라우드 계약 문서·조항, 종속과 출구 전략 |
+| 공급자·계약 | [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md) | 클라우드 계약 문서·조항, 종속과 출구 전략(Exit Strategy) |
 | 위험 관리 | [Risk Management Program](../../security-fundamentals/governance-risk-compliance/risk-management-program.md) | 클라우드 위험 환경의 평가 요소 |
 
 - 일반 개념은 다시 설명하지 않고 링크한다.
@@ -87,10 +87,10 @@ flowchart LR
 | 하위 영역 | 관계 |
 |---------|------|
 | [Cloud Security Fundamentals](../fundamentals/README.md) | 공동 책임 모델과 설계 고려사항이 기준선과 계약 요구의 출발점 |
-| [Cloud Native Security](../cloud-native/README.md) | 인프라 코드·설정 차이·이미지 강화는 그곳에서, 그 결과를 기준선으로 관리하고 점검하는 일은 이 하위 영역에서 |
+| [Cloud Native Security](../cloud-native/README.md) | 인프라 코드(IaC(Infrastructure as Code))·설정 차이(Drift)·이미지 강화는 그곳에서, 그 결과를 기준선으로 관리하고 점검하는 일은 이 하위 영역에서 |
 | [Cloud Security Operations](../cloud-security-operations/README.md) | 구성 관리(Configuration Management) 프로세스와 기록 보존, 포렌식 계약 요구는 그곳에서, 법적 의무와 감사 증거로서의 쓰임은 이 하위 영역에서 |
-| [Cloud Security Assessment](../assessment/README.md) | 사업자 위험 관리 프로그램 평가, 위험 평가(Risk Assessment), 침투 시험은 그곳에서 |
-| [Data Protection](../data-protection/README.md) (작성 예정) | 데이터 위치·보존·삭제의 기술 수단은 그곳에서, 법적 요구는 이 하위 영역에서 |
+| [Cloud Security Assessment](../assessment/README.md) | 사업자 위험 관리 프로그램 평가, 위험 평가(Risk Assessment), 침투 시험(Penetration Testing)은 그곳에서 |
+| [Data Protection](../data-protection/README.md) | 데이터 위치·보존·삭제의 기술 수단은 그곳에서, 법적 요구는 이 하위 영역에서 |
 
 ---
 
@@ -99,7 +99,7 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Cloud Secure Configuration](cloud-secure-configuration.md) | 안전한 기본 설정과 서비스 기본값 확인, 보안 위생(패치·기준선·불변 인프라·강화), 운영체제·컨테이너 호스트·가상화 호스트의 강화 기준선과 감시·시정, 골든 이미지, 예방·탐지 가드레일(조직 정책·배포 전 정책 검사·탐지 규칙(Detection Rule)), 설정 기준 자료의 선택과 적용, 기준선의 예외와 갱신 | 핵심 |
-| 02 | [CSPM & Continuous Compliance](cspm-continuous-compliance.md) | 클라우드 보안 태세 관리의 개념과 한계, 설정 점검 범위(계정·지역·서비스·SaaS), 발견사항의 우선순위와 시정·자동 시정의 조건, 워크로드 취약점 평가(에이전트·스냅숏 기반 검사·이미지 검사), 예외와 위험 수용(Risk Acceptance), 지속적 모니터링과 컴플라이언스 증거 | 핵심 |
+| 02 | [CSPM & Continuous Compliance](cspm-continuous-compliance.md) | 클라우드 보안 태세 관리의 개념과 한계, 설정 점검 범위(계정·지역·서비스·SaaS), 발견사항의 우선순위와 시정·자동 시정의 조건, 워크로드 취약점 평가(에이전트·스냅숏 기반 검사·이미지 검사), 예외와 위험 수용(Risk Acceptance), 지속적 모니터링(Continuous Monitoring)과 컴플라이언스 증거 | 핵심 |
 | 03 | [Cloud Assurance & Certifications](cloud-assurance-certifications.md) | 사업자를 평가 기준과 대조하는 방법, 보증 자료의 종류와 성격(인증·제3자 보증 보고서·자가 평가 질문서), CSA STAR와 CAIQ, 클라우드 보안·개인정보 지침과 인증 범위의 관계, 제품·암호 모듈 인증(Common Criteria·*FIPS 140*)의 의미와 한계, 보고서 범위 제한(대상 서비스·기간·하위 서비스 조직·고객 측 통제), 보증 자료의 지속 확인 | 핵심 |
 | 04 | [Cloud Audit](cloud-audit.md) | 감사 요구가 클라우드 설계·운영에 주는 영향, 감사 권리의 제약과 보고서 활용, 가상화·클라우드의 보증 과제, 갭 분석·위험 통제 자가 평가, 클라우드 감사 계획, 내부 관리체계·내부 통제에 클라우드 넣기, 정책 계층(조직·기능·클라우드), 이해관계자 참여, 규제 산업 요구(전력·의료·카드 결제 예), 분산된 IT와 관할 | 확장 |
 | 05 | [Cloud Legal & Privacy](cloud-legal-privacy.md) | 국가 간 법 충돌과 데이터 위치, 클라우드 고유의 법적 위험, 클라우드에서의 전자 증거 개시와 법적 보존(Legal Hold), 클라우드 개인정보 보호 기준과 사업자 역할, 투명성 요구(침해 통지, 재무 보고 규제, 개인정보 규제)와 사업자 통지 연계 | 확장 |
@@ -183,7 +183,7 @@ flowchart LR
 - **구성 관리·변경 관리(Change Management) 프로세스** → [Cloud Service Management](../cloud-security-operations/cloud-service-management.md)
 - **사고 조사 증거와 계약상 포렌식 요구의 운영 관점** → [Cloud Forensics](../cloud-security-operations/cloud-forensics.md)
 - **위험 평가 수행, 사업자 위험 관리 프로그램 평가, 침투 시험** → [Cloud Security Assessment](../assessment/README.md)
-- **데이터 위치·보존·삭제·암호화의 기술 수단** → [Data Protection](../data-protection/README.md) (작성 예정)
+- **데이터 위치·보존·삭제·암호화의 기술 수단** → [Data Protection](../data-protection/README.md)
 - **데이터 역할(소유자·관리자·처리자)과 위험 처리(Risk Treatment) 일반** → [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md), [Risk Management Program](../../security-fundamentals/governance-risk-compliance/risk-management-program.md)
 
 ## 5. 다른 영역과의 연결

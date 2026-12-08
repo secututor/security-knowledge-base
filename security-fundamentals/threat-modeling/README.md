@@ -76,7 +76,7 @@ flowchart LR
 |------|----|----|
 | 자산(Asset) | 보호할 가치가 있는 것 | 고객 개인정보, 서명 키, 서비스 가용성(Availability) |
 | 위협(Threat) | 자산에 피해를 줄 수 있는 사건이나 행위 | 세션 토큰 탈취, 설정 변조 |
-| 위협 행위자(Threat Actor) | 위협을 실행하는 주체 | 외부 공격자, 악의적 내부자, 탈취된 서비스 계정 |
+| 위협 행위자(Threat Actor) | 위협을 실행하는 주체 | 외부 공격자, 악의적 내부자, 탈취된 서비스 계정(Service Account) |
 | 취약점(Vulnerability) | 위협이 실현될 수 있게 하는 약점 | 인가(Authorization) 검사 누락, 평문 통신 |
 | 위험(Risk) | 위협이 실현될 가능성과 그 영향의 조합 | "가능성 높음 × 영향 큼 = 높음" |
 | 신뢰 경계(Trust Boundary) | 신뢰 수준이 바뀌는 지점 | 인터넷 ↔ DMZ(Demilitarized Zone), 사용자 ↔ 서버, 테넌트 ↔ 테넌트 |
@@ -165,7 +165,7 @@ flowchart LR
 
 ## 4. 범위 경계
 
-- **영역별 위협 카탈로그** → [5G Security Risks](../../5g-security/security-risks/README.md), [LLM Security Risks](../../ai-security/llm-security/risks/README.md) (작성 예정). 여기서는 위협을 **찾고 평가하는 방법**만 다룬다.
+- **영역별 위협 카탈로그** → [5G Security Risks](../../5g-security/security-risks/README.md), [LLM Security](../../ai-security/llm-security/README.md). 여기서는 위협을 **찾고 평가하는 방법**만 다룬다.
 - **AI 시스템 위협 모델링·레드팀** → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정)
 - **AI 위험 관리 체계(*NIST AI RMF*·*ISO/IEC 42001*)** → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정)
 - **클라우드 위험평가·인증 제도(ISMS-P 등)** → [Cloud Assessment](../../cloud-security/assessment/README.md), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md)
@@ -181,6 +181,6 @@ flowchart LR
 | PKI & Identity | Spoofing 위협과 인증 대응, 인증 공격 시나리오 → [PKI & Identity](../pki-identity/README.md) |
 | Access Control | Elevation of Privilege 위협과 인가 대응, 인가 공격 → [Authorization Attacks](../access-control/authorization-attacks.md) |
 | 5G | UE(User Equipment)·RAN(Radio Access Network)·Core·SBA(Service Based Architecture) 신뢰 경계별 위협 식별, 위협 문서의 공격 시나리오 작성 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| Cloud | 공동 책임 모델에 따른 신뢰 경계, 테넌트 간 경계, 관리 평면 위협 |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에 따른 신뢰 경계, 테넌트 간 경계, 관리 평면(Management Plane) 위협 |
 | Web | 사용자 입력이 서버로 넘어가는 경계, OWASP Top 10 위험과의 매핑 |
-| AI | 프롬프트·검색 문서·도구 호출을 새로운 신뢰 경계로 보는 위협 모델, MITRE ATLAS 기법 매핑 |
+| AI | 프롬프트·검색 문서·도구 호출(Tool Calling)을 새로운 신뢰 경계로 보는 위협 모델, MITRE ATLAS 기법 매핑 |

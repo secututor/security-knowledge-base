@@ -46,7 +46,7 @@ flowchart LR
 
 | 요소 | 의미 | 예 |
 |------|------|----|
-| 사용자 (User) | 사람 또는 서비스 계정 | `alice`, `ci-bot` |
+| 사용자 (User) | 사람 또는 서비스 계정(Service Account) | `alice`, `ci-bot` |
 | 역할 (Role) | 조직 안의 직무·책임 | 회계 담당자, 배포 담당자, 읽기 전용 감사자 |
 | 권한 (Permission) | 자원에 대한 행위 허가 | 전표 작성, Pod 조회, 버킷 객체 읽기 |
 | 세션 (Session) | 사용자가 역할을 활성화해 작업하는 단위 | 로그인 한 번, 관리자 권한 상승(Privilege Escalation) 한 번 |

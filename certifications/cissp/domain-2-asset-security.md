@@ -22,7 +22,7 @@ flowchart LR
     L --> S
 ```
 
-2.3에서 자산을 목록에 올리고 소유자를 정해야 2.1에서 정보와 자산을 분류할 수 있다. 분류 결과는 2.2의 등급별 처리 요구가 되고, 그 요구가 2.4의 데이터 수명주기(Data Lifecycle, 누가, 무엇을 모으고, 어디에 두고, 언제까지 보존하고, 어떻게 없애는가)와 2.6의 보호 통제(데이터 상태별 통제, 기준선 조정, 보호 기술) 선택으로 이어진다. 2.5는 자산 자체의 수명 끝(판매·지원 종료)에 대응하는 흐름이다.
+2.3에서 자산을 목록에 올리고 소유자를 정해야 2.1에서 정보와 자산을 분류할 수 있다. 분류 결과는 2.2의 등급별 처리 요구가 되고, 그 요구가 2.4의 데이터 수명주기(Data Lifecycle, 누가, 무엇을 모으고, 어디에 두고, 언제까지 보존하고, 어떻게 없애는가)와 2.6의 보호 통제(데이터 상태별 통제, 기준선(Baseline) 조정, 보호 기술) 선택으로 이어진다. 2.5는 자산 자체의 수명 끝(판매·지원 종료)에 대응하는 흐름이다.
 이 그림은 목표 사이의 관계를 설명하기 위한 모델이며, Outline이 정한 순서나 구조가 아니다.
 
 ## 2. 목표별 내용
@@ -104,7 +104,7 @@ flowchart LR
 | 2.5 자산 보존 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.10 정보 시스템 수명주기 | 운영·유지보수에서 은퇴·폐기까지의 시스템 수명주기 |
 | 2.5 자산 보존 | [Domain 7](domain-7-security-operations.md) 7.8 패치·취약점 관리(Vulnerability Management) | 지원 종료 자산은 패치가 나오지 않아 보완 통제가 필요하다 |
 | 2.5 자산 보존 | [Domain 7](domain-7-security-operations.md) 7.9 변경 관리(Change Management) | 지원 종료에 따른 자산 교체·이전 |
-| 2.6.1 데이터 상태 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 저장 중·전송 중 암호화와 키 관리(Key Management) |
+| 2.6.1 데이터 상태 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 저장 중·전송 중 암호화(Encryption in Transit)와 키 관리(Key Management) |
 | 2.6.1 데이터 상태 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.4 정보 시스템의 보안 기능 | 메모리 보호·암호화 같은 시스템 보안 기능 |
 | 2.6.2 범위 지정·조정 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.3 시스템 보안 요구에 따른 통제 선택 | 기준선 선택과 조정 |
 | 2.6.4 보호 기술 | [Domain 7](domain-7-security-operations.md) 7.2 로깅·모니터링 | DLP·CASB 이벤트의 기록과 모니터링 |

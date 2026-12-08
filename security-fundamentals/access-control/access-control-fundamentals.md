@@ -11,7 +11,7 @@
 로그인에 성공한 사용자가 다른 사람의 주문 내역을 열람할 수 있다면 인증은 정상이고 인가가 깨진 것이다.
 이런 인가 결함은 OWASP(Open Worldwide Application Security Project) Top 10:2025에서 A01 Broken Access Control로 가장 위에 있다.
 
-이 문서는 Access Control 하위 영역의 출발점이다. 이후 문서(DAC·MAC·RBAC·ABAC·ReBAC·정책 엔진)가 함께 쓰는 판단 구조, 용어, 원칙을 정리한다.
+이 문서는 Access Control 하위 영역의 출발점이다. 이후 문서(DAC·MAC·RBAC·ABAC·ReBAC·정책 엔진(Policy Engine))가 함께 쓰는 판단 구조, 용어, 원칙을 정리한다.
 인증 쪽 기초는 [Identity Fundamentals](../pki-identity/identity-fundamentals.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -22,7 +22,7 @@
 
 | 요소 | 뜻 | 예 |
 |------|----|----|
-| 주체 (Subject) | 행위를 요청하는 사람·서비스 | 사용자 `alice`, 서비스 계정 `billing-svc`, AI 에이전트 |
+| 주체 (Subject) | 행위를 요청하는 사람·서비스 | 사용자 `alice`, 서비스 계정(Service Account) `billing-svc`, AI 에이전트 |
 | 행위 (Action) | 하려는 동작 | 읽기, 수정, 삭제, 승인, 배포 |
 | 자원 (Resource / Object) | 행위의 대상 | 주문 `#1042`, S3 버킷, Kubernetes Pod, 문서 폴더 |
 | 조건 (Context / Environment) | 요청이 일어나는 상황 | 시간, 접속 위치, 기기 상태, 인증 강도, 위험 점수 |
@@ -140,7 +140,7 @@ flowchart LR
 
 - 허용만 누적하는 구조에서는 "특정 권한을 빼는" 표현이 불가능하다. 권한을 줄이려면 넓은 역할을 쪼개야 한다.
 - 단, 모델 하나에 거부 규칙이 없다고 시스템 전체에 거부가 없는 것은 아니다. Kubernetes API Server는 여러 인가 모듈을 설정 순서대로 묻고, 앞 모듈이 허용·거부를 내면 그 결과를 쓰며 의견 없음(NoOpinion)이면 다음 모듈로 넘긴다. 모두 의견이 없으면 거부한다. 그래서 RBAC 앞에 둔 Webhook 모듈은 명시적 거부를 낼 수 있다.
-- AWS 평가도 실제로는 신원 기반 정책만이 아니라 자원 기반 정책, 권한 경계(Permissions Boundary), 세션 정책, 조직 정책(SCP(Service Control Policy) 등)이 함께 작용한다. 위 표는 기본 원칙만 단순화한 것이다.
+- AWS 평가도 실제로는 신원 기반 정책(Identity-based Policy)만이 아니라 자원 기반 정책(Resource-based Policy), 권한 경계(Permissions Boundary), 세션 정책, 조직 정책(SCP(Service Control Policy) 등)이 함께 작용한다. 위 표는 기본 원칙만 단순화한 것이다.
 - 결정 값은 허용·거부 둘만 있는 것이 아니다. 정책이 적용되지 않음, 판단 오류(속성 조회 실패 등) 같은 상태도 있으며, PEP는 이를 **거부로 처리**해야 한다. 세부는 [5.2 XACML의 결정 값과 결합 알고리즘](#52-xacml의-결정-값과-결합-알고리즘)에 있다.
 
 ### 3.4 판단 근거는 언제 얻는가
@@ -173,7 +173,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | Kubernetes | API Server | 활성화된 인가 모듈(Node, RBAC, ABAC, Webhook 중 설정된 것)이 순서대로 사용자·그룹·동사·자원을 판단 |
 | 클라우드 | 각 클라우드 서비스 API | IAM 정책 평가기가 정책 문서·조건 키로 판단 |
 | 5G SBA(Service Based Architecture) | 서비스를 제공하는 NF(Network Function), 즉 NF Service Producer | NRF(Network Repository Function)가 발급한 Access Token의 서명·대상·범위·만료를 검증 |
-| AI 에이전트 | 도구 호출 게이트웨이 | 에이전트가 아니라 **위임한 사용자의 권한**과 허용된 도구 범위로 판단 |
+| AI 에이전트 | 도구 호출(Tool Calling) 게이트웨이 | 에이전트가 아니라 **위임한 사용자의 권한**과 허용된 도구 범위로 판단 |
 
 5G에서는 OAuth 2.0 역할이 정해져 있다. 정적 인가를 쓰지 않는 구성에서는 NRF가 인가 서버로 접근 권한을 확인해 Access Token을 발급하고, 서비스를 요청하는 NF Service Consumer가 클라이언트, 서비스를 제공하는 NF Service Producer가 자원 서버다.
 요청마다 NRF에 다시 묻는 것이 아니라 **Producer가 토큰을 직접 검증해** 서비스 제공 여부를 정하므로, Producer가 PEP 역할을 맡는다.

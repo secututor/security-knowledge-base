@@ -11,7 +11,7 @@ NIST·IETF·ISO/IEC·3GPP 같은 표준과 OWASP·CSA·ENISA 등의 지침, 연�
 
 - **[Security Fundamentals](security-fundamentals/README.md)** — 모든 영역의 공통 지식 (암호, PKI·신원(Identity), 접근 통제(Access Control), 위협 모델링(Threat Modeling), 보안 아키텍처, 개발·운영 보안, 거버넌스·위험·컴플라이언스, 네트워크·물리 보안 등)
   - **[Web & Application Security](security-fundamentals/web-app-security/README.md)** — 웹·API 보안 (OWASP Top 10, API Security Top 10 등)
-- **[Cloud Security](cloud-security/README.md)** — 클라우드 보안 (공동 책임 모델, IAM, 클라우드 네이티브, 데이터·네트워크 보호, 태세·컴플라이언스, 운영)
+- **[Cloud Security](cloud-security/README.md)** — 클라우드 보안 (공동 책임 모델(Shared Responsibility Model), IAM, 클라우드 네이티브, 데이터·네트워크 보호, 태세·컴플라이언스, 운영)
 - **[AI Security](ai-security/README.md)** — AI 보안 (LLM 보안, ML 보안, AI 거버넌스)
 - **[PQC Security](pqc-security/README.md)** — 양자 전환 보안 (양자 위협과 시점 판단, 표준·정책, 프로토콜·PKI 적용, 전환 실무, 영역별 적용, 준비도 점검)
 - **[5G Security](5g-security/README.md)** — 5G 이동통신망 보안 (3GPP 표준·ENISA·NIST·CISA·논문 교차 정리)

@@ -11,7 +11,7 @@
 |------|--------------------|------------------------|
 | 주로 묻는 것 | 권한 없는 접근·변경·중단을 막았는가? | 권한 있는 처리라도 목적·범위·방식이 적절한가? |
 | 피해자 | 주로 조직(자산·업무) | 주로 정보 주체(Data Subject, 개인) |
-| 대표 위험 | 유출, 변조, 서비스 중단 | 과도한 수집, 목적 외 이용, 추적·프로파일링, 투명성 부족, 본인 권리 무시 |
+| 대표 위험 | 유출, 변조, 서비스 중단 | 과도한 수집, 목적 외 이용, 추적·프로파일링, 투명성(Transparency) 부족, 본인 권리 무시 |
 
 - 두 영역은 겹치지만 같지 않다. 보안이 완벽해도 필요 이상으로 모으거나 알리지 않은 목적으로 쓰면 개인정보 보호 문제다. 반대로 개인정보 보호는 보안 통제(Security Control, 접근 통제(Access Control)·암호화·로그)가 없으면 지킬 수 없다.
 - 이 문서는 원칙, 주요 법의 구조, 처리 주체의 역할, 영향 평가, Privacy by Design, NIST Privacy Framework를 다룬다. 법·규제 전반과 조사는 [Legal, Regulatory & Investigations](legal-regulatory-investigations.md), 데이터 분류(Data Classification)와 수명주기 관리는 [Asset & Data Security](../asset-data-security/README.md)에서 다룬다.
@@ -56,7 +56,7 @@ flowchart LR
 
 | OECD 원칙 | 뜻 (요약) | GDPR 처리 원칙의 대응 (요약) |
 |-----------|----------|---------------------------|
-| 수집 제한 (Collection Limitation) | 적법·공정한 수단으로, 필요하면 본인이 알거나 동의한 상태에서 수집 | 적법성·공정성·투명성, 데이터 최소화(Data Minimization) |
+| 수집 제한 (Collection Limitation) | 적법·공정한 수단으로, 필요하면 본인이 알거나 동의한 상태에서 수집 | 적법성·공정성(Fairness)·투명성, 데이터 최소화(Data Minimization) |
 | 정보 정확성 (Data Quality) | 목적에 맞고 정확·완전·최신일 것 | 정확성 |
 | 목적 명확화 (Purpose Specification) | 수집 때 목적을 밝힘 | 목적 제한 |
 | 이용 제한 (Use Limitation) | 밝힌 목적 밖 이용·공개 금지(동의·법적 근거 예외) | 목적 제한 |
@@ -205,7 +205,7 @@ flowchart LR
 | Web·개발 | 수집 항목 최소화, 동의·거부 상태 관리, 권리 요청 처리 기능, 로그·분석 도구로의 개인정보 유입 차단 → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 사업자와의 처리 위탁 계약, 데이터 저장 지역과 국외 이전, 삭제 요청의 백업·복제본 반영 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자(SUPI(Subscription Permanent Identifier)) 보호, 위치 정보, 단말 추적 방지 → [5G UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md) |
-| AI | 학습 데이터의 개인정보, 모델을 통한 정보 노출, 자동화된 결정의 설명 → [AI Security](../../ai-security/README.md) |
+| AI | 학습 데이터(Training Data)의 개인정보, 모델을 통한 정보 노출, 자동화된 결정의 설명 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

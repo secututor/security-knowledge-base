@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, AICPA=미국공인회계사협회, IAASB=국제감사인증기준위원회, IIA=내부감사인협회(The Institute of Internal Auditors), CSA=Cloud Security Alliance, HHS=미국 보건복지부(Department of Health and Human Services), NERC=북미 전력 신뢰도 기관(North American Electric Reliability Corporation), PCI SSC=결제 카드 산업 보안 표준 위원회(Payment Card Industry Security Standards Council), EBA=유럽은행감독청(European Banking Authority), EDPB=유럽 데이터 보호 위원회(European Data Protection Board)
 
 클라우드를 쓰는 조직이 **감사를 받을 때 무엇이 달라지고, 직접 볼 수 없는 사업자 계층을 어떤 근거로 감사 범위에 넣으며, 감사를 미리 계획하고 준비하려면 무엇을 정해야 하는가**를 다루는 문서다.
-감사의 종류·통제 평가·감사 증거·발견사항 처리의 일반 개념은 [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md)에 있고, 사업자의 인증서·보증 보고서를 읽고 범위를 확인하는 방법은 [Cloud Assurance & Certifications](cloud-assurance-certifications.md)에 있다. 이 문서는 그 둘을 바탕으로 **클라우드 환경의 감사 요구가 설계·운영·계획에 미치는 영향**을 다룬다.
+감사의 종류·통제 평가·감사 증거·발견사항 처리의 일반 개념은 [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md)에 있고, 사업자의 인증서·보증 보고서(Assurance Report)를 읽고 범위를 확인하는 방법은 [Cloud Assurance & Certifications](cloud-assurance-certifications.md)에 있다. 이 문서는 그 둘을 바탕으로 **클라우드 환경의 감사 요구가 설계·운영·계획에 미치는 영향**을 다룬다.
 이 문서는 여러 사업자와 감사 실무에 공통으로 나타나는 구조를 바탕으로 쓴다. 감사 협조 방식과 제공 자료는 사업자와 계약에 따라 다르다.
 
 ## 1. 개요 (What)
@@ -34,7 +34,7 @@
 | 과제 | 왜 어려운가 | 대응 방향 |
 |------|-----------|----------|
 | 공유 계층 | 하이퍼바이저(Hypervisor)·물리 장비·사업자 관리망은 사업자 책임 영역이며 여러 고객이 함께 쓴다. 다중 테넌시와 운영 보안 때문에 고객이 직접 시험하기는 일반적으로 어렵다. 다만 계약·규제에 따라 접근·검사나 대체 보증 수단이 허용될 수 있다 | 사업자의 제3자 보증 자료와 계약상 감사권으로 확인하고, 그 범위·기간·예외를 검토 → [Cloud Assurance & Certifications 3.2 범위 확인](cloud-assurance-certifications.md#32-범위-확인) |
-| 테넌트 격리 | 고객 사이의 격리(Isolation)가 제대로 작동하는지는 고객 쪽에서 관찰할 수 있는 범위가 좁다 | 격리 통제가 보증 자료의 범위에 들어가는지 확인. 고객 쪽에서는 자기 네트워크·권한 경계를 점검 |
+| 테넌트 격리(Tenant Isolation) | 고객 사이의 격리(Isolation)가 제대로 작동하는지는 고객 쪽에서 관찰할 수 있는 범위가 좁다 | 격리 통제가 보증 자료의 범위에 들어가는지 확인. 고객 쪽에서는 자기 네트워크·권한 경계를 점검 |
 | 자원의 짧은 수명 | 가상 머신·컨테이너·함수가 자동으로 생기고 사라져, 감사 기간 동안의 모집단(Population)이 고정되지 않는다 | 자산 목록과 설정 기록을 시점별로 보존하고, 모집단을 추출한 원천·추출 기준·기준 시점(시간대 포함)·삭제된 자원의 이력 확보 방법·제외 근거를 기록 |
 | 추상화와 위치 | 데이터가 어느 물리 장비·시설에 있는지 고객이 특정하기 어렵고, 사업자 배치 용어(지역 등)가 물리 시설과 일대일로 대응하지 않을 수 있다 | 위치 요구는 사업자가 문서로 약속하는 범위(지역 선택, 데이터 위치 조건)로 확인 |
 | 사업자 쪽 변경 | 서비스 기능·기본값·하위 처리자가 감사 기간 중에도 바뀔 수 있다 | 사업자 변경 공지와 보고서 갱신을 추적하고, 감사 기간 중 변경을 기록 |
@@ -77,7 +77,7 @@ flowchart TB
 | 사업자 계층의 제3자 보증 | 사업자 보증 보고서·인증 범위에 들어가는 서비스·지역을 쓰거나, 범위 밖 서비스의 위험을 따로 평가·승인 |
 | 데이터 위치 증명 | 지역 선택과 데이터 위치 조건을 계약·설정으로 정하고, 백업·복제·지원 경로까지 확인 |
 | 직무 분리(Separation of Duties) | 운영 권한과 기록 보관·감사 권한을 다른 신원과 계정에 두기 |
-| 변경 승인의 증거 | 인프라 코드 배포 경로에 승인 기록을 남기고, 콘솔 직접 변경을 탐지·기록 |
+| 변경 승인의 증거 | 인프라 코드(IaC(Infrastructure as Code)) 배포 경로에 승인 기록을 남기고, 콘솔 직접 변경을 탐지·기록 |
 | 반복 감사의 부담 | 설정·권한·기록 상태를 자동으로 수집하는 증거 수집 체계를 두기 → [CSPM & Continuous Compliance 3.7 지속적 컴플라이언스와 증거](cspm-continuous-compliance.md#37-지속적-컴플라이언스와-증거) |
 
 - 감사 요구를 설계 단계에서 반영하지 않으면, 감사 직전에 기록이 없거나 범위를 좁힐 수 없다는 사실을 발견하게 된다. 기록은 나중에 켜도 과거 기간의 기록이 소급해 생기지 않는다.
@@ -257,7 +257,7 @@ flowchart TB
 | 영역 | 클라우드 감사의 쓰임 |
 |------|-------------------|
 | 5G | 통신 사업자가 망 기능을 클라우드에 배치하면, 통신 분야 감독 요구와 사업자 보증 자료를 함께 감사 범위에 넣는다 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
-| AI | AI 서비스·모델을 클라우드에서 운영할 때 학습 데이터 위치, 모델 제공자의 보증 자료, 데이터 사용 조건을 감사 범위에 넣는다 → [AI Security](../../ai-security/README.md) |
+| AI | AI 서비스·모델을 클라우드에서 운영할 때 학습 데이터(Training Data) 위치, 모델 제공자의 보증 자료, 데이터 사용 조건을 감사 범위에 넣는다 → [AI Security](../../ai-security/README.md) |
 | Web·API | 결제·의료 데이터를 다루는 웹 서비스는 업종 요구(카드 결제·의료 개인정보)의 범위를 계정·네트워크 분리(Network Segmentation)로 좁히고, 분리가 작동한다는 증거를 낸다 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)

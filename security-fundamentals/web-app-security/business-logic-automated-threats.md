@@ -136,7 +136,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 |------|------|
 | 재무 | 무료·할인 주문, 초과 환불, 쿠폰·포인트 남용, 결제 대행 수수료·차지백 |
 | 가용성(Availability) | 재고·좌석을 묶어 정상 고객이 못 삼(Denial of Inventory), 대량 요청 부하 |
-| 공정성·신뢰 | 한정 상품 재판매, 평점·후기 조작, 정상 고객의 불만 |
+| 공정성(Fairness)·신뢰 | 한정 상품 재판매, 평점·후기 조작, 정상 고객의 불만 |
 | 기밀성(Confidentiality) | 가격·재고·고객 정보 대량 수집, 계정 존재 여부 노출 |
 | 계정 | 자격 증명 대입으로 계정 탈취(Account Takeover) 후 포인트·결제 수단 악용 |
 
@@ -178,7 +178,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 많은 계정에 대한 로그인 실패, 실패 계정 대부분이 존재하지 않는 계정 | Credential Stuffing |
 | 소액 결제 실패의 연속, 서로 다른 카드 번호 다수 | Carding |
 
-- 업무 지표 이상은 SIEM(Security Information and Event Management) 규칙만으로 보기 어렵다. 업무 담당과 기준선을 함께 정하고 경보로 연결한다 → [Threat Detection](../security-operations/threat-detection.md)
+- 업무 지표 이상은 SIEM(Security Information and Event Management) 규칙만으로 보기 어렵다. 업무 담당과 기준선(Baseline)을 함께 정하고 경보로 연결한다 → [Threat Detection](../security-operations/threat-detection.md)
 
 ### 5.3 시험
 

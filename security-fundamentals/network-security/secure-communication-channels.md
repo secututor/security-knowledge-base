@@ -76,7 +76,7 @@ flowchart LR
 | 원격·가상 데스크톱 (VDI(Virtual Desktop Infrastructure)) | 화면과 입력만 오가고, 작업은 내부의 데스크톱에서 함 | 데이터가 단말에 덜 남음 | 클립보드·파일 전송·드라이브 연결을 허용하면 데이터가 나감. 접속 게이트웨이 보호 필요 |
 | 원격 데스크톱 포트 직접 노출 | 인터넷에서 내부 서버의 원격 데스크톱 포트로 바로 접속 | 구성이 단순 | 비밀번호 추측과 취약점 공격에 그대로 노출. 피해야 할 구성 |
 
-- 방식은 섞어 쓴다. 예를 들어 일반 업무 애플리케이션은 ZTNA로, 장비 관리는 VPN 뒤의 점프 서버로, 외부 협력사는 가상 데스크톱으로 연결할 수 있다.
+- 방식은 섞어 쓴다. 예를 들어 일반 업무 애플리케이션은 ZTNA로, 장비 관리는 VPN 뒤의 점프 서버(Jump Server)로, 외부 협력사는 가상 데스크톱으로 연결할 수 있다.
 - 어떤 방식이든 **접속 수단보다 접속 뒤의 범위**가 피해 크기를 정한다. 원격 사용자의 영역에서 필요한 서버와 포트만 허용하는 설계는 [Network Segmentation](../security-architecture/network-segmentation.md)에 있다.
 
 ### 3.2 VPN
@@ -137,7 +137,7 @@ flowchart LR
 | 점프 서버 (Jump Server, Bastion Host) | 관리자는 이 서버를 거쳐서만 관리 대상에 접속. 관리 대상은 점프 서버에서 오는 관리 접속만 허용 | 점프 서버 자체가 가장 강하게 지켜야 할 대상. 메일·웹 탐색 같은 일반 업무에 쓰지 않음 |
 | 관리망 (Management Network) | 관리 트래픽만 다니는 별도 영역 | 관리망과 사용자망을 잇는 예외 경로가 생기지 않게 관리 |
 | 대역 외 관리 (Out-of-band Management) | 콘솔 서버, 별도 회선·셀룰러 모뎀으로 장애 때도 장비에 닿는 경로 | 평소 쓰지 않아 잊히기 쉽다. 인증·기록·점검 대상에 포함 |
-| 특권 접근 관리 | 관리 계정의 비밀번호 보관, 필요할 때만 권한 부여, 세션 기록 | → [PAM](../access-control/pam.md) |
+| 특권 접근 관리 | 관리 계정의 비밀번호 보관, 필요할 때만 권한 부여, 세션 기록(Session Recording) | → [PAM](../access-control/pam.md) |
 
 - 관리 접속에는 개인 계정, 다중 인증, 명령·세션 기록을 기본으로 한다. 장비 관리 로그인의 중앙 인증과 명령 단위 인가(Authorization)는 [Network Access Control & Endpoint Security 3.3 AAA 프로토콜](network-access-control.md#33-aaa-프로토콜)에 있다.
 - 관리망을 영역으로 나누는 설계는 [Network Segmentation](../security-architecture/network-segmentation.md)에, 대역 내·대역 외 관리의 물리·논리 분리 기술은 [Network Virtualization & Edge](network-virtualization-edge.md)에 있다.
@@ -194,7 +194,7 @@ flowchart LR
 - 원칙은 **사업자 망을 신뢰 영역으로 보지 않는 것**이다. 기밀성(Confidentiality)이 필요한 트래픽은 회선 종류와 관계없이 IPsec이나 링크 계층 암호화(MACsec(Media Access Control Security))를 위에 얹는다([Secure Network Protocols 2.1 보호를 두는 계층](secure-network-protocols.md#21-보호를-두는-계층)).
 - 일부 정지궤도(GEO(Geostationary Earth Orbit)) 위성 링크에서 이동통신 백홀, 음성·문자, 기업 내부 통신 같은 트래픽이 암호화 없이 전송되어 수신 장비로 수동 관찰할 수 있었다는 연구(2025년 공개 등)가 보고되었다. 위성 사업자가 링크를 암호화한다고 가정하지 말고, 계약과 시험으로 확인하거나 직접 암호화한다.
 - 위성 서비스는 단말과 지상국, 그리고 사업자의 관리망으로 이루어진다. 지상국이나 관리·제어망이 침해되면 그 사업자 망에 연결된 많은 단말과 서비스로 영향이 번질 가능성이 있다(실제 범위는 관리망의 권한과 분리 구조에 따라 다르다). 그래서 위성 회선에 의존하는 업무는 대체 통신 경로를 함께 둔다([Recovery Strategies](../business-continuity/recovery-strategies.md)). 위성 통신의 무선 측면은 [Wireless & Mobile Network Security](wireless-security.md)에 있다.
-- 5G에서 기지국(gNB(next generation Node B))과 코어 사이의 제어 평면 구간(N2)과 사용자 평면 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
+- 5G에서 기지국(gNB(next generation Node B))과 코어 사이의 제어 평면(Control Plane) 구간(N2)과 사용자 평면 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
 
 ### 3.7 제3자 연결
 
@@ -282,7 +282,7 @@ sequenceDiagram
 | 주소 변환 장비 통과 | IKE는 보통 UDP(User Datagram Protocol) 500으로 시작하고, 주소 변환이 감지되면 이후 IKE와 ESP(Encapsulating Security Payload)를 UDP 4500으로 캡슐화(NAT-T(Network Address Translation Traversal)). 주소 변환이 없어도 처음부터 4500을 쓰는 구현도 있다 | 흔히 TCP(Transmission Control Protocol) 443을 써서 통과가 쉬움. 일부 제품은 DTLS나 별도 UDP 전송도 지원 |
 | 쓰임 | 사이트 간 연결, 관리형 기기의 원격 접속 | 원격 사용자 접속, 브라우저 포털 |
 
-- 위 비교는 경향이다. 같은 제품이 두 방식을 모두 지원하기도 하고, 상호 운용성은 제조사 구현에 좌우된다.
+- 위 비교는 경향이다. 같은 제품이 두 방식을 모두 지원하기도 하고, 상호 운용성(Interoperability)은 제조사 구현에 좌우된다.
 
 ### 5.2 음성·영상 보안 규격
 
@@ -321,7 +321,7 @@ sequenceDiagram
 
 | 점검 항목 | 확인할 증거 | 흔한 결함 |
 |-----------|------------|-----------|
-| 원격 접속 인증 | VPN·ZTNA·가상 데스크톱의 인증 설정, 다중 인증 적용 범위, 예외 계정 | 일부 그룹·서비스 계정 다중 인증 예외 |
+| 원격 접속 인증 | VPN·ZTNA·가상 데스크톱의 인증 설정, 다중 인증 적용 범위, 예외 계정 | 일부 그룹·서비스 계정(Service Account) 다중 인증 예외 |
 | 원격 접속 범위 | 원격 사용자 영역의 허용 규칙, ZTNA 정책 목록 | 내부망 전체 허용, 넓은 애플리케이션 그룹 |
 | 게이트웨이 운영 | 펌웨어 판과 패치 이력, 관리 인터페이스 노출 여부, 로그 전송 | 패치 지연, 인터넷에서 관리 화면 접근 가능 |
 | 분할 터널 | 터널 설정, 단말 보호 요구 조건 | 분할 터널인데 단말 통제 없음 |

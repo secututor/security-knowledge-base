@@ -9,7 +9,7 @@
 
 관리 평면(Management Plane)은 **클라우드 자원의 생성·설정·변경·삭제와 계정·권한 관리를 수행하는 인터페이스와 그 뒤의 처리 기능**이다. 웹 콘솔, 명령줄 도구, SDK(Software Development Kit), 인프라 코드(IaC(Infrastructure as Code)) 도구는 일반적으로 사업자가 제공하는 관리 API나 이를 중개하는 서비스 계층을 통해 관리 작업을 수행한다. 클라우드 문서에서는 제어 평면(Control Plane)이라는 용어를 같은 의미로 쓰는 경우가 많아 이 문서도 그렇게 쓰지만, 네트워크·분산 시스템 같은 다른 분야에서는 두 용어의 범위가 다를 수 있다.
 
-건물 관리 시스템에 비유할 수 있다. 세입자는 각자 사무실(데이터 평면)에서 일하지만, 관리 시스템으로는 출입 카드 발급, 층별 출입 권한, 감시 카메라 설정, 엘리베이터 운행을 모두 바꿀 수 있다. 관리 시스템 계정을 잃으면 문 하나를 여는 것이 아니라 건물 전체의 규칙이 바뀐다.
+건물 관리 시스템에 비유할 수 있다. 세입자는 각자 사무실(데이터 평면(Data Plane))에서 일하지만, 관리 시스템으로는 출입 카드 발급, 층별 출입 권한, 감시 카메라 설정, 엘리베이터 운행을 모두 바꿀 수 있다. 관리 시스템 계정을 잃으면 문 하나를 여는 것이 아니라 건물 전체의 규칙이 바뀐다.
 
 | 질문 | 절 |
 |------|:---:|
@@ -43,7 +43,7 @@ flowchart LR
 | 구분 | 관리 평면 | 데이터 평면 (Data Plane) |
 |------|----------|------------------------|
 | 하는 일 | 자원과 설정을 만들고 바꿈 | 자원이 실제 업무 요청을 처리 |
-| 예 | 가상 머신 생성, 보안 그룹 규칙 변경, 저장소 정책 변경, 권한 부여, 로그 설정 | 웹 요청 처리, 저장소 객체 읽기·쓰기, 데이터베이스 질의 |
+| 예 | 가상 머신 생성, 보안 그룹(Security Group) 규칙 변경, 저장소 정책 변경, 권한 부여, 로그 설정 | 웹 요청 처리, 저장소 객체 읽기·쓰기, 데이터베이스 질의 |
 | 접근 경로 | 사업자가 제공하는 관리 엔드포인트 (공개 엔드포인트가 많고, 서비스에 따라 사설 접근 가능) | 고객이 설정한 네트워크 경로와 서비스 엔드포인트 |
 | 통제 수단 | 관리 신원과 정책, 조직 수준 정책, 감사 로그 | 네트워크 규칙, 애플리케이션 인증·인가(Authorization), 자원 정책 |
 
@@ -54,7 +54,7 @@ flowchart LR
 ### 2.2 왜 핵심 신뢰 경계인가
 
 - **한 번의 호출로 넓은 범위가 바뀐다.** 방화벽 규칙, 권한, 암호화 키 정책, 로그 설정, 백업 삭제가 모두 같은 인터페이스에 있다. 공격자는 데이터를 훔치는 데 그치지 않고 탐지를 끄고 복구 수단을 지울 수 있다.
-- **조직 네트워크 경계 밖에 있을 수 있다.** 관리 API는 사업자의 관리 엔드포인트로 제공되며, 공개 네트워크에서 접근 가능한 엔드포인트가 있으면 자격 증명(Credential)만으로 어디서든 호출될 수 있다. 이때는 내부망 분리만으로 관리 API 접근을 통제하기 어려우므로 **신원·권한·접근 조건**을 함께 적용한다. 서비스에 따라 출발지 네트워크, 관리 단말 상태, 사설 엔드포인트, 콘솔 자체의 사설 접근으로 경로를 더 제한할 수 있다 → [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md)
+- **조직 네트워크 경계 밖에 있을 수 있다.** 관리 API는 사업자의 관리 엔드포인트로 제공되며, 공개 네트워크에서 접근 가능한 엔드포인트가 있으면 자격 증명(Credential)만으로 어디서든 호출될 수 있다. 이때는 내부망 분리만으로 관리 API 접근을 통제하기 어려우므로 **신원·권한·접근 조건**을 함께 적용한다. 서비스에 따라 출발지 네트워크, 관리 단말 상태, 사설 엔드포인트(Private Endpoint), 콘솔 자체의 사설 접근으로 경로를 더 제한할 수 있다 → [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md)
 - **사람과 기계가 함께 쓴다.** 관리자뿐 아니라 배포 파이프라인, 인프라 코드 도구, 모니터링 도구, 서드파티 연동이 관리 권한을 가진다. 기계 자격 증명은 오래 살아 있고 코드·설정 파일로 새기 쉽다.
 - **사업자 쪽 관리 기능도 공격 표면(Attack Surface)이다.** 고객은 사업자 내부 관리 기능을 보지 못한다. 사업자 관리 계층의 결함이 여러 고객에게 영향을 줄 수 있으므로, 보증 자료와 사업자의 보안 공지로 확인한다 → [Shared Responsibility Model](shared-responsibility-model.md)
 
@@ -67,7 +67,7 @@ flowchart LR
 | 웹 콘솔 | 사람이 브라우저로 자원을 보고 바꿈 | 피싱 저항 인증, 세션 수명, 콘솔 접속 조건(기기·위치), 최고 권한 계정의 일상 사용 금지 |
 | 관리 API | 관리 작업의 통로. 요청마다 신원을 인증하고 정책으로 인가 | 서명된 요청과 임시 자격 증명, 호출 감사, 접근 조건(네트워크·기기) 정책 |
 | 명령줄 도구 (CLI(Command-Line Interface)) | 관리자가 터미널에서 관리 API를 호출 | 단말에 저장되는 자격 증명·캐시, 프로필 분리, 도구 무결성(Integrity) |
-| SDK | 애플리케이션·스크립트가 관리 API를 호출 | 코드 안 자격 증명 금지, 워크로드 신원 사용 |
+| SDK | 애플리케이션·스크립트가 관리 API를 호출 | 코드 안 자격 증명 금지, 워크로드 신원(Workload Identity) 사용 |
 | 인프라 코드 도구 | 원하는 상태를 코드로 적고 도구가 API를 호출해 맞춤 | 실행 권한의 범위, 상태 파일 보호, 공급자 플러그인·모듈의 출처, 변경 검토 |
 | 조직 관리 기능 | 여러 계정을 묶고 상위 정책을 적용 | 조직 관리 계정의 보호, 권한 상한 정책, 계정 생성·이동 통제 |
 | 서드파티 연동 | 비용 관리·보안 점검·모니터링 도구가 위임받은 권한으로 API 호출 | 위임 권한의 범위, 외부 신원 연동 조건, 연동 목록과 정기 검토 |
@@ -82,7 +82,7 @@ flowchart LR
 |------|--------|-------------|
 | 예약 실행 (Scheduling) | 고객이 예약 작업·스케줄러·이벤트 트리거 기능으로 정해진 시각·주기·조건에 명령이나 코드를 실행(자원 시작·중지, 백업, 스냅숏, 스크립트) | 예약 작업이 쓰는 실행 역할의 권한, 예약 작업·이벤트 트리거 목록의 정기 검토. 공격자가 악성 작업을 주기적으로 실행하거나 지속 거점(Persistence)으로 악용할 수 있음 |
 | 자원 배치 스케줄링 | 사업자 내부 스케줄러가 가상 머신·컨테이너·작업을 어느 물리 호스트나 실행 노드에 둘지 결정 | 고객이 직접 조작하는 예약 작업과 다른 사업자 내부 기능. 고객은 배치 옵션(전용 호스트, 분산 배치 규칙)으로만 영향을 줌 |
-| 오케스트레이션 (Orchestration) | 여러 서비스·자원의 생성과 연결을 하나의 흐름으로 자동 수행(템플릿·인프라 코드 배포, 자동 확장, 워크플로) | 오케스트레이터는 넓은 권한을 가지므로 실행 신원 최소화, 템플릿과 입력 값의 검토, 배포 이력 보존 |
+| 오케스트레이션 (Orchestration) | 여러 서비스·자원의 생성과 연결을 하나의 흐름으로 자동 수행(템플릿·인프라 코드 배포, 자동 확장(Auto Scaling), 워크플로) | 오케스트레이터는 넓은 권한을 가지므로 실행 신원 최소화, 템플릿과 입력 값의 검토, 배포 이력 보존 |
 | 유지보수 (Maintenance) | 관리형 서비스의 패치·판 갱신 일정, 사업자의 호스트 유지보수, 고객이 정하는 유지보수 기간 | 유지보수 기간과 알림 설정, 자동 판 갱신 정책, 유지보수가 미뤄질 때의 위험 |
 
 - 자동화는 사람 실수를 줄이지만 **실수를 대량으로 복제**하기도 한다. 잘못된 템플릿 하나가 수백 개 자원에 같은 공개 설정을 만든다. 템플릿과 인프라 코드는 배포 전에 검사하고, 배포 후 설정 차이(Drift)를 감시한다 → [CI/CD Pipeline Security 3.6 IaC 검사](../../security-fundamentals/secure-development/cicd-pipeline-security.md#36-iac-검사)
@@ -91,7 +91,7 @@ flowchart LR
 
 ### 3.3 관리 도구의 설치와 구성
 
-관리 도구는 관리자 단말, 점프 서버, 배포 파이프라인 러너에 설치된다. 도구가 놓인 곳이 곧 관리 권한이 있는 곳이므로, **설치 경로·자격 증명 저장·실행 환경**을 함께 관리한다.
+관리 도구는 관리자 단말, 점프 서버(Jump Server), 배포 파이프라인 러너에 설치된다. 도구가 놓인 곳이 곧 관리 권한이 있는 곳이므로, **설치 경로·자격 증명 저장·실행 환경**을 함께 관리한다.
 
 | 단계 | 할 일 | 이유 |
 |------|------|------|
@@ -115,7 +115,7 @@ flowchart LR
 | 탐지 회피 | 감사 로그·탐지 기능 끄기, 로그 보존 기간(Retention Period) 축소, 경보 규칙 삭제 | 이후 활동이 기록되지 않음 | Disable or Modify Cloud Log |
 | 파괴·인질 | 백업·스냅숏 삭제, 키 삭제 예약, 자원 대량 삭제 후 금전 요구 | 복구 불가, 업무 중단 | Data Destruction, Inhibit System Recovery, Modify Cloud Compute Infrastructure — 세부 행위에 따라 다르며 키 삭제 예약에 대응하는 단일 공통 기법은 없음 |
 | 자원 남용 | 대량 연산 자원 생성(암호화폐 채굴 등), 한도 상향 요청 | 비용 폭증, 서비스 한도 고갈 | Resource Hijacking |
-| 지속 거점 | 새 관리 사용자·접근 키 생성, 외부 계정·IdP·테넌트에 대한 신뢰 관계 추가, 예약 작업·이벤트 트리거 등록 | 자격 증명을 바꿔도 접근이 남음 | Create Account(Cloud Account), Account Manipulation(Additional Cloud Credentials), Domain or Tenant Policy Modification, Scheduled Task/Job, Event Triggered Execution |
+| 지속 거점 | 새 관리 사용자·접근 키 생성, 외부 계정·IdP·테넌트에 대한 신뢰 관계(Trust Relationship) 추가, 예약 작업·이벤트 트리거 등록 | 자격 증명을 바꿔도 접근이 남음 | Create Account(Cloud Account), Account Manipulation(Additional Cloud Credentials), Domain or Tenant Policy Modification, Scheduled Task/Job, Event Triggered Execution |
 | 관리 도구 공급망 | 변조된 관리 도구·인프라 코드 모듈·플러그인, 파이프라인의 외부 작업, 관리 에이전트, 침해된 파이프라인 | 정상 배포 흐름 안에서 관리 권한 악용 | Supply Chain Compromise, Trusted Relationship |
 | 사업자 관리 계층의 결함 | 사업자 관리 서비스의 취약점(Vulnerability)이나 내부자 | 고객 통제 밖에서 여러 고객에 영향 | 단일 기법이 아니라 공격 대상·취약점 범주 |
 
@@ -135,7 +135,7 @@ flowchart LR
 | 감사 로그 보호 | 모든 계정·지역의 관리 이벤트를 운영 계정과 분리된 보안 전용 계정·프로젝트나 별도 보안 영역(Security Zone)으로 중앙 수집한다. 저장소에는 최소 권한, 역할 분리, 변경 불가능한 보존(WORM(Write Once Read Many) 등), 암호화, 접근 감사를 적용하고, 보존 기간·삭제 권한·법적 보존(Legal Hold)을 함께 정한다. 데이터 접근 로그는 서비스별 기본 설정을 확인해 필요한 범위를 켠다 → [Security Logging 3.7 무결성과 접근 통제](../../security-fundamentals/security-operations/security-logging.md#37-무결성과-접근-통제) |
 | 변경 통제 | 운영 환경 변경은 인프라 코드와 검토를 거쳐 배포하고, 콘솔 직접 변경은 예외로 기록한다. 설정 차이를 감시해 승인되지 않은 변경을 찾는다 |
 | 위험 작업 보호 | 백업·키·로그 삭제에 삭제 보호·지연 삭제·다중 승인을 건다. 백업은 별도 계정에 둔다 → [Resilience & Recovery 3.2 백업과 격리](../../security-fundamentals/security-architecture/resilience-recovery.md#32-백업과-격리) |
-| 비상 접근 | IdP 장애에 대비한 비상 계정(Break-glass)을 소수로 두고, 사용 시 경보와 사후 검토 → [PAM 3.4 비상 계정 (Break-glass)](../../security-fundamentals/access-control/pam.md#34-비상-계정-break-glass) |
+| 비상 접근(Break-glass Access) | IdP 장애에 대비한 비상 계정(Break-glass)을 소수로 두고, 사용 시 경보와 사후 검토 → [PAM 3.4 비상 계정 (Break-glass)](../../security-fundamentals/access-control/pam.md#34-비상-계정-break-glass) |
 | 서드파티 연동 관리 | 외부 도구에 준 권한과 신뢰 관계를 목록화하고, 외부 신원 연동에는 연동 대상을 특정하는 조건을 건다 |
 
 - 이 원칙들은 하나로 충분하지 않다. 인증이 뚫려도 상한 정책과 삭제 보호가 피해를 줄이고, 둘 다 뚫려도 별도 계정의 로그와 백업이 조사와 복구를 가능하게 한다 → [Defense in Depth](../../security-fundamentals/security-architecture/defense-in-depth.md)
@@ -182,7 +182,7 @@ flowchart LR
 |------|---------------------------|
 | Web·개발 | 배포 파이프라인이 관리 API로 웹 서비스를 배포한다. 파이프라인의 실행 신원이 관리 평면 권한의 대부분을 쥐므로 파이프라인 보안이 곧 관리 평면 보안이다 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md) |
 | 5G | 클라우드 네이티브 망 기능은 오케스트레이터와 관리 시스템이 배포·확장·복구한다. 이 관리 계층이 침해되면 망 기능 설정과 배치가 바뀐다 → [5G Security](../../5g-security/README.md) |
-| AI | 학습·서빙 플랫폼의 관리 API로 모델 저장소, 학습 데이터 접근 권한, 추론 엔드포인트 공개 여부가 정해진다. 고가 가속기 자원은 자원 남용의 표적이 된다 → [AI Security](../../ai-security/README.md) |
+| AI | 학습·서빙 플랫폼의 관리 API로 모델 저장소(Model Registry), 학습 데이터(Training Data) 접근 권한, 추론(Inference) 엔드포인트 공개 여부가 정해진다. 고가 가속기 자원은 자원 남용의 표적이 된다 → [AI Security](../../ai-security/README.md) |
 
 ## 5. 심화 (Advanced)
 
@@ -210,7 +210,7 @@ flowchart LR
 
 | 항목 | 사업자 | 고객 | 고객의 증거 |
 |------|-------|------|------------|
-| 관리 API 기반 시설·가용성(Availability) | 운영·보호 | 사업자 보증 자료 확인 | 보증 보고서 검토 기록 |
+| 관리 API 기반 시설·가용성(Availability) | 운영·보호 | 사업자 보증 자료 확인 | 보증 보고서(Assurance Report) 검토 기록 |
 | 관리 신원·정책 기능 | 기능 제공 | 신원 구성, 정책 설계, 최고 권한 계정 보호 | 계정·역할·정책 목록, MFA 적용 현황 |
 | 감사 로그 | 기록 기능 제공 | 기록 범위 활성화, 별도 보관, 보존·분석 | 로그 설정, 보관 저장소 정책 |
 | 조직 수준 정책 | 기능 제공 | 상한 정책 설계와 적용 | 정책 목록과 적용 범위 |
@@ -225,7 +225,7 @@ flowchart LR
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
 | *NIST SP 800-210* | 클라우드 시스템의 접근 통제(Access Control) 일반 지침. 서비스 모델별 접근 통제 고려사항 |
-| *NIST SP 800-53 Rev. 5* | 계정 관리, 최소 권한, 감사 기록, 구성 관리(Configuration Management) 통제 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](../../security-fundamentals/governance-risk-compliance/control-frameworks.md#33-nist-sp-800-53-rev-5) |
+| *NIST SP 800-53 Rev. 5* | 계정 관리, 최소 권한, 감사 기록(Audit Log), 구성 관리(Configuration Management) 통제 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](../../security-fundamentals/governance-risk-compliance/control-frameworks.md#33-nist-sp-800-53-rev-5) |
 | *ISO/IEC 27017* | 클라우드 서비스 고객과 사업자에게 적용되는 정보보안 통제와 구현 지침. 관리자 운영, 서비스 운영과 감시 관련 고려사항을 포함한다. 관리 평면의 기술 요구를 독립 영역으로 규정하는 표준은 아니다 |
 | CSA *Security Guidance for Critical Areas of Focus in Cloud Computing* | 관리 평면을 클라우드 보안의 핵심 영역으로 다루는 관점 |
 | CSA CCM 4.1 | 신원·접근, 로깅·감시, 변경 관리(Change Management) 영역의 통제와 책임 안내 |

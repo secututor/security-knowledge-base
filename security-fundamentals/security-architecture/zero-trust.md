@@ -72,7 +72,7 @@ Zero Trust는 공격자가 이미 네트워크 안에 있을 수 있다고 본�
 - PE와 PA를 합쳐 PDP(Policy Decision Point)라고 부른다. 판단과 집행을 나누는 일반 구조는 [Access Control Fundamentals 2.2 판단과 집행의 분리](../access-control/access-control-fundamentals.md#22-판단과-집행의-분리)에 있다.
 - PE의 판단에는 여러 정보 원천이 입력으로 쓰인다. *NIST SP 800-207*이 예로 드는 것은 기기 상태를 진단·완화하는 CDM(Continuous Diagnostics and Mitigation) 시스템, 위협 정보, 네트워크·시스템 활동 로그, 데이터 접근 정책, 기업 신원 관리 인프라, 주체·자산 데이터베이스와 관찰된 상태, 자원별 접근 요구사항이다.
   PKI(Public Key Infrastructure)와 SIEM(Security Information and Event Management)은 신원 검증과 보안 이벤트 분석을 지원하는 연계 시스템으로 함께 쓰인다.
-- PE·PA·PEP 사이의 정책 결정과 제어 통신은 **제어 평면**, 주체와 자원 사이의 실제 애플리케이션 데이터 통신은 **데이터 평면**으로 나눈다. 제어 평면은 별도로 보호한다.
+- PE·PA·PEP 사이의 정책 결정과 제어 통신은 **제어 평면**(Control Plane), 주체와 자원 사이의 실제 애플리케이션 데이터 통신은 **데이터 평면**(Data Plane)으로 나눈다. 제어 평면은 별도로 보호한다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -126,7 +126,7 @@ PE가 요청을 평가하는 방식(신뢰 알고리즘)은 크게 두 축으로
 | | 맥락 반영(Contextual) | 주체의 최근 행동 이력을 함께 반영 (예: 평소와 다른 대량 조회) |
 
 - 점수 기반은 유연하지만 왜 거부됐는지 설명하기 어렵다. 중요한 자원일수록 조건 기반의 명확한 규칙을 함께 둔다.
-- 맥락 반영은 이전 요청과 행위를 함께 본다는 뜻이며, 반드시 머신러닝 기반이라는 뜻은 아니다. 탐지 능력을 높이지만, 행동 이력을 저장·분석하는 구성요소가 새 공격 표면이 된다.
+- 맥락 반영은 이전 요청과 행위를 함께 본다는 뜻이며, 반드시 머신러닝(ML(Machine Learning)) 기반이라는 뜻은 아니다. 탐지 능력을 높이지만, 행동 이력을 저장·분석하는 구성요소가 새 공격 표면이 된다.
 
 ### 3.5 성숙도 모델
 
@@ -157,7 +157,7 @@ CISA의 Zero Trust Maturity Model Version 2.0은 전환 정도를 다섯 기둥(
 Zero Trust는 기존 경계 중심 구조와 **함께 쓰면서** 단계적으로 옮긴다. *NIST SP 800-207*이 설명하는 전환 흐름을 정리하면 다음과 같다. 기존 네트워크를 한 번에 바꾸지 않고 업무 흐름 단위로 옮기는 것이 핵심이다.
 
 1. **기반 목록화** — 기업 전체의 주체, 자산, 업무 프로세스, 트래픽 흐름과 의존 관계를 파악한다.
-   주체에는 사람뿐 아니라 서비스 계정, 워크로드 같은 비인간 주체(NPE(Non-Person Entity))도 넣는다. 목록에 없는 자산에는 정책을 적용할 수 없다.
+   주체에는 사람뿐 아니라 서비스 계정(Service Account), 워크로드 같은 비인간 주체(NPE(Non-Person Entity))도 넣는다. 목록에 없는 자산에는 정책을 적용할 수 없다.
 2. **대상 업무 프로세스 선정** — 중요도만이 아니라 위험과 ZTA 적용 효과를 함께 보고 첫 대상을 고른다.
 3. **대상 흐름의 주체·자산 식별과 위험 분석** — 그 업무 흐름에 관여하는 주체와 자산, 보안 요구사항(Security Requirements)을 정리한다.
 4. **대상 흐름의 정책 수립** — 누가 어떤 조건에서 무엇에 접근하는지 정한다.
@@ -173,8 +173,8 @@ Zero Trust는 기존 경계 중심 구조와 **함께 쓰면서** 단계적으�
 | 영역 | Zero Trust 적용 |
 |------|------------------|
 | 사내 업무 | VPN 대신 애플리케이션 단위 접근, 기기 상태와 피싱 저항 MFA를 조건으로 하는 조건부 접근 |
-| Cloud | 계정·자원 단위 정책, 워크로드 신원 기반 서비스 간 인증, 관리 API 접근의 조건부 정책 → [Cloud Security](../../cloud-security/README.md) |
-| 클라우드 네이티브 | 서비스 메시의 상호 TLS(Transport Layer Security)로 서비스 신원을 확인하고, 신원 기반 정책과 네트워크 정책을 함께 적용 → [Workload Identity](../pki-identity/workload-identity.md) |
+| Cloud | 계정·자원 단위 정책, 워크로드 신원(Workload Identity) 기반 서비스 간 인증, 관리 API 접근의 조건부 정책 → [Cloud Security](../../cloud-security/README.md) |
+| 클라우드 네이티브 | 서비스 메시의 상호 TLS(Transport Layer Security)로 서비스 신원(Service Identity)을 확인하고, 신원 기반 정책(Identity-based Policy)과 네트워크 정책을 함께 적용 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 5G | 망 내부라고 NF(Network Function)를 신뢰하지 않고, SBA(Service Based Architecture)에서 NF 간 상호 인증과 토큰 기반 인가로 서비스 호출마다 판단 → [5G Security](../../5g-security/README.md) |
 | AI | 에이전트의 도구 호출마다 사용자 권한으로 인가, 검색 문서에도 접근 정책 적용, 모델 자체를 신뢰된 주체로 보지 않음 → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |
 
@@ -189,7 +189,7 @@ Zero Trust는 잘못 이해하면 이름만 바뀐 경계 보안이 된다.
 | 로그인 시점에만 판단 | 세션 중 기기 침해·권한 변경이 반영되지 않음 | 세션 단위 판단, 상태 변화 시 재평가·회수 |
 | 사람만 대상으로 하고 서비스 계정·워크로드는 제외 | 비인간 주체가 넓은 권한으로 남음 | NPE를 주체 목록에 넣고 워크로드 신원 적용 |
 | PDP를 이중화하지 않음 | 장애 시 전체 접근 중단 또는 무제한 허용 | 이중화, 장애 시 동작을 자원별로 사전 결정 |
-| PDP·PA 관리 권한을 약하게 보호 | 정책을 바꾸면 모든 판단이 공격자 뜻대로 | 관리 평면 분리, 피싱 저항 MFA, 변경 승인과 기록 |
+| PDP·PA 관리 권한을 약하게 보호 | 정책을 바꾸면 모든 판단이 공격자 뜻대로 | 관리 평면(Management Plane) 분리, 피싱 저항 MFA, 변경 승인과 기록 |
 | 너무 넓은 정책 ("직원은 모든 앱 허용") | 판단 단위가 작아지지 않음 | 업무 흐름 단위로 자원별 정책 |
 | 기기 상태를 확인할 수 없는 경로를 예외로 방치 | 예외 경로가 공격 경로 | 포털 모델·제한된 권한 등 대체 통제와 잔여 위험(Residual Risk) 기록 |
 | 관찰 모드에서 멈춤 | 기록만 있고 차단은 없음 | 집행 전환 기준과 일정 |

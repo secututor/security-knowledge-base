@@ -152,7 +152,7 @@
 | 영역 | 화재 보호가 쓰이는 곳 |
 |------|------|
 | Web·사내 시스템 | 사내 서버실의 감지기 배치, 휴대용 소화기 종류, 서버실 가연물 관리 |
-| Cloud | 데이터센터의 감지·소화 설비는 사업자 책임이며 고객은 보증 자료로 확인한다. 시설 단위 화재에는 지역·가용 영역 분산으로 대비한다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 데이터센터의 감지·소화 설비는 사업자 책임이며 고객은 보증 자료로 확인한다. 시설 단위 화재에는 지역·가용 영역(Availability Zone) 분산으로 대비한다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 국사·기지국 함체의 배터리 화재 위험, 무인 사이트의 원격 화재 감지와 통보 → [5G Security](../../5g-security/README.md) |
 | AI | 고밀도 연산 장비와 대용량 배터리 설비의 열 관리, 통로 밀폐 구조 안의 감지 → [AI Security](../../ai-security/README.md) |
 

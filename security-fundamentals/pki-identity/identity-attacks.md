@@ -55,7 +55,7 @@ flowchart TD
 
 - **계정 잠금만으로는 Spraying을 막지 못한다.** 계정마다 한두 번만 시도하기 때문이다. 출발지·전체 실패율 기준의 속도 제한과 이상 탐지가 함께 있어야 한다.
 - **계정 잠금은 공격 도구가 되기도 한다.** 잠금 임계값이 낮으면 공격자가 일부러 실패를 일으켜 정상 사용자를 잠근다(가용성(Availability) 공격). 영구 잠금보다 점진적 지연, 봇 탐지 챌린지(CAPTCHA(Completely Automated Public Turing test to tell Computers and Humans Apart) 등), 위험 기반 추가 인증이 낫다. 잠긴 상태에서도 정상 사용자가 복구 절차로 들어올 길을 남겨 둔다.
-- Credential Stuffing 방어의 핵심은 **MFA**(가능하면 피싱 저항 인증)와 **유출 비밀번호 차단 목록**이다. 여기에 속도 제한, 봇 탐지, IP 평판, 기기·연결 특성 분석을 겹쳐 쓴다. IP 하나를 차단하는 방식은 프록시 네트워크로 쉽게 우회되고, 클라이언트 지문은 위조할 수 있어 단독 방어로 쓰지 않는다.
+- Credential Stuffing 방어의 핵심은 **MFA**(가능하면 피싱 저항 인증)와 **유출 비밀번호 차단 목록(Denylist)**이다. 여기에 속도 제한, 봇 탐지, IP 평판, 기기·연결 특성 분석을 겹쳐 쓴다. IP 하나를 차단하는 방식은 프록시 네트워크로 쉽게 우회되고, 클라이언트 지문은 위조할 수 있어 단독 방어로 쓰지 않는다.
 - 오프라인 크래킹 방어는 저장 방식이다. 느린 비밀번호 해시와 Salt를 쓴다 → [Hashing & MAC](../cryptography/hashing-mac.md)
 - 비밀번호 정책의 표준 요구는 [Authentication Methods 5.1 NIST SP 800-63B-4의 비밀번호 요구사항](authentication-methods.md#51-nist-sp-800-63b-4의-비밀번호-요구사항)을 참조한다.
 
@@ -142,7 +142,7 @@ sequenceDiagram
 | 토큰 서명 키 탈취 | 인가 서버·IdP의 JWT(JSON Web Token) 서명 키 유출 | 임의 토큰 위조 → [Token Security](token-security.md) |
 | Golden Ticket | `krbtgt` 키로 TGT(Ticket Granting Ticket) 위조 | 도메인 전체 장악 → [Enterprise Identity](enterprise-identity.md) |
 | 연합 신뢰 변조 | IdP에 새 신뢰 도메인·인증서 추가, 연합 설정 변경 | 공격자 IdP가 발급한 신원을 정상으로 인정 |
-| 워크로드 자격 증명 탈취 | SSRF(Server-Side Request Forgery)로 메타데이터 서비스 호출, CI/CD 토큰·Service Account 토큰 탈취 | 클라우드 권한 획득 → [Workload Identity](workload-identity.md) |
+| 워크로드 자격 증명 탈취 | SSRF(Server-Side Request Forgery)로 메타데이터 서비스(Metadata Service) 호출, CI/CD 토큰·Service Account 토큰 탈취 | 클라우드 권한 획득 → [Workload Identity](workload-identity.md) |
 
 - Golden SAML 조사는 IdP 인증 로그만 보지 않는다. 토큰을 받아들인 SP·클라우드 서비스의 로그인 기록(발급자, 토큰 수명, 위치, Claim 이상), IdP 서버의 서명 키·인증서 접근·변경 기록을 함께 분석한다.
 - 발급자 장악은 **사용자 비밀번호 재설정으로 끝나지 않는다.** 서명 키 교체(Key Rotation), 신뢰 설정 점검, 이미 발급된 토큰·세션 폐기가 함께 필요하다.
@@ -175,7 +175,7 @@ sequenceDiagram
 | 기업 | Spraying → MFA Fatigue → 내부 확산(Pass-the-Hash·Kerberoasting) → 도메인 장악으로 이어지는 흐름 → [Enterprise Identity](enterprise-identity.md) |
 | Cloud | 유출된 장기 Access Key, 콘솔 세션 쿠키 탈취, 메타데이터 서비스 악용, 악성 OAuth 앱 동의 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | 5G | 가입자 인증 메시지의 중계, NF(Network Function) 간 서비스 접근 토큰의 탈취·재사용 → [Authentication Relay](../../5g-security/security-risks/02-auth-nas/02-04-Authentication_Relay.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
-| AI | AI 에이전트가 가진 토큰을 프롬프트 인젝션으로 유출·오용하게 하는 공격, 에이전트에 과한 위임 권한 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
+| AI | AI 에이전트가 가진 토큰을 프롬프트 인젝션(Prompt Injection)으로 유출·오용하게 하는 공격, 에이전트에 과한 위임 권한 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
 ## 4. 보안 관점 (Security Relevance)
 

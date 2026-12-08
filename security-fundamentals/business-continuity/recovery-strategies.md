@@ -189,7 +189,7 @@ flowchart LR
 | 사내 IT | 원격지 백업과 오프라인 사본, 대체 데이터센터 또는 상업 복구 서비스, 원격 근무 전환 |
 | Cloud | 다른 지역·다른 계정으로의 백업 복사, 지역 간 대기 구성(Pilot Light·Warm Standby), 다중 지역 동시 운영, 사업자 전체 장애에 대비한 데이터 반출 경로 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 코어 NF(Network Function)의 지역 이중화, 망 장비 예비품과 공급자 지원 계약, 재난 시 이동식 기지국 배치 → [5G Security](../../5g-security/README.md) |
-| AI | 모델·가중치·학습 데이터·설정의 버전별 백업, 외부 모델 서비스의 대체 제공자, 장애 시 사람 처리 전환 → [AI Security](../../ai-security/README.md) |
+| AI | 모델·가중치(Weight)·학습 데이터(Training Data)·설정의 버전별 백업, 외부 모델 서비스의 대체 제공자, 장애 시 사람 처리 전환 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

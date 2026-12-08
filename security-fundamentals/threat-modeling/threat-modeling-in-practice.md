@@ -77,7 +77,7 @@ flowchart LR
 | 브라우저 ↔ API | S: 탈취된 토큰 재사용 / I: 브라우저 저장소의 토큰을 XSS(Cross-Site Scripting)로 탈취 | 짧은 토큰 수명, 토큰 저장 위치 설계, XSS 방어 | [Token Security](../pki-identity/token-security.md) |
 | 사용자 ↔ 사용자(객체) | E: 객체 ID 변경으로 남의 데이터 접근 | 객체 단위 인가 | [Authorization Attacks](../access-control/authorization-attacks.md) |
 | API ↔ IdP | S: 토큰 서명·발급자·대상 미검증 | 서명·`iss`·`aud`·만료 검증 | [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md) |
-| API → 외부 웹훅 URL | I·E: 사용자가 지정한 URL로 내부 자원에 요청(SSRF(Server-Side Request Forgery)) | 허용 목록, 내부 주소 차단, 별도 송신 구간 | — |
+| API → 외부 웹훅 URL | I·E: 사용자가 지정한 URL로 내부 자원에 요청(SSRF(Server-Side Request Forgery)) | 허용 목록(Allowlist), 내부 주소 차단, 별도 송신 구간 | — |
 | 운영자 ↔ 관리 API | S·E: 관리 기능이 일반 API와 같은 경로·인증 | 관리 경로 분리, 강한 인증, 접근 경로 제한 | [PAM](../access-control/pam.md) |
 
 ### 3.2 Cloud
@@ -86,15 +86,15 @@ flowchart LR
 
 | 신뢰 경계 | 대표 위협 | 대응 | 관련 문서 |
 |-----------|-----------|------|-----------|
-| 고객 ↔ 클라우드 사업자 | 고객 책임 영역(설정·계정·데이터)을 사업자 책임으로 오해 | 공동 책임 모델 기준으로 책임 영역 표시 | [Cloud Security](../../cloud-security/README.md) |
-| 관리 평면(콘솔·관리 API) | S·E: 유출된 액세스 키로 관리 API 호출, 과도한 역할 위임 | 장기 키 제거, 최소 권한 역할, 관리 API 감사 로그 | [Least Privilege](../access-control/least-privilege.md) |
-| 워크로드 → 인스턴스 메타데이터 서비스 | I·E: SSRF로 메타데이터 서비스에서 임시 자격 증명(Credential) 탈취 | 세션 토큰이 있어야 응답하는 방식 강제(AWS IMDSv2 등), 추가 방어로 토큰 발급 응답의 IP 홉 제한, 애플리케이션 SSRF 방어, 워크로드 권한 최소화 | [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| 고객 ↔ 클라우드 사업자 | 고객 책임 영역(설정·계정·데이터)을 사업자 책임으로 오해 | 공동 책임 모델(Shared Responsibility Model) 기준으로 책임 영역 표시 | [Cloud Security](../../cloud-security/README.md) |
+| 관리 평면(Management Plane, 콘솔·관리 API) | S·E: 유출된 액세스 키로 관리 API 호출, 과도한 역할 위임 | 장기 키 제거, 최소 권한 역할, 관리 API 감사 로그 | [Least Privilege](../access-control/least-privilege.md) |
+| 워크로드 → 인스턴스 메타데이터 서비스(Metadata Service) | I·E: SSRF로 메타데이터 서비스에서 임시 자격 증명(Credential) 탈취 | 세션 토큰이 있어야 응답하는 방식 강제(AWS IMDSv2 등), 추가 방어로 토큰 발급 응답의 IP 홉 제한, 애플리케이션 SSRF 방어, 워크로드 권한 최소화 | [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | CI/CD → 클라우드 | S·T: 파이프라인 신원 위조, 다른 저장소·브랜치가 배포 역할을 얻음 | 클라우드 측 신뢰 정책에서 OIDC(OpenID Connect) 토큰의 `sub`·`aud`와 필요한 클레임을 검증해 저장소·브랜치·환경·워크플로를 최소 범위로 제한 | [Workload Identity 5.3 CI/CD OIDC 토큰의 신뢰 조건 설계](../pki-identity/workload-identity.md#53-cicd-oidc-토큰의-신뢰-조건-설계) |
 | 테넌트 ↔ 테넌트 | I: 공유 스토리지·캐시를 통한 다른 고객 데이터 노출 | 테넌트 식별자 기반 격리, 테넌트 간 접근 테스트 | — |
 
 - 홉 제한은 토큰 발급 응답이 인스턴스 밖으로 전달되기 어렵게 하는 추가 계층이다. 컨테이너 환경에서는 네트워크 구성에 따라 값을 조정해야 한다. 세션 토큰 방식도 공격자가 토큰 발급과 사용을 모두 할 수 있는 SSRF라면 막지 못하므로, 애플리케이션의 SSRF 방어와 함께 쓴다.
 - CI/CD 플랫폼의 `sub` 형식은 바뀔 수 있다(GitHub의 변경 불가능한 주체 형식 등). 신뢰 정책을 만들 때 실제 토큰의 형식을 확인한다.
-- Cloud에서는 **관리 평면**이 핵심 신뢰 경계다. 관리 권한을 얻으면 데이터 평면의 네트워크 경계를 거치지 않고 자원과 보안 설정을 바꿀 수 있으므로, DFD에 데이터 평면만 그리면 위험이 큰 경로가 빠진다.
+- Cloud에서는 **관리 평면**이 핵심 신뢰 경계다. 관리 권한을 얻으면 데이터 평면(Data Plane)의 네트워크 경계를 거치지 않고 자원과 보안 설정을 바꿀 수 있으므로, DFD에 데이터 평면만 그리면 위험이 큰 경로가 빠진다.
 
 ### 3.3 5G
 
@@ -115,7 +115,7 @@ flowchart LR
 
 ### 3.4 AI 시스템
 
-**구성**: 사용자가 사내 LLM(Large Language Model) 에이전트에 질문 → 에이전트가 RAG(Retrieval-Augmented Generation)로 사내 문서를 검색 → 메일 발송·티켓 생성 도구를 호출 → 외부 모델 API로 추론.
+**구성**: 사용자가 사내 LLM(Large Language Model) 에이전트에 질문 → 에이전트가 RAG(Retrieval-Augmented Generation)로 사내 문서를 검색 → 메일 발송·티켓 생성 도구를 호출 → 외부 모델 API로 추론(Inference).
 
 | 신뢰 경계 | 대표 위협 | 대응 |
 |-----------|-----------|------|
@@ -130,7 +130,7 @@ flowchart LR
 - 검색 단계의 권한 확인은 모델에게 맡기지 않는다. 원본 문서의 접근 권한을 검색 색인의 조각(청크)에도 연결하고, 검색 시점에 요청한 사용자의 권한으로 걸러낸다.
 - 응답 화면이 Markdown 이미지나 링크 미리보기를 자동으로 불러오면, 주입된 지시가 URL에 민감 정보를 담아 외부로 보낼 수 있다. 출력은 안전하게 렌더링하고 외부 요청을 제한한다.
 - 에이전트의 권한은 "에이전트가 할 수 있는 일"이 아니라 **"이 사용자가 할 수 있는 일 중 이 작업에 필요한 것"** 으로 제한한다 → [Access Control](../access-control/README.md).
-- AI 위험 범주와 공격 기법은 OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications와 MITRE ATLAS로 보강한다 → [LLM Security](../../ai-security/llm-security/README.md) (작성 예정), [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정).
+- AI 위험 범주와 공격 기법은 OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications와 MITRE ATLAS로 보강한다 → [LLM Security](../../ai-security/llm-security/README.md), [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정).
 
 ### 3.5 도구
 

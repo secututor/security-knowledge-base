@@ -65,7 +65,7 @@ flowchart LR
 
 ### 3.1 Wi-Fi 보안 방식의 변화
 
-Wi-Fi의 무선 규격은 *IEEE 802.11*이고, 일반적으로 보는 WPA2·WPA3라는 이름은 Wi-Fi Alliance의 보안 인증 프로그램 이름이다. *IEEE 802.11* 표준과 그 개정안이 무선 LAN(Local Area Network)의 보안 메커니즘을 규정하고, Wi-Fi Alliance는 상호 운용성을 위해 그중 어떤 조합을 필수로 할지 인증 프로파일로 정한다.
+Wi-Fi의 무선 규격은 *IEEE 802.11*이고, 일반적으로 보는 WPA2·WPA3라는 이름은 Wi-Fi Alliance의 보안 인증 프로그램 이름이다. *IEEE 802.11* 표준과 그 개정안이 무선 LAN(Local Area Network)의 보안 메커니즘을 규정하고, Wi-Fi Alliance는 상호 운용성(Interoperability)을 위해 그중 어떤 조합을 필수로 할지 인증 프로파일로 정한다.
 
 | 방식 | 핵심 | 현재 판단 |
 |------|------|-----------|
@@ -184,7 +184,7 @@ sequenceDiagram
 | Web·개발 | 공용 Wi-Fi에서도 안전하도록 애플리케이션 통신을 TLS(Transport Layer Security)로 보호, 모바일 앱이 망을 믿지 않는 설계 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 무선 접속점·IoT 기기의 클라우드 관리 도구, 클라우드 기반 무선 인증 서비스, 지점 무선망의 중앙 관리 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 인증, 무선 구간 암호화·무결성, 가입자 식별자 보호, 가짜 기지국, 사설 5G → [5G Security](../../5g-security/README.md) |
-| AI | 무선 센서·카메라에서 모은 학습 데이터의 무결성, 무선 신호 분석에 쓰는 탐지 모델, 엣지 추론 기기의 무선 연결 → [AI Security](../../ai-security/README.md) |
+| AI | 무선 센서·카메라에서 모은 학습 데이터(Training Data)의 무결성, 무선 신호 분석에 쓰는 탐지 모델, 엣지 추론(Inference) 기기의 무선 연결 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

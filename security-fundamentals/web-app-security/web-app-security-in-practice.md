@@ -39,11 +39,11 @@ flowchart LR
 |------|---------|-----------|-----------|
 | 브라우저 | 페이지의 Origin, 스크립트 출처, 쿠키 속성 | 서버의 업무 규칙 | 교차 출처 읽기 차단, 서버가 지시한 CSP(Content Security Policy)·HSTS(HTTP Strict Transport Security) 집행 |
 | 경계 (WAF·게이트웨이) | 요청의 문법, 알려진 공격 패턴, 호출 빈도, 토큰의 유효성 | 이 사용자가 이 객체의 주인인지, 업무 단계 순서 | 알려진 패턴 차단, 속도 제한, 스키마 검증, TLS(Transport Layer Security) 종료 |
-| 런타임 (RASP) | 입력이 실제로 어느 질의·명령·파일 경로에 들어가는지 | 업무 규칙, 객체 소유 관계 | 주입·경로 조작의 실행 시점 차단 |
+| 런타임 (RASP) | 입력이 실제로 어느 질의·명령·파일 경로에 들어가는지 | 업무 규칙, 객체 소유 관계 | 주입·경로 조작(Path Traversal)의 실행 시점 차단 |
 | 애플리케이션 코드 | 사용자·객체·기능·업무 흐름 | — | 인가(Authorization), 업무 규칙, 출력 맥락별 인코딩, 매개변수화 |
 | 운영 | 여러 요청·사용자에 걸친 패턴 | 개별 요청의 의도 | 열거·자동화·계정 탈취(Account Takeover) 탐지, 사고 대응(Incident Response) |
 
-- 이 표는 역할의 경향을 정리한 것이다. 제품에 따라 경계 장비가 세션·사용자 정보를 받아 일부 업무 규칙을 집행하기도 하고, 게이트웨이에서 인가 정책 엔진을 호출하기도 한다. 그래도 **객체 수준 인가와 업무 규칙은 애플리케이션 데이터가 있어야 판단할 수 있다**는 점은 같다 → [API Security 5.1 예방](api-security.md#51-예방)
+- 이 표는 역할의 경향을 정리한 것이다. 제품에 따라 경계 장비가 세션·사용자 정보를 받아 일부 업무 규칙을 집행하기도 하고, 게이트웨이에서 인가 정책 엔진(Policy Engine)을 호출하기도 한다. 그래도 **객체 수준 인가와 업무 규칙은 애플리케이션 데이터가 있어야 판단할 수 있다**는 점은 같다 → [API Security 5.1 예방](api-security.md#51-예방)
 - 방어 계층을 겹치는 이유와 단일 실패 지점(SPOF(Single Point of Failure))을 없애는 설계는 [Defense in Depth](../security-architecture/defense-in-depth.md)에 있다.
 
 ### 2.2 WAF — 경계에서 요청을 검사
@@ -52,8 +52,8 @@ WAF는 HTTP(Hypertext Transfer Protocol) 요청과 응답을 검사해 알려진
 
 | 탐지 방식 | 동작 | 특징 |
 |-----------|------|------|
-| 부정 모델 (차단 목록) | 알려진 공격 문자열·구조와 일치하면 차단 | 범용 규칙 집합으로 바로 적용할 수 있다. 처음 보는 변형과 업무 논리 공격은 놓친다 |
-| 긍정 모델 (허용 목록) | 경로·메서드·파라미터 형식을 정해 두고 벗어나면 차단 | 정확하지만 애플리케이션이 바뀔 때마다 규칙도 바꿔야 한다. API 명세 기반 스키마 검증이 이 방식에 가깝다 |
+| 부정 모델 (차단 목록(Denylist)) | 알려진 공격 문자열·구조와 일치하면 차단 | 범용 규칙 집합으로 바로 적용할 수 있다. 처음 보는 변형과 업무 논리 공격은 놓친다 |
+| 긍정 모델 (허용 목록(Allowlist)) | 경로·메서드·파라미터 형식을 정해 두고 벗어나면 차단 | 정확하지만 애플리케이션이 바뀔 때마다 규칙도 바꿔야 한다. API 명세 기반 스키마 검증이 이 방식에 가깝다 |
 | 점수 방식 (Anomaly Scoring) | 여러 규칙의 일치 점수를 합해 기준을 넘으면 차단 | 규칙 하나의 오탐(False Positive)으로 차단되는 일을 줄인다 |
 
 - 세 방식은 서로 배타적인 표준 분류가 아니라 설명을 위한 구분이다. 실제 제품은 이를 조합해 쓴다. API 명세 기반 스키마 검증은 긍정 모델에 가까운 통제지만 모든 WAF에 내장된 기능은 아니며, API 게이트웨이나 WAAP(Web Application and API Protection) 제품이 따로 제공하기도 한다.
@@ -155,16 +155,16 @@ flowchart LR
 | 주제 | 적용 |
 |------|------|
 | 경계 | 관리형 WAF·CDN·API 게이트웨이를 쓰고, 원 서버(부하 분산기(Load Balancer)·함수 URL·객체 저장소 주소)를 직접 열지 않는다 |
-| SSRF | 서버가 메타데이터 서비스에 접근해 임시 자격 증명(Credential)을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| SSRF | 서버가 메타데이터 서비스(Metadata Service)에 접근해 임시 자격 증명(Credential)을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 업로드 | 사전 서명 URL로 객체 저장소에 직접 올리게 할 때도 저장소·객체 키(서버가 만든 고유 키, 기존 객체 덮어쓰기 방지)·허용 메서드·짧은 만료 시간을 서버가 정한다. 크기·형식은 가능하면 업로드 요청 단계에서 제한한다. 예를 들어 AWS S3의 POST 정책은 크기 범위 조건을 걸 수 있지만, 사전 서명 PUT URL에는 같은 방식의 크기 조건이 없어 다른 계층의 제한이 필요하다. 실제 파일 내용은 업로드 후 처리 전에 검사한다 → [File & Parser Attacks](file-parser-attacks.md) |
 | 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 보고 구조·타입·범위·크기·출처를 검증하며, 중복·재전송 이벤트에도 안전하게 처리한다. 이벤트 출처(API 게이트웨이, 저장소, 큐)에 따라 신뢰 수준이 다르다 |
 | 권한 | 애플리케이션 결함이 클라우드 권한으로 번지지 않게 실행 역할을 최소화한다 → [Least Privilege](../access-control/least-privilege.md) |
 
-- 클라우드 고유 설정과 공동 책임 모델은 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
+- 클라우드 고유 설정과 공동 책임 모델(Shared Responsibility Model)은 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
 
 ### 3.5 5G SBA
 
-5G 코어의 제어 평면 NF(Network Function)는 SBI(Service Based Interface)로 서로의 서비스를 호출하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful API 구조를 쓴다(*3GPP TS 29.500*). 보안 구조는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 트래픽은 이 구조가 아니다.
+5G 코어의 제어 평면(Control Plane) NF(Network Function)는 SBI(Service Based Interface)로 서로의 서비스를 호출하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful API 구조를 쓴다(*3GPP TS 29.500*). 보안 구조는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 트래픽은 이 구조가 아니다.
 
 | 웹·API 원리 | SBA에서의 모습 |
 |------------|---------------|
@@ -187,7 +187,7 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | 출력 맥락별 인코딩 | 모델 출력이 맥락별 인코딩·정제 없이 HTML·Markdown 렌더러에 전달되고 브라우저가 그것을 실행 가능한 코드로 해석하면 XSS(Cross-Site Scripting)가 된다. 모델이 스크립트 문자열을 출력했다는 사실만으로 XSS가 되는 것은 아니다. OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling의 대표 사례다 → [Cross-Site Scripting](cross-site-scripting.md) |
 | 매개변수화 | 모델이 만든 값을 질의·명령에 넣을 때도 매개변수화·허용 목록을 쓴다 → [Injection](injection.md) |
 | 목적지 허용 목록 | 모델이 고른 URL로 서버가 요청하는 도구는 SSRF 경로가 된다 → [Request Forgery — CSRF·SSRF](request-forgery.md) |
-| 객체·기능 인가 | 에이전트의 도구 호출도 API 호출이다. 모델이 아니라 실제 사용자 권한으로 인가하고, 도구에 필요한 권한만 준다 → [API Security](api-security.md) |
+| 객체·기능 인가 | 에이전트의 도구 호출(Tool Calling)도 API 호출이다. 모델이 아니라 실제 사용자 권한으로 인가하고, 도구에 필요한 권한만 준다 → [API Security](api-security.md) |
 | 이미지 출처 제한 | 응답에 넣은 외부 이미지 주소로 대화 내용이 새어 나갈 수 있다. CSP `img-src`로 이미지 출처를 제한하면 이 경로는 줄지만, fetch·폼 제출 같은 다른 요청으로도 유출될 수 있어 `connect-src`·`form-action`·`default-src`를 함께 설계한다 → [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한) |
 | 자원 한도 | 요청 하나의 비용이 크므로 사용자·키 단위 한도와 비용 한도를 둔다 → [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비) |
 

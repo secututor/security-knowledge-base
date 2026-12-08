@@ -35,7 +35,7 @@ flowchart LR
 | 애플리케이션 | 요청한 사용자가 그 객체·기능을 쓸 수 있는지 확인하지 않음, 업무 규칙 우회 | BOLA(Broken Object Level Authorization), 업무 흐름 악용, 자동화 공격 | 07, 08 |
 | 해석기·저장소 | 외부 데이터가 질의·명령의 **코드 부분**으로 들어감 | SQL(Structured Query Language) Injection, OS(Operating System) 명령 주입, 템플릿 주입 | 03 |
 | 내부 서비스 | 서버가 공격자가 고른 목적지로 대신 요청 | SSRF(Server-Side Request Forgery) | 05 |
-| 파일·파서 | 파일 이름·형식·구조를 믿고 처리 | 경로 조작, XXE(XML(Extensible Markup Language) External Entity), 안전하지 않은 역직렬화(Deserialization) | 06 |
+| 파일·파서 | 파일 이름·형식·구조를 믿고 처리 | 경로 조작(Path Traversal), XXE(XML(Extensible Markup Language) External Entity), 안전하지 않은 역직렬화(Deserialization) | 06 |
 
 ### 1.2 웹 취약점을 묶는 세 가지 질문
 
@@ -102,10 +102,10 @@ API Security Top 10은 API에서 특히 자주 드러나는 위험을 고른 목
 |:---:|------|-----------|:---:|
 | 01 | [Web Security Fundamentals](web-security-fundamentals.md) | 웹 애플리케이션 구성과 요청 경로, HTTP(Hypertext Transfer Protocol) 요청·응답과 상태 관리, 신뢰 경계와 공격 표면(Attack Surface), 취약점 분류 체계(OWASP Top 10·CWE(Common Weakness Enumeration)·CAPEC(Common Attack Pattern Enumeration and Classification))의 관계 | 핵심 |
 | 02 | [Browser Security Model](browser-security-model.md) | Origin과 SOP(Same-Origin Policy), Site와 쿠키 `SameSite`, CORS(Cross-Origin Resource Sharing), CSP(Content Security Policy), 보안 응답 헤더(HSTS(HTTP Strict Transport Security)·클릭재킹 방어 등) | 핵심 |
-| 03 | [Injection](injection.md) | 데이터가 명령으로 해석되는 구조, SQL·NoSQL·OS 명령·LDAP(Lightweight Directory Access Protocol)·템플릿 주입(SSTI(Server-Side Template Injection)), 매개변수화·허용 목록·최소 권한(Least Privilege) | 핵심 |
+| 03 | [Injection](injection.md) | 데이터가 명령으로 해석되는 구조, SQL·NoSQL·OS 명령·LDAP(Lightweight Directory Access Protocol)·템플릿 주입(SSTI(Server-Side Template Injection)), 매개변수화·허용 목록(Allowlist)·최소 권한(Least Privilege) | 핵심 |
 | 04 | [Cross-Site Scripting](cross-site-scripting.md) | Reflected·Stored·DOM(Document Object Model) 기반 XSS, 출력 맥락별 인코딩, 자동 이스케이프 템플릿과 HTML(Hypertext Markup Language) 정제, CSP·Trusted Types | 핵심 |
 | 05 | [Request Forgery — CSRF·SSRF](request-forgery.md) | 요청 주체의 혼동, CSRF와 `SameSite`·토큰·Origin 확인, SSRF와 내부·메타데이터 주소, 목적지 허용 목록·네트워크 분리(Network Segmentation) | 핵심 |
-| 06 | [File & Parser Attacks](file-parser-attacks.md) | 파일 업로드, 경로 조작(Path Traversal), XXE, 안전하지 않은 역직렬화, 구성 요소 간 해석 차이 | 확장 |
+| 06 | [File & Parser Attacks](file-parser-attacks.md) | 파일 업로드, 경로 조작, XXE, 안전하지 않은 역직렬화, 구성 요소 간 해석 차이 | 확장 |
 | 07 | [API Security](api-security.md) | REST(Representational State Transfer)·GraphQL API의 공격 표면, 객체·속성·기능 수준 인가(BOLA·BOPLA(Broken Object Property Level Authorization)·BFLA), 제한 없는 자원 소비(Unrestricted Resource Consumption), API 인벤토리와 명세(OpenAPI)·게이트웨이, 외부 API 소비 | 확장 |
 | 08 | [Business Logic & Automated Threats](business-logic-automated-threats.md) | 업무 흐름 우회, 경쟁 조건(Race Condition), 자동화 위협(OWASP Automated Threats to Web Applications)과 봇 대응, 민감한 업무 흐름 보호 | 확장 |
 | 09 | [Web & Application Security in Practice](web-app-security-in-practice.md) | WAF·RASP(Runtime Application Self-Protection)의 역할과 한계, 웹 점검 방법(OWASP WSTG(Web Security Testing Guide)·ASVS), Cloud·5G SBA(Service Based Architecture)·AI 애플리케이션 적용 | 확장 |
@@ -121,7 +121,7 @@ API Security Top 10은 API에서 특히 자주 드러나는 위험을 고른 목
 | 주입·XSS와 코딩 기준 | 03·04는 공격 원리·시나리오·방어 구조, [Secure Coding](../secure-development/secure-coding.md)은 코드 작성 기준과 결함 유형 |
 | 인가 결함 | [Authorization Attacks](../access-control/authorization-attacks.md)는 인가 공격의 일반 원리(IDOR(Insecure Direct Object Reference)는 전통적인 취약점 패턴 명칭, BOLA는 OWASP API Security Top 10의 위험 범주 명칭), 07은 API에서 드러나는 모습(속성 수준 인가, 대량 할당, 기능 수준 인가) |
 | 쿠키 | 02는 브라우저가 쿠키를 언제 보내는가(`SameSite`·Origin), [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md)은 세션의 발급·갱신·만료 |
-| SSRF와 클라우드 | 05는 SSRF의 원리와 애플리케이션 방어, [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스)는 메타데이터 서비스 쪽 방어 |
+| SSRF와 클라우드 | 05는 SSRF의 원리와 애플리케이션 방어, [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스)는 메타데이터 서비스(Metadata Service) 쪽 방어 |
 | 업무 논리 | 08은 운영 중인 업무 흐름의 악용과 자동화 공격, [Security Requirements 3.3 오용 사례](../secure-development/security-requirements.md#33-오용-사례)는 설계 단계에서 오용을 찾는 방법 |
 | 점검 | 09는 웹 점검의 범위와 방법, [Security Testing](../secure-development/security-testing.md)은 SAST(Static Application Security Testing)·DAST(Dynamic Application Security Testing) 등 검사 기법 |
 
@@ -204,5 +204,5 @@ API 보안(07)은 업무 논리·자동화 위협(08)으로 넓어진다. 모두
 | PKI & Identity | 로그인 API를 겨냥한 자격 증명(Credential) 공격, 세션 쿠키 탈취, 토큰 검증 누락 → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | Security Operations | 웹 서버·WAF·애플리케이션 로그, 비정상 API 호출과 계정 탈취 탐지 → [Threat Detection](../security-operations/threat-detection.md) |
 | Cloud | SSRF로 메타데이터 서비스에 접근해 임시 자격 증명 탈취, API 게이트웨이와 관리형 WAF → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 5G 코어 제어 평면의 NF(Network Function) 서비스는 SBI(Service Based Interface)로 상호작용하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful 서비스 구조를 쓴다(*3GPP TS 29.500*). 보안 아키텍처와 보호 절차는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 통신은 이 구조가 아니다. 객체·파라미터 조작, OAuth 2.0 토큰 오용, HTTP/2 자원 고갈(DoS(Denial of Service))은 웹·API 공격과 원리가 같다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md) |
-| AI | LLM 애플리케이션도 웹·API 위에서 동작한다. 모델 출력을 출력 문맥에 맞는 검증·인코딩 없이 HTML·질의·명령·파일 경로·요청 주소에 쓰면 XSS·주입·경로 조작·SSRF로 이어질 수 있다(OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling). 도구 호출은 API 인가 문제가 된다 → [LLM Security](../../ai-security/llm-security/README.md) |
+| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)로 상호작용하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful 서비스 구조를 쓴다(*3GPP TS 29.500*). 보안 아키텍처와 보호 절차는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 통신은 이 구조가 아니다. 객체·파라미터 조작, OAuth 2.0 토큰 오용, HTTP/2 자원 고갈(DoS(Denial of Service))은 웹·API 공격과 원리가 같다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md) |
+| AI | LLM 애플리케이션도 웹·API 위에서 동작한다. 모델 출력을 출력 문맥에 맞는 검증·인코딩 없이 HTML·질의·명령·파일 경로·요청 주소에 쓰면 XSS·주입·경로 조작·SSRF로 이어질 수 있다(OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling). 도구 호출(Tool Calling)은 API 인가 문제가 된다 → [Improper Output Handling](../../ai-security/llm-security/improper-output-handling.md) |

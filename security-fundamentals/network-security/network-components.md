@@ -107,7 +107,7 @@ flowchart LR
 |------|---------|------|------|
 | 네트워크 기반 | 망 구간의 패킷과 애플리케이션 프로토콜 | 여러 호스트를 한 지점에서 관찰 | 암호화된 내용, 센서를 지나지 않는 흐름 |
 | 무선 | 무선 구간의 프로토콜 동작 | 불법 AP(Access Point)·무선 공격 탐지 | 유선 트래픽은 보지 않음 → [Wireless & Mobile Network Security](wireless-security.md) |
-| 네트워크 행위 분석 | 흐름 기록의 통계 | 스캔·비정상 통신량·새 연결 관계 탐지 | 내용 기반 공격은 잘 모름 |
+| 네트워크 행위 분석 | 흐름 기록(Flow Log)의 통계 | 스캔·비정상 통신량·새 연결 관계 탐지 | 내용 기반 공격은 잘 모름 |
 | 호스트 기반 | 한 호스트의 로그·프로세스·파일·트래픽 | 암호화가 풀린 뒤의 행위를 봄 | 호스트마다 설치·관리 |
 
 ```mermaid
@@ -180,12 +180,12 @@ flowchart LR
 | 계정과 인증 | 기본 계정·비밀번호 변경 또는 제거, 중앙 인증(AAA(Authentication, Authorization, Accounting)) 연동, 명령 단위 권한, 비상용 로컬 계정의 별도 보관 |
 | 관리 접근 | 암호화된 관리 프로토콜만 사용, 관리 접근을 지정한 출발지·관리망으로 제한, 사용자망에서 관리 화면 차단 → [Secure Network Protocols 3.7 관리 프로토콜과 평문 프로토콜의 대체](secure-network-protocols.md#37-관리-프로토콜과-평문-프로토콜의-대체) |
 | 불필요 기능 | 쓰지 않는 서비스·포트·프로토콜 끄기, 사용하지 않는 스위치 포트 비활성화 |
-| 제어 평면 | 라우팅 이웃 인증, 장비로 올라오는 트래픽 양 제한 → [Network Security Fundamentals 3.6 데이터·제어·관리 평면](network-security-fundamentals.md#36-데이터제어관리-평면) |
+| 제어 평면(Control Plane) | 라우팅 이웃 인증, 장비로 올라오는 트래픽 양 제한 → [Network Security Fundamentals 3.6 데이터·제어·관리 평면](network-security-fundamentals.md#36-데이터제어관리-평면) |
 | 소프트웨어 | 지원되는 버전 유지, 펌웨어·운영체제 이미지의 무결성(Integrity) 확인(제조사가 제공한 해시와 비교 등), 부트로더·부팅 구성의 안전한 관리, 장비가 지원하면 보안 부팅 같은 하드웨어 기반 부팅 무결성 기능 적용 |
 | 기록 | 관리 접속·설정 변경 로그를 외부 수집 서버로 전송, 시각 동기화 |
 | 설정 관리 | 설정 백업과 변경 이력, 설정 무결성 확인. 조직이 기준 설정을 정해 두었다면 실제 설정과의 차이 점검 |
 
-- 관리 평면은 가능하면 사용자 트래픽과 다른 경로(대역 외 관리망, OOB(Out-of-Band))로 분리한다. 분리 설계는 [Network Segmentation 3.5 관리망 분리](../security-architecture/network-segmentation.md#35-관리망-분리)에 있다.
+- 관리 평면(Management Plane)은 가능하면 사용자 트래픽과 다른 경로(대역 외 관리망, OOB(Out-of-Band))로 분리한다. 분리 설계는 [Network Segmentation 3.5 관리망 분리](../security-architecture/network-segmentation.md#35-관리망-분리)에 있다.
 - 장비 관리 계정은 망 전체를 바꿀 수 있는 특권 계정이다. 승인·기록·회수는 [PAM](../access-control/pam.md)에서 다룬다.
 
 ### 3.8 어디에 쓰이는가
@@ -193,7 +193,7 @@ flowchart LR
 | 영역 | 이 문서의 개념이 쓰이는 곳 |
 |------|---------------------------|
 | Web | 리버스 프록시·부하 분산기·WAF 배치, 실제 출발지 주소 처리, TLS 종단 위치 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 사업자가 제공하는 가상 방화벽·부하 분산기·WAF, 보안 그룹과 네트워크 접근 목록, 트래픽 미러링 기능. 물리 장비 운영은 사업자, 가상 장비 구성은 서비스 유형에 따라 고객이 맡는다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 사업자가 제공하는 가상 방화벽·부하 분산기·WAF, 보안 그룹(Security Group)과 네트워크 접근 목록, 트래픽 미러링(Traffic Mirroring) 기능. 물리 장비 운영은 사업자, 가상 장비 구성은 서비스 유형에 따라 고객이 맡는다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 기지국과 코어 사이 보안 게이트웨이, 코어 앞 방화벽, 사업자 간 연결 지점의 보호 장비, 통신 장비의 강화와 지원 종료 관리 → [5G Security](../../5g-security/README.md) |
 | AI | 모델 서빙 앞의 API(Application Programming Interface) 게이트웨이·부하 분산기, 외부 모델 API로 나가는 흐름의 포워드 프록시 통제 → [AI Security](../../ai-security/README.md) |
 

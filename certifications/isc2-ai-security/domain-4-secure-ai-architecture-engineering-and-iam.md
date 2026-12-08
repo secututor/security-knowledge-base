@@ -17,40 +17,40 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 ### 4.1 Apply AI Architecture and Secure Design Principles
 
-관련 문서: [Zero Trust](../../security-fundamentals/security-architecture/zero-trust.md), [Defense in Depth (심층 방어)](../../security-fundamentals/security-architecture/defense-in-depth.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Threat Modeling Fundamentals (위협 모델링 기초)](../../security-fundamentals/threat-modeling/threat-modeling-fundamentals.md), [API Security (API 보안)](../../security-fundamentals/web-app-security/api-security.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md) (작성 예정)
+관련 문서: [Zero Trust](../../security-fundamentals/security-architecture/zero-trust.md), [Defense in Depth (심층 방어)](../../security-fundamentals/security-architecture/defense-in-depth.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Threat Modeling Fundamentals (위협 모델링 기초)](../../security-fundamentals/threat-modeling/threat-modeling-fundamentals.md), [API Security (API 보안)](../../security-fundamentals/web-app-security/api-security.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md)
 
-- 4.1.1 AI-specific security strategies (e.g., Zero Trust (ZT), Defense-in-Depth (DiD), Privacy-by-Design, Secure Defaults)
-- 4.1.2 AI threat modeling across architectural components (e.g., Retrieval Augmented Generation (RAG), vector databases, inference)
+- 4.1.1 AI-specific security strategies (e.g., Zero Trust (ZT), Defense-in-Depth (DiD), Privacy-by-Design, Secure Defaults) → [AI Attack Surface & Threat Model 3.6 AI에서의 제로 트러스트](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#36-ai에서의-제로-트러스트)
+- 4.1.2 AI threat modeling across architectural components (e.g., Retrieval Augmented Generation (RAG), vector databases, inference) → [AI Attack Surface & Threat Model 3.5 AI 위협 모델링 절차](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#35-ai-위협-모델링-절차), [AI Attack Surface & Threat Model 3.1 구성 요소별 공격 표면](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#31-구성-요소별-공격-표면), [Vector & Embedding Weaknesses 2.1 공통 구조 — 가까움은 신뢰가 아니다](../../ai-security/llm-security/vector-embedding-weaknesses.md#21-공통-구조--가까움은-신뢰가-아니다)
 - 4.1.3 Architectural trade-offs (e.g., latency vs. explainability vs. cost)
 - 4.1.4 Build vs. buy evaluations (e.g., hosted vs. self-managed)
-- 4.1.5 Secure integration for tools, Application Programming Interfaces (API), and plugins (e.g., Model Context Protocol (MCP), Agent-to-Agent (A2A))
+- 4.1.5 Secure integration for tools, Application Programming Interfaces (API), and plugins (e.g., Model Context Protocol (MCP), Agent-to-Agent (A2A)) → [Agentic AI Systems 3.1 도구 호출](../../ai-security/fundamentals/agentic-ai-systems.md#31-도구-호출), [Agentic AI Systems 3.2 도구 연결 프로토콜](../../ai-security/fundamentals/agentic-ai-systems.md#32-도구-연결-프로토콜), [Excessive Agency 3.4 도구 연결 프로토콜의 권한 문제](../../ai-security/llm-security/excessive-agency.md#34-도구-연결-프로토콜의-권한-문제)
 
 ### 4.2 Architect Secure AI Infrastructure and Platforms
 
 관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 4.2.1 Hardening of cloud, on-premises, and hybrid AI deployments
-- 4.2.2 Isolation and sandboxing for AI training and inference workloads
-- 4.2.3 Availability controls against resource exhaustion (e.g., rate limiting, compute throttling)
-- 4.2.4 Isolated accelerator capacity
+- 4.2.2 Isolation and sandboxing for AI training and inference workloads → [AI Security vs Safety 3.5 AI 환경 격리](../../ai-security/fundamentals/ai-security-vs-safety.md#35-ai-환경-격리)
+- 4.2.3 Availability controls against resource exhaustion (e.g., rate limiting, compute throttling) → [Unbounded Consumption 5.1 예방](../../ai-security/llm-security/unbounded-consumption.md#51-예방)
+- 4.2.4 Isolated accelerator capacity → [AI System Architecture & Lifecycle 3.9 AI 하드웨어 인프라](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#39-ai-하드웨어-인프라)
 - 4.2.5 Physical and environmental security (e.g., data center power, cooling, rack security, fire suppression) → [Physical Security in Practice 3.4](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)
 
 ### 4.3 Secure Data and Model Deployment Pipelines (e.g., MLOps/LLMOps)
 
 관련 문서: [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md), [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정)
 
-- 4.3.1 Secure Continuous Integration and Continuous Delivery (CI/CD) and model deployment pipelines (e.g., packaging, containerization)
-- 4.3.2 Integrity and confidentiality controls for data ingestion and transformation
-- 4.3.3 Lineage tracking for fine-tuning
+- 4.3.1 Secure Continuous Integration and Continuous Delivery (CI/CD) and model deployment pipelines (e.g., packaging, containerization) → [AI System Architecture & Lifecycle 3.7 학습에서 운영까지](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#37-학습에서-운영까지)
+- 4.3.2 Integrity and confidentiality controls for data ingestion and transformation → [Data & Model Poisoning 5.1 예방](../../ai-security/llm-security/data-model-poisoning.md#51-예방)
+- 4.3.3 Lineage tracking for fine-tuning → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보)
 - 4.3.4 Validation checkpoints and pipeline gating patterns
-- 4.3.5 Data unlearning capabilities for trained artifacts Artificial Intelligence Security
+- 4.3.5 Data unlearning capabilities for trained artifacts Artificial Intelligence Security → [AI System Architecture & Lifecycle 3.3 데이터 수명주기](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#33-데이터-수명주기)
 
 ### 4.4 Design and Implement AI Guardrails and Controls
 
-관련 문서: [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md) (작성 예정)
+관련 문서: [Security Testing](../../security-fundamentals/secure-development/security-testing.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md)
 
-- 4.4.1 AI input/output handling (e.g., prompt sanitization, content filtering, context boundary validation)
-- 4.4.2 Architectural guardrails for autonomous AI behavior (e.g., harness, orchestration)
+- 4.4.1 AI input/output handling (e.g., prompt sanitization, content filtering, context boundary validation) → [AI Security vs Safety 3.3 LLM 가드레일](../../ai-security/fundamentals/ai-security-vs-safety.md#33-llm-가드레일), [Prompt Injection 5.1 예방](../../ai-security/llm-security/prompt-injection.md#51-예방), [Improper Output Handling 5.1 예방](../../ai-security/llm-security/improper-output-handling.md#51-예방), [Hidden Context Exposure 5.1 예방](../../ai-security/llm-security/hidden-context-exposure.md#51-예방)
+- 4.4.2 Architectural guardrails for autonomous AI behavior (e.g., harness, orchestration) → [AI Security vs Safety 3.3 LLM 가드레일](../../ai-security/fundamentals/ai-security-vs-safety.md#33-llm-가드레일), [LLM Security in Practice 2.1 통제를 어디에 둘 것인가](../../ai-security/llm-security/llm-security-in-practice.md#21-통제를-어디에-둘-것인가)
 - 4.4.3 Functional, performance, and load testing
 - 4.4.4 Stress testing and exception handling validation
 
@@ -66,12 +66,12 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 ### 4.6 Design and Enforce AI Authorization and Access Controls
 
-관련 문서: [Least Privilege (최소 권한)](../../security-fundamentals/access-control/least-privilege.md), [RBAC (역할 기반 접근 통제)](../../security-fundamentals/access-control/rbac.md), [ABAC & PBAC (속성·정책 기반 접근 통제)](../../security-fundamentals/access-control/abac-pbac.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Authorization Attacks (인가 공격)](../../security-fundamentals/access-control/authorization-attacks.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md) (작성 예정)
+관련 문서: [Least Privilege (최소 권한)](../../security-fundamentals/access-control/least-privilege.md), [RBAC (역할 기반 접근 통제)](../../security-fundamentals/access-control/rbac.md), [ABAC & PBAC (속성·정책 기반 접근 통제)](../../security-fundamentals/access-control/abac-pbac.md), [PAM (특권 접근 관리)](../../security-fundamentals/access-control/pam.md), [Authorization Attacks (인가 공격)](../../security-fundamentals/access-control/authorization-attacks.md), [LLM Security (대규모 언어 모델 보안)](../../ai-security/llm-security/README.md)
 
-- 4.6.1 Principle of Least Privilege (PoLP) and Separation of Duties (SoD) across AI models and agentic workflows
+- 4.6.1 Principle of Least Privilege (PoLP) and Separation of Duties (SoD) across AI models and agentic workflows → [Excessive Agency 5.1 예방](../../ai-security/llm-security/excessive-agency.md#51-예방)
 - 4.6.2 Authorization methodologies and Just-in-Time (JIT) access (e.g., Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), Policy-Based Access Control (PBAC))
-- 4.6.3 Execution boundaries and API scope limitations
-- 4.6.4 Prevention of excessive agency, over-delegation, and lateral movement by autonomous agents
+- 4.6.3 Execution boundaries and API scope limitations → [Agentic AI Systems 3.7 권한과 격리 설계의 출발점](../../ai-security/fundamentals/agentic-ai-systems.md#37-권한과-격리-설계의-출발점), [Excessive Agency 6.3 도구 위험도 매트릭스](../../ai-security/llm-security/excessive-agency.md#63-도구-위험도-매트릭스)
+- 4.6.4 Prevention of excessive agency, over-delegation, and lateral movement by autonomous agents → [Excessive Agency 2.2 세 가지 과도함 — 기능·권한·자율성](../../ai-security/llm-security/excessive-agency.md#22-세-가지-과도함--기능권한자율성), [Excessive Agency 3.2 과도한 권한 — 넓은 자격 증명과 Confused Deputy](../../ai-security/llm-security/excessive-agency.md#32-과도한-권한--넓은-자격-증명과-confused-deputy)
 
 ### 4.7 Manage Identity Lifecycle and Auditing
 
@@ -80,7 +80,7 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 - 4.7.1 AI identity inventories (e.g., human, non-human)
 - 4.7.2 Provisioning and deprovisioning transitions
 - 4.7.3 Periodic access reviews and Identity Security Posture Management (ISPM)
-- 4.7.4 Audit of AI resource utilization (e.g., token accounting, rate limits, session time-outs) Artificial Intelligence Security
+- 4.7.4 Audit of AI resource utilization (e.g., token accounting, rate limits, session time-outs) Artificial Intelligence Security → [Unbounded Consumption 5.2 탐지](../../ai-security/llm-security/unbounded-consumption.md#52-탐지)
 
 ## 3. 다른 도메인과의 연결
 

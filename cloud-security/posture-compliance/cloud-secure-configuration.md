@@ -2,7 +2,7 @@
 
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, CIS=Center for Internet Security, CSA=Cloud Security Alliance, ISO/IEC=국제표준화기구/국제전기기술위원회
 
-클라우드 자원과 워크로드를 **처음부터 안전한 설정으로 만들고, 그 설정을 기준선으로 문서화하며, 패치·강화·교체로 그 상태를 유지하는 방법**을 다루는 문서다.
+클라우드 자원과 워크로드를 **처음부터 안전한 설정으로 만들고, 그 설정을 기준선(Baseline)으로 문서화하며, 패치·강화·교체로 그 상태를 유지하는 방법**을 다루는 문서다.
 클라우드의 설정은 조직·계정, 서비스, 운영체제, 이미지의 여러 층에 흩어져 있고, 각 층의 기본값을 정하는 주체가 다르다. 사업자 서비스의 기본값은 출발점일 뿐 조직의 보안 기준과 같다는 보장이 없고, 새 계정·새 자원이 만들어질 때마다 같은 결정을 반복하면 언젠가 빠진다. 그래서 안전한 설정은 자원 하나하나를 고치는 일이 아니라 **조직의 기본값을 안전하게 만들어 새 자원이 그 기본값을 물려받게 하는 일**이다.
 이 문서는 여러 사업자에 공통으로 나타나는 구조를 바탕으로 쓴다. 설정 항목의 이름과 기본값은 사업자와 서비스마다 다르다.
 
@@ -11,7 +11,7 @@
 안전한 설정(Secure Configuration)은 **클라우드 자원·운영체제·이미지를 승인된 보안 기준대로 만들고, 그 기준에서 벗어나지 않게 유지하는 활동**이다. 세 가지가 함께 움직인다.
 
 - **안전한 기본 설정(Secure by Default)** — 처음 만들어진 상태가 이미 안전한 쪽에 있게 한다. 사업자 제품의 원칙이면서, 고객 조직이 자기 계정·템플릿의 기본값을 정할 때의 원칙이기도 하다.
-- **보안 위생(Security Hygiene)** — 패치, 기준선(Baseline), 불변 인프라, 강화(Hardening)처럼 늘 반복해야 하는 기본 관리.
+- **보안 위생(Security Hygiene)** — 패치, 기준선(Baseline), 불변 인프라(Immutable Infrastructure), 강화(Hardening)처럼 늘 반복해야 하는 기본 관리.
 - **기준선 기반 강화** — 운영체제와 호스트를 기준선대로 설정하고, 실제 상태를 감시하고, 차이를 시정한다.
 
 건물에 비유할 수 있다. 입주할 때마다 문 잠금 장치를 고르게 하면 누군가는 잠금 없는 문을 단다. 대신 건물 표준 시방서(기준선)를 만들고, 모든 사무실이 표준 자재(골든 이미지)로 지어지게 하고, 표준에 없는 자재는 반입 자체를 막고(예방 가드레일), 정기 순찰로 바뀐 곳을 찾는다(점검). 다만 건물 골조와 공용 설비(사업자 계층)는 건물주가 정한다.
@@ -28,7 +28,7 @@
 | 어떤 기준 자료를 고르는가? | [3.6](#36-기준-자료의-선택과-적용) |
 | 예외와 기준선 갱신은 어떻게 다루는가? | [3.7](#37-예외와-기준선-갱신) |
 
-- 기준선에서 벗어난 설정을 계속 찾아 시정하는 일은 [CSPM & Continuous Compliance](cspm-continuous-compliance.md)에, 인프라 코드와 실제 상태의 설정 차이(Drift)는 [Cloud Application Development 3.5 설정 차이](../cloud-native/cloud-application-development.md#35-설정-차이)에, 컨테이너 이미지와 컨테이너 호스트의 강화는 [Container Security](../cloud-native/container-security.md)에 있다.
+- 기준선에서 벗어난 설정을 계속 찾아 시정하는 일은 [CSPM & Continuous Compliance](cspm-continuous-compliance.md)에, 인프라 코드(IaC(Infrastructure as Code))와 실제 상태의 설정 차이(Drift)는 [Cloud Application Development 3.5 설정 차이](../cloud-native/cloud-application-development.md#35-설정-차이)에, 컨테이너 이미지와 컨테이너 호스트의 강화는 [Container Security](../cloud-native/container-security.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -72,7 +72,7 @@ flowchart LR
 | 대상 | 조직 기본값을 안전하게 만드는 방법 |
 |-----|-------------------------|
 | 새 계정 | 계정을 만들면 계정 기준선(기록 활성화와 중앙 전달, 공개 공유 차단, 기본 암호화, 최고 권한 계정 보호, 사용하지 않는 지역 제한)이 자동으로 적용되게 함 |
-| 서비스 수준 기본값 | 사업자가 계정·조직 단위 기본값(예: 저장소 공개 차단, 새 디스크 기본 암호화)을 제공하는 서비스에서는 그 기본값을 켬. 제공 여부와 적용 범위(계정·프로젝트·지역·서비스)는 서비스별. 기본 암호화가 고객 관리 키 사용을 뜻하지는 않으며, 키 관리(Key Management) 방식은 따로 정함 |
+| 서비스 수준 기본값 | 사업자가 계정·조직 단위 기본값(예: 저장소 공개 차단, 새 디스크 기본 암호화)을 제공하는 서비스에서는 그 기본값을 켬. 제공 여부와 적용 범위(계정·프로젝트·지역·서비스)는 서비스별. 기본 암호화가 고객 관리 키(Customer-Managed Key) 사용을 뜻하지는 않으며, 키 관리(Key Management) 방식은 따로 정함 |
 | 인프라 코드 모듈 | 승인된 모듈의 기본 인수를 안전한 값으로 두고, 안전하지 않은 값을 쓰려면 명시적으로 지정·승인받게 함 |
 | 이미지 | 승인된 골든 이미지만 쓰게 하고, 그 이미지는 기준선을 적용한 상태로 빌드(3.4) |
 | 권한 | 새 신원(Identity)에 기본 권한을 주지 않고 필요한 권한만 부여 → [Cloud IAM Fundamentals](../iam/cloud-iam-fundamentals.md) |
@@ -88,7 +88,7 @@ flowchart LR
 |-----|------|-----------|-----------|
 | 패치(Patching) | 취약점(Vulnerability) 수정·업데이트의 식별·우선순위·적용·검증 | 실행 중 자원을 고치기보다 패치한 이미지로 재빌드·교체하는 방식을 함께 씀. 관리형 서비스는 사업자가 패치하되 유지보수 시간대·업데이트 시점·버전 선택을 고객이 정하는 경우가 있음. 긴급·필수 업데이트는 고객이 정한 유지보수 시간대와 관계없이 적용될 수 있음 | [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md) |
 | 기준선(Baselining) | 승인된 안전한 설정을 정하고 문서화 | 서비스·계정·운영체제·이미지 계층별 기준선 | 3.3, 3.6 |
-| 불변 아키텍처(Immutable Architecture) | 실행 중 자원을 고치지 않고 새로 빌드한 이미지로 교체 | 자동 확장·컨테이너·서버리스와 잘 맞음. 실행 중 변경을 막는 설정과 함께 써야 효과 | [Container Security 3.8 불변 인프라](../cloud-native/container-security.md#38-불변-인프라) |
+| 불변 아키텍처(Immutable Architecture) | 실행 중 자원을 고치지 않고 새로 빌드한 이미지로 교체 | 자동 확장(Auto Scaling)·컨테이너·서버리스와 잘 맞음. 실행 중 변경을 막는 설정과 함께 써야 효과 | [Container Security 3.8 불변 인프라](../cloud-native/container-security.md#38-불변-인프라) |
 | 강화(Hardening) | 불필요한 기능·계정·서비스·포트를 없애고 안전한 설정을 적용해 공격 표면(Attack Surface)을 줄임 | 이미지 빌드 단계에서 적용하고, 관리 인터페이스 노출을 네트워크·신원 통제로 줄임 | 3.3, [Secure by Design 3.2 공격 표면 축소](../../security-fundamentals/security-architecture/secure-by-design.md#32-공격-표면-축소) |
 
 - 이 네 요소는 서로 의존한다. 기준선이 없으면 강화의 목표가 없고, 불변 아키텍처가 없으면 패치·강화가 실행 중 자원마다 따로 이뤄져 상태가 갈라진다.
@@ -133,7 +133,7 @@ flowchart LR
 
 - 이미지 사용 제한과 실행 중 자원의 교체는 별개다. 오래된 이미지를 승인 목록에서 빼도 그 이미지로 이미 만든 가상 머신·노드가 자동으로 지워지거나 교체되지 않는다. 폐기 이미지로 만든 실행 자원을 찾고, 영향과 중단 위험을 평가하고, 새 이미지로 다시 만들고, 데이터·상태·연결을 옮긴 뒤 기존 자원을 폐기한다.
 - 서명은 이미지의 출처와 무결성(Integrity)을 확인하는 데 쓰이지만, 이미지에 취약점이 없다는 증명은 아니다. 검사 결과를 서명한 다이제스트와 함께 남긴다.
-- 이미지에는 비밀 값을 넣지 않고 실행 시점에 워크로드 신원으로 받아 오게 한다 → [Virtualization Security 3.3 임시 연산과 이미지](../fundamentals/virtualization-security.md#33-임시-연산과-이미지)
+- 이미지에는 비밀 값을 넣지 않고 실행 시점에 워크로드 신원(Workload Identity)으로 받아 오게 한다 → [Virtualization Security 3.3 임시 연산과 이미지](../fundamentals/virtualization-security.md#33-임시-연산과-이미지)
 - 이미지 빌드 파이프라인은 모든 인스턴스의 출발점이므로 파이프라인 자체를 보호한다 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md)
 
 ### 3.5 가드레일

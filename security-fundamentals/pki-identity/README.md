@@ -41,7 +41,7 @@ flowchart LR
 
 텍스트 설명: 사용자는 Password·MFA(Multi-Factor Authentication)·FIDO2 등으로 IdP(Identity Provider)에 인증한다.
 IdP는 OIDC나 SAML로 서비스에 신원을 전달하고, 서비스는 OAuth 2.0 Access Token으로 API를 호출한다.
-API 뒤의 서비스 간 통신은 mTLS나 SPIFFE(Secure Production Identity Framework for Everyone) 같은 워크로드 신원으로 서로를 인증한다.
+API 뒤의 서비스 간 통신은 mTLS나 SPIFFE(Secure Production Identity Framework for Everyone) 같은 워크로드 신원(Workload Identity)으로 서로를 인증한다.
 
 ---
 
@@ -57,7 +57,7 @@ API 뒤의 서비스 간 통신은 mTLS나 SPIFFE(Secure Production Identity Fra
 | 06 | [Token Security](token-security.md) | JWT·JWS(JSON Web Signature)·JWE(JSON Web Encryption), JWKS(JSON Web Key Set)와 키 교체(Key Rotation), 검증 순서, Refresh Token Rotation, DPoP(Demonstrating Proof of Possession)·mTLS 송신자 제한, 폐기·Introspection, 저장 위치 | 핵심 |
 | 07 | [Federation & SSO](federation-sso.md) | SAML 2.0 흐름과 Assertion, 메타데이터 신뢰, SAML과 OIDC 비교, 프로비저닝, 로그아웃, XSW(XML Signature Wrapping)·Golden SAML | 확장 |
 | 08 | [Enterprise Identity](enterprise-identity.md) | LDAP(Lightweight Directory Access Protocol), Active Directory, Kerberos, NTLM(NT LAN Manager) 레거시, SCIM(System for Cross-domain Identity Management), 계층 모델, AD CS(Active Directory Certificate Services) 설정 오류, 하이브리드 신원 | 확장 |
-| 09 | [Workload Identity](workload-identity.md) | Secret Zero, API Key의 한계, Kubernetes Service Account, 메타데이터 서비스와 SSRF(Server-Side Request Forgery), Workload Identity Federation, mTLS, SPIFFE/SPIRE(SPIFFE Runtime Environment) | 확장 |
+| 09 | [Workload Identity](workload-identity.md) | Secret Zero, API Key의 한계, Kubernetes Service Account, 메타데이터 서비스(Metadata Service)와 SSRF(Server-Side Request Forgery), Workload Identity Federation, mTLS, SPIFFE/SPIRE(SPIFFE Runtime Environment) | 확장 |
 | 10 | [Session & Token Lifecycle](session-token-lifecycle.md) | 세션 발급·갱신·만료·폐기, 쿠키 속성, 세션 탈취(Session Hijacking) 방어와 기기 결합, OIDC 로그아웃, 강제 종료, NIST 재인증 기준 | 확장 |
 | 11 | [Identity Attacks](identity-attacks.md) | 비밀번호 추측, AiTM(Adversary-in-the-Middle) 피싱, MFA 우회, 세션·토큰 탈취, Pass-the-Hash·Kerberoasting, 발급자 장악, 탐지 신호, MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)·OWASP(Open Worldwide Application Security Project) 대응 | 확장 |
 | 12 | [Digital Credentials](digital-credentials.md) | 발급자·소지자·검증자 모델, DID(Decentralized Identifier), VC, SD-JWT(Selective Disclosure for JWT)·mdoc(mobile document) 선택적 공개, 연결 불가능성, 상태 목록, 지갑 보안, 발급·제시 프로토콜 | 확장 |
@@ -95,7 +95,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 2. **FIDO2 + WebAuthn + Passkey** — 비밀번호 없는 인증의 핵심 (03)
 3. **SAML + LDAP + Kerberos + mTLS** — 기업·통신 인프라 인증 (07, 08, 09)
 4. **세션 + 공격** — 인증 이후의 방어와 공격자 관점 (10, 11)
-5. **SPIFFE + SD-JWT VC + DID** — 차세대 서비스 신원과 디지털 자격 증명 (09, 12)
+5. **SPIFFE + SD-JWT VC + DID** — 차세대 서비스 신원(Service Identity)과 디지털 자격 증명 (09, 12)
 6. **인가 모델 + Zero Trust** — 인증 이후의 접근 통제 ([Access Control](../access-control/README.md), [Security Architecture](../security-architecture/README.md))
 
 ---

@@ -132,7 +132,7 @@ flowchart LR
 | 고객·위탁 계약 | 보안 통제 수준, 사고 통지 기한, 감사 권리(Right to Audit), 재위탁 제한, 계약 종료 시 데이터 반환·파기 |
 | 서비스 수준 계약 (SLA(Service Level Agreement)) | 가용성(Availability)·복구 시간, 위반 시 보상 |
 | *PCI DSS v4.0.1* (Payment Card Industry Data Security Standard) | 카드 결제 데이터를 다루는 조직에 적용되는 산업 보안 표준. 그 자체로 조약이나 일반 법률은 아니며, 주로 카드 브랜드·매입사 등이 운영하는 준수 프로그램과 계약 관계를 통해 적용된다. 일부 국가·지역의 법령·규제가 이를 참조할 수 있어 관할권별 확인이 필요하다 |
-| 인증·보증 보고서 요구 | 고객이 *ISO/IEC 27001* 인증, SOC(System and Organization Controls) 2 보고서, 국내 ISMS-P 인증 등을 요구 |
+| 인증·보증 보고서(Assurance Report) 요구 | 고객이 *ISO/IEC 27001* 인증, SOC(System and Organization Controls) 2 보고서, 국내 ISMS-P 인증 등을 요구 |
 
 - 계약상 보안 조항은 공급자 관리와 함께 다룬다 → [Personnel & Third-Party Security](personnel-third-party-security.md)
 - 계약을 지키지 못하면 손해배상, 계약 해지, 거래 제한으로 이어질 수 있다. 계약 요구도 의무 목록에 넣는다.
@@ -144,7 +144,7 @@ flowchart LR
 | 유형 | 주체 | 목적 | 결과 | 보안 담당자가 주의할 점 |
 |------|------|------|------|---------------------|
 | 내부 조사 (Internal / Administrative) | 조직 내부(인사·감사·보안·준법) | 정책·내규 위반, 사고 원인, 책임 확인 | 징계, 업무 개선, 통제 강화, 외부 신고·수사 의뢰 | 내부 절차·근로 관계 법령 준수, 개인정보 처리 범위. 형사 사건으로 바뀔 수 있으므로 증거를 처음부터 보존 |
-| 형사 수사 (Criminal) | 경찰·검찰 등 수사기관 | 범죄 혐의 확인과 형사 처벌을 위한 증거 확보 | 기소·불기소, 재판, 형벌 | 수사 단계의 증거 수집은 법이 정한 절차를 따르고, 유죄 인정에는 형사 재판의 증명 기준이 적용된다(증거의 적법성은 증명 기준과 별개 문제). 수사기관의 증거 보존·제출 요청 대응 |
+| 형사 수사 (Criminal) | 경찰·검찰 등 수사기관 | 범죄 혐의 확인과 형사 처벌을 위한 증거 확보 | 기소·불기소, 재판, 형벌 | 수사 단계의 증거 수집은 법이 정한 절차를 따르고, 유죄 인정에는 형사 재판의 증명 기준이 적용된다(증거의 적법성은 증명 기준과 별개 문제). 수사기관의 증거 보존(Evidence Preservation)·제출 요청 대응 |
 | 민사 조사 (Civil) | 분쟁 당사자·대리인·법원 | 손해·책임·권리관계 확인 | 손해배상, 금지 명령, 합의 | 소송 대비 문서 보존 의무, 상대방의 자료 요구(증거 개시 등) 대응 |
 | 규제 조사 (Regulatory) | 감독·규제기관 | 법령상 의무 위반 확인 | 시정 명령, 과징금·과태료 등 법정 제재, 공표 | 법정 기한 안의 자료 제출, 신고 내용과의 일관성 |
 
@@ -173,7 +173,7 @@ flowchart LR
 | Web·개발 | 오픈소스 라이선스 의무 관리, 보안 점검의 사전 허가, 버그 바운티의 허용 범위 정의 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
 | Cloud | 데이터 저장 지역과 국외 이전, 사업자 국적에 따른 정부 접근, 법적 보존 시 사업자 지원 범위 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 침해 신고 의무, 법률상 권한과 절차에 따른 적법한 감청(Lawful Interception) 지원과 감청 관련 인터페이스·정보의 보호(3GPP가 요구사항·구조·프로토콜 규격을 둠), 통신 장비·소프트웨어·기술 자료의 수출 통제. 구체적 의무는 국가 법률·사업자 유형·서비스 범위에 따라 다르다 → [5G Security](../../5g-security/README.md) |
-| AI | 학습 데이터의 저작권·라이선스, AI 규제(EU AI Act 등)의 적용 판단 → [AI Security](../../ai-security/README.md) |
+| AI | 학습 데이터(Training Data)의 저작권·라이선스, AI 규제(EU AI Act 등)의 적용 판단 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

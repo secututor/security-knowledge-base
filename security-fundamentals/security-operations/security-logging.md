@@ -93,7 +93,7 @@ flowchart LR
 - **로깅 자체에 대한 변화를 기록하고 감시한다.** 공격자는 흔적을 줄이려 로그부터 끈다. 세 가지를 구분한다.
   - 로깅 수준·대상·정책 변경: 변경 주체, 시각, 변경 전후 설정을 기록
   - 로깅 기능 중단·수집 중단: 즉시 탐지하고 경보
-  - 로그 삭제·변조·저장소 접근: 별도 감사 기록과 경보
+  - 로그 삭제·변조·저장소 접근: 별도 감사 기록(Audit Log)과 경보
 - OWASP Logging Cheat Sheet는 애플리케이션이 남겨야 할 이벤트(입력·출력 검증 실패, 인증·인가 실패, 세션 관리(Session Management) 실패, 고위험 기능 사용 등)와 기록하지 말아야 할 데이터를 정리한 자료로, 애플리케이션 로그 설계의 출발점으로 쓰기 좋다.
 
 ### 3.2 기록할 필드
@@ -104,7 +104,7 @@ flowchart LR
 |------|--------|------|
 | 언제 | 이벤트 발생 시각(시간대 포함) | 발생 시각과 수집 시각을 구분 |
 | 어디서 | 호스트명, 서비스·애플리케이션 이름, 버전, 환경(운영·시험) | 컨테이너처럼 수명이 짧은 대상은 이미지·노드 정보도 |
-| 누가 | 사용자 ID, 서비스 계정, 출발지 IP(Internet Protocol) 주소, 단말 식별 정보 | 프록시·부하 분산기(Load Balancer) 뒤에서는 원래 출발지 주소를 별도 필드로 |
+| 누가 | 사용자 ID, 서비스 계정(Service Account), 출발지 IP(Internet Protocol) 주소, 단말 식별 정보 | 프록시·부하 분산기(Load Balancer) 뒤에서는 원래 출발지 주소를 별도 필드로 |
 | 무엇을 | 동작(로그인·조회·삭제), 대상 자원 | 사람이 읽을 메시지와 기계가 읽을 필드를 함께 |
 | 결과 | 성공·실패, 실패 사유, 심각도 | 실패 사유를 너무 자세히 쓰면 정보 노출이 될 수 있음 |
 | 연결 | 요청 ID·추적 ID·세션 추적용 값 | 세션 식별자 원문 대신 별도의 상관 ID나 세션 식별자의 해시를 쓴다 |
@@ -117,11 +117,11 @@ flowchart LR
 |------|----------|-----------------|
 | 신원 시스템 | IdP(Identity Provider)·디렉터리 인증·변경 로그 | 계정 탈취(Account Takeover), 비밀번호 대입, 권한 상승(Privilege Escalation) |
 | 단말·서버 | 운영체제 보안 이벤트, 프로세스 실행, EDR(Endpoint Detection and Response) 텔레메트리 | 악성코드, 지속성 확보, 내부 이동(Lateral Movement) |
-| 네트워크 | 방화벽(Firewall), 프록시, DNS, 네트워크 흐름 기록, IDS(Intrusion Detection System) | 명령·제어 통신, 유출, 스캔 |
+| 네트워크 | 방화벽(Firewall), 프록시, DNS, 네트워크 흐름 기록(Flow Log), IDS(Intrusion Detection System) | 명령·제어 통신, 유출, 스캔 |
 | 애플리케이션·API(Application Programming Interface) | 인증·인가 결과, 업무 이벤트, 오류 | 업무 논리 악용, 계정 탈취 후 행위, API 남용 |
 | 데이터베이스 | 접속, 권한 변경, 대량 조회 | 데이터 유출, 내부자 오남용 |
-| 클라우드 관리 평면 | 계정·역할 활동, 자원 생성·변경 기록 | 자격 증명 탈취, 설정 변경, 자원 악용 |
-| 특권 접근·관리 도구 | PAM(Privileged Access Management) 세션 기록, 원격 관리 도구 | 특권 오남용 |
+| 클라우드 관리 평면(Management Plane) | 계정·역할 활동, 자원 생성·변경 기록 | 자격 증명 탈취, 설정 변경, 자원 악용 |
+| 특권 접근·관리 도구 | PAM(Privileged Access Management) 세션 기록(Session Recording), 원격 관리 도구 | 특권 오남용 |
 | 개발·배포 | 저장소, CI/CD(Continuous Integration/Continuous Delivery) 감사 로그 | 공급망(Supply Chain) 공격, 비밀 정보 탈취 |
 | 보안 도구 | 백신, 메일 보안, WAF(Web Application Firewall) 탐지 결과 | 각 도구가 탐지하는 공격 |
 
@@ -193,7 +193,7 @@ flowchart LR
 
 - 로그 접근 권한도 최소 권한(Least Privilege)으로 둔다. 로그에는 개인정보와 내부 구조 정보가 많아 그 자체가 민감 자산이다.
 - 로그 시스템 자체도 공격 대상이다. 로그를 남기는 것만큼, 로그가 제대로 생성·전달·보호되고 있는지 감시하는 것이 중요하다.
-- 무결성 확인은 **증거로 쓸 로그**에서 특히 중요하다. 증거 보존과 관리 연속성(Chain of Custody)은 [Incident Response](incident-response.md)에서 다룬다.
+- 무결성 확인은 **증거로 쓸 로그**에서 특히 중요하다. 증거 보존(Evidence Preservation)과 관리 연속성(Chain of Custody)은 [Incident Response](incident-response.md)에서 다룬다.
 
 ### 3.8 로그와 개인정보
 
@@ -232,7 +232,7 @@ flowchart LR
 | Web·API | 인증·인가 결과, 비정상 요청, 업무 이벤트를 구조화 로그로. 요청 ID로 서비스 간 연결 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 관리 평면 활동 기록을 별도 계정·저장소로 모으고 수정·삭제를 제한 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 망 기능 간 시그널링, 관리 인터페이스 접근, 가상화 인프라 로그. 가입자 식별 정보가 많아 개인정보 보호가 특히 중요 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트·응답·도구 호출 기록. 사용자 입력에 민감 정보가 섞이므로 최소 수집·마스킹·보존 제한 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트·응답·도구 호출(Tool Calling) 기록. 사용자 입력에 민감 정보가 섞이므로 최소 수집·마스킹·보존 제한 → [AI Security](../../ai-security/README.md) |
 | 신원 | 로그인·토큰·세션 이벤트 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
 
 ## 4. 보안 관점 (Security Relevance)

@@ -176,7 +176,7 @@ sequenceDiagram
 |------|---------------------------|
 | Web | 세션 쿠키 속성, 로그아웃, 동시 세션 관리(Session Management) |
 | 기업 SSO | IdP 세션과 앱 세션의 분리, 퇴사 시 일괄 종료 → [Federation & SSO 3.5 로그아웃과 세션](federation-sso.md#35-로그아웃과-세션) |
-| 5G | NRF(Network Repository Function)가 발급한 서비스 접근 토큰은 *3GPP TS 33.501 V19.7.0 (Release 19)*에서 명시적 폐기를 지원하지 않는다. 그래서 **토큰의 만료 시간(`exp`)이 핵심 수명 통제**이고, NRF는 운영자 정책에 맞게 만료를 정한다. 다만 NF(Network Function) Service Producer의 로컬 접근 정책, 서비스 권한 변경, 인증서·신뢰 관계 변경 같은 별도 통제는 그대로 쓸 수 있다 → [Token Security](token-security.md) |
+| 5G | NRF(Network Repository Function)가 발급한 서비스 접근 토큰은 *3GPP TS 33.501 V19.7.0 (Release 19)*에서 명시적 폐기를 지원하지 않는다. 그래서 **토큰의 만료 시간(`exp`)이 핵심 수명 통제**이고, NRF는 운영자 정책에 맞게 만료를 정한다. 다만 NF(Network Function) Service Producer의 로컬 접근 정책, 서비스 권한 변경, 인증서·신뢰 관계(Trust Relationship) 변경 같은 별도 통제는 그대로 쓸 수 있다 → [Token Security](token-security.md) |
 | Cloud | 콘솔 세션 최대 시간, 임시 자격 증명 수명, 세션 취소(역할 세션 무효화) → [Cloud IAM](../../cloud-security/iam/README.md) |
 | AI | AI 에이전트의 장기 실행 세션은 사용자의 로그아웃·권한 변경이 반영되도록 짧은 위임 토큰과 재위임 절차를 쓴다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 

@@ -41,7 +41,7 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 | 설계 결함(Flaw) | 구조나 요구사항 자체가 잘못됨 | 인가(Authorization) 검사를 클라이언트에만 둠, 관리 기능을 일반 API(Application Programming Interface)와 같은 경로에 노출, 비밀번호 재설정 절차가 본인 확인을 생략 | 위협 모델링(Threat Modeling), 설계 리뷰, 수동 침투 테스트 |
 | 구현 결함(Bug) | 설계는 맞으나 코드가 잘못됨 | 문자열을 이어 붙여 만든 SQL(Structured Query Language) 질의, 경계 검사 누락, 출력 인코딩(Output Encoding) 누락 | 코드 리뷰, SAST(Static Application Security Testing), Fuzzing, DAST(Dynamic Application Security Testing) |
 
-- 자동화 분석 도구는 코드 수준의 구현 결함 탐지에 상대적으로 강하다. 시스템 구조·신뢰 관계·업무 권한 모델과 관련된 설계 결함은 위협 모델링과 아키텍처 리뷰 같은 사람의 맥락 분석이 중요하다. 도구가 설계 관련 문제를 전혀 찾지 못하는 것은 아니지만, 도구만으로는 부족하다. 그래서 SSDLC는 도구와 함께 설계 단계의 활동을 둔다.
+- 자동화 분석 도구는 코드 수준의 구현 결함 탐지에 상대적으로 강하다. 시스템 구조·신뢰 관계(Trust Relationship)·업무 권한 모델과 관련된 설계 결함은 위협 모델링과 아키텍처 리뷰 같은 사람의 맥락 분석이 중요하다. 도구가 설계 관련 문제를 전혀 찾지 못하는 것은 아니지만, 도구만으로는 부족하다. 그래서 SSDLC는 도구와 함께 설계 단계의 활동을 둔다.
 - *NIST SP 800-218*도 취약점의 원인으로 코드 오류만이 아니라 잘못된 신뢰 가정, 보안 설정, 갱신되지 않은 위험 분석 등을 함께 본다.
 - 두 구분은 경계가 겹친다. 예를 들어 인가 검사 누락은 설계에서 빠졌을 수도, 구현에서 한 엔드포인트만 빠뜨렸을 수도 있다.
 

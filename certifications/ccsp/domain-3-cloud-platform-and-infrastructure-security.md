@@ -17,13 +17,13 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 3.1 Comprehend cloud infrastructure components
 
-관련 문서: [Cloud Infrastructure Components](../../cloud-security/fundamentals/cloud-infrastructure-components.md), [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md), [Cloud Network Security (클라우드 네트워크 보안)](../../cloud-security/network-security/README.md) (작성 예정)
+관련 문서: [Cloud Infrastructure Components](../../cloud-security/fundamentals/cloud-infrastructure-components.md), [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Cloud Security Fundamentals (클라우드 보안 기초)](../../cloud-security/fundamentals/README.md), [Cloud Network Security (클라우드 네트워크 보안)](../../cloud-security/network-security/README.md)
 
 - 3.1.1 Physical environment
-- 3.1.2 Network and communications
+- 3.1.2 Network and communications → [Cloud Network Architecture](../../cloud-security/network-security/cloud-network-architecture.md), [Cloud Network Controls](../../cloud-security/network-security/cloud-network-controls.md)
 - 3.1.3 Compute
 - 3.1.4 Virtualization → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)
-- 3.1.5 Storage
+- 3.1.5 Storage → [Cloud Storage Security](../../cloud-security/data-protection/cloud-storage-security.md)
 - 3.1.6 Management plane → [Management Plane Security](../../cloud-security/fundamentals/management-plane-security.md), [Cloud Privileged Access](../../cloud-security/iam/cloud-privileged-access.md)
 
 ### 3.2 Design a secure data center
@@ -48,7 +48,7 @@ ISC2 CCSP 시험 Domain 3의 목표를 빠짐없이 나열하고, 목표마다 �
 관련 문서: [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Identity & Access Management (IAM)](../../cloud-security/iam/README.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
 - 3.4.1 Physical and environmental protection (e.g., on-premises) → [Perimeter & Internal Controls](../../security-fundamentals/physical-security/perimeter-internal-controls.md), [Power & Environmental Controls](../../security-fundamentals/physical-security/power-environmental-controls.md)
-- 3.4.2 System, storage and communication protection
+- 3.4.2 System, storage and communication protection → [Cloud Storage Security 3.2 공개 설정과 접근 경로](../../cloud-security/data-protection/cloud-storage-security.md#32-공개-설정과-접근-경로), [Cloud Encryption & Key Management 3.1 암호화를 적용하는 위치](../../cloud-security/data-protection/cloud-encryption-key-management.md#31-암호화를-적용하는-위치)
 - 3.4.3 Identification, authentication and authorization in cloud environments → [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md)
 - 3.4.4 Audit mechanisms (e.g., log collection, correlation, packet capture) → [Cloud Logging & Monitoring 3.6 감사 수단: 상관분석과 패킷 수집](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md#36-감사-수단-상관분석과-패킷-수집)
 

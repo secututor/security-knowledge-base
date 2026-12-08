@@ -127,7 +127,7 @@ flowchart TD
 | 분할·매각 (Divestiture) | 넘길 데이터와 남길 데이터 분리, 분리된 조직의 접근 권한 회수, 공유 시스템·계약의 분리, 일정 기간 서비스를 계속 제공하는 계약의 보안 조건 |
 | 외주 전환 | 업무를 넘겨도 책임은 남는다. 계약에 보안 요구·감사 권한·사고 통지 의무를 넣는다 → [Personnel & Third-Party Security](personnel-third-party-security.md) |
 
-- 인수 대상 조직의 네트워크를 바로 연결하면, 그 환경에 잠복해 있던 공격자나 악성코드가 신뢰 관계·계정·연결 경로를 통해 인수한 조직의 환경으로 퍼질 수 있다. 연결 전에 보안 실사와 침해 징후 확인을 하고, 접근 범위와 신뢰 관계를 제한한 상태에서 단계적으로 통합한다.
+- 인수 대상 조직의 네트워크를 바로 연결하면, 그 환경에 잠복해 있던 공격자나 악성코드가 신뢰 관계(Trust Relationship)·계정·연결 경로를 통해 인수한 조직의 환경으로 퍼질 수 있다. 연결 전에 보안 실사와 침해 징후 확인을 하고, 접근 범위와 신뢰 관계를 제한한 상태에서 단계적으로 통합한다.
 - 조직 변화 중에는 퇴사·이동이 몰려 계정 정리가 밀리기 쉽다 → [Enterprise Identity](../pki-identity/enterprise-identity.md)
 
 ### 3.5 Due Care와 Due Diligence
@@ -136,7 +136,7 @@ flowchart TD
 
 | 용어 | 설명 (ISACA 용어집의 정의를 요약) | 예 |
 |------|---------------------|-----|
-| Due Diligence | 위험과 의무를 파악하기 위해 관련 정보를 **철저하고 객관적으로 조사·검토·분석하는 노력** | 취약점 평가, 공급자 보안 평가, 인수 전 보안 실사, 규제 요구 확인 |
+| Due Diligence | 위험과 의무를 파악하기 위해 관련 정보를 **철저하고 객관적으로 조사·검토·분석하는 노력** | 취약점 평가(Vulnerability Assessment), 공급자 보안 평가, 인수 전 보안 실사, 규제 요구 확인 |
 | Due Care | 비슷한 상황의 합리적인 사람·조직에게 기대되는 수준의 **주의를 기울이고 적절한 조치를 하는 것** | 패치 적용, 정책 시행, 접근 권한 회수, 발견된 위험의 처리 |
 
 - 둘은 짝을 이룬다. 조사만 하고 조치하지 않거나, 조사 없이 아무 조치나 하는 것은 둘 다 부족하다. 다만 Due Care가 언제나 조사 다음에 오는 단계라는 뜻은 아니다. 일상적인 주의 의무 자체를 가리키기도 한다.
@@ -148,7 +148,7 @@ flowchart TD
 | 영역 | 거버넌스의 모습 |
 |------|----------------|
 | Web·제품 | 제품별 보안 책임자, 출시 전 보안 승인 기준, 예외 승인 절차 → [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
-| Cloud | 공동 책임 모델에서 사업자와 고객의 통제 책임을 나누고, 계정·조직 구조로 책임 경계를 정함 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에서 사업자와 고객의 통제 책임을 나누고, 계정·조직 구조로 책임 경계를 정함 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 망 보안 책임, 장비 공급자와의 책임 분담, 규제기관 보고 체계 → [5G Security](../../5g-security/README.md) |
 | AI | AI 시스템의 위험 소유자 지정, 사용 승인 기준, 사람의 감독 범위 결정 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
 | 보안 운영 | 사고 대응(Incident Response)의 의사결정 권한과 보고 체계 → [Security Operations Fundamentals](../security-operations/security-operations-fundamentals.md) |

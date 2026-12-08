@@ -142,7 +142,7 @@ flowchart LR
 텍스트 설명: 리뷰와 필수 검사를 통과해야 병합되고, 빌드 단계에서 SBOM·서명·출처 증명을 만들어 산출물 저장소에 올린다.
 운영 배포는 승인을 거친 뒤, 배포 단계에서 서명·출처 증명·검사 결과를 다시 확인하고 통과한 산출물만 운영에 들어간다.
 
-- Kubernetes 환경에서는 Admission Controller(Validating Admission Policy, 또는 OPA(Open Policy Agent) Gatekeeper·Kyverno 같은 외부 정책 엔진의 Admission Webhook)로 리소스 생성·변경 시점에 이미지 출처·서명·보안 설정을 검증하고 위반 요청을 거부할 수 있다 → [Cloud Native](../../cloud-security/cloud-native/README.md).
+- Kubernetes 환경에서는 Admission Controller(Validating Admission Policy, 또는 OPA(Open Policy Agent) Gatekeeper·Kyverno 같은 외부 정책 엔진(Policy Engine)의 Admission Webhook)로 리소스 생성·변경 시점에 이미지 출처·서명·보안 설정을 검증하고 위반 요청을 거부할 수 있다 → [Cloud Native](../../cloud-security/cloud-native/README.md).
 
 ### 3.6 IaC 검사
 
@@ -165,7 +165,7 @@ IaC는 서버·네트워크·권한 같은 인프라를 코드(Terraform, Kubern
 | 통제 | 내용 |
 |------|------|
 | 버전 고정 | 공유 작업·플러그인은 바뀔 수 있는 태그·브랜치 대신 전체 길이 커밋 해시(SHA(Secure Hash Algorithm) 값)로 고정한다. 태그는 관리자 계정이 탈취되면 악성 버전을 가리키게 바뀔 수 있다. 플랫폼이 워크플로 의존성 잠금 파일을 지원하면 간접 의존까지 고정할 수 있어 더 강하다 |
-| 허용 목록 | 조직이 검토한 작업·플러그인만 쓰도록 제한한다 |
+| 허용 목록(Allowlist) | 조직이 검토한 작업·플러그인만 쓰도록 제한한다 |
 | 갱신 | 고정한 버전은 자동 업데이트 PR로 갱신하고 리뷰한다 |
 | 권한 확인 | 외부 작업에 넘기는 토큰·비밀의 범위를 확인한다 |
 

@@ -58,7 +58,7 @@ Origin은 **스킴(scheme), 호스트(host), 포트(port)** 세 가지의 조합
 | `https://api.shop.example` | 아니오 | 호스트가 다름 (하위 도메인도 다른 Origin) |
 | `https://shop.example:8443` | 아니오 | 포트가 다름 |
 
-- 파일·샌드박스 문서 등 일부 상황에서는 어떤 Origin과도 같지 않은 **불투명(opaque) Origin**이 쓰이고, 요청 헤더에 `Origin: null`로 나타날 수 있다. `null`을 허용 목록에 넣으면 이런 문서를 만들 수 있는 공격자에게 문을 연다.
+- 파일·샌드박스 문서 등 일부 상황에서는 어떤 Origin과도 같지 않은 **불투명(opaque) Origin**이 쓰이고, 요청 헤더에 `Origin: null`로 나타날 수 있다. `null`을 허용 목록(Allowlist)에 넣으면 이런 문서를 만들 수 있는 공격자에게 문을 연다.
 
 ### 3.2 Same-Origin Policy — 무엇을 막고 무엇을 막지 않는가
 
@@ -206,7 +206,7 @@ Strict-Transport-Security: max-age=31536000; includeSubDomains
 | 신원 | 연합 로그인·임베디드 위젯은 교차 사이트 쿠키(`SameSite=None`)가 필요해 CSRF 방어를 따로 한다. 브라우저의 제3자 쿠키 제한도 영향을 준다 → [Federation & SSO](../pki-identity/federation-sso.md) |
 | Cloud | 객체 저장소·CDN에 CORS를 설정해 웹에서 직접 파일을 올리고 받는 구조에서, 허용 Origin을 넓게 열면 데이터가 노출된다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | SBI(Service Based Interface)의 NF 간 통신은 브라우저를 거치지 않아 SOP·CORS·`SameSite`·CSP가 적용되지 않는다. 그렇다고 통제가 필요 없는 것은 아니며 TLS, NF 간 인증·인가(OAuth 2.0 토큰), API 입력 검증(Input Validation)으로 보호한다. 운영 관리용 웹 콘솔에는 브라우저 보안 모델이 그대로 적용된다 → [5G Security](../../5g-security/README.md) |
-| AI | 챗 화면이 모델 출력의 Markdown을 HTML로 그릴 때, 출력에 공격자가 정한 외부 이미지 주소가 섞이면 브라우저가 그 주소로 요청하면서 주소에 담긴 정보가 외부로 나갈 수 있다. CSP `img-src`를 신뢰하는 출처로 제한하면 허용되지 않은 외부 이미지 요청을 막아 이 위험을 줄인다. 단, `img-src *`나 공격자가 쓸 수 있는 이미지 프록시를 허용하면 효과가 약해지고, CSP는 이미지 요청만 제한할 뿐 XSS 방어·Markdown 렌더링의 입력 처리·링크 클릭 같은 다른 외부 통신을 대신하지 않는다 → [LLM Security](../../ai-security/llm-security/README.md) |
+| AI | 챗 화면이 모델 출력의 Markdown을 HTML로 그릴 때, 출력에 공격자가 정한 외부 이미지 주소가 섞이면 브라우저가 그 주소로 요청하면서 주소에 담긴 정보가 외부로 나갈 수 있다. CSP `img-src`를 신뢰하는 출처로 제한하면 허용되지 않은 외부 이미지 요청을 막아 이 위험을 줄인다. 단, `img-src *`나 공격자가 쓸 수 있는 이미지 프록시를 허용하면 효과가 약해지고, CSP는 이미지 요청만 제한할 뿐 XSS 방어·Markdown 렌더링의 입력 처리·링크 클릭 같은 다른 외부 통신을 대신하지 않는다 → [Improper Output Handling 3.2 Markdown 이미지와 링크 미리보기를 통한 반출](../../ai-security/llm-security/improper-output-handling.md#32-markdown-이미지와-링크-미리보기를-통한-반출) |
 
 ## 4. 보안 관점 (Security Relevance)
 

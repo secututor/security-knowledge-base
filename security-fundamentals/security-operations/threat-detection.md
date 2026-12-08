@@ -61,11 +61,11 @@ Pyramid of Pain은 David Bianco가 제시한 개념으로, 탐지·차단된 지
 |------|------|------|------|
 | 시그니처·지표 일치 | 알려진 악성 해시·주소·도메인·패턴과 비교 | 확실하고 빠름, 오탐 적음 | 변형·신규 공격을 놓침, 지표가 빨리 낡음 |
 | 행위(TTP) 기반 규칙 | 공격 기법이 남기는 행동 패턴을 조건으로 정의 | 도구가 바뀌어도 잡을 수 있음 | 정상 관리 행위와 구별하기 어려워 조정 필요 |
-| 이상 탐지 | 사용자·시스템의 평소 행동 기준선에서 벗어남을 찾음 | 알려지지 않은 공격 가능성 | 기준선 품질에 의존, 오탐이 많고 이유 설명이 어려울 수 있음 |
-| 위협 인텔리전스 기반 | 최근 위협 정보의 지표·기법을 탐지에 반영 | 지금 활동하는 위협에 집중 | 정보의 신뢰도·유효기간 관리 필요 |
+| 이상 탐지 | 사용자·시스템의 평소 행동 기준선(Baseline)에서 벗어남을 찾음 | 알려지지 않은 공격 가능성 | 기준선 품질에 의존, 오탐이 많고 이유 설명이 어려울 수 있음 |
+| 위협 인텔리전스(Threat Intelligence) 기반 | 최근 위협 정보의 지표·기법을 탐지에 반영 | 지금 활동하는 위협에 집중 | 정보의 신뢰도·유효기간 관리 필요 |
 
 - 한 방식으로 충분한 경우는 드물다. 알려진 위협은 지표로 빠르게, 기법은 행위 규칙으로, 남은 빈틈은 이상 탐지와 헌팅으로 메운다.
-- 기계 학습(ML(Machine Learning))을 쓰는 탐지도 결국 이상 탐지나 분류의 한 형태다. 탐지 품질은 기준선과 학습 데이터의 정확성·완전성(Completeness)·최신성·대표성에 달려 있다. 대표성이 없거나 편향·오염된 데이터, 이미 침해된 상태에서 만든 기준선은 오탐과 미탐을 늘린다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다.
+- 기계 학습(ML(Machine Learning))을 쓰는 탐지도 결국 이상 탐지나 분류의 한 형태다. 탐지 품질은 기준선과 학습 데이터(Training Data)의 정확성·완전성(Completeness)·최신성·대표성에 달려 있다. 대표성이 없거나 편향·오염된 데이터, 이미 침해된 상태에서 만든 기준선은 오탐과 미탐을 늘린다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다.
 - 위협 정보의 수집·검증·유효기간 관리는 [Threat Intelligence](threat-intelligence.md)에서 다룬다.
 
 ### 3.2 무엇을 탐지할지 정하기
@@ -195,7 +195,7 @@ tags:
 | 방법 | 주의 |
 |------|------|
 | 조건 정교화 | 너무 좁히면 변형을 놓침. 조정 후 재시험 |
-| 예외(허용 목록) | 넓은 예외는 공격자가 숨는 곳이 됨. 범위를 좁히고(계정+호스트+명령), 사유·승인자·만료일을 두고 주기적으로 검토 |
+| 예외(허용 목록(Allowlist)) | 넓은 예외는 공격자가 숨는 곳이 됨. 범위를 좁히고(계정+호스트+명령), 사유·승인자·만료일을 두고 주기적으로 검토 |
 | 맥락 보강 | 승인된 관리 작업, 정기 배치 작업 정보를 붙여 분석가가 빨리 닫게 함 |
 | 묶기·중복 억제 | 같은 원인의 경보 여러 건을 하나로. 억제 기간 동안 새 정보가 묻히지 않게 |
 | 심각도 조정 | 오탐이 많은 규칙은 바로 끄지 말고 낮은 등급·위험 점수 누적용으로 돌리는 방법도 있음 |
@@ -230,9 +230,9 @@ flowchart TD
 | 영역 | 탐지 적용 |
 |------|----------|
 | Web·API | 자격 증명 대입, 비정상 API 호출 패턴, 계정 탈취(Account Takeover) 후 행위, 업무 논리 악용 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
+| Cloud | 관리 평면(Management Plane)의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 시그널링 이상(비정상 등록·인증 요청 폭주), 사업자 간 연결의 이상 메시지, 가상화 인프라 침해 징후 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트 주입 시도, 비정상 도구 호출, 모델 남용. AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트 주입 시도, 비정상 도구 호출(Tool Calling), 모델 남용. AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |
 | 신원 | 이상 위치 로그인, 토큰 재사용, 다단계 인증 피로 공격 → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | 특권 접근 | 특권 계정의 이례적 사용, 권한 부여 직후 민감 작업 → [PAM](../access-control/pam.md) |
 

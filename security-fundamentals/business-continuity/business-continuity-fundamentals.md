@@ -253,7 +253,7 @@ flowchart LR
 
 - **중단 중 보안 유지.** 대체 장소·대체 시스템·임시 절차는 평소와 다른 통제 수준으로 운영될 수 있어 인증·접근 통제(Access Control)·로깅·암호화·백업 검증이 약해질 위험이 있다. 대체 환경에도 접근 통제·암호화·로깅을 적용하고, 임시 권한은 만료를 정한다. *ISO/IEC 27002:2022*도 중단 중 정보보안을 적절한 수준으로 유지하는 통제를 두며, 평소 통제를 유지할 수 없으면 보완 통제를 고려하게 한다.
 - **위기 상황의 사회공학(Social Engineering).** 공격자는 긴급 복구 상황을 악용해 IT 지원 담당자·공급자·클라우드 사업자 사칭, 가짜 복구 지원 제안, 관리자 계정 초기화 요청을 가장한 피싱, 비상 연락망을 노린 사회공학을 시도할 수 있다. 비상 연락 경로와 별도의 본인 확인 절차를 미리 정한다.
-- **비상 접근의 남용.** 사고 중 쓰는 비상 계정(Break-glass)은 사용을 기록하고 사후에 검토한다 → [PAM(Privileged Access Management)](../access-control/pam.md)
+- **비상 접근(Break-glass Access)의 남용.** 사고 중 쓰는 비상 계정(Break-glass)은 사용을 기록하고 사후에 검토한다 → [PAM(Privileged Access Management)](../access-control/pam.md)
 - **복구가 공격자를 되살리지 않게.** 보안 사고로 시작된 중단에서는 복원 전에 침해 범위와 백업의 무결성을 확인한다 → [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)
 
 | 실수 | 결과 | 대응 |
@@ -298,7 +298,7 @@ flowchart LR
 
 - 비상 계획 수립 절차(정책 → 업무 영향 분석 → 예방 통제 → 복구 전략 → 계획 작성 → 시험·교육·훈련 → 유지 관리)는 [Resilience & Recovery 5.2 비상 계획 수립 절차](../security-architecture/resilience-recovery.md#52-비상-계획-수립-절차)에 정리되어 있다.
 - 시스템 비상 계획은 발동·통지(Activation and Notification: 상황 평가·발동 결정·통지), 복구(Recovery: 시스템 복구 절차 수행), 재구성(Reconstitution: 기능·데이터 검증, 정상 운영 전환, 계획 종료와 기록) 단계로 구성된다. 이는 개별 시스템의 모델이며 조직 전체의 업무 연속성 활동 순서를 정한 것은 아니다. 세부는 [BC & DR Plans](bc-dr-plans.md)에서 다룬다.
-- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP(Contingency Planning)) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
+- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선(Baseline)을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP(Contingency Planning)) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
 - 연방 기관을 대상으로 한 지침이므로, 민간 조직은 틀을 참고하되 COOP의 필수 기능 같은 연방 고유 개념을 그대로 옮기지 않고 자기 제품·서비스와 업무 프로세스에 맞게 적용한다.
 
 ### 5.3 정보보안 체계와의 연결

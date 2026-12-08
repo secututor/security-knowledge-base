@@ -57,7 +57,7 @@ sequenceDiagram
 이 시점에 양쪽이 공유 비밀을 계산하므로, 서버의 인증서부터는 이미 암호화되어 전송된다. 서버는 인증서의 개인키로 핸드셰이크 내용에 서명(CertificateVerify)해 자신이 인증서의 주인임을 증명하고,
 클라이언트는 인증서를 검증한 뒤 Finished로 핸드셰이크를 마친다. 한 번의 왕복(1-RTT, Round Trip Time)으로 데이터 전송을 시작할 수 있다.
 
-- 키 교환의 세부(공유 비밀 계산, PFS(Perfect Forward Secrecy), 하이브리드 키 교환) → [Key Exchange 3.3 TLS 1.3 핸드셰이크에서의 키 교환](key-exchange.md#33-tls-13-핸드셰이크에서의-키-교환)
+- 키 교환의 세부(공유 비밀 계산, PFS(Perfect Forward Secrecy), 하이브리드 키 교환(Hybrid Key Exchange)) → [Key Exchange 3.3 TLS 1.3 핸드셰이크에서의 키 교환](key-exchange.md#33-tls-13-핸드셰이크에서의-키-교환)
 - **서명이 빠지면 키 교환은 중간자 공격(MITM(Man-in-the-Middle))에 무력하다.** TLS에서 "상대가 누구인가"를 보장하는 것은 인증서와 CertificateVerify 서명이다.
 
 ### 2.3 TLS 1.2와 무엇이 달라졌나
@@ -154,7 +154,7 @@ flowchart LR
 | 주 사용처 | 웹 브라우저 ↔ 서버 | 서비스 ↔ 서비스, API, 5G NF 간, 서비스 메시 |
 
 - mTLS는 사람보다 **기계(워크로드) 간 인증**에 주로 쓰인다. 클라이언트 인증서 발급·교체·폐기를 자동화하지 않으면 운영이 어렵다.
-- 워크로드 신원 체계(SPIFFE(Secure Production Identity Framework for Everyone) 등)와의 관계는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
+- 워크로드 신원(Workload Identity) 체계(SPIFFE(Secure Production Identity Framework for Everyone) 등)와의 관계는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
 
 ### 3.5 0-RTT와 세션 재개
 

@@ -131,7 +131,7 @@ flowchart LR
 | 운영체제 | 파일 권한, Windows ACL | SELinux, AppArmor, Windows MIC |
 | 모바일 | 앱별 사용자 ID로 앱 데이터 분리 | Android는 SELinux로 시스템 서비스와 앱을 격리하며, 출시 기기는 Enforcing이어야 한다(개발용 빌드만 Permissive 전환 가능) |
 | 클라우드 | 객체 스토리지 ACL, 문서 공유 링크 | 조직 단위 정책이 계정 내 권한 위에 상한을 두는 구조(MAC와 비슷한 효과) |
-| 컨테이너·Kubernetes | 컨테이너 안 파일 권한, 실행 사용자 | SELinux·AppArmor 프로필로 컨테이너 탈출 시 피해 제한 |
+| 컨테이너·Kubernetes | 컨테이너 안 파일 권한, 실행 사용자 | SELinux·AppArmor 프로필로 컨테이너 탈출(Container Escape) 시 피해 제한 |
 | 5G | NF(Network Function) 호스트·컨테이너의 파일 권한 | 클라우드 네이티브 NF 호스트 강화에 SELinux·AppArmor 적용 → [5G Security](../../5g-security/README.md) |
 | 군·공공 | — | 비밀 등급 기반 정보 시스템 |
 

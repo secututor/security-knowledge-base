@@ -19,9 +19,9 @@
 | 개발·배포 (Build & Deploy) | 무엇을 어떤 경로로 만들어 내보내는가? | 클라우드 개발의 흔한 실수, 인프라 코드(IaC(Infrastructure as Code)), 구성 관리(Configuration Management)와 버전, 배포 후 설정 차이(Drift), CI/CD의 기능·비기능 시험, 외부에서 가져온 이미지·템플릿·SaaS(Software as a Service) 연동 | 01 |
 | 아티팩트 배포 (Distribute) | 실행할 이미지는 믿을 수 있는가? | 컨테이너 이미지 구성과 기반 이미지, 이미지 취약점(Vulnerability) 검사, 서명과 출처 확인, 레지스트리 접근 통제(Access Control)·보관·배포, 배포 시점의 서명 확인, 이미지 안의 비밀 값 | 02 |
 | 실행 환경 (Runtime) | 실행 단위는 서로와 호스트로부터 얼마나 격리되는가? | 커널 공유와 격리 기술, 컨테이너 권한 축소, 컨테이너 단위 런타임 감시(프로세스·시스템 호출·파일·네트워크 행위), 샌드박스, 호스트 운영체제 강화(Hardening), 불변 인프라(Immutable Infrastructure) | 02 |
-| 오케스트레이션 (Orchestration) | 클러스터를 누가 어떤 권한으로 움직이는가? | Kubernetes 제어 평면(Control Plane)과 API 서버 접근, 클러스터 RBAC(Role-Based Access Control)와 서비스 계정, 배포 허용 정책(어드미션 제어), Pod 보안 기준, 네트워크 정책, Secret, 감사 로그, 클러스터·워크로드 단위 런타임 탐지, 관리형 Kubernetes의 책임 분담과 두 관리 영역(사업자 관리 API·Kubernetes API) | 03 |
+| 오케스트레이션 (Orchestration) | 클러스터를 누가 어떤 권한으로 움직이는가? | Kubernetes 제어 평면(Control Plane)과 API 서버 접근, 클러스터 RBAC(Role-Based Access Control)와 서비스 계정(Service Account), 배포 허용 정책(어드미션 제어(Admission Control)), Pod 보안 기준, 네트워크 정책, Secret, 감사 로그, 클러스터·워크로드 단위 런타임 탐지, 관리형 Kubernetes의 책임 분담과 두 관리 영역(사업자 관리 API·Kubernetes API) | 03 |
 | 함수 실행 (Function) | 서버를 보지 않을 때 무엇을 지키는가? | 이벤트 기반 실행과 입력 검증(Input Validation), 함수별 권한, 짧은 실행 환경과 상태 잔존, 의존성, 실행 시간·동시성 제한과 비용 남용 | 04 |
-| 서비스 간 통신 (Service-to-Service) | 서비스끼리는 서로를 어떻게 확인하는가? | 마이크로서비스 구조의 위험, 서비스 신원과 mTLS(mutual TLS), 서비스 간 인가(Authorization), API 게이트웨이와 서비스 메시의 역할 분담, 메시 제어 평면(인증서 발급·갱신, 정책 배포, 제어 평면 권한), 내부 흐름(East-West)의 관찰 | 05 |
+| 서비스 간 통신 (Service-to-Service) | 서비스끼리는 서로를 어떻게 확인하는가? | 마이크로서비스 구조의 위험, 서비스 신원(Service Identity)과 mTLS(mutual TLS), 서비스 간 인가(Authorization), API 게이트웨이와 서비스 메시의 역할 분담, 메시 제어 평면(인증서 발급·갱신, 정책 배포, 제어 평면 권한), 내부 흐름(East-West)의 관찰 | 05 |
 
 - 이 표의 여섯 단계는 이 지식베이스가 문서 배치를 위해 나눈 구분이다. CNCF Cloud Native Security Whitepaper는 클라우드 네이티브 보안 수명주기(Lifecycle)를 Develop·Distribute·Deploy·Runtime 네 단계로 설명하며, 대략 개발·배포가 Develop·Deploy에, 아티팩트 배포가 Distribute에, 실행 환경 이하가 Runtime에 해당한다.
 
@@ -61,7 +61,7 @@ flowchart LR
 | 설정을 사람이 직접 변경 | 인프라와 정책을 코드로 선언하고 파이프라인으로 적용 | 코드 저장소와 파이프라인의 권한이 곧 인프라 변경 권한이 됨 |
 | 몇 개의 큰 애플리케이션 | 많은 작은 서비스가 네트워크로 호출 | 내부 통신 경로와 서비스 신원이 늘어나고, 내부 흐름의 인증·인가가 필요해짐 |
 | 서버 단위의 로그와 포렌식 | 짧게 사는 실행 단위 | 실행 단위가 사라지면 로컬 흔적도 사라지므로 로그를 밖으로 보내고, 생성 시점의 이미지·설정을 기록 |
-| 호스트 방화벽(Firewall)과 네트워크 경계 | 오케스트레이터가 주소를 동적으로 배정 | 실행 단위의 생성·재배치로 주소가 바뀔 수 있어, 클러스터 안에서는 라벨·네임스페이스 선택자나 워크로드 신원 기반 정책을 함께 씀. 주소·대역 기반 통제는 네트워크 경계와 외부 통신 제어에서 계속 필요함. 클러스터 네트워크 정책은 네트워크 플러그인의 지원에 의존하며, 워크로드 신원 기반 인가와 같은 기능이 아님 |
+| 호스트 방화벽(Firewall)과 네트워크 경계 | 오케스트레이터가 주소를 동적으로 배정 | 실행 단위의 생성·재배치로 주소가 바뀔 수 있어, 클러스터 안에서는 라벨·네임스페이스 선택자나 워크로드 신원 기반 정책(Identity-based Policy)을 함께 씀. 주소·대역 기반 통제는 네트워크 경계와 외부 통신 제어에서 계속 필요함. 클러스터 네트워크 정책은 네트워크 플러그인의 지원에 의존하며, 워크로드 신원 기반 인가와 같은 기능이 아님 |
 
 ### 1.4 Security Fundamentals와의 관계
 
@@ -105,7 +105,7 @@ flowchart LR
 | 클러스터 신원 | [Workload Identity 3.2 Kubernetes Service Account](../../security-fundamentals/pki-identity/workload-identity.md#32-kubernetes-service-account)는 서비스 계정 토큰의 원리, [Cloud Federation & Workload Identity](../iam/cloud-federation-workload-identity.md)는 클라우드 실행 환경의 서비스 신원, 03은 클러스터 RBAC와 서비스 계정 권한·클라우드 IAM 연결 |
 | 함수 권한 | [Cloud IAM Attacks](../iam/cloud-iam-attacks.md)는 함수를 이용한 권한 상승(Privilege Escalation) 경로, 04는 함수 자체의 권한 설계와 입력·실행 환경 위험 |
 | 서비스 간 인증 | [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)는 mTLS·SPIFFE(Secure Production Identity Framework for Everyone)의 원리, 05는 서비스 메시에서의 적용과 운영 |
-| API 진입점 | [API Security](../../security-fundamentals/web-app-security/api-security.md)는 API 취약점과 대응, 05는 게이트웨이와 메시의 역할 분담, [Cloud Network Security](../network-security/README.md) (작성 예정)는 관리형 게이트웨이·부하 분산기(Load Balancer)·웹 애플리케이션 방화벽(Firewall) 배치 |
+| API 진입점 | [API Security](../../security-fundamentals/web-app-security/api-security.md)는 API 취약점과 대응, 05는 게이트웨이와 메시의 역할 분담, [Cloud Network Security](../network-security/README.md)는 관리형 게이트웨이·부하 분산기(Load Balancer)·웹 애플리케이션 방화벽(Firewall) 배치 |
 | 설정 기준과 지속 점검 | 01·02·03은 각 계층의 안전한 설정, [Cloud Posture & Compliance](../posture-compliance/README.md)는 기준선(Baseline)과 지속적 설정 점검 |
 | 탐지와 대응 | 02·03은 런타임 감시와 감사 로그의 원천, [Cloud Security Operations](../cloud-security-operations/README.md)는 탐지 규칙(Detection Rule)·사고 대응(Incident Response)·포렌식 |
 | 5G 위협 | [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md)는 5G 망 기능 환경의 위협 문서(컨테이너 탈출, 이미지 변조, 오케스트레이터 침해 등), 이 하위 영역은 일반 클라우드 네이티브 환경의 통제 |
@@ -165,8 +165,8 @@ flowchart LR
 - **웹·API 취약점과 대응** → [Web & Application Security](../../security-fundamentals/web-app-security/README.md)
 - **하이퍼바이저·가상 머신 격리** → [Virtualization Security](../fundamentals/virtualization-security.md)
 - **클라우드 계정의 신원·정책·권한 상승 경로** → [Identity & Access Management](../iam/README.md)
-- **가상 사설 네트워크·보안 그룹·관리형 게이트웨이와 방화벽** → [Cloud Network Security](../network-security/README.md) (작성 예정)
-- **비밀 관리 서비스·키 관리(Key Management) 서비스·인증서 관리** → [Data Protection](../data-protection/README.md) (작성 예정)
+- **가상 사설 네트워크·보안 그룹(Security Group)·관리형 게이트웨이와 방화벽** → [Cloud Network Security](../network-security/README.md)
+- **비밀 관리(Secrets Management) 서비스·키 관리(Key Management) 서비스·인증서 관리** → [Data Protection](../data-protection/README.md)
 - **기준선과 지속적 설정 점검** → [Cloud Posture & Compliance](../posture-compliance/README.md)
 - **로그 수집·탐지 규칙·사고 대응·포렌식** → [Cloud Security Operations](../cloud-security-operations/README.md)
 - **AI 모델 서빙·학습 플랫폼 고유의 위험** → [AI Security](../../ai-security/README.md)

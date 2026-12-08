@@ -95,7 +95,7 @@ flowchart TB
 
 | 관점 | 확인할 것 | 자료 |
 |------|----------|------|
-| 보안 보증 | 인증·보증 보고서의 범위·기간·예외 | 보증 자료 → [Cloud Assurance & Certifications](cloud-assurance-certifications.md) |
+| 보안 보증 | 인증·보증 보고서(Assurance Report)의 범위·기간·예외 | 보증 자료 → [Cloud Assurance & Certifications](cloud-assurance-certifications.md) |
 | 기능 적합성 | 업무 요구·보안 기능(암호화, 키 관리(Key Management), 기록, 신원(Identity) 연동)의 충족 | 서비스 문서, 시험 |
 | 운영 이력 | 과거 장애·보안 사고의 공개 기록과 사후 보고의 질 | 사업자 상태 기록, 사후 분석 보고서 |
 | 데이터 위치·법 | 사용할 지역, 하위 처리자, 법적 요청 처리 원칙 | 데이터 처리 조건, 공개 문서 → [Cloud Legal & Privacy](cloud-legal-privacy.md) |
@@ -114,7 +114,7 @@ flowchart TB
 |-----------|-----|------------|
 | 데이터 | 독자 형식, 대량 데이터의 이동 비용·시간 | 표준 형식으로 내보낼 수 있는지 확인, 내보내기 시험, 데이터 송신 비용 확인 |
 | 서비스·API | 특정 사업자에만 있는 관리형 서비스·기능에 의존 | 핵심 업무 로직과 사업자 기능 사이에 경계를 두고, 대체 가능성을 서비스별로 기록 |
-| 신원·키 | 사업자 신원 체계와 키 관리 서비스에 묶인 권한·암호 | 외부 신원 공급자 연동, 키를 옮기거나 다시 암호화하는 절차 확인 |
+| 신원·키 | 사업자 신원 체계와 키 관리 서비스(KMS(Key Management Service))에 묶인 권한·암호 | 외부 신원 공급자(IdP(Identity Provider)) 연동, 키를 옮기거나 다시 암호화하는 절차 확인 |
 | 계약 | 장기 약정, 조기 해지 비용, 자동 갱신 | 약정 기간과 해지 조건을 출구 계획과 맞춤 |
 | 역량 | 운영 인력의 지식이 한 사업자에 집중 | 운영 절차를 문서화하고 이전 시나리오를 시험 |
 
@@ -178,7 +178,7 @@ flowchart TB
 | 보증 범위 | 사업자 보증 보고서가 하위 서비스 조직을 포함하는가, 제외(Carve-out)했다면 그 자료가 있는가 |
 | 집중 의존 | 여러 공급자가 같은 하위 공급자·지역·소프트웨어 구성요소에 의존하는가 |
 
-- *ISO/IEC 27036* 계열은 공급자 관계의 정보보안과 공급망 위험을 다루며, Part 4는 클라우드 서비스의 취득·제공에 따른 보안 위험의 식별과 관리 지침을 준다. *NIST SP 800-161 Rev. 1*은 사이버 보안 공급망 위험 관리의 체계를 다룬다.
+- *ISO/IEC 27036* 계열은 공급자 관계의 정보보안과 공급망 위험을 다루며, Part 4는 클라우드 서비스의 취득·제공에 따른 보안 위험의 식별과 관리 지침을 준다. *NIST SP 800-161 Rev. 1*은 사이버 보안 공급망 위험 관리(SCRM(Supply Chain Risk Management))의 체계를 다룬다.
 - 소프트웨어 구성요소의 공급망 보안은 [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md)에 있다.
 
 ### 3.8 위험 환경 평가
@@ -189,7 +189,7 @@ flowchart TB
 |------|----------|
 | 서비스 | 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service))과 책임 경계, 서비스의 성숙도와 종료 가능성, 보안 기능과 기록의 범위 |
 | 공급자 | 보증 자료, 재무·사업 안정성, 운영 이력, 법적 관할, 하위 처리자, 계약 조건 |
-| 인프라 | 지역·가용 영역 구성, 다중 테넌시의 격리, 네트워크 연결 방식, 공유 기반의 집중 위험 |
+| 인프라 | 지역·가용 영역(Availability Zone) 구성, 다중 테넌시의 격리, 네트워크 연결 방식, 공유 기반의 집중 위험 |
 | 업무 | 맡기는 데이터와 업무의 중요도, 중단 시 영향, 규제 요구, 대체 가능성, 출구 비용 |
 
 - 평가 결과는 공급자 선택, 계약 조항, 고객 쪽 통제, 위험 수용 결정으로 이어진다. 위험 관리 체계 안의 처리 방식은 [Risk Management Program](../../security-fundamentals/governance-risk-compliance/risk-management-program.md)에 있다.
@@ -273,7 +273,7 @@ flowchart TB
 |------|-----------------|
 | *ISO/IEC 19086* 계열 | 클라우드 서비스 수준 계약의 개념·구성 요소·지표 |
 | *ISO/IEC 27036* 계열 | 공급자 관계의 정보보안, 클라우드 서비스 취득·제공의 보안 위험 관리 |
-| *ISO/IEC 19941-1* | 상호 운용성·이식성의 개요·용어·개념 |
+| *ISO/IEC 19941-1* | 상호 운용성(Interoperability)·이식성(Portability)의 개요·용어·개념 |
 | *NIST SP 800-34 Rev. 1* | 복구 목표(RTO·RPO)와 연속성 계획 |
 | *NIST SP 800-161 Rev. 1* | 사이버 보안 공급망 위험 관리 |
 | *NIST SP 800-144* | 퍼블릭 클라우드 위탁의 보안·개인정보 고려 사항 |

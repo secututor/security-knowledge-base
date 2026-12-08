@@ -15,7 +15,7 @@
 |-----------|----------------------|
 | 무결성 (Integrity) | 데이터가 1비트라도 바뀌면 검증이 실패한다 |
 | 인증 (Authentication) | 검증에 쓴 공개키의 짝인 개인키 소유자가 서명했음을 확인한다 |
-| 부인방지 (Non-repudiation) | 개인키가 적절히 통제되고 공개키·인증서를 신뢰할 수 있으면 부인방지의 근거가 된다. 실제 부인방지는 키 관리(Key Management)·증거 보존·적용 법률에도 달려 있다 |
+| 부인방지 (Non-repudiation) | 개인키가 적절히 통제되고 공개키·인증서를 신뢰할 수 있으면 부인방지의 근거가 된다. 실제 부인방지는 키 관리(Key Management)·증거 보존(Evidence Preservation)·적용 법률에도 달려 있다 |
 
 인증서, 소프트웨어 업데이트, JWT(JSON Web Token), 패스키 로그인, 전자계약이 모두 디지털 서명 위에서 동작한다.
 
@@ -80,7 +80,7 @@ ECDSA는 서명할 때마다 일회용 비밀 값(Nonce k)을 새로 만든다. 
 
 ### 3.3 양자내성 서명
 
-RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption 3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향)). 이를 대체할 PQC(Post-Quantum Cryptography, 양자내성암호) 서명은 다음과 같다.
+RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asymmetric Encryption 3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향)). 이를 대체할 PQC(Post-Quantum Cryptography, 양자내성암호) 서명은 다음과 같다.
 
 | 알고리즘 | 기반 | 한 줄 요약 |
 |---------|------|-----------|
@@ -116,7 +116,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터에 취약하다(→ [Asymmetric Encryption
 | 인증 | FIDO2/WebAuthn(Web Authentication)·Passkey는 서버가 보낸 Challenge에 기기의 개인키로 서명해 로그인한다 |
 | 소프트웨어 공급망(Software Supply Chain) | 코드 서명, 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
 | 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) (작성 예정) |
-| Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 서명 키를 보관하고, 개인키를 반출하지 않은 채 서명 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정) |
+| Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 서명 키를 보관하고, 개인키를 반출하지 않은 채 서명 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

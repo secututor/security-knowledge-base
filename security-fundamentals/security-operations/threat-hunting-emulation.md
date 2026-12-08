@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-위협 헌팅(Threat Hunting)은 **기존 보안 통제(Security Control)와 자동 탐지가 놓쳤을 수 있는 악성 활동이나 의심 행위를, 분석가가 위협 정보·공격 모델·환경 지식을 바탕으로 가설을 세우거나 데이터를 능동적으로 탐색해 찾는 반복적 활동**이다. 결과가 침해 발견일 필요는 없다. 의심 행위, 탐지 빈틈, 정상 행위의 기준선을 찾는 것도 의미 있는 결과다.
+위협 헌팅(Threat Hunting)은 **기존 보안 통제(Security Control)와 자동 탐지가 놓쳤을 수 있는 악성 활동이나 의심 행위를, 분석가가 위협 정보·공격 모델·환경 지식을 바탕으로 가설을 세우거나 데이터를 능동적으로 탐색해 찾는 반복적 활동**이다. 결과가 침해 발견일 필요는 없다. 의심 행위, 탐지 빈틈, 정상 행위의 기준선(Baseline)을 찾는 것도 의미 있는 결과다.
 공격자 모방(Adversary Emulation)은 **실제 공격자가 쓰는 기법을 승인된 범위 안에서 재현해, 우리 방어가 그것을 보고·알아차리고·막는지 확인하는 활동**이다.
 
 경비에 비유하면, 경보 시스템(탐지)은 정해진 신호가 울릴 때만 반응한다. 헌팅은 경비원이 "요즘 이 수법으로 창고 털이가 많다는데, 우리 창고 뒷문 근처에 흔적이 없나?" 하며 직접 순찰하는 일이다. 공격자 모방은 허가받은 사람이 실제로 그 수법을 시도해 보고 경보가 울리는지, 경비원이 출동하는지 확인하는 훈련이다.
@@ -63,7 +63,7 @@ flowchart LR
 
 | 유형 | 출발점 | 예 |
 |------|--------|----|
-| 가설 기반 | 위협 인텔리전스·ATT&CK 기법 | "우리 업종을 노리는 그룹이 쓰는 예약 작업 지속성 기법의 흔적이 있는가" |
+| 가설 기반 | 위협 인텔리전스(Threat Intelligence)·ATT&CK 기법 | "우리 업종을 노리는 그룹이 쓰는 예약 작업 지속성 기법의 흔적이 있는가" |
 | 기준선·이상 기반 | 평소 데이터의 분포 | 드물게 실행되는 프로그램, 처음 보는 외부 연결 대상 찾기 |
 | 상황 기반 | 새 취약점(Vulnerability), 사고 소식, 핵심 자산 | "새로 공개된 이 장비 취약점이 공개 전부터 악용되었는가" |
 | 지표 기반 검색 | 새로 받은 IoC(Indicator of Compromise) | 받은 해시·도메인으로 과거 로그 검색 |
@@ -86,7 +86,7 @@ flowchart LR
 
 - 드물다고 악성은 아니다. 빈도 비교는 **같은 역할·구성의 자산끼리** 해야 효과가 있다. 서버와 사용자 PC를 한 집단으로 묶으면 정상적인 차이가 이상으로 보인다. 시간선 분석은 시스템 간 시간 동기화가 전제다.
 - 헌팅에는 **긴 보존 기간(Retention Period)과 원본 로그**가 필요하다. 늦게 시작된 공격의 흔적은 오래전 로그에 있다 → [SIEM & Security Data Pipeline 3.7 SIEM과 보안 데이터 레이크](siem-data-pipeline.md#37-siem과-보안-데이터-레이크).
-- 헌팅 중 공격 흔적을 찾으면 혼자 깊이 파지 말고 **바로 사고 대응 절차로 넘긴다.** 증거 보존과 격리 판단은 [Incident Response](incident-response.md)의 몫이다.
+- 헌팅 중 공격 흔적을 찾으면 혼자 깊이 파지 말고 **바로 사고 대응 절차로 넘긴다.** 증거 보존(Evidence Preservation)과 격리 판단은 [Incident Response](incident-response.md)의 몫이다.
 - 정상 업무와 구별하려면 시스템 담당자에게 물어봐야 하는 경우가 많다. 업무 맥락을 아는 사람과의 연락 경로를 미리 둔다.
 
 ### 3.3 헌팅 결과의 처리
@@ -175,7 +175,7 @@ flowchart TD
 | 영역 | 헌팅·모방 적용 |
 |------|---------------|
 | Web·API | 정상 계정으로 한 이상 API 사용 패턴 헌팅, 계정 탈취(Account Takeover) 시나리오 재현 → [Identity Attacks](../pki-identity/identity-attacks.md) |
-| Cloud | 관리 평면 활동에서 비정상 역할 사용·지속성 흔적 헌팅, 클라우드 기법 재현 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
+| Cloud | 관리 평면(Management Plane) 활동에서 비정상 역할 사용·지속성 흔적 헌팅, 클라우드 기법 재현 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 사업자 망에서의 시그널링 이상 헌팅, 시험망에서의 공격 재현 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입·도구 남용 시나리오의 레드팀, AI 시스템 대상 기법(MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)) 재현 → [AI Security](../../ai-security/README.md) |
 | 특권 접근 | 특권 계정의 비정상 사용 헌팅, 권한 상승(Privilege Escalation) 경로 재현 → [PAM](../access-control/pam.md) |

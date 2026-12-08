@@ -27,7 +27,7 @@ OWASP(Open Worldwide Application Security Project) API Security Top 10 2023이 �
 | REST(Representational State Transfer) | 자원마다 URL, HTTP 메서드로 동작 구분 (`GET /orders/1001`) | 경로의 객체 ID, 메서드별 인가 차이, 엔드포인트 수가 많아 누락이 생김 |
 | GraphQL | 하나의 엔드포인트에 질의 언어로 필요한 필드·관계를 요청 | 엔드포인트 단위 통제가 무의미, 필드·관계마다 인가 필요, 한 요청의 비용이 질의에 따라 크게 달라짐, 스키마 조회(Introspection) |
 | gRPC·메시지 기반 | 정의 파일(IDL(Interface Definition Language))로 메서드 호출, 이진 형식 | 일반 웹 도구로 보기 어려워 점검에서 빠지기 쉬움. 원리는 같다 |
-| WebSocket | 한 번 연결 후 양방향 메시지 | 연결 수립 때만 인증하고 메시지마다 인가하지 않는 문제(인증된 연결이 모든 메시지의 실행 권한을 뜻하지 않음), 브라우저가 쿠키를 자동으로 보내는 점을 노린 CSWSH(Cross-Site WebSocket Hijacking). 핸드셰이크 때 `Origin`을 허용 목록으로 확인한다 |
+| WebSocket | 한 번 연결 후 양방향 메시지 | 연결 수립 때만 인증하고 메시지마다 인가하지 않는 문제(인증된 연결이 모든 메시지의 실행 권한을 뜻하지 않음), 브라우저가 쿠키를 자동으로 보내는 점을 노린 CSWSH(Cross-Site WebSocket Hijacking). 핸드셰이크 때 `Origin`을 허용 목록(Allowlist)으로 확인한다 |
 
 ### 2.2 왜 API에서 결함이 많은가
 
@@ -86,7 +86,7 @@ API4:2023 Unrestricted Resource Consumption은 **한 호출자가 쓸 수 있는
 | 반환 레코드 수 | `?limit=1000000`, 페이지당 반환 레코드 수 제한 없음 |
 | 처리 비용 | CPU(Central Processing Unit)·메모리·대역폭, 실행 시간, 무거운 검색·정렬·보고서 생성, 큰 파일 변환 |
 | 요청 크기·작업 수 | 아주 큰 본문, 큰 배열, 수천 개 항목의 일괄 요청(단일 요청의 작업 수). GraphQL에서는 질의 중첩 깊이도 해당 |
-| 외부 비용 | 호출 한 번이 문자·메일 발송, 유료 외부 API, AI 모델 추론을 일으킴 |
+| 외부 비용 | 호출 한 번이 문자·메일 발송, 유료 외부 API, AI 모델 추론(Inference)을 일으킴 |
 | 저장 공간 | 업로드 크기·개수 제한 없음 |
 
 - 속도 제한은 IP(Internet Protocol) 주소에 더해 **사용자·API 키·테넌트·기능·업무 작업** 단위로 둔다. 비용이 큰 기능은 더 낮은 한도를 둔다.
@@ -223,7 +223,7 @@ API10:2023 Unsafe Consumption of APIs는 **우리가 호출하는 외부·파트
 | 항목 | 기준 |
 |------|------|
 | 깊이 제한 | 업무상 필요한 최대 깊이를 정하고 초과 질의 거부 |
-| 복잡도·비용 제한 | 필드·목록 크기에 가중치를 두고 요청당 총비용 상한 |
+| 복잡도·비용 제한 | 필드·목록 크기에 가중치(Weight)를 두고 요청당 총비용 상한 |
 | 별칭·일괄 처리 | 요청당 작업 수 상한, 인증·OTP 같은 민감 작업은 일괄 처리 제외 |
 | Introspection·필드 추천 | 운영 환경에서 비활성화 여부 |
 | 허용 질의 | 공개 클라이언트가 아닌 경우 등록 질의 Safelisting 적용 여부(자동 Persisted Query 캐싱과 구분) |

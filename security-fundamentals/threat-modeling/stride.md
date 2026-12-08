@@ -21,7 +21,7 @@ STRIDE의 여섯 유형은 각각 지키려는 보안 속성 하나를 깨뜨리
 |------|-------------|------|-----------|
 | **S**poofing (위장) | 인증(Authentication) | 다른 누군가인 척할 수 있는가? | 인증 강화 |
 | **T**ampering (변조) | 무결성(Integrity) | 데이터·코드·설정을 몰래 바꿀 수 있는가? | 무결성 보호, 접근 통제(Access Control) |
-| **R**epudiation (부인) | 부인방지(Non-repudiation), 책임추적성 | 한 일을 안 했다고 잡아뗄 수 있는가? | 감사 로그, 서명 |
+| **R**epudiation (부인) | 부인방지(Non-repudiation), 책임추적성(Accountability) | 한 일을 안 했다고 잡아뗄 수 있는가? | 감사 로그, 서명 |
 | **I**nformation disclosure (정보 노출) | 기밀성(Confidentiality) | 볼 권한 없는 정보를 볼 수 있는가? | 암호화, 접근 통제, 최소 노출 |
 | **D**enial of service (서비스 거부) | 가용성(Availability) | 정상 사용자가 서비스를 못 쓰게 만들 수 있는가? | 용량·속도 제한, 이중화 |
 | **E**levation of privilege (권한 상승) | 인가(Authorization) | 허락되지 않은 일을 할 수 있는가? | 인가 검사, 최소 권한(Least Privilege) |
@@ -86,11 +86,11 @@ flowchart LR
 
 **Denial of service (서비스 거부)** — 정상 사용자가 서비스를 쓰지 못하게 한다.
 - 예: 대량 요청, 비싼 연산을 유발하는 요청(정규식·압축 폭탄·복잡한 쿼리), 계정 잠금 악용, 디스크·연결 고갈, 무선 재밍
-- 대응: 속도 제한, 요청 크기·시간 제한, 자원 할당량, 이중화·자동 확장, 계정 잠금 대신 점진적 지연
+- 대응: 속도 제한, 요청 크기·시간 제한, 자원 할당량(Quota), 이중화·자동 확장(Auto Scaling), 계정 잠금 대신 점진적 지연
 - 기능 장애뿐 아니라 **비용 폭증**(클라우드 자동 확장, LLM(Large Language Model) 토큰 과금)도 이 유형으로 본다.
 
 **Elevation of privilege (권한 상승)** — 받은 권한보다 많은 일을 한다.
-- 예: 일반 사용자가 관리자 API 호출, 다른 사용자의 객체 수정, 입력 값으로 코드 실행, 컨테이너 탈출, 과도한 권한의 서비스 계정 악용
+- 예: 일반 사용자가 관리자 API 호출, 다른 사용자의 객체 수정, 입력 값으로 코드 실행, 컨테이너 탈출(Container Escape), 과도한 권한의 서비스 계정(Service Account) 악용
 - 대응: 서버 측 인가, 기본 거부(Default Deny), 최소 권한, 입력 검증(Input Validation), 샌드박스·격리
 - 관련: [Authorization Attacks](../access-control/authorization-attacks.md), [Least Privilege](../access-control/least-privilege.md)
 
@@ -162,9 +162,9 @@ flowchart LR
 | 영역 | STRIDE로 본 대표 위협 |
 |------|------------------------|
 | Web·API | S: 세션 탈취(Session Hijacking) / T: 파라미터 변조 / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
-| Cloud | S: 유출된 액세스 키 사용 / T: 관리 평면에서 보안 그룹 변경 / R: 감사 로그 비활성화 / I: 공개 버킷 / E: 과도한 IAM(Identity and Access Management) 역할 위임 |
+| Cloud | S: 유출된 액세스 키 사용 / T: 관리 평면(Management Plane)에서 보안 그룹(Security Group) 변경 / R: 감사 로그 비활성화 / I: 공개 버킷 / E: 과도한 IAM(Identity and Access Management) 역할 위임 |
 | 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md) / I: [SUPI 노출](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) / E: [OAuth 토큰 오용](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
-| AI | S: 다른 사용자·시스템 지시로 위장한 프롬프트 / T: 학습·검색 데이터 오염 / I: 시스템 프롬프트·다른 사용자 대화 노출 / D: 토큰 과소비 유발 / E: 에이전트가 사용자 권한을 넘는 도구 호출 |
+| AI | S: 다른 사용자·시스템 지시로 위장한 프롬프트 / T: 학습·검색 데이터 오염 / I: 시스템 프롬프트·다른 사용자 대화 노출 / D: 토큰 과소비 유발 / E: 에이전트가 사용자 권한을 넘는 도구 호출(Tool Calling) |
 
 - 5G 예시의 NAS(Non-Access Stratum)는 단말과 코어망 사이의 제어 신호 계층, SUPI(Subscription Permanent Identifier)는 가입자 영구 식별자다.
 - AI 시스템은 같은 입력이 데이터이면서 지시가 될 수 있어서, 하나의 프롬프트 주입이 S·T·E에 동시에 걸치는 경우가 많다.

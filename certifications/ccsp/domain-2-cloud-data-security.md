@@ -20,59 +20,59 @@ ISC2 CCSP 시험 Domain 2의 목표를 빠짐없이 나열하고, 목표마다 �
 관련 문서: [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md)
 
 - 2.1.1 Cloud data lifecycle phases
-- 2.1.2 Data dispersion
-- 2.1.3 Data flows
+- 2.1.2 Data dispersion → [Cloud Storage Security 3.5 데이터 분산](../../cloud-security/data-protection/cloud-storage-security.md#35-데이터-분산)
+- 2.1.3 Data flows → [Cloud Data Governance 3.1 데이터 위치와 계정·지역 간 흐름](../../cloud-security/data-protection/cloud-data-governance.md#31-데이터-위치와-계정지역-간-흐름)
 
 ### 2.2 Design and implement cloud data storage architectures
 
-관련 문서: [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Data Protection (데이터 보호)](../../cloud-security/data-protection/README.md) (작성 예정)
+관련 문서: [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Data Protection (데이터 보호)](../../cloud-security/data-protection/README.md), [Cloud Storage Security](../../cloud-security/data-protection/cloud-storage-security.md)
 
-- 2.2.1 Storage types (e.g., long-term, ephemeral, raw storage, object storage, volume storage)
-- 2.2.2 Threats to storage types
+- 2.2.1 Storage types (e.g., long-term, ephemeral, raw storage, object storage, volume storage) → [Cloud Storage Security 3.1 저장소 유형별 위협](../../cloud-security/data-protection/cloud-storage-security.md#31-저장소-유형별-위협)
+- 2.2.2 Threats to storage types → [Cloud Storage Security 3.1 저장소 유형별 위협](../../cloud-security/data-protection/cloud-storage-security.md#31-저장소-유형별-위협), [3.2 공개 설정과 접근 경로](../../cloud-security/data-protection/cloud-storage-security.md#32-공개-설정과-접근-경로)
 
 ### 2.3 Design and apply data security technologies and strategies
 
-관련 문서: [Cryptography in Practice (암호학의 실제 적용)](../../security-fundamentals/cryptography/cryptography-in-practice.md), [Hashing & MAC (해시·메시지 인증 코드)](../../security-fundamentals/cryptography/hashing-mac.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md)
+관련 문서: [Cryptography in Practice (암호학의 실제 적용)](../../security-fundamentals/cryptography/cryptography-in-practice.md), [Hashing & MAC (해시·메시지 인증 코드)](../../security-fundamentals/cryptography/hashing-mac.md), [Key Management (키 관리)](../../security-fundamentals/cryptography/key-management.md), [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [Cloud Encryption & Key Management](../../cloud-security/data-protection/cloud-encryption-key-management.md), [Cloud Secrets & Certificates](../../cloud-security/data-protection/cloud-secrets-certificates.md), [Cloud Data Governance](../../cloud-security/data-protection/cloud-data-governance.md)
 
-- 2.3.1 Encryption and key management
+- 2.3.1 Encryption and key management → [Cloud Encryption & Key Management 3.2 키 통제 방식](../../cloud-security/data-protection/cloud-encryption-key-management.md#32-키-통제-방식)
 - 2.3.2 Hashing (e.g., data integrity, non-repudiation)
-- 2.3.3 Data obfuscation (e.g., masking, anonymization)
-- 2.3.4 Tokenization
-- 2.3.5 Data Loss Prevention (DLP)
-- 2.3.6 Keys, secrets and certificates management
+- 2.3.3 Data obfuscation (e.g., masking, anonymization) → [Cloud Data Governance 3.4 보호 기술의 클라우드 배치](../../cloud-security/data-protection/cloud-data-governance.md#34-보호-기술의-클라우드-배치)
+- 2.3.4 Tokenization → [Cloud Data Governance 3.4 보호 기술의 클라우드 배치](../../cloud-security/data-protection/cloud-data-governance.md#34-보호-기술의-클라우드-배치)
+- 2.3.5 Data Loss Prevention (DLP) → [Cloud Data Governance 3.4 보호 기술의 클라우드 배치](../../cloud-security/data-protection/cloud-data-governance.md#34-보호-기술의-클라우드-배치)
+- 2.3.6 Keys, secrets and certificates management → [Cloud Secrets & Certificates](../../cloud-security/data-protection/cloud-secrets-certificates.md)
 
 ### 2.4 Implement data discovery
 
-관련 문서: [Asset & Data Security Fundamentals](../../security-fundamentals/asset-data-security/asset-data-fundamentals.md), [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md)
+관련 문서: [Asset & Data Security Fundamentals](../../security-fundamentals/asset-data-security/asset-data-fundamentals.md), [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Cloud Data Governance](../../cloud-security/data-protection/cloud-data-governance.md)
 
-- 2.4.1 Structured data
-- 2.4.2 Unstructured data
-- 2.4.3 Semi-structured data
-- 2.4.4 Data location
+- 2.4.1 Structured data → [Cloud Data Governance 3.2 데이터 발견](../../cloud-security/data-protection/cloud-data-governance.md#32-데이터-발견)
+- 2.4.2 Unstructured data → [Cloud Data Governance 3.2 데이터 발견](../../cloud-security/data-protection/cloud-data-governance.md#32-데이터-발견)
+- 2.4.3 Semi-structured data → [Cloud Data Governance 3.2 데이터 발견](../../cloud-security/data-protection/cloud-data-governance.md#32-데이터-발견)
+- 2.4.4 Data location → [Cloud Data Governance 3.1 데이터 위치와 계정·지역 간 흐름](../../cloud-security/data-protection/cloud-data-governance.md#31-데이터-위치와-계정지역-간-흐름)
 
 ### 2.5 Plan and implement data classification
 
-관련 문서: [Data Classification & Handling](../../security-fundamentals/asset-data-security/data-classification.md)
+관련 문서: [Data Classification & Handling](../../security-fundamentals/asset-data-security/data-classification.md), [Cloud Data Governance](../../cloud-security/data-protection/cloud-data-governance.md)
 
 - 2.5.1 Data classification policies
-- 2.5.2 Data mapping
-- 2.5.3 Data labeling and tagging
+- 2.5.2 Data mapping → [Cloud Data Governance 3.3 데이터 매핑과 태그](../../cloud-security/data-protection/cloud-data-governance.md#33-데이터-매핑과-태그)
+- 2.5.3 Data labeling and tagging → [Cloud Data Governance 3.3 데이터 매핑과 태그](../../cloud-security/data-protection/cloud-data-governance.md#33-데이터-매핑과-태그)
 
 ### 2.6 Design and implement Information Rights Management (IRM)
 
-관련 문서: [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [PKI & Identity (PKI·신원·인증)](../../security-fundamentals/pki-identity/README.md)
+관련 문서: [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [PKI & Identity (PKI·신원·인증)](../../security-fundamentals/pki-identity/README.md), [Cloud Data Governance](../../cloud-security/data-protection/cloud-data-governance.md)
 
-- 2.6.1 Objectives (e.g., data rights, provisioning, access models)
-- 2.6.2 Appropriate tools (e.g., issuing and revocation of certificates)
+- 2.6.1 Objectives (e.g., data rights, provisioning, access models) → [Cloud Data Governance 3.5 SaaS 문서의 사용 권리 통제](../../cloud-security/data-protection/cloud-data-governance.md#35-saas-문서의-사용-권리-통제)
+- 2.6.2 Appropriate tools (e.g., issuing and revocation of certificates) → [Cloud Data Governance 3.5 SaaS 문서의 사용 권리 통제](../../cloud-security/data-protection/cloud-data-governance.md#35-saas-문서의-사용-권리-통제), [Cloud Secrets & Certificates](../../cloud-security/data-protection/cloud-secrets-certificates.md)
 
 ### 2.7 Plan and implement data retention, deletion and archiving policies
 
-관련 문서: [Data Retention & Disposal](../../security-fundamentals/asset-data-security/data-retention-disposal.md), [Legal, Regulatory & Investigations](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md)
+관련 문서: [Data Retention & Disposal](../../security-fundamentals/asset-data-security/data-retention-disposal.md), [Legal, Regulatory & Investigations](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md), [Cloud Backup, Archive & Retention](../../cloud-security/data-protection/cloud-backup-archive-retention.md)
 
-- 2.7.1 Data retention policies
-- 2.7.2 Data deletion procedures and mechanisms
-- 2.7.3 Data archiving procedures and mechanisms
-- 2.7.4 Legal hold (e.g., authorized access, deletion prevention)
+- 2.7.1 Data retention policies → [Cloud Backup, Archive & Retention 3.4 보존 정책과 수명주기 규칙](../../cloud-security/data-protection/cloud-backup-archive-retention.md#34-보존-정책과-수명주기-규칙)
+- 2.7.2 Data deletion procedures and mechanisms → [Cloud Backup, Archive & Retention 3.8 삭제와 잔존 사본](../../cloud-security/data-protection/cloud-backup-archive-retention.md#38-삭제와-잔존-사본)
+- 2.7.3 Data archiving procedures and mechanisms → [Cloud Backup, Archive & Retention 3.5 아카이브](../../cloud-security/data-protection/cloud-backup-archive-retention.md#35-아카이브)
+- 2.7.4 Legal hold (e.g., authorized access, deletion prevention) → [Cloud Backup, Archive & Retention 3.6 법적 보존](../../cloud-security/data-protection/cloud-backup-archive-retention.md#36-법적-보존)
 
 ### 2.8 Design and implement auditability, traceability and accountability of data events
 
@@ -100,7 +100,7 @@ ISC2 CCSP 시험 Domain 2의 목표를 빠짐없이 나열하고, 목표마다 �
 | 목표 | 세부 목표 수 | 상태 |
 |---|---:|---|
 | 2.1 | 3 | 연결 |
-| 2.2 | 2 | 연결 + 보강 예정 |
+| 2.2 | 2 | 연결 |
 | 2.3 | 6 | 연결 |
 | 2.4 | 4 | 연결 |
 | 2.5 | 3 | 연결 |

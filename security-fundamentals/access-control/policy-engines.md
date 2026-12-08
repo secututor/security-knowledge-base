@@ -9,7 +9,7 @@
 
 | 엔진 | 정책 언어 | 성격 | 대표 사용처 |
 |------|-----------|------|-------------|
-| OPA(Open Policy Agent) | Rego | 범용. JSON으로 된 어떤 입력이든 판단 | 마이크로서비스 API 인가, Kubernetes Admission, 인프라 코드 검사 |
+| OPA(Open Policy Agent) | Rego | 범용. JSON으로 된 어떤 입력이든 판단 | 마이크로서비스 API 인가, Kubernetes Admission, 인프라 코드(IaC(Infrastructure as Code)) 검사 |
 | Cedar | Cedar | 인가 전용. 주체·행위·자원 중심 문법, 정책 분석을 고려한 설계 | 애플리케이션 권한, Amazon Verified Permissions |
 | ReBAC 엔진 | 관계 모델 | 관계 그래프 계산 | 문서 공유, 멀티테넌트 SaaS(Software as a Service) → [ReBAC](rebac.md) |
 
@@ -191,7 +191,7 @@ flowchart LR
 | Kubernetes | Admission 단계 정책(Gatekeeper 등), Webhook 인가 |
 | 클라우드 | 관리형 인가 서비스(Amazon Verified Permissions는 Cedar 사용), 인프라 코드 검사 |
 | 5G | 클라우드 네이티브 NF(Network Function) 배포 정책 검사, 운영 API 인가. NF 간 서비스 인가는 3GPP가 정한 NRF(Network Repository Function) 토큰 방식이 기준이다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20) |
-| AI 에이전트 | 도구 호출 전 정책 확인: "이 사용자를 대신해 이 도구를 이 인자로 호출해도 되는가" |
+| AI 에이전트 | 도구 호출(Tool Calling) 전 정책 확인: "이 사용자를 대신해 이 도구를 이 인자로 호출해도 되는가" |
 
 - AI 에이전트의 도구 호출 인가는 정책 엔진이 잘 맞는 영역이다. 에이전트가 만든 요청을 그대로 믿지 않고, **실제 사용자 신원·도구·인자·데이터 민감도**를 입력으로 엔진에 묻는다.
 

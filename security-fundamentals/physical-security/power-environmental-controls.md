@@ -193,7 +193,7 @@ flowchart LR
 | 영역 | 전원·환경 통제가 쓰이는 곳 |
 |------|------|
 | Web·사내 시스템 | 사내 서버실의 무정전 전원 장치·전용 공조, 정전 시 안전 종료 절차 |
-| Cloud | 데이터센터의 전원·냉각은 사업자가 맡고, 고객은 가용 영역·지역 분산으로 시설 단위 장애에 대비한다. 사업자 보증 자료로 설비 통제를 확인한다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 데이터센터의 전원·냉각은 사업자가 맡고, 고객은 가용 영역(Availability Zone)·지역 분산으로 시설 단위 장애에 대비한다. 사업자 보증 자료로 설비 통제를 확인한다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 기지국·엣지 사이트의 배터리와 발전기, 옥외 함체의 온도 관리, 정전 시 서비스 유지 시간 → [5G Security](../../5g-security/README.md) |
 | AI | 고밀도 연산 장비의 큰 전력·냉각 요구, 액체 냉각의 누수 관리, 전력 용량이 확장의 제약이 됨 → [AI Security](../../ai-security/README.md) |
 

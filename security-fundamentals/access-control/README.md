@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ANSI=미국 국가표준협회, INCITS=국제정보기술표준위원회, OASIS=구조화 정보 표준 촉진 기구, ISO/IEC=국제표준화기구/국제전기기술위원회, 3GPP=3세대 이동통신 표준화 기구
 
 인증을 마친 주체가 **무엇을, 어떤 조건에서 할 수 있는지** 정하고 집행하는 인가(Authorization)를 다루는 하위 영역이다.
-접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진, 최소 권한(Least Privilege), 특권 접근 관리(PAM(Privileged Access Management)), 인가 공격까지 하나의 흐름으로 정리한다.
+접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진(Policy Engine), 최소 권한(Least Privilege), 특권 접근 관리(PAM(Privileged Access Management)), 인가 공격까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 인증(Authentication, 누구인가)은 [PKI & Identity](../pki-identity/README.md)에서 다룬다.
 > 인증이 성공해도 인가가 없으면 접근할 수 없고, 인가가 잘못 설계되면 정상 로그인한 사용자가 남의 데이터를 읽는다.
@@ -173,6 +173,6 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 |------|------------------------|
 | PKI & Identity | OAuth 2.0 scope, Access Token claim을 인가 근거로 사용 → [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md), [Token Security](../pki-identity/token-security.md) |
 | 5G | NRF(Network Repository Function)가 발급한 Access Token으로 NF 서비스 접근 인가, 슬라이스별 접근 제한 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20) |
-| Cloud | IAM 정책(RBAC·ABAC 혼합), 조건 키, 권한 경계, 서비스 계정 최소 권한 |
+| Cloud | IAM 정책(RBAC·ABAC 혼합), 조건 키, 권한 경계, 서비스 계정(Service Account) 최소 권한 |
 | Web | 객체·기능 수준 인가, 서버 측 집행, 멀티테넌트 데이터 분리 |
-| AI | AI 에이전트의 도구 호출 권한, 사용자 권한을 넘는 행동을 막는 위임 범위 제한, RAG(Retrieval-Augmented Generation) 문서 접근 필터 |
+| AI | AI 에이전트의 도구 호출(Tool Calling) 권한, 사용자 권한을 넘는 행동을 막는 위임 범위 제한, RAG(Retrieval-Augmented Generation) 문서 접근 필터 |

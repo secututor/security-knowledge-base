@@ -71,7 +71,7 @@ flowchart LR
 |------|------|
 | 개발자 | 보안 요구사항 구현, Secure Coding, 도구 결과 수정 |
 | 보안 담당(AppSec) | 기준·도구 선정, 위협 모델링·리뷰 지원, 예외 승인 |
-| 플랫폼·DevOps | 파이프라인·빌드 환경 보호, 비밀 관리, 기본 보안 설정(Secure by Default) 제공 |
+| 플랫폼·DevOps | 파이프라인·빌드 환경 보호, 비밀 관리(Secrets Management), 기본 보안 설정(Secure by Default) 제공 |
 | 경영·제품 책임자 | 보안 활동에 쓸 시간·인력 배정, 잔여 위험(Residual Risk) 승인 |
 | 공급자·오픈소스 | 가져다 쓰는 구성요소의 품질과 취약점 대응 (사용 조직의 검증 책임은 남는다) |
 
@@ -89,7 +89,7 @@ flowchart LR
 | 06 | [Software Supply Chain Security](software-supply-chain.md) | 의존성 위험(취약 구성요소·Typosquatting·Dependency Confusion), SBOM, 빌드 출처 증명과 서명, SLSA(Supply-chain Levels for Software Artifacts) | 확장 |
 | 07 | [CI/CD Pipeline Security](cicd-pipeline-security.md) | 파이프라인 자체의 공격 표면(Attack Surface), 비밀 정보와 실행 권한, 보안 게이트 배치, IaC(Infrastructure as Code) 검사 | 확장 |
 | 08 | [Vulnerability Response](vulnerability-response.md) | 취약점 접수·분석·수정·공지, CVE(Common Vulnerabilities and Exposures)·CWE 연결, VEX(Vulnerability Exploitability eXchange), 근본 원인 분석 | 확장 |
-| 09 | [Secure Development in Practice](secure-development-in-practice.md) | Web·Cloud·5G·AI 개발에 적용, 생성형 AI 개발 보안, 성숙도 평가와 점검 방법 | 확장 |
+| 09 | [Secure Development in Practice](secure-development-in-practice.md) | Web·Cloud·5G·AI 개발에 적용, 생성형 AI(Generative AI) 개발 보안, 성숙도 평가와 점검 방법 | 확장 |
 
 - **핵심 과정(01~05)**: 개발 주기 안의 보안 활동과 그 기준이다.
 - **확장 과정(06~09)**: 가져다 쓰는 것과 만드는 과정 자체의 보안, 출시 후 대응, 실제 적용으로 넓힌다.
@@ -167,7 +167,7 @@ flowchart LR
 
 ## 4. 범위 경계
 
-- **설계 원칙, Secure by Default, 제조사 책임과 투명성** → [Secure by Design](../security-architecture/secure-by-design.md). 여기서는 그 원칙을 **개발 활동으로 옮기는 방법**을 다룬다.
+- **설계 원칙, Secure by Default, 제조사 책임과 투명성(Transparency)** → [Secure by Design](../security-architecture/secure-by-design.md). 여기서는 그 원칙을 **개발 활동으로 옮기는 방법**을 다룬다.
 - **위협 식별 방법(STRIDE·Attack Tree)과 위험 평가(Risk Assessment)** → [Threat Modeling](../threat-modeling/README.md)
 - **CVSS(Common Vulnerability Scoring System)·EPSS(Exploit Prediction Scoring System)·KEV(Known Exploited Vulnerabilities) 점수와 우선순위** → [Risk Scoring](../threat-modeling/risk-scoring.md)
 - **개별 웹·API 취약점 유형의 원리** → [Web & Application Security](../web-app-security/README.md), [OWASP Top 10:2025와 문서 대응](../web-app-security/README.md#13-owasp-top-102025와-이-지식베이스)

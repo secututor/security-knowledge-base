@@ -9,7 +9,7 @@
 
 클라우드 IAM은 **클라우드 자원과 관리 평면(Management Plane)에 대한 요청마다 요청자를 식별·인증하고, 고객이 설정한 정책으로 허용 여부를 판단해 집행하는 체계**다. 판단과 집행은 사업자의 IAM 기능과 각 서비스가 하고, 어떤 신원을 만들고 어떤 정책을 붙일지는 고객이 정한다.
 
-회사 건물의 출입 체계에 비유할 수 있다. 직원증(신원)과 출입 카드(자격 증명)가 있고, 층·방마다 출입 규칙(정책)이 있다. 클라우드에서는 여기에 "방 자체에 붙은 규칙"(자원 기반 정책), "건물주가 정한 상한"(조직 수준 상한), "방문객에게 잠시 빌려주는 카드"(임시 자격 증명)가 더해지고, 이 규칙들이 한꺼번에 평가된다.
+회사 건물의 출입 체계에 비유할 수 있다. 직원증(신원)과 출입 카드(자격 증명)가 있고, 층·방마다 출입 규칙(정책)이 있다. 클라우드에서는 여기에 "방 자체에 붙은 규칙"(자원 기반 정책(Resource-based Policy)), "건물주가 정한 상한"(조직 수준 상한), "방문객에게 잠시 빌려주는 카드"(임시 자격 증명)가 더해지고, 이 규칙들이 한꺼번에 평가된다.
 
 | 질문 | 절 |
 |------|:---:|
@@ -23,7 +23,7 @@
 | 조건과 태그는 어떻게 쓰는가? | [3.6](#36-조건과-속성) |
 | 누가 무엇을 책임지는가? | [3.7](#37-책임-분담) |
 
-- 조직 IdP(Identity Provider)와의 연합, 교차 계정 위임, 워크로드의 외부 토큰 교환은 [Cloud Federation & Workload Identity](cloud-federation-workload-identity.md), 최고 권한 계정과 관리 접근 경로는 [Cloud Privileged Access](cloud-privileged-access.md), 권한 상승(Privilege Escalation) 경로는 [Cloud IAM Attacks](cloud-iam-attacks.md)에서 다룬다.
+- 조직 IdP(Identity Provider)와의 연합, 교차 계정(Cross-account) 위임, 워크로드의 외부 토큰 교환은 [Cloud Federation & Workload Identity](cloud-federation-workload-identity.md), 최고 권한 계정과 관리 접근 경로는 [Cloud Privileged Access](cloud-privileged-access.md), 권한 상승(Privilege Escalation) 경로는 [Cloud IAM Attacks](cloud-iam-attacks.md)에서 다룬다.
 - 관리 평면이 무엇이고 왜 핵심 신뢰 경계(Trust Boundary)인지는 [Management Plane Security](../fundamentals/management-plane-security.md)에, 인가(Authorization) 모델 일반(RBAC(Role-Based Access Control)·ABAC(Attribute-Based Access Control))은 [Access Control](../../security-fundamentals/access-control/README.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -37,10 +37,10 @@
 | 자격 증명 | 비밀번호와 디렉터리 티켓 | 장기 접근 키, 임시 자격 증명, 실행 환경이 주는 토큰이 함께 쓰인다 |
 | 권한 단위 | 서버·폴더·애플리케이션 단위 | 서비스·작업(API 동작)·자원 단위로 세밀하고, 서비스마다 작업 이름이 많다 |
 | 정책의 위치 | 디렉터리와 각 시스템에 흩어짐 | 신원에 붙는 정책, 자원에 붙는 정책, 조직 상위의 정책이 함께 평가된다 |
-| 변경 속도 | 신청과 승인 후 수작업 | 인프라 코드와 자동화로 자원과 권한이 수시로 생기고 사라진다 |
+| 변경 속도 | 신청과 승인 후 수작업 | 인프라 코드(IaC(Infrastructure as Code))와 자동화로 자원과 권한이 수시로 생기고 사라진다 |
 | 책임 | 조직이 전부 운영 | 사업자는 IAM 기능을 운영하고, 고객은 신원과 정책을 설정한다 |
 
-- 이 비교는 경향이다. 온프레미스에도 세밀한 권한 체계와 자동화가 있고, 클라우드에서도 사설 엔드포인트로 관리 경로를 좁힐 수 있다.
+- 이 비교는 경향이다. 온프레미스에도 세밀한 권한 체계와 자동화가 있고, 클라우드에서도 사설 엔드포인트(Private Endpoint)로 관리 경로를 좁힐 수 있다.
 
 ### 2.2 요청 하나가 처리되는 흐름
 
@@ -74,7 +74,7 @@ flowchart LR
 |------|----|-------------|
 | 사람 사용자 | 콘솔·명령줄 도구를 쓰는 사람. 사업자 디렉터리에 직접 만든 사용자와, 조직 IdP에서 연합해 들어오는 사용자가 있다 | 직접 만든 사용자는 수명주기(Lifecycle)를 따로 관리해야 한다. 연합을 우선하고 직접 만든 사용자는 예외로 줄인다 |
 | 그룹 | 사용자의 모음. 권한을 사람마다 주지 않고 그룹에 준다 | 그룹 구성원 변경 권한이 곧 권한 부여 권한이다 |
-| 역할 (Role) | 사업자에 따라 뜻이 다르다. 권한이 붙은 신원으로서 허용된 주체가 수임해 임시 자격 증명을 받는 모델과, 권한의 묶음(역할 정의)을 사용자·그룹·서비스 신원에 특정 범위로 할당하는 모델이 있다 | 수임형이면 누가 그 역할을 맡을 수 있는지(신뢰 관계)가, 할당형이면 누구에게 어느 범위로 할당했는지가 역할의 권한만큼 중요하다 |
+| 역할 (Role) | 사업자에 따라 뜻이 다르다. 권한이 붙은 신원으로서 허용된 주체가 수임해 임시 자격 증명을 받는 모델과, 권한의 묶음(역할 정의)을 사용자·그룹·서비스 신원(Service Identity)에 특정 범위로 할당하는 모델이 있다 | 수임형이면 누가 그 역할을 맡을 수 있는지(신뢰 관계(Trust Relationship))가, 할당형이면 누구에게 어느 범위로 할당했는지가 역할의 권한만큼 중요하다 |
 | 서비스 신원 (워크로드) | 가상 머신·함수·컨테이너·배포 파이프라인이 쓰는 신원. 실행 환경에 붙여 두면 실행 중인 코드가 임시 자격 증명을 받는다 | 그 자원에서 코드를 실행할 수 있는 사람은 그 신원의 권한을 쓸 수 있다 |
 | 사업자 서비스 신원 | 사업자의 서비스가 고객 자원에 접근하거나 고객 대신 작업할 때 쓰는 신원. 사업자가 관리형으로 만들고 필요한 권한을 정해 두는 형태(서비스에 연결된 역할, 서비스 대리 신원 등)가 있다 | 사업자 관리형이면 고객이 권한을 직접 고치거나 지우기 어려울 수 있다. 고객이 직접 만들어 서비스에 연결하는 워크로드 신원과 구분하고, 어떤 서비스가 어떤 권한을 갖는지 목록으로 확인한다 |
 | 외부 신원 | 다른 계정·다른 조직·외부 IdP의 신원. 신뢰 관계나 자원 정책으로 접근을 받는다 | 신뢰 대상을 특정하지 않으면 의도하지 않은 외부 주체가 들어온다 |
@@ -91,7 +91,7 @@ flowchart LR
 | 비밀번호 + MFA | 장기(비밀번호), 세션은 제한 | 직접 만든 사용자의 콘솔 로그인 | 피싱·재사용 → 연합 로그인과 피싱 저항 인증 우선 → [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md) |
 | 장기 접근 키 | 지울 때까지 유효 | 프로그래밍 방식 접근 | 코드·설정 파일·로그로 새고 유출을 알아채기 어렵다 → 만들지 않는 것을 기본으로, 불가피하면 목록화·교체·사용 감시 |
 | 임시 자격 증명 | 짧은 수명(세션) | 역할 맡기, 연합 로그인, 워크로드 실행 환경 | 유효 시간 안에는 탈취해 쓸 수 있다 → 수명 최소화, 발급 조건 제한, 발급 기록과 원래 신원 추적 |
-| 실행 환경의 자격 증명 | 짧은 수명, 자동 갱신 | 가상 머신·함수·컨테이너의 코드 | 메타데이터 서비스를 거쳐 받는 경우 SSRF(Server-Side Request Forgery)로 탈취될 수 있다 → 강화된 메타데이터 접근 방식, 애플리케이션 SSRF 방어 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../../security-fundamentals/pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| 실행 환경의 자격 증명 | 짧은 수명, 자동 갱신 | 가상 머신·함수·컨테이너의 코드 | 메타데이터 서비스(Metadata Service)를 거쳐 받는 경우 SSRF(Server-Side Request Forgery)로 탈취될 수 있다 → 강화된 메타데이터 접근 방식, 애플리케이션 SSRF 방어 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../../security-fundamentals/pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 서비스별 키·서명된 링크 | 서비스마다 다름 | 일부 서비스의 API 키, 저장소 객체에 대한 기간 한정 서명 링크·공유 토큰 | 사용자에게 IAM 역할을 할당하는 것과 별도로, 서명·토큰·링크 자체에 제한된 권한을 담아 넘긴다. 계정이 없는 사람도 쓸 수 있다 → 발급 권한 통제, 유효 기간·범위 제한, 회수 가능성 확인, 발급 목록 관리 |
 
 - 원칙은 **사람은 연합 로그인과 임시 자격 증명, 워크로드는 실행 환경의 자격 증명이나 외부 토큰 교환**이다. 장기 키는 이 방식을 쓸 수 없는 경우의 예외로 관리한다 → [Cloud Federation & Workload Identity](cloud-federation-workload-identity.md)
@@ -99,7 +99,7 @@ flowchart LR
 
 ### 3.3 계정·조직 구조
 
-클라우드는 자원을 **계정·프로젝트·구독** 같은 단위로 묶는다(이름은 사업자마다 다르다). 이 단위는 자원과 권한을 관리하는 주요 단위이며, 여러 단위를 **조직·폴더·관리 그룹** 같은 상위 계층으로 묶어 권한과 조직 정책을 하위 범위로 적용할 수 있다. 과금·할당량·정책의 적용 단위는 사업자와 서비스에 따라 다르다. 예를 들어 과금 계정을 관리 단위와 별도로 연결하는 사업자도 있으므로 같은 경계로 보지 않는다.
+클라우드는 자원을 **계정·프로젝트·구독** 같은 단위로 묶는다(이름은 사업자마다 다르다). 이 단위는 자원과 권한을 관리하는 주요 단위이며, 여러 단위를 **조직·폴더·관리 그룹** 같은 상위 계층으로 묶어 권한과 조직 정책을 하위 범위로 적용할 수 있다. 과금·할당량(Quota)·정책의 적용 단위는 사업자와 서비스에 따라 다르다. 예를 들어 과금 계정을 관리 단위와 별도로 연결하는 사업자도 있으므로 같은 경계로 보지 않는다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -129,7 +129,7 @@ flowchart TB
 
 | 정책 유형 | 어디에 붙는가 | 하는 일 | 성격 |
 |----------|--------------|--------|:---:|
-| 신원 기반 정책 | 사용자·그룹·역할·서비스 신원 | 이 신원이 어떤 자원에 어떤 작업을 할 수 있는가 | 권한 부여 |
+| 신원 기반 정책(Identity-based Policy) | 사용자·그룹·역할·서비스 신원 | 이 신원이 어떤 자원에 어떤 작업을 할 수 있는가 | 권한 부여 |
 | 역할 할당 (Role Binding) | 사용자·그룹 + 권한 묶음 + 적용 범위 | 정해진 범위(조직·프로젝트·자원)에서 권한 묶음을 쓰게 함. 상위 범위의 할당이 하위로 상속되는 모델이 흔하지만 상속 방식은 사업자·정책 유형마다 다르다 | 권한 부여 |
 | 자원 기반 정책 | 저장소·키·대기열 같은 자원 | 누가(외부 계정 포함) 이 자원에 무엇을 할 수 있는가. 일부 사업자·서비스에서 제공 | 권한 부여 |
 | 신뢰 관계 | 수임형 역할, 연합 설정 | 누가 이 역할을 맡거나 연합으로 들어올 수 있는가. 역할을 맡게 해 줄 뿐, 역할의 권한 정책이 허용하지 않는 작업까지 허용하지는 않는다 | 신뢰·위임 |
@@ -224,7 +224,7 @@ flowchart LR
 |------|---------------------------|
 | Web·개발 | 웹 애플리케이션 서버의 서비스 신원이 저장소·데이터베이스·대기열에 접근한다. 서버에서 코드를 실행할 수 있는 취약점(Vulnerability)은 그 신원의 권한으로 이어지므로 서비스 신원의 권한이 침해 영향의 상한이 된다 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 | 5G | 클라우드에 올린 망 기능은 클라우드의 서비스 신원으로 자원에 접근하고, 망 기능끼리는 망 규격의 인가 체계로 서로 호출한다. 두 체계의 권한을 따로 관리한다 → [5G Security](../../5g-security/README.md) |
-| AI | 학습 작업·추론 엔드포인트·AI 에이전트가 서비스 신원으로 데이터와 모델 저장소에 접근한다. 에이전트에는 작업에 필요한 최소 권한의 별도 신원을 준다 → [AI Security](../../ai-security/README.md) |
+| AI | 학습 작업·추론(Inference) 엔드포인트·AI 에이전트가 서비스 신원으로 데이터와 모델 저장소(Model Registry)에 접근한다. 에이전트에는 작업에 필요한 최소 권한의 별도 신원을 준다 → [AI Security](../../ai-security/README.md) |
 
 ## 5. 심화 (Advanced)
 
@@ -270,7 +270,7 @@ flowchart LR
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
 | *NIST SP 800-210* | 클라우드 시스템의 접근 통제(Access Control) 일반 지침. 서비스 모델별 접근 통제 고려사항 |
-| *NIST SP 800-53 Rev. 5* | 계정 관리, 최소 권한, 식별과 인증, 감사 기록 통제 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](../../security-fundamentals/governance-risk-compliance/control-frameworks.md#33-nist-sp-800-53-rev-5) |
+| *NIST SP 800-53 Rev. 5* | 계정 관리, 최소 권한, 식별과 인증, 감사 기록(Audit Log) 통제 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](../../security-fundamentals/governance-risk-compliance/control-frameworks.md#33-nist-sp-800-53-rev-5) |
 | *NIST SP 800-207* | 네트워크 위치만으로 신뢰하지 않고(위치는 맥락의 하나) 사용자·장치·요청 자원·환경 정보로 접근을 판단하고 상황 변화에 따라 다시 평가하는 구조. 모든 요청마다 재인증한다는 뜻은 아님 |
 | *ISO/IEC 27017* | 클라우드 서비스의 접근 통제 관련 고객·사업자 지침 (유료 표준이라 공개 요약 수준) |
 | CSA CCM 4.1 | 신원·접근 관리 영역의 통제와 사업자·고객 책임 안내 |

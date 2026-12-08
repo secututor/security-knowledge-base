@@ -39,10 +39,10 @@ ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Cryptography in Practice (암호학의 실제 적용)](../../security-fundamentals/cryptography/cryptography-in-practice.md), [Access Control Fundamentals (접근 통제 기초)](../../security-fundamentals/access-control/access-control-fundamentals.md), [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md), [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md), [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md), [Cloud Native Security (클라우드 네이티브 보안)](../../cloud-security/cloud-native/README.md)
 
-- 1.3.1 Cryptography and key management
+- 1.3.1 Cryptography and key management → [Cloud Encryption & Key Management](../../cloud-security/data-protection/cloud-encryption-key-management.md)
 - 1.3.2 Identity and access control (e.g., user access, privilege access, service access) → [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md), [Cloud Privileged Access](../../cloud-security/iam/cloud-privileged-access.md), [Cloud IAM Attacks](../../cloud-security/iam/cloud-iam-attacks.md)
 - 1.3.3 Data and media sanitization (e.g., overwriting, cryptographic erase)
-- 1.3.4 Network security (e.g., network security groups, traffic inspection, geofencing)
+- 1.3.4 Network security (e.g., network security groups, traffic inspection, geofencing) → [Cloud Network Controls 3.1 보안 그룹과 네트워크 ACL](../../cloud-security/network-security/cloud-network-controls.md#31-보안-그룹과-네트워크-acl), [3.2 클라우드 방화벽과 인라인 검사](../../cloud-security/network-security/cloud-network-controls.md#32-클라우드-방화벽과-인라인-검사), [3.4 지오펜싱](../../cloud-security/network-security/cloud-network-controls.md#34-지오펜싱)
 - 1.3.5 Virtualization security (e.g., hypervisor security, container security, ephemeral computing, serverless technology, isolation) → [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md), [Container Security](../../cloud-security/cloud-native/container-security.md), [Serverless Security](../../cloud-security/cloud-native/serverless-security.md)
 - 1.3.6 Common cloud threats → [Cloud Threats & Risks](../../cloud-security/fundamentals/cloud-threats-risks.md)
 - 1.3.7 Security hygiene (e.g., patching, baselining, immutable architecture, hardening) → [Cloud Secure Configuration 3.2 보안 위생](../../cloud-security/posture-compliance/cloud-secure-configuration.md#32-보안-위생), [Container Security 3.8 불변 인프라](../../cloud-security/cloud-native/container-security.md#38-불변-인프라), [3.6 호스트 운영체제 강화](../../cloud-security/cloud-native/container-security.md#36-호스트-운영체제-강화)
@@ -51,7 +51,7 @@ ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Shared Responsibility Model](../../cloud-security/fundamentals/shared-responsibility-model.md), [Secure Cloud Design](../../cloud-security/fundamentals/secure-cloud-design.md), [Data Lifecycle & States](../../security-fundamentals/asset-data-security/data-lifecycle-states.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [Secure by Design](../../security-fundamentals/security-architecture/secure-by-design.md), [Secure Development Fundamentals](../../security-fundamentals/secure-development/secure-development-fundamentals.md), [Business Continuity in Practice 3.2 Cloud](../../security-fundamentals/business-continuity/business-continuity-in-practice.md#32-cloud)
 
-- 1.4.1 Cloud secure data lifecycle
+- 1.4.1 Cloud secure data lifecycle → [Cloud Data Governance 2.1 수명주기 단계별 통제](../../cloud-security/data-protection/cloud-data-governance.md#21-수명주기-단계별-통제)
 - 1.4.2 Cloud-based Business Continuity (BC) and Disaster Recovery (DR) planning
 - 1.4.3 Business Impact Analysis (BIA) (e.g., Cost-Benefit Analysis (CBA), Return On Investment (ROI)) → [Secure Cloud Design 3.6 비용·편익 판단](../../cloud-security/fundamentals/secure-cloud-design.md#36-비용편익-판단)
 - 1.4.4 Functional security requirements (e.g., portability, interoperability, vendor lock-in) → [Secure Cloud Design 3.3 기능적 보안 요구](../../cloud-security/fundamentals/secure-cloud-design.md#33-기능적-보안-요구)

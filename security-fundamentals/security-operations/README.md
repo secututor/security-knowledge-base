@@ -4,7 +4,7 @@
 
 운영 중인 시스템에서 **공격과 이상 징후를 보고, 알아차리고, 대응하고, 회복하는** 활동을 다루는 하위 영역이다.
 설계·개발 단계의 보안이 "결함을 덜 만드는 일"이라면, 보안 운영은 "그래도 일어나는 공격을 빨리 찾아 피해를 줄이는 일"이다.
-로깅, SIEM(Security Information and Event Management), 탐지, 위협 인텔리전스, 침해 사고 대응, 운영 측 취약점 관리(Vulnerability Management), 위협 헌팅(Threat Hunting)까지 하나의 흐름으로 정리한다.
+로깅, SIEM(Security Information and Event Management), 탐지, 위협 인텔리전스(Threat Intelligence), 침해 사고 대응, 운영 측 취약점 관리(Vulnerability Management), 위협 헌팅(Threat Hunting)까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 이 영역은 **벤더·도메인에 중립인 공통 개념**을 다룬다. 클라우드 고유의 로그 원천과 탐지는 [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md), 5G·AI 고유의 모니터링은 각 영역에서 다룬다.
 > 제품을 만드는 쪽의 취약점 대응(접수·CVE·보안 권고)은 [Vulnerability Response](../secure-development/vulnerability-response.md)에 있고, 이 영역은 **시스템을 운영하는 쪽**의 대응을 다룬다.
@@ -19,7 +19,7 @@
 |------|------|-----------|:---:|
 | 보기 (Visibility) | 무엇이 일어나고 있는지 기록되는가? | 로그 원천 선정, 수집, 시간 동기화, 보존 | 02, 03 |
 | 알아차리기 (Detection) | 공격을 구별해 낼 수 있는가? | 탐지 규칙(Detection Rule), 이상 탐지, 위협 인텔리전스, 위협 헌팅 | 04, 06, 08 |
-| 대응하기 (Response) | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존 | 05 |
+| 대응하기 (Response) | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존(Evidence Preservation) | 05 |
 | 줄이기 (Exposure Reduction) | 같은 일이 덜 일어나게 하는가? | 운영 측 취약점·패치 관리(Patch Management), 노출 축소 | 07 |
 | 배우기 (Lessons Learned) | 다음에는 더 빨리 찾고 막는가? | 사후 검토, 탐지 개선, 훈련 | 05, 08 |
 
@@ -163,6 +163,6 @@ flowchart LR
 | PKI & Identity | 로그인 실패·이상 위치·토큰 재사용 탐지, 세션 무효화를 대응 수단으로 → [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
 | Security Architecture | 로그 수집 지점과 신뢰 경계(Trust Boundary), 침해를 전제로 한 복구 → [Resilience & Recovery](../security-architecture/resilience-recovery.md) |
 | Secure Development | 애플리케이션 보안 이벤트 기록, 파이프라인 이상 탐지, 운영에서 드러난 취약점을 개발로 되돌림 → [Vulnerability Response](../secure-development/vulnerability-response.md) |
-| Cloud | 관리 평면 로그, 계정·역할 기반 탐지, 클라우드 사고 대응 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 관리 평면(Management Plane) 로그, 계정·역할 기반 탐지, 클라우드 사고 대응 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 시그널링 이상 탐지, 사업자 간 연결 감시, 사업자 보안 운영 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | AI 시스템의 프롬프트·도구 호출 기록, 오남용 탐지, AI를 쓰는 탐지 도구의 한계 → [AI Security](../../ai-security/README.md) |
+| AI | AI 시스템의 프롬프트·도구 호출(Tool Calling) 기록, 오남용 탐지, AI를 쓰는 탐지 도구의 한계 → [AI Security](../../ai-security/README.md) |

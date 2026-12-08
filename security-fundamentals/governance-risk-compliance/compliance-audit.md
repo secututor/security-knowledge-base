@@ -11,7 +11,7 @@
 |------|------|----------|------------|
 | 통제 평가 (Control Assessment) | 통제가 구현되어 올바르게 작동하고 의도대로 운영되며, 통제 목적과 기대 결과를 달성하는가? | 내부 평가자, 독립 평가자 | 평가 보고서, 발견사항 |
 | 내부 감사 (Internal Audit) | 관리체계와 통제가 기준과 조직 규정을 따르고 효과적인가? | 감사 대상 업무에서 독립된 내부 감사인 | 감사 보고서, 시정 요구 |
-| 외부 감사(External Audit)·심사 | 외부 기준(표준·계약·규제)에 맞는가? | 고객, 인증기관, 독립 감사인, 규제기관 | 인증서, 보증 보고서, 준수 보고서, 검사 결과 |
+| 외부 감사(External Audit)·심사 | 외부 기준(표준·계약·규제)에 맞는가? | 고객, 인증기관, 독립 감사인, 규제기관 | 인증서, 보증 보고서(Assurance Report), 준수 보고서, 검사 결과 |
 | 지속적 모니터링 (Continuous Monitoring) | 지금도 통제가 작동하는가? | 운영·보안·컴플라이언스 담당, 자동화 도구 | 대시보드, 경보, 정기 보고 |
 | 시정 (Remediation) | 찾은 문제를 고쳤는가? | 통제 소유자 | 조치 계획, 종료 증거 |
 
@@ -94,7 +94,7 @@ flowchart LR
 | 수행자 | 해당 범위로 인정받은 인증기관 | 법령·고시에 따라 지정된 인증기관·심사기관 | 독립 회계사(CPA(Certified Public Accountant)) | QSA(Qualified Security Assessor) 평가, 또는 허용되는 경우 자체 평가 |
 | 결과물 | 범위가 적힌 인증서 | 범위가 적힌 인증서 | 감사인 의견이 담긴 보고서(Type 1·Type 2) | ROC(Report on Compliance) 또는 SAQ(Self-Assessment Questionnaire), AOC(Attestation of Compliance) |
 | 유지 | 3년 주기, 사후 심사, 만료 전 재인증 심사 | 유효기간 3년, 매년 사후 심사, 만료 전 갱신 심사 | 유효기간 개념 없음. 보고서가 다룬 시점·기간이 지나면 계약·이용자 요구에 따라 새 보고서 | 카드 브랜드·매입사 검증 프로그램에 따른 정기 검증 |
-| 받는 쪽이 볼 것 | 인증 범위, 적용성 보고서 | 인증 범위 | 범위, 기간, 예외 사항, 고객 책임 통제 | 평가 범위, 준수 상태 |
+| 받는 쪽이 볼 것 | 인증 범위, 적용성 보고서(SoA(Statement of Applicability)) | 인증 범위 | 범위, 기간, 예외 사항, 고객 책임 통제 | 평가 범위, 준수 상태 |
 
 - **인증**은 인증기관이 기준에 대한 적합성을 확인해 인증서를 발행하는 것이고, **보증 보고서**는 독립 전문가가 정해진 기준에 대해 의견을 표명한 보고서다. 인증서에는 조직·범위·기준과 인증 상태가 담기고 심사 세부는 인증기관의 심사 보고서에 남는 반면, SOC(System and Organization Controls) 2 Type 2 보고서는 통제와 시험 내용, 예외까지 담는다.
 - *PCI DSS*의 평가 방식(QSA의 ROC 또는 SAQ)은 조직이 임의로 고르지 않는다. 결제 환경과 카드 브랜드·매입사의 검증 프로그램이 허용 방식을 정하며, AOC는 그 평가에 따른 준수 상태를 확인하는 공식 문서다.
@@ -179,7 +179,7 @@ flowchart LR
 | Web·개발 | 카드 결제 환경의 *PCI DSS* 평가, 검증 요구사항 기준의 애플리케이션 점검, 개발 보안 활동의 증거(리뷰·시험 기록) → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 사업자의 인증서·보증 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 클라우드 설정의 지속적 점검 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 관리체계 인증, 장비 보안 보증 결과 확인. GSMA(GSM Association) NESAS(Network Equipment Security Assurance Scheme)는 제조사의 개발·생산 프로세스 평가와, 3GPP SCAS(Security Assurance Specification) 기반 시험을 쓰는 제품 평가로 구성된 보증 체계이며 제조사나 장비를 인증하는 제도가 아니다 → [5G Security](../../5g-security/README.md) |
-| AI | 독립 인증기관의 AI 관리체계 인증(*ISO/IEC 42001* — 조직의 관리체계 인증이며 특정 AI 제품의 안전성·공정성·보안성 전체를 보증하지 않음), 법이 요구하는 적합성 평가, 모델 평가 기록을 증거로 관리 → [AI Security](../../ai-security/README.md) |
+| AI | 독립 인증기관의 AI 관리체계 인증(*ISO/IEC 42001* — 조직의 관리체계 인증이며 특정 AI 제품의 안전성·공정성(Fairness)·보안성 전체를 보증하지 않음), 법이 요구하는 적합성 평가, 모델 평가 기록을 증거로 관리 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

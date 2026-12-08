@@ -83,7 +83,7 @@ flowchart LR
 | API 요청 출처 | HMAC(Hash-based MAC) 기반 요청 서명 | [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 암호 모듈 신뢰성 | 검증된 암호 모듈(*FIPS 140-3*) 사용 여부 | [Key Management 3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것) |
 
-Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-security/data-protection/README.md) (작성 예정)에서 다룬다.
+Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-security/data-protection/README.md)에서 다룬다.
 
 ### 3.3 Web·API
 
@@ -99,14 +99,14 @@ Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-secur
 
 ### 3.4 AI 시스템
 
-AI 시스템도 암호 관점에서는 일반 서비스와 같은 보호 지점을 가진다. 다만 보호해야 할 자산에 모델과 학습 데이터가 추가된다.
+AI 시스템도 암호 관점에서는 일반 서비스와 같은 보호 지점을 가진다. 다만 보호해야 할 자산에 모델과 학습 데이터(Training Data)가 추가된다.
 
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
 | 모델 API 호출 | TLS, 서명된 Access Token | [TLS Overview](tls-overview.md) |
 | 모델 파일·학습 데이터 저장 | 봉투 암호화, KMS 키 권한 분리 | [Key Management 3.1 키 계층과 KEK/DEK](key-management.md#31-키-계층과-kekdek) |
 | 모델·배포물의 출처 | 디지털 서명으로 배포물의 출처와 무결성 확인 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
-| 외부 서비스 API 키·토큰 | 비밀 관리 서비스·KMS 보관, 최소 권한(Least Privilege), 교체 | [Key Management 4. 보안 관점](key-management.md#4-보안-관점-security-relevance) |
+| 외부 서비스 API 키·토큰 | 비밀 관리(Secrets Management) 서비스·KMS 보관, 최소 권한(Least Privilege), 교체 | [Key Management 4. 보안 관점](key-management.md#4-보안-관점-security-relevance) |
 
 AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
 
@@ -120,7 +120,7 @@ AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로
 
 ### 3.6 양자 전환 — 모든 영역의 공통 과제
 
-양자 컴퓨터는 RSA·ECC·DH 같은 공개키 암호(Public-Key Cryptography)를 깨뜨린다. 영역과 관계없이 전환 순서는 비슷하다.
+양자 컴퓨터(Quantum Computer)는 RSA·ECC·DH 같은 공개키 암호(Public-Key Cryptography)를 깨뜨린다. 영역과 관계없이 전환 순서는 비슷하다.
 
 | 순서 | 할 일 | 자세한 설명 |
 |:---:|-------|-------------|

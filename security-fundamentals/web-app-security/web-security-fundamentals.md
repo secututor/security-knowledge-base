@@ -47,7 +47,7 @@ sequenceDiagram
 | 리버스 프록시·부하 분산기·API 게이트웨이 | TLS(Transport Layer Security) 종료, 전달, 인증·속도 제한 일부 | 원래 접속 주소 같은 정보를 헤더로 덧붙인다. 구성 요소마다 요청을 해석하는 방식이 다를 수 있다 |
 | 애플리케이션 서버 | 인증·인가(Authorization), 업무 처리 | 대부분의 웹 취약점이 생기는 곳 |
 | 데이터베이스·해석기 | 질의, 명령, 템플릿 처리 | 외부 데이터가 코드 부분으로 들어가면 주입 공격이 된다 |
-| 내부 서비스 | 다른 API, 메타데이터 서비스, 관리 기능 | 서버가 대신 요청을 보내면 외부에서 닿지 않던 곳에 닿는다 |
+| 내부 서비스 | 다른 API, 메타데이터 서비스(Metadata Service), 관리 기능 | 서버가 대신 요청을 보내면 외부에서 닿지 않던 곳에 닿는다 |
 | 제3자 구성 요소 | 외부 스크립트, 라이브러리, 외부 API | 내 페이지·서버 안에서 내 권한으로 실행된다 |
 
 ### 2.2 왜 웹은 공격받기 쉬운가
@@ -154,7 +154,7 @@ flowchart LR
 | 애플리케이션 → 해석기 | — | 매개변수화된 질의, 안전한 API, 출력 맥락별 인코딩 |
 | 애플리케이션 → 브라우저(응답) | — | HTML·JavaScript·URL 맥락에 맞는 인코딩, 보안 응답 헤더 |
 | 외부 API·파일 → 애플리케이션 | 사용자 입력과 같은 수준으로 검증 (신뢰하는 업체의 응답이라도) | — |
-| 애플리케이션 → 내부 서비스 | — | 목적지 허용 목록, 서비스 간 인증, 최소 권한(Least Privilege) |
+| 애플리케이션 → 내부 서비스 | — | 목적지 허용 목록(Allowlist), 서비스 간 인증, 최소 권한(Least Privilege) |
 
 - **"내부에서 왔으니 안전하다"는 가정이 가장 흔한 실수다.** 데이터베이스에 저장된 값도 처음에는 사용자가 넣은 것이다(Stored XSS·2차 SQL 주입의 원인). 내부 API도 공격자가 SSRF(Server-Side Request Forgery)로 부르면 외부 요청과 같다.
 - 신뢰 경계를 그리는 방법은 [Threat Modeling](../threat-modeling/README.md)의 데이터 흐름도, 영역 분리 설계는 [Security Architecture Fundamentals](../security-architecture/security-architecture-fundamentals.md)에서 다룬다.
@@ -208,7 +208,7 @@ flowchart LR
 | 영역 | 웹 보안 기초의 적용 |
 |------|-------------------|
 | Cloud | 클라우드 콘솔과 관리 API도 웹 애플리케이션이다. 서버가 대신 요청을 보내는 기능은 메타데이터 서비스로 이어질 수 있다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
-| 5G | 5G 코어 제어 평면의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md) |
+| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md) |
 | AI | LLM(Large Language Model) 애플리케이션에서는 모델 출력과 검색해 온 문서도 신뢰 경계 밖에서 온 데이터로 다룬다 → [LLM Security](../../ai-security/llm-security/README.md) |
 | 보안 운영(Security Operations) | 요청 ID·인증 결과·인가 실패를 남겨 경로 전체를 추적한다 → [Security Logging](../security-operations/security-logging.md) |
 
@@ -265,7 +265,7 @@ HTTP는 버전과 관계없는 **의미(Semantics)** 와 버전별 **전송 형�
 | `PATCH` | 아니오 | 아니오 | 부분 수정 (*RFC 5789*). 특정 PATCH 요청을 멱등하게 설계할 수는 있지만 메서드 자체가 멱등을 보장하지 않는다 |
 
 - **안전**은 클라이언트가 서버 상태 변경을 요청하지 않는다는 **의미상 약속**이다. 로그 기록·통계 증가 같은 부수 효과까지 금지하지는 않는다. 서버 구현이 실제로 상태를 바꾸지 않는다는 보장은 아니며, 그 약속을 지키게 구현하는 것은 개발자의 몫이다.
-- **멱등**은 같은 요청을 여러 번 보내도 의도한 효과가 한 번 보낸 것과 같다는 뜻이다. 로그·감사 기록처럼 요청마다 달라지는 서버 내부 동작까지 같다는 뜻은 아니다. 재시도 안전성과 관련 있고, 중복 결제 같은 업무 논리 문제와 이어진다 → [Business Logic & Automated Threats 3.3 경쟁 조건(Race Condition)](business-logic-automated-threats.md#33-경쟁-조건-race-condition)
+- **멱등**은 같은 요청을 여러 번 보내도 의도한 효과가 한 번 보낸 것과 같다는 뜻이다. 로그·감사 기록(Audit Log)처럼 요청마다 달라지는 서버 내부 동작까지 같다는 뜻은 아니다. 재시도 안전성과 관련 있고, 중복 결제 같은 업무 논리 문제와 이어진다 → [Business Logic & Automated Threats 3.3 경쟁 조건(Race Condition)](business-logic-automated-threats.md#33-경쟁-조건-race-condition)
 - 프레임워크가 메서드를 덮어쓰는 기능(`X-HTTP-Method-Override` 헤더, `_method` 파라미터 등)을 지원하면, 메서드 기준 접근 통제가 우회될 수 있다. 예를 들어 접근 통제가 원래 메서드(`POST`)로 권한을 확인한 뒤 프레임워크가 메서드를 `DELETE`로 바꿔 실행하면 둘이 어긋난다. 실제 우회 여부는 미들웨어 처리 순서에 달려 있다. 쓰지 않으면 끄고, 쓴다면 **실제로 실행되는 메서드**를 기준으로 권한을 확인하며 프록시·WAF·애플리케이션의 메서드 처리를 일치시킨다.
 
 ### 5.3 같은 취약점을 체계별로 보면

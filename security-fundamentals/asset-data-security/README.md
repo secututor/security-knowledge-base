@@ -160,7 +160,7 @@ flowchart LR
 
 | 영역 | 연결되는 자산·데이터 보안 개념 |
 |------|------------------------------|
-| Cloud | 공동 책임 모델에서 고객은 일반적으로 데이터의 업무적 소유권, 분류, 보호 요구, 접근 정책, 보존·삭제 정책을 정한다. 암호화와 키 관리의 실제 운영 책임은 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)), 관리형 서비스, 고객 관리 키 선택, 계약 조건에 따라 나뉘고, 삭제도 고객의 정책·요청과 사업자의 저장 매체·백업 관리를 함께 본다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에서 고객은 일반적으로 데이터의 업무적 소유권, 분류, 보호 요구, 접근 정책, 보존·삭제 정책을 정한다. 암호화와 키 관리의 실제 운영 책임은 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)), 관리형 서비스, 고객 관리 키(Customer-Managed Key) 선택, 계약 조건에 따라 나뉘고, 삭제도 고객의 정책·요청과 사업자의 저장 매체·백업 관리를 함께 본다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자·위치·통신 기록 같은 민감 데이터의 분류와 보존, 망 장비 폐기 시 설정·키 삭제 → [5G Security](../../5g-security/README.md) |
 | AI | 학습·평가 데이터의 분류와 출처, 프롬프트·응답 기록의 보존, 모델 자체를 자산으로 관리 → [AI Security](../../ai-security/README.md) |
 | Web·개발 | 로그·캐시·백업에 남는 민감 데이터, 개발·시험 환경의 운영 데이터 사용(마스킹) → [Secure Development](../secure-development/README.md) |

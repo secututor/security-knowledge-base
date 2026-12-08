@@ -171,7 +171,7 @@ flowchart TD
 | 영역 | 위험 평가의 쓰임 |
 |------|------------------|
 | Web·API | 취약점 진단 결과의 조치 우선순위, 출시 전 보안 승인 |
-| Cloud | 공동 책임 모델에 따른 고객 책임 영역의 위험 식별, 인증 제도 요건(ISMS-P(정보보호 및 개인정보보호 관리체계) 등)의 위험 평가 → [Cloud Assessment](../../cloud-security/assessment/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에 따른 고객 책임 영역의 위험 식별, 인증 제도 요건(ISMS-P(정보보호 및 개인정보보호 관리체계) 등)의 위험 평가 → [Cloud Assessment](../../cloud-security/assessment/README.md) |
 | 5G | 위협 문서의 영향(Impact) 절을 위험 판단으로 연결, 망 구성요소별 보호 우선순위 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | AI 시스템의 위험을 식별·측정·관리하는 체계(*NIST AI RMF*) 안의 위험 평가 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
 

@@ -171,9 +171,9 @@ flowchart LR
 | 영역 | 복원력 설계 |
 |------|-------------|
 | 사내 IT | 디렉터리 서비스 백업과 복구 절차, 변경 불가 백업, 격리 복구 환경, 단말 재설치 이미지 |
-| Cloud | 여러 가용 영역·지역 배치, 계정 분리된 백업 보관, 백업 삭제 방지 정책, 인프라 정의 코드로 재구축 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 여러 가용 영역(Availability Zone)·지역 배치, 계정 분리된 백업 보관, 백업 삭제 방지 정책, 인프라 정의 코드로 재구축 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 코어 NF(Network Function)의 지역 이중화, 장애 시 서비스 지속 설계, 운영관리망 장애 대비 → [5G Security](../../5g-security/README.md) |
-| AI | 모델·학습 데이터·설정의 버전 관리와 백업, 오염이 확인되면 이전 모델로 되돌리는 절차, 외부 모델 서비스 장애 시 기능 축소 |
+| AI | 모델·학습 데이터(Training Data)·설정의 버전 관리와 백업, 오염이 확인되면 이전 모델로 되돌리는 절차, 외부 모델 서비스 장애 시 기능 축소 |
 
 ## 4. 보안 관점 (Security Relevance)
 

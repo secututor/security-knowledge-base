@@ -148,9 +148,9 @@ sequenceDiagram
 
 ### 3.4 양자내성 하이브리드 키 교환
 
-양자 컴퓨터는 DH·ECDH를 깨뜨린다. 공격자가 지금 트래픽을 저장해 두었다가 나중에 해독하는 **Harvest Now, Decrypt Later** 위협 때문에, 키 교환은 서명보다 먼저 양자내성으로 전환해야 한다(→ [Asymmetric Encryption 3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향)).
+양자 컴퓨터(Quantum Computer)는 DH·ECDH를 깨뜨린다. 공격자가 지금 트래픽을 저장해 두었다가 나중에 해독하는 **Harvest Now, Decrypt Later** 위협 때문에, 키 교환은 서명보다 먼저 양자내성으로 전환해야 한다(→ [Asymmetric Encryption 3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향)).
 
-**하이브리드 키 교환**은 기존 ECDH와 양자내성 KEM을 **동시에** 수행하고, 두 공유 비밀을 이어 붙여 키를 만든다.
+**하이브리드 키 교환**(Hybrid Key Exchange)은 기존 ECDH와 양자내성 KEM을 **동시에** 수행하고, 두 공유 비밀을 이어 붙여 키를 만든다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%

@@ -62,7 +62,7 @@ ISC2 CCSP 시험 Domain 4의 목표를 빠짐없이 나열하고, 목표마다 �
 
 관련 문서: [Web & Application Security (웹·애플리케이션 보안)](../../security-fundamentals/web-app-security/README.md), [Cryptography in Practice (암호학의 실제 적용)](../../security-fundamentals/cryptography/cryptography-in-practice.md), [Cloud Native Security (클라우드 네이티브 보안)](../../cloud-security/cloud-native/README.md)
 
-- 4.6.1 Supplemental security components (e.g., Web Application Firewall (WAF), Database Activity Monitoring (DAM), Extensible Markup Language (XML) firewalls, Application Programming Interface (API) gateway, load balancer)
+- 4.6.1 Supplemental security components (e.g., Web Application Firewall (WAF), Database Activity Monitoring (DAM), Extensible Markup Language (XML) firewalls, Application Programming Interface (API) gateway, load balancer) → [Cloud Network Controls 3.6 관리형 WAF](../../cloud-security/network-security/cloud-network-controls.md#36-관리형-waf), [3.7 부하 분산기](../../cloud-security/network-security/cloud-network-controls.md#37-부하-분산기), [3.8 API 게이트웨이와 XML 방화벽](../../cloud-security/network-security/cloud-network-controls.md#38-api-게이트웨이와-xml-방화벽), [3.9 데이터베이스 활동 모니터링](../../cloud-security/network-security/cloud-network-controls.md#39-데이터베이스-활동-모니터링)
 - 4.6.2 Cryptography
 - 4.6.3 Sandboxing → [Container Security 3.5 샌드박스](../../cloud-security/cloud-native/container-security.md#35-샌드박스)
 - 4.6.4 Application virtualization and orchestration (e.g., microservices, containers, docker, Kubernetes) → [Container Security](../../cloud-security/cloud-native/container-security.md), [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md), [Microservices & Service Mesh](../../cloud-security/cloud-native/microservices-service-mesh.md)
@@ -76,7 +76,7 @@ ISC2 CCSP 시험 Domain 4의 목표를 빠짐없이 나열하고, 목표마다 �
 - 4.7.3 Single Sign-On (SSO)
 - 4.7.4 Multi-Factor Authentication (MFA)
 - 4.7.5 Cloud Access Security Broker (CASB)
-- 4.7.6 Secrets, key, and certificate management
+- 4.7.6 Secrets, key, and certificate management → [Cloud Secrets & Certificates](../../cloud-security/data-protection/cloud-secrets-certificates.md), [Cloud Encryption & Key Management](../../cloud-security/data-protection/cloud-encryption-key-management.md)
 
 ## 3. 다른 도메인과의 연결
 

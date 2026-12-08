@@ -113,7 +113,7 @@ flowchart LR
 2. **사용 중지·Revocation**: 해당 키로 새 보호를 하지 않게 막고, 인증서·토큰 등을 폐기한다.
 3. **새 키 발급·교체**: 새 키를 생성해 분배하고, 필요한 데이터를 새 키로 다시 보호한다.
 4. **영향 평가**: 유출 기간 동안 위조된 서명·복호화된 데이터의 영향을 평가한다.
-5. **원인 제거와 기록**: 유출 경로를 막고, 대응 과정을 감사 기록으로 남긴다.
+5. **원인 제거와 기록**: 유출 경로를 막고, 대응 과정을 감사 기록(Audit Log)으로 남긴다.
 
 > 해설: 키 침해 대응은 **키 인벤토리**(어떤 키가 어디서 무엇을 보호하는지 목록)가 없으면 사실상 불가능하다.
 > 양자내성 전환에서 강조되는 "암호 인벤토리"도 같은 기반 위에 있다.
@@ -130,7 +130,7 @@ flowchart LR
 | 감사 | 키 사용 이력을 로그로 남김 |
 | 고객 키 관리 | BYOK(Bring Your Own Key) 등 고객이 키를 직접 제공·통제하는 방식 |
 
-세부 구성은 [Cloud Data Protection](../../cloud-security/data-protection/README.md) (작성 예정)에서 다룬다.
+세부 구성은 [Cloud Data Protection](../../cloud-security/data-protection/README.md)에서 다룬다.
 
 #### 5G AKA·NAS·AS 키 관리
 
@@ -179,7 +179,7 @@ HSM·암호 라이브러리처럼 키를 실제로 다루는 장치·소프트�
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 키를 소스코드·설정 파일에 하드코딩 | 저장소·이미지 유출 시 키 유출 | KMS·비밀 관리 서비스 사용, 코드 스캔 |
+| 키를 소스코드·설정 파일에 하드코딩 | 저장소·이미지 유출 시 키 유출 | KMS·비밀 관리(Secrets Management) 서비스 사용, 코드 스캔 |
 | 예측 가능한 난수로 키 생성 | 키 추측 | 승인된 난수 생성기, 검증된 암호 모듈 |
 | 한 키를 여러 용도에 사용 | 용도 간 공격 전이 | 용도별 키 분리, KDF로 파생 |
 | 교체 주기 없음 | 유출 시 피해 범위 확대, 분석 데이터 누적 | 사용 기간 정의, 자동 교체 |
@@ -262,7 +262,7 @@ IG는 이 전체를 실제 검증에서 어떻게 해석할지 설명하는 지�
 - 이전: [Digital Signature](digital-signature.md), [Key Exchange](key-exchange.md)
 - 다음: [TLS Overview](tls-overview.md)
 - 5G 키 계층: [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)
-- Cloud: [Data Protection](../../cloud-security/data-protection/README.md) (작성 예정)
+- Cloud: [Data Protection](../../cloud-security/data-protection/README.md)
 - 로드맵: [Cryptography](README.md)
 
 ## 출처

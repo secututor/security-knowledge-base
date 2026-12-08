@@ -90,7 +90,7 @@ flowchart LR
 | 백업 | [Resilience & Recovery 3.2 백업과 격리](../security-architecture/resilience-recovery.md#32-백업과-격리)는 공격자가 지울 수 없게 하는 격리·변경 불가·자격 증명(Credential) 분리, 03은 복구 목표에 맞는 저장 위치·방식·주기의 선택, [Data Retention & Disposal](../asset-data-security/data-retention-disposal.md)은 백업의 보존 기간(Retention Period)과 삭제 |
 | 가용성 설계 | [Resilience & Recovery 3.1 가용성 설계](../security-architecture/resilience-recovery.md#31-가용성-설계)는 이중화·기능 축소·차단기 같은 설계 패턴, 03은 복구 전략으로서 어느 수준의 가용성을 고를지와 비용 |
 | 복구 절차 | [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)는 침해 후 신뢰할 수 있는 상태로 재구축하는 기술 순서, 04는 계획 발동·조직·소통·정상 복귀를 포함한 조직의 절차 |
-| 사고 대응 | [Incident Response](../security-operations/incident-response.md)는 보안 사고의 분석·격리·근절과 증거 보존, 04는 사고가 업무 중단으로 커질 때의 계획 발동과 재해 복구로의 전환 |
+| 사고 대응 | [Incident Response](../security-operations/incident-response.md)는 보안 사고의 분석·격리·근절과 증거 보존(Evidence Preservation), 04는 사고가 업무 중단으로 커질 때의 계획 발동과 재해 복구로의 전환 |
 | 시험 | [Resilience & Recovery 3.6 복원력 시험](../security-architecture/resilience-recovery.md#36-복원력-시험)은 복원·전환·장애 주입 같은 기술 시험, 05는 계획 전체와 조직을 대상으로 하는 시험·훈련 프로그램 |
 | 공급자 | [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)는 공급자 위험 평가·계약·지속 모니터링, 02는 업무가 의존하는 공급자의 식별과 집중 위험, 03은 대체 공급자 전략 |
 | 교육 | [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md)은 교육 프로그램 일반, 04는 계획 역할자에 대한 연속성 교육과 인식 |
@@ -145,7 +145,7 @@ flowchart LR
 
 ## 4. 범위 경계
 
-- **가용성 설계 패턴, 백업 격리·변경 불가 저장, 침해 후 재구축 순서, 랜섬웨어 대비 구조, 장애 시 안전한 동작** → [Resilience & Recovery](../security-architecture/resilience-recovery.md)
+- **가용성 설계 패턴, 백업 격리·변경 불가 저장(Immutable Storage), 침해 후 재구축 순서, 랜섬웨어 대비 구조, 장애 시 안전한 동작** → [Resilience & Recovery](../security-architecture/resilience-recovery.md)
 - **보안 사고의 탐지·분석·격리·근절, 디지털 포렌식(Digital Forensics)과 증거 보존** → [Incident Response](../security-operations/incident-response.md)
 - **개별 위험의 식별·평가·점수·처리** → [Risk Assessment](../threat-modeling/risk-assessment.md), [Risk Treatment](../threat-modeling/risk-treatment.md)
 - **공급자 위험 평가, 계약 조항, 지속 모니터링** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
@@ -153,13 +153,13 @@ flowchart LR
 - **키 백업과 복구** → [Key Management](../cryptography/key-management.md)
 - **시설 설계, 전원·공조·화재 대비, 대피·시설 비상 관리의 구체적 절차** → [Physical Security](../physical-security/README.md). 인명 안전을 최우선 전제로 두는 것과 비상 대응에서 업무 재개로의 연계는 이 영역에서도 다룬다
 - **네트워크 이중화 구성과 프로토콜** → [Network Security](../network-security/README.md)
-- **클라우드 사업자별 가용 영역·지역 구성과 백업 서비스 상세** → [Cloud Security](../../cloud-security/README.md)
+- **클라우드 사업자별 가용 영역(Availability Zone)·지역 구성과 백업 서비스 상세** → [Cloud Security](../../cloud-security/README.md)
 
 ## 5. 다른 영역과의 연결
 
 | 영역 | 연결되는 업무 연속성 개념 |
 |------|--------------------------|
-| Cloud | 고객은 일반적으로 업무별 복구 목표(RTO·RPO), 데이터 백업·복구 정책과 시험, 사업자 장애 시 대체 경로를 정한다. 데이터와 신원(Identity) 관리 책임은 서비스 유형과 관계없이 고객에게 남고, 그 밖의 책임 범위는 IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)와 서비스마다 다르다. 가용 영역·다중 지역 배포·백업은 사업자가 기능을 제공해도 고객이 요구에 맞게 선택·구성해야 하며, 구성 오류, 데이터 손상, 계정 침해, 사업자 공통 장애와 지역 단위 장애까지 해결하지는 않는다. 사업자의 연속성 역량은 계약·SLA(Service Level Agreement)·공개 보증 보고서로 확인하되, 계약상 복구 약정과 실제 기술적 복구 능력은 구분한다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 고객은 일반적으로 업무별 복구 목표(RTO·RPO), 데이터 백업·복구 정책과 시험, 사업자 장애 시 대체 경로를 정한다. 데이터와 신원(Identity) 관리 책임은 서비스 유형과 관계없이 고객에게 남고, 그 밖의 책임 범위는 IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)와 서비스마다 다르다. 가용 영역·다중 지역 배포·백업은 사업자가 기능을 제공해도 고객이 요구에 맞게 선택·구성해야 하며, 구성 오류, 데이터 손상, 계정 침해, 사업자 공통 장애와 지역 단위 장애까지 해결하지는 않는다. 사업자의 연속성 역량은 계약·SLA(Service Level Agreement)·공개 보증 보고서(Assurance Report)로 확인하되, 계약상 복구 약정과 실제 기술적 복구 능력은 구분한다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 망 장애·재난 시 통신 서비스의 지속, 코어 NF(Network Function)의 지역 이중화, 운영관리망과 공급자 지원 체계의 연속성 → [5G Security](../../5g-security/README.md) |
-| AI | 외부 모델 서비스 의존과 대체 경로, 모델·학습 데이터·설정의 복구, 오염된 모델을 되돌리는 절차 → [AI Security](../../ai-security/README.md) |
+| AI | 외부 모델 서비스 의존과 대체 경로, 모델·학습 데이터(Training Data)·설정의 복구, 오염된 모델을 되돌리는 절차 → [AI Security](../../ai-security/README.md) |
 | Web·개발 | 배포 파이프라인과 코드 저장소의 복구, 외부 API 의존의 장애 대비 → [Secure Development](../secure-development/README.md) |

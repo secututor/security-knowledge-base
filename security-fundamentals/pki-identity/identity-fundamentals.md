@@ -14,7 +14,7 @@
 | Identity (신원) | 이 주체는 누구인가 | 사용자 `alice`, 서비스 `payment-api`, 단말 가입자 |
 | Authentication (인증) | 그 주장이 사실임을 어떻게 확인하는가 | 비밀번호, OTP(One-Time Password), Passkey, 클라이언트 인증서 |
 | Authorization (인가) | 확인된 주체가 무엇을 할 수 있는가 | "주문 조회는 가능, 환불은 불가" |
-| Accounting / Audit (기록) | 누가 언제 무엇을 했는가 | 접근 로그, 감사 기록 |
+| Accounting / Audit (기록) | 누가 언제 무엇을 했는가 | 접근 로그, 감사 기록(Audit Log) |
 
 네 단어의 앞 글자를 따 AAA(Authentication, Authorization, Accounting)라고 부르기도 한다.
 **인증은 인가가 아니다.** 로그인에 성공했다는 사실은 "누구인지 확인됐다"는 뜻일 뿐, "무엇이든 해도 된다"는 뜻이 아니다.
@@ -151,7 +151,7 @@ stateDiagram-v2
 | 5G | 가입자 영구 식별자 SUPI와 은닉 식별자 SUCI(Subscription Concealed Identifier), 가입자 인증(5G-AKA(Authentication and Key Agreement)), NF(Network Function)는 인증서와 mTLS로 서로 인증 → [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md), [5G-AKA Attack Surface](../../5g-security/security-risks/02-auth-nas/02-01-5G-AKA_Attack_Surface.md) |
 | Cloud | 사용자 계정과 역할(Role), 워크로드에 부여되는 클라우드 신원, 키 정책 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | Web | 로그인 세션, 소셜 로그인(OIDC), Passkey |
-| AI | AI 에이전트가 사용자 대신 API를 호출할 때의 권한 위임, 에이전트용 서비스 계정 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
+| AI | AI 에이전트가 사용자 대신 API를 호출할 때의 권한 위임, 에이전트용 서비스 계정(Service Account) → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
 > 해설: 5G 가입자 인증은 웹 로그인과 구조가 다르다. USIM과 홈 네트워크가 미리 공유한 장기 키로 서로를 인증하고, 그 결과로 통신 보호 키까지 만든다.
 > "식별자는 비밀이 아니다"라는 원칙의 예외처럼 보이는 SUPI 은닉도, 인증이 아니라 **추적 방지(프라이버시)** 를 위한 것이다.
@@ -167,7 +167,7 @@ stateDiagram-v2
 | 복구 절차가 로그인보다 약함 | SMS·이메일 재설정으로 계정 탈취 | 복구에도 강한 인증, 이상 징후 알림 |
 | 공용·공유 계정 | 행위자 추적 불가, 퇴사자도 계속 사용 | 개인별 계정, 관리자 접근은 개별 승인 |
 | 퇴사·이동 시 권한 미회수 | 주인 없는 계정·권한 누적 | 수명주기 자동화, 정기 권한 검토 |
-| 워크로드 비밀을 코드에 하드코딩 | 저장소 유출 시 서비스 권한 탈취 | 짧은 수명 자격 증명, 비밀 관리 서비스 → [Key Management](../cryptography/key-management.md) |
+| 워크로드 비밀을 코드에 하드코딩 | 저장소 유출 시 서비스 권한 탈취 | 짧은 수명 자격 증명, 비밀 관리(Secrets Management) 서비스 → [Key Management](../cryptography/key-management.md) |
 
 점검 시 확인할 것: 식별자 설계(고유·불변 여부), 인증 요소 조합, 복구 절차의 강도, 인증과 인가의 분리, IdP 신뢰 범위, 계정 수명주기(입사·이동·퇴사) 처리, 공유 계정 유무, 워크로드 신원과 비밀 관리.
 

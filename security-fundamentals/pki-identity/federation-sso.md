@@ -12,7 +12,7 @@ SSO(Single Sign-On)는 **한 번 로그인하면 여러 서비스를 다시 로�
 | IdP | 사용자를 인증하고 인증 결과를 발급하는 쪽 |
 | SP / RP | 인증 결과를 받아 사용자를 들여보내는 서비스. SAML(Security Assertion Markup Language)에서는 SP, OIDC(OpenID Connect)에서는 RP라고 부른다 |
 | Assertion | IdP가 발급하는 서명된 인증 결과. SAML의 Assertion, OIDC의 ID Token이 여기에 해당한다 |
-| 연합 (Federation) | IdP와 SP가 서로의 식별자·키·주소를 교환해 맺은 신뢰 관계 |
+| 연합 (Federation) | IdP와 SP가 서로의 식별자·키·주소를 교환해 맺은 신뢰 관계(Trust Relationship) |
 
 연합 인증은 [Identity Fundamentals](identity-fundamentals.md)에서 본 세 기능(신원 증명·인증·연합) 중 **연합**에 해당한다. 서비스가 직접 인증하지 않고 IdP의 결과를 믿는 구조이므로, **IdP의 서명 키와 SP의 검증 로직이 전체 보안을 좌우한다.**
 
@@ -167,11 +167,11 @@ SSO 환경에는 세션이 여러 겹 있다.
 |------|------|------|
 | 서명 없는 Assertion·Response 수용, 서명 검증 생략 | 누구나 임의 사용자로 로그인 | 서명 필수, 메타데이터의 IdP 인증서로만 검증 |
 | XML 서명 래핑(XSW(XML Signature Wrapping)): 서명된 요소와 실제로 읽는 요소가 다름 | 서명은 통과하고 위조된 사용자 정보가 사용됨 | 검증한 노드와 사용하는 노드의 동일성 보장, 서명 참조가 처리할 Assertion ID를 가리키는지 확인, 중복 ID 거부, 구조·Namespace 검증, 검증된 라이브러리 |
-| `NameID`에 XML 주석을 끼워 넣는 공격 (`user@victim.com<!---->.attacker.com`) | 서명 검증(정규화)과 값 추출이 주석을 다르게 처리해 다른 사용자로 인식 | 서명 검증과 값 추출에 같은 해석 방식 적용, 전체 문자열 엄격 비교, 패치된 라이브러리 (사례는 아래 5.3) |
+| `NameID`에 XML 주석을 끼워 넣는 공격 (`user@victim.example<!---->.attacker.example`) | 서명 검증(정규화)과 값 추출이 주석을 다르게 처리해 다른 사용자로 인식 | 서명 검증과 값 추출에 같은 해석 방식 적용, 전체 문자열 엄격 비교, 패치된 라이브러리 (사례는 아래 5.3) |
 | XML 외부 엔티티 처리 허용 | XXE(XML External Entity)로 서버 파일 읽기·SSRF(Server-Side Request Forgery)·외부 유출, 엔티티 확장으로 DoS(Denial of Service) | DTD(Document Type Definition)·외부 엔티티 비활성화, 외부 DTD·스키마 로딩 제한, 엔티티 확장 제한. **서명 검증이 XXE를 막아 주지 않는다** |
 | `Destination`·`Audience`·`Recipient`·`InResponseTo`·유효기간 미검증 | 다른 SP용 Assertion 재사용, 재전송 | 조건 전부 검증, 사용한 Assertion ID를 제시 기한까지 저장해 재사용 차단 |
 | IdP 시작 흐름 무조건 허용 | 로그인 CSRF, 가로챈 Response 재전송 | SP 시작 우선, 짧은 유효기간과 재전송 방지 |
-| `RelayState`를 검증 없이 리다이렉트 | 열린 리다이렉터로 피싱 | 허용 목록 내부 주소로만 이동 |
+| `RelayState`를 검증 없이 리다이렉트 | 열린 리다이렉터로 피싱 | 허용 목록(Allowlist) 내부 주소로만 이동 |
 | 이메일 속성으로 기존 계정 자동 연결 | 다른 IdP·조작된 속성으로 계정 탈취(Account Takeover) | Entity ID + 영구 식별자로 연결, IdP별 허용 도메인 제한 |
 | IdP 서명 키·연합 신뢰 설정 보호 미흡 | **Golden SAML**: 서명 키를 훔치거나 연합 신뢰에 공격자 인증서를 추가해, 임의 사용자·권한의 Assertion을 직접 만들어 모든 SP에 접속 (MFA도 우회) | 서명 키를 HSM(Hardware Security Module)에 보관, IdP 서버 관리자 권한 최소화, 연합 신뢰 설정 변경 감시, 서명 인증서 교체·폐기 절차, IdP 발급 기록과 SP 로그인 대조, 비정상 MFA Claim 탐지 |
 | 메타데이터를 검증 없이 원격에서 자동 갱신 | 위조 메타데이터로 공격자 인증서 신뢰 | 서명된 메타데이터, 신뢰 경로 고정, 변경 알림 |

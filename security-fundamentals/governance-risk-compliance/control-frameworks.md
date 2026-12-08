@@ -10,7 +10,7 @@
 | 질문 | 프레임워크가 주는 것 |
 |------|---------------------|
 | 무엇을 빠뜨렸는가? | 검증된 통제 목록과 분류 |
-| 어디까지 하면 되는가? | 기준선, 구현 단계, 성숙도 |
+| 어디까지 하면 되는가? | 기준선(Baseline), 구현 단계, 성숙도 |
 | 남에게 어떻게 설명하는가? | 감사인·고객·규제기관과 같은 용어 |
 | 여러 요구를 어떻게 한 번에 맞추는가? | 프레임워크 간 매핑 |
 
@@ -153,7 +153,7 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 | 영역 | 프레임워크 적용 |
 |------|----------------|
 | Web·개발 | 개발 보안 통제(Security Control)를 *ISO/IEC 27002*·*NIST SP 800-53*의 개발 관련 통제와 매핑, 검증 요구사항은 ASVS → [Security Requirements](../secure-development/security-requirements.md) |
-| Cloud | 공동 책임 모델로 통제를 사업자·고객에 나누고, 사업자의 인증·보증 보고서로 물려받는 통제를 확인 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)로 통제를 사업자·고객에 나누고, 사업자의 인증·보증 보고서(Assurance Report)로 물려받는 통제를 확인 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자 보안 통제와 장비 보안 보증(GSMA NESAS(Network Equipment Security Assurance Scheme)와 그 제품 평가에 쓰는 3GPP SCAS(Security Assurance Specification))를 함께 운영 → [5G Security](../../5g-security/README.md) |
 | AI | AI 위험 관리 프레임워크와 기존 통제 체계 통합 → [AI Security](../../ai-security/README.md) |
 
@@ -182,8 +182,8 @@ CIS Controls는 **가장 널리 발생하는 공격에 효과가 큰 조치를 �
 |------|------|
 | Access Control | 계정·권한·접근 집행 |
 | Awareness and Training | 인식 교육·직무 교육 |
-| Audit and Accountability | 감사 기록과 책임 추적 |
-| Assessment, Authorization, and Monitoring | 통제 평가, 운영 승인, 지속적 모니터링 |
+| Audit and Accountability | 감사 기록(Audit Log)과 책임 추적 |
+| Assessment, Authorization, and Monitoring | 통제 평가, 운영 승인, 지속적 모니터링(Continuous Monitoring) |
 | Configuration Management | 기준 구성, 변경 통제 |
 | Contingency Planning | 비상 계획, 백업, 복구 |
 | Identification and Authentication | 식별·인증 |

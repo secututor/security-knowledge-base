@@ -21,7 +21,7 @@
 |----|------|----|:---:|
 | 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 안전한 기본값(Fail-safe Defaults), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | 01, 02 |
 | 패턴 (Patterns) | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | 03, 04, 06, 07 |
-| 통제 (Controls) | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽(Firewall), 정책 엔진, 암호화, 로그 | 각 하위 영역 |
+| 통제 (Controls) | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽(Firewall), 정책 엔진(Policy Engine), 암호화, 로그 | 각 하위 영역 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -155,7 +155,7 @@ flowchart LR
 - **위협 식별과 위험 평가(Risk Assessment)** → [Threat Modeling](../threat-modeling/README.md)
 - **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md)
 - **탐지·로깅·사고 대응(Incident Response) 체계** → [Security Operations](../security-operations/README.md)
-- **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정), [Cloud IAM](../../cloud-security/iam/README.md)
+- **클라우드 네트워크·IAM 세부 설정** → [Cloud Network Security](../../cloud-security/network-security/README.md), [Cloud IAM](../../cloud-security/iam/README.md)
 - **5G SBA·RAN 보안 상세** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결
@@ -166,5 +166,5 @@ flowchart LR
 | Access Control | PEP·PDP(Policy Decision Point) 배치, 자원마다 판단하는 Zero Trust 접근 → [Access Control in Practice](../access-control/access-control-in-practice.md) |
 | Threat Modeling | 신뢰 경계를 설계 입력으로, 위협별 통제를 여러 겹으로 배치 → [Threat Modeling Fundamentals](../threat-modeling/threat-modeling-fundamentals.md), [Risk Treatment](../threat-modeling/risk-treatment.md) |
 | 5G | NF(Network Function) 간 상호 인증과 토큰 인가, 사업자 간 경계, 슬라이스 격리 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| Cloud | 계정·구독 단위 경계, 관리 평면 보호, 공동 책임 모델 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 계정·구독 단위 경계, 관리 평면(Management Plane) 보호, 공동 책임 모델(Shared Responsibility Model) → [Cloud Security](../../cloud-security/README.md) |
 | AI | 모델·도구·검색 문서를 신뢰 경계로 나누는 에이전트 아키텍처, 도구 실행 지점마다 PEP → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |

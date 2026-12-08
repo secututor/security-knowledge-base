@@ -60,7 +60,7 @@ flowchart LR
 | 원칙 | 내용 |
 |------|------|
 | 서버에서 검증 | 클라이언트 측 검증은 사용 편의 기능이다. 공격자는 클라이언트를 거치지 않고 요청을 보낼 수 있다 |
-| 허용 목록 우선 | "허용할 것"을 정의한다(형식, 길이, 범위, 문자 집합, 열거값). 금지 목록은 우회 표현을 다 막기 어렵다 |
+| 허용 목록(Allowlist) 우선 | "허용할 것"을 정의한다(형식, 길이, 범위, 문자 집합, 열거값). 금지 목록은 우회 표현을 다 막기 어렵다 |
 | 형식과 의미 모두 | 형식 검증(날짜 형식, 숫자)과 의미 검증(시작일이 종료일보다 앞인가, 이 사용자가 고를 수 있는 값인가)을 함께 한다 |
 | 정규화 후 검증 | 실제 처리에 쓰일 표현으로 디코딩·정규화한 뒤 검증하고, 검증 후 같은 입력을 다시 디코딩하지 않는다. 다시 디코딩하면 검증이 무력화된다 |
 | 구조화된 입력은 파서로 | JSON(JavaScript Object Notation)·XML(Extensible Markup Language)은 검증된 파서와 스키마로 검증한다. XML 파서는 별도의 보안 설정이 필요하다. 가능하면 DTD(Document Type Definition)를 끄고, 필요하면 외부 엔티티와 외부 DTD 로딩을 막는다(XXE(XML External Entity) 방어) |
@@ -113,7 +113,7 @@ flowchart LR
 | 원칙 | 내용 |
 |------|------|
 | 하드코딩 금지 | 비밀번호·API 키·개인키를 소스 코드, 설정 파일, 컨테이너 이미지에 넣지 않는다 |
-| 비밀 관리 도구 사용 | 실행 시점에 비밀 관리 서비스에서 읽어 온다. 가능하면 장기 키 대신 단기 자격 증명(Credential)과 워크로드 신원을 쓴다 → [Workload Identity](../pki-identity/workload-identity.md) |
+| 비밀 관리(Secrets Management) 도구 사용 | 실행 시점에 비밀 관리 서비스에서 읽어 온다. 가능하면 장기 키 대신 단기 자격 증명(Credential)과 워크로드 신원을 쓴다 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 커밋 전 검사 | 커밋 전·PR(Pull Request) 단계에서 비밀 정보 검사 도구를 돌린다 |
 | 유출되면 폐기 | 저장소에 올라간 비밀은 이력에서 지워도 이미 복제되었을 수 있다. 즉시 폐기·재발급한다 |
 | 환경 변수의 한계 | 환경 변수는 소스 코드 하드코딩 문제를 줄이지만 안전한 비밀 저장소를 대체하지 않는다. 다른 프로세스가 읽거나 자식 프로세스로 전달될 수 있고, 로그·시스템 덤프에 남을 수 있다. 전용 비밀 관리 도구를 우선 쓰고, 불가피하면 접근 권한과 노출 범위를 최소화한다. 컨테이너 이미지 빌드 설정에 넣은 값은 하드코딩과 같다 |
@@ -170,7 +170,7 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 | Web·API | 준비된 질의, 자동 이스케이프 템플릿, 객체 단위 인가, 오류 응답 통일 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 클라우드 SDK(Software Development Kit)에 장기 키 하드코딩 금지, 메타데이터 주소로의 SSRF 차단, 함수 실행 역할의 최소 권한 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 프로토콜 메시지를 파싱하는 장비·NF(Network Function) 소프트웨어의 경계 검사와 Fuzzing, 메모리 안전 → [5G Security](../../5g-security/README.md) |
-| AI | 모델 출력을 신뢰할 수 없는 입력으로 취급(질의·명령·HTML로 그대로 쓰지 않음), 도구 호출 인자 검증 → [AI Security](../../ai-security/README.md) |
+| AI | 모델 출력을 신뢰할 수 없는 입력으로 취급(질의·명령·HTML로 그대로 쓰지 않음), 도구 호출(Tool Calling) 인자 검증 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -210,7 +210,7 @@ CWE는 소프트웨어·하드웨어 결함 유형의 공통 목록이다. CVE(C
 
 - MITRE의 근본 원인 매핑 지침은 결함을 정확히 설명하는 범위에서 Base·Variant 수준을 우선 쓰도록 권고한다. 구체성을 높이려고 맞지 않는 하위 항목을 억지로 고르지 않는다. 원인 유형이 정확해야 재발 방지 대책을 세울 수 있다.
 - CWE Top 25는 공개된 CVE 기록의 근본 원인 CWE 매핑을 분석해, 각 CWE의 발생 빈도와 해당 취약점의 평균 심각도(CVSS(Common Vulnerability Scoring System))를 결합해 순위를 매긴다. 매핑을 검토·보정하는 과정도 포함한다. 순위는 해마다 바뀌므로 특정 판의 순위를 고정값처럼 인용하지 않는다.
-- CVE 기록에 근본 원인 CWE를 정확히 적는 것은 [Secure by Design 3.4 제조사 책임과 투명성](../security-architecture/secure-by-design.md#34-제조사-책임과-투명성)의 투명성 요구와 연결된다.
+- CVE 기록에 근본 원인 CWE를 정확히 적는 것은 [Secure by Design 3.4 제조사 책임과 투명성](../security-architecture/secure-by-design.md#34-제조사-책임과-투명성)의 투명성(Transparency) 요구와 연결된다.
 
 ### 5.2 코딩 기준과 CWE 대응
 

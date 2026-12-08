@@ -33,9 +33,9 @@
 | 입력 | 내용 | 평가에 주는 영향 |
 |------|------|----------------|
 | 공동 책임 | 통제마다 고객·사업자·공동 중 누가 실행하는지 | 위험마다 통제할 수 있는 주체가 다르고, 고객이 줄일 수 없는 위험이 생김 → [Shared Responsibility Model](../fundamentals/shared-responsibility-model.md) |
-| 사업자 보증 자료 | 인증·보증 보고서의 범위·기간·예외·고객 측 통제 | 사업자 계층 통제의 근거. 범위 밖이면 근거가 없음 → [Cloud Assurance & Certifications](../posture-compliance/cloud-assurance-certifications.md) |
+| 사업자 보증 자료 | 인증·보증 보고서(Assurance Report)의 범위·기간·예외·고객 측 통제 | 사업자 계층 통제의 근거. 범위 밖이면 근거가 없음 → [Cloud Assurance & Certifications](../posture-compliance/cloud-assurance-certifications.md) |
 | 가시성 한계 | 고객이 볼 수 없는 사업자 내부 운영, 사업자가 정의한 기록의 범위 | 가능성 추정의 불확실성이 커짐 |
-| 클라우드 위협 | 설정 오류, 자격 증명(Credential) 탈취, 관리 평면 악용, 메타데이터 서비스 악용, 테넌트 경계 공격, 공급망(Supply Chain) 경로 | 식별할 위험의 목록 → [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md) |
+| 클라우드 위협 | 설정 오류, 자격 증명(Credential) 탈취, 관리 평면(Management Plane) 악용, 메타데이터 서비스(Metadata Service) 악용, 테넌트 경계 공격, 공급망(Supply Chain) 경로 | 식별할 위험의 목록 → [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md) |
 | 변화 속도 | 자원·설정·사업자 기능이 자주 바뀜 | 평가 결과의 유효 기간이 짧아 재평가 계기가 필요 |
 | 집중 의존 | 여러 업무가 한 사업자·지역·서비스에 몰림 | 한 사건의 영향이 여러 업무로 퍼짐 → [Business Impact Analysis 3.6 외부 의존성과 집중 위험](../../security-fundamentals/business-continuity/business-impact-analysis.md#36-외부-의존성과-집중-위험) |
 | 계약과 법 | 계약 조건, 데이터 위치, 적용 법 | 처리 선택(전가·계약)의 가능 범위와 법적 영향 → [Cloud Legal & Privacy](../posture-compliance/cloud-legal-privacy.md) |
@@ -80,7 +80,7 @@ flowchart TB
 | 책임 분담 기록 | 아무도 맡지 않은 통제(책임 공백), 고객이 해야 하지만 하지 않는 통제 → [Shared Responsibility Model 3.5 책임 공백이 생기는 지점](../fundamentals/shared-responsibility-model.md#35-책임-공백이-생기는-지점) |
 | 클라우드 위협 목록 | 설정 오류 악용, 자격 증명 탈취, 권한 상승(Privilege Escalation), 메타데이터 서비스 악용, 테넌트 경계 공격, 공급망 경로 |
 | 위협 모델 | 시스템 구조에서 도출한 위협과 공격 경로 → [Threat Modeling in Practice](../../security-fundamentals/threat-modeling/threat-modeling-in-practice.md) |
-| 설정 점검·취약점 평가 결과 | 현재 드러난 설정 위반과 취약점 → [CSPM & Continuous Compliance](../posture-compliance/cspm-continuous-compliance.md) |
+| 설정 점검·취약점 평가(Vulnerability Assessment) 결과 | 현재 드러난 설정 위반과 취약점 → [CSPM & Continuous Compliance](../posture-compliance/cspm-continuous-compliance.md) |
 | 사업자 보증 자료 | 보고서 예외, 범위 밖 서비스·지역, 제외된 하위 서비스 조직, 고객 측 보완 통제 |
 | 계약 검토 | 보장되지 않는 요구(통지·감사·데이터 반환), 책임 한도 → [Cloud Contracts & Vendor Management](../posture-compliance/cloud-contracts-vendor-management.md) |
 | 업무 영향 분석 | 사업자·지역·서비스 장애 시 업무 중단, 집중 의존 |
@@ -96,7 +96,7 @@ flowchart TB
 |------|-------------------|
 | 가능성을 높이는 조건 | 장기 키, 인터넷에 공개된 자원, 넓은 권한, 서드파티 연동, 점검 부재 → [Cloud Threats & Risks 6.2 위험 평가의 입력으로 쓰기](../fundamentals/cloud-threats-risks.md#62-위험-평가의-입력으로-쓰기) |
 | 영향을 키우는 조건 | 한 계정에 모인 환경, 같은 계정의 백업, 기록을 끌 수 있는 권한, 민감 데이터의 양, 여러 관할의 데이터 |
-| 영향 범위 | 한 신원·계정·지역이 침해될 때 닿을 수 있는 자원의 범위(권한과 신뢰 관계로 판단) |
+| 영향 범위 | 한 신원·계정·지역이 침해될 때 닿을 수 있는 자원의 범위(권한과 신뢰 관계(Trust Relationship)로 판단) |
 | 사업자 계층 위험 | 고객이 직접 관찰하거나 가능성을 정밀하게 추정하기 어려울 수 있다. 보증 자료의 범위·예외, 공개 사고·장애 이력, 사업자 위험 관리 프로그램 평가 결과로 가능성을 정성적으로 추정하고, 불확실성이 크면 고객 업무 영향과 복구 가능성을 중심으로 대비 |
 | 불확실성 | 근거의 출처와 검증 수준(예: 고객 직접 확인, 독립 제3자 확인, 사업자 자체 설명)과 정보의 범위·시점·완전성을 고려해 판단의 확신 정도를 함께 기록 |
 
@@ -110,7 +110,7 @@ flowchart TB
 | 선택 | 뜻 | 클라우드 예 |
 |------|----|-----------|
 | 회피 (Avoid) | 위험을 만드는 활동을 하지 않거나 바꿈 | 특정 등급의 데이터를 해당 서비스에 두지 않음, 보증 범위 밖 서비스·지역을 쓰지 않음 |
-| 감소 (Mitigate) | 통제를 더해 가능성이나 영향을 줄임(*NIST SP 800-39*의 유형명은 완화(Mitigating)) | 권한 축소, 장기 키 제거, 고객 관리 키 암호화, 설정 점검, 다중 지역 배치, 백업 분리 |
+| 감소 (Mitigate) | 통제를 더해 가능성이나 영향을 줄임(*NIST SP 800-39*의 유형명은 완화(Mitigating)) | 권한 축소, 장기 키 제거, 고객 관리 키(Customer-Managed Key) 암호화, 설정 점검, 다중 지역 배치, 백업 분리 |
 | 공유 (Share) | 위험의 일부를 다른 주체와 나눠 맡음 | 관리형 서비스를 써서 운영 책임 일부를 사업자와 나눔(고객의 통제 영역은 남음) |
 | 전가 (Transfer) | 위험의 금전적 결과 일부를 다른 주체와 분담하거나 넘김 | 사이버 보험, 계약상 배상 조항. 법률상 의무·책임, 평판 피해, 계약·보험의 보상 범위 밖 손실은 자동으로 넘어가지 않음 |
 | 수용 (Accept) | 위험을 알고 추가 처리 없이 받아들이기로 결정 | 사업자 계층의 잔여 위험(Residual Risk)을 승인권자가 수용하고 재검토 조건을 기록 |
@@ -147,8 +147,8 @@ flowchart TB
 
 | 요소 | 확인할 것 | 자료 (예) |
 |------|----------|----------|
-| 통제 (Controls) | 사업자 통제의 범위와 운영 효과, 고객 측 보완 통제 | 보증 보고서, 인증서와 적용성 보고서, CSA CCM 기반 자가 평가 |
-| 방법론 (Methodologies) | 위험 평가 방법과 주기, 보증 보고서 범위에 위험 식별·분석·변화 평가 관련 통제가 들어 있는지와 그 시험 결과, 공급망 위험 관리. 관련 통제가 있어도 사업자 전체의 위험 성향(Risk Appetite)·위험 등록부(Risk Register)가 검증된 것은 아님 | 보증 보고서의 위험 평가 관련 기준·통제, 관리체계 인증의 범위와 적용성 보고서, 공개 보안 문서, 질의 답변 |
+| 통제 (Controls) | 사업자 통제의 범위와 운영 효과, 고객 측 보완 통제 | 보증 보고서, 인증서와 적용성 보고서(SoA(Statement of Applicability)), CSA CCM 기반 자가 평가 |
+| 방법론 (Methodologies) | 위험 평가 방법과 주기, 보증 보고서 범위에 위험 식별·분석·변화 평가 관련 통제가 들어 있는지와 그 시험 결과, 공급망 위험 관리(SCRM(Supply Chain Risk Management)). 관련 통제가 있어도 사업자 전체의 위험 성향(Risk Appetite)·위험 등록부(Risk Register)가 검증된 것은 아님 | 보증 보고서의 위험 평가 관련 기준·통제, 관리체계 인증의 범위와 적용성 보고서, 공개 보안 문서, 질의 답변 |
 | 정책 (Policies) | 보안·개인정보·사고 대응(Incident Response)·변경 관리(Change Management)·공급자 관리·서비스 종료 정책 | 공개 정책 문서, 데이터 처리 조건 |
 | 위험 프로파일 (Risk Profile) | 사업자가 노출된 위험: 공개 사고 이력, 서비스 구조의 집중도, 지역·관할, 재무·사업 안정성 | 공개 사고 보고, 사후 분석 보고서, 공개 재무 자료 |
 | 위험 성향 (Risk Appetite) | 사업자가 받아들이는 위험 수준. 일반 고객에게 공개되지 않을 수 있어 간접 근거로 판단한다. 서비스 변경·종료 정책은 전환 위험, 사고 통지·대응 절차는 대응 역량, 보안 기본값은 기술 통제 수준의 입력이며, 어느 것도 내부 위험 평가 결과 자체는 아님 | 서비스 정책, 기본 설정 문서, 사고 공개 이력 |
@@ -166,7 +166,7 @@ flowchart TB
 | 고객 쪽 변화 | 새 서비스 도입, 데이터 등급 변화, 새 지역·계정, 구조 변경 |
 | 사업자 쪽 변화 | 중대한 사고, 보증 자료의 범위·의견 변화, 서비스 종료·변경, 하위 처리자 변경, 약관 변경 |
 | 위협 변화 | 새 공격 기법, 사용하는 서비스에 대한 공개 취약점 |
-| 점검 결과 | 반복되는 설정 위반, 침투 시험 발견사항 |
+| 점검 결과 | 반복되는 설정 위반, 침투 시험(Penetration Testing) 발견사항 |
 | 법·규제 변화 | 데이터 위치·통지·보존 요구의 변경 |
 
 - 정기 재평가 주기는 조직이 정하고, 계기가 생기면 주기와 무관하게 다시 본다.

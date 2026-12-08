@@ -44,7 +44,7 @@ flowchart LR
 |-----------|-----------------|
 | 취약한 구성요소 | Apache Log4j2의 JNDI(Java Naming and Directory Interface) 처리 취약점으로 원격 코드 실행이 가능했던 Log4Shell처럼, 한 구성요소의 결함이 수많은 제품에 동시에 영향 |
 | 악성 패키지 | 이름을 비슷하게 만든 패키지, 탈취된 관리자 계정으로 올린 악성 버전, 관리 권한을 넘겨받은 사람이 넣은 악성 코드 |
-| 장기간의 신뢰 구축 후 백도어 | 오픈소스 압축 도구 xz Utils에서, 오랜 기여 활동으로 프로젝트 안의 신뢰를 얻은 공격자가 배포 파일에 백도어를 넣은 사례. 유지보수자 신뢰와 릴리스 무결성(Integrity)의 중요성을 보여 준다 |
+| 장기간의 신뢰 구축 후 백도어(Backdoor) | 오픈소스 압축 도구 xz Utils에서, 오랜 기여 활동으로 프로젝트 안의 신뢰를 얻은 공격자가 배포 파일에 백도어를 넣은 사례. 유지보수자 신뢰와 릴리스 무결성(Integrity)의 중요성을 보여 준다 |
 | 빌드 환경 침해 | SolarWinds Orion의 빌드 환경에 침입해 빌드 과정에 악성 코드를 넣고, 정상 코드 서명 인증서로 서명된 업데이트가 고객에게 배포된 사례 |
 | 배포·도구 변조 | 개발자가 내려받아 쓰는 스크립트·도구가 변조되어 비밀 정보가 유출된 사례 |
 
@@ -62,7 +62,7 @@ flowchart LR
 | 위험 | 내용 | 대응 |
 |------|------|------|
 | 알려진 취약점 | 공개된 취약점이 있는 버전 사용 | SCA로 지속 확인, 업데이트 정책 |
-| Typosquatting | 인기 패키지와 철자가 비슷한 이름의 악성 패키지 | 이름 확인, 허용 목록, 사내 프록시 저장소 |
+| Typosquatting | 인기 패키지와 철자가 비슷한 이름의 악성 패키지 | 이름 확인, 허용 목록(Allowlist), 사내 프록시 저장소 |
 | Dependency Confusion | 사내 전용 패키지와 같은 이름의 패키지를 공개 저장소에 더 높은 버전으로 올려, 패키지 관리자가 공개 쪽을 고르게 함 | 사내 패키지에 네임스페이스·범위(Scope) 사용, 사내 패키지는 사내 저장소에서만 받도록 출처 강제(외부 조회 차단), 공개 저장소에 이름 선점. 패키지 관리자에 따라 여러 저장소를 함께 조회하므로 우선순위 설정만으로는 부족할 수 있다 |
 | 계정 탈취·악성 관리자 | 정상 패키지의 새 버전에 악성 코드 | 버전 고정, 새 버전 즉시 도입 자제, 변경 내용 확인 |
 | 설치 스크립트 | 설치 과정에서 임의 코드 실행 | 가능한 곳에서 설치 스크립트 비활성화, 격리된 빌드 환경 |
@@ -110,7 +110,7 @@ NTIA가 정리한 SBOM 최소 요소는 세 묶음이다.
 | 형식 | 성격 |
 |------|------|
 | SPDX | Linux Foundation 프로젝트에서 시작한 형식. SPDX 2.x 계열의 한 판이 *ISO/IEC 5962*로 국제 표준화되었다(그 뒤의 SPDX 3.0이 별도 ISO 표준이 된 것은 아니다) |
-| CycloneDX | OWASP 프로젝트에서 시작한 형식. *ECMA-424*로 표준화되었다. 소프트웨어 외에 서비스·하드웨어·머신러닝 모델·암호 구성요소와 취약점 정보(VEX(Vulnerability Exploitability eXchange))도 표현할 수 있다 |
+| CycloneDX | OWASP 프로젝트에서 시작한 형식. *ECMA-424*로 표준화되었다. 소프트웨어 외에 서비스·하드웨어·머신러닝(ML(Machine Learning)) 모델·암호 구성요소와 취약점 정보(VEX(Vulnerability Exploitability eXchange))도 표현할 수 있다 |
 
 - 구성요소 식별에는 패키지 식별자(PURL(Package URL), *ECMA-427*로도 표준화)나 CPE(Common Platform Enumeration)를 쓴다. 식별자가 정확해야 취약점 정보와 자동으로 대조된다.
 
@@ -153,7 +153,7 @@ sequenceDiagram
 
 - **서명만으로는 부족하다.** 빌드 환경이 침해되면 악성 산출물도 정상 서명된다. 출처 증명은 "어디서 어떻게 만들었나"를 함께 확인하게 해, 승인되지 않은 빌드 환경이나 예상 밖의 소스에서 나온 산출물을 거를 수 있게 한다.
 - **검증하지 않는 서명은 효과가 없다.** 서명·출처 증명은 배포·실행 전에 사용 측이 확인하는 절차(정책)가 있어야 의미가 있다.
-- 서명 키 관리(Key Management) 부담을 줄이려고, 장기 서명 키 대신 단기 인증서와 공개 투명성 로그를 쓰는 방식(Keyless Signing)도 널리 쓰인다. Sigstore가 대표적이다. 서명자는 OIDC(OpenID Connect) 신원 토큰으로 Fulcio에서 단기 코드 서명 인증서를 받고(발급 기록은 인증서 투명성 로그에 남는다), Cosign 같은 도구로 서명한 뒤 서명·증명 기록을 Rekor 투명성 로그에 남긴다. Sigstore 자체의 신뢰 루트는 TUF(The Update Framework)로 배포한다 → [Workload Identity](../pki-identity/workload-identity.md), [Digital Signature](../cryptography/digital-signature.md).
+- 서명 키 관리(Key Management) 부담을 줄이려고, 장기 서명 키 대신 단기 인증서와 공개 투명성(Transparency) 로그를 쓰는 방식(Keyless Signing)도 널리 쓰인다. Sigstore가 대표적이다. 서명자는 OIDC(OpenID Connect) 신원 토큰으로 Fulcio에서 단기 코드 서명 인증서를 받고(발급 기록은 인증서 투명성 로그에 남는다), Cosign 같은 도구로 서명한 뒤 서명·증명 기록을 Rekor 투명성 로그에 남긴다. Sigstore 자체의 신뢰 루트는 TUF(The Update Framework)로 배포한다 → [Workload Identity](../pki-identity/workload-identity.md), [Digital Signature](../cryptography/digital-signature.md).
 - 같은 소스에서 누가 빌드해도 비트 단위로 같은 결과가 나오게 하는 재현 가능한 빌드(Reproducible Build)는, 독립된 빌드로 산출물을 교차 확인할 수 있게 한다.
 
 ### 3.5 SLSA

@@ -26,9 +26,9 @@
 
 | 구분 | Web·API | Cloud-native | 5G 네트워크 기능 | AI 시스템 |
 |------|---------|--------------|------------------|-----------|
-| 주요 신뢰 경계 | 사용자 요청·API(Application Programming Interface) 호출, 서비스 간 호출, 데이터베이스·외부 API 연동 | 계정·워크로드·관리 API, 클러스터 제어면 | NF(Network Function) 간 인터페이스(SBA(Service Based Architecture) 포함), 사업자 간 연결, RAN(Radio Access Network)·Core 연동, 관리·운영 인터페이스, 프로토콜 메시지 | 사용자 입력·검색 문서·모델 출력·도구 호출 |
-| 관리할 산출물 | 코드, 의존성 | 코드, IaC(Infrastructure as Code), 컨테이너 이미지, 오케스트레이션 설정 | 장비 소프트웨어·펌웨어 이미지, NF 배포 패키지, 설정, 인증서·키 | 코드, 데이터셋, 학습·평가 파이프라인, 모델 가중치·설정, 모델 저장소, 버전 관리되는 시스템 프롬프트·프롬프트 템플릿 |
-| 배포 방식 | 잦은 배포 | CI/CD(Continuous Integration/Continuous Delivery) 파이프라인을 통한 자동화·단계적 배포 | 사업자 검증 후 배포, 긴 지원 기간 | 모델 버전 교체·재학습·미세 조정, 프롬프트와 시스템 설정 변경 |
+| 주요 신뢰 경계 | 사용자 요청·API(Application Programming Interface) 호출, 서비스 간 호출, 데이터베이스·외부 API 연동 | 계정·워크로드·관리 API, 클러스터 제어면 | NF(Network Function) 간 인터페이스(SBA(Service Based Architecture) 포함), 사업자 간 연결, RAN(Radio Access Network)·Core 연동, 관리·운영 인터페이스, 프로토콜 메시지 | 사용자 입력·검색 문서·모델 출력·도구 호출(Tool Calling) |
+| 관리할 산출물 | 코드, 의존성 | 코드, IaC(Infrastructure as Code), 컨테이너 이미지, 오케스트레이션 설정 | 장비 소프트웨어·펌웨어 이미지, NF 배포 패키지, 설정, 인증서·키 | 코드, 데이터셋, 학습·평가 파이프라인, 모델 가중치(Weight)·설정, 모델 저장소(Model Registry), 버전 관리되는 시스템 프롬프트·프롬프트 템플릿 |
+| 배포 방식 | 잦은 배포 | CI/CD(Continuous Integration/Continuous Delivery) 파이프라인을 통한 자동화·단계적 배포 | 사업자 검증 후 배포, 긴 지원 기간 | 모델 버전 교체·재학습·미세 조정(Fine-tuning), 프롬프트와 시스템 설정 변경 |
 | 특히 무거운 활동 | 인가(Authorization) 테스트, 입력 처리 | 파이프라인·IaC 검사, 서명 검증 | 프로토콜 Fuzzing, 메모리 안전, 제조사 절차 보증 | 입력·출력의 신뢰 경계 설계, 데이터·모델 출처 관리, 레드팀 테스트 |
 
 - 위 표는 경향을 정리한 것이다. 실제 무게는 시스템의 위협 모델에 따라 정한다 → [Threat Modeling in Practice](../threat-modeling/threat-modeling-in-practice.md).
@@ -40,7 +40,7 @@
 
 | 단계 | 적용 |
 |------|------|
-| 요구사항 | OWASP ASVS(Application Security Verification Standard) 수준을 기준선으로, 업무 논리 위협은 오용 사례로 추가 |
+| 요구사항 | OWASP ASVS(Application Security Verification Standard) 수준을 기준선(Baseline)으로, 업무 논리 위협은 오용 사례로 추가 |
 | 구현 | 프레임워크의 자동 이스케이프·준비된 질의·공통 인증 구성요소 사용, 객체 단위 인가를 공통 계층에서 처리 |
 | 테스트 | PR(Pull Request)마다 SAST(Static Application Security Testing)·비밀 검사, 로그인 상태 DAST(Dynamic Application Security Testing), API 명세 기반 검사, 역할을 바꿔 보는 인가 테스트 |
 | 공급망 | 패키지 저장소 의존성 잠금, 사내 프록시 저장소 |
@@ -53,14 +53,14 @@
 
 | 단계 | 적용 |
 |------|------|
-| 요구사항 | 저장소 비공개·저장 시 암호화·관리 API 접근 제한을 기본 요구사항으로 |
+| 요구사항 | 저장소 비공개·저장 시 암호화(Encryption at Rest)·관리 API 접근 제한을 기본 요구사항으로 |
 | 구현 | 애플리케이션에 장기 클라우드 키를 넣지 않고 워크로드 신원(Identity) 사용, 메타데이터 주소로의 SSRF(Server-Side Request Forgery) 차단 |
 | 테스트 | IaC·컨테이너 이미지 검사를 PR 단계에, 같은 정책을 운영 설정 점검에도 사용 |
 | 공급망 | 기본 이미지의 출처·서명 확인, 이미지 SBOM(Software Bill of Materials) |
 | 파이프라인 | OIDC(OpenID Connect) 기반 단기 자격 증명(Credential), 배포 시 서명 검증 |
 
 - 클라우드에서는 코드의 결함만큼 **설정의 결함**이 문제가 된다. IaC로 설정을 코드처럼 리뷰·검사하면 개발 보안 활동을 그대로 적용할 수 있다.
-- 클라우드 설정 기준과 공동 책임 모델은 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
+- 클라우드 설정 기준과 공동 책임 모델(Shared Responsibility Model)은 [Cloud Security](../../cloud-security/README.md)에서 다룬다.
 
 ### 3.3 5G 네트워크 기능 개발
 
@@ -92,7 +92,7 @@ AI 시스템 개발은 두 층으로 나누어 보면 정리가 쉽다.
 | 공급망 | 사전 학습 모델·데이터셋의 출처 확인과 버전 고정·해시·서명 검증, 모델 가중치는 pickle 기반 직렬화 형식보다 로딩 중 임의 코드 실행을 일으키지 않는 형식(예: safetensors) 우선, AI BOM. 가중치 형식이 안전해도 설정 파일·토크나이저·사용자 정의 코드·로딩 라이브러리는 따로 검증 |
 | 출시 후 | 모델·프롬프트 변경도 릴리스로 관리, AI 관련 취약점의 접수 기준 |
 
-- 생성형 AI·기반 모델 개발에는 SSDF(Secure Software Development Framework)를 확장한 *NIST SP 800-218A*가 있다([5.1 NIST SP 800-218A](#51-nist-sp-800-218a)). 이 문서는 모델 개발 층을 직접 다루고, AI 시스템의 배포·운영은 범위 밖이다.
+- 생성형 AI(Generative AI)·기반 모델 개발에는 SSDF(Secure Software Development Framework)를 확장한 *NIST SP 800-218A*가 있다([5.1 NIST SP 800-218A](#51-nist-sp-800-218a)). 이 문서는 모델 개발 층을 직접 다루고, AI 시스템의 배포·운영은 범위 밖이다.
 - AI 코딩 도구가 만든 코드와 추천 패키지는 [Secure Coding 3.8 코드 리뷰](secure-coding.md#38-코드-리뷰)의 기준을 따른다.
 - AI 고유 위협(프롬프트 주입, 과도한 권한 등)의 상세는 [AI Security](../../ai-security/README.md)에서 다룬다.
 
@@ -126,7 +126,7 @@ flowchart LR
 | 로드맵 | 위험이 크고 개선 비용이 낮은 것부터 단계별 계획 |
 
 - **릴리스 추적이 핵심이다.** 문서와 설정은 "할 수 있다"를 보여 주고, 릴리스 기록은 "했다"를 보여 준다. 단계별로 요청할 증거는 [Secure Development Fundamentals 5.2 단계별 점검 증거](secure-development-fundamentals.md#52-단계별-점검-증거)에 있다.
-- 점검 대상 릴리스는 위험 기반으로 고른다. 인증·인가·암호·외부 입력 처리·대규모 의존성 갱신·모델이나 학습 데이터 변경처럼 보안 영향이 큰 변경이 포함된 릴리스를 우선 보면, 무거운 활동의 빈틈이 잘 드러난다.
+- 점검 대상 릴리스는 위험 기반으로 고른다. 인증·인가·암호·외부 입력 처리·대규모 의존성 갱신·모델이나 학습 데이터(Training Data) 변경처럼 보안 영향이 큰 변경이 포함된 릴리스를 우선 보면, 무거운 활동의 빈틈이 잘 드러난다.
 - 위 단계와 표본 선정은 실무 점검 관행이며, 특정 표준이 정한 의무 절차나 고정된 표본 추출 방법은 아니다. *NIST SP 800-218*도 보안 개발 활동의 증거가 되는 산출물을 남기도록 도구를 구성하라고 할 뿐, 점검 절차를 정하지는 않는다.
 
 ### 3.6 발견사항 정리 예
@@ -177,7 +177,7 @@ flowchart LR
 | PO(조직 준비) | 조직 공통 인증·인가 표준과 재사용 정책 | 조직 공통 보안 IaC 템플릿·기준 마련 | 제품 보안 요구사항 체계 | 데이터·모델 관리 정책, AI 개발 환경 보호 |
 | PS(코드·산출물 보호) | 패키지 서명·잠금 | 이미지 서명, 빌드 출처 증명 | 장비 이미지 서명·무결성 | 모델·가중치·학습 파이프라인·데이터 저장소의 접근 통제·무결성 |
 | PW(안전한 생산) | 입력 처리·인가 테스트 | IaC·이미지 검사 | 프로토콜 Fuzzing, 메모리 안전 | 학습 데이터 검증, 프롬프트 주입 시험, 출력 처리 |
-| RV(취약점 대응) | 보안 권고·CVE(Common Vulnerabilities and Exposures) 모니터링, 취약점 평가·수정 | 클라우드 공지와 고객 조치 범위 | 사업자 대상 취약점 통지, 백포트 | 모델·AI 시스템 취약점의 접수·평가·우선순위·대응 기준 |
+| RV(취약점 대응) | 보안 권고·CVE(Common Vulnerabilities and Exposures) 모니터링, 취약점 평가(Vulnerability Assessment)·수정 | 클라우드 공지와 고객 조치 범위 | 사업자 대상 취약점 통지, 백포트 | 모델·AI 시스템 취약점의 접수·평가·우선순위·대응 기준 |
 
 - 이 표는 이해를 돕는 예시다. SSDF가 영역별 적용을 이렇게 정한 것은 아니며, 칸마다 대표 활동 하나를 고른 것이다. 실제로는 한 활동이 여러 그룹에 걸친다. 예를 들어 학습 데이터의 무결성 검증은 PW, 데이터 저장소와 학습 파이프라인의 변조 방지는 PS, 발견된 문제의 수정과 원인 분석은 RV에 해당한다.
 

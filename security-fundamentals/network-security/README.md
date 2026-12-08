@@ -17,7 +17,7 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 기초 (Fundamentals) | 데이터가 어떤 계층과 경로로 흐르는가? | OSI(Open Systems Interconnection)·TCP/IP(Transmission Control Protocol/Internet Protocol) 모델, IPv4·IPv6(Internet Protocol version 4·6) 주소와 전달 방식, 데이터·제어·관리 평면, 트래픽 흐름(North-South·East-West), 성능 지표 | 01 |
+| 기초 (Fundamentals) | 데이터가 어떤 계층과 경로로 흐르는가? | OSI(Open Systems Interconnection)·TCP/IP(Transmission Control Protocol/Internet Protocol) 모델, IPv4·IPv6(Internet Protocol version 4·6) 주소와 전달 방식, 데이터·제어·관리 평면(Management Plane), 트래픽 흐름(North-South·East-West), 성능 지표 | 01 |
 | 프로토콜 (Protocols) | 각 계층에서 무엇으로 보호하는가? | IPsec(Internet Protocol Security), SSH(Secure Shell), TLS(Transport Layer Security), 이름 해석·라우팅·시간·관리 프로토콜의 보안 대안, 다층 프로토콜과 캡슐화(Encapsulation)의 영향 | 02 |
 | 구성요소 (Components) | 어떤 장비가 어디서 흐름을 통제하는가? | 라우터·스위치·방화벽(Firewall)·프록시·부하 분산기(Load Balancer), IDS(Intrusion Detection System)·IPS(Intrusion Prevention System)의 배치, 전송 매체, 장비 운영(전원 이중화·보증·지원) | 03 |
 | 네트워크 접근 통제 (Network Access Control) | 누가 어떤 기기로 네트워크에 붙는가? | 포트 기반 접근 통제, AAA(Authentication, Authorization, Accounting) 프로토콜, NAC(Network Access Control), 단말 보안 | 04 |
@@ -79,12 +79,12 @@ flowchart LR
 | 01 | [Network Security Fundamentals](network-security-fundamentals.md) | OSI·TCP/IP 모델과 계층별 보안의 의미, IPv4·IPv6와 전달 방식(Unicast·Broadcast·Multicast·Anycast), IPv6 도입 시의 보안 차이, 이름 해석·시간 같은 공통 서비스, 데이터·제어·관리 평면, 트래픽 흐름(North-South·East-West), 성능 지표(대역폭·지연·지터·처리량·신호 대 잡음비)와 보안의 관계 | 핵심 |
 | 02 | [Secure Network Protocols](secure-network-protocols.md) | 다층 프로토콜과 캡슐화의 보안 영향, IPsec(전송·터널 모드, 키 교환), SSH, TLS의 위치와 한계, DNS 보안(DNSSEC·암호화 DNS), 라우팅 보안, 시간 동기화 보안, 관리 프로토콜의 보안판, 평문 레거시 프로토콜의 대체 | 핵심 |
 | 03 | [Network Components & Devices](network-components.md) | 스위치·라우터·방화벽·프록시·부하 분산기의 역할과 배치, 방화벽 기술(패킷 필터·상태 추적·애플리케이션 프록시 등)과 여러 기능을 통합한 차세대 방화벽(NGFW(Next-Generation Firewall)) 제품 범주의 구분, IDS·IPS의 배치 방식, 스위치의 프레임 전달 방식(Cut-through·Store-and-forward 등), 전송 매체의 물리 보호와 신호 품질, 장비 운영(전원 이중화·보증·지원 계약·지원 종료), 장비 강화와 관리 평면 보호 | 핵심 |
-| 04 | [Network Access Control & Endpoint Security](network-access-control.md) | 포트 기반 접근 통제(*IEEE 802.1X*)와 EAP(Extensible Authentication Protocol), AAA 프로토콜(RADIUS(Remote Authentication Dial-In User Service)·TACACS+(Terminal Access Controller Access-Control System Plus))와 TACACS+의 TLS 보호, 링크 계층 암호화(MACsec), NAC(물리·가상, 접속 전·후 점검), 기기 상태 확인, 호스트 기반 통제(호스트 방화벽, 허용·차단 목록, 악성코드 방지) | 핵심 |
-| 05 | [Secure Communication Channels](secure-communication-channels.md) | 원격 접속(VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)·점프 서버)과 네트워크 관리 기능의 원격 접근, 음성·영상·협업 도구의 보안(신호·미디어 보호, 회의 접근 통제), 백홀·위성 같은 데이터 통신, 통신사·하드웨어 지원 업체 같은 제3자 연결의 통제 | 핵심 |
+| 04 | [Network Access Control & Endpoint Security](network-access-control.md) | 포트 기반 접근 통제(*IEEE 802.1X*)와 EAP(Extensible Authentication Protocol), AAA 프로토콜(RADIUS(Remote Authentication Dial-In User Service)·TACACS+(Terminal Access Controller Access-Control System Plus))와 TACACS+의 TLS 보호, 링크 계층 암호화(MACsec), NAC(물리·가상, 접속 전·후 점검), 기기 상태 확인, 호스트 기반 통제(호스트 방화벽, 허용·차단 목록(Denylist), 악성코드 방지) | 핵심 |
+| 05 | [Secure Communication Channels](secure-communication-channels.md) | 원격 접속(VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)·점프 서버(Jump Server))과 네트워크 관리 기능의 원격 접근, 음성·영상·협업 도구의 보안(신호·미디어 보호, 회의 접근 통제), 백홀·위성 같은 데이터 통신, 통신사·하드웨어 지원 업체 같은 제3자 연결의 통제 | 핵심 |
 | 06 | [Wireless & Mobile Network Security](wireless-security.md) | Wi-Fi 보안(WPA2·WPA3(Wi-Fi Protected Access), 개인·기업 인증), 무선 고유의 공격(불법 AP(Access Point)·Evil Twin·인증 해제), Bluetooth·Zigbee 같은 근거리 무선, 위성 통신과 Li-Fi, 셀룰러 네트워크(4G·5G)의 보안 구조 개요 | 핵심 |
 | 07 | [Network Virtualization & Edge](network-virtualization-edge.md) | 물리 분리(In-band·Out-of-band·Air-gap)와 논리 분리 기술(VLAN·VPN·VRF·가상 도메인), 오버레이·캡슐화, 분산 방화벽, SDN·SD-WAN·NFV, VPC, CDN, 엣지 네트워크(Ingress·Egress·Peering), 융합 프로토콜(iSCSI(Internet Small Computer Systems Interface)·VoIP(Voice over Internet Protocol)·InfiniBand over Ethernet·CXL(Compute Express Link)) | 핵심 |
 | 08 | [Network Attacks](network-attacks.md) | 정찰·스캐닝, 도청, 스푸핑(ARP·IP·DNS), 중간자 공격, 세션 탈취, 서비스 거부(DoS)와 분산 서비스 거부(DDoS(Distributed Denial of Service))·증폭 공격, 라우팅 공격, 2계층 공격(VLAN 호핑·MAC 플러딩), 예방·탐지·시험 | 핵심 |
-| 09 | [Network Monitoring & Operations](network-monitoring-operations.md) | 네트워크 가시성(흐름 기록·패킷·DNS 로그), IDS·IPS 운영과 조정, 허니팟·허니넷, 샌드박스 연계, 외부 보안 서비스(DDoS 방어·관리형 보안 서비스), 트래픽 제어·용량 관리·장애 탐지와 처리, 구성 관리와 변경 검증 | 핵심 |
+| 09 | [Network Monitoring & Operations](network-monitoring-operations.md) | 네트워크 가시성(흐름 기록(Flow Log)·패킷·DNS 로그), IDS·IPS 운영과 조정, 허니팟·허니넷, 샌드박스 연계, 외부 보안 서비스(DDoS 방어·관리형 보안 서비스), 트래픽 제어·용량 관리·장애 탐지와 처리, 구성 관리와 변경 검증 | 핵심 |
 | 10 | [Network Security in Practice](network-security-in-practice.md) | Web·Cloud·5G·AI의 네트워크 보안 적용, 점검 방법 | 확장 |
 
 - **핵심 과정(01~09)**: 네트워크의 구조를 이해하고, 프로토콜·장비·접속 통제·통신 경로·무선·가상 네트워크를 차례로 보호한 뒤, 공격과 운영으로 확인하는 흐름을 다룬다.
@@ -105,7 +105,7 @@ flowchart LR
 | 이중화 | [Resilience & Recovery 3.1 가용성 설계](../security-architecture/resilience-recovery.md#31-가용성-설계)는 이중화 설계 패턴, [Recovery Strategies](../business-continuity/recovery-strategies.md)는 복구 전략(Recovery Strategy)의 선택, 03은 장비·회선·전원의 이중화와 지원 계약 |
 | 물리 보호 | 03은 전송 매체와 네트워크 장비 자체의 물리 보호 요구, 배선실·서버실 같은 시설 통제는 [Physical Security](../physical-security/README.md) |
 | 셀룰러 | 06은 셀룰러 네트워크의 일반 보안 구조와 다른 무선과의 비교, 5G의 위협과 표준 보안 기능은 [5G Security](../../5g-security/README.md) |
-| 클라우드 네트워크 | 07은 VPC와 가상 네트워크의 일반 개념, 사업자별 보안 그룹·라우팅·비공개 연결의 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정) |
+| 클라우드 네트워크 | 07은 VPC와 가상 네트워크의 일반 개념, 사업자별 보안 그룹(Security Group)·라우팅·비공개 연결의 상세는 [Cloud Network Security](../../cloud-security/network-security/README.md) |
 
 ### 문서 간 의존 관계
 
@@ -180,7 +180,7 @@ flowchart LR
 - **HTTP·API 수준의 공격과 방어, WAF 규칙** → [Web & Application Security](../web-app-security/README.md)
 - **탐지 방식·규칙 작성·오탐 관리, 로그 수집 체계, 사고 대응** → [Threat Detection](../security-operations/threat-detection.md), [Security Logging](../security-operations/security-logging.md), [Incident Response](../security-operations/incident-response.md)
 - **배선실·서버실·데이터센터 같은 시설의 물리 통제** → [Physical Security](../physical-security/README.md)
-- **클라우드 사업자별 네트워크 구성(보안 그룹·라우팅·비공개 연결)** → [Cloud Network Security](../../cloud-security/network-security/README.md) (작성 예정)
+- **클라우드 사업자별 네트워크 구성(보안 그룹·라우팅·비공개 연결)** → [Cloud Network Security](../../cloud-security/network-security/README.md)
 - **5G RAN·코어·SBA의 위협과 3GPP 보안 기능** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결
@@ -189,5 +189,5 @@ flowchart LR
 |------|----------------------------|
 | Cloud | 가상 네트워크와 서브넷, 보안 그룹과 네트워크 접근 목록, 비공개 연결과 엔드포인트, 외부로 나가는 흐름(Egress) 통제, 흐름 로그. 물리 네트워크는 사업자가 운영하고, 가상 네트워크 구성은 서비스 유형에 따라 고객이 맡는 범위가 다르다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | RAN(Radio Access Network)·전송망·코어의 분리, 기지국과 코어 사이 구간의 보호, 사업자 간 연결 지점, 운영관리망 분리, 네트워크 슬라이스 → [5G Security](../../5g-security/README.md) |
-| AI | 모델 서빙 엔드포인트의 노출 범위, 학습·추론 클러스터 내부 고속 네트워크의 분리, 외부 모델 API로 나가는 흐름의 통제와 기록 → [AI Security](../../ai-security/README.md) |
+| AI | 모델 서빙 엔드포인트의 노출 범위, 학습·추론(Inference) 클러스터 내부 고속 네트워크의 분리, 외부 모델 API로 나가는 흐름의 통제와 기록 → [AI Security](../../ai-security/README.md) |
 | Web·개발 | 부하 분산기·리버스 프록시·CDN 뒤의 실제 출발지 확인, 서비스 간 통신 보호, 개발·빌드 환경의 외부 연결 통제 → [Web & Application Security](../web-app-security/README.md), [Secure Development](../secure-development/README.md) |

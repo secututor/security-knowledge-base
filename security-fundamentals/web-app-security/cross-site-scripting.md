@@ -114,7 +114,7 @@ document.getElementById("greeting").textContent = "안녕하세요 " + name;
 
 ### 3.3 서식 있는 입력 — 정제가 필요한 경우
 
-게시판 편집기처럼 굵게·링크·목록 같은 일부 HTML을 허용해야 하면, 인코딩 대신 **HTML 정제(Sanitization)** 를 쓴다. 정제기는 HTML을 파싱해 허용 목록에 있는 태그·속성만 남기고 나머지를 제거한다.
+게시판 편집기처럼 굵게·링크·목록 같은 일부 HTML을 허용해야 하면, 인코딩 대신 **HTML 정제(Sanitization)** 를 쓴다. 정제기는 HTML을 파싱해 허용 목록(Allowlist)에 있는 태그·속성만 남기고 나머지를 제거한다.
 
 | 원칙 | 내용 |
 |------|------|

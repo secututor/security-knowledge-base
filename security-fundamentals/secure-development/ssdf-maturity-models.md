@@ -154,7 +154,7 @@ flowchart LR
 | Web·SaaS(Software as a Service) | 제품 팀별 SAMM 평가, 고객 보안 질의에 SSDF 기준으로 답변 |
 | Cloud | 플랫폼 팀의 안전한 템플릿·파이프라인을 SSDF의 조직 준비·코드 보호 실천으로 설명 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 장비 제조사의 개발·수명주기 절차가 보증 체계의 감사 대상 → [Secure Development Fundamentals 3.6 어디에 쓰이는가](secure-development-fundamentals.md#36-어디에-쓰이는가) |
-| AI | 생성형 AI·기반 모델 개발에는 SSDF를 확장한 *NIST SP 800-218A* Community Profile → [Secure Development in Practice](secure-development-in-practice.md) |
+| AI | 생성형 AI(Generative AI)·기반 모델 개발에는 SSDF를 확장한 *NIST SP 800-218A* Community Profile → [Secure Development in Practice](secure-development-in-practice.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
