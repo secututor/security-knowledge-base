@@ -262,8 +262,8 @@
 | 07 | Cloud Security Operations | ✅ | 5/5 (검증 반영) |
 | 05 | Posture & Compliance | ✅ | 6/6 (검증 반영) |
 | 06 | Assessment | ✅ | 4/4 (검증 반영) |
-| 03 | Data Protection | ⬜ ← 다음 | 0/5 |
-| 04 | Network Security | ⬜ | 0/2 |
+| 03 | Data Protection | ✅ 작성·검증 반영 완료 (README·01~05) | 5/5 |
+| 04 | Network Security | ✅ 작성·검증 반영 완료 (README·01~02) | 2/2 |
 
 ### 00 Fundamentals (`cloud-security/fundamentals/`)
 
@@ -354,6 +354,20 @@
 - 일반 방법(SF risk-assessment·risk-scoring·risk-treatment·security-testing)과 P&C(기준선·CSPM 취약점 평가·보증 자료·감사·계약 위험 환경)는 링크로만. 5.6.5는 P&C 02.
 - 사업자 침투 시험 정책은 사업자별 이용 조건 — 기능명·정책명 없이 '허용·금지 활동·사전 승인 여부는 사업자·서비스별'로 쓴다.
 
+### 03 Data Protection (`cloud-security/data-protection/`)
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 대상 세부 목표 | 상태 |
+|---|---|---|---|---|
+| 01 | `cloud-storage-security.md` | 저장소 유형(객체·볼륨·파일·DB·임시·장기·원시)과 유형별 위협, 공개 설정·접근 경로(정책·서명 기반 접근 주소), 스냅숏·복제본 노출, 임시 저장소 잔존, 데이터 분산의 보안 영향, 서비스 모델별 책임 | 2.2.1, 2.2.2, 2.1.2, 3.1.5, 3.4.2 | ✅ 검증 반영 |
+| 02 | `cloud-encryption-key-management.md` | 저장·전송 중 암호화, 서버 측·클라이언트 측, 키 통제 방식(사업자 관리·고객 관리·외부 키 저장소·BYOK), 키 관리 서비스·클라우드 HSM 책임 경계, 키 권한 분리·회전·폐기·암호 삭제, 해시 무결성 쓰임, 한계 | 1.3.1, 2.3.1, 2.3.2, 3.4.2 | ✅ 검증 반영 |
+| 03 | `cloud-secrets-certificates.md` | 비밀 종류·유출 경로, 관리 서비스·주입·회전·단기 자격 증명, 코드·이미지·IaC·로그의 비밀, 인증서 발급·갱신·폐기·자동화·만료 장애, 사설 CA | 2.3.6, 4.7.6, 2.6.2 | ✅ 검증 반영 |
+| 04 | `cloud-data-governance.md` | 수명주기 단계별 통제, 위치·지역·계정 간 흐름, 구조·반정형·비정형 발견, 매핑·태깅, 마스킹·토큰화·DLP 배치, SaaS 문서 권한(IRM) | 1.4.1, 2.1.3, 2.3.3~2.3.5, 2.4.3, 2.5.2, 2.6.1 | ✅ 검증 반영 |
+| 05 | `cloud-backup-archive-retention.md` | 백업·스냅숏·복제·아카이브 구분, 보존·수명주기 규칙, 변경 불가 저장·객체 잠금, 계정·키 분리 백업, 법적 보존 구현, 복구 시험, 호스트·게스트 OS 백업·복구, 삭제·잔존 사본 | 2.7.3, 2.7.4, 5.2.10 | ✅ 검증 반영 |
+
+- 기준: SP 800-57 Pt1 Rev. 5, FIPS 140-3, 27040, SP 800-209, 27017, 27018, CCM 4.1(CEK·DSP·BCR), SP 800-88 Rev. 2, SP 800-34 Rev. 1, RFC 5280·8555, ATT&CK.
+- 2.8(데이터 이벤트 추적성)은 CSO 01, 2.7.1·2.7.2 일반은 SF retention·sanitization, 2.9(AI·ML 데이터)는 AI 4단계, 2.4.1·2.4.2·2.4.4·2.5.1·2.5.3은 SF data-protection-technologies·data-classification(+04에서 클라우드 적용).
+- 사업자 기능명(키 서비스명·잠금 모드명) 미기재. 고객 관리 키·암호 삭제·보존 잠금의 효과는 조건부로(rules-authoring 5절).
+
 ### 이후 하위영역 계획 (README 큰그림 때 확정)
 
 | 하위영역 | 계획 문서 | 대상 세부 목표 |
@@ -384,9 +398,53 @@
 
 - 보강은 해당 클라우드 하위영역을 쓸 때 함께 한다(클라우드 문서가 링크할 일반 개념을 먼저 채움).
 
-## 4. AI Security (`ai-security/`) — ⬜
+## 4. AI Security (`ai-security/`) — 🟡 (4단계, Fundamentals ✅ 7/7, LLM Security ✅ 11/11)
 
 로드맵(README 5. 콘텐츠 로드맵): Phase 1 Fundamentals → 2 LLM Security(OWASP LLM Top 10 2026) → 3 AI Security Assessment(AISVS 1.01) → 4 AI Governance & Risk → 5 ML Security & AI Infrastructure → 6 Telecom AI Security.
+
+### 00 Fundamentals (`ai-security/fundamentals/`)
+
+README 큰그림 ✅(검증 반영), 문서 01~07 ✅(검증 반영), 하위영역 마무리 harvest ✅. ISC2 AI Security 도메인 1(1.1~1.7) 범위를 AI 보안 기초로 배치. 지식베이스 문서에는 자격증 이름을 쓰지 않는다.
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `ai-ml-fundamentals.md` | AI 유형·발전·생태계, ML 학습 방식, 딥러닝·진화적 계산, 신경망(CNN·RNN·트랜스포머), 학습과 추론 | 핵심 | ✅ |
+| 02 | `generative-ai-llm-fundamentals.md` | 생성형·언어·멀티모달 모델, NLP 구성 요소, 토큰, 임베딩·컨텍스트 윈도우, 프롬프트, RAG·벡터 DB, 미세 조정(LoRA·PEFT) | 핵심 | ✅ |
+| 03 | `agentic-ai-systems.md` | 에이전트, 도구 호출, 메모리·세션, 에이전트 간 통신, 자율성 수준·사람 개입 | 확장 | ✅ |
+| 04 | `ai-system-architecture-lifecycle.md` | 시스템 아키텍처, 데이터 유형·수명주기·품질·출처, 학습·배포·운영, 드리프트, AI 하드웨어 | 핵심 | ✅ |
+| 05 | `ai-reliability-evaluation.md` | 환각·비결정성·불확실성, 드리프트·모델 붕괴, 지표·벤치마크, HITL | 확장 | ✅ |
+| 06 | `ai-attack-surface-threat-model.md` | 공격 표면, 위협 모델, 적대적 위협 개관, OWASP·NIST·ATLAS 역할, AI 제로 트러스트 | 핵심 | ✅ |
+| 07 | `ai-security-vs-safety.md` | 보안/안전 구분, Responsible AI 원칙, 가드레일, 모델 검증, 환경 격리 개관 | 핵심 | ✅ |
+
+문서별 메모:
+- 개별 공격·방어는 LLM/ML Security, 하드웨어·서빙 통제는 AI Infrastructure, 규제·체계는 AI Governance, 점검은 Assessment로 링크(README 4절).
+- 개인정보 보호 기법(토큰화·k-익명성·마스킹·합성 데이터)은 Asset & Data Security 링크, 04는 학습 데이터 맥락만.
+- 검증 때 확인: NIST AI 600-1·AI 100-2 지위, ISO/IEC 22989 명칭, OWASP LLM Top 10 2026·AISVS 1.01 기준판.
+
+### 01 LLM Security (`ai-security/llm-security/`)
+
+README 큰그림 ✅(검증 반영). Web & Application Security와 같은 구조: 위협 주제별 문서를 폴더에 평면 배치, OWASP Top 10 for LLM Applications 2026 대응표는 README 1.3(번호를 파일명·목차에 쓰지 않음). 기존 `risks/` 스텁은 삭제. 문서 형식은 공격 유형 문서(개요 → 공격 대상과 원리 → 유형과 시나리오 → 영향 → 예방·탐지·시험 → 심화).
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | OWASP 2026 | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|:---:|
+| 01 | `prompt-injection.md` | 지시·데이터 혼동, 직접·간접·멀티모달, 정책 우회 관계, 여러 층 방어, 시험 | LLM01 | 핵심 | ✅ |
+| 02 | `improper-output-handling.md` | 출력→HTML·SQL·셸·경로·URL, XSS·주입·SSRF, Markdown 이미지 반출, 문맥별 검증·인코딩 | LLM10 | 핵심 | ✅ |
+| 03 | `sensitive-information-disclosure.md` | 개인정보·자격 증명·업무 데이터 노출, 암기·추출, 컨텍스트·로그·피드백 유출 | LLM02 | 핵심 | ✅ |
+| 04 | `excessive-agency.md` | 기능·권한·자율성 과다, MCP·에이전트 간 통신, Confused Deputy, 도구별 최소 권한·승인·격리 | LLM03 | 핵심 | ✅ |
+| 05 | `vector-embedding-weaknesses.md` | 검색 권한·테넌트 간 추론, 임베딩 역추적, 색인 멤버십 추론, 검색 시점 오염, 검색 방해, 의미 캐시 오염, 다중 테넌트 색인 분리 (검색 문서 속 지시는 01, 지식 저장소·벡터의 지속적 오염은 08, 질의 최적화 문서의 지속 삽입은 둘 다) | LLM09 | 핵심 | ✅ |
+| 06 | `hidden-context-exposure.md` | 시스템 제어 컨텍스트(시스템·개발자 지시, 도구 스키마, 내부 정책·필터링 기준·역할 정의·워크플로 규칙)의 추출·추론·재구성, 노출 전제 설계 (보호 데이터는 03) | LLM08 | 확장 | ✅ |
+| 07 | `llm-supply-chain.md` | 모델·어댑터·데이터셋·모델 파일·로더·변환·병합·배포 플랫폼, 이름 재사용, 출처·무결성, 구성 요소 목록, 존재하지 않는 패키지 이름 선점 (도구 서버 공급망은 ASI04 연결) | LLM04 | 확장 | ✅ |
+| 08 | `data-model-poisoning.md` | 사전 학습·미세 조정·선호·피드백 데이터 오염, 트리거 백도어, 임베딩 모델 오염, RAG 지식 저장소·저장된 벡터의 지속적 오염, 모델 직접 변조, 복구 (검색 메커니즘 악용은 05와 함께) | LLM05 | 확장 | ✅ |
+| 09 | `unbounded-consumption.md` | 입력·출력 증폭, 에이전트·도구 연쇄, 지속하기 어려운 비용(무료 계정·유출 키·자동 확장), 질의 기반 모델 복제, 토큰·비용 기준 한도·차단 장치 | LLM06 | 확장 | ✅ |
+| 10 | `misinformation.md` | 틀린 출력이 확인 없이 쓰이는 구조, 오정보 유형(실무 분류), 의도적 오정보(원인은 01·05·07·09), 에이전트 간 전파, 보안 피해 경우, 근거·확인·사람 확정, 영향도별 통제 | LLM07 | 확장 | ✅ |
+| 11 | `llm-security-in-practice.md` | 통제 위치(모델 안·밖, 층별 강제 여부), 공통 원칙 5개, 점검 기준·절차 7단계·발견사항 정리 예, Web·Cloud·5G·업무 적용, 문서별 점검 질문 | — | 확장 | ✅ |
+
+문서별 메모:
+- OWASP 2026 목록(LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling)은 사용자가 공식 목록으로 확인(2026/final). 번호는 항상 `:2026`까지.
+- 02·03·06, 07·08은 서로 합치지 않는다(검증자 주의: LLM02≠LLM08, LLM04≠LLM05). LLM06은 가용성+비용+모델 복제, LLM07은 환각 자체보다 오정보의 피해.
+- 일반 원리는 Fundamentals·ML Security·Web으로 링크하고 LLM 맥락만 쓴다.
+- 각 문서에 'OWASP 범위', '관련 위험과의 경계', '교차 참조'를 일관되게 둔다(검증자 권고). 경계 기준은 README 1.3 bullet과 연결 표를 따른다.
+- 04·07·08은 OWASP Top 10 for Agentic Applications를 교차 참조. 사용자 확인 식별자: ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI06 Memory and Context Poisoning, ASI07 Insecure Inter-Agent Communication. ASI01·ASI08 등 나머지는 공식 대조 전이라 쓰지 않는다. 두 목록은 일대일 대응 아님.
 
 ## 4-P. PQC Security (`pqc-security/`) — 🟡
 

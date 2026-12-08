@@ -85,6 +85,7 @@
 변경 관리	Change Management
 구성 관리	Configuration Management
 # --- 웹
+경로 조작	Path Traversal
 동일 출처 정책	Same-Origin Policy	SOP
 세션 관리	Session Management
 교차 사이트 스크립팅	Cross-Site Scripting	XSS
@@ -169,3 +170,151 @@
 가상 사설망	Virtual Private Network	VPN
 심층 패킷 검사	Deep Packet Inspection	DPI
 안전한 기본값	Fail-safe Defaults
+# --- 클라우드 구조·책임
+공동 책임 모델	Shared Responsibility Model
+관리 평면	Management Plane
+제어 평면	Control Plane
+데이터 평면	Data Plane
+멀티 테넌시	Multi-tenancy
+테넌트 격리	Tenant Isolation
+사업자 종속	Vendor Lock-in
+이식성	Portability
+상호 운용성	Interoperability
+가역성	Reversibility
+가용 영역	Availability Zone
+자동 확장	Auto Scaling
+할당량	Quota
+출구 전략	Exit Strategy
+보증 보고서	Assurance Report
+적용성 보고서	Statement of Applicability	SoA
+서비스 수준 계약	Service Level Agreement	SLA
+# --- 클라우드 신원·접근
+워크로드 신원	Workload Identity
+서비스 신원	Service Identity
+서비스 계정	Service Account
+신원 연합	Identity Federation
+신원 공급자	Identity Provider	IdP
+역할 수임	Role Assumption
+비상 접근	Break-glass Access
+신뢰 관계	Trust Relationship
+자원 기반 정책	Resource-based Policy
+신원 기반 정책	Identity-based Policy
+혼동된 대리인	Confused Deputy
+교차 계정	Cross-account
+필요 시점 권한 부여	Just-in-Time Access	JIT
+메타데이터 서비스	Metadata Service
+세션 기록	Session Recording
+점프 서버	Jump Server
+정책 엔진	Policy Engine
+허용 목록	Allowlist
+차단 목록	Denylist
+# --- 클라우드 네트워크
+보안 그룹	Security Group
+흐름 기록	Flow Log
+트래픽 미러링	Traffic Mirroring
+인라인 검사	Inline Inspection
+사설 엔드포인트	Private Endpoint
+전송 허브	Transit Hub
+서브도메인 탈취	Subdomain Takeover
+웹 애플리케이션 방화벽	Web Application Firewall	WAF
+데이터베이스 활동 모니터링	Database Activity Monitoring	DAM
+# --- 클라우드 데이터·키
+기밀 컴퓨팅	Confidential Computing
+신뢰 실행 환경	Trusted Execution Environment	TEE
+하드웨어 보안 모듈	Hardware Security Module	HSM
+키 관리 서비스	Key Management Service	KMS
+고객 관리 키	Customer-Managed Key
+사업자 관리 키	Provider-Managed Key
+비밀 관리	Secrets Management
+클라이언트 측 암호화	Client-side Encryption
+서버 측 암호화	Server-side Encryption
+전송 중 암호화	Encryption in Transit
+저장 시 암호화	Encryption at Rest
+서명 기반 접근 URL	Signed URL
+데이터 분산	Data Dispersion
+객체 잠금	Object Lock
+변경 불가 저장	Immutable Storage
+수명주기 규칙	Lifecycle Rule
+전자 증거 개시	eDiscovery
+합성 데이터	Synthetic Data
+차등 프라이버시	Differential Privacy
+데이터 계보	Data Lineage
+# --- 클라우드 운영·점검
+기준선	Baseline
+인프라 코드	Infrastructure as Code	IaC
+불변 인프라	Immutable Infrastructure
+어드미션 제어	Admission Control
+지속적 모니터링	Continuous Monitoring
+보안 태세	Security Posture
+침투 시험	Penetration Testing
+교전 규칙	Rules of Engagement
+취약점 평가	Vulnerability Assessment
+컨테이너 탈출	Container Escape
+포렌식 준비도	Forensic Readiness
+증거 보존	Evidence Preservation
+감사 기록	Audit Log
+위협 인텔리전스	Threat Intelligence
+공급망 위험 관리	Supply Chain Risk Management	SCRM
+소프트웨어 구성요소 목록	Software Bill of Materials	SBOM
+# --- AI
+백도어	Backdoor
+머신러닝	Machine Learning	ML
+딥러닝	Deep Learning
+생성형 AI	Generative AI
+대규모 언어 모델	Large Language Model	LLM
+신경망	Neural Network
+가중치	Weight
+학습 데이터	Training Data
+추론	Inference
+과적합	Overfitting
+미세 조정	Fine-tuning
+지도 학습	Supervised Learning
+비지도 학습	Unsupervised Learning
+준지도 학습	Semi-supervised Learning
+자기지도 학습	Self-supervised Learning
+강화 학습	Reinforcement Learning
+손실 함수	Loss Function
+진화적 계산	Evolutionary Computation
+벡터 데이터베이스	Vector Database
+사람 개입	Human-in-the-Loop	HITL
+환각	Hallucination
+개념 드리프트	Concept Drift
+데이터 드리프트	Data Drift
+모델 붕괴	Model Collapse
+프롬프트 인젝션	Prompt Injection
+데이터 포이즈닝	Data Poisoning
+모델 반전	Model Inversion
+멤버십 추론	Membership Inference
+모델 추출	Model Extraction
+회피 공격	Evasion Attack
+적대적 예제	Adversarial Example
+적대적 머신러닝	Adversarial Machine Learning
+설명 가능성	Explainability
+공정성	Fairness
+투명성	Transparency
+확산 모델	Diffusion Model
+자기회귀	Autoregressive
+간접 프롬프트 인젝션	Indirect Prompt Injection
+지시 튜닝	Instruction Tuning
+도구 호출	Tool Calling
+메모리 오염	Memory Poisoning
+다중 에이전트	Multi-Agent
+데이터 계보	Data Lineage
+모델 저장소	Model Registry
+특징 저장소	Feature Store
+자동화 편향	Automation Bias
+비결정성	Non-determinism
+행동 드리프트	Behavioral Drift
+차등 프라이버시	Differential Privacy
+모델 카드	Model Card
+파운데이션 모델	Foundation Model
+# --- PQC
+양자 컴퓨터	Quantum Computer
+암호 민첩성	Crypto Agility
+하이브리드 키 교환	Hybrid Key Exchange
+키 캡슐화 메커니즘	Key Encapsulation Mechanism	KEM
+# --- 추가(전수 점검)
+비상 계정	Break-glass
+임시 연산	Ephemeral Computing
+보안 위생	Security Hygiene
+책임추적성	Accountability
