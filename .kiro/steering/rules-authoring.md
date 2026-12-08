@@ -73,8 +73,7 @@ security-knowledge-base/
 ├── ai-security/                    # [영역] AI 보안
 │   ├── README.md                   #   로드맵·기준 프레임워크 버전·작성 원칙 인덱스
 │   ├── fundamentals/               #   [하위영역] AI/ML/LLM 구조·라이프사이클·위협모델
-│   ├── llm-security/               #   [하위영역] LLM 보안 (OWASP LLM Top 10 2026)
-│   │   └── risks/                  #     위협 카탈로그 (문서 내부 Concept→Threat→Defense→Assessment→Reference)
+│   ├── llm-security/               #   [하위영역] LLM 애플리케이션 보안 (Web과 같은 구조: 위협 주제별 문서, OWASP LLM Top 10 2026 대응표는 README)
 │   ├── ml-security/                #   [하위영역] ML 모델 보안 (포이즈닝·회피 등)
 │   ├── ai-infrastructure-security/ #   [하위영역] AI 플랫폼·GPU·서빙·클라우드·공급망
 │   ├── ai-governance/              #   [하위영역] NIST AI RMF·ISO 42001·EU AI Act·위험평가
@@ -113,7 +112,7 @@ security-knowledge-base/
 
 | 타입 | 성격 | 위치(예) | 템플릿 |
 |------|------|----------|--------|
-| `threat` | 위협/취약점/리스크 (공격 대상이 있는 것) | `5g-security/security-risks/NN-*/`, `ai-security/llm-security/risks/` 등 | §3.1 위협 템플릿 (범용) |
+| `threat` | 위협/취약점/리스크 (공격 대상이 있는 것) | `5g-security/security-risks/NN-*/`, `ai-security/llm-security/` 등 | §3.1 위협 템플릿 (범용) |
 | `concept` | 개념·원리·방법론 해설 | 각 영역의 `fundamentals/`, `security-fundamentals/*` 등 | §3.2 개념 템플릿 |
 | `assessment` | 점검·평가·체크리스트·테스트 방법론 | `ai-security/ai-security-assessment/` 등 | §3.4 점검 템플릿 |
 | `reference` | 표준/기관/프레임워크/논문 정의 | 각 영역의 `references/*` | §3.3 참조 템플릿 |
@@ -521,7 +520,7 @@ NN-MM-{Issue_Name}.md
   - 헤딩은 앵커가 바뀌므로 한글을 유지하고, 헤딩 다음 본문·표의 첫 등장에서 병기한다. 표의 단계·항목 열처럼 독자가 먼저 보는 곳이면 그 자리에서 병기한다.
   - 대상이 아닌 것: 일상어(목록·질문·문서·절차), 이미 영어로 쓴 용어, 뜻이 여럿이라 병기가 오히려 헷갈리는 말(예: 인증 = Authentication/Certification — 문맥에 맞는 영어를 직접 쓴다).
   - **같은 개념에는 지식베이스 전체에서 하나의 기준 용어를 쓴다(용어 일관성).** 예: Integrity=무결성(완전성 아님), Lifecycle=수명주기(생명주기 아님), Credential=자격 증명, Separation of Duties=직무 분리(Separation of Privilege=권한 분리), Pseudonymization=가명 처리. 기준 용어와 이형 표기, 구분해서 유지하는 예외(완전성=Completeness 등)는 `ai/term-variants.tsv`에 두고, `kb_check.py`가 이형 표기를 WARN으로, `kb_terms_consistency.py apply`가 기준 용어로 바꾼다. 한국 법령을 인용할 때는 법령 표기(예: 정보주체)를 쓴다.
-  - 자주 쓰는 용어와 영어 명칭은 `ai/term-glossary.tsv`에 둔다. `kb_check.py`가 목록의 용어가 병기 없이 처음 나오면 WARN을 내고, `kb_terms.py --apply`가 첫 등장에 병기를 넣는다. 새 용어를 쓰면 목록에 추가한다.
+  - 자주 쓰는 용어와 영어 명칭은 `ai/term-glossary.tsv`에 둔다. `kb_check.py`가 목록의 용어가 병기 없이 처음 나오면 WARN을 내고, `kb_terms.py --apply`가 첫 등장에 병기를 넣는다. 새 용어를 쓰면 목록에 추가한다. 목록 밖 용어는 자동 점검이 안 되므로, 하위영역을 끝낼 때 `kb_terms_harvest.py`로 "다른 문서에는 병기가 있는데 빠진 용어"를 확인해 목록에 넣는다.
   - 같은 개념은 지식베이스 전체에서 한 용어로 통일한다(예: "적대자"·"공격자" 혼용 금지 → "공격자").
 - **5G 3GPP 규격 기준 버전**: 지식베이스 전체에서 **TS 33.501 V19.7.0 (Release 19)** 하나로 통일해 인용한다. 이는 최신판이 아니라 문서 전체의 일관성을 위한 기준판이다(더 새 Release가 있어도 유지). 기준 버전을 바꿀 때는 관련 문서 전체의 영향을 분석한 뒤 모든 인용을 함께 바꾼다.
 - 문장은 간결하게. 과장 없이 사실 위주로.
@@ -564,6 +563,13 @@ NN-MM-{Issue_Name}.md
 - RFC는 문서 지위(Standards Track / Informational / BCP 등)를 구분해 적는다.
 - 기억·추정에 의존한 수치·조항은 공식 규격과 대조한 뒤 기재한다. 대조하지 못했으면 기재하지 않는다.
 - **표준의 정의와 실제 구현을 혼동하지 않는다.** 예: 규격이 JWT·JWS를 정의한다고 해서 모든 장비가 같은 알고리즘·키 관리 방식을 쓴다고 쓰지 않는다.
+- **분류 식별자(CWE·CAPEC·ATT&CK·ATLAS 등)는 ID와 현행 명칭을 한 쌍으로 적고, 현행판으로 확인한 값만 쓴다.** 기억이나 검증 의견의 명칭을 그대로 옮기지 않는다.
+  - **CWE는 MITRE의 취약점 매핑 허용 상태(Vulnerability Mapping: Allowed / Allowed-with-Review / Discouraged / Prohibited)를 확인한다.**
+    대응표에는 근본 원인에 맞는 구체 항목을 앞에 두고, Discouraged·Prohibited 항목(예: CWE-74·200·269·345·1426 같은 상위 개념)은 "참고:"로 분리해 개념 설명용임을 밝힌다.
+    Class 수준이거나 Allowed-with-Review인 항목은 사례와의 적합성을 검토하도록 적는다. Pillar·Class 같은 추상 항목보다 실제 원인에 맞는 Base·Variant 항목을 먼저 찾는다.
+    피해 결과(정보 노출, 서비스 거부, 데이터 손상)만으로 CWE를 고르지 않고, 그 결과를 만든 설계·구현·설정 결함을 기준으로 고른다.
+    매핑 상태를 확인하지 못했으면 대응표에 넣지 않거나 검증 요청 항목에 포함한다. 확인한 ID·명칭·매핑 상태는 `ai/PROGRESS.md`에 남긴다(매핑 상태는 바뀔 수 있다).
+  - 서로 다른 분류 체계(OWASP 위험 항목, ATLAS·ATT&CK 기법, CWE 결함 유형)는 일대일로 대응시키지 않는다.
 
 ### 6.2 원문과 작성자 해설을 구분
 - 외부 자료의 요약과 **작성자(본 지식베이스)의 해설/분석을 명확히 구분**한다.
@@ -638,6 +644,7 @@ NN-MM-{Issue_Name}.md
 - [ ] 작업 날짜(확인일·작성일·갱신일)를 넣지 않았는가 — 규격 연도·발행일·개정일은 허용 (§5)
 - [ ] 공개 문서에 내부 작성 메모(규칙 참조·콘텐츠 타입·작성 지침·확인 경위)가 없는가 (§5)
 - [ ] 표준 조항·절·표·부록 번호를 쓰지 않았는가 (§6.1.1), 표준·권고 문서명을 이탤릭으로 썼는가 (§5)
+- [ ] CWE·ATLAS·ATT&CK 등 식별자를 ID·현행 명칭 한 쌍으로 썼는가, CWE의 매핑 허용 상태를 확인하고 Discouraged 항목은 "참고"로 분리했는가 (§6.1.1)
 - [ ] 문서 내부·문서 간 참조가 `§` 없이 "절 번호 + 제목" 링크(앵커 포함)로 걸려 있고, 앵커가 실제 헤딩과 일치하는가 (§5)
 - [ ] 아직 내용이 없는 페이지로의 링크에 `(작성 예정)`을 붙였는가 (§5)
 - [ ] 로고/제3자 그림을 무단 사용하지 않았는가, 다이어그램은 직접 그렸는가 (§6.4)
