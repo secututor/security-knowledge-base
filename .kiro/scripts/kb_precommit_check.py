@@ -5,7 +5,7 @@
   1. 커밋 신원(author/committer)이 허용 신원인가 — 값은 출력하지 않고 OK/NG만
   2. core.hooksPath 가 .githooks 인가
   3. 대상 변경에 비밀정보 의심 파일명이 있는가 (.env, *.pem, *.key, id_rsa, credentials 등)
-  4. 추가된 줄에 PII 의심 패턴이 있는가 — 이메일(허용 noreply·example 도메인 제외),
+  4. 추가된 줄에 PII 의심 패턴이 있는가 — 이메일(허용 noreply·example 도메인·예약 TLD .example 제외),
      사용자 홈 경로(C:\\Users\\..., /Users/..., /home/...), 휴대전화 번호
   5. (선택) --message 로 받은 커밋 메시지에 같은 패턴이 있는가
   6. 스테이징된 공개 문서의 kb_check — ERROR는 문제(NG), 용어 WARN(영어 병기 누락·이형 표기)은 경고로 보고
@@ -33,7 +33,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 ALLOWED_NAME = "secututor"
 ALLOWED_EMAIL = "secututor@users.noreply.github.com"
 ALLOWED_URL_USER = "secututor@github.com"  # push URL의 사용자 부분 (https://secututor@github.com/...)
-SAFE_EMAIL_DOMAINS = ("users.noreply.github.com", "example.com", "example.org", "example.net")
+# example.com/.org/.net, 예약 최상위 도메인 .example (문서 예시용, RFC 2606)
+SAFE_EMAIL_DOMAINS = ("users.noreply.github.com", "example.com", "example.org", "example.net", ".example")
 
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 HOME_RE = re.compile(r"(?i)(?:[A-Z]:[\\/]+Users[\\/]+|/Users/|/home/)([A-Za-z0-9._-]+)")
