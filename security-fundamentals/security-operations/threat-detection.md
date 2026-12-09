@@ -282,7 +282,7 @@ flowchart TD
 | Data Component | `DC` | 탐지에 필요한 구체적 데이터 요소. 어떤 로그 원천·채널에서 나오는지 연결됨 |
 
 - ATT&CK ID는 사람이 읽기 위한 식별자로, STIX(Structured Threat Information Expression) 객체의 고유 ID와 다르다. 도메인(Enterprise·Mobile·ICS) 사이에 같은 ID가 있을 수 있어 프로그램에서 전역 고유 키로 쓰지 않는다.
-- 기법 표에 커버리지를 표시하고 레드팀·블루팀 계획을 세우는 데 ATT&CK Navigator 같은 시각화 도구가 쓰인다. Navigator에 색을 칠한 것은 표시일 뿐, 탐지 능력이 검증되었다는 뜻이 아니다.
+- 기법 표에 커버리지를 표시하고 레드팀(Red Teaming)·블루팀 계획을 세우는 데 ATT&CK Navigator 같은 시각화 도구가 쓰인다. Navigator에 색을 칠한 것은 표시일 뿐, 탐지 능력이 검증되었다는 뜻이 아니다.
 
 ### 5.2 Sigma 규칙의 구성
 

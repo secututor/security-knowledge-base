@@ -154,7 +154,7 @@ IaC는 서버·네트워크·권한 같은 인프라를 코드(Terraform, Kubern
 | 정책 코드(Policy as Code) | 조직 정책을 코드로 표현해 자동 판정(예: OPA 기반 정책) |
 | 비밀 검사 | IaC 파일·변수 파일에 들어간 비밀 |
 | 상태 파일 보호 | IaC 도구의 상태 파일(예: Terraform state)에는 자원 정보와 비밀번호·API(Application Programming Interface) 토큰 같은 비밀이 평문으로 남을 수 있다. 출력을 가리는 `sensitive` 설정은 상태 파일에서 값을 없애지 않는다. 암호화·접근 통제·감사 로그가 있는 원격 상태 저장소에 두고, 저장소에 커밋하지 않는다 |
-| 드리프트 탐지 | 코드와 실제 인프라의 차이(누군가 콘솔에서 직접 바꾼 설정)를 찾는다 |
+| 드리프트(Drift) 탐지 | 코드와 실제 인프라의 차이(누군가 콘솔에서 직접 바꾼 설정)를 찾는다 |
 | 컨테이너 이미지 | 기본 이미지의 취약 구성요소, 이미지 안의 비밀, 불필요한 패키지 |
 
 - IaC 검사는 PR 단계에 두어 개발자가 바로 고치게 하고, 같은 정책을 운영 중인 클라우드 설정 점검(CSPM(Cloud Security Posture Management))에도 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md).

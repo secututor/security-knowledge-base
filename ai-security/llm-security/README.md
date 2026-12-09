@@ -6,7 +6,7 @@ LLM(Large Language Model)을 쓰는 애플리케이션에서 **공격이 어디�
 LLM 애플리케이션의 위험 대부분은 "신뢰할 수 없는 글이 지시처럼 동작하거나", "모델이 본 것과 만든 것이 검증 없이 밖으로 나가거나", "모델에 필요 이상의 권한과 자원을 주는" 데서 생긴다. 개별 위험을 외우기보다 요청과 컨텍스트가 지나는 경로와 신뢰 경계(Trust Boundary)로 묶어 이해하고, OWASP Top 10 for LLM Applications 2026은 그 지도 위에 겹쳐 읽는다.
 
 > **구분 주의**: 이 영역은 **LLM 애플리케이션 위험의 원리와 방어 구조**를 다룬다. 토큰·컨텍스트·RAG(Retrieval-Augmented Generation)·에이전트의 동작 원리는 [AI Security Fundamentals](../fundamentals/README.md), 위협 분류의 전체 지도는 [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)에 있다.
-> 모델 자체를 노리는 적대적 머신러닝(Adversarial Machine Learning) 공격(회피·추출·추론(Inference))의 일반 원리는 [ML Security](../ml-security/README.md), 서빙·플랫폼·공급망(Supply Chain) 인프라의 통제는 [AI Infrastructure Security](../ai-infrastructure-security/README.md), 레드팀과 점검 절차는 [AI Security Assessment](../ai-security-assessment/README.md)에 있다. LLM 출력이 웹 취약점(Vulnerability)으로 이어지는 부분은 [Web & Application Security](../../security-fundamentals/web-app-security/README.md)와 연결된다.
+> 모델 자체를 노리는 적대적 머신러닝(Adversarial Machine Learning) 공격(회피·추출·추론(Inference))의 일반 원리는 [ML Security](../ml-security/README.md), 서빙·플랫폼·공급망(Supply Chain) 인프라의 통제는 [AI Infrastructure Security](../ai-infrastructure-security/README.md), 레드팀(Red Teaming)과 점검 절차는 [AI Security Assessment](../ai-security-assessment/README.md)에 있다. LLM 출력이 웹 취약점(Vulnerability)으로 이어지는 부분은 [Web & Application Security](../../security-fundamentals/web-app-security/README.md)와 연결된다.
 
 ---
 
@@ -123,7 +123,7 @@ flowchart LR
 | 08 | [Data & Model Poisoning](data-model-poisoning.md) | 사전 학습·미세 조정·선호 학습·임베딩 모델·RAG 지식 저장소·저장된 벡터의 지속적 오염, 트리거 기반 백도어, LLM 맥락의 탐지와 대응 | LLM05 | 확장 |
 | 09 | [Unbounded Consumption](unbounded-consumption.md) | 가용성 저하, 지속하기 어려운 비용, 반복 호출·긴 입력·에이전트 반복·도구 연쇄에 의한 증폭, 질의 기반 모델 복제, 요청·토큰·비용 한도 | LLM06 | 확장 |
 | 10 | [Misinformation](misinformation.md) | 틀리거나 근거가 부족한 정보가 결정·자동화·에이전트 행동에 미치는 피해, 과신, 존재하지 않는 패키지·인용, 에이전트 간 오정보 전파, 근거 확인과 사람 검토 | LLM07 | 확장 |
-| 11 | [LLM Security in Practice](llm-security-in-practice.md) | 가드레일 층 구성과 한계, LLM 애플리케이션 점검 방법, Web·Cloud·5G·업무 시스템 적용, 문서별 점검 질문 | — | 확장 |
+| 11 | [LLM Security in Practice](llm-security-in-practice.md) | 가드레일(Guardrail) 층 구성과 한계, LLM 애플리케이션 점검 방법, Web·Cloud·5G·업무 시스템 적용, 문서별 점검 질문 | — | 확장 |
 
 - **핵심 과정(01~05)**: 지시와 데이터의 혼동(01), 출력이 코드가 되는 문제(02), 정보 노출(03), 권한(04), RAG(05)를 다룬다. LLM 애플리케이션 사고의 대부분이 이 다섯 갈래에서 시작한다.
 - **확장 과정(06~11)**: 숨은 컨텍스트, 공급망과 포이즈닝, 자원 소비, 오정보, 실제 적용과 점검으로 넓힌다.

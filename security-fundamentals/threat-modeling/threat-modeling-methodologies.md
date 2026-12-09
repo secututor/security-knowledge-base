@@ -183,7 +183,7 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 | 결제·핵심 업무 시스템, 경영진 보고가 필요 | PASTA | STRIDE(3단계 분해), Attack Tree(6단계) |
 | 개인정보를 많이 다루는 서비스 | STRIDE + LINDDUN | 개인정보 영향평가 |
 | 조직 전체의 보안 투자 우선순위 | OCTAVE 계열, 조직 위험 평가 | 시스템별 STRIDE |
-| 탐지·대응 설계, 레드팀 시나리오 | Kill Chain, ATT&CK | Attack Tree |
+| 탐지·대응 설계, 레드팀(Red Teaming) 시나리오 | Kill Chain, ATT&CK | Attack Tree |
 | 보안 테스트 항목 도출 | STRIDE | CAPEC, CWE |
 | AI·LLM 시스템 | STRIDE(프롬프트·도구를 신뢰 경계로) | ATLAS, OWASP LLM Top 10 |
 | 5G 네트워크 | STRIDE·Attack Tree | FiGHT, ENISA 5G 위협 지형 |

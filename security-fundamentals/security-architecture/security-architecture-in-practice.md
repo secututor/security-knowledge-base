@@ -116,7 +116,7 @@ flowchart LR
 | 실행 환경 | 코드 실행·브라우징 도구를 격리 환경에서, 외부 출구 제한 | 도구 환경에서 내부 자원·메타데이터 엔드포인트 접근 |
 | 복원력 | 모델·설정·데이터 버전 관리, 이전 버전으로 되돌리기, 외부 모델 장애 시 기능 축소 | 오염된 모델을 되돌릴 방법이 없음 |
 
-- 모델의 안전 장치(가드레일)는 [Defense in Depth](defense-in-depth.md)의 한 겹일 뿐이다. 권한과 데이터 접근은 모델 바깥에서 판단한다.
+- 모델의 안전 장치(가드레일(Guardrail))는 [Defense in Depth](defense-in-depth.md)의 한 겹일 뿐이다. 권한과 데이터 접근은 모델 바깥에서 판단한다.
 - AI 시스템의 위협 식별은 [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템)에, 인가 구조는 [Access Control in Practice 3.5 AI 에이전트와 RAG](../access-control/access-control-in-practice.md#35-ai-에이전트와-rag)에 있다.
 
 ### 3.5 참조 아키텍처 활용

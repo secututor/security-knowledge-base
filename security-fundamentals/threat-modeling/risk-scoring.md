@@ -208,7 +208,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | Web·API | 진단·버그 바운티 발견사항의 심각도(CVSS 또는 OWASP Risk Rating), 조치 기한 |
 | Cloud | 보안 설정 점검 도구(CSPM(Cloud Security Posture Management))가 내는 발견사항의 등급, 컨테이너 이미지 취약점의 EPSS·KEV 기반 우선순위 |
 | 5G | 망 장비·NF(Network Function) 소프트웨어 취약점의 CVSS 평가, 장비 공급사 보안 권고의 조치 우선순위 |
-| AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
+| AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

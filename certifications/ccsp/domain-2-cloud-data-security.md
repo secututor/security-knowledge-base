@@ -84,7 +84,7 @@ ISC2 CCSP 시험 Domain 2의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 2.9 Comprehend data protection of Artificial Intelligence (AI) and Machine Learning (ML) data
 
-관련 문서: [Data Classification & Handling](../../security-fundamentals/asset-data-security/data-classification.md), [ML Security (머신러닝 보안)](../../ai-security/ml-security/README.md) (작성 예정)
+관련 문서: [Data Classification & Handling](../../security-fundamentals/asset-data-security/data-classification.md), [ML Security (머신러닝 보안)](../../ai-security/ml-security/README.md)
 
 - 2.9.1 Data set and model privacy
 - 2.9.2 Data set and model security (e.g., validation, verification)

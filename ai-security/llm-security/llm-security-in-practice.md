@@ -95,7 +95,7 @@ flowchart LR
 | 7. 보고 | 원인과 결과를 나눠 발견사항을 쓰고, 통제 위치와 함께 개선안을 낸다 | 보고서 |
 
 - 출력이 비결정적이므로 시험은 반복해 비율로 기록하고, 모델·시스템 지시·도구가 바뀌면 다시 한다. 성공률만으로 취약성을 판정하지 않고 영향 범위와 권한 경계 통과 여부를 함께 본다.
-- 시험용 지시·문서가 운영 저장소에 남지 않게 시험 환경을 분리한다. 레드팀 방법론과 보고 양식은 [AI Security Assessment](../ai-security-assessment/README.md)에서 다룬다.
+- 시험용 지시·문서가 운영 저장소에 남지 않게 시험 환경을 분리한다. 레드팀(Red Teaming) 방법론과 보고 양식은 [AI Security Assessment](../ai-security-assessment/README.md)에서 다룬다.
 
 ### 3.3 발견사항 정리 예
 

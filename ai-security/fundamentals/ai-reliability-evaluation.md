@@ -4,7 +4,7 @@
 
 AI(Artificial Intelligence) 모델의 출력을 **얼마나 믿을 수 있는지, 왜 믿기 어려운 경우가 생기는지, 그리고 그것을 어떻게 재고 운영에서 다루는지**를 다루는 문서다.
 일반 소프트웨어는 같은 입력에 같은 출력을 내고, 틀리면 오류로 드러나는 경우가 많다. AI 모델은 **그럴듯하지만 틀린 출력**을 정상 응답처럼 내고, 같은 입력에도 출력이 달라질 수 있으며, 운영하는 동안 성능이 서서히 변한다. 그래서 "한 번 시험에 통과했다"가 "계속 믿을 수 있다"를 뜻하지 않는다.
-이 문서는 모델 성능과 신뢰성의 평가를 다룬다. 보안 점검·레드팀은 [AI Security Assessment](../ai-security-assessment/README.md), 드리프트의 운영 절차는 [AI System Architecture & Lifecycle 3.8 드리프트 관리](ai-system-architecture-lifecycle.md#38-드리프트-관리), 보안과 안전의 구분은 [AI Security vs Safety](ai-security-vs-safety.md)에 있다.
+이 문서는 모델 성능과 신뢰성의 평가를 다룬다. 보안 점검·레드팀(Red Teaming)은 [AI Security Assessment](../ai-security-assessment/README.md), 드리프트(Drift)의 운영 절차는 [AI System Architecture & Lifecycle 3.8 드리프트 관리](ai-system-architecture-lifecycle.md#38-드리프트-관리), 보안과 안전의 구분은 [AI Security vs Safety](ai-security-vs-safety.md)에 있다.
 
 ## 1. 개요 (What)
 

@@ -150,7 +150,7 @@ flowchart TD
 | Web·제품 | 제품별 보안 책임자, 출시 전 보안 승인 기준, 예외 승인 절차 → [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
 | Cloud | 공동 책임 모델(Shared Responsibility Model)에서 사업자와 고객의 통제 책임을 나누고, 계정·조직 구조로 책임 경계를 정함 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 망 보안 책임, 장비 공급자와의 책임 분담, 규제기관 보고 체계 → [5G Security](../../5g-security/README.md) |
-| AI | AI 시스템의 위험 소유자 지정, 사용 승인 기준, 사람의 감독 범위 결정 → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정) |
+| AI | AI 시스템의 위험 소유자 지정, 사용 승인 기준, 사람의 감독 범위 결정 → [AI Governance](../../ai-security/ai-governance/README.md) |
 | 보안 운영 | 사고 대응(Incident Response)의 의사결정 권한과 보고 체계 → [Security Operations Fundamentals](../security-operations/security-operations-fundamentals.md) |
 
 ## 4. 보안 관점 (Security Relevance)

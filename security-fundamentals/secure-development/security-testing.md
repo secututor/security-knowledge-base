@@ -134,9 +134,9 @@ Fuzzing은 비정상·변형 입력을 대량으로 자동 생성해 넣고, 충
 
 | 접근 | 테스터가 아는 것 |
 |------|-----------------|
-| 블랙박스 | 외부에서 보이는 것만 |
-| 그레이박스 | 계정·일부 문서 |
-| 화이트박스 | 설계 문서·소스 코드 |
+| 블랙박스(Black-box) | 외부에서 보이는 것만 |
+| 그레이박스(Gray-box) | 계정·일부 문서 |
+| 화이트박스(White-box) | 설계 문서·소스 코드 |
 
 - 화이트박스·그레이박스는 내부 구조와 설계 정보를 활용해 특정 유형의 결함을 더 효율적으로 찾을 수 있다. *NIST SP 800-115*도 맞춤형 애플리케이션의 보안 결함을 찾는 데 화이트박스 기법이 블랙박스보다 효율적이고 비용 효과적인 경향이 있다고 설명한다. 다만 결함 발견 수는 대상, 범위, 테스터 역량, 수행 시간에 따라 달라지므로 어느 방식이 항상 더 많이 찾는다고 단정할 수 없다.
 - 블랙박스는 "외부 공격자가 실제로 무엇을 할 수 있나"를 보여 주는 데 의미가 있다. 화이트박스는 외부 환경·배포·운영 과정의 문제를 놓칠 수 있다.
@@ -197,7 +197,7 @@ flowchart TD
 | Web·API | SAST + 인증 상태 DAST + API 명세 기반 검사, 객체 단위 인가는 수동 테스트 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | IaC(Infrastructure as Code)·컨테이너 이미지 검사, 클라우드 설정 점검 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 프로토콜 메시지 처리 코드의 Fuzzing, 제품 유형별 보안 요구사항에 따른 장비 시험 → [5G Security](../../5g-security/README.md) |
-| AI | 기존 테스트에 더해 프롬프트 주입·모델 출력 처리·도구 호출(Tool Calling) 권한을 시험하는 AI 레드팀 테스트 → [AI Security](../../ai-security/README.md) |
+| AI | 기존 테스트에 더해 프롬프트 주입·모델 출력 처리·도구 호출(Tool Calling) 권한을 시험하는 AI 레드팀(Red Teaming) 테스트 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

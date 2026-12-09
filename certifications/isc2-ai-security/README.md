@@ -21,7 +21,7 @@ ISC2 AI Security는 ISC2가 파일럿 시험으로 운영하는 AI 보안 자격
 
 - 상태: "목표·문서 연결"은 목표 목록과 관련 문서 연결까지, "설명 완료"는 도메인 지도·목표별 설명·커버리지까지 갖춘 페이지다.
 - 목표 수는 합계 41개, 세부 목표는 197개다. 목표 단위로 보면 지식베이스 문서로 연결된 것이 16개, 연결되어 있지만 AI 고유 내용을 보강할 것이 19개, 아직 연결할 문서가 없는 것이 6개다.
-- AI에 고유한 내용(모델·LLM 개념, 생성형 AI(Generative AI)와 에이전트 구조, AI 거버넌스 규제, 모델 보안, AI 레드팀)은 [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
+- AI에 고유한 내용(모델·LLM 개념, 생성형 AI(Generative AI)와 에이전트 구조, AI 거버넌스 규제, 모델 보안, AI 레드팀(Red Teaming))은 [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
 
 ## 2. 도메인 페이지 읽는 법
 

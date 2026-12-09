@@ -130,7 +130,7 @@ flowchart LR
 - 검색 단계의 권한 확인은 모델에게 맡기지 않는다. 원본 문서의 접근 권한을 검색 색인의 조각(청크)에도 연결하고, 검색 시점에 요청한 사용자의 권한으로 걸러낸다.
 - 응답 화면이 Markdown 이미지나 링크 미리보기를 자동으로 불러오면, 주입된 지시가 URL에 민감 정보를 담아 외부로 보낼 수 있다. 출력은 안전하게 렌더링하고 외부 요청을 제한한다.
 - 에이전트의 권한은 "에이전트가 할 수 있는 일"이 아니라 **"이 사용자가 할 수 있는 일 중 이 작업에 필요한 것"** 으로 제한한다 → [Access Control](../access-control/README.md).
-- AI 위험 범주와 공격 기법은 OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications와 MITRE ATLAS로 보강한다 → [LLM Security](../../ai-security/llm-security/README.md), [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정).
+- AI 위험 범주와 공격 기법은 OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications와 MITRE ATLAS로 보강한다 → [LLM Security](../../ai-security/llm-security/README.md), [AI Security Assessment](../../ai-security/ai-security-assessment/README.md).
 
 ### 3.5 도구
 

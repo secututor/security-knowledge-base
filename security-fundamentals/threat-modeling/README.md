@@ -47,7 +47,7 @@ flowchart LR
 | 위협 모델링 | 설계·변경 단계(코드 이전에도 가능) | 무엇이 잘못될 수 있는가? | 위협 목록과 설계 대응 |
 | 위험 평가(Risk Assessment) | 조직·시스템 단위, 주기적 | 각 위험이 얼마나 크고 무엇을 먼저 할 것인가? | 위험 등급과 처리 결정 |
 | 취약점 진단(Vulnerability Assessment) | 구현·운영 단계 | 알려진 약점이 실제로 있는가? | 취약점 목록 |
-| 모의해킹(Penetration Test)·레드팀 | 구현·운영 단계 | 실제로 뚫을 수 있는가? | 공격 경로 증명 |
+| 모의해킹(Penetration Test)·레드팀(Red Teaming) | 구현·운영 단계 | 실제로 뚫을 수 있는가? | 공격 경로 증명 |
 
 - 위협 모델링은 위험 평가의 **입력**이 된다. 위협이 무엇인지 모르면 위험의 크기도 잴 수 없다.
 - 위협 모델링에서 나온 위협은 진단·모의해킹의 **테스트 항목**이 된다. 반대로 진단 결과는 위협 모델의 빈틈을 알려 준다.
@@ -166,8 +166,8 @@ flowchart LR
 ## 4. 범위 경계
 
 - **영역별 위협 카탈로그** → [5G Security Risks](../../5g-security/security-risks/README.md), [LLM Security](../../ai-security/llm-security/README.md). 여기서는 위협을 **찾고 평가하는 방법**만 다룬다.
-- **AI 시스템 위협 모델링·레드팀** → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정)
-- **AI 위험 관리 체계(*NIST AI RMF*·*ISO/IEC 42001*)** → [AI Governance](../../ai-security/ai-governance/README.md) (작성 예정)
+- **AI 시스템 위협 모델링·레드팀** → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md)
+- **AI 위험 관리 체계(*NIST AI RMF*·*ISO/IEC 42001*)** → [AI Governance](../../ai-security/ai-governance/README.md)
 - **클라우드 위험평가·인증 제도(ISMS-P 등)** → [Cloud Assessment](../../cloud-security/assessment/README.md), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md)
 - **위협 대응을 위한 아키텍처 설계(Zero Trust·심층 방어(Defense in Depth))** → [Security Architecture](../security-architecture/README.md)
 - **개발 주기 안의 보안 활동 전체(SSDLC(Secure Software Development Life Cycle))** → [Secure Development](../secure-development/README.md)

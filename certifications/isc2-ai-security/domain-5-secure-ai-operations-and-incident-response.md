@@ -83,7 +83,7 @@ ISC2 AI Security 파일럿 시험 Domain 5의 목표를 빠짐없이 나열하�
 - 5.7.2 AI circuit breakers and kill switches → [Unbounded Consumption 5.1 예방](../../ai-security/llm-security/unbounded-consumption.md#51-예방)
 - 5.7.3 Business Continuity and Disaster Recovery (BC/DR) plans and critical AI dependency mapping
 - 5.7.4 Post-incident reviews, lessons learned, and Tactics, Techniques, and Procedures (TTP) register updates
-- 5.7.5 Secure decommissioning, disposal, and remediation (e.g., machine unlearning, model termination) Artificial Intelligence Security
+- 5.7.5 Secure decommissioning, disposal, and remediation (e.g., machine unlearning, model termination) Artificial Intelligence Security → [ML Security in Practice 3.3 머신 언러닝](../../ai-security/ml-security/ml-security-in-practice.md#33-머신-언러닝)
 
 ## 3. 다른 도메인과의 연결
 

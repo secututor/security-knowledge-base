@@ -177,7 +177,7 @@ SLSA(Supply-chain Levels for Software Artifacts)는 **산출물이 변조되지 
 | Web·SaaS(Software as a Service) | 패키지 저장소 의존성 관리, 사내 프록시 저장소, SBOM 제공 요청 대응 |
 | Cloud | 컨테이너 기본 이미지의 출처·서명 확인, 배포 시 서명 검증 정책 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 네트워크 장비 소프트웨어의 공급망 관리, 장비 제조사의 개발·수명주기 절차 보증 → [5G Security](../../5g-security/README.md) |
-| AI | 사전 학습 모델·데이터셋·모델 파일 형식(역직렬화(Deserialization) 위험)의 출처 확인, 모델·데이터셋에도 SBOM 개념을 넓힌 AI BOM(단일 표준이 아니라 CycloneDX ML-BOM, SPDX 3.0 AI 프로필 같은 형식별 확장) → [AI Infrastructure Security](../../ai-security/ai-infrastructure-security/README.md) (작성 예정) |
+| AI | 사전 학습 모델·데이터셋·모델 파일 형식(역직렬화(Deserialization) 위험)의 출처 확인, 모델·데이터셋에도 SBOM 개념을 넓힌 AI BOM(단일 표준이 아니라 CycloneDX ML-BOM, SPDX 3.0 AI 프로필 같은 형식별 확장) → [AI Infrastructure Security](../../ai-security/ai-infrastructure-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

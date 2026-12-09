@@ -19,10 +19,10 @@ AI 보안의 나머지 하위 영역(LLM·ML·인프라·거버넌스·점검)�
 | 개념 (Concepts) | AI·ML(Machine Learning)·딥러닝(Deep Learning)은 무엇이 다르고 어떻게 학습하는가? | AI 유형, 학습 방식, 신경망(Neural Network), 학습과 추론(Inference)의 구분 | 01 |
 | 생성형 모델 (GenAI & LLM) | 언어 모델은 어떻게 입력을 받아 출력을 만드는가? | 토큰, 임베딩, 컨텍스트 윈도우, 프롬프트, RAG(Retrieval-Augmented Generation), 벡터 데이터베이스(Vector Database), 미세 조정(Fine-tuning) | 02 |
 | 에이전트 (Agents) | 모델이 도구를 쓰고 스스로 행동하면 무엇이 달라지는가? | 도구 호출(Tool Calling), 메모리, 세션, 에이전트 간 협력, 자율성 수준 | 03 |
-| 시스템과 수명주기 (System & Lifecycle) | 데이터에서 서비스까지 어떤 단계를 거치는가? | 데이터 수명주기(Data Lifecycle), 학습·배포·운영, 드리프트, AI 하드웨어 | 04 |
+| 시스템과 수명주기 (System & Lifecycle) | 데이터에서 서비스까지 어떤 단계를 거치는가? | 데이터 수명주기(Data Lifecycle), 학습·배포·운영, 드리프트(Drift), AI 하드웨어 | 04 |
 | 신뢰성과 평가 (Reliability & Evaluation) | 모델 출력을 얼마나 믿을 수 있고 어떻게 재는가? | 환각(Hallucination), 비결정성(Non-determinism), 불확실성, 지표·벤치마크, 사람 개입(HITL(Human-in-the-Loop)) | 05 |
 | 위협 (Threats) | 어디가 공격 표면(Attack Surface)이고 어떤 틀로 위협을 정리하는가? | 공격 표면, 위협 모델, 적대적 위협 분류, 위협 프레임워크, 제로 트러스트 | 06 |
-| 보안과 안전 (Security & Safety) | 보안과 안전은 무엇이 다르고 통제는 어떻게 나뉘는가? | Responsible AI 원칙, 가드레일, 모델 검증, 환경 격리 | 07 |
+| 보안과 안전 (Security & Safety) | 보안과 안전은 무엇이 다르고 통제는 어떻게 나뉘는가? | Responsible AI 원칙, 가드레일(Guardrail), 모델 검증, 환경 격리 | 07 |
 
 - 일곱 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며 특정 표준의 공식 단계가 아니다. 개념(01~03)이 구성 요소를 정하고, 시스템과 수명주기(04)가 그 구성 요소의 위치를 정하며, 신뢰성(05)과 위협(06)·보안과 안전(07)이 "무엇이 잘못될 수 있는가"를 나눠 본다.
 
@@ -120,7 +120,7 @@ flowchart LR
 | GPU·서빙·공급망 | 04는 구성 요소 소개, 보안 통제는 [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
 | 위협 모델링 방법 | 06은 AI 대상 적용, 방법론은 [Threat Modeling](../../security-fundamentals/threat-modeling/README.md) |
 | Responsible AI·규제 | 07은 원칙과 구분, 위험 관리 체계·규제는 [AI Governance & Risk](../ai-governance/README.md) |
-| 평가와 점검 | 05는 모델 성능·신뢰성 평가, 보안 점검·레드팀은 [AI Security Assessment](../ai-security-assessment/README.md) |
+| 평가와 점검 | 05는 모델 성능·신뢰성 평가, 보안 점검·레드팀(Red Teaming)은 [AI Security Assessment](../ai-security-assessment/README.md) |
 
 ### 주제별 주 문서
 

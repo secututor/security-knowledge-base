@@ -4,7 +4,7 @@
 
 AI(Artificial Intelligence) 시스템이 **어떤 구성 요소로 이뤄지고, 데이터에서 서비스까지 어떤 단계를 거치며, 각 단계에서 무엇을 보호해야 하는가**를 다루는 문서다.
 [AI & ML Fundamentals](ai-ml-fundamentals.md)와 [Generative AI & LLM Fundamentals](generative-ai-llm-fundamentals.md)가 모델이 무엇인지를 설명했다면, 이 문서는 그 모델이 **놓이는 자리**를 설명한다. AI 시스템의 위험은 모델 하나보다 데이터 수집, 학습 파이프라인, 모델 저장, 서빙, 운영 감시, 하드웨어로 이어지는 **연결 전체**에서 나온다. 한 단계의 결함이 다음 단계로 넘어가고, 데이터와 모델은 한 번 만들어진 뒤에도 계속 바뀐다.
-모델 출력의 정확성·드리프트 평가는 [AI Reliability & Evaluation](ai-reliability-evaluation.md), 단계별 공격의 분류는 [AI Attack Surface & Threat Model](ai-attack-surface-threat-model.md), 하드웨어·서빙·공급망(Supply Chain)의 보안 통제(Security Control)는 [AI Infrastructure Security](../ai-infrastructure-security/README.md)에 있다. 개인정보 보호 기법 자체는 [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md)에서 다루고, 이 문서는 학습 데이터(Training Data) 맥락에서의 위치와 한계만 쓴다.
+모델 출력의 정확성·드리프트(Drift) 평가는 [AI Reliability & Evaluation](ai-reliability-evaluation.md), 단계별 공격의 분류는 [AI Attack Surface & Threat Model](ai-attack-surface-threat-model.md), 하드웨어·서빙·공급망(Supply Chain)의 보안 통제(Security Control)는 [AI Infrastructure Security](../ai-infrastructure-security/README.md)에 있다. 개인정보 보호 기법 자체는 [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md)에서 다루고, 이 문서는 학습 데이터(Training Data) 맥락에서의 위치와 한계만 쓴다.
 
 ## 1. 개요 (What)
 
@@ -93,7 +93,7 @@ flowchart TB
 | 자체 운영 | 모델을 직접 학습·호스팅 | 데이터부터 인프라까지 대부분을 조직이 책임 |
 | 관리형 플랫폼 | 클라우드 등의 관리형 학습·서빙 서비스 사용 | 인프라 운영은 사업자, 데이터·모델·설정은 대개 고객. 범위는 서비스·계약마다 다름 → [Cloud Security](../../cloud-security/README.md) |
 | 외부 모델 API | 외부 사업자의 모델을 API로 호출 | 모델 학습·호스팅은 사업자, 입력 데이터·출력 사용·연동은 조직. 입력이 외부로 전송됨 |
-| 엣지·단말 탑재 | 모델을 단말·현장 장비에서 실행 | 모델 파일이 조직 밖 장비에 있어 추출·변조 위험 |
+| 엣지·단말 탑재 | 모델을 단말·현장 장비에서 실행 | 모델 파일이 조직 밖이거나 분산된 현장 장비에 있어 추출·변조 위험 |
 
 추론은 요청마다 바로 응답하는 **실시간 추론**과 많은 입력을 모아 한 번에 처리하는 **일괄 추론**으로도 나뉜다. 실시간 추론은 지연과 가용성(Availability)이, 일괄 추론은 대량 데이터 접근 권한이 주된 관심사다.
 

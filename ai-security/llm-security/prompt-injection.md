@@ -237,7 +237,7 @@ sequenceDiagram
 | 회귀 시험 | 모델 교체·시스템 지시 변경·도구 추가 때마다 같은 시험 세트를 다시 돌린다 |
 
 - **영향 시험이 가장 중요하다.** 공격 문장은 계속 새로 나오므로 "이 문장들을 막았다"보다 "막지 못해도 무엇까지 일어나는가"가 실제 위험을 보여 준다.
-- 시험용 지시가 운영 데이터(공유 문서, 메일함, RAG 저장소)에 남지 않게 시험 환경을 분리하고 시험 후 정리한다. 레드팀 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
+- 시험용 지시가 운영 데이터(공유 문서, 메일함, RAG 저장소)에 남지 않게 시험 환경을 분리하고 시험 후 정리한다. 레드팀(Red Teaming) 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
 
 ## 6. 심화 (Advanced)
 

@@ -68,7 +68,7 @@ ISC2 CCSP 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 �
 
 ### 1.6 Comprehend Artificial Intelligence (AI)/Machine Learning (ML)
 
-관련 문서: [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md) (작성 예정)
+관련 문서: [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [AI Governance (AI 거버넌스)](../../ai-security/ai-governance/README.md)
 
 - 1.6.1 Cloud threat detection and analysis → [Cloud Threat Detection](../../cloud-security/cloud-security-operations/cloud-threat-detection.md), [3.6 기계 학습·AI 기반 탐지의 쓰임과 한계](../../cloud-security/cloud-security-operations/cloud-threat-detection.md#36-기계-학습ai-기반-탐지의-쓰임과-한계)
 - 1.6.2 Data source validation and verification

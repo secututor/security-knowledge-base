@@ -116,9 +116,9 @@ flowchart LR
 | 데이터 유출(Exfiltration) | 출력·도구 호출(Tool Calling)을 통해 민감 정보를 밖으로 내보냄 | 기밀성 | 추론 | 입력 또는 콘텐츠 작성 + 반출 경로 | [Prompt Injection](../llm-security/prompt-injection.md), [Improper Output Handling](../llm-security/improper-output-handling.md) |
 | 모델 반전 | 모델 출력이나 내부 정보로 학습 데이터의 특징이나 대표적인 샘플을 추론·재구성(학습 원문 그대로 복원한다는 뜻은 아님) | 프라이버시 | 추론 | 질의 접근(출력 정보의 양에 따라 달라짐) | [ML Security](../ml-security/README.md) |
 | 멤버십 추론 | 특정 기록이 학습에 쓰였는지 알아냄 | 프라이버시 | 추론 | 질의 접근 | [ML Security](../ml-security/README.md) |
-| 모델 추출 | 질의 응답이나 다른 관측 정보(부채널 등)로 모델의 기능적 동작을 복제하거나, 경우에 따라 구조·파라미터를 복원 | 기밀성(지식재산) | 추론 | 대량 질의 접근(공개 API의 블랙박스 질의만으로 기능적 복제가 가능한 경우가 있음) | [ML Security](../ml-security/README.md) |
+| 모델 추출 | 질의 응답이나 다른 관측 정보(부채널 등)로 모델의 기능적 동작을 복제하거나, 경우에 따라 구조·파라미터를 복원 | 기밀성(지식재산) | 추론 | 대량 질의 접근(공개 API의 블랙박스(Black-box) 질의만으로 기능적 복제가 가능한 경우가 있음) | [ML Security](../ml-security/README.md) |
 | 데이터 포이즈닝 | 학습·미세 조정(Fine-tuning)·재학습 데이터를 오염시켜 모델 동작을 바꿈 | 무결성, 가용성 | 학습·운영(재학습) | 데이터 원천·레이블·저장소 접근 | [ML Security](../ml-security/README.md) |
-| 백도어 | 특정 신호가 있을 때만 공격자가 원하는 동작을 하게 심음 | 무결성 | 학습·공급망 | 학습 데이터 포이즈닝, 외부 모델·데이터셋, 연합 학습의 악성 업데이트 등 | [ML Security](../ml-security/README.md) |
+| 백도어 | 특정 신호가 있을 때만 공격자가 원하는 동작을 하게 심음 | 무결성 | 학습·공급망 | 학습 데이터 포이즈닝, 외부 모델·데이터셋, 연합 학습(Federated Learning)의 악성 업데이트 등 | [ML Security](../ml-security/README.md) |
 | 지식 저장소 오염 | RAG 지식 저장소·에이전트 메모리의 문서를 넣거나 바꿔 검색 결과와 답을 조작(학습 데이터 포이즈닝과 달리 모델 가중치는 그대로) | 무결성 | 운영 | 문서 등록 권한, 수집 대상 콘텐츠 작성 | [LLM Security](../llm-security/README.md) |
 | 모델 공급망 공격 | 변조된 모델·어댑터·직렬화 파일 배포 | 무결성, 기밀성 | 개발·배포 | 공개 저장소 게시 | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
 | 자원 소모 | 긴 입력·출력, 반복 호출, 계산을 키우는 입력, 에이전트의 반복 작업 유도로 지연·중단·비용 증가 | 가용성, 경제적 손실(비용 증가가 늘 가용성 저하로 이어지지는 않으므로 구분) | 추론 | 서비스 사용 | [LLM Security](../llm-security/README.md) |
@@ -137,7 +137,7 @@ AI 위협을 다루는 자료는 목적이 서로 다르다. 한 자료가 다�
 | OWASP AISVS 1.01 | AI 시스템 보안 검증 요구사항 | 점검 항목과 통과 기준 → [AI Security Assessment](../ai-security-assessment/README.md) |
 | *NIST AI 100-2 E2025* | 적대적 머신러닝(Adversarial Machine Learning) 공격·완화의 분류와 용어 | 위협 분류 축(목표·시점·지식·능력)과 공통 용어 |
 | *NIST AI RMF 1.0*, *NIST AI 600-1* | AI 위험 관리(Risk Management) 틀과 생성형 AI 프로파일 | 조직의 위험 관리 체계 → [AI Governance & Risk](../ai-governance/README.md) |
-| MITRE ATLAS | AI 시스템을 노린 공격 전술·기법·사례 지식베이스(MITRE ATT&CK과 비슷한 구조) | 공격 단계 기술, 레드팀 시나리오, 탐지 설계 |
+| MITRE ATLAS | AI 시스템을 노린 공격 전술·기법·사례 지식베이스(MITRE ATT&CK과 비슷한 구조) | 공격 단계 기술, 레드팀(Red Teaming) 시나리오, 탐지 설계 |
 
 | 질문 | 먼저 볼 자료 |
 |------|------------|
@@ -202,7 +202,7 @@ AI 위협 모델의 핵심은 **"모델이 잘못 판단해도 피해가 이 범
 
 ### 5.1 공격자 지식과 능력
 
-*NIST AI 100-2 E2025*는 공격을 공격자의 지식과 능력으로도 분류한다. 지식은 화이트박스·블랙박스·그레이박스로 나누고, 능력은 AI 유형에 따라 다르게 제시한다. 위협 모델의 "필요한 접근" 열을 채울 때 쓴다.
+*NIST AI 100-2 E2025*는 공격을 공격자의 지식과 능력으로도 분류한다. 지식은 화이트박스(White-box)·블랙박스·그레이박스(Gray-box)로 나누고, 능력은 AI 유형에 따라 다르게 제시한다. 위협 모델의 "필요한 접근" 열을 채울 때 쓴다.
 
 | 축 | 구분 | 뜻 |
 |----|------|----|

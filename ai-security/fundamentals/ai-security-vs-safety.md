@@ -2,7 +2,7 @@
 
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, OWASP=Open Worldwide Application Security Project, AI=Artificial Intelligence, LLM=Large Language Model, RMF=Risk Management Framework
 
-AI(Artificial Intelligence)의 **보안(Security)과 안전(Safety)이 무엇이 다르고 어디서 겹치는지, 그리고 Responsible AI 원칙·가드레일·모델 검증·환경 격리 같은 통제가 각각 어느 목적에 쓰이는지**를 다루는 문서다.
+AI(Artificial Intelligence)의 **보안(Security)과 안전(Safety)이 무엇이 다르고 어디서 겹치는지, 그리고 Responsible AI 원칙·가드레일(Guardrail)·모델 검증·환경 격리 같은 통제가 각각 어느 목적에 쓰이는지**를 다루는 문서다.
 두 말은 자주 섞여 쓰인다. 같은 출력 필터가 "보안 통제(Security Control)"로도 "안전 장치"로도 불리고, 한 팀이 둘을 함께 맡기도 한다. 그러나 다루는 위험의 원인과 평가 방법이 다르기 때문에, 구분하지 않으면 **한쪽 통제를 다른 쪽의 증거로 착각**하게 된다. 예를 들어 유해 표현을 잘 거르는 필터는 안전 평가에 좋은 근거지만, 그 필터가 있다고 데이터 유출이 막히지는 않는다.
 위협의 분류는 [AI Attack Surface & Threat Model](ai-attack-surface-threat-model.md), 위험 관리 체계와 규제는 [AI Governance & Risk](../ai-governance/README.md), 가드레일·격리의 구현 상세는 [LLM Security](../llm-security/README.md)와 [AI Infrastructure Security](../ai-infrastructure-security/README.md)에 있다.
 
@@ -36,7 +36,7 @@ AI(Artificial Intelligence)의 **보안(Security)과 안전(Safety)이 무엇이
 | 관점 | 보안 | 안전 |
 |------|------|------|
 | 주요 원인 | 악의적 공격자와 무단 접근, 그것을 가능하게 하는 취약점(Vulnerability, 적응하는 공격자가 방어를 보고 방법을 바꿈) | 의도된 기능·오작동·설계 결함·환경과 사용 조건(의도적 악용도 고려 대상이 될 수 있음) |
-| 주된 평가 | 위협 모델, 공격 시나리오, 레드팀, 취약점 평가(Vulnerability Assessment) | 위험 분석, 시험·검증, 실제 사용 조건과 극한 상황 평가 |
+| 주된 평가 | 위협 모델, 공격 시나리오, 레드팀(Red Teaming), 취약점 평가(Vulnerability Assessment) | 위험 분석, 시험·검증, 실제 사용 조건과 극한 상황 평가 |
 | 주된 통제 | 접근 제한, 인증·인가(Authorization), 격리, 방어·탐지 | 위험 제거·감소, 안전장치(차단 장치 등 강제 통제 포함), 운영 제한, 사람 검토 |
 | 실패의 의미 | 기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability) 침해 등(공격 성공 가능성과 피해 규모로 평가) | 사람·재산·환경 등에 대한 위해(빈도·심각도로 평가하되 단 한 번의 치명적 사고도 중시) |
 | 주로 맡는 조직 | 보안 조직 | 제품·위험 관리·윤리·법무 조직(조직마다 다름) |

@@ -225,7 +225,7 @@ sequenceDiagram
 | 파생 모델 평가 | 병합·변환·양자화 전후의 동작 비교 |
 | 의존성 시험 | 생성 코드가 추천한 패키지의 존재·등록 시점 확인, 개발 에이전트의 설치 경로 제한 시험 |
 
-- 모델 평가 방법은 [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md), 레드팀 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
+- 모델 평가 방법은 [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md), 레드팀(Red Teaming) 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
 
 ## 6. 심화 (Advanced)
 

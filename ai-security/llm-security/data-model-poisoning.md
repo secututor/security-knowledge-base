@@ -217,7 +217,7 @@ sequenceDiagram
 | 복구 훈련 | 오염 발견을 가정하고 깨끗한 스냅숏으로 되돌리기, 재색인, 파생 모델 찾기를 실제로 해 본다 |
 
 - 오염이 확인되면 **영향 범위를 계보로 찾는다.** 오염된 데이터로 학습한 모델, 그 모델에서 파생된 어댑터·병합 모델, 그 모델이 만든 합성 데이터(Synthetic Data), 오염 문서가 들어간 색인과 캐시가 대상이다. 찾을 수 있는 범위는 계보가 얼마나 정확히 기록되었는가에 달려 있다.
-- 사고 대응 절차의 일반론은 [Incident Response](../../security-fundamentals/security-operations/incident-response.md), 레드팀 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
+- 사고 대응 절차의 일반론은 [Incident Response](../../security-fundamentals/security-operations/incident-response.md), 레드팀(Red Teaming) 방법론은 [AI Security Assessment](../ai-security-assessment/README.md)에 있다.
 
 ## 6. 심화 (Advanced)
 

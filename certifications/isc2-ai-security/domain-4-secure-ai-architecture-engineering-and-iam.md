@@ -21,29 +21,29 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 - 4.1.1 AI-specific security strategies (e.g., Zero Trust (ZT), Defense-in-Depth (DiD), Privacy-by-Design, Secure Defaults) → [AI Attack Surface & Threat Model 3.6 AI에서의 제로 트러스트](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#36-ai에서의-제로-트러스트)
 - 4.1.2 AI threat modeling across architectural components (e.g., Retrieval Augmented Generation (RAG), vector databases, inference) → [AI Attack Surface & Threat Model 3.5 AI 위협 모델링 절차](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#35-ai-위협-모델링-절차), [AI Attack Surface & Threat Model 3.1 구성 요소별 공격 표면](../../ai-security/fundamentals/ai-attack-surface-threat-model.md#31-구성-요소별-공격-표면), [Vector & Embedding Weaknesses 2.1 공통 구조 — 가까움은 신뢰가 아니다](../../ai-security/llm-security/vector-embedding-weaknesses.md#21-공통-구조--가까움은-신뢰가-아니다)
-- 4.1.3 Architectural trade-offs (e.g., latency vs. explainability vs. cost)
-- 4.1.4 Build vs. buy evaluations (e.g., hosted vs. self-managed)
+- 4.1.3 Architectural trade-offs (e.g., latency vs. explainability vs. cost) → [AI Infrastructure Fundamentals 3.5 구조적 절충](../../ai-security/ai-infrastructure-security/ai-infrastructure-fundamentals.md#35-구조적-절충)
+- 4.1.4 Build vs. buy evaluations (e.g., hosted vs. self-managed) → [AI Infrastructure Fundamentals 3.2 배포 형태와 선택 기준](../../ai-security/ai-infrastructure-security/ai-infrastructure-fundamentals.md#32-배포-형태와-선택-기준)
 - 4.1.5 Secure integration for tools, Application Programming Interfaces (API), and plugins (e.g., Model Context Protocol (MCP), Agent-to-Agent (A2A)) → [Agentic AI Systems 3.1 도구 호출](../../ai-security/fundamentals/agentic-ai-systems.md#31-도구-호출), [Agentic AI Systems 3.2 도구 연결 프로토콜](../../ai-security/fundamentals/agentic-ai-systems.md#32-도구-연결-프로토콜), [Excessive Agency 3.4 도구 연결 프로토콜의 권한 문제](../../ai-security/llm-security/excessive-agency.md#34-도구-연결-프로토콜의-권한-문제)
 
 ### 4.2 Architect Secure AI Infrastructure and Platforms
 
-관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정), [Physical Security](../../security-fundamentals/physical-security/README.md)
+관련 문서: [Network Segmentation (네트워크 분리)](../../security-fundamentals/security-architecture/network-segmentation.md), [Resilience & Recovery (복원력과 복구)](../../security-fundamentals/security-architecture/resilience-recovery.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md), [Physical Security](../../security-fundamentals/physical-security/README.md)
 
-- 4.2.1 Hardening of cloud, on-premises, and hybrid AI deployments
-- 4.2.2 Isolation and sandboxing for AI training and inference workloads → [AI Security vs Safety 3.5 AI 환경 격리](../../ai-security/fundamentals/ai-security-vs-safety.md#35-ai-환경-격리)
-- 4.2.3 Availability controls against resource exhaustion (e.g., rate limiting, compute throttling) → [Unbounded Consumption 5.1 예방](../../ai-security/llm-security/unbounded-consumption.md#51-예방)
+- 4.2.1 Hardening of cloud, on-premises, and hybrid AI deployments → [AI Infrastructure Fundamentals 3.4 기본 하드닝](../../ai-security/ai-infrastructure-security/ai-infrastructure-fundamentals.md#34-기본-하드닝)
+- 4.2.2 Isolation and sandboxing for AI training and inference workloads → [AI Security vs Safety 3.5 AI 환경 격리](../../ai-security/fundamentals/ai-security-vs-safety.md#35-ai-환경-격리), [Model Serving & Inference Security 3.4 워크로드 격리와 샌드박스](../../ai-security/ai-infrastructure-security/model-serving-inference-security.md#34-워크로드-격리와-샌드박스)
+- 4.2.3 Availability controls against resource exhaustion (e.g., rate limiting, compute throttling) → [Unbounded Consumption 5.1 예방](../../ai-security/llm-security/unbounded-consumption.md#51-예방), [Model Serving & Inference Security 3.2 요청 제한과 가용성 통제](../../ai-security/ai-infrastructure-security/model-serving-inference-security.md#32-요청-제한과-가용성-통제)
 - 4.2.4 Isolated accelerator capacity → [AI System Architecture & Lifecycle 3.9 AI 하드웨어 인프라](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#39-ai-하드웨어-인프라)
 - 4.2.5 Physical and environmental security (e.g., data center power, cooling, rack security, fire suppression) → [Physical Security in Practice 3.4](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)
 
 ### 4.3 Secure Data and Model Deployment Pipelines (e.g., MLOps/LLMOps)
 
-관련 문서: [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md), [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md) (작성 예정)
+관련 문서: [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md), [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), [AI Infrastructure Security (AI 인프라 보안)](../../ai-security/ai-infrastructure-security/README.md)
 
-- 4.3.1 Secure Continuous Integration and Continuous Delivery (CI/CD) and model deployment pipelines (e.g., packaging, containerization) → [AI System Architecture & Lifecycle 3.7 학습에서 운영까지](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#37-학습에서-운영까지)
-- 4.3.2 Integrity and confidentiality controls for data ingestion and transformation → [Data & Model Poisoning 5.1 예방](../../ai-security/llm-security/data-model-poisoning.md#51-예방)
-- 4.3.3 Lineage tracking for fine-tuning → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보)
-- 4.3.4 Validation checkpoints and pipeline gating patterns
-- 4.3.5 Data unlearning capabilities for trained artifacts Artificial Intelligence Security → [AI System Architecture & Lifecycle 3.3 데이터 수명주기](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#33-데이터-수명주기)
+- 4.3.1 Secure Continuous Integration and Continuous Delivery (CI/CD) and model deployment pipelines (e.g., packaging, containerization) → [AI System Architecture & Lifecycle 3.7 학습에서 운영까지](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#37-학습에서-운영까지), [MLOps & LLMOps Pipeline Security 3.6 배포 파이프라인](../../ai-security/ai-infrastructure-security/mlops-llmops-pipeline-security.md#36-배포-파이프라인)
+- 4.3.2 Integrity and confidentiality controls for data ingestion and transformation → [Data & Model Poisoning 5.1 예방](../../ai-security/llm-security/data-model-poisoning.md#51-예방), [MLOps & LLMOps Pipeline Security 3.2 데이터 수집·변환의 무결성과 계보](../../ai-security/ai-infrastructure-security/mlops-llmops-pipeline-security.md#32-데이터-수집변환의-무결성과-계보)
+- 4.3.3 Lineage tracking for fine-tuning → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보), [MLOps & LLMOps Pipeline Security 3.2 데이터 수집·변환의 무결성과 계보](../../ai-security/ai-infrastructure-security/mlops-llmops-pipeline-security.md#32-데이터-수집변환의-무결성과-계보)
+- 4.3.4 Validation checkpoints and pipeline gating patterns → [MLOps & LLMOps Pipeline Security 3.4 평가와 검증 게이트](../../ai-security/ai-infrastructure-security/mlops-llmops-pipeline-security.md#34-평가와-검증-게이트)
+- 4.3.5 Data unlearning capabilities for trained artifacts Artificial Intelligence Security → [AI System Architecture & Lifecycle 3.3 데이터 수명주기](../../ai-security/fundamentals/ai-system-architecture-lifecycle.md#33-데이터-수명주기), [ML Security in Practice 3.3 머신 언러닝](../../ai-security/ml-security/ml-security-in-practice.md#33-머신-언러닝), [MLOps & LLMOps Pipeline Security 3.9 삭제 요구와 파이프라인](../../ai-security/ai-infrastructure-security/mlops-llmops-pipeline-security.md#39-삭제-요구와-파이프라인)
 
 ### 4.4 Design and Implement AI Guardrails and Controls
 
@@ -51,8 +51,8 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 
 - 4.4.1 AI input/output handling (e.g., prompt sanitization, content filtering, context boundary validation) → [AI Security vs Safety 3.3 LLM 가드레일](../../ai-security/fundamentals/ai-security-vs-safety.md#33-llm-가드레일), [Prompt Injection 5.1 예방](../../ai-security/llm-security/prompt-injection.md#51-예방), [Improper Output Handling 5.1 예방](../../ai-security/llm-security/improper-output-handling.md#51-예방), [Hidden Context Exposure 5.1 예방](../../ai-security/llm-security/hidden-context-exposure.md#51-예방)
 - 4.4.2 Architectural guardrails for autonomous AI behavior (e.g., harness, orchestration) → [AI Security vs Safety 3.3 LLM 가드레일](../../ai-security/fundamentals/ai-security-vs-safety.md#33-llm-가드레일), [LLM Security in Practice 2.1 통제를 어디에 둘 것인가](../../ai-security/llm-security/llm-security-in-practice.md#21-통제를-어디에-둘-것인가)
-- 4.4.3 Functional, performance, and load testing
-- 4.4.4 Stress testing and exception handling validation
+- 4.4.3 Functional, performance, and load testing → [AI Security Testing 3.2 기능·성능 시험의 보안 관점](../../ai-security/ai-security-assessment/ai-security-testing.md#32-기능성능-시험의-보안-관점), [AI Security Testing 3.3 부하·스트레스·예외 처리 시험](../../ai-security/ai-security-assessment/ai-security-testing.md#33-부하스트레스예외-처리-시험)
+- 4.4.4 Stress testing and exception handling validation → [AI Security Testing 3.3 부하·스트레스·예외 처리 시험](../../ai-security/ai-security-assessment/ai-security-testing.md#33-부하스트레스예외-처리-시험)
 
 ### 4.5 Implement AI Identification and Authentication Strategies
 
@@ -62,7 +62,7 @@ ISC2 AI Security 파일럿 시험 Domain 4의 목표를 빠짐없이 나열하�
 - 4.5.2 Identity architectures for non-repudiation and verified accountability
 - 4.5.3 Machine-to-Machine (M2M) authentication protocols and API tokens
 - 4.5.4 Federated identities, Multi-Factor Authentication (MFA), and Single Sign-On (SSO)
-- 4.5.5 Secrets and key management for AI platforms
+- 4.5.5 Secrets and key management for AI platforms → [Model & Data Asset Protection 3.4 비밀 관리](../../ai-security/ai-infrastructure-security/model-data-asset-protection.md#34-비밀-관리)
 
 ### 4.6 Design and Enforce AI Authorization and Access Controls
 
