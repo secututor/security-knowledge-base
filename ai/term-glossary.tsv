@@ -318,3 +318,16 @@
 임시 연산	Ephemeral Computing
 보안 위생	Security Hygiene
 책임추적성	Accountability
+# --- AI 보안 평가
+가드레일	Guardrail
+레드팀	Red Teaming
+블랙박스	Black-box
+화이트박스	White-box
+그레이박스	Gray-box
+속성 추론	Attribute Inference
+속성 분포 추론	Property Inference
+연합 학습	Federated Learning
+머신 언러닝	Machine Unlearning
+전이성	Transferability
+드리프트	Drift
+자동화 편향	Automation Bias

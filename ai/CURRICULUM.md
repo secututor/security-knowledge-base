@@ -398,7 +398,7 @@
 
 - 보강은 해당 클라우드 하위영역을 쓸 때 함께 한다(클라우드 문서가 링크할 일반 개념을 먼저 채움).
 
-## 4. AI Security (`ai-security/`) — 🟡 (4단계, Fundamentals ✅ 7/7, LLM Security ✅ 11/11)
+## 4. AI Security (`ai-security/`) — 🟡 (4단계, Fundamentals ✅ 7/7, LLM Security ✅ 11/11, AI Security Assessment ✅ 7/7 문서 작성, ML Security ✅ README·01~06 검증 반영, AI Governance & Risk 🟡 README·01~04)
 
 로드맵(README 5. 콘텐츠 로드맵): Phase 1 Fundamentals → 2 LLM Security(OWASP LLM Top 10 2026) → 3 AI Security Assessment(AISVS 1.01) → 4 AI Governance & Risk → 5 ML Security & AI Infrastructure → 6 Telecom AI Security.
 
@@ -445,6 +445,97 @@ README 큰그림 ✅(검증 반영). Web & Application Security와 같은 구조
 - 일반 원리는 Fundamentals·ML Security·Web으로 링크하고 LLM 맥락만 쓴다.
 - 각 문서에 'OWASP 범위', '관련 위험과의 경계', '교차 참조'를 일관되게 둔다(검증자 권고). 경계 기준은 README 1.3 bullet과 연결 표를 따른다.
 - 04·07·08은 OWASP Top 10 for Agentic Applications를 교차 참조. 사용자 확인 식별자: ASI02 Tool Misuse and Exploitation, ASI03 Identity and Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI06 Memory and Context Poisoning, ASI07 Insecure Inter-Agent Communication. ASI01·ASI08 등 나머지는 공식 대조 전이라 쓰지 않는다. 두 목록은 일대일 대응 아님.
+
+### AI Security Assessment (`ai-security/ai-security-assessment/`)
+
+README 큰그림 ✅(작성, 검증 대기). Cloud Assessment(위험 평가·점검·침투 시험·보고)의 구성을 AI에 맞게 확장해 7문서. 형식은 점검 템플릿(목적·기준·점검 항목·방법·보고)을 기준으로 하되 개념 문서(본문·심화)로 쓴다. AISVS 요구사항 식별자는 장 수준까지만 연결하고 개별 ID는 쓰지 않는다(PROGRESS 결정).
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | ISC2 대상 | 과정 | 상태 |
+|:---:|---|---|---|:---:|:---:|
+| 01 | `ai-security-assessment-fundamentals.md` | 평가 활동 구분, 범위·책임 경계, 접근 수준·모델 수준 vs 시스템 수준, 보안·안전·성능 평가 구분, 증거·비결정적 결과 기록, 재평가 트리거, 안전한 수행 | 2.3.5, 6.4.1, 6.5.4 | 핵심 | ✅(작성, 검증 대기) |
+| 02 | `ai-threat-modeling.md` | 구성 패턴별 데이터 흐름도, 도출 기법 선택(STRIDE·공격 트리·ATLAS·MAESTRO·LINDDUN), 성립 조건·우선순위, 위협→점검 항목·시험 시나리오 | 6.1.1, 4.1.2 | 핵심 | ✅(작성, 검증 대기) |
+| 03 | `ai-security-verification-standard.md` | AISVS 구조(요구사항 영역·검증 수준), 위험에 맞는 수준 선택, 요구사항→점검 항목·증거, 프레임워크 대응 | 6.5.3 | 핵심 | ✅(작성, 검증 대기) |
+| 04 | `ai-security-testing.md` | 기능·성능·부하·스트레스·예외 처리 시험, 가드레일 시험, 적대적 시험, 반복·회귀 시험, 자동화 도구 | 4.4.3, 4.4.4, 6.4.2, 6.6.4 | 확장 | ✅(작성, 검증 대기) |
+| 05 | `ai-red-teaming.md` | 범위·목표·교전 규칙, 모델 수준·시스템 수준, 시나리오(ATLAS), 팀 구성, AI 보조 도구, 사업자 정책 | 6.4.3, 6.4.4 | 확장 | ✅(작성, 검증 대기) |
+| 06 | `ai-security-checklist.md` | 영역별 점검 항목·통과 기준, AISVS·OWASP·ATLAS 연결, 증거 유형, 자동·수동 구분 | — | 핵심 | ✅(작성, 검증 대기) |
+| 07 | `ai-assessment-report.md` | 보고서 구성, 발견사항 양식, 심각도·악용 가능성·재현성·업무 영향 분류, 보안 취약점 vs 모델 한계, 프레임워크 대응, 증거·재현, 완화 검증, 보고 대상별 소통 | 6.5.1~6.5.5, 6.6.3~6.6.5 | 핵심 | ✅(작성, 검증 대기) |
+
+문서별 메모:
+- 02: Fundamentals 06의 3.5 절차·5.2 STRIDE 적용·5.3 기록 양식과 중복 서술하지 않는다(링크).
+- 01·06·07은 LLM Security in Practice 3.2·3.3(LLM 애플리케이션 점검 절차·발견사항 예)을 AI 시스템 일반으로 넓히되 중복하지 않는다.
+- 03: AISVS 장·수준 명칭은 공식 프로젝트 원문 대조 전에는 기억으로 쓰지 않고 검증 요청에 넣는다. 요구사항 개별 ID 미표기.
+- 05: 외부 모델 사업자의 시험·레드팀 정책은 사업자별 이용 조건 — 사업자·제품명 없이 일반화(rules-authoring 5절).
+- 07: 보안 취약점과 모델 한계(환각 등) 구분은 Misinformation 3.4·Fundamentals 07과 연결.
+- 점검 템플릿 문서(06·07)는 rules-authoring 3.4 구성(목적·기준·점검 항목·방법·보고)을 따른다.
+
+### ML Security (`ai-security/ml-security/`)
+
+README 큰그림 ✅ 검증 반영. LLM 문서가 "일반 원리는 ML Security"로 링크하는 기반. 판별형 ML 중심의 일반 원리·방어를 다루고 LLM 변형은 LLM Security로 링크. 공격 유형 문서 형식(개요 → 공격 대상과 원리 → 유형과 시나리오 → 영향 → 예방·탐지·시험 → 심화).
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | ISC2 대상 | 과정 | 상태 |
+|:---:|---|---|---|:---:|:---:|
+| 01 | `adversarial-ml-fundamentals.md` | 정의, *NIST AI 100-2 E2025* 분류 축(목표·단계·지식·능력), 파이프라인 단계별 공격 지도, 위협 모델 질문, 방어 원칙과 한계(적응형 공격자), OWASP ML Top 10 관계 | 6.1.3 | 핵심 | ✅ 검증 반영 |
+| 02 | `ml-data-poisoning-backdoor.md` | 레이블 오염·샘플 삽입·백도어·모델 포이즈닝·재학습 순환, 공격자 능력, 예방·탐지·시험·방어의 한계 | 3.3.1~3.3.4, 6.6.1 | 핵심 | ✅ 검증 반영 |
+| 03 | `evasion-attacks.md` | 적대적 예제, 화이트박스·블랙박스·전이성, 물리 세계·특징 공간 공격, 적대적 학습·인증 견고성·입력 변환·탐지와 한계 | 6.1.3, 6.6.1 | 핵심 | ✅ 검증 반영 |
+| 04 | `model-extraction-privacy-attacks.md` | 모델 추출, 멤버십 추론, 모델 반전, 속성 추론, 학습 데이터 추출, 질의 한도·출력 최소화·차분 프라이버시 | 3.2.2, 3.6.2, 2.9.1 | 핵심 | ✅ 검증 반영 |
+| 05 | `federated-learning-security.md` | 분산 학습 구조, 참여자 포이즈닝, 업데이트 추론, 안전 집계·강건한 집계 | 6.1.3 | 확장 | ✅ 검증 반영 |
+| 06 | `ml-security-in-practice.md` | 방어 선택 지도, 모델 보호(워터마킹·지문)·머신 언러닝, 적용·점검 | 3.6.3, 4.3.5, 5.7.5 | 확장 | ✅ 검증 반영 |
+
+문서별 메모:
+- 02·LLM Data & Model Poisoning: 일반 원리는 02, LLM 단계별 오염·RAG 오염은 LLM 문서.
+- 04: 질의 폭증·비용은 Unbounded Consumption, 민감 정보 노출 경로는 Sensitive Information Disclosure로 링크.
+- 오염 비율과 효과의 일반 수치는 쓰지 않는다(연구 조건 의존).
+- OWASP ML Top 10은 판을 고정하지 않으므로 항목 번호·이름을 쓰지 않거나 판을 함께 적는다.
+
+### AI Governance & Risk (`ai-security/ai-governance/`)
+
+README 큰그림 ✅ 검증 반영. 문서 10개 계획(핵심 7·확장 3). ISC2 AI Security Domain 2(2.1~2.7)의 목표를 문서로 나눈다. Responsible AI 원칙의 개념은 Fundamentals `ai-security-vs-safety.md`, 일반 GRC는 Security Fundamentals 09를 기반으로 링크하고 AI 고유 차이만 쓴다. 법·규제 문서는 관할·적용 대상·의무 주체를 먼저 정리하고, 지침(*NIST AI RMF*)·표준(*ISO/IEC 42001*)을 법적 의무처럼 쓰지 않는다. 유료 표준은 명칭·역할·공개 요약만.
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | ISC2 대상 | 과정 | 상태 |
+|:---:|---|---|---|:---:|:---:|
+| 01 | `ai-governance-fundamentals.md` | AI 거버넌스와 일반 IT 거버넌스의 차이(별개 체계가 아닌 확장), 조직 통치기구의 AI 감독(*ISO/IEC 38507*), 정책·표준·절차, AI 사용 사례 목록, 조직 역할, 그림자 AI | 2.1.2~2.1.5, 2.6.3 | 핵심 | ✅(검증 반영) |
+| 02 | `nist-ai-rmf.md` | *NIST AI RMF 1.0* Govern·Map·Measure·Manage, *NIST AI 600-1* 프로파일, 적용과 한계 | 2.1.1, 2.3.1 | 핵심 | ✅(검증 반영) |
+| 03 | `iso-iec-42001-ai-management-system.md` | 관리체계 요구 구조, 인증과 인증기관 요구사항(*ISO/IEC 42006*), *ISO/IEC 23894*·*22989* 관계, AI 시스템 수명주기 프로세스(*ISO/IEC 5338*) 연결, *ISO/IEC 27001* 통합 | 2.1.1 | 핵심 | ✅(검증 반영) |
+| 04 | `ai-regulation-landscape.md` | EU AI Act 위험 기반 구조·적용 범위(역외 적용 조건)·의무 주체, 계약상 의무 배분의 한계(제공자 지위 예외·GDPR 컨트롤러/프로세서), 조화표준과 적합성 추정, 대한민국 인공지능기본법 사례를 포함한 관할별 접근 유형 | 2.1.1 | 핵심 | ✅(검증 반영) |
+| 05 | `ai-risk-impact-assessment.md` | 사용 사례 위험 등급, 영향 평가(*ISO/IEC 42005*·EU AI Act 기본권 영향 평가·GDPR 개인정보 영향 평가는 서로 다른 제도), 위험 정량화·매핑, 처리, 재평가 계기 | 2.3.1~2.3.5 | 핵심 | ✅(검증 반영) |
+| 06 | `responsible-ai-fairness-transparency.md` | 편향·공정성 완화, 설명 가능성, 모델·데이터 문서, 시스템 영향, 합성 콘텐츠 표시 | 2.2.2~2.2.4, 2.6.5 | 핵심 | ✅(검증 반영) |
+| 07 | `human-oversight-accountability-audit.md` | HITL·HOTL, 개입·승인 권한, 거버넌스 산출물, 내부·외부 감사 | 2.6.1, 2.6.2, 2.6.4, 2.6.6 | 핵심 | ✅(검증 반영) |
+| 08 | `ai-data-privacy-ip-governance.md` | 규제·민감 데이터, 학습 데이터 지식재산, 파생 데이터, 데이터 수명주기·품질(*ISO/IEC 8183*·*5259*), 보존·삭제, 동의 | 2.4.1~2.4.5 | 확장 | ✅(검증 반영) |
+| 09 | `ai-third-party-supply-chain-governance.md` | 외부 AI 실사, 구매 통제·SLA·사고 통지, AIBOM, 공동 책임, 기밀 컴퓨팅 | 2.5.1~2.5.5 | 확장 | ✅(검증 반영) |
+| 10 | `ai-governance-in-practice.md` | 정책 운영, 교육·역량, 점검 절차, 발견사항 정리 | 2.7.1~2.7.3 | 확장 | ✅(검증 반영) |
+
+문서별 메모:
+- 04: EU AI Act의 적용 시점·세부 의무와 각국 법은 공식 출처로 확인한 값만 쓰고, 확인되지 않으면 쓰지 않는다. 관할 비교는 한 관할의 원칙을 다른 관할에 일반화하지 않는다.
+- 03: *ISO/IEC* 원문을 옮기지 않는다. 인증이 법적 적합성을 의미하지 않는다.
+- 05: 일반 위험 평가는 Security Fundamentals 링크, AI 고유(등급·영향 평가·재평가 계기)만 쓴다. CVSS 한계는 risk-scoring 링크.
+- 06: 원칙 목록·개념은 `ai-security-vs-safety.md` 3.2에 있으므로 중복하지 않는다.
+- 08·06: 머신 언러닝 기술은 ML Security in Practice 3.3 링크, 법적 효과는 관할별로 한정.
+- 10: 점검 항목·보고서 양식은 AI Security Assessment 링크, 교육 일반은 `security-awareness-training.md` 링크.
+### AI Infrastructure Security (`ai-security/ai-infrastructure-security/`)
+
+README 큰그림 ✅(작성, 검증 대기). 문서 9개 계획(핵심 5·확장 4). ISC2 AI Security Domain 3(3.4~3.6)·4(4.1~4.7)·5(5.1~5.7)의 인프라·운영 목표를 문서로 나눈다. 일반 클라우드·컨테이너·IAM·로깅은 Cloud Security·Security Fundamentals로 링크하고 AI에서 달라지는 점만 쓴다. 공급망 공격·기술 통제는 `llm-supply-chain.md`, 공급자 실사·계약은 AI Governance 09, 질의 폭주는 `unbounded-consumption.md`, 에이전트 권한 위협은 `excessive-agency.md`로 링크한다. 사업자 기능명을 일반 개념처럼 쓰지 않는다.
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | ISC2 대상 | 과정 | 상태 |
+|:---:|---|---|---|:---:|:---:|
+| 01 | `ai-infrastructure-fundamentals.md` | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형 vs 자체 운영), 공격 표면·신뢰 경계, 구조적 절충 | 4.1.1, 4.1.3, 4.1.4, 4.2.1 | 핵심 | ✅(작성, 검증 대기) |
+| 02 | `gpu-accelerator-security.md` | 멀티테넌트 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 전력·냉각 등 물리 환경 | 4.2.2(일부), 4.2.4, 4.2.5 | 확장 | ⬜ |
+| 03 | `model-serving-inference-security.md` | 서빙 스택, 추론 API 인증·권한·쿼터, 입력 한계, 워크로드 격리·샌드박스, 가용성 통제 | 4.2.2, 4.2.3, 3.6.5 | 핵심 | ✅(작성, 검증 대기) |
+| 04 | `mlops-llmops-pipeline-security.md` | 데이터 수집·학습·평가·배포 파이프라인, 실험·노트북 환경, 모델 저장소·승인, 검증 게이트, 롤백, 계보 | 4.3.1~4.3.5, 3.5.2~3.5.4 | 핵심 | ✅(검증 반영) |
+| 05 | `model-data-asset-protection.md` | 가중치·데이터셋 기밀성·무결성, 암호화·키 관리, 비밀 관리, 저장소 접근, 서명·버전, 삭제 | 3.4.3, 3.4.4, 3.4.6, 3.6.1, 3.6.3, 3.6.4, 4.5.5 | 핵심 | ✅(검증 반영) |
+| 06 | `ai-workload-identity-access.md` | 비인간 신원, 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 4.5.1~4.5.4, 4.6.1~4.6.4, 4.7.1~4.7.4 | 핵심 | ⬜ |
+| 07 | `ai-telemetry-detection-posture.md` | 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록 | 3.5.5, 3.5.6, 5.1.5, 5.2.1~5.2.5, 5.3.1~5.3.5, 5.4.1~5.4.5 | 확장 | ⬜ |
+| 08 | `ai-incident-response-recovery.md` | AI 사고 분류, 에스컬레이션, 격리 조치, 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 5.1.2~5.1.4, 5.5.1~5.5.5, 5.6.1~5.6.5, 5.7.1~5.7.5 | 확장 | ⬜ |
+| 09 | `ai-infrastructure-in-practice.md` | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토, 문서별 핵심 점검 질문 | (연결) | 확장 | ⬜ |
+
+문서별 메모:
+- 02: 사업자·제품별 하드웨어 분할·기밀 컴퓨팅 기능명을 일반 개념처럼 쓰지 않는다. 효과는 위협 모델·증명·신뢰 범위 조건부로 쓴다.
+- 03: 요청 폭주·모델 복제 위협은 `unbounded-consumption.md`에 있으므로 서빙 쪽 통제만 쓴다.
+- 04: CI/CD 일반은 Security Fundamentals 링크, 데이터·모델 아티팩트 특성만 쓴다. 학습 데이터 오염 공격은 링크.
+- 05: 변조·악성 모델 파일 공격은 `llm-supply-chain.md`에 링크하고 저장소·서명·키 인프라 통제만 쓴다.
+- 06: 에이전트 권한 위협은 `excessive-agency.md`, 일반 워크로드 신원은 `workload-identity.md`·Cloud IAM 링크.
+- 07: 로그에 남는 민감 정보 노출 경로는 `sensitive-information-disclosure.md`에 있으므로 수집·마스킹·보존 설계만 쓴다.
+- 08: 일반 사고 대응은 `incident-response.md` 링크, AI 고유 격리(모델 롤백·킬 스위치)·증거(모델 상태·가중치·데이터 스냅숏)만 쓴다. 머신 언러닝은 ML Security in Practice 3.3 링크.
+- 검증 때 확인: *NIST SP 800-218A*·CISA/NSA 공동 지침 두 건의 명칭·지위, AISVS 인프라 관련 장 구성(원문 대조 후에만 인용), GPU 메모리 잔존·공유 격리의 일반화 수준.
 
 ## 4-P. PQC Security (`pqc-security/`) — 🟡
 
