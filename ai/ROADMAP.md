@@ -50,13 +50,13 @@ security-knowledge-base/
 │   ├── security-risks/01~10/             🟡 대표 문서 약 10건 우선
 │   └── references/                       ⬜
 ├── cloud-security/                       ── CCSP 범위의 중심 (9개 하위영역 + references)   ✅ 문서 작성·검증 완료 (국내 인증 항목만 보류)
-├── ai-security/                          ── 7개 하위영역 + references   🟡 Fundamentals 7/7·LLM Security 11/11 완료, 나머지 하위영역 진행 예정
+├── ai-security/                          ── 7개 하위영역 + references   ✅ 문서 작성·검증 완료
 ├── pqc-security/                         ── 양자 전환 (6개 하위영역 + references)   🟡 영역 README 큰그림, 하위영역 스텁
 ├── certifications/                       ➕ 자격증 맵
 │   ├── README.md                         자격증 맵 개요
 │   ├── cissp/                            README + 도메인 8개 페이지
-│   ├── ccsp/                             README + 도메인 6개 페이지 🟡 뼈대(목표·문서 연결), 설명은 Cloud Security 진행과 함께
-│   └── isc2-ai-security/                 README + 도메인 6개 페이지 🟡 뼈대(파일럿판 기준, 목표·문서 연결), 설명은 AI Security 진행과 함께
+│   ├── ccsp/                             README + 도메인 6개 페이지 ✅ 설명 완료(D1~D6 검증 반영)
+│   └── isc2-ai-security/                 README + 도메인 6개 페이지 ✅ 설명 완료(파일럿판 기준, 정식판 공개 시 재대조)
 ├── about/                                ➕ 포트폴리오용
 │   ├── methodology.md                    작성·검증 방법론 (1차 자료, 외부 검증, 자동 점검)
 │   └── roadmap.md                        공개용 진행 현황·계획 (이 파일의 공개 요약)
@@ -105,8 +105,8 @@ SUMMARY 최상위 묶음: `Security Fundamentals` / `Cloud Security` / `AI Secur
 | **0. Fundamentals 1차 완성** ✅ | 08 Web & Application Security 완료 | 08 전 문서 ✅ |
 | **1. CISSP 범위 확장** ✅ | ① `certifications/` 뼈대 + CISSP README + 샘플 도메인 페이지(D5 IAM) ② 09 Governance·Risk·Compliance ③ 10 Asset & Data ④ 11 Business Continuity ⑤ 12 Network ⑥ 13 Physical. 하위영역이 끝날 때마다 해당 도메인 페이지 연결 갱신 | CISSP 도메인 페이지 8개, 커버리지 표에서 "작성 예정" 0 |
 | **2. 공개 준비·공개** | 사이트 정리(스텁 묶음/숨김), 첫 페이지 개편, `about/` 작성, 6절 공개 조건 확인 → GitBook 공개, 포트폴리오에서 링크 | 공개 |
-| **3. CCSP 범위 확장** 🟡 | ① Cloud Security 영역 README·Fundamentals README 큰그림 ✅ ② Fundamentals 7/7 ✅ ③ References ✅ ④ IAM 4/4 ✅ ⑤ Cloud Native 5/5 ✅ ⑥ Cloud SecOps 5/5 ✅ ⑦ Posture & Compliance 6/6 ✅ ⑧ Assessment 4/4 ✅ ⑨ Data Protection 5/5·Network 2/2 ✅. 남은 일: CCSP 도메인 페이지 6개 설명 완성, Fundamentals 일반 공백 보강(`ai/CURRICULUM.md` 3절), 국내 인증(ISMS-P·CSAP) 항목(사용자 결정 대기), AI 관련 목표(1.6.2·1.6.4·1.6.5·2.9.x)는 4단계 후 연결 | CCSP 도메인 페이지 6개 설명 완료, "작성 예정" 0 |
-| **4. AI Security 범위 확장** 🟡 | ① README 큰그림 ✅ ② Fundamentals 7/7 ✅ ③ LLM Security 11/11 ✅ ④ AI Security Assessment ✅ ⑤ AI Governance ⑥ ML Security ✅(문서 작성)·AI Infrastructure ⑦ Telecom AI ⑧ References. `certifications/isc2-ai-security/` 설명 완성. 시작 전 Outline 정식판 공개 여부 확인·tsv 재대조 | AI Security 도메인 페이지 6개 |
+| **3. CCSP 범위 확장** 🟡 | ① Cloud Security 영역 README·Fundamentals README 큰그림 ✅ ② Fundamentals 7/7 ✅ ③ References ✅ ④ IAM 4/4 ✅ ⑤ Cloud Native 5/5 ✅ ⑥ Cloud SecOps 5/5 ✅ ⑦ Posture & Compliance 6/6 ✅ ⑧ Assessment 4/4 ✅ ⑨ Data Protection 5/5·Network 2/2 ✅. 남은 일: CCSP 도메인 페이지 6개 설명 완성 ✅(D1~D6 설명 완료·검증 반영), Fundamentals 일반 공백 보강 ✅(`ai/CURRICULUM.md` 3절, 새 보강 4건 검증 반영), 국내 인증(ISMS-P·CSAP) 항목(사용자 결정 대기), AI 관련 목표(1.6.2·1.6.4·1.6.5·2.9.x) AI 문서로 연결 ✅ | CCSP 도메인 페이지 6개 설명 완료, "작성 예정" 0 |
+| **4. AI Security 범위 확장** ✅ | ① README 큰그림 ✅ ② Fundamentals 7/7 ✅ ③ LLM Security 11/11 ✅ ④ AI Security Assessment ✅ ⑤ AI Governance ✅ ⑥ ML Security ✅·AI Infrastructure ✅ ⑦ Telecom AI ✅ ⑧ References ✅. `certifications/isc2-ai-security/` 6개 도메인 설명 완료(D1~D6 검증 반영). Outline 정식판 공개 여부는 웹 확인이 안 되어 파일럿판 기준 유지 — 정식판 공개 시 tsv 재대조(사용자 확인) | AI Security 도메인 페이지 6개 |
 | **4-P. PQC Security** 🟡 | ① 영역 README 큰그림 + 하위영역 스텁 🟡 검증 대기 ② Fundamentals ③ Standards & Policy · References ④ Protocols & PKI ⑤ Migration ⑥ Domain Applications ⑦ Assessment. 세부 순서·시작 시점은 사용자 결정(3단계 Cloud와의 순서) | 하위영역 README·문서 완성 |
 | **5. 5G** | 카테고리 01~10마다 대표 위협 1건씩 10항목 템플릿으로 완성 → 나머지 스텁 | 대표 문서 약 10건 ✅ |
 | **6. 확장** | 영어판(`ai/i18n-strategy.md`) | — |

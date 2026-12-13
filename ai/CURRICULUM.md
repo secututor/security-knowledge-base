@@ -396,6 +396,11 @@
 | `governance-risk-compliance/legal-regulatory-investigations.md` | SOX, *ISO/IEC 27050*, 27041·27042·27043, 규제 산업(NERC CIP·HITECH) | 6.1.4, 6.1.5, 6.3.12, 6.4.3 |
 | `governance-risk-compliance/personnel-third-party-security.md` | MSA·SOW, 종속·존속 가능성·에스크로, 사이버 보험 | 6.5.1~6.5.3 |
 
+처리 결과 (✅ 검증 반영):
+- 이미 있음 → 닫음: 폭포수·애자일(secure-development-fundamentals 3.3), QA(secure-development-fundamentals 3.1·3.5, security-requirements 3.6, security-testing 3.8 — D4 4.4.3이 연결), DAM·XML 방화벽(data-protection-technologies, cloud-network-controls 3.8·3.9 — 일반 개념으로 서술됨).
+- 클라우드 문서가 일반 수준으로 다룸 → 관련 문서 링크만 추가: legal-regulatory-investigations(SOX·27050·27037~27043·NERC CIP·HITECH → cloud-legal-privacy·cloud-audit 3.8·cloud-forensics 5.1), personnel-third-party-security(MSA·SOW·종속·에스크로·보험 → cloud-contracts-vendor-management).
+- 새로 보강 ✅: threat-modeling-methodologies 3.8 ATASM(기존 3.8 → 3.9, 개요·선택 표·출처 행), secure-coding 5.3 SAFECode 행·출처, privacy 3.1 GAPP·3.3 PIPEDA·DPDP 행·FERPA·규제 대상 vs 계약상 데이터(PHI·PII·PCI DSS)·출처, compliance-audit 3.2 갭 분석·RCSA·5.4 SSAE·ISAE 3000/3402·출처. CCSP D4 4.3.2·4.3.4, D6 6.2.4·6.3.6 연결과 D6 커버리지 문구 갱신.
+
 - 보강은 해당 클라우드 하위영역을 쓸 때 함께 한다(클라우드 문서가 링크할 일반 개념을 먼저 채움).
 
 ## 4. AI Security (`ai-security/`) — 🟡 (4단계, Fundamentals ✅ 7/7, LLM Security ✅ 11/11, AI Security Assessment ✅ 7/7 문서 작성, ML Security ✅ README·01~06 검증 반영, AI Governance & Risk 🟡 README·01~04)
@@ -513,19 +518,19 @@ README 큰그림 ✅ 검증 반영. 문서 10개 계획(핵심 7·확장 3). ISC
 - 10: 점검 항목·보고서 양식은 AI Security Assessment 링크, 교육 일반은 `security-awareness-training.md` 링크.
 ### AI Infrastructure Security (`ai-security/ai-infrastructure-security/`)
 
-README 큰그림 ✅(작성, 검증 대기). 문서 9개 계획(핵심 5·확장 4). ISC2 AI Security Domain 3(3.4~3.6)·4(4.1~4.7)·5(5.1~5.7)의 인프라·운영 목표를 문서로 나눈다. 일반 클라우드·컨테이너·IAM·로깅은 Cloud Security·Security Fundamentals로 링크하고 AI에서 달라지는 점만 쓴다. 공급망 공격·기술 통제는 `llm-supply-chain.md`, 공급자 실사·계약은 AI Governance 09, 질의 폭주는 `unbounded-consumption.md`, 에이전트 권한 위협은 `excessive-agency.md`로 링크한다. 사업자 기능명을 일반 개념처럼 쓰지 않는다.
+README 큰그림 ✅(검증 반영). 문서 9개 작성·검증 반영(핵심 5·확장 4). ISC2 AI Security Domain 3(3.4~3.6)·4(4.1~4.7)·5(5.1~5.7)의 인프라·운영 목표를 문서로 나눈다. 일반 클라우드·컨테이너·IAM·로깅은 Cloud Security·Security Fundamentals로 링크하고 AI에서 달라지는 점만 쓴다. 공급망 공격·기술 통제는 `llm-supply-chain.md`, 공급자 실사·계약은 AI Governance 09, 질의 폭주는 `unbounded-consumption.md`, 에이전트 권한 위협은 `excessive-agency.md`로 링크한다. 사업자 기능명을 일반 개념처럼 쓰지 않는다.
 
 | 순서 | 파일명 | 범위 (README 문서 목록 기준) | ISC2 대상 | 과정 | 상태 |
 |:---:|---|---|---|:---:|:---:|
 | 01 | `ai-infrastructure-fundamentals.md` | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형 vs 자체 운영), 공격 표면·신뢰 경계, 구조적 절충 | 4.1.1, 4.1.3, 4.1.4, 4.2.1 | 핵심 | ✅(작성, 검증 대기) |
-| 02 | `gpu-accelerator-security.md` | 멀티테넌트 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 전력·냉각 등 물리 환경 | 4.2.2(일부), 4.2.4, 4.2.5 | 확장 | ⬜ |
+| 02 | `gpu-accelerator-security.md` | 멀티테넌트 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 전력·냉각 등 물리 환경 | 4.2.2(일부), 4.2.4, 4.2.5 | 확장 | ✅(검증 반영) |
 | 03 | `model-serving-inference-security.md` | 서빙 스택, 추론 API 인증·권한·쿼터, 입력 한계, 워크로드 격리·샌드박스, 가용성 통제 | 4.2.2, 4.2.3, 3.6.5 | 핵심 | ✅(작성, 검증 대기) |
 | 04 | `mlops-llmops-pipeline-security.md` | 데이터 수집·학습·평가·배포 파이프라인, 실험·노트북 환경, 모델 저장소·승인, 검증 게이트, 롤백, 계보 | 4.3.1~4.3.5, 3.5.2~3.5.4 | 핵심 | ✅(검증 반영) |
 | 05 | `model-data-asset-protection.md` | 가중치·데이터셋 기밀성·무결성, 암호화·키 관리, 비밀 관리, 저장소 접근, 서명·버전, 삭제 | 3.4.3, 3.4.4, 3.4.6, 3.6.1, 3.6.3, 3.6.4, 4.5.5 | 핵심 | ✅(검증 반영) |
-| 06 | `ai-workload-identity-access.md` | 비인간 신원, 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 4.5.1~4.5.4, 4.6.1~4.6.4, 4.7.1~4.7.4 | 핵심 | ⬜ |
-| 07 | `ai-telemetry-detection-posture.md` | 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록 | 3.5.5, 3.5.6, 5.1.5, 5.2.1~5.2.5, 5.3.1~5.3.5, 5.4.1~5.4.5 | 확장 | ⬜ |
-| 08 | `ai-incident-response-recovery.md` | AI 사고 분류, 에스컬레이션, 격리 조치, 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 5.1.2~5.1.4, 5.5.1~5.5.5, 5.6.1~5.6.5, 5.7.1~5.7.5 | 확장 | ⬜ |
-| 09 | `ai-infrastructure-in-practice.md` | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토, 문서별 핵심 점검 질문 | (연결) | 확장 | ⬜ |
+| 06 | `ai-workload-identity-access.md` | 비인간 신원, 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 4.5.1~4.5.4, 4.6.1~4.6.4, 4.7.1~4.7.4 | 핵심 | ✅(검증 반영) |
+| 07 | `ai-telemetry-detection-posture.md` | 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록 | 3.5.5, 3.5.6, 5.1.5, 5.2.1~5.2.5, 5.3.1~5.3.5, 5.4.1~5.4.5 | 확장 | ✅(검증 반영) |
+| 08 | `ai-incident-response-recovery.md` | AI 사고 분류, 에스컬레이션, 격리 조치, 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 5.1.2~5.1.4, 5.5.1~5.5.5, 5.6.1~5.6.5, 5.7.1~5.7.5 | 확장 | ✅(검증 반영) |
+| 09 | `ai-infrastructure-in-practice.md` | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토, 문서별 핵심 점검 질문 | (연결) | 확장 | ✅(검증 반영) |
 
 문서별 메모:
 - 02: 사업자·제품별 하드웨어 분할·기밀 컴퓨팅 기능명을 일반 개념처럼 쓰지 않는다. 효과는 위협 모델·증명·신뢰 범위 조건부로 쓴다.
@@ -536,6 +541,29 @@ README 큰그림 ✅(작성, 검증 대기). 문서 9개 계획(핵심 5·확장
 - 07: 로그에 남는 민감 정보 노출 경로는 `sensitive-information-disclosure.md`에 있으므로 수집·마스킹·보존 설계만 쓴다.
 - 08: 일반 사고 대응은 `incident-response.md` 링크, AI 고유 격리(모델 롤백·킬 스위치)·증거(모델 상태·가중치·데이터 스냅숏)만 쓴다. 머신 언러닝은 ML Security in Practice 3.3 링크.
 - 검증 때 확인: *NIST SP 800-218A*·CISA/NSA 공동 지침 두 건의 명칭·지위, AISVS 인프라 관련 장 구성(원문 대조 후에만 인용), GPU 메모리 잔존·공유 격리의 일반화 수준.
+
+### Telecom AI Security (`ai-security/telecom-ai-security/`)
+
+README 큰그림 ✅(검증 반영). 문서 5개 작성·검증 반영(핵심 3·확장 2), 하위영역 마무리 harvest ✅. ISC2 대상 목표 없음(통신 특화). 5G 망 요소 위협 본문은 `5g-security/security-risks/`(08·09·06·07·03·01), 일반 AI 공격 원리는 ML·LLM Security, 기반 통제는 AI Infrastructure로 링크하고 통신망 구조에서 달라지는 점만 쓴다. 5G 위협 문서는 현재 스텁이 많으므로 내용을 거기에 기대지 않고 링크만 한다. TR(연구)과 TS(규격), O-RAN과 3GPP, 표준 정의와 사업자 배치를 구분한다.
+
+| 순서 | 파일명 | 범위 (README 문서 목록 기준) | 과정 | 상태 |
+|:---:|---|---|:---:|:---:|
+| 01 | `telecom-ai-fundamentals.md` | 사용 위치(RAN·코어 분석·관리 자동화·운영·보안), 제어 루프 시간 규모, 데이터 원천·흐름, 다중 공급자 신뢰 경계, 일반 AI와 다른 점 | 핵심 | ✅(검증 반영) |
+| 02 | `ran-ai-ml-security.md` | RIC 플랫폼·xApp·rApp, 인터페이스의 데이터·정책·모델 흐름, 측정 데이터 위조·오염, 제어 모델 회피, 제3자 앱·모델 반입, 앱 간 충돌, 무선 접속 구간 AI | 핵심 | ✅(검증 반영) |
+| 03 | `network-analytics-automation-security.md` | NWDAF·관리 분석, 분석 데이터 수집·인가, 분석 결과 오염, 가입자 정보 추론, 폐루프·의도 기반 관리 안전 장치, 슬라이스 관리 연계 | 핵심 | ✅(검증 반영) |
+| 04 | `ai-network-operations-security.md` | 운영 자동화·LLM 운영 보조·에이전트 권한·승인, AI 기반 위협 탐지와 회피, 오탐·미탐 비용 | 확장 | ✅(검증 반영) |
+| 05 | `telecom-ai-security-in-practice.md` | 운영자·공급자·앱 개발자별 점검, AI 문서·5G 위협 문서 연결, 규제 확인 질문, 문서별 점검 질문 | 확장 | ✅(검증 반영) |
+
+문서별 메모:
+- 02: RIC 장악·E2/A1 공격 자체는 5G 09 문서 링크, AI 관점(모델·학습 데이터·앱 반입·앱 간 충돌)만. xApp(준실시간 제어)과 rApp(장기 분석·정책·보강 정보, 직접 제어 아님)의 역할을 섞지 않는다. 인터페이스 보안과 앱 워크로드 권한을 구분한다. 인터페이스별 기능(E2·A1·O1·R1)은 O-RAN 원문 대조 후에만 세부 서술.
+- 03: NWDAF 기능·서비스 이름은 *TS 23.288* 원문 대조 전에는 일반 서술. 분석 결과 소비자 인가는 *TS 33.501* 기반 서비스 접근 인가로 링크.
+- 04: 에이전트 권한 위협은 `excessive-agency.md`, 탐지 일반은 `threat-detection.md` 링크. 망 운영 권한 맥락만.
+- 05: 새 사실 없이 01~04와 AI·5G 문서를 잇는 지도. 규제는 관할·적용 대상·의무 주체를 붙인다.
+- 검증 때 확인: O-RAN 제어 루프 시간 구분, *TS 28.104*·*28.105*·*TR 37.817*·*TR 38.843* 명칭·성격, NSA·CISA O-RAN 지침 명칭, O-RAN 규격의 AI/ML 작업 흐름 명칭.
+
+### References (`ai-security/references/`)
+
+README 한 페이지 정의집 ✅(검증 반영). 기준판 표(영역 README와 일치), 자료를 읽을 때의 구분(mermaid 역할 지도), 자료별 정의(OWASP·ATLAS·NIST·ISO/IEC·정부 기관 공동 지침·업계 프레임워크·법·통신 규격은 5G 참조로). 일반 표준은 Security Fundamentals References, 3GPP·O-RAN은 5G References로 링크. 내용은 각 하위영역 README 3절의 검증 반영 서술만 모음(새 사실 없음). 이전의 코드 열(OWASP-LLM 등)은 다른 문서에서 쓰지 않아 삭제.
 
 ## 4-P. PQC Security (`pqc-security/`) — 🟡
 

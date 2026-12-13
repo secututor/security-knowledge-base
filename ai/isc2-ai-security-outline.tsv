@@ -23,7 +23,7 @@ D1	Artificial Intelligence (AI) Concepts and Security Fundamentals	10
 1.3.2	Lifecycle degradation (e.g., model, data, and behavioral drift)
 1.3.3	Model collapse
 1.3.4	Standard evaluation metrics and benchmarks
-1.3.5	Operational modes (e.g., Human-in-the-Loop (HITL) vs. automated execution) Artificial Intelligence Security
+1.3.5	Operational modes (e.g., Human-in-the-Loop (HITL) vs. automated execution)
 1.4	Apply Data Management and Privacy in AI
 1.4.1	Data types and collection parameters (e.g., structured vs. unstructured)
 1.4.2	Data lifecycle stages (e.g., acquisition, extraction, cleaning, transformation, labeling)
@@ -43,7 +43,7 @@ D1	Artificial Intelligence (AI) Concepts and Security Fundamentals	10
 1.7	Analyze AI Solutions and Use Cases
 1.7.1	AI deployments in business workflows and software development
 1.7.2	Industry-specific use cases (e.g., healthcare, finance, law enforcement)
-1.7.3	AI for security operations (e.g., threat analysis, vulnerability management, security automation) Artificial Intelligence Security
+1.7.3	AI for security operations (e.g., threat analysis, vulnerability management, security automation)
 D2	AI Governance, Ethics, Risk, and Compliance	17
 2.1	Establish AI Governance, Frameworks, and Policies
 2.1.1	Core AI regulations and standards (e.g., European Union (EU) AI Act, NIST AI Risk Management Framework (AI RMF), International Organization for Standardization/International Electrotechnical Commission (ISO/IEC) 42001, General Data Protection Regulation (GDPR))
@@ -67,7 +67,7 @@ D2	AI Governance, Ethics, Risk, and Compliance	17
 2.4.2	IP, copyright compliance, and fair use of training data
 2.4.3	Risks of data derivation and regulatory contamination
 2.4.4	Data retention and deletion management
-2.4.5	Consent mechanisms for data collection and public data usage Artificial Intelligence Security
+2.4.5	Consent mechanisms for data collection and public data usage
 2.5	Manage Third-Party and AI Supply Chain Risks
 2.5.1	Third-party AI due diligence and provider security controls
 2.5.2	Procurement controls, security Service-Level Agreements (SLA), and incident notification rights
@@ -84,7 +84,7 @@ D2	AI Governance, Ethics, Risk, and Compliance	17
 2.7	Develop AI Security Education and Awareness
 2.7.1	Skills assessments and gap analyses for AI operator competence
 2.7.2	Role-based AI security and ethics training programs
-2.7.3	Metrics for training program effectiveness and risk-aware culture Artificial Intelligence Security
+2.7.3	Metrics for training program effectiveness and risk-aware culture
 D3	AI Data Management, Privacy, and Model Security	19
 3.1	Establish AI Data Governance, Lineage, and Accountability
 3.1.1	Data ownership roles (e.g., information owner, steward, controller)
@@ -103,7 +103,7 @@ D3	AI Data Management, Privacy, and Model Security	19
 3.3.2	Mitigation of data poisoning, backdoors, and extraction threats
 3.3.3	Protection against unauthorized label modification and malicious datasets
 3.3.4	Dataset tampering and versioning
-3.3.5	Recursive training data security and synthetic data trustworthiness Artificial Intelligence Security
+3.3.5	Recursive training data security and synthetic data trustworthiness
 3.4	Apply Cryptographic and Data Protection Solutions
 3.4.1	Data Security Posture Management (DSPM)
 3.4.2	Data Loss Prevention (DLP) and semantic filtering on AI inputs/outputs
@@ -127,7 +127,7 @@ D3	AI Data Management, Privacy, and Model Security	19
 3.7	Assess AI Data and Model Supply Chain Risks
 3.7.1	Supply chain risk assessments for third-party, open, and public datasets
 3.7.2	Provenance and authenticity verification for third-party vendors
-3.7.3	Risks associated with foundation and pre-trained models Artificial Intelligence Security
+3.7.3	Risks associated with foundation and pre-trained models
 D4	Secure AI Architecture, Engineering, and Identity and Access Management (IAM)	18
 4.1	Apply AI Architecture and Secure Design Principles
 4.1.1	AI-specific security strategies (e.g., Zero Trust (ZT), Defense-in-Depth (DiD), Privacy-by-Design, Secure Defaults)
@@ -146,7 +146,7 @@ D4	Secure AI Architecture, Engineering, and Identity and Access Management (IAM)
 4.3.2	Integrity and confidentiality controls for data ingestion and transformation
 4.3.3	Lineage tracking for fine-tuning
 4.3.4	Validation checkpoints and pipeline gating patterns
-4.3.5	Data unlearning capabilities for trained artifacts Artificial Intelligence Security
+4.3.5	Data unlearning capabilities for trained artifacts
 4.4	Design and Implement AI Guardrails and Controls
 4.4.1	AI input/output handling (e.g., prompt sanitization, content filtering, context boundary validation)
 4.4.2	Architectural guardrails for autonomous AI behavior (e.g., harness, orchestration)
@@ -167,7 +167,7 @@ D4	Secure AI Architecture, Engineering, and Identity and Access Management (IAM)
 4.7.1	AI identity inventories (e.g., human, non-human)
 4.7.2	Provisioning and deprovisioning transitions
 4.7.3	Periodic access reviews and Identity Security Posture Management (ISPM)
-4.7.4	Audit of AI resource utilization (e.g., token accounting, rate limits, session time-outs) Artificial Intelligence Security
+4.7.4	Audit of AI resource utilization (e.g., token accounting, rate limits, session time-outs)
 D5	Secure AI Operations and Incident Response (IR)	19
 5.1	Establish AI SecOps Foundations and Operational Readiness
 5.1.1	Core security principles in AI operations (e.g., Principle of Least Privilege (PoLP), Separation of Duties (SoD))
@@ -186,7 +186,7 @@ D5	Secure AI Operations and Incident Response (IR)	19
 5.3.2	AI access and agency misuse (e.g., unauthorized identities, over-privileged agents)
 5.3.3	Secret exposure and tool execution anomalies
 5.3.4	AI asset and lifecycle integrity (e.g., data, knowledge bases, models, deployment pipelines)
-5.3.5	AI-driven security operations (e.g., User and Entity Behavior Analytics (UEBA), automated alert triage, threat hunting) Artificial Intelligence Security
+5.3.5	AI-driven security operations (e.g., User and Entity Behavior Analytics (UEBA), automated alert triage, threat hunting)
 5.4	Manage AI Vulnerabilities and Asset Posture
 5.4.1	Model vulnerability and exposure registers
 5.4.2	Context and consequence prioritization
@@ -210,7 +210,7 @@ D5	Secure AI Operations and Incident Response (IR)	19
 5.7.2	AI circuit breakers and kill switches
 5.7.3	Business Continuity and Disaster Recovery (BC/DR) plans and critical AI dependency mapping
 5.7.4	Post-incident reviews, lessons learned, and Tactics, Techniques, and Procedures (TTP) register updates
-5.7.5	Secure decommissioning, disposal, and remediation (e.g., machine unlearning, model termination) Artificial Intelligence Security
+5.7.5	Secure decommissioning, disposal, and remediation (e.g., machine unlearning, model termination)
 D6	AI Threats, Testing, and Lifecycle Management	17
 6.1	Conduct AI Threat Modeling and Intelligence
 6.1.1	Threat modeling methodologies for AI/ML pipelines (e.g., Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege (STRIDE), Process for Attack Simulation and Threat Analysis (PASTA), Multi-Agent Environment, Security, Threat, Risk, & Outcome (MAESTRO))
@@ -232,7 +232,7 @@ D6	AI Threats, Testing, and Lifecycle Management	17
 6.4.1	Scope, objectives, and test scenarios for AI security assessments
 6.4.2	Adversarial testing targeting GenAI, RAG, and Agentic AI architectures
 6.4.3	AI red teaming methodologies
-6.4.4	AI-assisted security tools for evaluating AI controls and novel attack paths Artificial Intelligence Security
+6.4.4	AI-assisted security tools for evaluating AI controls and novel attack paths
 6.5	Evaluate, Validate, and Report Assessment Findings
 6.5.1	Triage of assessment findings (e.g., severity, exploitability, reproducibility, business impact)
 6.5.2	Differentiation between security vulnerabilities and model limitations (e.g., hallucinations)

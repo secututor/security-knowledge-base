@@ -331,3 +331,15 @@
 전이성	Transferability
 드리프트	Drift
 자동화 편향	Automation Bias
+부채널	Side Channel
+제로 트러스트	Zero Trust
+회로 차단기	Circuit Breaker
+킬 스위치	Kill Switch
+원격 증명	Remote Attestation
+비인간 신원	Non-Human Identity
+구성 드리프트	Configuration Drift
+# --- 통신 AI
+폐루프	Closed Loop
+의도 기반 관리	Intent-based Management
+경보 피로	Alert Fatigue
+충돌 완화	Conflict Mitigation
