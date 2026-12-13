@@ -10,6 +10,7 @@
 | 중심 | 방법론·자료 | 한 줄 요약 |
 |------|-------------|-----------|
 | 비즈니스 위험 | PASTA | 사업 목표에서 출발해 공격을 시뮬레이션하고 위험으로 끝나는 7단계 절차 |
+| 시스템 구조 | ATASM | 구조를 먼저 이해하고 위협·공격 표면(Attack Surface)·완화 순서로 보는 설계 검토 흐름 |
 | 개인정보 | LINDDUN | STRIDE의 프라이버시 버전. 연결·식별·추적 위협을 찾는다 |
 | 조직 자산 | OCTAVE 계열 | 조직의 핵심 정보 자산과 운영 위험을 평가한다 |
 | 공격자 행동 | Cyber Kill Chain, MITRE ATT&CK | 실제 공격자가 밟는 단계와 기법으로 위협을 본다 |
@@ -175,11 +176,27 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 - 영역 특화 자료는 일반 방법론으로 찾은 위협에 **그 영역 고유의 공격 기법**을 채워 넣는 데 쓴다.
 - 5G 위협 문서는 이런 자료를 근거로 작성되어 있다 → [5G Security Risks](../../5g-security/security-risks/README.md).
 
-### 3.8 무엇을 고를 것인가
+### 3.8 ATASM
+
+ATASM은 구조(Architecture) → 위협(Threats) → 공격 표면(Attack Surfaces) → 완화(Mitigations) 순서로 시스템을 보는 아키텍처 중심의 고수준 분석 흐름이다. 저자는 이를 고수준 과정의 뼈대(process armature)로 설명하며, PASTA처럼 단계별 산출물과 엄격한 순차 절차를 정하기보다 아키텍처에서 출발해 위협과 공격 표면을 잇고 방어책을 도출하는 분석 흐름을 준다.
+
+| 단계 | 하는 일 |
+|------|---------|
+| 구조 (Architecture) | 시스템의 목적, 논리·구성요소 아키텍처, 기능, 데이터·통신 흐름, 보호할 자산과 신뢰 경계를 이해한다 |
+| 위협 (Threats) | 이 시스템을 노릴 현실적인 공격자와 그 목표·공격 방법·능력을 파악한다 |
+| 공격 표면 (Attack Surfaces) | 아키텍처를 분해해 위협이 닿을 수 있는 진입·실행 지점을 찾고, 이미 있는 통제로 충분히 보호되는 표면을 걸러낸다 |
+| 완화 (Mitigations) | 기존 보호가 충분하지 않은 공격 표면에 추가 통제를 적용하고 심층 방어(Defense in Depth)를 구성한다 |
+
+- 구조를 먼저 이해한다는 점은 [Threat Modeling Fundamentals](threat-modeling-fundamentals.md)의 범위·DFD·신뢰 경계 정리와 같은 흐름이다. 위협 단계에서 [STRIDE](stride.md) 같은 분류를 함께 쓸 수 있다.
+- 저자는 시스템에 이미 있는 방어도 완화라고 부르므로, 기록할 때는 기존 통제와 새로 더하는 완화를 나눠 적는다. 위험 평가와 우선순위, 잔여 위험(Residual Risk)의 수용은 분석 결과를 바탕으로 조직의 위험 허용 수준에 따라 따로 판단하며, ATASM 단계의 고정 산출물이 아니다.
+- 위협을 공격자 관점에서 고를 때 현실성의 근거(위협 정보, 노출 정도)를 기록하지 않으면 분석자마다 결과가 달라진다.
+
+### 3.9 무엇을 고를 것인가
 
 | 상황 | 주 방법론 | 함께 쓸 것 |
 |------|-----------|------------|
 | 신규 기능·잦은 배포의 개발팀 | STRIDE | 핵심 목표 하나는 Attack Tree |
+| 보안 아키텍처 설계 검토 | ATASM | STRIDE(위협 단계) |
 | 결제·핵심 업무 시스템, 경영진 보고가 필요 | PASTA | STRIDE(3단계 분해), Attack Tree(6단계) |
 | 개인정보를 많이 다루는 서비스 | STRIDE + LINDDUN | 개인정보 영향평가 |
 | 조직 전체의 보안 투자 우선순위 | OCTAVE 계열, 조직 위험 평가 | 시스템별 STRIDE |
@@ -219,7 +236,7 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 | 4 | 대상에 맞는 위협 시나리오, 위협 정보 근거 |
 | 5 | 위협과 연결된 약점·취약점 목록(CWE·CVE(Common Vulnerabilities and Exposures)·진단 결과) |
 | 6 | 공격 트리, 공격 시나리오, 시뮬레이션·테스트 결과 |
-| 7 | 위험 등급, 사업 영향, 대응 계획과 잔여 위험(Residual Risk) |
+| 7 | 위험 등급, 사업 영향, 대응 계획과 잔여 위험 |
 
 - 5단계는 취약점 진단, 6단계는 모의해킹 결과를 입력으로 받을 수 있다. 운영 중인 시스템에 PASTA를 적용할 때 이 연결이 특히 쓸모 있다.
 
@@ -269,6 +286,7 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 |------|-------------------|
 | Tony UcedaVélez·Marco M. Morana, *Risk Centric Threat Modeling: Process for Attack Simulation and Threat Analysis* — PASTA를 체계적으로 소개한 대표 저서 | PASTA 7단계 |
 | LINDDUN (KU Leuven DistriNet) | LINDDUN 위협 유형, GO·PRO·MAESTRO |
+| Brook S. E. Schoenfield, *Securing Systems: Applied Security Architecture and Threat Models* — ATASM을 소개한 저서(CRC Press) | ATASM 흐름 |
 | Carnegie Mellon University SEI, OCTAVE·OCTAVE-S·OCTAVE Allegro | OCTAVE 계열 |
 | Lockheed Martin, Cyber Kill Chain | 7단계 모델 |
 | MITRE ATT&CK, MITRE CAPEC, MITRE ATLAS, MITRE FiGHT | 공격 지식 베이스 구조 |

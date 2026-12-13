@@ -106,7 +106,7 @@ flowchart LR
 
 | 기법 | 적합한 상황 | 한계 |
 |------|-----------|------|
-| STRIDE 요소별 질문 | 구성 요소와 흐름이 정리된 시스템에서 빠짐없이 질문 → [STRIDE](../../security-fundamentals/threat-modeling/stride.md), [AI Attack Surface & Threat Model 5.2 STRIDE의 AI 적용](../fundamentals/ai-attack-surface-threat-model.md#52-stride의-ai-적용) | 정책 우회·환각(Hallucination)처럼 한 범주에 맞지 않는 AI 위협이 있음 |
+| STRIDE 요소별 질문 | 구성 요소와 흐름이 정리된 시스템에서 빠짐없이 질문 → [STRIDE](../../security-fundamentals/threat-modeling/stride.md), [AI Attack Surface & Threat Model 5.2 STRIDE의 AI 적용](../fundamentals/ai-attack-surface-threat-model.md#52-stride의-ai-적용) | AI 위협 일부는 기존 범주에 대응시킬 수 있지만 정책 우회·환각(Hallucination)처럼 한 범주에 깔끔히 들지 않는 위협이 있어, 학습 단계·모델 행동·에이전트 자율성 같은 AI 고유 관점을 더해야 함 |
 | 공격 트리(Attack Tree) | 특정 목표(데이터 반출, 비용 폭증)로 가는 경로를 AND/OR로 분해 → [Attack Trees](../../security-fundamentals/threat-modeling/attack-trees.md) | 목표를 먼저 정해야 해서 목표 밖 위협을 놓침 |
 | MITRE ATLAS 기반 시나리오 | 알려진 공격 단계·기법으로 시나리오·레드팀(Red Teaming)·탐지 설계 | 완전한 목록이 아니고 판에 따라 바뀌며, 시스템 고유 구성은 반영하지 않음 |
 | OWASP Top 10 대조(LLM·에이전트) | 범위 누락 점검 | 위협 모델의 대체물이 아님 |

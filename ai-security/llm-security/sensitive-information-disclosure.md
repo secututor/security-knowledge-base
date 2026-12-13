@@ -136,7 +136,7 @@ sequenceDiagram
 - 원본 삭제와 파생 자료 삭제는 별개의 문제다. 데이터가 가중치·어댑터·임베딩·백업에 반영되면 원본을 지운 뒤에도 남거나 추출될 수 있다.
 
 - 복사본마다 원본 데이터와 같은 분류·접근 통제·보존(Retention) 기준을 적용한다. 로그를 "운영 데이터"로 따로 분류하면 보호 수준이 떨어진다 → [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [Data Retention & Disposal](../../security-fundamentals/asset-data-security/data-retention-disposal.md)
-- 원본에서 개인정보를 삭제했을 때 로그·피드백·평가 세트·색인·미세 조정 모델에 남은 복사본까지 찾을 수 있어야 한다. 데이터 계보(Data Lineage)를 기록하지 않으면 삭제 요청에 응할 수 없다 → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보)
+- 원본에서 개인정보를 삭제했을 때 로그·피드백·평가 세트·색인·미세 조정 모델에 남은 복사본까지 찾을 수 있어야 한다. 데이터 계보(Data Lineage)를 기록하지 않으면 삭제 대상과 파생물의 범위를 추적하고 삭제 완료를 입증하기 어렵다 → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보)
 
 ### 3.4 관찰 가능한 특성 — 답변 밖의 단서
 

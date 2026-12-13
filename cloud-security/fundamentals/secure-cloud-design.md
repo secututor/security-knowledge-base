@@ -85,7 +85,7 @@
 
 ### 3.3 기능적 보안 요구
 
-보안 요구사항(Security Requirements)은 세 종류로 나눠 쓴다(*NIST SP 800-160 Vol. 1 Rev. 1*의 구분).
+보안 요구사항(Security Requirements)은 세 종류로 나눠 쓸 수 있다(*NIST SP 800-160 Vol. 1 Rev. 1*의 시스템 보안 엔지니어링 관점을 참고한 정리이며, 모든 보안 요구에 적용되는 단일 공식 분류표는 아니다).
 
 - **기능적 보안 요구(Functional Security Requirement)**: 시스템이 제공해야 하는 보호 기능과 정책 집행 동작(인증·인가(Authorization)·암호화·로그 기록·데이터 삭제 등).
 - **비기능 보안 요구(Nonfunctional Security Requirement)**: 그 보호 기능의 강도·성능·품질·제약 조건.
@@ -142,7 +142,7 @@
 | 컨테이너 | 이식성을 높이지만 이미지·레지스트리·오케스트레이터·호스트 운영체제·비밀 값 관리라는 새 위험 영역(공격 표면(Attack Surface))을 만든다 | [Cloud Native Security](../cloud-native/README.md) |
 | 양자 컴퓨팅 | 장기 기밀성이 필요한 데이터는 지금 저장된 암호문이 나중에 해독될 위험이 있어 키 설정(키 교환(Key Exchange)) 방식의 전환을 먼저 검토하고, 디지털 서명(Digital Signature)·인증 체계는 위험 특성이 달라 따로 계획한다. TLS(Transport Layer Security) 종단·VPN(Virtual Private Network)·API 게이트웨이·키 관리 서비스(KMS(Key Management Service))·HSM이 전환 범위에 들어가며, 사업자의 양자내성 암호(PQC(Post-Quantum Cryptography)) 지원이 선택 기준이 된다. 공개키 암호(Public-Key Cryptography) 전반의 전환은 해당 영역에서 다룬다 | [PQC Security](../../pqc-security/README.md) |
 | 엣지 컴퓨팅 | 처리를 사용자 가까운 소규모 시설로 옮긴다. 물리 보호가 약한 위치에 데이터와 키가 놓이므로 장치 인증, 암호화, 변조 감지, 안전한 업데이트, 원격 관리를 함께 설계한다 | [Network Virtualization & Edge 3.10 엣지 네트워크](../../security-fundamentals/network-security/network-virtualization-edge.md#310-엣지-네트워크) |
-| 기밀 컴퓨팅 | 사용 중 데이터를 호스트로부터 보호하는 선택지가 생긴다. 원격 증명의 검증 주체, 허용할 측정값 정책, 증명 실패 시 키를 내주지 않는 조건, 비용·성능과 호환성을 설계에 넣는다 | [Virtualization Security 3.4 하드웨어 기반 보호](virtualization-security.md#34-하드웨어-기반-보호) |
+| 기밀 컴퓨팅 | 사용 중 데이터를 호스트로부터 보호하는 선택지가 생긴다. 원격 증명(Remote Attestation)의 검증 주체, 허용할 측정값 정책, 증명 실패 시 키를 내주지 않는 조건, 비용·성능과 호환성을 설계에 넣는다 | [Virtualization Security 3.4 하드웨어 기반 보호](virtualization-security.md#34-하드웨어-기반-보호) |
 
 ### 3.6 비용·편익 판단
 

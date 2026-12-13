@@ -73,15 +73,15 @@ flowchart LR
 
 | 구성요소 | 통제 질문 | 상세 |
 |---------|----------|------|
-| 가속기·클러스터 | 누가 어떤 자원을 쓰고, 작업 사이에 격리·초기화가 되는가 | GPU & Accelerator Security (작성 예정) |
+| 가속기·클러스터 | 누가 어떤 자원을 쓰고, 작업 사이에 격리·초기화가 되는가 | [GPU & Accelerator Security](gpu-accelerator-security.md) |
 | 학습·실험 환경 | 어떤 권한·자격 증명으로 어떤 데이터에 접근하는가, 운영과 분리되는가 | [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) |
 | 데이터·특징 저장소(Feature Store) | 데이터의 출처·접근·무결성은 어떻게 보증되는가 | [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보) |
 | 모델 저장소 | 누가 올리고 승인하고 운영 상태로 바꾸는가 | [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md), [Model & Data Asset Protection](model-data-asset-protection.md) |
 | 서빙·게이트웨이 | 누가 호출할 수 있고, 요청은 어떻게 제한·기록되는가 | [Model Serving & Inference Security](model-serving-inference-security.md) |
-| 신원·권한 | 워크로드·에이전트·도구에 어떤 신원과 권한이 있는가 | AI Workload Identity & Access (작성 예정) |
+| 신원·권한 | 워크로드·에이전트·도구에 어떤 신원과 권한이 있는가 | [AI Workload Identity & Access](ai-workload-identity-access.md) |
 | 키·비밀 | 가중치 암호화 키, 데이터 접근 자격 증명은 어디서 어떻게 관리되는가 | [Model & Data Asset Protection](model-data-asset-protection.md) |
-| 관측 | 무엇을 기록하고 어떻게 탐지하는가 | AI Telemetry, Detection & Posture (작성 예정) |
-| 사고 대응 | 모델·데이터·파이프라인을 어떻게 멈추고 되돌리는가 | AI Incident Response & Recovery (작성 예정) |
+| 관측 | 무엇을 기록하고 어떻게 탐지하는가 | [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) |
+| 사고 대응 | 모델·데이터·파이프라인을 어떻게 멈추고 되돌리는가 | [AI Incident Response & Recovery](ai-incident-response-recovery.md) |
 
 - 일반 클라우드 인프라의 구성과 테넌트 분리는 [Cloud Infrastructure Components](../../cloud-security/fundamentals/cloud-infrastructure-components.md)에 있다.
 - 구성요소를 빠짐없이 **목록으로 관리**하는 것이 출발점이다. 목록에 없는 학습 클러스터, 잊힌 노트북 서버, 오래된 모델 서버가 흔한 침해 경로다. 외부 구성요소의 목록 관리는 [AI Third-Party & Supply Chain Governance 3.3 구성요소 목록](../ai-governance/ai-third-party-supply-chain-governance.md#33-구성요소-목록)에 있다.
@@ -237,7 +237,7 @@ AI 인프라를 어디서 어떻게 운영할지는 보안뿐 아니라 비용·
 ## 관련 문서
 
 - 상위: [AI Infrastructure Security](README.md)
-- 다음: [Model Serving & Inference Security](model-serving-inference-security.md)
+- 다음: [GPU & Accelerator Security](gpu-accelerator-security.md)
 - AI 구조·수명주기: [AI System Architecture & Lifecycle](../fundamentals/ai-system-architecture-lifecycle.md), [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)
 - 거버넌스: [AI Third-Party & Supply Chain Governance](../ai-governance/ai-third-party-supply-chain-governance.md), [AI Risk & Impact Assessment](../ai-governance/ai-risk-impact-assessment.md)
 - 일반 클라우드·아키텍처: [Cloud Security](../../cloud-security/README.md), [Security Architecture](../../security-fundamentals/security-architecture/README.md)

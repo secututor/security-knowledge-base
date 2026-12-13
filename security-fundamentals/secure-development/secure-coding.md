@@ -244,6 +244,7 @@ CWE는 소프트웨어·하드웨어 결함 유형의 공통 목록이다. CVE(C
 | SEI CERT Coding Standards | C, C++, Java 등 언어·플랫폼별 Secure Coding 표준 모음 |
 | OWASP Cheat Sheet Series | 주제별(입력 검증, Injection 방지, 오류 처리, 로깅, 비밀 관리 등) 실무 지침 |
 | OWASP Developer Guide | 개발자를 위한 보안 지침과 점검 항목. 예전 OWASP Secure Coding Practices Quick Reference Guide는 보관(Archived) 처리되었고 그 점검 항목이 이 가이드로 옮겨졌다 |
+| SAFECode(Software Assurance Forum for Excellence in Code) 공개 가이드 | 소프트웨어·정보통신 기업들이 결성한 비영리 업계 단체가 정리한 안전한 개발 실천(설계·코딩·시험 등) 자료와 교육 자료. 국제표준이나 인증 기준이 아니라 업계 경험에 기반한 실천 가이드이며, *NIST SP 800-218* SSDF 같은 공식 프레임워크와 함께 쓸 수 있다 |
 | MISRA(Motor Industry Software Reliability Association) C·C++ | C·C++ 기반 중요 시스템(Critical Systems)의 품질·안전성·보안성을 높이기 위한 코딩 지침. 자동차·산업용 임베디드 분야에서 널리 쓰이며, 보안만을 위한 전용 기준은 아니다 |
 
 - 조직의 코딩 기준은 이 자료를 그대로 복사하기보다, 쓰는 언어·프레임워크에 맞춰 "이렇게 쓴다 / 이렇게 쓰지 않는다"와 승인된 라이브러리 목록으로 짧게 만든다. 길고 일반적인 기준은 읽히지 않는다.
@@ -266,6 +267,7 @@ CWE는 소프트웨어·하드웨어 결함 유형의 공통 목록이다. CVE(C
 | OWASP Cheat Sheet Series (Input Validation, XML External Entity Prevention, SQL Injection Prevention, OS Command Injection Defense, Cross Site Scripting Prevention, Error Handling, Logging, Secrets Management, Deserialization 등) | 코딩 기준 |
 | OWASP Developer Guide | 개발자 점검 항목 |
 | SEI CERT Coding Standards, MISRA C·C++ | 언어별 기준 |
+| SAFECode 공개 가이드 | 업계 실천 가이드 |
 | CISA·NSA 등, *The Case for Memory Safe Roadmaps* | 메모리 안전 전환, 완화 기법과 그 한계 |
 | CISA·NSA, *Memory Safe Languages: Reducing Vulnerabilities in Modern Software Development* | 메모리 안전 언어의 예 |
 | "Package Hallucinations: How LLMs Can Invent Vulnerabilities" (USENIX Security) | AI 코딩 도구의 패키지 이름 환각 |

@@ -24,7 +24,7 @@
 | 고치지 못하는 것은 어떻게 다루는가? | [3.6](#36-예외와-위험-수용) |
 | 점검 결과를 어떻게 컴플라이언스 증거로 쓰는가? | [3.7](#37-지속적-컴플라이언스와-증거) |
 
-- 기준선과 가드레일은 [Cloud Secure Configuration](cloud-secure-configuration.md)에, 공격 행위의 탐지는 [Cloud Threat Detection](../cloud-security-operations/cloud-threat-detection.md)에, 취약점 관리(Vulnerability Management)의 일반 순환은 [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md)에 있다.
+- 기준선과 가드레일(Guardrail)은 [Cloud Secure Configuration](cloud-secure-configuration.md)에, 공격 행위의 탐지는 [Cloud Threat Detection](../cloud-security-operations/cloud-threat-detection.md)에, 취약점 관리(Vulnerability Management)의 일반 순환은 [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 

@@ -47,7 +47,7 @@ flowchart LR
 | 게이트웨이 | 인증, 권한, 쿼터, 정책 집행. 정책 집행 지점이자 단일 실패 지점(SPOF(Single Point of Failure))이 될 수 있음 |
 | 전처리·후처리 | 입력 파싱과 출력 처리 코드는 일반 소프트웨어의 취약점(Vulnerability)을 가질 수 있음 |
 | 추론 서버 | 모델 로딩, 요청 배치 처리, 캐시, 상태 보유. 요청 사이 자원 공유 |
-| 가속기 | 메모리, 연산 시간, 공유 시 격리 → GPU & Accelerator Security (작성 예정) |
+| 가속기 | 메모리, 연산 시간, 공유 시 격리 → [GPU & Accelerator Security](gpu-accelerator-security.md) |
 | 참조 저장소·도구 | RAG 문서 접근 권한, 도구 호출(Tool Calling) 권한 → [Vector & Embedding Weaknesses](../llm-security/vector-embedding-weaknesses.md), [Excessive Agency](../llm-security/excessive-agency.md) |
 | 모델 저장소 | 서빙이 신뢰하는 아티팩트의 출처 → [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) |
 
@@ -103,7 +103,7 @@ flowchart LR
 - 제한은 **누구에게(사용자·테넌트·키·IP) 적용되는지**를 정한다. 키 하나로 여러 사용자를 대신하는 서비스에서는 최종 사용자 단위 제한이 별도로 필요하다.
 - **질의 기반 모델 복제**를 줄이는 데도 쿼터와 이상 질의 탐지가 쓰이지만 완전한 차단은 아니다. 공격자는 계정 분산·요청 분산·저속 질의로 단순 제한을 우회할 수 있다 → [Unbounded Consumption 3.4 질의 기반 모델 복제](../llm-security/unbounded-consumption.md#34-질의-기반-모델-복제), [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md). 제한이 엄격할수록 정상 사용자 불편이 커질 수 있으므로 업무 특성·사용자 등급·요청 유형에 맞게 정한다.
 - 비용 통제는 보안 통제이기도 하다. 사용량 알림과 상한 없이 열려 있으면 탈취된 키로 비용이 누적될 수 있다.
-- 가용성(Availability) 통제는 **정상 부하 증가**와 **남용**을 구분하지 못할 수 있다. 사용량 지표를 기준 시험·과거 추세와 비교해 본다 → AI Telemetry, Detection & Posture (작성 예정).
+- 가용성(Availability) 통제는 **정상 부하 증가**와 **남용**을 구분하지 못할 수 있다. 사용량 지표를 기준 시험·과거 추세와 비교해 본다 → [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md).
 
 ### 3.3 입력 처리와 한계
 
@@ -131,10 +131,10 @@ flowchart LR
 | 테넌트 | 테넌트별 전용 인스턴스 또는 논리 분리 | 사용자 간 데이터·성능 간섭 |
 | 요청 상태 | 요청·세션별 컨텍스트·캐시 분리 | 다른 사용자 데이터 노출 |
 | 코드 실행 도구 | 별도 샌드박스, 자격 증명(Credential) 미탑재 | 에이전트가 실행한 코드의 환경 침해 → [Agentic AI Systems 3.7 권한과 격리 설계의 출발점](../fundamentals/agentic-ai-systems.md#37-권한과-격리-설계의-출발점) |
-| 가속기 | 하드웨어 분할·전용 자원·작업 사이 초기화 | 메모리 잔존 데이터, 간섭 → GPU & Accelerator Security (작성 예정) |
+| 가속기 | 하드웨어 분할·전용 자원·작업 사이 초기화 | 메모리 잔존 데이터, 간섭 → [GPU & Accelerator Security](gpu-accelerator-security.md) |
 
 - 컨테이너는 호스트 커널을 공유하므로 하이퍼바이저 기반 가상 머신보다 격리 경계가 약할 수 있다. 신뢰할 수 없는 코드나 모델 파일을 실행하거나 높은 격리가 필요하면 VM이나 검증된 별도 샌드박스를 검토한다. VM도 하이퍼바이저 취약점·잘못된 설정에서 자유롭지 않고 "샌드박스"라는 이름만으로 VM 수준의 격리가 보장되지 않으며, 컨테이너도 권한 제한·시스템 호출 제한·강제 접근 통제·읽기 전용 파일시스템 같은 조합으로 강화할 수 있다. 실제 격리 수준은 런타임·권한·커널·설정에 따라 달라진다 → [Container Security](../../cloud-security/cloud-native/container-security.md), [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md).
-- **캐시와 상태의 격리**는 서빙 특유의 문제다. 추론 서버가 이미 계산한 앞부분의 중간 결과(KV 캐시·접두부 캐시(Prefix Cache))를 여러 요청에서 재사용하는 구조에서 서로 신뢰하지 않는 사용자·테넌트가 캐시를 공유하면, 캐시 적중 여부에 따른 응답 시간 차이를 이용해 다른 사용자의 프롬프트 일부를 추론하는 시간 기반 부채널 위험이 있다는 연구 보고가 있고, 일부 서빙 소프트웨어의 보안 문서도 같은 서버 프로세스 안에서 테넌트 간 격리를 제공하지 않는다고 안내한다. 모든 캐시 공유가 곧바로 정보 노출은 아니며 같은 캐시 공유 구조, 공격자의 요청 접근, 측정 가능한 시간 차이 같은 조건이 필요하다. 실제 위험은 서빙 소프트웨어·캐시 격리·키 구성·설정에 따라 다르므로 **캐시를 어느 범위에서 공유하는지**를 확인하고, 민감한 용도에서는 사용자·테넌트 단위로 분리하거나 공유를 끈다.
+- **캐시와 상태의 격리**는 서빙 특유의 문제다. 추론 서버가 이미 계산한 앞부분의 중간 결과(KV 캐시·접두부 캐시(Prefix Cache))를 여러 요청에서 재사용하는 구조에서 서로 신뢰하지 않는 사용자·테넌트가 캐시를 공유하면, 캐시 적중 여부에 따른 응답 시간 차이를 이용해 다른 사용자의 프롬프트 일부를 추론하는 시간 기반 부채널(Side Channel) 위험이 있다는 연구 보고가 있고, 일부 서빙 소프트웨어의 보안 문서도 같은 서버 프로세스 안에서 테넌트 간 격리를 제공하지 않는다고 안내한다. 모든 캐시 공유가 곧바로 정보 노출은 아니며 같은 캐시 공유 구조, 공격자의 요청 접근, 측정 가능한 시간 차이 같은 조건이 필요하다. 실제 위험은 서빙 소프트웨어·캐시 격리·키 구성·설정에 따라 다르므로 **캐시를 어느 범위에서 공유하는지**를 확인하고, 민감한 용도에서는 사용자·테넌트 단위로 분리하거나 공유를 끈다.
 - 테넌트 격리(Tenant Isolation)는 **전용 인스턴스(강한 분리, 비용 큼)** 와 **공유 인스턴스+논리 분리(비용 효율, 분리 검증 필요)** 의 절충이다. 격리 수준은 데이터 민감도와 위험 등급으로 정한다 → [AI Infrastructure Fundamentals 3.5 구조적 절충](ai-infrastructure-fundamentals.md#35-구조적-절충).
 
 ### 3.5 서빙 소프트웨어와 의존성
@@ -180,7 +180,7 @@ flowchart LR
 | 보호 | 로그의 무결성과 접근 통제, 변조·삭제 방지 |
 | 활용 | 이상 사용량·남용 탐지, 사고 때 재구성 |
 
-- 상세한 수집·마스킹·상관·탐지 설계는 AI Telemetry, Detection & Posture (작성 예정)에 있고, 노출 경로는 [Sensitive Information Disclosure 3.3 파이프라인 — 로그·관측 도구·파생 데이터](../llm-security/sensitive-information-disclosure.md)에 있다.
+- 상세한 수집·마스킹·상관·탐지 설계는 [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md)에 있고, 노출 경로는 [Sensitive Information Disclosure 3.3 파이프라인 — 로그·관측 도구·파생 데이터](../llm-security/sensitive-information-disclosure.md#33-파이프라인--로그관측-도구파생-데이터)에 있다.
 
 ### 3.8 변경과 롤아웃
 
@@ -192,7 +192,7 @@ flowchart LR
 | 변경 승인·기록 | 누가 어떤 모델·설정을 운영에 올렸는지 기록 → [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) |
 | 변경 후 재평가 | 모델·프롬프트·설정이 바뀌면 보안·성능 시험을 다시 수행 → [AI Risk & Impact Assessment 3.5 재평가 계기](../ai-governance/ai-risk-impact-assessment.md#35-재평가-계기) |
 
-- 롤백과 서비스 중지는 **모든 플랫폼이 기본으로 제공하는 기능이 아니라 조직이 준비해야 할 능력**이다. 사고 때 쓰려면 사전에 시험해 둔다. 이전에 검증된 모델 버전과 배포 아티팩트를 보존하고, 모델 가중치만이 아니라 토크나이저·런타임·프롬프트 템플릿·검색 인덱스·설정의 호환성을 함께 관리하며, 롤백이 데이터·API 호환성을 깨지 않는지, 비상시 추론 요청 차단이나 대체 경로 전환이 가능한지, 모델 교체·중지 권한이 통제·기록되는지 확인한다 → AI Incident Response & Recovery (작성 예정).
+- 롤백과 서비스 중지는 **모든 플랫폼이 기본으로 제공하는 기능이 아니라 조직이 준비해야 할 능력**이다. 사고 때 쓰려면 사전에 시험해 둔다. 이전에 검증된 모델 버전과 배포 아티팩트를 보존하고, 모델 가중치만이 아니라 토크나이저·런타임·프롬프트 템플릿·검색 인덱스·설정의 호환성을 함께 관리하며, 롤백이 데이터·API 호환성을 깨지 않는지, 비상시 추론 요청 차단이나 대체 경로 전환이 가능한지, 모델 교체·중지 권한이 통제·기록되는지 확인한다 → [AI Incident Response & Recovery](ai-incident-response-recovery.md).
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -257,7 +257,7 @@ flowchart LR
 | OWASP AISVS 1.01 | AI 시스템 보안 요구사항(Security Requirements) 카탈로그. 서빙·배포 관련 요구는 원문 확인(장 구성은 원문 대조 후 인용) |
 | *NIST AI 100-2 E2025* | 공격 분류(모델 추출, 가용성 공격 등)의 용어 |
 | *NIST SP 800-190* | 컨테이너 보안 지침(이미지·런타임·호스트) |
-| *NIST SP 800-207* | 제로 트러스트 원칙(호출 주체 인증·인가) |
+| *NIST SP 800-207* | 제로 트러스트(Zero Trust) 원칙(호출 주체 인증·인가) |
 | *NIST SP 800-207A* | 클라우드 네이티브 환경의 서비스 신원·게이트웨이 기반 접근 통제 모델 |
 | CISA·NSA 등의 *Deploying AI Systems Securely* | AI 시스템 배포 환경 보안 모범 사례 지침(법적 의무 아님) |
 | MITRE ATLAS | 서빙 환경 대상 공격 기법 참조 |

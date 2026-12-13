@@ -158,8 +158,8 @@ flowchart LR
 |------|-------------------|------|
 | 정적 마스킹 | 운영 데이터를 시험·분석 환경으로 복사하는 파이프라인에서 | 사본이 다른 경로로 유출돼도 원본 값 노출 위험을 줄이지만 원본에는 값이 그대로 남음. 운영 데이터를 마스킹 없이 시험 환경으로 복사하는 것이 흔한 유출 경로 → [Data Protection Technologies 3.4 데이터 마스킹](../../security-fundamentals/asset-data-security/data-protection-technologies.md#34-데이터-마스킹) |
 | 동적 마스킹 | 질의 계층·API 게이트웨이·분석 도구의 조회 시점 | 표시만 바꾸며 권한이 높은 사용자에게는 원본 값이 보일 수 있고 직접 접근·내보내기·임의 질의·추론(Inference)으로 노출될 수 있음. 실제 우회 가능성은 권한과 데이터베이스 엔진 구현에 따라 다름 |
-| 토큰화 | 결제·식별자 같은 값을 토큰으로 바꾸는 서비스를 신뢰 경계(Trust Boundary) 안에 두고, 토큰만 다른 시스템에 | 되돌리기 기능의 권한·기록 통제, 토큰 보관소가 새 핵심 보호 대상이며 생성·되돌리기 기록, 토큰화 서비스 접근 권한, 보관소·키의 백업과 복구도 통제 → [Data Protection Technologies 3.5 토큰화](../../security-fundamentals/asset-data-security/data-protection-technologies.md#35-토큰화) |
-| DLP | 저장소 검사(공유·공개된 민감 데이터 탐지), 이메일·엔드포인트·네트워크 경로 검사 | 저장소 검사는 노출 후 탐지가 주이며 실시간 차단은 제품·저장소·접근 경로별로 다름. 스캔 결과로 접근 차단·정책 적용을 수행하는 DSPM과 구분. 암호화된 트래픽은 복호화 지점이 없으면 보이지 않음 |
+| 토큰화 | 결제·식별자 같은 값을 토큰으로 바꾸는 서비스를 신뢰 경계(Trust Boundary) 안에 두고, 토큰만 다른 시스템에 | 되돌리기 기능의 권한·기록 통제, 되돌리기 기능이 있는 구현에서는 토큰 보관소·매핑 정보가 새 핵심 보호 대상이며(모든 토큰화가 중앙 보관소를 쓰는 것은 아님) 생성·되돌리기 기록, 토큰화 서비스 접근 권한, 보관소·키의 백업과 복구도 통제 → [Data Protection Technologies 3.5 토큰화](../../security-fundamentals/asset-data-security/data-protection-technologies.md#35-토큰화) |
+| DLP | 저장소 검사(공유·공개된 민감 데이터 탐지), 이메일·엔드포인트·네트워크 경로 검사 | 저장소 검사는 저장된 민감 데이터의 발견·분류에 주로 쓰이며, 접근·공유 시점의 차단·격리·공유 제한은 제품과 저장소 통합 방식에 따라 다름. 스캔 결과로 접근 차단·정책 적용을 수행하는 DSPM과 구분. 암호화된 트래픽은 복호화 지점이 없으면 보이지 않음 |
 | CASB | SaaS 이용 가시성과 정책 집행 | 연동 범위(어떤 SaaS·어떤 배치 방식)를 확인 → [Data Protection Technologies 3.3 CASB](../../security-fundamentals/asset-data-security/data-protection-technologies.md#33-casb) |
 
 - 기술을 늘리기 전에 **어느 데이터에 어느 기술이 필요한지**를 분류·매핑 결과로 정한다. 모든 데이터에 같은 기술을 적용하면 비용과 마찰이 커진다.

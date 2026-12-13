@@ -21,7 +21,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | 03 | **[AI Infrastructure Security](ai-infrastructure-security/README.md)** | AI 플랫폼 · GPU · 모델 서빙 · API · 클라우드 · AI 공급망(Supply Chain) |
 | 04 | **[AI Governance & Risk](ai-governance/README.md)** | *NIST AI RMF* · *ISO/IEC 42001* · EU AI Act · 위험평가 |
 | 05 | **[AI Security Assessment](ai-security-assessment/README.md)** | OWASP AISVS · Threat Modeling · Red Teaming · 체크리스트 · 보고서 양식 |
-| 06 | **[Telecom AI Security](telecom-ai-security/README.md)** | 5G/O-RAN AI 연계 (본문은 `5g-security` 교차 참조 인덱스) |
+| 06 | **[Telecom AI Security](telecom-ai-security/README.md)** | RAN(Radio Access Network)·O-RAN(Open RAN) AI, 코어 분석·망 자동화, 망 운영·보안 관제 AI (5G 위협 문서와 교차 참조) |
 | — | **[References](references/README.md)** | OWASP(LLM/ML/AISVS) · MITRE ATLAS · *NIST AI RMF* · ISO 정의집 |
 
 ---
@@ -83,7 +83,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | **3** | AI Security Assessment | OWASP AISVS (1.01), Threat Modeling, Red Teaming, 체크리스트, 보고서 양식 |
 | **4** | AI Governance & Risk | *NIST AI RMF*, *ISO/IEC 42001*, EU AI Act, 위험·영향 평가 |
 | **5** | ML Security & AI Infrastructure | Adversarial ML, Poisoning, Model Extraction, 공급망, 클라우드·GPU·서빙 |
-| **6** | Telecom AI Security | 5G/O-RAN AI 연계 (교차 참조 인덱스) |
+| **6** | Telecom AI Security | RAN·O-RAN AI, 코어 분석·자동화, 망 운영 AI (5G 위협 문서와 교차 참조) |
 
 > Governance(Phase 4)는 기초 개념을 초기부터 함께 다루고 이후 실무로 확장한다.
 > References 정의집은 Phase 1~2와 함께 정리한다.

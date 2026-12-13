@@ -114,7 +114,7 @@ sequenceDiagram
 
 | 경계 | 공격 방식 | 누가 막는가 |
 |------|----------|------------|
-| 가상화 계층 | 가상 머신 탈출, 부채널로 같은 호스트의 다른 고객에 접근 | 사업자(패치·격리 설계). 고객은 격리 수준 선택 → [Virtualization Security 2.2 격리는 어디서 깨지는가](virtualization-security.md#22-격리는-어디서-깨지는가) |
+| 가상화 계층 | 가상 머신 탈출, 부채널(Side Channel)로 같은 호스트의 다른 고객에 접근 | 사업자(패치·격리 설계). 고객은 격리 수준 선택 → [Virtualization Security 2.2 격리는 어디서 깨지는가](virtualization-security.md#22-격리는-어디서-깨지는가) |
 | 사업자 관리 서비스 | 여러 고객이 함께 쓰는 관리형 서비스의 인증·인가(Authorization) 결함으로 다른 고객 자원에 접근 | 사업자. 고객은 보안 공지 추적과 영향 평가 |
 | SaaS 애플리케이션 | 테넌트 식별자를 바꿔 다른 테넌트 데이터 조회, 테넌트 인가 누락 | SaaS 제공자 → [Authorization Attacks 3.5 멀티테넌트 격리 실패](../../security-fundamentals/access-control/authorization-attacks.md#35-멀티테넌트-격리-실패) |
 | 교차 계정(Cross-account) 위임 | 여러 고객을 대신해 고객 계정 권한을 쓰는 제3자 서비스가, 요청한 고객과 위임된 권한의 소유자를 제대로 연결·검증하지 못해 다른 고객의 요청에 피해 고객의 권한을 잘못 쓰는 문제(Confused Deputy). 예: 고객 B가 고객 A의 역할 식별자를 제출 | 위임받는 서비스 제공자(요청 주체 검증)와 위임을 설정하는 고객(고객별 외부 식별자 같은 신뢰 정책 조건) → [Authorization Attacks 6.4 교차 계정 위임의 Confused Deputy 방지](../../security-fundamentals/access-control/authorization-attacks.md#64-교차-계정-위임의-confused-deputy-방지) |

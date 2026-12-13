@@ -128,7 +128,7 @@ flowchart LR
 | 6.5 | 4 | 4 | 0 | 0 |
 | 합계 | 27 | 26 | 1 | 0 |
 
-6.2.4의 합성 트랜잭션은 다루는 지식베이스 문서가 없어 이 페이지에서 설명한다. 클라우드 환경의 평가·감사(6.1.4, 6.5.4)는 Cloud Security의 Posture & Compliance (작성 예정)에서 보강한다.
+6.2.4의 합성 트랜잭션은 다루는 지식베이스 문서가 없어 이 페이지에서 설명한다. 클라우드 환경의 평가·감사(6.1.4, 6.5.4)는 [Cloud Assurance & Certifications](../../cloud-security/posture-compliance/cloud-assurance-certifications.md), [Cloud Audit](../../cloud-security/posture-compliance/cloud-audit.md), [Cloud Penetration Testing](../../cloud-security/assessment/cloud-penetration-testing.md)에서 보강한다.
 
 ## 관련 문서
 

@@ -43,7 +43,7 @@
 |----|----------|----------|------|:---:|----------|
 | A-1 | 계정 목록 | 조직의 모든 클라우드 계정·구독·프로젝트가 목록에 있고 소유자가 정해짐 | 조직 단위 계정 목록과 자산 목록의 대조, 비용·신원(Identity) 기록으로 찾은 미등록 계정 | 혼합 | [Cloud IAM Fundamentals](../iam/cloud-iam-fundamentals.md) |
 | A-2 | 환경 분리 | 운영·개발·시험, 규제 대상 업무가 계정 또는 조직 단위로 분리됨 | 계정 구조도, 계정별 용도 기록 | 혼합 | [Secure Cloud Design](../fundamentals/secure-cloud-design.md) |
-| A-3 | 조직 수준 가드레일 | 허용 지역, 공개 접근, 기록 비활성화 같은 핵심 금지 사항이 조직 정책으로 적용되고, 예외가 승인·기록됨 | 조직 정책 설정 내보내기, 예외 기록 | 자동 | [Cloud Secure Configuration](../posture-compliance/cloud-secure-configuration.md) |
+| A-3 | 조직 수준 가드레일(Guardrail) | 허용 지역, 공개 접근, 기록 비활성화 같은 핵심 금지 사항이 조직 정책으로 적용되고, 예외가 승인·기록됨 | 조직 정책 설정 내보내기, 예외 기록 | 자동 | [Cloud Secure Configuration](../posture-compliance/cloud-secure-configuration.md) |
 | A-4 | 최상위 권한·비상 계정 보호 | 사업자 구조에 따른 최상위 권한 계정(계정 생성 시 만들어지는 계정, 조직 최상위 관리자, 비상 접근(Break-glass Access) 계정 등. 권한 범위와 구조는 사업자마다 다름)에 피싱 저항 인증 같은 강한 다중 인증(MFA(Multi-Factor Authentication))이 있고, 일반 업무 계정과 분리되어 비상·필수 관리 작업에만 쓰이며, 로그인·권한 변경·중요 작업이 경보되고 사용이 정기 검토됨 | 인증 설정, 최근 사용 기록, 경보 규칙, 사용 검토 기록 | 혼합 | [Cloud Privileged Access](../iam/cloud-privileged-access.md) |
 | A-5 | 비용·사용량 이상 감시 | 예상 밖 자원 생성과 사용량 급증이 경보됨 | 경보 설정, 최근 경보 처리 기록 | 혼합 | [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md) |
 

@@ -264,6 +264,7 @@ flowchart LR
 - 다음: [Privacy](privacy.md)
 - 사고 대응 중의 보고와 증거 보존: [Incident Response](../security-operations/incident-response.md)
 - 오픈소스 구성요소와 SBOM: [Software Supply Chain Security](../secure-development/software-supply-chain.md)
+- 클라우드의 법 충돌·전자 증거 개시·투명성(Transparency) 요구: [Cloud Legal & Privacy](../../cloud-security/posture-compliance/cloud-legal-privacy.md), 규제 산업 요구: [Cloud Audit 3.8 규제 산업의 요구](../../cloud-security/posture-compliance/cloud-audit.md#38-규제-산업의-요구), 디지털 증거 표준: [Cloud Forensics 5.1 디지털 증거 국제 표준의 역할](../../cloud-security/cloud-security-operations/cloud-forensics.md#51-디지털-증거-국제-표준의-역할)
 - 로드맵: [Governance, Risk & Compliance](README.md)
 
 ## 출처

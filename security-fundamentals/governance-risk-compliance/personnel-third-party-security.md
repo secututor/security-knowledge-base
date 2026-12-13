@@ -269,6 +269,7 @@ flowchart LR
 - 다음: [Security Awareness & Training](security-awareness-training.md)
 - 계정 수명주기와 권한 검토: [Least Privilege](../access-control/least-privilege.md)
 - 소프트웨어 공급망: [Software Supply Chain Security](../secure-development/software-supply-chain.md)
+- 계약 문서 구성·서비스 수준·종속·에스크로·사이버 보험: [Cloud Contracts & Vendor Management](../../cloud-security/posture-compliance/cloud-contracts-vendor-management.md)
 - 로드맵: [Governance, Risk & Compliance](README.md)
 
 ## 출처

@@ -1,6 +1,6 @@
 # Privacy
 
-> 약어: NIST=미국 국립표준기술연구소, NIST IR=NIST 내부·기관 보고서, ISO/IEC=국제표준화기구/국제전기기술위원회, EU=유럽연합, OECD=경제협력개발기구
+> 약어: NIST=미국 국립표준기술연구소, NIST IR=NIST 내부·기관 보고서, ISO/IEC=국제표준화기구/국제전기기술위원회, EU=유럽연합, OECD=경제협력개발기구, NIST SP=NIST 특별 간행물, AICPA=미국공인회계사협회
 
 ## 1. 개요 (What)
 
@@ -67,6 +67,7 @@ flowchart LR
 
 - GDPR은 여기에 **보관 기간 제한(Storage Limitation)** 을 별도 원칙으로 둔다.
 - 대응 관계는 이해를 돕는 정리이며, 두 체계의 원칙이 일대일로 같지는 않다.
+- 원칙을 개인정보 관리 프로그램의 점검 틀로 정리한 업계 자료로 GAPP(Generally Accepted Privacy Principles)가 있다. AICPA와 당시 캐나다 공인회계사회(CICA(Canadian Institute of Chartered Accountants), 현재 CPA Canada)가 만든 10개 원칙의 관리·평가 프레임워크로, 조직의 개인정보 정책·절차와 관리 수준을 점검하는 데 쓸 수 있으며 법적 의무나 강제 인증 기준이 아니다. AICPA는 GAPP를 갱신한 Privacy Management Framework를 냈으므로, 현재 AICPA의 프레임워크를 말할 때는 이를 기준으로 하고 GAPP는 이전 프레임워크로 구분한다. 클라우드 적용은 [Cloud Legal & Privacy 5.4 GAPP 원칙](../../cloud-security/posture-compliance/cloud-legal-privacy.md#54-gapp-원칙)에 있다.
 
 ### 3.2 처리 주체의 역할
 
@@ -91,9 +92,12 @@ flowchart LR
 | 미국 캘리포니아주 CCPA(California Consumer Privacy Act) — CPRA(California Privacy Rights Act)로 개정 | 캘리포니아 소비자의 개인정보를 처리하는 영리 사업자 중 세 기준(물가 연동되는 연 매출 기준, 연간 10만 명 이상 소비자·가구 정보의 구매·판매·공유, 매출의 50% 이상을 개인정보 판매·공유에서 얻음) 중 하나 이상을 충족하는 사업자 | CPRA는 별도 법이 아니라 CCPA를 개정해 권리·의무를 넓히고 감독기관을 세운 법. 알 권리·삭제·정정, 판매·공유 거부(Opt-out), 민감 정보 이용 제한, 권리 행사에 따른 차별 금지, 감독기관 CPPA(California Privacy Protection Agency) |
 | 중국 PIPL(Personal Information Protection Law of the People's Republic of China) | 중국 안의 처리, 중국 밖에서 중국 안의 개인에게 상품·서비스를 제공하거나 행동을 분석·평가하는 처리 등 | 민감 정보 처리의 별도 동의와 엄격한 보호 조치, 개인정보 보호 영향 평가, 국외 이전 시 보안 평가·인증·표준 계약 같은 경로와 별도 동의·고지(별개 요건). 하위 규정에 일정 유형의 면제·간소화 기준이 있어 모든 이전이 세 절차를 거치는 것은 아니다 |
 | 남아공 POPIA(Protection of Personal Information Act) | 남아공에 주소를 둔 Responsible Party의 처리, 남아공 밖의 Responsible Party라도 남아공 안의 처리 수단을 쓰는 처리(단순 통과는 예외) | 적법 처리의 8개 조건, 살아 있는 자연인과 기존 법인의 정보 모두 보호, 감독기관 Information Regulator |
+| 캐나다 PIPEDA(Personal Information Protection and Electronic Documents Act) | 상업 활동에서 처리되는 개인정보에 적용되는 연방 민간 부문 법. 실질적으로 유사하다고 인정된 주 법이 있으면 그 주 안의 민간 활동에는 주 법이 적용될 수 있지만, 연방 규제 사업과 주·국경을 넘는 상업 활동에는 PIPEDA가 계속 적용된다 | 캐나다 표준협회 모델 코드에서 온 10개 공정 정보 원칙(책임성, 목적 식별, 동의, 수집 제한, 이용·공개·보유 제한, 정확성, 보호 조치, 개방성, 개인 접근, 준수 이의 제기), 의미 있는 동의(수집·이용·공개의 성격·목적·결과를 이해할 수 있어야 함), 준수 감독과 민원 조사는 캐나다 개인정보보호위원회(Office of the Privacy Commissioner of Canada) |
+| 인도 DPDP Act(Digital Personal Data Protection Act, 2023) | 인도 안에서 디지털 형태로 수집되거나 비디지털로 수집된 뒤 디지털화된 개인정보의 처리, 인도 밖의 처리라도 인도 안의 정보 주체(Data Principal)에게 재화·서비스를 제공하는 활동과 관련된 처리. 개인적·가정적 목적의 처리 등 적용 제외가 있다 | 동의와 법이 정한 특정 정당한 이용(Certain Legitimate Uses — GDPR의 정당한 이익과 같은 근거가 아님)을 처리 근거로 둠, Data Fiduciary(단독 또는 공동으로 목적·수단 결정)·Data Processor(Data Fiduciary를 대신해 처리) 용어, 감독기관 Data Protection Board of India. 2025년 11월 시행 통지에 따라 조항별로 단계 시행되며 처리 의무의 상당 부분은 2027년 5월 시행 예정 |
 | 한국 개인정보 보호법(PIPA(Personal Information Protection Act)) | 업무를 목적으로 개인정보파일을 운용하기 위해 개인정보를 처리하는 공공기관·법인·단체·개인 | 수집·이용·제공의 법적 근거(동의 외 근거 포함), 위탁 관리·감독, 가명정보, 개인정보 보호책임자, 국외 이전 요건, 유출 통지·신고, 감독기관 개인정보보호위원회 |
 
-- 미국에는 민간 부문의 개인정보 처리를 전반적으로 규율하는 단일 연방 포괄법이 없고, HIPAA(Health Insurance Portability and Accountability Act, 의료)·GLBA(Gramm-Leach-Bliley Act, 금융)·COPPA(Children's Online Privacy Protection Act, 아동) 같은 분야별 연방법과 여러 주의 개인정보 보호법이 함께 적용된다. 캘리포니아주 법은 대표적인 주법이다.
+- 미국에는 민간 부문의 개인정보 처리를 전반적으로 규율하는 단일 연방 포괄법이 없고, HIPAA(Health Insurance Portability and Accountability Act, 의료)·GLBA(Gramm-Leach-Bliley Act, 금융)·COPPA(Children's Online Privacy Protection Act, 아동)·FERPA(Family Educational Rights and Privacy Act, 교육 — 미국 연방 교육부가 운영하는 프로그램의 자금을 받는 교육기관이 보유한, 법이 정의한 교육 기록과 학생·보호자의 권리) 같은 분야별 연방법과 여러 주의 개인정보 보호법이 함께 적용된다. 캘리포니아주 법은 대표적인 주법이다.
+- 보호 의무는 법에서도, 계약에서도 생긴다. 규제 대상 개인정보는 법이 보호 의무를 정한 데이터다. 예를 들어 HIPAA의 PHI(Protected Health Information)는 대상 기관(Covered Entity)이나 업무 수탁자(Business Associate)가 다루는 개인 식별 가능한 건강 정보 중 법이 정의한 범위로, 전자·비전자 매체를 모두 포함하지만 FERPA가 보호하는 교육 기록, 대상 기관이 고용주로서 보유한 고용 기록 같은 법정 제외가 있다. PII(Personally Identifiable Information)는 개인을 식별하거나 연결할 수 있는 정보를 가리키는 정보보호 용어(*NIST SP 800-122* 등)이며, 법마다 범위와 이름(개인정보, Personal Data)이 다르다. 계약상 보호 데이터는 고객·위탁 계약, 비밀 유지 약정, 카드 브랜드·매입사와의 계약으로 적용되는 *PCI DSS*(Payment Card Industry Data Security Standard) 같은 산업 표준(법률이 아님)이 의무를 만든다. 같은 데이터에 두 의무가 겹칠 수 있어 의무 목록에 근거를 함께 적는다 → [Legal, Regulatory & Investigations 3.5 계약과 산업 표준 요구](legal-regulatory-investigations.md#35-계약과-산업-표준-요구)
 - 같은 서비스가 여러 법에 동시에 걸릴 수 있다. 적용 여부는 사업장 위치보다 **누구의 정보를, 어디서, 어떤 목적으로 처리하는가**에 따라 정해지는 경우가 많다.
 - 법별 세부 요건(적용 기준, 동의 방식, 과징금 산정)은 현행 법령으로 확인한다.
 
@@ -126,6 +130,7 @@ flowchart LR
 | 정보 주체 동의·예외 | 본인 동의나 법이 정한 예외 |
 
 - 어떤 경로를 인정하는지, 적용 대상과 추가 보호 조치는 법마다 다르다. 동의만으로 모든 이전 요건이 충족되는 것도 아니다. 중국 PIPL은 이전 경로와 별도 동의를 각각 요구하는 구조이고, 한국 개인정보 보호법은 별도 동의, 법률·조약상 근거, 계약 이행을 위한 일정한 처리 위탁·보관, 인증, 보호 수준이 실질적으로 동등하다는 개인정보보호위원회의 인정 같은 자체 허용 요건을 둔다.
+- 무엇이 이전인지도 법마다 기준이 있다. GDPR에 대해 EDPB(European Data Protection Board) 지침은 GDPR이 적용되는 컨트롤러·프로세서가 제3국의 다른 컨트롤러·프로세서에게 개인정보를 공개하거나 이용 가능하게 하는 경우를 이전으로 보며, 같은 컨트롤러 직원이 해외 출장 중 내부 시스템에 접근하는 경우는 이전으로 보지 않는 예를 든다.
 - 이전 경로를 갖춰도 수령 국가의 정부 접근 같은 위험은 남을 수 있어, 암호화·키 관리(Key Management) 같은 보완 조치를 함께 검토한다 → [Legal, Regulatory & Investigations 3.4 국경 간 데이터 이전](legal-regulatory-investigations.md#34-국경-간-데이터-이전)
 
 ### 3.6 영향 평가
@@ -291,7 +296,7 @@ NIST Privacy Framework는 개인정보 위험을 관리하는 자발적 프레�
 
 *ISO/IEC 27701:2025*는 개인정보 관리체계(PIMS(Privacy Information Management System))를 수립·구현·유지·개선하기 위한 요구사항과 지침을 정한다.
 
-- PII(Personally Identifiable Information) 컨트롤러와 프로세서를 모두 대상으로 한다.
+- PII 컨트롤러와 프로세서를 모두 대상으로 한다.
 - 2025판은 독립적인 관리체계 표준이다. 이전 판(2019)은 *ISO/IEC 27001*·*ISO/IEC 27002*를 확장하는 구조였다. 2025판도 *ISO/IEC 27001*과 통합해 운영할 수 있지만 27001을 전제로 하지 않는다.
 - 인증 심사의 기준으로 쓸 수 있다.
 - 유료 표준이라 원문을 옮기지 않는다.
@@ -328,6 +333,9 @@ NIST Privacy Framework는 개인정보 위험을 관리하는 자발적 프레�
 | 미국 캘리포니아주 CCPA(CPRA 개정), CPPA 안내 | 적용 기준, 소비자 권리, 사업자 역할 용어 |
 | 중국 PIPL | 민감 정보 동의, 영향 평가, 국외 이전 경로 |
 | 남아공 POPIA | 적법 처리 조건, 역할 용어 |
+| 캐나다 PIPEDA, 인도 *Digital Personal Data Protection Act, 2023*과 시행 통지 | 적용 범위, 원칙·처리 근거, 단계 시행 |
+| 미국 HIPAA(PHI 정의)·FERPA, *NIST SP 800-122* | 규제 대상 데이터와 PII 용어 |
+| AICPA·CICA, GAPP와 Privacy Management Framework | 개인정보 원칙 프레임워크 |
 | 한국 개인정보 보호법 | 역할, 가명정보, 영향평가, 유출 통지·신고 |
 | NIST Privacy Framework | 기능 구조, 개인정보 위험 |
 | *NIST IR 8062* | 개인정보 공학 목표, 문제 있는 데이터 처리 |

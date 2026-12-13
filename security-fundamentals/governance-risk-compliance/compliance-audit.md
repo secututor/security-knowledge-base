@@ -1,6 +1,6 @@
 # Compliance & Audit
 
-> 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, AICPA=미국공인회계사협회, IIA=내부감사인협회(The Institute of Internal Auditors), IAF=국제인정협력기구(International Accreditation Forum), ILAC=국제시험기관인정협력체(International Laboratory Accreditation Cooperation), PCI SSC=결제 카드 산업 보안 표준 위원회(Payment Card Industry Security Standards Council)
+> 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, AICPA=미국공인회계사협회, IAASB=국제감사인증기준위원회, IIA=내부감사인협회(The Institute of Internal Auditors), IAF=국제인정협력기구(International Accreditation Forum), ILAC=국제시험기관인정협력체(International Laboratory Accreditation Cooperation), PCI SSC=결제 카드 산업 보안 표준 위원회(Payment Card Industry Security Standards Council)
 
 ## 1. 개요 (What)
 
@@ -84,6 +84,7 @@ flowchart LR
 - 평가자는 통제의 성격·평가 목적·위험에 따라 세 방법을 선택하거나 조합한다. 문서만 보면 운영을, 면담만 하면 사실을, 시험만 하면 절차의 일관성을 놓치기 쉽다.
 - 평가 결과는 통제가 요구를 충족했는지와, 충족을 입증하지 못한 부분을 위험과 함께 보고한다. 평가 깊이와 범위를 정하는 방식은 → [5.1 NIST SP 800-53A의 평가 구조](#51-nist-sp-800-53a의-평가-구조)
 - 설계 효과와 운영 효과의 구분은 [Control Frameworks 5.3 통제 평가의 두 질문](control-frameworks.md#53-통제-평가의-두-질문)에 있다.
+- 목표 기준(표준·규제·계약·내부 기준선(Baseline))을 항목별로 현재 통제와 대조해 차이를 찾는 갭 분석(Gap Analysis)과, 업무 부서가 자기 위험과 통제의 설계·운영 상태를 스스로 평가하는 위험 통제 자가 평가(RCSA(Risk and Control Self-Assessment))도 통제 평가에 쓰인다. 자가 평가는 보통 1선의 위험 소유와 관리를 바탕으로 하고, 조직의 방법론에 따라 2선이 평가 방법·모니터링·검토·이의 제기를 지원하거나 함께 수행한다. 2선이 관여해도 1선의 위험 관리 책임은 남고, 어느 방식이든 3선인 내부 감사의 독립적 확신을 대신하지 않는다 → [2.3 독립성과 세 개의 선](#23-독립성과-세-개의-선). 클라우드 적용은 [Cloud Audit 3.3 갭 분석과 위험 통제 자가 평가](../../cloud-security/posture-compliance/cloud-audit.md#33-갭-분석과-위험-통제-자가-평가)에 있다.
 
 ### 3.3 인증과 보증 — 무엇이 다른가
 
@@ -255,6 +256,7 @@ flowchart LR
 | 부적정 (Adverse) | 중요하고 광범위한 문제로 적정하지 않음 |
 | 의견 거절 (Disclaimer) | 충분한 증거를 얻지 못해 의견을 내지 않음 |
 
+- SOC 보고서는 AICPA의 증명(Attestation) 업무 기준인 SSAE(Statement on Standards for Attestation Engagements)에 따른다. 국제적으로는 IAASB의 보증(Assurance) 업무 기준인 ISAE(International Standard on Assurance Engagements)에 따른 보고서가 쓰이며, *ISAE 3402*는 이용 기관의 재무 보고 관련 내부 통제와 연관된 서비스 조직 통제의 설명·설계·운영 효과를 다뤄 SOC 1과 목적이 비슷하지만 같은 보고 체계는 아니다. *ISAE 3000 (Revised)*는 역사적 재무 정보의 감사·검토를 제외한 보증 업무의 일반 기준으로, SOC 2와 자동으로 같은 기준이나 보고서가 되지 않는다. 보고서마다 적용 기준, 목적, 이용자, 대상 서비스, 기간, 하위 서비스 조직, 보완 통제를 확인해 필요한 보증 범위가 들어 있는지 본다.
 - SOC 1·SOC 2 모두 Type 1(특정 시점의 시스템 설명과 통제 설계·구현)과 Type 2(일정 기간의 설계와 운영 효과)가 있다.
 - 적정 의견이어도 개별 통제 시험의 예외가 있을 수 있다. 예외의 성격·빈도·영향과 보완 통제를 고려해 전체로 기준을 충족하면 적정 의견이 나올 수 있고, 예외가 중대하고 광범위하면 한정·부적정 의견이 된다. 의견만 보지 말고 개별 시험 결과, 예외 사항, 경영진 답변, 보완 통제를 함께 읽는다.
 
@@ -294,6 +296,7 @@ flowchart LR
 | IIA Three Lines Model | 1선·2선·3선의 역할 |
 | ISMS-P 인증 기준 (정보통신망법, 개인정보 보호법) | 국내 인증 구조 |
 | AICPA SOC 보고서 안내 | SOC 1·2·3, Type, 감사인 의견 |
+| IAASB *ISAE 3000*, *ISAE 3402* | 국제 보증 업무 기준 |
 | *PCI DSS v4.0.1* (PCI SSC) | 준수 평가의 결과물 |
 
 - 활동 구분 표, 컴플라이언스 순환 그림, 감사 종류 표, 인증·보증 비교표, 증거 표, 시정 단계 표, 실수 표는 위 자료를 재구성한 해설이다.

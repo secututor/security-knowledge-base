@@ -58,7 +58,7 @@ flowchart TB
 | 위험 평가 | 어떤 위험이 얼마나 큰가? | 위험 목록과 수준, 처리 선택 | 01 |
 | 점검 | 통제가 기준대로 구현·운영되는가? | 항목별 충족 여부와 증거 | 02 |
 | 취약점 평가(Vulnerability Assessment) | 알려진 취약점(Vulnerability)·약점·설정 오류가 어디에 있는가? (자동 스캔과 수동 점검 포함) | 취약점 목록, 심각도, 조치 권고 | [CSPM & Continuous Compliance 3.3 워크로드 취약점 평가](../posture-compliance/cspm-continuous-compliance.md#33-워크로드-취약점-평가) |
-| 침투 시험 | 정의된 범위에서 공격 기법을 적용할 때 취약점이 악용될 수 있는가? 안전과 업무 영향 때문에 증거가 충분하면 악용을 멈출 수 있음 | 악용 가능성(Exploitability), 공격 경로와 영향, 통제 효과. 탐지·대응 여부는 시험 목적에 포함한 경우(탐지·대응 역량이 목적이면 레드팀·공격 시뮬레이션과 연계) | 03 |
+| 침투 시험 | 정의된 범위에서 공격 기법을 적용할 때 취약점이 악용될 수 있는가? 안전과 업무 영향 때문에 증거가 충분하면 악용을 멈출 수 있음 | 악용 가능성(Exploitability), 공격 경로와 영향, 통제 효과. 탐지·대응 여부는 시험 목적에 포함한 경우(탐지·대응 역량이 목적이면 레드팀(Red Teaming)·공격 시뮬레이션과 연계) | 03 |
 | 감사 | 기준을 충족한다고 독립적으로 말할 수 있는가? | 감사 의견·발견사항 | [Cloud Audit](../posture-compliance/cloud-audit.md) |
 | 지속 점검 | 지금도 기준을 지키고 있는가? | 설정 발견사항과 추세 | [CSPM & Continuous Compliance](../posture-compliance/cspm-continuous-compliance.md) |
 

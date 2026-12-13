@@ -171,7 +171,7 @@ flowchart LR
 | 하드코딩 금지 | 코드·노트북·이미지·설정·실험 기록에 비밀이 들어가지 않게 스캔 |
 | 단기 자격 | 작업 단위로 발급하는 단기 토큰, 장기 키 최소화 |
 | 작업별 최소 권한 | 학습 작업은 필요한 데이터만 읽고, 등록 외 쓰기를 하지 못함 |
-| 워크로드 신원 | 파이프라인 작업·서비스가 사람 계정이 아닌 워크로드 신원으로 접근 → [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md), AI Workload Identity & Access (작성 예정) |
+| 워크로드 신원 | 파이프라인 작업·서비스가 사람 계정이 아닌 워크로드 신원으로 접근 → [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md), [AI Workload Identity & Access](ai-workload-identity-access.md) |
 | 회전·회수 | 탈취가 의심될 때 토큰·키를 빠르게 회수 |
 | 사람 접근 | 파이프라인 관리자 권한은 강한 인증과 감사 |
 
@@ -228,7 +228,7 @@ LLM 기반 애플리케이션에서는 모델 가중치 외에 **함께 배포�
 - 자체 학습·미세 조정 조직: 학습·평가·승급 통제의 구현.
 - 외부 모델 API만 쓰는 조직: LLMOps 요소(프롬프트·색인·도구·모델 변경 감지)가 파이프라인의 중심.
 - 감사·점검: 승급·게이트·계보 기록이 감사 증거 → [Human Oversight, Accountability & Audit 3.5 AI 감사](../ai-governance/human-oversight-accountability-audit.md#35-ai-감사).
-- 사고 대응: 영향 모델 식별과 롤백의 기반 → AI Incident Response & Recovery (작성 예정).
+- 사고 대응: 영향 모델 식별과 롤백의 기반 → [AI Incident Response & Recovery](ai-incident-response-recovery.md).
 
 ## 5. 심화 (Advanced)
 

@@ -129,7 +129,7 @@ SBOM은 언제 만들었느냐에 따라 담긴 정보가 다르다. CISA는 생
 
 | 개념 | 답하는 질문 | 예 |
 |------|------------|----|
-| 서명(Signature) | 이 산출물은 누가 만들었고, 그 뒤로 바뀌지 않았나? | 패키지·컨테이너 이미지 서명 |
+| 서명(Signature) | 이 산출물은 어느 키로 서명되었고, 그 뒤로 바뀌지 않았나? (키를 누가 통제했고 정당한 권한이 있었는지는 키 관리(Key Management)·인증서·빌더 신뢰에 달림) | 패키지·컨테이너 이미지 서명 |
 | 출처 증명(Provenance) | 이 산출물은 어떤 소스·어떤 빌드 시스템·어떤 입력으로 만들어졌나? | 빌드 플랫폼이 남기는 서명된 빌드 기록 |
 | 증명(Attestation) | 산출물에 대해 누가 어떤 사실을 주장하는가? | 출처 증명, 테스트 통과, SBOM, 취약점 검사 결과를 서명된 문서로 첨부 |
 
@@ -153,7 +153,7 @@ sequenceDiagram
 
 - **서명만으로는 부족하다.** 빌드 환경이 침해되면 악성 산출물도 정상 서명된다. 출처 증명은 "어디서 어떻게 만들었나"를 함께 확인하게 해, 승인되지 않은 빌드 환경이나 예상 밖의 소스에서 나온 산출물을 거를 수 있게 한다.
 - **검증하지 않는 서명은 효과가 없다.** 서명·출처 증명은 배포·실행 전에 사용 측이 확인하는 절차(정책)가 있어야 의미가 있다.
-- 서명 키 관리(Key Management) 부담을 줄이려고, 장기 서명 키 대신 단기 인증서와 공개 투명성(Transparency) 로그를 쓰는 방식(Keyless Signing)도 널리 쓰인다. Sigstore가 대표적이다. 서명자는 OIDC(OpenID Connect) 신원 토큰으로 Fulcio에서 단기 코드 서명 인증서를 받고(발급 기록은 인증서 투명성 로그에 남는다), Cosign 같은 도구로 서명한 뒤 서명·증명 기록을 Rekor 투명성 로그에 남긴다. Sigstore 자체의 신뢰 루트는 TUF(The Update Framework)로 배포한다 → [Workload Identity](../pki-identity/workload-identity.md), [Digital Signature](../cryptography/digital-signature.md).
+- 서명 키 관리 부담을 줄이려고, 장기 서명 키 대신 단기 인증서와 공개 투명성(Transparency) 로그를 쓰는 방식(Keyless Signing)도 널리 쓰인다. Sigstore가 대표적이다. 서명자는 OIDC(OpenID Connect) 신원 토큰으로 Fulcio에서 단기 코드 서명 인증서를 받고(발급 기록은 인증서 투명성 로그에 남는다), Cosign 같은 도구로 서명한 뒤 서명·증명 기록을 Rekor 투명성 로그에 남긴다. Sigstore 자체의 신뢰 루트는 TUF(The Update Framework)로 배포한다 → [Workload Identity](../pki-identity/workload-identity.md), [Digital Signature](../cryptography/digital-signature.md).
 - 같은 소스에서 누가 빌드해도 비트 단위로 같은 결과가 나오게 하는 재현 가능한 빌드(Reproducible Build)는, 독립된 빌드로 산출물을 교차 확인할 수 있게 한다.
 
 ### 3.5 SLSA

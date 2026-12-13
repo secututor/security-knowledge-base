@@ -231,7 +231,7 @@ flowchart TB
 
 - 대규모 학습은 여러 가속기와 서버를 고속으로 연결한 클러스터에서 이뤄진다. RDMA(Remote Direct Memory Access) 같은 고속 통신은 CPU와 운영체제의 일반 네트워크 스택을 거치는 처리를 줄인다. 데이터 경로가 일반 TCP/IP 스택을 지나지 않는다고 네트워크 통제가 자동으로 사라지는 것은 아니지만, 기존 TCP/IP 중심의 감시나 일부 네트워크 통제는 같게 적용되지 않을 수 있다. 그래서 고속 통신 장치·네트워크 패브릭·메모리 접근 권한을 따로 통제하고 검증한다 → [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md)
 - 가속기를 여러 사용자가 나눠 쓸 때 이전 작업의 메모리 내용이 다음 작업에 남는 문제가 연구·보고되어 있다. 하드웨어 분할 기능과 작업 사이 초기화 동작은 제품과 설정에 따라 다르다.
-- 일부 가속기는 실행 중 데이터를 하드웨어로 보호하는 기밀 컴퓨팅(Confidential Computing) 기능을 지원한다. 지원 범위와 신뢰 조건(원격 증명, CPU와 가속기 사이 보호 범위, 가속기 간 통신 보호, 호스트 관리자·펌웨어에 대한 위협 모델)은 제품·드라이버·펌웨어 구성마다 다르며, 모든 공격을 막는 기능이 아니다 → [Data Lifecycle & States 5.3 기밀 컴퓨팅](../../security-fundamentals/asset-data-security/data-lifecycle-states.md#53-기밀-컴퓨팅)
+- 일부 가속기는 실행 중 데이터를 하드웨어로 보호하는 기밀 컴퓨팅(Confidential Computing) 기능을 지원한다. 지원 범위와 신뢰 조건(원격 증명(Remote Attestation), CPU와 가속기 사이 보호 범위, 가속기 간 통신 보호, 호스트 관리자·펌웨어에 대한 위협 모델)은 제품·드라이버·펌웨어 구성마다 다르며, 모든 공격을 막는 기능이 아니다 → [Data Lifecycle & States 5.3 기밀 컴퓨팅](../../security-fundamentals/asset-data-security/data-lifecycle-states.md#53-기밀-컴퓨팅)
 - 하드웨어·서빙의 보안 통제는 [AI Infrastructure Security](../ai-infrastructure-security/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)

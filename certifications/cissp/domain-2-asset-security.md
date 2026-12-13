@@ -122,7 +122,7 @@ flowchart LR
 | 2.6 | 4 | 4 | 0 | 0 |
 | 합계 | 16 | 16 | 0 | 0 |
 
-모든 세부 목표가 [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md)의 문서로 연결된다. 2.6은 클라우드 데이터 보호 관점을 Cloud Security의 Data Protection (작성 예정)에서 보강한다.
+모든 세부 목표가 [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md)의 문서로 연결된다. 2.6의 클라우드 데이터 보호 관점은 [Cloud Data Protection](../../cloud-security/data-protection/README.md)에서 보강한다.
 
 ## 관련 문서
 

@@ -6,7 +6,7 @@ AI(Artificial Intelligence) 시스템이 **무엇으로 이뤄지고, 어떻게 
 AI 보안의 나머지 하위 영역(LLM·ML·인프라·거버넌스·점검)은 모두 이 기초 위에 선다. 모델이 데이터로 학습한 확률적 동작을 하고, 생성형 모델은 지시와 데이터를 같은 입력으로 받으며, 에이전트는 도구를 직접 실행하기 때문에, 같은 보안 원칙이라도 **무엇을 보호 대상과 경계로 보는가**가 달라진다.
 중심 질문은 **AI 시스템의 구성 요소는 무엇이고, 각 요소에서 무엇이 잘못될 수 있으며, 그 가운데 보안으로 다룰 것은 무엇인가**다.
 
-> 위협 모델링(Threat Modeling)·제로 트러스트·접근 통제(Access Control)·데이터 분류(Data Classification) 같은 일반 보안 개념은 [Security Fundamentals](../../security-fundamentals/README.md)에 있다. 이 하위 영역은 그 개념이 **AI 시스템에 어떻게 적용되고 어디서 달라지는가**를 다룬다. 개별 공격과 방어의 상세는 [LLM Security](../llm-security/README.md)와 [ML Security](../ml-security/README.md)로 넘긴다.
+> 위협 모델링(Threat Modeling)·제로 트러스트(Zero Trust)·접근 통제(Access Control)·데이터 분류(Data Classification) 같은 일반 보안 개념은 [Security Fundamentals](../../security-fundamentals/README.md)에 있다. 이 하위 영역은 그 개념이 **AI 시스템에 어떻게 적용되고 어디서 달라지는가**를 다룬다. 개별 공격과 방어의 상세는 [LLM Security](../llm-security/README.md)와 [ML Security](../ml-security/README.md)로 넘긴다.
 
 ---
 

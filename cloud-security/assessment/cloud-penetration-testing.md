@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, OWASP=Open Worldwide Application Security Project
 
 클라우드 환경에서 **승인된 범위 안에서 공격 기법을 적용해, 취약점(Vulnerability)과 설정 오류가 실제 공격 경로로 이어지는지 확인하는 방법**을 다루는 문서다. 시험 범위를 어떻게 정하고, 사업자의 시험 정책 안에서 무엇을 할 수 있으며, 클라우드에 특유한 공격 경로를 어떻게 시험하고, 시험 결과와 시험 중 얻은 자격 증명(Credential)을 어떻게 다루는가를 설명한다.
-침투 시험의 일반 개념(교전 규칙(Rules of Engagement), 블랙박스·그레이박스·화이트박스 접근)은 [Security Testing 3.6 침투 테스트와 수동 리뷰](../../security-fundamentals/secure-development/security-testing.md#36-침투-테스트와-수동-리뷰)에, 공격 기법의 원리는 [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md)와 [Cloud IAM Attacks](../iam/cloud-iam-attacks.md)에 있다.
+침투 시험의 일반 개념(교전 규칙(Rules of Engagement), 블랙박스(Black-box)·그레이박스(Gray-box)·화이트박스(White-box) 접근)은 [Security Testing 3.6 침투 테스트와 수동 리뷰](../../security-fundamentals/secure-development/security-testing.md#36-침투-테스트와-수동-리뷰)에, 공격 기법의 원리는 [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md)와 [Cloud IAM Attacks](../iam/cloud-iam-attacks.md)에 있다.
 이 문서는 시험을 계획하고 관리하는 방법을 다루며, 공격 도구 사용법은 다루지 않는다. 모든 시험은 자원 소유자의 서면 승인과 사업자의 시험 정책 안에서만 한다.
 
 ## 1. 개요 (What)
@@ -171,7 +171,7 @@ flowchart TB
 | 영역 | 클라우드 침투 시험의 쓰임 |
 |------|----------------------|
 | 5G | 클라우드에 배치한 망 기능의 관리 인터페이스와 클러스터 권한을 시험하되, 통신 서비스 영향을 막는 중단 기준을 엄격히 둔다 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
-| AI | 클라우드 AI 서비스의 데이터 저장소·모델 접근 권한·서빙 엔드포인트를 시험하고, 모델 고유 공격은 AI 시험과 함께 계획한다 → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) (작성 예정) |
+| AI | 클라우드 AI 서비스의 데이터 저장소·모델 접근 권한·서빙 엔드포인트를 시험하고, 모델 고유 공격은 AI 시험과 함께 계획한다 → [AI Security Assessment](../../ai-security/ai-security-assessment/README.md) |
 | Web·API | 웹 취약점이 메타데이터 서비스·클라우드 신원으로 이어지는지 함께 확인한다 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)

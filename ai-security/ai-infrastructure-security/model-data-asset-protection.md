@@ -82,7 +82,7 @@ flowchart LR
 |------|------|
 | 최소 권한(Least Privilege) | 자산별·환경별로 필요한 사람·서비스에게만 읽기 권한 |
 | 권한 분리 | 읽기·쓰기·삭제·승급 권한을 분리, 관리자가 모든 자산을 볼 수 있는 구조 지양 |
-| 서비스 접근 | 사람 계정이 아닌 워크로드 신원으로 접근하고 작업별 단기 자격 → AI Workload Identity & Access (작성 예정) |
+| 서비스 접근 | 사람 계정이 아닌 워크로드 신원으로 접근하고 작업별 단기 자격 → [AI Workload Identity & Access](ai-workload-identity-access.md) |
 | 관리자 권한자 범위 | 플랫폼 관리자가 가중치·데이터에 접근할 수 있는지, 있다면 어떤 승인으로 하는지 정의 |
 | 네트워크 제한 | 자산 저장소를 필요한 영역에서만 접근되게 분리 → [Cloud Network Controls](../../cloud-security/network-security/cloud-network-controls.md) |
 | 외부 공유 | 협력사·공개 공유는 승인된 경로·기간·범위로 제한, 공개 설정 점검 → [Cloud Storage Security](../../cloud-security/data-protection/cloud-storage-security.md) |
@@ -90,7 +90,7 @@ flowchart LR
 | 접근 로그 | 읽기·다운로드·삭제·권한 변경을 기록하고 이상 접근을 탐지 |
 
 - 가중치와 민감 데이터에 접근할 수 있는 사람은 **운영자·관리자·개발자** 중에서 의외로 넓어지기 쉽다. 정기적인 접근 검토로 권한을 줄인다 → [Least Privilege](../../security-fundamentals/access-control/least-privilege.md).
-- 대량 다운로드, 평소와 다른 위치·시간의 접근, 새 계정의 대형 파일 반출은 탐지 대상이다 → AI Telemetry, Detection & Posture (작성 예정).
+- 대량 다운로드, 평소와 다른 위치·시간의 접근, 새 계정의 대형 파일 반출은 탐지 대상이다 → [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md).
 - 모델 저장소(Model Registry)에서 서빙으로 가져오는 경로의 접근은 서빙 서비스 신원(Service Identity)으로만 허용한다 → [Model Serving & Inference Security 3.6 서빙 중 모델 가중치 보호](model-serving-inference-security.md#36-서빙-중-모델-가중치-보호).
 
 ### 3.3 암호화와 키 관리
@@ -226,7 +226,7 @@ flowchart LR
 - 자체 모델 개발 조직: 가중치·학습 데이터(Training Data)의 저장·키·서명 체계.
 - 외부 모델 사용 조직: 호출 키·입력 데이터·로그·색인의 보호.
 - 규제 대상 데이터: 암호화·접근·삭제의 증거 → [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md).
-- 사고 대응: 영향 자산 식별, 증거 보존(Evidence Preservation), 복구 → AI Incident Response & Recovery (작성 예정).
+- 사고 대응: 영향 자산 식별, 증거 보존(Evidence Preservation), 복구 → [AI Incident Response & Recovery](ai-incident-response-recovery.md).
 
 ## 5. 심화 (Advanced)
 
@@ -278,7 +278,7 @@ flowchart LR
 
 - 상위: [AI Infrastructure Security](README.md)
 - 이전: [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md)
-- 다음: AI Workload Identity & Access (작성 예정)
+- 다음: [AI Workload Identity & Access](ai-workload-identity-access.md)
 - 위협: [LLM Supply Chain](../llm-security/llm-supply-chain.md), [Unbounded Consumption](../llm-security/unbounded-consumption.md), [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md), [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md)
 - 일반 키·데이터: [Key Management](../../security-fundamentals/cryptography/key-management.md), [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md), [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md)
 - 거버넌스: [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md)

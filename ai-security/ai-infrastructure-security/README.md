@@ -37,7 +37,7 @@ flowchart LR
 | 모델 서버와 추론 API는 어떻게 보호하는가? | 인증·권한·쿼터, 입력 한계, 워크로드 격리, 서빙 구성요소의 노출, 가용성(Availability) 통제 | 03 |
 | 학습·배포 파이프라인은 어떻게 지키는가? | 데이터 수집·학습·평가·배포 흐름, 실험 환경, 승인·검증 게이트, 롤백, 계보 | 04 |
 | 모델 가중치와 데이터는 어떻게 지키는가? | 기밀성(Confidentiality)·무결성(Integrity), 암호화·키 관리, 비밀 관리(Secrets Management), 저장소 접근, 삭제 | 05 |
-| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원, 기계 간 인증, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | 06 |
+| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원(Non-Human Identity), 기계 간 인증, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | 06 |
 | 무엇을 기록하고 어떻게 탐지·관리하는가? | AI 텔레메트리, 런타임 탐지, 취약점(Vulnerability)·패치·구성 변경, 노출 목록 | 07 |
 | AI 사고에서는 무엇을 멈추고 어떻게 되돌리는가? | 사고 분류, 격리 조치, 증거 보존(Evidence Preservation), 포렌식, 근절, 복구, 폐기 | 08 |
 | 실제 환경에는 어떻게 적용·점검하는가? | 환경별 적용, 아키텍처 검토, 점검 질문 | 09 |
@@ -90,14 +90,14 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [AI Infrastructure Fundamentals](ai-infrastructure-fundamentals.md) | AI 인프라 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형 vs 자체 운영), 공격 표면(Attack Surface)과 신뢰 경계, 구조적 절충(지연·비용·설명 가능성(Explainability)·통제) | 핵심 |
-| 02 | GPU & Accelerator Security (작성 예정) | 가속기 공유·격리, 메모리 잔존, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호(신뢰 실행), 전력·냉각 등 물리 환경 | 확장 |
+| 02 | [GPU & Accelerator Security](gpu-accelerator-security.md) | 가속기 공유·격리, 메모리 잔존, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호(신뢰 실행), 전력·냉각 등 물리 환경 | 확장 |
 | 03 | [Model Serving & Inference Security](model-serving-inference-security.md) | 서빙 스택 구성, 추론 API 인증·권한·쿼터, 입력 한계, 워크로드 격리·샌드박스, 가용성 통제, 모델 서버 노출 | 핵심 |
 | 04 | [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) | 데이터 수집·학습·평가·배포 파이프라인, 실험·노트북 환경, 모델 저장소·승인, 검증 게이트, 롤백, 계보 | 핵심 |
 | 05 | [Model & Data Asset Protection](model-data-asset-protection.md) | 모델 가중치·데이터셋의 기밀성·무결성, 암호화·키 관리, 비밀 관리, 저장소 접근, 서명·버전, 삭제 | 핵심 |
-| 06 | AI Workload Identity & Access (작성 예정) | 비인간 신원(워크로드·에이전트·도구), 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 핵심 |
-| 07 | AI Telemetry, Detection & Posture (작성 예정) | AI 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록(Asset Inventory) | 확장 |
-| 08 | AI Incident Response & Recovery (작성 예정) | AI 사고 분류, 에스컬레이션, 격리 조치(롤백·중지·킬 스위치), 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 확장 |
-| 09 | AI Infrastructure in Practice (작성 예정) | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토 방법, 문서별 핵심 점검 질문 | 확장 |
+| 06 | [AI Workload Identity & Access](ai-workload-identity-access.md) | 비인간 신원(워크로드·에이전트·도구), 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 핵심 |
+| 07 | [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) | AI 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록(Asset Inventory) | 확장 |
+| 08 | [AI Incident Response & Recovery](ai-incident-response-recovery.md) | AI 사고 분류, 에스컬레이션, 격리 조치(롤백·중지·킬 스위치(Kill Switch)), 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 확장 |
+| 09 | [AI Infrastructure in Practice](ai-infrastructure-in-practice.md) | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토 방법, 문서별 핵심 점검 질문 | 확장 |
 
 - **핵심 과정(01·03·04·05·06)**: AI를 직접 운영하는 모든 조직에 해당한다. 구성과 경계를 이해하고(01), 서빙·파이프라인·자산·신원을 보호한다.
 - **확장 과정(02·07·08·09)**: 가속기 클러스터를 직접 운영하거나, 운영 단계의 탐지·대응 체계를 만들거나, 환경별로 점검할 때 읽는다.
@@ -159,7 +159,7 @@ flowchart LR
 | 공격 기법 | 지식 베이스 | MITRE ATLAS — AI 시스템 대상 공격 전술·기법·사례 | 07, 08 |
 | 개발 실무 | 지침 | *NIST SP 800-218*(SSDF) — 안전한 소프트웨어 개발 실천. *NIST SP 800-218A* — 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 | 04 |
 | 컨테이너 | 지침 | *NIST SP 800-190* — 애플리케이션 컨테이너 보안 지침 | 03, 04 |
-| 아키텍처 | 지침 | *NIST SP 800-207* — 제로 트러스트 아키텍처 | 01, 06 |
+| 아키텍처 | 지침 | *NIST SP 800-207* — 제로 트러스트(Zero Trust) 아키텍처 | 01, 06 |
 | AI 안전한 배포·데이터 보안 | 정부 기관 공동 지침 | NSA 인공지능보안센터가 CISA·FBI와 협력국 사이버보안 기관과 함께 낸 공동 정보 시트 *Deploying AI Systems Securely*, 그리고 NSA·CISA·FBI와 협력국 기관의 *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* — AI 시스템 배포·데이터 보안에 관한 권고·모범 사례. 법적 의무가 아니며 계약·규제·내부 정책이 준수를 요구하면 해당 조직에는 별도 의무가 생길 수 있음 | 03, 05 |
 | 정보보호 관리체계 | 국제표준(요구사항, 인증 가능) | *ISO/IEC 27001*·*27002* — 정보보호 관리체계와 통제. AI 인프라의 일반 통제 틀로 참고. 유료 표준이므로 명칭·역할만 인용 | 01, 09 |
 

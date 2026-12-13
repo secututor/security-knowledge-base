@@ -16,7 +16,7 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(Security Hygiene, 패치·기준선·불변 인프라(Immutable Infrastructure)·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일, 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | 01 |
+| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(Security Hygiene, 패치·기준선·불변 인프라(Immutable Infrastructure)·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일(Guardrail), 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | 01 |
 | 지키기 (Continuous Posture) | 기준에서 벗어난 것을 어떻게 찾고 고치는가? | 클라우드 보안 태세 관리(CSPM(Cloud Security Posture Management))의 개념, 설정 점검과 시정, 워크로드 취약점(Vulnerability) 평가, 예외 관리, 지속적 컴플라이언스 증거 | 02 |
 | 사업자 확인 (Assurance) | 사업자를 믿을 근거는 어디까지 유효한가? | 평가 기준 대조, 보증 자료의 종류(인증·보증 보고서(Assurance Report)·자가 평가), CSA STAR·CAIQ, 클라우드 보안·개인정보 지침의 쓰임, 제품 인증(Common Criteria·*FIPS 140*), 보고서의 범위와 제한, 지속 확인 | 03 |
 | 감사받기 (Audit) | 클라우드에서 감사는 무엇이 달라지는가? | 감사 요구의 영향, 감사 권리의 제약과 보고서 활용, 가상화·클라우드 보증의 어려움, 갭 분석·위험 통제 자가 평가(RCSA(Risk and Control Self-Assessment)), 감사 계획, 내부 관리체계·내부 통제와 클라우드, 클라우드 정책, 이해관계자, 규제 산업 요구, 분산된 IT의 영향 | 04 |
