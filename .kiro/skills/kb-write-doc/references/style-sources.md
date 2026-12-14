@@ -10,6 +10,7 @@
 - `concept`/`assessment` 문서 제목은 개념·점검명(영문 유지 가능)으로 자유롭게 쓴다(§3.2·§3.4).
 - **약어는 문서 안에서 처음 나올 때 풀네임을 괄호로 병기한다.** (모든 영역·모든 문서 타입 공통)
   - 형식: `약어(Full Name)`. 예: `MAC(Message Authentication Code)`, `PKI(Public Key Infrastructure)`.
+  - 앞에 한글 용어가 붙으면 `한글(ABBR:Full Name)` 형식을 쓴다(아래 한글 용어 병기 규칙). 약어를 이미 풀었으면 `한글(ABBR)`만 쓴다.
   - 한글 설명이 도움이 되면 덧붙인다. 예: `KDF(Key Derivation Function, 키 파생 함수)`.
   - **문서 단위**로 적용한다. 다른 문서에서 이미 풀었더라도 각 문서의 첫 등장에서 다시 푼다.
   - **예외 — 표준 기관·문서 체계 약어**: NIST, FIPS, SP, RFC, IETF, ISO/IEC, 3GPP, ETSI, W3C, OASIS 등은 본문에서 괄호로 풀지 않는다.

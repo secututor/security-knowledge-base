@@ -47,9 +47,9 @@ security-knowledge-base/
 │   └── references/                 #   [하위영역] 표준·가이드라인·논문 정의
 │       ├── README.md
 │       ├── 3gpp-standards/         #     3GPP / O-RAN 표준 (TS/TR)
-│       ├── enisa-framework/        #     EU ENISA 프레임워크 (EU-N)
-│       ├── nist-series/            #     US NIST & CISA 가이드라인 (US-N)
-│       └── research-papers/        #     참조 논문 (P-N)
+│       ├── enisa-framework/        #     ENISA 5G 자료 (자료 약칭)
+│       ├── nist-series/            #     NIST CSWP 36·CISA·NSA 5G 자료 (자료 약칭)
+│       └── research-papers/        #     참조 논문 (P1~P6·P8·P9)
 ├── cloud-security/                 # [영역] 클라우드 보안
 │   ├── README.md                   #   로드맵·기준 프레임워크 버전·작성 원칙 인덱스
 │   ├── fundamentals/               #   [하위영역] 공동책임모델·위협모델·자산/경계
@@ -115,7 +115,7 @@ security-knowledge-base/
 > MITRE ATLAS · NIST AI RMF · ISO/IEC 42001. 공통 뼈대(개요→대상→취약점→시나리오→영향→대응→참조)는
 > 모든 영역이 동일하게 쓰고, 참조 목록만 영역이 교체한다.
 >
-> 하위 호환: 기존 5G `security-risks/`의 "10항목 풀 템플릿"은 `threat` 타입의 **5G 적용 예**다
+> 하위 호환: 5G `security-risks/`의 위협 템플릿(7절 구성)은 `threat` 타입의 **5G 적용 예**다
 > (5G는 참조 블록이 3GPP/EU/US/논문 4종으로 구체화된 형태). 기존 문서는 그대로 유효하다.
 
 ### 규칙
@@ -217,61 +217,34 @@ NN-MM-{Issue_Name}.md
 
 - 본문(1~5)과 심화(6)의 독자 구분은 §3.2 개념 문서와 같다.
 
-#### 5G 적용 예 — 10항목 풀 템플릿
+#### 5G 적용 예 — 위협 템플릿 (개요 → 공격 대상 → 취약점 → 공격 시나리오 → 영향 → 대응 방안 → 관련 표준·자료)
 
-5G `security-risks/` 문서는 위 공통 뼈대의 참조 블록을 3GPP/EU/US/논문 4종으로 구체화한
-**10항목 풀 템플릿**을 쓴다(`subject/5G_Security.md` 제안).
-아래 섹션을 **이 순서대로** 포함한다.
-
-원문 제안 흐름: **Threat → Target → Vulnerability → Attack Scenario → Impact → 3GPP → ENISA(EU) → NIST/CISA·NSA(US) → Paper → Korean Explanation**
+5G `security-risks/` 상세 문서는 아래 섹션을 **이 순서대로** 포함한다. 공통 뼈대의 참조 블록은 3GPP·미국(NIST·CISA/NSA)·유럽(ENISA)·논문을 한 표로 묶는다.
 
 ```markdown
-# NN-MM. {Issue Name}
+# NN-MM. {Issue Name} ({한글 이름})
 
-## 1. 개요 (What)
-{이슈가 무엇인지 한국어 정의. subject-list.md의 "한국어 설명"을 기반으로 배경까지 2~3문단으로 서술.}
+> 약어: …
 
-## 2. 공격 대상 (Target)
-{공격이 노리는 대상. 관련 NF / 인터페이스 / 프로토콜 / 계층을 명시.
- 예: UE → RAN(초기 접속) / gNB / RRC·NAS 등. 필요 시 표로 정리.}
-
-## 3. 취약점 (Why possible)
-{왜 이 공격이 가능한지. 표준/구현/설정상의 근본 원인. 4G 대비 차이가 있으면 함께 설명.}
-
-## 4. 공격 시나리오 (Attack Scenario)
-{공격 진행 단계. Mermaid sequenceDiagram 권장 + 단계별 텍스트 설명 병기.
- (rules-diagrams.md 준수, 다이어그램은 직접 작성)}
-
-## 5. 영향 (Impact)
-{C-I-A + 프라이버시 관점으로 영향 정리. 표 권장:
- 기밀성 / 무결성 / 가용성 / 프라이버시 중 해당 항목과 구체적 피해.}
-
-## 6. 대응 방안 (Countermeasure)
-{예방 / 탐지 / 완화 통제. 표준이 정의한 보안기능과 운영 관점 대응을 구분해 서술.}
-
-## 7. 3GPP / O-RAN 표준
-{TS/TR 번호. 여러 개면 쉼표로. 예: TS 33.501, TR 33.809. → references/3gpp-standards 참조}
-
-## 8. 관련 US 가이드라인
-{US-N 형식. 예: US-2 또는 US-4,5. → references/nist-series 참조. 관점: NIST=구현/검증, CISA·NSA=위협/안보}
-
-## 9. 관련 EU 가이드라인
-{EU-N 형식. 예: EU-1. → references/enisa-framework 참조. 관점: ENISA=위협 지형}
-
-## 10. 참조 논문
-{P번호. 예: P1, P2. → references/research-papers 참조}
+## 1. 개요 (What)          # 정의, 5G 구조에서의 위치, 보호 구조 문서(Fundamentals) 링크, 노출·성립 경로 요약, 이 문서의 위치 표
+## 2. 공격 대상 (Target)    # 표: 대상 | 영향받는 것 | 설명
+## 3. 취약점 (Why possible) # 표: 경로 | 원인 | 성격(표준 허용·사업자 설정·구현·운영) | 성립 조건. 4G 대비 차이
+## 4. 공격 시나리오 (Attack Scenario)  # 표: 시나리오 | 공격자 위치·능력 | 성립 조건 | 얻는 것 + sequenceDiagram + 텍스트 설명
+## 5. 영향 (Impact)         # 표: 관점(C·I·A·프라이버시) | 영향 | 조건
+## 6. 대응 방안 (Countermeasure)  # 6.1 예방(통제 | 구분 | 효과 성립 조건과 한계), 6.2 탐지, 6.3 점검
+## 7. 관련 표준·자료        # 표: 구분(3GPP·미국·유럽·논문) | 자료 | 이 문서에서의 쓰임
+## 관련 문서
+## 출처
 ```
 
 #### 규칙
-- **10개 섹션 모두 포함**한다. 다만 근거가 부족한 섹션(예: 특정 이슈에 대한 논문 없음)은
-  억지로 채우지 말고 "해당 없음" 또는 비워두고 사유를 남긴다 (환각 금지).
-- 섹션 7~10의 **참조 코드(US-N, EU-N, P-N, TS/TR)**는 임의로 만들지 말고
-  `subject/subject-list.md` 및 `subject/5G_Security.md`의 정의를 그대로 사용한다.
-- references 링크 상대경로: security-risks 문서 → `../../references/{폴더}/README.md`.
-- 섹션 2~6(공격 대상/취약점/시나리오/영향/대응)은 이 지식베이스의 **핵심 콘텐츠**다.
-  단순 참조 나열에 그치지 말고 4대 출처(3GPP/ENISA/NIST/CISA·NSA)와 논문을 **연결·해설**한다.
-- 관점 교차: 같은 이슈라도 ENISA(위협 지형) / NIST(구현·검증) / CISA·NSA(위협·안보) / 3GPP(표준)의
-  서로 다른 시각을 본문에 녹인다.
+- 근거가 부족한 항목은 억지로 채우지 않는다(환각 금지). 해당 자료가 없으면 행을 두지 않는다.
+- 자료는 카탈로그의 자료 약칭(NIST CSWP 36A, ENISA 위협 지형, 논문 P1 등)과 `references/`의 정의를 따르고, US-N·EU-N 코드는 쓰지 않는다. references 링크 상대경로: security-risks 문서 → `../../references/{폴더}/README.md`.
+- 보호 메커니즘의 원리는 Fundamentals 문서를 링크하고 이 문서에서 다시 설명하지 않는다(중복 서술 금지). 위협 문서는 그 메커니즘이 **어디서 약해지는가**를 다룬다.
+- 취약점은 표준이 허용한 선택, 사업자 설정, 구현·운영을 구분해 쓴다. 공격 시나리오에는 공격자 위치·능력·성립 조건을 함께 적고, 기능이 약하다는 사실만으로 공격이 성립한다고 쓰지 않는다.
+- 대응은 표준이 정의한 기능과 운영 통제를 구분하고 효과가 성립하는 조건과 한계를 함께 적는다.
+- 섹션 2~6은 이 지식베이스의 핵심 콘텐츠다. 참조 나열에 그치지 말고 3GPP·ENISA·NIST·CISA/NSA와 논문을 연결·해설한다.
+- 공격 절차의 실행 세부(도구 설정, 파라미터)는 쓰지 않는다. 방어자가 조건을 이해하는 수준으로 쓴다.
 
 #### 선택 섹션 (필요 시 추가)
 ```markdown
@@ -282,7 +255,7 @@ NN-MM-{Issue_Name}.md
 ### 3.2 개념 문서 (`concept`) — 개념 템플릿
 
 보안 개념·원리·방법론 해설 문서(각 영역의 `fundamentals/`, `security-fundamentals/*`,
-`ai-security/fundamentals/` 등)는 10항목 강제 없이 아래 자유형 템플릿을 기준으로 한다.
+`ai-security/fundamentals/` 등)는 위협 템플릿 강제 없이 아래 자유형 템플릿을 기준으로 한다.
 제목은 개념명(영문 유지 가능).
 
 ```markdown
@@ -313,7 +286,7 @@ NN-MM-{Issue_Name}.md
   - **심화(§5)** — 주 독자는 **보안 컨설턴트·점검자**. 파라미터별 크기, 프로토콜 데이터 형식·순서, 표준 문서 체계, 검증 제도 등.
     본문에서 `→ [5.1 …](#51-…)`처럼 심화의 해당 절로 링크한다. 정확성을 위해 확보한 내용은 지우지 않고 심화로 옮긴다.
 
-- `concept` 파일명은 순번을 쓸 수 있다(예: `01-01-5G_Key_Hierarchy.md`).
+- `concept` 파일명은 의미 이름 kebab-case를 쓴다(예: `key-hierarchy.md`). 5G Fundamentals도 순번 없이 쓴다.
   단, 여기서 `NN`은 해당 `fundamentals` 내부의 자체 순번이다(카테고리 번호와 무관).
   순번이 불필요한 일반 개념은 의미 이름(kebab/underscore)을 쓴다(예: `pki-basics.md`, `zero-trust.md`). 공백 금지(§2).
 - references 링크 상대경로: fundamentals 문서 → `../references/{폴더}/README.md`.
@@ -327,7 +300,7 @@ NN-MM-{Issue_Name}.md
 
 각 영역의 `references/*/README.md`는 위협·개념 문서가 인용하는 표준·기관·프레임워크·논문의 **정의집**이다.
 표(코드 ↔ 정식 명칭 ↔ 관련 영역) 형식을 기본으로 하며, 참조 코드를 해당 영역의 정의와 일치시킨다.
-- 5G: `subject/`의 정의(TS/TR, EU-N, US-N, P-N)와 일치.
+- 5G: 자료 약칭(NIST CSWP 36A, ENISA 위협 지형, CISA·NSA 5G 자료, 논문 P1~P6·P8·P9, ENISA NFV 보안)과 `5g-security/security-risks/README.md`의 자료 약칭 표와 일치. 옛 US-N·EU-N·P-N 코드는 쓰지 않는다.
 - AI: OWASP(LLM/ML Top 10, AISVS) · MITRE ATLAS · NIST AI RMF · ISO/IEC 42001 등.
 새 참조를 임의로 만들지 않는다(환각 금지, §5·§6). **버전·발표일은 공식 출처로 확인한 값만** 기재하고,
 확신이 없으면 "확인 예정"으로 남기지 말고 **아예 적지 않는다**(규격 번호·명칭만 쓴다).
@@ -434,7 +407,7 @@ NN-MM-{Issue_Name}.md
 ## 5G Security
 * [5G Security](5g-security/README.md)
   * [Fundamentals](5g-security/fundamentals/README.md)
-    * [01-01 5G Key Hierarchy](5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)
+    * [5G Key Hierarchy](5g-security/fundamentals/key-hierarchy.md)
   * [Security Risks](5g-security/security-risks/README.md)
     * [NN. {Category Title}](5g-security/security-risks/NN-folder/README.md)
       * [NN-MM {Issue Name}](5g-security/security-risks/NN-folder/NN-MM-{Issue_Name}.md)

@@ -37,7 +37,7 @@ Security Knowledge Base(일반 보안·5G·Cloud·AI·PQC 보안 + 자격증 맵
 
 - 본문은 한국어. 기술 용어·표준 명칭은 원문 그대로.
 - **약어**는 문서 안 첫 등장에 `약어(Full Name)`. 표준 기관 약어(NIST·ISO/IEC·3GPP 등)는 제목 아래 `> 약어:` 줄에만 푼다.
-- **한글 보안 용어**는 문서 안 첫 등장에 `한글(English)` 병기. 같은 개념은 지식베이스 전체에서 한 기준 용어(`ai/term-glossary.tsv`, `ai/term-variants.tsv`).
+- **한글 보안 용어**는 문서 안 첫 등장에 `한글(English)` 병기. 통용 약어가 있으면 `한글(ABBR:Full Name)`(콜론 뒤 공백 없음, 중첩 괄호 `한글(ABBR(Full))` 금지). 같은 개념은 지식베이스 전체에서 한 기준 용어(`ai/term-glossary.tsv`, `ai/term-variants.tsv`).
 - **작업 날짜**(확인일·작성일·갱신일)를 쓰지 않는다. 규격 자체의 연도·발행일은 허용.
 - **내부 작성 메모 금지**: 규칙 파일 참조, 콘텐츠 타입 표기, 작성 지침, 확인 경위, `subject/` 경로.
 - **표준 조항·절·표·부록 번호를 쓰지 않는다**(자격증 Outline 목표 번호는 예외). 조항 위치는 `ai/PROGRESS.md`에만.
