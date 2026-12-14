@@ -30,13 +30,13 @@ flowchart LR
 
 | 지점 | 무엇이 잘못되는가 | 대표 위험 | 문서 |
 |------|------------------|-----------|:---:|
-| 사용자 입력 | 입력 속 지시가 개발자의 의도를 바꿈, 안전 정책 우회 | 프롬프트 인젝션(Prompt Injection), 정책 우회(Jailbreak) | 01 |
-| 지식 저장소 | 검색 문서에 숨긴 지시, 권한 밖 문서 검색·테넌트 간 추론, 임베딩 공간을 이용한 검색 조작, 저장소의 장기 오염 | 간접 프롬프트 인젝션(Indirect Prompt Injection), 벡터·임베딩 약점, 데이터 포이즈닝(Data Poisoning) | 01, 05, 08 |
-| 컨텍스트 | 숨겨 둔 시스템 제어 정보(시스템 지시·도구 스키마·내부 정책)나 보호해야 할 데이터가 출력·로그·관찰 가능한 특성으로 새어 나감 | 숨은 컨텍스트 노출, 민감 정보 노출 | 03, 06 |
-| 모델 | 외부 모델·어댑터·데이터셋의 변조, 학습·미세 조정 데이터 오염 | 공급망, 데이터·모델 포이즈닝 | 07, 08 |
-| 출력 처리 | 모델 출력이 검증 없이 HTML·질의·명령·경로로 들어감, 틀린 내용이 사실처럼 쓰임 | 부적절한 출력 처리, 오정보 | 02, 10 |
-| 도구·에이전트 | 모델에 필요 이상의 기능·권한·자율성을 줌 | 과도한 권한 위임(Excessive Agency) | 04 |
-| 전체 | 요청·토큰·도구 호출을 제한 없이 쓰게 둠 | 제한 없는 자원 소비(Unbounded Consumption) | 09 |
+| 사용자 입력 | 입력 속 지시가 개발자의 의도를 바꿈, 안전 정책 우회 | 프롬프트 인젝션(Prompt Injection), 정책 우회(Jailbreak) | [01](prompt-injection.md) |
+| 지식 저장소 | 검색 문서에 숨긴 지시, 권한 밖 문서 검색·테넌트 간 추론, 임베딩 공간을 이용한 검색 조작, 저장소의 장기 오염 | 간접 프롬프트 인젝션(Indirect Prompt Injection), 벡터·임베딩 약점, 데이터 포이즈닝(Data Poisoning) | [01](prompt-injection.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
+| 컨텍스트 | 숨겨 둔 시스템 제어 정보(시스템 지시·도구 스키마·내부 정책)나 보호해야 할 데이터가 출력·로그·관찰 가능한 특성으로 새어 나감 | 숨은 컨텍스트 노출, 민감 정보 노출 | [03](sensitive-information-disclosure.md), [06](hidden-context-exposure.md) |
+| 모델 | 외부 모델·어댑터·데이터셋의 변조, 학습·미세 조정 데이터 오염 | 공급망, 데이터·모델 포이즈닝 | [07](llm-supply-chain.md), [08](data-model-poisoning.md) |
+| 출력 처리 | 모델 출력이 검증 없이 HTML·질의·명령·경로로 들어감, 틀린 내용이 사실처럼 쓰임 | 부적절한 출력 처리, 오정보 | [02](improper-output-handling.md), [10](misinformation.md) |
+| 도구·에이전트 | 모델에 필요 이상의 기능·권한·자율성을 줌 | 과도한 권한 위임(Excessive Agency) | [04](excessive-agency.md) |
+| 전체 | 요청·토큰·도구 호출을 제한 없이 쓰게 둠 | 제한 없는 자원 소비(Unbounded Consumption) | [09](unbounded-consumption.md) |
 
 ### 1.2 LLM 위험을 묶는 네 가지 질문
 
@@ -183,15 +183,15 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| LLM 위험 목록 | OWASP Top 10 for LLM Applications 2026 | 1.3, 01~10 |
-| 검증 요구사항 | OWASP AISVS 1.01 | 11 |
-| 적대적 머신러닝 분류 | *NIST AI 100-2 E2025* — 생성형 AI 공격(직접·간접 프롬프트 인젝션 등)의 분류와 용어 | 01, 05, 08 |
-| 생성형 AI 위험 | *NIST AI 600-1* — 생성형 AI 프로파일 | 03, 10 |
-| 공격 기법 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례 지식베이스. 완전한 목록이 아님 | 01~11 |
-| 방어 구현 지침 | OWASP Cheat Sheet Series(주제별 방어 지침 모음) | 01~05 |
-| 웹 출력 처리 | OWASP Top 10:2025, OWASP ASVS 5.0 | 02 |
-| 에이전트 위험 목록 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험(도구 오용, 신원(Identity)·권한 남용, 에이전트 공급망, 메모리·컨텍스트 오염, 에이전트 간 통신 등) | 04, 07 |
-| 도구 연결 | MCP 규격 — 개방형 규격이며 개정이 활발함 | 04 |
+| LLM 위험 목록 | OWASP Top 10 for LLM Applications 2026 | 1.3, [01](prompt-injection.md)~[10](misinformation.md) |
+| 검증 요구사항 | OWASP AISVS 1.01 | [11](llm-security-in-practice.md) |
+| 적대적 머신러닝 분류 | *NIST AI 100-2 E2025* — 생성형 AI 공격(직접·간접 프롬프트 인젝션 등)의 분류와 용어 | [01](prompt-injection.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
+| 생성형 AI 위험 | *NIST AI 600-1* — 생성형 AI 프로파일 | [03](sensitive-information-disclosure.md), [10](misinformation.md) |
+| 공격 기법 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례 지식베이스. 완전한 목록이 아님 | [01](prompt-injection.md)~[11](llm-security-in-practice.md) |
+| 방어 구현 지침 | OWASP Cheat Sheet Series(주제별 방어 지침 모음) | [01](prompt-injection.md)~[05](vector-embedding-weaknesses.md) |
+| 웹 출력 처리 | OWASP Top 10:2025, OWASP ASVS 5.0 | [02](improper-output-handling.md) |
+| 에이전트 위험 목록 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험(도구 오용, 신원(Identity)·권한 남용, 에이전트 공급망, 메모리·컨텍스트 오염, 에이전트 간 통신 등) | [04](excessive-agency.md), [07](llm-supply-chain.md) |
+| 도구 연결 | MCP 규격 — 개방형 규격이며 개정이 활발함 | [04](excessive-agency.md) |
 
 - 각 프레임워크의 기준판은 [AI Security 3. 기준 프레임워크 버전](../README.md#3-기준-프레임워크-버전)을 따른다. 공통 정의는 [AI Security References](../references/README.md)에 있다.
 - 자료마다 역할이 다르다. OWASP Top 10은 대표 위험·공격 사례·완화 방안의 실무 가이드, AISVS는 검증 요구사항, *NIST AI 100-2 E2025*는 분류와 용어, MITRE ATLAS는 공격 기법을 다룬다 → [AI Attack Surface & Threat Model 3.4 위협 프레임워크의 역할](../fundamentals/ai-attack-surface-threat-model.md#34-위협-프레임워크의-역할)

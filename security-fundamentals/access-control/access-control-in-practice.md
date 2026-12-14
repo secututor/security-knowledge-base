@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 이 문서는 Access Control 하위 영역의 앞선 아홉 문서를 **실제 시스템에 어떻게 함께 적용하는가**로 묶는 연결 지도다.
-새로운 개념을 더하기보다, 영역별로 "판단은 어디서 하고(PDP(Policy Decision Point)), 집행은 어디서 하며(PEP(Policy Enforcement Point)), 어떤 모델을 쓰고, 어디서 자주 뚫리는가"를 정리한다.
+새로운 개념을 더하기보다, 영역별로 "판단은 어디서 하고(PDP:Policy Decision Point), 집행은 어디서 하며(PEP:Policy Enforcement Point), 어떤 모델을 쓰고, 어디서 자주 뚫리는가"를 정리한다.
 
 | 앞선 문서 | 이 문서에서 쓰는 내용 |
 |-----------|----------------------|
@@ -78,7 +78,7 @@ flowchart LR
 | PDP | 공통 인가 라이브러리 또는 정책 엔진 |
 | 모델 | 역할(관리자·일반) + 객체 소유 확인 + 필요 시 공유 관계 |
 | 판단 근거 | 검증된 Access Token의 사용자·scope, 서버 데이터의 소유자·테넌트 |
-| 자주 뚫리는 곳 | 객체 소유 미확인(BOLA(Broken Object Level Authorization)), 숨긴 관리 API, 대량 할당, 내보내기·검색 같은 간접 경로 |
+| 자주 뚫리는 곳 | 객체 소유 미확인(BOLA:Broken Object Level Authorization), 숨긴 관리 API, 대량 할당, 내보내기·검색 같은 간접 경로 |
 
 - **PEP를 API Gateway에만 두면 부족하다.** 게이트웨이는 인증과 거친 판단을 하고, 게이트웨이를 통과한 뒤의 내부 서비스 API도 객체 소유, 작업 권한(조회뿐 아니라 수정·삭제), 속성 접근을 각자 확인해야 한다. 화면에서 버튼을 숨기는 것은 인가가 아니다.
 - 체크 포인트: 모든 라우트가 기본 거부인지, 객체를 다루는 모든 질의가 사용자·테넌트 범위로 한정되는지, 역할 매트릭스 테스트가 CI(Continuous Integration)에 있는지 → [Authorization Attacks 5.3 시험](authorization-attacks.md#53-시험)
@@ -120,7 +120,7 @@ flowchart LR
 | PDP | 권한 확인이 두 지점에서 이루어진다. NRF(Network Repository Function)는 Access Token 발급 전에 NF Service Consumer의 서비스 접근 권한을 확인한다. NF Service Producer는 실제 서비스 요청마다 전달된 토큰의 서명·대상·scope·만료 등을 검증하고 집행한다. 같은 정책 판단을 두 번 하는 것이 아니라 역할이 나뉜 것이며, NRF가 모든 서비스 요청의 중앙 PDP인 것은 아니다 |
 | 모델 | 소비자 NF의 속성(NF 유형, PLMN(Public Land Mobile Network), 슬라이스)과 제공자의 허용 조건 비교 — 속성 기반에 가깝다 |
 | 판단 근거 | NF 인증서와 NF 프로필로 확인된 소비자 속성, 토큰의 `iss`·`sub`·`aud`·`scope`·`exp` 등 claim, 요청한 서비스와 scope의 일치, 적용되는 경우 PLMN·슬라이스 관련 정보(토큰에 포함되는지는 배포·정책 구성에 따라 다르다) |
-| 자주 뚫리는 곳 | Producer의 토큰 서명 검증 누락, `aud`·`exp` 등 claim 검증 오류, scope와 요청 서비스의 불일치 허용, NF 인증서의 신원과 토큰의 소비자 신원 불일치 미확인, 슬라이스 경계 미확인, 운영·관리(OAM(Operations, Administration and Maintenance)) 인터페이스의 상시 원격 접근 |
+| 자주 뚫리는 곳 | Producer의 토큰 서명 검증 누락, `aud`·`exp` 등 claim 검증 오류, scope와 요청 서비스의 불일치 허용, NF 인증서의 신원과 토큰의 소비자 신원 불일치 미확인, 슬라이스 경계 미확인, 운영·관리(OAM:Operations, Administration and Maintenance) 인터페이스의 상시 원격 접근 |
 
 - 기준 규격은 *3GPP TS 33.501 V19.7.0 (Release 19)*이다. NF 간 서비스 인가는 이 규격의 OAuth 2.0 방식을 따르고, 장비 운영 접근은 PAM으로 별도 통제한다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20), [PAM 3.6 어디에 쓰이는가](pam.md#36-어디에-쓰이는가)
 - 클라우드 네이티브 NF는 Kubernetes 위에서 돌므로, 3.2의 Kubernetes 통제가 그대로 5G 보안의 일부가 된다.

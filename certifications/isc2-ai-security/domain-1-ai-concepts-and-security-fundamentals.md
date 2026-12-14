@@ -4,7 +4,7 @@
 
 ISC2 AI Security 파일럿 시험 Domain 1의 목표를 빠짐없이 나열하고, 목표마다 그 내용을 다루는 지식베이스 문서를 연결한다. 출제 비중은 10%다.
 세부 목표 번호(N.M.K)는 공식 Outline이 글머리표로 나열한 항목에 이 지식베이스가 순서대로 붙인 편의 번호다.
-이 도메인은 **AI와 머신러닝(ML(Machine Learning))이 무엇이고 어떻게 동작하는가, 어디서 한계가 드러나는가, 어떤 위협과 기본 통제가 있는가**를 다룬다. 나머지 다섯 도메인이 거버넌스·데이터·설계·운영·시험을 다룰 때 이 도메인의 용어와 구조를 전제로 한다.
+이 도메인은 **AI와 머신러닝(ML:Machine Learning)이 무엇이고 어떻게 동작하는가, 어디서 한계가 드러나는가, 어떤 위협과 기본 통제가 있는가**를 다룬다. 나머지 다섯 도메인이 거버넌스·데이터·설계·운영·시험을 다룰 때 이 도메인의 용어와 구조를 전제로 한다.
 지식베이스에서는 [AI Security Fundamentals](../../ai-security/fundamentals/README.md)가 이 도메인의 대부분을 다루고, 학습 데이터(Training Data)의 개인정보 보호는 [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md)·[Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md), 위협의 상세는 [LLM Security](../../ai-security/llm-security/README.md)·[ML Security](../../ai-security/ml-security/README.md), 활용 사례는 [AI Governance](../../ai-security/ai-governance/README.md)·[AI Infrastructure Security](../../ai-security/ai-infrastructure-security/README.md)가 다룬다.
 
 ---
@@ -60,7 +60,7 @@ AI를 보안 관점에서 다루기 위한 기본 어휘를 정하는 목표다.
 
 ### 1.3 Evaluate AI Limitations and Performance
 
-AI가 어디서 틀리고, 운영하는 동안 어떻게 나빠지며, 그것을 무엇으로 재는지 다루는 목표다. 환각(Hallucination)과 비결정성(Non-determinism)은 모델의 본래 성질이라 완전히 없앨 수 없고, 드리프트(Drift)와 모델 붕괴(Model Collapse)는 시간이 지나며 생긴다. 평가 결과와 실패 비용이 사람 개입(HITL(Human-in-the-Loop)) 수준을 정한다.
+AI가 어디서 틀리고, 운영하는 동안 어떻게 나빠지며, 그것을 무엇으로 재는지 다루는 목표다. 환각(Hallucination)과 비결정성(Non-determinism)은 모델의 본래 성질이라 완전히 없앨 수 없고, 드리프트(Drift)와 모델 붕괴(Model Collapse)는 시간이 지나며 생긴다. 평가 결과와 실패 비용이 사람 개입(HITL:Human-in-the-Loop) 수준을 정한다.
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|

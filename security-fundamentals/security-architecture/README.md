@@ -19,8 +19,8 @@
 
 | 층 | 질문 | 예 | 문서 |
 |----|------|----|:---:|
-| 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 안전한 기본값(Fail-safe Defaults), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | 01, 02 |
-| 패턴 (Patterns) | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | 03, 04, 06, 07 |
+| 원칙 (Principles) | 어떤 기준으로 설계하는가? | 최소 권한(Least Privilege), 안전한 기본값(Fail-safe Defaults), 완전 중재(Complete Mediation), 심층 방어, 실패 시 안전(Fail-safe) | [01](security-architecture-fundamentals.md), [02](defense-in-depth.md) |
+| 패턴 (Patterns) | 그 원칙을 어떤 구조로 구현하는가? | Zero Trust, 영역 분리, 신원 중심 접근, 격리된 백업 | [03](zero-trust.md), [04](network-segmentation.md), [06](identity-centric-architecture.md), [07](resilience-recovery.md) |
 | 통제 (Controls) | 구조 안에 무엇을 배치하는가? | MFA(Multi-Factor Authentication), 방화벽(Firewall), 정책 엔진(Policy Engine), 암호화, 로그 | 각 하위 영역 |
 
 ```mermaid
@@ -80,7 +80,7 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Security Architecture Fundamentals](security-architecture-fundamentals.md) | 보안 아키텍처의 정의와 역할, 설계 원칙의 현대적 해석, 신뢰 경계(Trust Boundary)와 보안 영역(Security Zone), 아키텍처 산출물 | 핵심 |
-| 02 | [Defense in Depth](defense-in-depth.md) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점(SPOF(Single Point of Failure)) 제거 | 핵심 |
+| 02 | [Defense in Depth](defense-in-depth.md) | 계층별 통제(신원·기기·네트워크·애플리케이션·데이터), 통제 종류의 다양성, 단일 실패 지점(SPOF:Single Point of Failure) 제거 | 핵심 |
 | 03 | [Zero Trust](zero-trust.md) | *NIST SP 800-207*의 원칙과 논리 구성요소, 배치 모델, 성숙도 모델, 단계적 전환 | 핵심 |
 | 04 | [Network Segmentation](network-segmentation.md) | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, East-West 트래픽 통제, 관리망 분리 | 핵심 |
 | 05 | [Secure by Design](secure-by-design.md) | 기본 보안 설정, 공격 표면 축소, CISA Secure by Design 원칙, 제조사 책임 | 핵심 |
@@ -130,19 +130,19 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 보호 설계 원칙 | Saltzer·Schroeder, "The Protection of Information in Computer Systems" | 01, 02 |
-| 보안 시스템 공학 | *NIST SP 800-160 Vol. 1 Rev. 1* | 01, 05 |
-| 엔터프라이즈 보안 아키텍처 | SABSA(Sherwood Applied Business Security Architecture, 현재는 SABSA를 고유 명칭으로 쓴다) — 비즈니스 요구와 위험에서 출발하는 보안 아키텍처 방법론 | 01, 08 |
-| Zero Trust 아키텍처 | *NIST SP 800-207*, *NIST SP 800-207A* | 03, 06 |
-| Zero Trust 구현 | NIST NCCoE(National Cybersecurity Center of Excellence) *SP 1800-35* | 03 |
-| Zero Trust 성숙도 | CISA Zero Trust Maturity Model Version 2.0 | 03 |
-| 네트워크 경계·분리 | *NIST SP 800-41 Rev. 1* (방화벽), *NIST SP 800-215* (기업 네트워크) | 04 |
-| Secure by Design | CISA Secure by Design 원칙 | 05 |
-| 디지털 신원 | *NIST SP 800-63-4* | 06 |
-| 사이버 복원력 | *NIST SP 800-160 Vol. 2 Rev. 1*, *NIST SP 800-34 Rev. 1* (비상 계획) | 07 |
-| 보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0, *ISO/IEC 27001*·*ISO/IEC 27002* | 01, 07 |
-| 클라우드 아키텍처 | 클라우드 사업자의 Well-Architected 보안 원칙 | 08 |
-| 5G 보안 구조 | *3GPP TS 33.501 V19.7.0 (Release 19)* | 08 |
+| 보호 설계 원칙 | Saltzer·Schroeder, "The Protection of Information in Computer Systems" | [01](security-architecture-fundamentals.md), [02](defense-in-depth.md) |
+| 보안 시스템 공학 | *NIST SP 800-160 Vol. 1 Rev. 1* | [01](security-architecture-fundamentals.md), [05](secure-by-design.md) |
+| 엔터프라이즈 보안 아키텍처 | SABSA(Sherwood Applied Business Security Architecture, 현재는 SABSA를 고유 명칭으로 쓴다) — 비즈니스 요구와 위험에서 출발하는 보안 아키텍처 방법론 | [01](security-architecture-fundamentals.md), [08](security-architecture-in-practice.md) |
+| Zero Trust 아키텍처 | *NIST SP 800-207*, *NIST SP 800-207A* | [03](zero-trust.md), [06](identity-centric-architecture.md) |
+| Zero Trust 구현 | NIST NCCoE(National Cybersecurity Center of Excellence) *SP 1800-35* | [03](zero-trust.md) |
+| Zero Trust 성숙도 | CISA Zero Trust Maturity Model Version 2.0 | [03](zero-trust.md) |
+| 네트워크 경계·분리 | *NIST SP 800-41 Rev. 1* (방화벽), *NIST SP 800-215* (기업 네트워크) | [04](network-segmentation.md) |
+| Secure by Design | CISA Secure by Design 원칙 | [05](secure-by-design.md) |
+| 디지털 신원 | *NIST SP 800-63-4* | [06](identity-centric-architecture.md) |
+| 사이버 복원력 | *NIST SP 800-160 Vol. 2 Rev. 1*, *NIST SP 800-34 Rev. 1* (비상 계획) | [07](resilience-recovery.md) |
+| 보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0, *ISO/IEC 27001*·*ISO/IEC 27002* | [01](security-architecture-fundamentals.md), [07](resilience-recovery.md) |
+| 클라우드 아키텍처 | 클라우드 사업자의 Well-Architected 보안 원칙 | [08](security-architecture-in-practice.md) |
+| 5G 보안 구조 | *3GPP TS 33.501 V19.7.0 (Release 19)* | [08](security-architecture-in-practice.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 
@@ -150,7 +150,7 @@ flowchart LR
 
 ## 4. 범위 경계
 
-- **인증 방식, 토큰, 세션, 지속적 접근 평가 이벤트(CAEP(Continuous Access Evaluation Profile))의 동작** → [PKI & Identity](../pki-identity/README.md). 여기서는 그것을 **아키텍처 안에 배치하는 방법**을 다룬다.
+- **인증 방식, 토큰, 세션, 지속적 접근 평가 이벤트(CAEP:Continuous Access Evaluation Profile)의 동작** → [PKI & Identity](../pki-identity/README.md). 여기서는 그것을 **아키텍처 안에 배치하는 방법**을 다룬다.
 - **인가 모델과 정책 엔진** → [Access Control](../access-control/README.md)
 - **위협 식별과 위험 평가(Risk Assessment)** → [Threat Modeling](../threat-modeling/README.md)
 - **개발 주기 안의 보안 활동** → [Secure Development](../secure-development/README.md)

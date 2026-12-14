@@ -55,7 +55,7 @@ flowchart LR
 
 텍스트 설명: 운영은 흐름·패킷·로그를 수집하고, 탐지 규칙(Detection Rule)과 평소 기준선(Baseline)으로 분석해 경보를 만들고, 경보를 분류해 차단·격리·복구로 대응한 뒤, 그 결과로 규칙과 구성을 고쳐 다시 수집으로 돌아가는 고리다. 구성을 바꿀 때마다 의도한 정책과 실제 설정을 비교하는 검증이 따로 붙는다. 이 그림은 설명용 모델이며, 조직마다 단계 이름과 담당 조직이 다르다.
 
-- 네트워크 운영 조직(NOC(Network Operations Center))은 가용성(Availability)과 성능을, 보안 관제 조직(SOC(Security Operations Center))은 위협을 주로 본다. 같은 데이터를 보는 경우가 많으므로, 장애처럼 보이는 공격과 공격처럼 보이는 장애를 서로 넘겨 확인하는 절차를 둔다.
+- 네트워크 운영 조직(NOC:Network Operations Center)은 가용성(Availability)과 성능을, 보안 관제 조직(SOC:Security Operations Center)은 위협을 주로 본다. 같은 데이터를 보는 경우가 많으므로, 장애처럼 보이는 공격과 공격처럼 보이는 장애를 서로 넘겨 확인하는 절차를 둔다.
 
 ## 3. 상세 (Details)
 
@@ -67,7 +67,7 @@ flowchart LR
 | 전체 패킷 수집 (Full Packet Capture) | 패킷 전체 | 사고 분석의 가장 자세한 근거 | 저장 부담이 커 짧게 보존, 암호화된 내용은 보이지 않음, 개인정보 처리 문제 |
 | DNS 로그 | 누가 어떤 이름을 질의했고 어떤 답을 받았는지 | 악성 도메인 접속, 자동 생성 도메인, DNS를 이용한 은닉 통신 탐지 | 승인되지 않은 외부 암호화 DNS를 쓰면 조직 리졸버를 거치지 않아 보이지 않을 수 있음 |
 | 프록시·방화벽 기록 | 허용·거부된 연결, 웹 요청의 목적지 | 정책 효과 확인, 외부 연결 추적 | 장비를 거치지 않는 흐름은 없음 |
-| TLS(Transport Layer Security) 메타데이터 | 접속 서버 이름, 인증서 정보, 핸드셰이크 특징 | 내용을 풀지 않고도 이상한 접속 탐지 | TLS 1.3에서는 서버 인증서 등 핸드셰이크 뒷부분이 암호화되어 수동 관찰로 인증서 내용을 보기 어려움. ECH(Encrypted Client Hello)를 쓰지 않으면 접속 서버 이름(SNI(Server Name Indication))은 보이고, 쓰면 실제 서버 이름이 숨겨짐. 어느 경우든 IP 주소·시각·트래픽 패턴은 보임 |
+| TLS(Transport Layer Security) 메타데이터 | 접속 서버 이름, 인증서 정보, 핸드셰이크 특징 | 내용을 풀지 않고도 이상한 접속 탐지 | TLS 1.3에서는 서버 인증서 등 핸드셰이크 뒷부분이 암호화되어 수동 관찰로 인증서 내용을 보기 어려움. ECH(Encrypted Client Hello)를 쓰지 않으면 접속 서버 이름(SNI:Server Name Indication)은 보이고, 쓰면 실제 서버 이름이 숨겨짐. 어느 경우든 IP 주소·시각·트래픽 패턴은 보임 |
 | 장비 상태 | 인터페이스 사용률·오류, CPU·메모리, 경로 변경, 설정 변경 기록 | 장애와 공격의 구분, 용량 관리 | 수집 주기 사이의 짧은 급변은 놓칠 수 있음 |
 
 - 수집 위치가 가시성을 정한다. 인터넷 경계만 보면 East-West 흐름을 놓치고, 데이터센터 안만 보면 지점과 원격 사용자를 놓친다. 클라우드에서는 사업자의 흐름 기록과 트래픽 미러링(Traffic Mirroring) 기능을 쓴다. 센서 배치 방식(미러 포트·탭)은 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
@@ -95,8 +95,8 @@ flowchart LR
 | 이상 기반 (Anomaly-based) | 평소 기준선과 다른 행위를 찾음 | 처음 보는 공격도 잡을 수 있음 | 기준선 설정이 어렵고 오탐이 많음. 기준선 기간에 이미 공격이 있으면 그것이 정상이 됨 |
 | 상태 기반 프로토콜 분석 (Stateful Protocol Analysis) | 프로토콜 정의와 다른 동작을 찾음 | 프로토콜 악용을 잡음 | 프로토콜마다 분석 모듈이 필요하고 처리 부담이 큼 |
 
-- 같은 지침은 이와 별도의 축으로, IDPS(Intrusion Detection and Prevention System)를 보는 위치에 따라 네트워크 기반, 무선, 네트워크 행위 분석(NBA(Network Behavior Analysis)), 호스트 기반의 네 유형으로 나눈다. 탐지 방식 3종과 유형 4종은 서로 다른 분류다. 장비 유형과 배치는 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
-- 기계 학습(ML(Machine Learning))을 쓰는 도구도 이상 탐지나 분류의 한 형태로, 기준선과 학습 데이터(Training Data)가 정확하고 대표성이 있어야 오탐·미탐(False Negative)이 줄어든다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
+- 같은 지침은 이와 별도의 축으로, IDPS(Intrusion Detection and Prevention System)를 보는 위치에 따라 네트워크 기반, 무선, 네트워크 행위 분석(NBA:Network Behavior Analysis), 호스트 기반의 네 유형으로 나눈다. 탐지 방식 3종과 유형 4종은 서로 다른 분류다. 장비 유형과 배치는 [Network Components & Devices 3.3 IDS와 IPS의 배치](network-components.md#33-ids와-ips의-배치)에 있다.
+- 기계 학습(ML:Machine Learning)을 쓰는 도구도 이상 탐지나 분류의 한 형태로, 기준선과 학습 데이터(Training Data)가 정확하고 대표성이 있어야 오탐·미탐(False Negative)이 줄어든다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다 → [Threat Detection 3.1 탐지 방식](../security-operations/threat-detection.md#31-탐지-방식).
 
 **조정 (Tuning)**
 
@@ -110,7 +110,7 @@ flowchart LR
 | 규칙 갱신 | 시그니처 갱신 주기와 적용 전 시험 |
 
 - 공격자는 탐지를 피하려고 패킷 조각내기, 암호화, 느린 스캔, 정상 서비스를 이용한 통신을 쓴다. 센서가 보지 못하는 것을 문서로 남기고 다른 원천으로 보완한다.
-- 경보는 수집·분석 시스템(SIEM(Security Information and Event Management))으로 보내 다른 기록과 연결한다. 장비 화면에만 남는 경보는 아무도 보지 않는다.
+- 경보는 수집·분석 시스템(SIEM:Security Information and Event Management)으로 보내 다른 기록과 연결한다. 장비 화면에만 남는 경보는 아무도 보지 않는다.
 
 ### 3.4 허니팟과 기만 기술
 
@@ -140,8 +140,8 @@ flowchart LR
 |--------|-----------|-----------|
 | DDoS(Distributed Denial of Service) 방어 서비스 | 대규모 트래픽을 상류에서 걸러 정상 트래픽만 보냄(우회 정화 센터, CDN(Content Delivery Network)형) | 전환 방식(상시·필요 시), 전환 시간, 보호 범위, 원본 주소 노출, 전환 훈련 |
 | 회선 사업자의 차단 | 공격 대상 주소로 가는 트래픽을 사업자 망에서 버리거나 필터링([5.2 DDoS 대응 수단](#52-ddos-대응-수단)) | 요청 절차와 연락 경로. 대상 주소 전체를 버리면 공격자의 목적(서비스 중단)이 이루어짐 |
-| 관리형 보안 서비스 (MSSP(Managed Security Service Provider)) | 장비 운영과 경보 감시 | 범위(감시만·대응까지), 경보 전달 시간, 조직 데이터 접근 범위, 계약 종료 시 데이터 반환 |
-| 관리형 탐지·대응 (MDR(Managed Detection and Response)) | 위협 탐지와 초기 대응 | 대응 권한(격리·차단을 직접 할 수 있는가), 조직과의 승인 절차 |
+| 관리형 보안 서비스 (MSSP:Managed Security Service Provider) | 장비 운영과 경보 감시 | 범위(감시만·대응까지), 경보 전달 시간, 조직 데이터 접근 범위, 계약 종료 시 데이터 반환 |
+| 관리형 탐지·대응 (MDR:Managed Detection and Response) | 위협 탐지와 초기 대응 | 대응 권한(격리·차단을 직접 할 수 있는가), 조직과의 승인 절차 |
 
 - 관리형 서비스의 이름과 범위는 업계 용어이며 사업자마다 다르다. 계약서에 **무엇을 감시하고, 어디까지 대응하며, 무엇을 언제 알리는지**를 적는다.
 - 외부 사업자는 조직의 네트워크 데이터와 관리 권한에 접근하는 제3자다. 접근 통제(Access Control)와 계약 관리는 [Secure Communication Channels 3.7 제3자 연결](secure-communication-channels.md#37-제3자-연결)과 [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)를 따른다.
@@ -150,7 +150,7 @@ flowchart LR
 
 | 활동 | 내용 | 보안과의 관계 |
 |------|------|---------------|
-| 트래픽 우선순위 (QoS(Quality of Service)) | 음성·관리 트래픽 같은 중요한 흐름을 먼저 보냄 | 공격·폭주 때도 관리 접속과 중요 서비스가 살아 있게 함 |
+| 트래픽 우선순위 (QoS:Quality of Service) | 음성·관리 트래픽 같은 중요한 흐름을 먼저 보냄 | 공격·폭주 때도 관리 접속과 중요 서비스가 살아 있게 함 |
 | 속도 제한 (Rate Limiting) | 흐름·출발지별 최대 속도를 정함. 한도를 넘는 패킷을 버리거나 다른 등급으로 표시(Policing)하거나, 대기열로 늦춰 설정된 속도에 맞춤(Shaping, 대기열이 차면 버려질 수 있음) | 서비스 거부의 영향 축소, 장비 제어 평면(Control Plane) 보호 |
 | 용량 관리 | 회선·장비 사용률 추세를 보고 여유를 유지 | 평소 여유가 없으면 작은 공격이나 정상 폭주에도 서비스가 멈춤 |
 | 기준선 (Baseline) | 시간대·요일별 평소 사용량을 기록 | 이상 탐지의 기준, 장애와 공격 구분 |
@@ -184,7 +184,7 @@ flowchart LR
 | 차이 탐지 (Drift Detection) | 실제 설정을 기준과 승인된 변경 이력에 자동으로 비교해, 승인 없는 변경과 기준 이탈을 찾음 |
 | 규칙 정리 | 쓰이지 않는 규칙, 너무 넓은 규칙, 만료된 예외를 주기적으로 찾아 정리 |
 
-- 설정을 코드로 관리하면(인프라 코드(IaC(Infrastructure as Code))) 검토·시험·이력이 쉬워지지만, 저장소와 배포 파이프라인이 곧 네트워크 전체를 바꾸는 권한이 된다 → [CI/CD Pipeline Security](../secure-development/cicd-pipeline-security.md).
+- 설정을 코드로 관리하면(인프라 코드(IaC:Infrastructure as Code)) 검토·시험·이력이 쉬워지지만, 저장소와 배포 파이프라인이 곧 네트워크 전체를 바꾸는 권한이 된다 → [CI/CD Pipeline Security](../secure-development/cicd-pipeline-security.md).
 - 장비 취약점과 펌웨어 패치는 [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md)에, 장비 강화 항목은 [Network Components & Devices 3.7 장비 강화와 관리 평면 보호](network-components.md#37-장비-강화와-관리-평면-보호)에 있다.
 
 ### 3.10 어디에 쓰이는가
@@ -233,7 +233,7 @@ flowchart LR
 
 | 수단 | 내용 | 한계 |
 |------|------|------|
-| 원격 트리거 블랙홀 (RTBH(Remotely Triggered Black Hole)) | 경로 광고와 폐기 경로로 트래픽을 상위 망에서 버림 (*RFC 5635*, Informational). 목적지 기반은 대상 주소로 가는 트래픽을, 출발지 기반은 출발지 경로 검증(uRPF(Unicast Reverse Path Forwarding))과 결합해 특정 출발지의 트래픽을 버림 | 목적지 기반은 정상 트래픽까지 모두 버려 대상 서비스가 중단됨 |
+| 원격 트리거 블랙홀 (RTBH:Remotely Triggered Black Hole) | 경로 광고와 폐기 경로로 트래픽을 상위 망에서 버림 (*RFC 5635*, Informational). 목적지 기반은 대상 주소로 가는 트래픽을, 출발지 기반은 출발지 경로 검증(uRPF:Unicast Reverse Path Forwarding)과 결합해 특정 출발지의 트래픽을 버림 | 목적지 기반은 정상 트래픽까지 모두 버려 대상 서비스가 중단됨 |
 | BGP(Border Gateway Protocol) FlowSpec | 경로 광고로 주소 대역·프로토콜·포트 같은 매칭 조건과 폐기·속도 제한·전환 같은 동작을 상위 장비에 배포 (*RFC 8955*, IPv6는 *RFC 8956*) | 상대 라우터·사업자가 지원하고 정책상 받아들여야 하며, 잘못 배포하면 정상 트래픽도 차단 |
 | 우회 정화 (Scrubbing) | 트래픽을 정화 센터로 돌려 공격을 걸러 내고 정상 트래픽만 전달 | 전환 시간, 정화 센터 용량, 암호화 트래픽 처리 방식 |
 | 응답량 제한 | DNS 등 서버가 같은 응답을 반복 요청하는 출발지에 응답을 줄임 | 정상 사용자도 영향 받을 수 있어 문턱값 조정 필요 |

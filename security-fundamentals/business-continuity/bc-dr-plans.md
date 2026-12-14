@@ -4,8 +4,8 @@
 
 ## 1. 개요 (What)
 
-업무 연속성 계획(BCP(Business Continuity Plan))과 재해 복구 계획(DRP(Disaster Recovery Plan))은 **중단이 일어났을 때 누가, 언제, 무엇을, 어떤 순서로 하는지 미리 적어 둔 문서화된 절차**다.
-업무 영향 분석(BIA(Business Impact Analysis))이 "무엇을 얼마 안에"를, 복구 전략(Recovery Strategy)이 "어떤 수단으로"를 정했다면, 계획은 그것을 **사고 당일 실제로 움직이는 사람의 손에 쥐여 주는 것**이다.
+업무 연속성 계획(BCP:Business Continuity Plan)과 재해 복구 계획(DRP:Disaster Recovery Plan)은 **중단이 일어났을 때 누가, 언제, 무엇을, 어떤 순서로 하는지 미리 적어 둔 문서화된 절차**다.
+업무 영향 분석(BIA:Business Impact Analysis)이 "무엇을 얼마 안에"를, 복구 전략(Recovery Strategy)이 "어떤 수단으로"를 정했다면, 계획은 그것을 **사고 당일 실제로 움직이는 사람의 손에 쥐여 주는 것**이다.
 
 비행기의 비상 절차 점검표와 비슷하다. 조종사가 긴급 상황에서 기억에 의존하지 않도록, 무엇부터 확인하고 어떤 순서로 조치할지 짧고 분명하게 적혀 있다. 좋은 계획도 사고 중의 긴장 속에서 바로 따라 할 수 있어야 한다.
 

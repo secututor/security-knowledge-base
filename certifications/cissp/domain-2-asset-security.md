@@ -70,7 +70,7 @@ flowchart LR
 
 ### 2.5 Ensure appropriate asset retention (e.g., End of Life (EOL), End of Support)
 
-자산을 수명주기에 걸쳐 적절히 보존·관리하는 목표이며, Outline은 수명 종료(EOL(End of Life))와 지원 종료(End of Support)를 예로 든다. 판매 종료(End of Sale)·생산 종료(End of Production)·수명 종료·지원 종료는 제조사와 제품마다 뜻과 날짜가 다르므로 같은 날로 가정하지 않는다. 지원이 끝난 자산은 교체, 연장 지원, 격리, 기한과 책임자가 분명한 위험 수용(Risk Acceptance) 중에서 대응을 고른다.
+자산을 수명주기에 걸쳐 적절히 보존·관리하는 목표이며, Outline은 수명 종료(EOL:End of Life)와 지원 종료(End of Support)를 예로 든다. 판매 종료(End of Sale)·생산 종료(End of Production)·수명 종료·지원 종료는 제조사와 제품마다 뜻과 날짜가 다르므로 같은 날로 가정하지 않는다. 지원이 끝난 자산은 교체, 연장 지원, 격리, 기한과 책임자가 분명한 위험 수용(Risk Acceptance) 중에서 대응을 고른다.
 
 - 자산 목록에는 보안 업데이트·취약점 대응의 제공 기한, 기술 지원·유지보수, 펌웨어·소프트웨어 갱신, 호환성·의존성, 교체 제품과 이전 가능성을 적는다.
 - 폐기·교체 전에는 보존 기간이 남은 데이터가 그 자산의 구형 소프트웨어·데이터 형식·암호 키·라이선스·구성요소에 의존하는지도 확인한다. Outline의 예시를 넘어선 학습 내용이다.
@@ -95,7 +95,7 @@ flowchart LR
 | 이 도메인 | 연결 도메인 | 연결되는 내용 |
 |---|---|---|
 | 2.1 분류 | [Domain 5](domain-5-identity-and-access-management.md) 5.1 자산 접근 통제 | 자산 분류가 물리·논리 접근 통제의 범위를 정한다 |
-| 2.1 분류 | [Domain 5](domain-5-identity-and-access-management.md) 5.4 인가(Authorization) 메커니즘 | 분류 등급이 강제적 접근 통제(MAC(Mandatory Access Control)) 같은 인가 메커니즘의 입력이 된다 |
+| 2.1 분류 | [Domain 5](domain-5-identity-and-access-management.md) 5.4 인가(Authorization) 메커니즘 | 분류 등급이 강제적 접근 통제(MAC:Mandatory Access Control) 같은 인가 메커니즘의 입력이 된다 |
 | 2.1 분류 | [Domain 1](domain-1-security-and-risk-management.md) 1.9 위험 관리 | 분류의 영향 판단과 위험 평가(Risk Assessment)의 영향 기준을 맞춘다 |
 | 2.4.1 데이터 역할 | [Domain 1](domain-1-security-and-risk-management.md) 1.4 법·규제 | 개인정보 법의 컨트롤러·프로세서 역할과 의무 |
 | 2.4.4 데이터 유지 | [Domain 1](domain-1-security-and-risk-management.md) 1.2 보안 개념 | 무결성 속성을 데이터의 생성·수정·이용 동안 유지한다 |

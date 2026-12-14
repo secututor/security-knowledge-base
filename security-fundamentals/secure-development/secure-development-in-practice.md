@@ -208,4 +208,4 @@ flowchart LR
 | *NIST SP 800-218*, *NIST SP 800-218A* | SSDF와 생성형 AI Community Profile |
 | OWASP ASVS, OWASP SAMM | Web 기준선, 점검 기준 |
 | 3GPP SCAS, GSMA NESAS | 5G 장비 보안 보증 |
-| 이 하위 영역의 01~08 문서 | 영역별 적용과 점검 질문 |
+| 이 하위 영역의 [01](secure-development-fundamentals.md)~[08](vulnerability-response.md) 문서 | 영역별 적용과 점검 질문 |

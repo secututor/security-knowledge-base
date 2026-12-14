@@ -43,8 +43,8 @@ flowchart LR
 
 | 보호 지점 | 주로 쓰는 암호 기능 | 실패하면 |
 |-----------|---------------------|----------|
-| 전송 중 | 키 교환 + 서명·인증서 + AEAD (TLS) | 도청, 변조, 중간자 공격(MITM(Man-in-the-Middle)) |
-| 저장 중 | 대칭키 암호(DEK(Data Encryption Key)) + 키 래핑(KEK(Key Encryption Key)) | 저장소·백업 유출 시 평문 노출 |
+| 전송 중 | 키 교환 + 서명·인증서 + AEAD (TLS) | 도청, 변조, 중간자 공격(MITM:Man-in-the-Middle) |
+| 저장 중 | 대칭키 암호(DEK:Data Encryption Key) + 키 래핑(KEK:Key Encryption Key) | 저장소·백업 유출 시 평문 노출 |
 | 신원·출처 | 디지털 서명, MAC(Message Authentication Code), 인증서, 서명된 토큰 | 위장, 위조 배포물, 권한 탈취 |
 | 키 자체 | 키 수명주기 관리, 암호 모듈 | 위 모든 보호가 한꺼번에 무력화 |
 
@@ -65,7 +65,7 @@ flowchart LR
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
 | 가입자 영구 식별자 SUPI(Subscription Permanent Identifier) | 홈 네트워크 공개키 기반 ECIES(Elliptic Curve Integrated Encryption Scheme)로 SUCI(Subscription Concealed Identifier) 생성 | [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| 가입자 인증과 키 생성 | 장기 키 K에서 계층적으로 키 파생 (KDF(Key Derivation Function)) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
+| 가입자 인증과 키 생성 | 장기 키 K에서 계층적으로 키 파생 (KDF:Key Derivation Function) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
 | NAS(Non-Access Stratum)·무선 구간 데이터 | 암호화(NEA, NR Encryption Algorithm)와 무결성(NIA, NR Integrity Algorithm)을 별도 알고리즘으로 적용 | [Symmetric Encryption 3.4 다른 영역에서의 사용](symmetric-encryption.md#34-다른-영역에서의-사용), [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 코어 NF(Network Function) 간 통신 | mTLS(mutual TLS)와 HTTPS | [TLS Overview 5.4 5G SBA의 TLS 요구사항](tls-overview.md#54-5g-sba의-tls-요구사항) |
 | NF 서비스 이용 권한 | 서명 또는 MAC으로 보호된 JWT(JSON Web Token) 형식 Access Token | [Digital Signature 5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token) |
@@ -154,12 +154,12 @@ AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로
 
 | 영역 | 기준 표준 | 다루는 문서 |
 |------|-----------|-------------|
-| 대칭키·해시 | *FIPS 197* (AES(Advanced Encryption Standard)), *FIPS 180-4* (SHA-2), *FIPS 202* (SHA-3) | 02, 03 |
-| 서명 | *FIPS 186-5*, *FIPS 204* (ML-DSA), *FIPS 205* (SLH-DSA), *RFC 6979* | 05 |
-| 키 교환 | *FIPS 203* (ML-KEM), *RFC 5869* (HKDF), *RFC 10024*, *RFC 9954* | 06 |
-| 키 관리 | *NIST SP 800-57 Part 1 Rev. 5*, *FIPS 140-3* | 07 |
-| TLS | *RFC 9846*, *RFC 8996*, *RFC 9325*, *RFC 9852*, *RFC 10015*, *NIST SP 800-52 Rev. 2* | 08 |
-| 5G | *3GPP TS 33.501 V19.7.0 (Release 19)*, *3GPP TS 33.220* | 02, 03, 05, 06, 07, 08 |
+| 대칭키·해시 | *FIPS 197* (AES:Advanced Encryption Standard), *FIPS 180-4* (SHA-2), *FIPS 202* (SHA-3) | [02](symmetric-encryption.md), [03](hashing-mac.md) |
+| 서명 | *FIPS 186-5*, *FIPS 204* (ML-DSA), *FIPS 205* (SLH-DSA), *RFC 6979* | [05](digital-signature.md) |
+| 키 교환 | *FIPS 203* (ML-KEM), *RFC 5869* (HKDF), *RFC 10024*, *RFC 9954* | [06](key-exchange.md) |
+| 키 관리 | *NIST SP 800-57 Part 1 Rev. 5*, *FIPS 140-3* | [07](key-management.md) |
+| TLS | *RFC 9846*, *RFC 8996*, *RFC 9325*, *RFC 9852*, *RFC 10015*, *NIST SP 800-52 Rev. 2* | [08](tls-overview.md) |
+| 5G | *3GPP TS 33.501 V19.7.0 (Release 19)*, *3GPP TS 33.220* | [02](symmetric-encryption.md), [03](hashing-mac.md), [05](digital-signature.md), [06](key-exchange.md), [07](key-management.md), [08](tls-overview.md) |
 
 표준별 정의는 [References](../references/README.md)에 정리되어 있다.
 

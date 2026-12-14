@@ -91,7 +91,7 @@ flowchart LR
 | 사람·제3자 | 사업자 실사(Due Diligence, 인증 범위, 보증 보고서의 예외와 고객 책임 통제), SaaS(Software as a Service) 도입 평가 |
 | 확인 | 사업자 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 설정의 지속적 점검 |
 
-- **사업자의 인증·보증 보고서는 고객의 실제 설정을 대신 보증하지 않는다.** 보고서는 그 범위와 전제조건에 따라 사업자 통제와, 고객이 갖춰야 할 보완 통제(CUEC(Complementary User Entity Controls))나 하위 서비스 조직의 통제 포함 여부를 설명한다. 고객이 맡은 계정·권한·데이터·서비스 설정 통제는 고객이 운영하고 증명한다. 공통 통제의 상속은 서비스 범위, 책임 분담, 고객 측 보완 통제의 이행을 확인한 뒤 인정한다 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](control-frameworks.md#33-nist-sp-800-53-rev-5)
+- **사업자의 인증·보증 보고서는 고객의 실제 설정을 대신 보증하지 않는다.** 보고서는 그 범위와 전제조건에 따라 사업자 통제와, 고객이 갖춰야 할 보완 통제(CUEC:Complementary User Entity Controls)나 하위 서비스 조직의 통제 포함 여부를 설명한다. 고객이 맡은 계정·권한·데이터·서비스 설정 통제는 고객이 운영하고 증명한다. 공통 통제의 상속은 서비스 범위, 책임 분담, 고객 측 보완 통제의 이행을 확인한 뒤 인정한다 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](control-frameworks.md#33-nist-sp-800-53-rev-5)
 - 클라우드 고유의 컴플라이언스(설정 점검, 국내 클라우드 보안 인증, 클라우드 보안 통제(Security Control) 표준) → [Cloud Security](../../cloud-security/README.md)
 
 ### 3.3 5G
@@ -115,7 +115,7 @@ flowchart LR
 |------|------|
 | 거버넌스 | AI 도입·사용의 승인 체계(목적·데이터 민감도·영향·외부 의존에 따른 승인 수준), 모델·서비스·데이터별 책임자 지정, 고위험 용도는 위임 권한과 법적 요건에 따른 상위 의사결정 |
 | 정책·기준 | 생성형 AI(Generative AI) 사용 정책(입력 정보 제한, 출력 검증), AI 개발·조달 기준 → [Security Awareness & Training 3.6 주기적 내용 갱신](security-awareness-training.md#36-주기적-내용-갱신) |
-| 위험 | AI 위험은 시스템·모델·데이터·사용 맥락별로 식별·평가하고, 결과를 전사 위험 등록부와 경영 위험 관리(ERM(Enterprise Risk Management)) 보고에 연결. AI 고유의 위험·통제·평가 증거는 따로 추적 → [Risk Management Program 3.4 경영 위험 관리(ERM)와의 연결](risk-management-program.md#34-경영-위험-관리erm와의-연결) |
+| 위험 | AI 위험은 시스템·모델·데이터·사용 맥락별로 식별·평가하고, 결과를 전사 위험 등록부와 경영 위험 관리(ERM:Enterprise Risk Management) 보고에 연결. AI 고유의 위험·통제·평가 증거는 따로 추적 → [Risk Management Program 3.4 경영 위험 관리(ERM)와의 연결](risk-management-program.md#34-경영-위험-관리erm와의-연결) |
 | 외부 의무 | AI 관련 법(예: 한국 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」은 AI 사업자, 고영향 AI, 생성형 AI 등 대상과 조건에 따라 의무가 다르며, AI 사업자의 의무와 AI를 도입해 쓰는 조직의 의무를 같다고 보지 않음), 개인정보 보호법(학습·입력·출력 데이터의 처리, 국외 이전, 자동화된 결정), 저작권·라이선스 → [Privacy 3.6 영향 평가](privacy.md#36-영향-평가) |
 | 사람·제3자 | 외부 모델·API 사업자의 데이터 조건(입력·출력 보관, 학습 사용, 재위탁, 국외 처리, 로그·지원 인력 접근, 삭제, 사고 통지), 데이터 라벨링 외주 통제 |
 | 확인 | AI 관리체계 인증, 모델·데이터 기록과 위험 평가를 증거로 관리 |
@@ -234,7 +234,7 @@ flowchart LR
 |------|--------------|------------|
 | [Security Governance Fundamentals](security-governance-fundamentals.md) | 보안 목표가 사업 목표에서 나오고, 위험 수용 권한이 위임 체계로 정해져 있는가 | 역할·책임 문서, 위원회 회의록, 위임 기준, 위험 수용 한도와 보고 기준 |
 | [Security Policy Framework](security-policy-framework.md) | 정책이 승인·배포·검토되고, 예외에 기한과 승인자가 있는가 | 정책 승인·변경 이력, 검토 기록, 구성원 전달·인지 증거, 예외 대장(만료일·재검토 조건) |
-| [Control Frameworks](control-frameworks.md) | 통제 목록이 위험 평가와 연결되고, 제외한 통제에 사유가 있는가 | 통제 목록(요구사항 출처·소유자·구현 상태), 적용성 보고서(SoA(Statement of Applicability)), 매핑표 |
+| [Control Frameworks](control-frameworks.md) | 통제 목록이 위험 평가와 연결되고, 제외한 통제에 사유가 있는가 | 통제 목록(요구사항 출처·소유자·구현 상태), 적용성 보고서(SoA:Statement of Applicability), 매핑표 |
 | [Risk Management Program](risk-management-program.md) | 위험 성향·허용 수준이 정해지고, 위험 보고가 경영 결정으로 이어지는가 | 위험 성향·허용 수준 문서, 위험 등록부(잔여 위험, 수용 만료일, 처리 계획 진행), 경영진 보고 |
 | [Legal, Regulatory & Investigations](legal-regulatory-investigations.md) | 적용 법·규제·계약 의무를 알고, 신고 의무와 조사 절차가 준비되어 있는가 | 의무 목록과 법 변경 검토 책임자, 신고 기한·보고 책임자, 법적 보존(Legal Hold)·증거 보존(Evidence Preservation) 절차, 규제기관 대응 책임자 |
 | [Privacy](privacy.md) | 처리 주체 역할·법적 근거·국외 이전 경로가 정해지고, 영향 평가를 하는가 | 처리 기록, 영향 평가 결과, 이전 근거, 위탁·재위탁 정보, 권리 요청·보유 기간·파기 기록, 유출 통지 절차 |
@@ -272,6 +272,6 @@ flowchart LR
 | COBIT 2019 성과 관리 | 역량·성숙도 수준 평가 |
 | 한국 인공지능 기본법, 전기통신사업법·통신비밀보호법 | AI·통신 영역 의무의 구분 |
 | GSMA NESAS, 3GPP SCAS, *3GPP TS 33.501 V19.7.0 (Release 19)* | 5G 장비 보증의 범위 |
-| 이 하위영역의 01~09 문서 | 영역별 적용, 점검 질문 |
+| 이 하위영역의 [01](security-governance-fundamentals.md)~[09](compliance-audit.md) 문서 | 영역별 적용, 점검 질문 |
 
 - 영역별 비교표, 통제 매핑 그림, 도구 기능 표, 점검 순서 그림, 발견사항 예, 실수 표는 위 자료와 앞선 문서를 재구성한 해설이다.

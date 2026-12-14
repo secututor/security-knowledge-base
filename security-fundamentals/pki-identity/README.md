@@ -108,65 +108,65 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 
 | 영역 | 표준 | 상태 | 문서 |
 |------|------|------|:---:|
-| 디지털 신원 전반 | *NIST SP 800-63-4* (63A·63B·63C 포함) | Final | 01, 02, 07, 10, 11 |
-| TOTP / HOTP | *RFC 6238* / *RFC 4226* | 현행 | 02 |
-| WebAuthn | *W3C WebAuthn Level 3* | W3C Recommendation | 03 |
-| FIDO2 CTAP(Client to Authenticator Protocol) | *FIDO Alliance CTAP 2.3* | Proposed Standard. *CTAP 2.3.1*은 Working Draft로 기준에서 제외 | 03 |
-| X.509 인증서 프로파일 / OCSP | *RFC 5280* / *RFC 6960* | 현행 | 04 |
+| 디지털 신원 전반 | *NIST SP 800-63-4* (63A·63B·63C 포함) | Final | [01](identity-fundamentals.md), [02](authentication-methods.md), [07](federation-sso.md), [10](session-token-lifecycle.md), [11](identity-attacks.md) |
+| TOTP / HOTP | *RFC 6238* / *RFC 4226* | 현행 | [02](authentication-methods.md) |
+| WebAuthn | *W3C WebAuthn Level 3* | W3C Recommendation | [03](fido2-webauthn-passkey.md) |
+| FIDO2 CTAP(Client to Authenticator Protocol) | *FIDO Alliance CTAP 2.3* | Proposed Standard. *CTAP 2.3.1*은 Working Draft로 기준에서 제외 | [03](fido2-webauthn-passkey.md) |
+| X.509 인증서 프로파일 / OCSP | *RFC 5280* / *RFC 6960* | 현행 | [04](pki-certificates.md) |
 
 **OAuth·OIDC·토큰**
 
 | 영역 | 표준 | 상태 | 문서 |
 |------|------|------|:---:|
-| OAuth 2.0 | *RFC 6749*, *RFC 6750*(Bearer Token) | 현행 | 05 |
-| PKCE | *RFC 7636* | 현행 | 05 |
-| OAuth 보안 모범 사례 | *RFC 9700* | BCP(Best Current Practice) 240 | 05 |
-| 네이티브 앱 / 브라우저 앱 OAuth | *RFC 8252* / *RFC 10017* | BCP 212 / BCP 212 | 05 |
-| OAuth 2.1 | *draft-ietf-oauth-v2-1-17* | **Internet-Draft, 최종 RFC 아님** | 05 |
-| Device Authorization Grant | *RFC 8628* | Proposed Standard | 05, 11 |
-| OIDC | *OpenID Connect Core 1.0 incorporating errata set 2*, *OpenID Connect Discovery 1.0 incorporating errata set 2* | OpenID Foundation Final | 05 |
-| JWT / JWT 보안 모범 사례 | *RFC 7519* / *RFC 8725* (BCP 225) | 현행. 후속 개정 *draft-ietf-oauth-rfc8725bis-10*은 IESG(Internet Engineering Steering Group) 승인 후 RFC Editor 발행 대기 중인 **Internet-Draft**이며, *RFC 8725*는 아직 대체되지 않았다 | 06 |
-| JWS / JWE / JWK | *RFC 7515* / *RFC 7516* / *RFC 7517* | 현행 | 06 |
-| JOSE(JSON Object Signing and Encryption)·COSE(CBOR(Concise Binary Object Representation) Object Signing and Encryption) 알고리즘 식별자 | *RFC 9864* | Proposed Standard. 다형적 EdDSA를 Deprecated, Ed25519·Ed448 식별자 정의 | 06 |
-| JWT Access Token 프로파일 | *RFC 9068* | 현행 | 06 |
-| 토큰 폐기 / 검사 | *RFC 7009* / *RFC 7662* | 현행 | 06, 10 |
-| JWT 형식의 Introspection 응답 | *RFC 9701* | Proposed Standard | 06 |
-| mTLS 클라이언트 인증·인증서 바인딩 토큰 | *RFC 8705* | 현행 | 06, 09 |
-| DPoP | *RFC 9449* | 현행 | 06 |
+| OAuth 2.0 | *RFC 6749*, *RFC 6750*(Bearer Token) | 현행 | [05](oauth2-oidc.md) |
+| PKCE | *RFC 7636* | 현행 | [05](oauth2-oidc.md) |
+| OAuth 보안 모범 사례 | *RFC 9700* | BCP(Best Current Practice) 240 | [05](oauth2-oidc.md) |
+| 네이티브 앱 / 브라우저 앱 OAuth | *RFC 8252* / *RFC 10017* | BCP 212 / BCP 212 | [05](oauth2-oidc.md) |
+| OAuth 2.1 | *draft-ietf-oauth-v2-1-17* | **Internet-Draft, 최종 RFC 아님** | [05](oauth2-oidc.md) |
+| Device Authorization Grant | *RFC 8628* | Proposed Standard | [05](oauth2-oidc.md), [11](identity-attacks.md) |
+| OIDC | *OpenID Connect Core 1.0 incorporating errata set 2*, *OpenID Connect Discovery 1.0 incorporating errata set 2* | OpenID Foundation Final | [05](oauth2-oidc.md) |
+| JWT / JWT 보안 모범 사례 | *RFC 7519* / *RFC 8725* (BCP 225) | 현행. 후속 개정 *draft-ietf-oauth-rfc8725bis-10*은 IESG(Internet Engineering Steering Group) 승인 후 RFC Editor 발행 대기 중인 **Internet-Draft**이며, *RFC 8725*는 아직 대체되지 않았다 | [06](token-security.md) |
+| JWS / JWE / JWK | *RFC 7515* / *RFC 7516* / *RFC 7517* | 현행 | [06](token-security.md) |
+| JOSE(JSON Object Signing and Encryption)·COSE(CBOR(Concise Binary Object Representation) Object Signing and Encryption) 알고리즘 식별자 | *RFC 9864* | Proposed Standard. 다형적 EdDSA를 Deprecated, Ed25519·Ed448 식별자 정의 | [06](token-security.md) |
+| JWT Access Token 프로파일 | *RFC 9068* | 현행 | [06](token-security.md) |
+| 토큰 폐기 / 검사 | *RFC 7009* / *RFC 7662* | 현행 | [06](token-security.md), [10](session-token-lifecycle.md) |
+| JWT 형식의 Introspection 응답 | *RFC 9701* | Proposed Standard | [06](token-security.md) |
+| mTLS 클라이언트 인증·인증서 바인딩 토큰 | *RFC 8705* | 현행 | [06](token-security.md), [09](workload-identity.md) |
+| DPoP | *RFC 9449* | 현행 | [06](token-security.md) |
 
 **연합·기업·워크로드**
 
 | 영역 | 표준 | 상태 | 문서 |
 |------|------|------|:---:|
-| SAML | *OASIS SAML 2.0* | OASIS Standard, Errata 05 | 07 |
-| XML 서명·암호화 | *W3C XML Signature 1.1*, *W3C XML Encryption 1.1* | W3C Recommendation | 07 |
-| Kerberos / LDAP / SCIM | *RFC 4120* / *RFC 4511* / *RFC 7643·7644* | Proposed Standard (*RFC 7642* 개념 문서는 Informational) | 08 |
-| Kerberos RC4·3DES 폐기 | *RFC 8429* | BCP 218 (*RFC 4757* RC4-HMAC은 Historic) | 08 |
-| SPIFFE | CNCF(Cloud Native Computing Foundation) SPIFFE 사양군: SPIFFE ID, SVID(SPIFFE Verifiable Identity Document), X.509-SVID, JWT-SVID, Workload API, Trust Domain and Bundle, Federation | 단일 버전 번호 없음. 핵심 사양 Stable, Filesystem Delivery Incubating. SPIFFE·SPIRE 모두 CNCF Graduated | 09 |
+| SAML | *OASIS SAML 2.0* | OASIS Standard, Errata 05 | [07](federation-sso.md) |
+| XML 서명·암호화 | *W3C XML Signature 1.1*, *W3C XML Encryption 1.1* | W3C Recommendation | [07](federation-sso.md) |
+| Kerberos / LDAP / SCIM | *RFC 4120* / *RFC 4511* / *RFC 7643·7644* | Proposed Standard (*RFC 7642* 개념 문서는 Informational) | [08](enterprise-identity.md) |
+| Kerberos RC4·3DES 폐기 | *RFC 8429* | BCP 218 (*RFC 4757* RC4-HMAC은 Historic) | [08](enterprise-identity.md) |
+| SPIFFE | CNCF(Cloud Native Computing Foundation) SPIFFE 사양군: SPIFFE ID, SVID(SPIFFE Verifiable Identity Document), X.509-SVID, JWT-SVID, Workload API, Trust Domain and Bundle, Federation | 단일 버전 번호 없음. 핵심 사양 Stable, Filesystem Delivery Incubating. SPIFFE·SPIRE 모두 CNCF Graduated | [09](workload-identity.md) |
 
 **세션·공격**
 
 | 영역 | 표준 | 상태 | 문서 |
 |------|------|------|:---:|
-| 쿠키 | *RFC 6265* / *draft-ietf-httpbis-rfc6265bis-22* | Proposed Standard / **Internet-Draft**, RFC Editor 최종 승인 대기, 아직 RFC 아님 | 10 |
-| OIDC 로그아웃 | *OpenID Connect RP-Initiated Logout 1.0*, *Front-Channel Logout 1.0*, *Back-Channel Logout 1.0* | OpenID Foundation Final. Back-Channel은 Errata Set 1 반영본 | 07, 10 |
-| 보안 이벤트 공유 | *OpenID Shared Signals Framework 1.0*, *CAEP 1.0*, *RISC 1.0* (CAEP(Continuous Access Evaluation Profile), RISC(Risk Incident Sharing and Coordination)) | OpenID Foundation Final | 10 |
-| 기기 결합 세션 | *W3C Device Bound Session Credentials* | First Public Working Draft, Recommendation 아님 | 10 |
-| 신원 공격 분류 | MITRE ATT&CK Enterprise / Mobile | SIM Card Swap은 Mobile | 08, 11 |
-| 웹·API 인증 위험 | OWASP Top 10:2025 / OWASP API Security Top 10 2023 | A07:2025 Authentication Failures (Final, 2021판 대체) / API2:2023 Broken Authentication | 11 |
+| 쿠키 | *RFC 6265* / *draft-ietf-httpbis-rfc6265bis-22* | Proposed Standard / **Internet-Draft**, RFC Editor 최종 승인 대기, 아직 RFC 아님 | [10](session-token-lifecycle.md) |
+| OIDC 로그아웃 | *OpenID Connect RP-Initiated Logout 1.0*, *Front-Channel Logout 1.0*, *Back-Channel Logout 1.0* | OpenID Foundation Final. Back-Channel은 Errata Set 1 반영본 | [07](federation-sso.md), [10](session-token-lifecycle.md) |
+| 보안 이벤트 공유 | *OpenID Shared Signals Framework 1.0*, *CAEP 1.0*, *RISC 1.0* (CAEP(Continuous Access Evaluation Profile), RISC(Risk Incident Sharing and Coordination)) | OpenID Foundation Final | [10](session-token-lifecycle.md) |
+| 기기 결합 세션 | *W3C Device Bound Session Credentials* | First Public Working Draft, Recommendation 아님 | [10](session-token-lifecycle.md) |
+| 신원 공격 분류 | MITRE ATT&CK Enterprise / Mobile | SIM Card Swap은 Mobile | [08](enterprise-identity.md), [11](identity-attacks.md) |
+| 웹·API 인증 위험 | OWASP Top 10:2025 / OWASP API Security Top 10 2023 | A07:2025 Authentication Failures (Final, 2021판 대체) / API2:2023 Broken Authentication | [11](identity-attacks.md) |
 
 **디지털 자격 증명**
 
 | 영역 | 표준 | 상태 | 문서 |
 |------|------|------|:---:|
-| DID | *W3C DID 1.0* / *DID 1.1* | *DID 1.0*: W3C Recommendation / *DID 1.1*: Candidate Recommendation Snapshot (최종 표준 아님) | 12 |
-| VC 데이터 모델·보호 | *W3C VC Data Model 2.0* / *Securing Verifiable Credentials using JOSE and COSE* | W3C Recommendation (2.1은 Working Draft) / W3C Recommendation | 12 |
-| VC 증명·상태 | *VC Data Integrity 1.0*, ECDSA·EdDSA·BBS Cryptosuites, *Bitstring Status List v1.0* | Data Integrity·ECDSA·EdDSA·Bitstring Status List: W3C Recommendation / BBS: Candidate Recommendation Draft, 정식판 아님 | 12 |
-| SD-JWT / SD-JWT VC / Token Status List | *RFC 9901* / *draft-ietf-oauth-sd-jwt-vc-27* / *draft-ietf-oauth-status-list-21* | Proposed Standard / **Internet-Draft**, IESG 검토 중 / **Internet-Draft**, RFC Editor 편집 중 | 12 |
-| 자격 증명 발급·제시 | *OpenID4VCI 1.0* / *OpenID4VP 1.0* (OpenID for Verifiable Credential Issuance / Presentations) | OpenID Foundation Final | 12 |
-| 모바일 신분증 | *ISO/IEC 18013-5:2021* / *ISO/IEC TS 18013-7:2025* | 제1판, 개정판 DIS(Draft International Standard) 개발 중 / TS(Technical Specification) 제2판 | 12 |
-| 브라우저 지갑 연동 | *W3C Digital Credentials API* | Working Draft | 12 |
-| EU 디지털 신원 | EU(European Union) 규정 2024/1183 (eIDAS(electronic IDentification, Authentication and trust Services) 개정) | 현행. 회원국 EUDI(European Digital Identity) Wallet 제공 기한 2026-12-24 | 12 |
+| DID | *W3C DID 1.0* / *DID 1.1* | *DID 1.0*: W3C Recommendation / *DID 1.1*: Candidate Recommendation Snapshot (최종 표준 아님) | [12](digital-credentials.md) |
+| VC 데이터 모델·보호 | *W3C VC Data Model 2.0* / *Securing Verifiable Credentials using JOSE and COSE* | W3C Recommendation (2.1은 Working Draft) / W3C Recommendation | [12](digital-credentials.md) |
+| VC 증명·상태 | *VC Data Integrity 1.0*, ECDSA·EdDSA·BBS Cryptosuites, *Bitstring Status List v1.0* | Data Integrity·ECDSA·EdDSA·Bitstring Status List: W3C Recommendation / BBS: Candidate Recommendation Draft, 정식판 아님 | [12](digital-credentials.md) |
+| SD-JWT / SD-JWT VC / Token Status List | *RFC 9901* / *draft-ietf-oauth-sd-jwt-vc-27* / *draft-ietf-oauth-status-list-21* | Proposed Standard / **Internet-Draft**, IESG 검토 중 / **Internet-Draft**, RFC Editor 편집 중 | [12](digital-credentials.md) |
+| 자격 증명 발급·제시 | *OpenID4VCI 1.0* / *OpenID4VP 1.0* (OpenID for Verifiable Credential Issuance / Presentations) | OpenID Foundation Final | [12](digital-credentials.md) |
+| 모바일 신분증 | *ISO/IEC 18013-5:2021* / *ISO/IEC TS 18013-7:2025* | 제1판, 개정판 DIS(Draft International Standard) 개발 중 / TS(Technical Specification) 제2판 | [12](digital-credentials.md) |
+| 브라우저 지갑 연동 | *W3C Digital Credentials API* | Working Draft | [12](digital-credentials.md) |
+| EU 디지털 신원 | EU(European Union) 규정 2024/1183 (eIDAS(electronic IDentification, Authentication and trust Services) 개정) | 현행. 회원국 EUDI(European Digital Identity) Wallet 제공 기한 2026-12-24 | [12](digital-credentials.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 - Token Binding(*RFC 8471~8473*)은 주요 브라우저에서 채택되지 않은 방식이라 [Token Security](token-security.md)에서 역사적 배경으로만 다룬다. 현재 토큰을 송신자에 묶는 방법은 DPoP와 *RFC 8705*다.

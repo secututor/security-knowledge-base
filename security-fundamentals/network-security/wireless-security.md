@@ -70,19 +70,19 @@ Wi-Fi의 무선 규격은 *IEEE 802.11*이고, 일반적으로 보는 WPA2·WPA3
 | 방식 | 핵심 | 현재 판단 |
 |------|------|-----------|
 | WEP(Wired Equivalent Privacy) | 초기 암호화 방식 | 설계 결함으로 짧은 시간에 키를 알아낼 수 있다. 쓰지 않는다 |
-| WPA(Wi-Fi Protected Access) | WEP 장비에서 돌아가도록 만든 임시 방식(TKIP(Temporal Key Integrity Protocol)) | 쓰지 않는다 |
+| WPA(Wi-Fi Protected Access) | WEP 장비에서 돌아가도록 만든 임시 방식(TKIP:Temporal Key Integrity Protocol) | 쓰지 않는다 |
 | WPA2 | AES(Advanced Encryption Standard) 기반 CCMP(Counter Mode Cipher Block Chaining Message Authentication Code Protocol)가 핵심 암호화 | 아직 널리 쓰인다. 구형 단말 호환 때문에 TKIP를 함께 허용하는 구성도 있어 실제 설정을 확인한다. 개인용은 비밀번호 강도에 보안이 달려 있다 |
 | WPA3 | 인증 프로파일 요건: 개인용에 SAE, 기업용에 802.1X 기반 인증, 관리 프레임 보호 필수, 기업용에 선택적 192비트 보안 모드 | 새 망의 기본 선택 |
 | Enhanced Open | 비밀번호 없는 공개 망에서도 단말마다 암호화(OWE(Opportunistic Wireless Encryption), *RFC 8110*) | 상대가 진짜 망인지 인증하지는 않는다. 손님망의 엿듣기 방지용 |
 
 - 구형 단말 때문에 WPA2와 WPA3를 함께 허용하는 **전환 모드(Transition Mode)** 를 쓰는 경우가 많다. 이 모드에서 WPA2로 붙은 단말은 SAE의 보호를 받지 못하고, 공개 연구는 가짜 망으로 단말을 WPA2 쪽으로 유도해 사전 공격 재료를 얻는 공격을 보였다. 단말·접속점의 구성과 조건에 따라 성공 여부는 다르다. 가능하면 WPA3 전용 망을 따로 두고, 구형 단말은 범위가 좁은 별도 망으로 옮긴다.
-- WPA2의 4단계 핸드셰이크(4-way Handshake)에서는 키 재설치 공격(KRACK(Key Reinstallation Attack))처럼 구현과 규격의 허점을 노린 공격이 발표되었고, WPA3의 SAE에도 부채널(Side Channel)·다운그레이드 공격이 발표되어 이후 규격과 구현이 보완되었다. 방식 이름만큼 **단말과 접속점의 펌웨어 갱신**이 중요하다.
+- WPA2의 4단계 핸드셰이크(4-way Handshake)에서는 키 재설치 공격(KRACK:Key Reinstallation Attack)처럼 구현과 규격의 허점을 노린 공격이 발표되었고, WPA3의 SAE에도 부채널(Side Channel)·다운그레이드 공격이 발표되어 이후 규격과 구현이 보완되었다. 방식 이름만큼 **단말과 접속점의 펌웨어 갱신**이 중요하다.
 
 ### 3.2 개인용과 기업용 인증
 
 | 구분 | 인증 방식 | 맞는 곳 | 약점 |
 |------|-----------|---------|------|
-| 개인용 (Personal) | 모든 사용자가 같은 비밀번호. WPA2는 사전 공유 키(PSK(Pre-Shared Key)), WPA3는 SAE | 가정, 소규모 사무실, 일부 IoT(Internet of Things) 기기 | 비밀번호가 하나라 퇴사자·방문객에게 알려진 뒤 회수가 어렵고, 누가 접속했는지 구분하지 못함 |
+| 개인용 (Personal) | 모든 사용자가 같은 비밀번호. WPA2는 사전 공유 키(PSK:Pre-Shared Key), WPA3는 SAE | 가정, 소규모 사무실, 일부 IoT(Internet of Things) 기기 | 비밀번호가 하나라 퇴사자·방문객에게 알려진 뒤 회수가 어렵고, 누가 접속했는지 구분하지 못함 |
 | 기업용 (Enterprise) | 사용자·기기별 *IEEE 802.1X*·EAP 인증, RADIUS 서버 | 기업 업무망 | 서버 인증서 검증을 끄면 가짜 인증 서버에 자격 증명(Credential)이 넘어감 |
 
 - WPA2 개인용에서는 접속 때 주고받는 핸드셰이크를 엿들어 저장한 뒤, 비밀번호를 **오프라인에서 무한히 추측**할 수 있다. 짧거나 흔한 비밀번호는 금방 풀린다. WPA3의 SAE는 엿들은 교환만으로 비밀번호 후보를 오프라인에서 반복 검증하기 어렵게 설계되어, 추측하려면 망과 실제로 교환해야 한다. 그래서 이런 오프라인 사전 공격(Dictionary Attack)에 강하지만, 약한 비밀번호에 대한 온라인 추측까지 막지는 못한다.
@@ -129,10 +129,10 @@ sequenceDiagram
 
 | 항목 | 내용 |
 |------|------|
-| 망 분리 | 업무용, 손님용, IoT·설비용 망 이름(SSID(Service Set Identifier))을 나누고, 각각을 별도 영역(VLAN(Virtual Local Area Network))에 연결. 손님망은 인터넷만, 손님끼리도 통신 차단 |
+| 망 분리 | 업무용, 손님용, IoT·설비용 망 이름(SSID:Service Set Identifier)을 나누고, 각각을 별도 영역(VLAN:Virtual Local Area Network)에 연결. 손님망은 인터넷만, 손님끼리도 통신 차단 |
 | 신호 범위 | 접속점 위치·출력·안테나 방향을 조정해 건물 밖으로 새는 신호를 줄임. 현장 측정(Site Survey)으로 확인 |
 | 접속점 관리 | 컨트롤러나 클라우드 관리 도구로 설정을 일괄 관리, 펌웨어 갱신, 관리 화면을 관리망으로만 |
-| 무선 침입 탐지 | 승인 목록 밖 접속점, 진짜 망 이름을 쓰는 가짜 접속점, 대량 접속 해제 프레임, 전파 방해를 탐지(WIDS(Wireless Intrusion Detection System)), 일부는 자동 차단(WIPS(Wireless Intrusion Prevention System)) |
+| 무선 침입 탐지 | 승인 목록 밖 접속점, 진짜 망 이름을 쓰는 가짜 접속점, 대량 접속 해제 프레임, 전파 방해를 탐지(WIDS:Wireless Intrusion Detection System), 일부는 자동 차단(WIPS:Wireless Intrusion Prevention System) |
 | 물리 보호 | 접속점을 손이 닿지 않는 곳에 두고, 접속점이 붙은 유선 포트도 접근 통제 |
 
 - **망 이름 숨기기와 링크 주소 필터링은 강한 보안 통제(Security Control)가 아니다.** 망 이름 숨기기는 접속점의 광고(Beacon)에서 이름을 빼는 기능일 뿐이라, 탐색 요청·응답(Probe Request/Response)과 접속 과정에서 이름이 드러날 수 있다. 숨긴 망에 자동 접속하도록 설정된 단말은 망 이름을 담은 탐색 요청을 보낼 수 있어, 그 이름이 다른 장소에서도 노출된다. 링크 주소는 관찰하고 위조할 수 있으므로 인증 수단으로 쓰지 않는다.
@@ -143,7 +143,7 @@ sequenceDiagram
 
 | 기술 | 쓰임 | 보안 구조 (요지) | 주의 |
 |------|------|-----------------|------|
-| Bluetooth (BR/EDR(Basic Rate/Enhanced Data Rate)·LE(Low Energy)) | 이어폰, 키보드, 차량, 의료·출입 기기 | 페어링으로 기기끼리 키를 만들고, 그 키로 링크를 암호화 | 확인 절차 없는 페어링 방식은 중간자 공격(MITM(Man-in-the-Middle))을 막지 못함, 구현 취약점(Vulnerability), 상시 검색 가능 상태 |
+| Bluetooth (BR/EDR(Basic Rate/Enhanced Data Rate)·LE(Low Energy)) | 이어폰, 키보드, 차량, 의료·출입 기기 | 페어링으로 기기끼리 키를 만들고, 그 키로 링크를 암호화 | 확인 절차 없는 페어링 방식은 중간자 공격(MITM:Man-in-the-Middle)을 막지 못함, 구현 취약점(Vulnerability), 상시 검색 가능 상태 |
 | Zigbee | 조명·센서·스마트홈, 일부 산업·건물 설비 | *IEEE 802.15.4* 물리·링크 계층 위의 저전력 네트워크(메시 지원), AES-128 기반 보안, 키를 배포하는 신뢰 센터(Trust Center) 중심의 보안 모델. 망 구성원이 공유하는 네트워크 키와, 기기별 신뢰 센터 링크 키·애플리케이션 링크 키를 구분 | 중앙 집중형 보안 모델은 공개적으로 알려진 기본 전역 신뢰 센터 링크 키(Global Trust Center Link Key)를 지원하며, 이 키를 그대로 쓰는 구성이면 키를 아는 공격자가 가입 과정의 키 전달을 관찰해 네트워크 키를 얻을 위험이 있음. 설치 코드(Install Code) 기반 고유 링크 키나 기기별로 미리 넣은 신뢰 센터 링크 키를 쓰면 이 위험이 줄어듦 |
 | NFC(Near Field Communication)·RFID(Radio Frequency Identification) | 출입 카드, 결제, 재고 태그 | 통신 거리가 짧고 보안 기능은 카드·태그 종류마다 다름 | 암호 없는 태그는 복제 가능, 중계 공격으로 거리를 늘릴 수 있음 |
 
@@ -155,8 +155,8 @@ sequenceDiagram
 
 | 기술 | 특징 | 보안 관점 |
 |------|------|-----------|
-| 위성 통신 | 정지궤도(GEO(Geostationary Earth Orbit))는 넓은 범위·긴 지연, 저궤도(LEO(Low Earth Orbit))는 짧은 지연·많은 위성 | 넓은 지역에 신호가 퍼져 엿듣기 쉬움, 단말·지상국·관리망이 공격 대상, 전파 방해 |
-| 위성 위치 신호 (GNSS(Global Navigation Satellite System)) | 위치와 시간 제공 | 신호가 약해 방해(Jamming)와 위조(Spoofing)에 취약. 시간 동기화를 위성 시간에 의존하는 장비는 영향을 받음 |
+| 위성 통신 | 정지궤도(GEO:Geostationary Earth Orbit)는 넓은 범위·긴 지연, 저궤도(LEO:Low Earth Orbit)는 짧은 지연·많은 위성 | 넓은 지역에 신호가 퍼져 엿듣기 쉬움, 단말·지상국·관리망이 공격 대상, 전파 방해 |
+| 위성 위치 신호 (GNSS:Global Navigation Satellite System) | 위치와 시간 제공 | 신호가 약해 방해(Jamming)와 위조(Spoofing)에 취약. 시간 동기화를 위성 시간에 의존하는 장비는 영향을 받음 |
 | Li-Fi | 가시광·적외선으로 통신. *IEEE 802.11bb*가 빛을 이용한 무선 LAN의 물리 계층과 MAC 동작을 정의하지만, 모든 Li-Fi 구현을 포괄하는 단일 표준은 아니다 | 빛이 벽을 지나지 않아 방 밖에서 엿듣기 어렵지만, 같은 공간이나 창문을 통한 수신은 가능. 시야가 막히면 끊김 |
 | 마이크로파 점대점 링크 | 건물·지점 사이를 전파로 연결 | 지향성이 강해도 경로 근처에서 수신 가능. 링크 암호화 필요 |
 
@@ -165,16 +165,16 @@ sequenceDiagram
 
 ### 3.8 셀룰러 네트워크
 
-셀룰러 네트워크는 단말(UE(User Equipment)), 기지국이 모인 무선 접속망(RAN(Radio Access Network)), 가입자 인증과 이동성·세션을 관리하는 코어망으로 이루어진다. Wi-Fi와 달리 **가입자 식별 모듈(SIM(Subscriber Identity Module))에 든 장기 키**를 바탕으로 단말과 망이 서로를 인증한다.
+셀룰러 네트워크는 단말(UE:User Equipment), 기지국이 모인 무선 접속망(RAN:Radio Access Network), 가입자 인증과 이동성·세션을 관리하는 코어망으로 이루어진다. Wi-Fi와 달리 **가입자 식별 모듈(SIM:Subscriber Identity Module)에 든 장기 키**를 바탕으로 단말과 망이 서로를 인증한다.
 
 | 세대 | 인증 | 무선 구간 보호 | 알려진 약점 |
 |------|------|----------------|-------------|
 | 2G | 망이 가입자만 인증(단방향). 망 인증은 3G부터 도입 | 암호화. 오래된 알고리즘은 약함 | 단말이 망을 인증하지 않아 가짜 기지국이 쉬움. 공격자가 상위 세대를 방해해 단말을 2G로 내리는 다운그레이드 공격 |
-| 4G | 단말과 망의 상호 인증 | 제어 신호(NAS(Non-Access Stratum)·RRC(Radio Resource Control))의 무결성·재전송 방지(원칙적 적용, 명시된 예외 있음), 제어 신호와 사용자 데이터의 암호화 기능 정의(적용은 사업자 정책) | 일반 사용자 평면 데이터에는 무결성 보호가 적용되지 않음(일부 후속 확장의 선택적 지원뿐). 암호화돼도 변조 탐지는 되지 않는다. 최초 접속 등 일부 절차에서 가입자 식별자(IMSI(International Mobile Subscriber Identity))의 가입자 부분이 평문으로 나갈 수 있음 |
-| 5G | 상호 인증, 홈 망의 인증 확인 강화 | 4G 수준에 더해 사용자 데이터 무결성·재전송 방지를 규격에 정의. 기지국은 지원해야 하지만 실제 활성화는 단말 능력과, 망 정책·사업자 설정을 반영해 세션 관리 기능(SMF(Session Management Function))이 전달하는 세션별 보안 정책(Security Policy)에 따름 | 가입자 영구 식별자(SUPI(Subscription Permanent Identifier))를 숨겨 보내는 구조(SUCI(Subscription Concealed Identifier))가 있지만, 홈 망 공개키가 USIM(Universal Subscriber Identity Module)에 설정되지 않으면 보호가 없는 null scheme이 쓰여 SUPI가 보호되지 않을 수 있음 → [01-03 SUCI Null Scheme](../../5g-security/security-risks/01-ue-privacy/01-03-SUCI_Null_Scheme.md). 가짜 기지국·전파 방해는 여전함 |
+| 4G | 단말과 망의 상호 인증 | 제어 신호(NAS(Non-Access Stratum)·RRC(Radio Resource Control))의 무결성·재전송 방지(원칙적 적용, 명시된 예외 있음), 제어 신호와 사용자 데이터의 암호화 기능 정의(적용은 사업자 정책) | 일반 사용자 평면 데이터에는 무결성 보호가 적용되지 않음(일부 후속 확장의 선택적 지원뿐). 암호화돼도 변조 탐지는 되지 않는다. 최초 접속 등 일부 절차에서 가입자 식별자(IMSI:International Mobile Subscriber Identity)의 가입자 부분이 평문으로 나갈 수 있음 |
+| 5G | 상호 인증, 홈 망의 인증 확인 강화 | 4G 수준에 더해 사용자 데이터 무결성·재전송 방지를 규격에 정의. 기지국은 지원해야 하지만 실제 활성화는 단말 능력과, 망 정책·사업자 설정을 반영해 세션 관리 기능(SMF:Session Management Function)이 전달하는 세션별 보안 정책(Security Policy)에 따름 | 가입자 영구 식별자(SUPI:Subscription Permanent Identifier)를 숨겨 보내는 구조(SUCI:Subscription Concealed Identifier)가 있지만, 홈 망 공개키가 USIM(Universal Subscriber Identity Module)에 설정되지 않으면 보호가 없는 null scheme이 쓰여 SUPI가 보호되지 않을 수 있음 → [01-03 SUCI Null Scheme](../../5g-security/security-risks/01-ue-privacy/01-03-SUCI_Null_Scheme.md). 가짜 기지국·전파 방해는 여전함 |
 
 - 위 표는 세대별 경향을 단순화한 것이다. 기준 규격은 *3GPP TS 33.501 V19.7.0 (Release 19)* 이고, 세부 기능과 위협은 [5G Security](../../5g-security/README.md)에 있다. 가짜 기지국은 [01-05 False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md), 식별자 수집은 [01-02 IMSI-SUPI Catching](../../5g-security/security-risks/01-ue-privacy/01-02-IMSI-SUPI_Catching.md), 무선 방해는 [03-01 RF Jamming](../../5g-security/security-risks/03-ran-security/03-01-RF_Jamming.md)에 있다.
-- 기업 관점에서는 셀룰러를 **외부 사업자 망**으로 본다. 휴대 기기의 업무 접근은 단말 관리(MDM(Mobile Device Management))와 원격 접속 통제로 보호하고, 업무 단말에서 2G 사용을 끌 수 있으면 끈다.
+- 기업 관점에서는 셀룰러를 **외부 사업자 망**으로 본다. 휴대 기기의 업무 접근은 단말 관리(MDM:Mobile Device Management)와 원격 접속 통제로 보호하고, 업무 단말에서 2G 사용을 끌 수 있으면 끈다.
 - 기업이 직접 운영하는 사설 이동통신망(Private 5G 등)은 기지국·코어 장비와 SIM 관리까지 조직의 책임이 된다. 장비 강화와 관리망 분리는 다른 네트워크 장비와 같다.
 
 ### 3.9 어디에 쓰이는가
@@ -215,7 +215,7 @@ sequenceDiagram
 |----|-------------|------|
 | PMK(Pairwise Master Key) | WPA2 개인용은 비밀번호와 망 이름에서 PBKDF2(Password-Based Key Derivation Function 2)로 계산, 기업용은 EAP 인증 결과에서, WPA3 개인용은 SAE 교환 결과에서 얻음 | 아래 키를 만드는 바탕 |
 | PTK(Pairwise Transient Key) | PMK와 양쪽이 보낸 임의값(Nonce), 양쪽 링크 주소로 계산 | 이 단말과 접속점 사이의 유니캐스트 암호화·무결성 |
-| GTK(Group Temporal Key) | 접속점이 만들어 핸드셰이크 세 번째 메시지에 담아 전달. PTK에서 나온 키 암호화 키(KEK(Key Encryption Key))로 보호 | 브로드캐스트·멀티캐스트 프레임 보호 |
+| GTK(Group Temporal Key) | 접속점이 만들어 핸드셰이크 세 번째 메시지에 담아 전달. PTK에서 나온 키 암호화 키(KEK:Key Encryption Key)로 보호 | 브로드캐스트·멀티캐스트 프레임 보호 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -232,13 +232,13 @@ sequenceDiagram
 
 텍스트 설명: 단말과 접속점은 이미 같은 PMK를 가진 상태에서 4단계 핸드셰이크를 한다. 접속점과 단말이 각자 임의값을 보내면 양쪽이 PMK와 두 임의값으로 같은 PTK를 계산하고, 메시지의 무결성 값으로 상대가 같은 PMK를 가졌음을 확인한다. 세 번째 메시지에서 접속점이 그룹 키(GTK)를 암호화해 넘기고, 네 번째 메시지로 확인을 마친 뒤 암호화 통신을 시작한다.
 
-- **오프라인 추측이 되는 이유**: WPA2 개인용에서는 PMK가 비밀번호와 망 이름만으로 정해진다. 공격자는 1·2번 메시지를 포함한 핸드셰이크(임의값과 무결성 값)를 엿들어 저장한 뒤, 비밀번호 후보마다 PMK·PTK·무결성 값(MIC(Message Integrity Code))을 계산해 맞는지 확인할 수 있다. 또 PMK 캐시를 식별하는 값(PMKID)이 일부 구현에서 접속 과정에 노출되어, 핸드셰이크 전체 없이도 추측 재료가 되기도 한다. PMKID가 모든 접속점의 특정 메시지에 항상 실리는 것은 아니다.
+- **오프라인 추측이 되는 이유**: WPA2 개인용에서는 PMK가 비밀번호와 망 이름만으로 정해진다. 공격자는 1·2번 메시지를 포함한 핸드셰이크(임의값과 무결성 값)를 엿들어 저장한 뒤, 비밀번호 후보마다 PMK·PTK·무결성 값(MIC:Message Integrity Code)을 계산해 맞는지 확인할 수 있다. 또 PMK 캐시를 식별하는 값(PMKID)이 일부 구현에서 접속 과정에 노출되어, 핸드셰이크 전체 없이도 추측 재료가 되기도 한다. PMKID가 모든 접속점의 특정 메시지에 항상 실리는 것은 아니다.
 - SAE는 비밀번호 기반 키 교환(Password-Authenticated Key Exchange)이라 엿들은 교환만으로 비밀번호 후보를 반복 검증하기 어렵게 설계되었다. 실행마다 새 PMK를 만들어, 이전 세션의 키나 장기 비밀번호가 나중에 새도 과거 세션의 키를 되살리기 어렵다(전방향 안전성(Forward Secrecy)). 이 성질은 구현이 임시 비밀값과 세션 키를 제대로 폐기할 때 성립한다.
 - 기업용에서는 일반적으로 PMK가 사용자·세션별 EAP 인증 결과에서 나오므로 같은 방식으로 다른 사용자의 통신을 풀 수 없다. 다만 PMK 캐싱과 빠른 로밍에서 키가 공유되는 범위는 따로 확인한다. 개인용 WPA2에서는 같은 비밀번호를 아는 사람이 다른 단말의 핸드셰이크를 엿들으면 그 단말의 통신을 풀 수 있다.
 
 ### 5.2 Bluetooth 페어링 방식
 
-Bluetooth의 현대 페어링(BR/EDR의 Secure Simple Pairing, LE의 LE Secure Connections)은 타원 곡선 디피-헬먼(ECDH(Elliptic Curve Diffie-Hellman)) 키 합의를 쓰고, 기기 입출력 능력에 따라 확인 방식(Association Model)을 고른다.
+Bluetooth의 현대 페어링(BR/EDR의 Secure Simple Pairing, LE의 LE Secure Connections)은 타원 곡선 디피-헬먼(ECDH:Elliptic Curve Diffie-Hellman) 키 합의를 쓰고, 기기 입출력 능력에 따라 확인 방식(Association Model)을 고른다.
 
 | 확인 방식 | 동작 | 중간자 공격 보호 |
 |-----------|------|------------------|

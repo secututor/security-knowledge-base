@@ -44,7 +44,7 @@ flowchart LR
 | 운영 | 여러 요청·사용자에 걸친 패턴 | 개별 요청의 의도 | 열거·자동화·계정 탈취(Account Takeover) 탐지, 사고 대응(Incident Response) |
 
 - 이 표는 역할의 경향을 정리한 것이다. 제품에 따라 경계 장비가 세션·사용자 정보를 받아 일부 업무 규칙을 집행하기도 하고, 게이트웨이에서 인가 정책 엔진(Policy Engine)을 호출하기도 한다. 그래도 **객체 수준 인가와 업무 규칙은 애플리케이션 데이터가 있어야 판단할 수 있다**는 점은 같다 → [API Security 5.1 예방](api-security.md#51-예방)
-- 방어 계층을 겹치는 이유와 단일 실패 지점(SPOF(Single Point of Failure))을 없애는 설계는 [Defense in Depth](../security-architecture/defense-in-depth.md)에 있다.
+- 방어 계층을 겹치는 이유와 단일 실패 지점(SPOF:Single Point of Failure)을 없애는 설계는 [Defense in Depth](../security-architecture/defense-in-depth.md)에 있다.
 
 ### 2.2 WAF — 경계에서 요청을 검사
 
@@ -126,7 +126,7 @@ flowchart LR
 
 | 단계 | 할 일 | 관련 문서 |
 |------|------|-----------|
-| 범위·규칙 합의 | 대상 호스트·API·환경, 허용 시간·속도, 금지 시험(서비스 거부(DoS(Denial of Service)), 실제 결제), 데이터 처리, 연락 체계. 운영 환경이면 서면 허가 | [Security Testing 5.4 침투 테스트 기준](../secure-development/security-testing.md#54-침투-테스트-기준) |
+| 범위·규칙 합의 | 대상 호스트·API·환경, 허용 시간·속도, 금지 시험(서비스 거부(DoS:Denial of Service), 실제 결제), 데이터 처리, 연락 체계. 운영 환경이면 서면 허가 | [Security Testing 5.4 침투 테스트 기준](../secure-development/security-testing.md#54-침투-테스트-기준) |
 | 정보 수집 | 하위 도메인·경로·API 명세·이전 버전·관리 화면, 역할 목록, 업무 흐름 | [Web Security Fundamentals 3.5 공격 표면 찾기](web-security-fundamentals.md#35-공격-표면-찾기) |
 | 자동 검사 | 인증된 DAST(Dynamic Application Security Testing), 보안 헤더·TLS 설정, 알려진 취약 구성요소 | [Security Testing 3.2 DAST](../secure-development/security-testing.md#32-dast) |
 | 수동 검사 | 두 계정·여러 역할로 객체·속성·기능 인가, 업무 흐름 우회·경쟁 조건(Race Condition), 파일·파서, SSRF(Server-Side Request Forgery) | [API Security 5.3 시험](api-security.md#53-시험), [Business Logic & Automated Threats 5.3 시험](business-logic-automated-threats.md#53-시험) |
@@ -278,6 +278,6 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | *PCI DSS v4.0.1* | 공개 웹 애플리케이션의 자동화된 공격 탐지·차단 요구 |
 | *3GPP TS 29.500*, *3GPP TS 23.501*, *3GPP TS 29.510*, *3GPP TS 33.501 V19.7.0 (Release 19)* | SBI 구조, Subscribe-Notify, NRF, SEPP·보안 |
 | OWASP LLM Top 10 2026, W3C *Content Security Policy Level 3* | AI 애플리케이션의 출력 처리, CSP 지시어 |
-| 이 하위 영역의 01~08 문서 | 영역별 적용과 점검 질문 |
+| 이 하위 영역의 [01](web-security-fundamentals.md)~[08](business-logic-automated-threats.md) 문서 | 영역별 적용과 점검 질문 |
 
 - 계층별 역할 비교, 점검 절차, 발견사항 예, 영역별 적용 표는 위 자료와 앞선 문서를 재구성한 해설이다.

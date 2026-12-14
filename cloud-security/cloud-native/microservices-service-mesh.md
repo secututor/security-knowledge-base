@@ -85,7 +85,7 @@ flowchart LR
 
 ### 3.1 서비스 신원과 mTLS
 
-메시에서 서비스 신원은 대개 **프록시가 쓰는 X.509 인증서 안의 식별자**로 표현된다. SPIFFE를 쓰는 메시에서는 신원을 `spiffe://신뢰 도메인/경로` 형식의 SPIFFE ID로 표현하고, X.509 형식의 SPIFFE 신원 문서에서는 이 ID가 인증서의 URI(Uniform Resource Identifier) 형식 대체 이름(SAN(Subject Alternative Name))에 들어간다. 모든 메시가 SPIFFE를 쓰거나 모든 인증서가 SPIFFE ID를 담는 것은 아니다. Kubernetes 환경에서는 네임스페이스와 서비스 계정(Service Account) 같은 워크로드 속성으로 신원을 구성하는 구현이 있다. 서비스 계정은 Kubernetes API에 대한 워크로드 신원이고 SPIFFE ID는 시스템 사이에 통용되는 워크로드 식별자로 서로 다른 개념이며, 하나를 다른 것으로 바꾸는 일은 구현의 신원 증명·발급 과정이 맡는다.
+메시에서 서비스 신원은 대개 **프록시가 쓰는 X.509 인증서 안의 식별자**로 표현된다. SPIFFE를 쓰는 메시에서는 신원을 `spiffe://신뢰 도메인/경로` 형식의 SPIFFE ID로 표현하고, X.509 형식의 SPIFFE 신원 문서에서는 이 ID가 인증서의 URI(Uniform Resource Identifier) 형식 대체 이름(SAN:Subject Alternative Name)에 들어간다. 모든 메시가 SPIFFE를 쓰거나 모든 인증서가 SPIFFE ID를 담는 것은 아니다. Kubernetes 환경에서는 네임스페이스와 서비스 계정(Service Account) 같은 워크로드 속성으로 신원을 구성하는 구현이 있다. 서비스 계정은 Kubernetes API에 대한 워크로드 신원이고 SPIFFE ID는 시스템 사이에 통용되는 워크로드 식별자로 서로 다른 개념이며, 하나를 다른 것으로 바꾸는 일은 구현의 신원 증명·발급 과정이 맡는다.
 
 | 통제 | 내용 |
 |------|------|
@@ -107,10 +107,10 @@ flowchart LR
 | 기본 거부(Default Deny) | 정책이 없을 때 모든 호출을 허용하는 구현이 있으므로, 네임스페이스나 메시 단위의 기본 거부 정책을 두고 필요한 호출만 허용 |
 | 신원 기반 허용 | 주소가 아니라 서비스 신원으로 호출 주체를 지정 |
 | 요청 단위 조건 | 서비스 단위 허용에 더해, 필요하면 메서드·경로 단위로 좁힘 |
-| 속성 기반 판단 | 서비스 신원, 사용자 토큰의 속성, 요청 속성을 조합해 판단하는 속성 기반 접근 통제(ABAC(Attribute-Based Access Control)) 방식 → [ABAC & PBAC](../../security-fundamentals/access-control/abac-pbac.md) |
+| 속성 기반 판단 | 서비스 신원, 사용자 토큰의 속성, 요청 속성을 조합해 판단하는 속성 기반 접근 통제(ABAC:Attribute-Based Access Control) 방식 → [ABAC & PBAC](../../security-fundamentals/access-control/abac-pbac.md) |
 | 외부 정책 엔진 | 복잡한 규칙은 프록시가 외부 정책 엔진에 판단을 위임하는 구성도 있음. 이때 엔진 장애 시 허용·거부 동작을 정해 둠 → [Policy Engines](../../security-fundamentals/access-control/policy-engines.md) |
 
-- **메시 인가는 서비스 단위·요청 단위까지다.** "이 사용자가 이 주문을 볼 수 있는가" 같은 객체 수준 인가는 데이터를 아는 서비스가 직접 판단한다. 메시 인가만 믿고 서비스가 인가를 생략하면 객체 수준 인가 결함(BOLA(Broken Object Level Authorization))이 그대로 남는다 → [Authorization Attacks 3.1 객체 수준 인가 결함 — IDOR·BOLA](../../security-fundamentals/access-control/authorization-attacks.md#31-객체-수준-인가-결함--idorbola)
+- **메시 인가는 서비스 단위·요청 단위까지다.** "이 사용자가 이 주문을 볼 수 있는가" 같은 객체 수준 인가는 데이터를 아는 서비스가 직접 판단한다. 메시 인가만 믿고 서비스가 인가를 생략하면 객체 수준 인가 결함(BOLA:Broken Object Level Authorization)이 그대로 남는다 → [Authorization Attacks 3.1 객체 수준 인가 결함 — IDOR·BOLA](../../security-fundamentals/access-control/authorization-attacks.md#31-객체-수준-인가-결함--idorbola)
 - 경로 기반 규칙은 프록시와 서비스가 경로를 다르게 해석하면(대소문자, 인코딩·이중 인코딩, 중복 슬래시, 상위 경로 이동 표기, 끝의 슬래시, 쿼리 문자열) 우회될 수 있다. 프록시의 경로 정규화 기능은 구현과 설정에 따라 처리하는 항목이 다르고, 서비스 프레임워크의 해석까지 맞춰 주지는 않는다. 프록시와 서비스의 정규화 규칙을 맞추고, 허용 목록 방식으로 쓰고, 위 변형으로 우회되지 않는지 시험한다. 이는 메시 설정만의 문제가 아니라 인가 정책의 일관성 문제다.
 - 인가 정책 변경 권한은 서비스 사이의 접근 권한을 바꾸는 권한이다. 정책 자원의 생성·수정 권한을 서비스 팀별 범위로 나누고 변경을 기록한다(3.4).
 
@@ -134,7 +134,7 @@ flowchart LR
 
 | 대상 | 위험 | 통제 |
 |------|------|------|
-| 인증서 발급 기능과 루트·중간 키 | 키가 유출되면 임의 서비스 신원 인증서 발급 | 최상위 신뢰 키를 오프라인 루트 CA나 외부 CA, 하드웨어 보안 모듈(HSM(Hardware Security Module)), 키 관리(Key Management) 시스템에 두고 클러스터·메시별 중간 CA를 쓰는 계층 구조가 권장됨(모든 구현의 필수 구조는 아님), 중간 인증서 교체 절차, 키 접근 감사 → [Key Management](../../security-fundamentals/cryptography/key-management.md) |
+| 인증서 발급 기능과 루트·중간 키 | 키가 유출되면 임의 서비스 신원 인증서 발급 | 최상위 신뢰 키를 오프라인 루트 CA나 외부 CA, 하드웨어 보안 모듈(HSM:Hardware Security Module), 키 관리(Key Management) 시스템에 두고 클러스터·메시별 중간 CA를 쓰는 계층 구조가 권장됨(모든 구현의 필수 구조는 아님), 중간 인증서 교체 절차, 키 접근 감사 → [Key Management](../../security-fundamentals/cryptography/key-management.md) |
 | 인증서 발급 요청 | 다른 서비스의 신원으로 인증서 요청 | 요청 워크로드의 신원을 확인하고 그 워크로드에 허용된 신원만 발급. 확인 수단은 구현에 따라 서비스 계정 토큰, 노드 속성, 워크로드 증명과 등록된 선택 조건 등 |
 | 정책·설정 배포 | 정책 완화, 트래픽을 다른 목적지로 돌리는 라우팅 변경 | 정책 자원의 변경 권한을 팀·네임스페이스 범위로 제한, 메시 전체 설정은 플랫폼 관리자만, 변경 승인과 기록 |
 | 제어 평면 자체의 권한 | 제어 평면은 서비스 발견, 워크로드 신원 관리, 정책·프록시 설정 배포를 위해 Kubernetes API 접근 권한(워크로드·서비스·엔드포인트·서비스 계정 조회, 설정 자원 조회, 구현에 따라 웹훅 등록 등)을 쓴다. 실제 범위는 설치 방식과 RBAC(Role-Based Access Control) 설정에 따라 다름 | 기능에 필요한 최소 RBAC 범위, 제어 평면 전용 네임스페이스, 그 네임스페이스의 접근 권한 최소화, 제어 평면 구성요소의 판 관리 |
@@ -143,7 +143,7 @@ flowchart LR
 | 설정 변경 감시 | 흔적 없는 정책 완화 | 정책·mTLS 모드·라우팅·주입 설정의 변경을 감사 로그로 추적하고 기준선(Baseline)과 비교 |
 
 - 제어 평면이 멈추면 데이터 평면은 이미 배포된 설정과 인증서로 일정 기간 통신을 이어 갈 수 있다. 다만 설정 갱신, 새 워크로드의 신원 발급, 인증서 갱신이 제한될 수 있고, 기존 인증서가 만료되거나 필요한 설정 변경이 적용되지 않으면 통신 장애로 이어질 수 있다. 영향은 구현, 인증서 수명, 캐시와 복구 방식에 따라 다르므로 장애 시나리오를 시험한다.
-- 장애 유형은 구분해 본다. 제어 평면 장애는 새 설정·정책·인증서 갱신을, 데이터 평면 프록시 장애는 그 워크로드의 통신을, 인증서 발급 기능 장애는 신원 발급·갱신을, 신뢰 체계 교체 실패는 워크로드 사이 인증을 막을 수 있다. 제어 평면의 고가용성(HA(High Availability))만으로 메시 통신의 가용성(Availability)이 보장되지는 않는다.
+- 장애 유형은 구분해 본다. 제어 평면 장애는 새 설정·정책·인증서 갱신을, 데이터 평면 프록시 장애는 그 워크로드의 통신을, 인증서 발급 기능 장애는 신원 발급·갱신을, 신뢰 체계 교체 실패는 워크로드 사이 인증을 막을 수 있다. 제어 평면의 고가용성(HA:High Availability)만으로 메시 통신의 가용성(Availability)이 보장되지는 않는다.
 - 관리형 메시에서는 제어 평면 운영을 사업자가 맡더라도, 정책 설계, 루트 신뢰 선택, 주입 범위, 변경 권한은 고객 몫으로 남는 것이 일반적이다(3.8).
 
 ### 3.5 진입과 송신
@@ -198,7 +198,7 @@ flowchart LR
 
 | 영역 | 적용 |
 |------|------|
-| 5G | 5G 코어 망 기능이 컨테이너로 배포되는 환경에서 메시를 쓸 수 있다. 다만 SBA(Service Based Architecture)에서 망 기능(NF(Network Function)) 사이의 인증·인가와 서비스 접근 통제는 *3GPP TS 33.501 V19.7.0 (Release 19)*에 정의된 보안 구조와 절차(NF 사이 상호 인증, TLS 전송 보호, NRF(Network Repository Function)가 발급하는 OAuth 2.0 기반 접근 토큰 검증, 서비스 소비자 인가)를 따른다. 메시의 mTLS·워크로드 인가 정책은 컨테이너·플랫폼 통신 구간을 보호하는 별도 계층으로 그 체계를 대체하지 않는다. 메시가 어떤 NF 사이의 통신을 허용해도 3GPP의 서비스 접근 권한이 생기는 것은 아니고, 반대로 3GPP 접근 토큰을 검증해도 메시의 통신 보호가 저절로 확보되지는 않는다. 두 계층의 신원과 정책을 연계하더라도 목적과 책임은 구분해 둔다 → [06. SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
+| 5G | 5G 코어 망 기능이 컨테이너로 배포되는 환경에서 메시를 쓸 수 있다. 다만 SBA(Service Based Architecture)에서 망 기능(NF:Network Function) 사이의 인증·인가와 서비스 접근 통제는 *3GPP TS 33.501 V19.7.0 (Release 19)*에 정의된 보안 구조와 절차(NF 사이 상호 인증, TLS 전송 보호, NRF(Network Repository Function)가 발급하는 OAuth 2.0 기반 접근 토큰 검증, 서비스 소비자 인가)를 따른다. 메시의 mTLS·워크로드 인가 정책은 컨테이너·플랫폼 통신 구간을 보호하는 별도 계층으로 그 체계를 대체하지 않는다. 메시가 어떤 NF 사이의 통신을 허용해도 3GPP의 서비스 접근 권한이 생기는 것은 아니고, 반대로 3GPP 접근 토큰을 검증해도 메시의 통신 보호가 저절로 확보되지는 않는다. 두 계층의 신원과 정책을 연계하더라도 목적과 책임은 구분해 둔다 → [06. SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
 | AI | 모델 서빙·검색·도구 서비스가 서로 호출하는 구조에서 서비스 신원 기반 인가로 호출 관계를 좁힘 → [AI Security](../../ai-security/README.md) |
 | Web·API | 외부 API는 게이트웨이와 각 서비스의 인가, 내부 API는 메시 인가와 서비스 인가를 함께 → [API Security](../../security-fundamentals/web-app-security/api-security.md) |
 

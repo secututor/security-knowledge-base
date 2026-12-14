@@ -67,7 +67,7 @@ flowchart LR
 사고 발생부터 서비스를 다시 제공하기까지 걸리는 시간의 목표가 RTO다. RPO를 줄이려면 백업을 더 자주, RTO를 줄이려면 복구 절차를 더 빠르게 만들어야 하며 둘 다 비용이 든다.
 
 - RTO는 시스템 자원별 목표이고 MTD는 업무 프로세스의 한계이므로, 두 숫자만 비교하지 말고 업무가 의존하는 여러 시스템의 복구 순서까지 합쳐 MTD 안에 들어오는지 본다.
-- 이 값들은 기술이 아니라 **업무가 정한다**. 업무 영향 분석(BIA(Business Impact Analysis))으로 업무별 중요도와 허용 중단 시간을 정하고, 그에 맞춰 기술 구조를 고른다.
+- 이 값들은 기술이 아니라 **업무가 정한다**. 업무 영향 분석(BIA:Business Impact Analysis)으로 업무별 중요도와 허용 중단 시간을 정하고, 그에 맞춰 기술 구조를 고른다.
 - 랜섬웨어 상황에서는 **실제로 돌아갈 복구 지점**이 가장 최근 백업이 아니라 **감염되지 않았고 무결성(Integrity)이 검증된 가장 최근 백업**이 된다. 공격자가 오래 잠복했다면 그만큼 더 과거로 돌아가야 한다.
   RPO는 목표이고 실제 복구 지점은 사고마다 다르다. 예를 들어 RPO가 4시간이어도 마지막 정상 백업이 2일 전이면 목표를 충족하지 못한 것이다. 복구 지점을 고를 때는 백업 시점의 침해 여부, 백업의 무결성, 악성코드·지속성 장치 포함 여부, 공격자의 최초 침투 시점을 함께 확인한다.
 
@@ -82,7 +82,7 @@ flowchart LR
 | 기능 축소 운영(Graceful Degradation) | 일부 구성요소가 멈추면 핵심 기능만 유지 | 무엇을 줄이고 무엇을 지킬지 미리 정한다 |
 | 격벽(Bulkhead) | 자원을 기능별로 나눠 한 기능의 과부하가 전체로 번지지 않게 | 공유 자원(DB 연결, 스레드)의 분리 |
 | 차단기(Circuit Breaker) | 실패하는 의존 서비스 호출을 일시 중단해 연쇄 장애를 막음 | 차단 시 대체 응답 설계 |
-| 요청 제한 | 과도한 요청을 제한해 서비스 거부(DoS(Denial of Service))를 완화 | 정상 사용자에게 주는 영향 |
+| 요청 제한 | 과도한 요청을 제한해 서비스 거부(DoS:Denial of Service)를 완화 | 정상 사용자에게 주는 영향 |
 
 - 보안 구성요소(IdP(Identity Provider), 인가(Authorization) 서비스, 키 관리(Key Management), 로그 수집)도 가용성 설계 대상이다. 이들이 멈추면 서비스 전체가 멈추거나 보안 없이 동작하게 된다([Defense in Depth 3.5 단일 실패 지점 제거](defense-in-depth.md#35-단일-실패-지점-제거)).
 - 서비스 거부 공격 대응은 이중화만으로 부족하다. 앞단의 흡수 용량(콘텐츠 전송망, 사업자 차원의 완화 서비스)과 요청 제한을 함께 둔다.
@@ -98,7 +98,7 @@ flowchart LR
 | 별도 자격 증명(Credential) | 백업 시스템의 관리 계정은 운영 환경의 디렉터리·관리자 계정과 분리하고, 피싱 저항 MFA(Multi-Factor Authentication)를 요구한다 |
 | 별도 영역 | 백업 저장소는 별도 네트워크 영역에 두고, 운영 영역에서는 백업 쓰기만 가능하고 삭제·변경은 불가능하게 한다([Network Segmentation 3.1 영역 나누기](network-segmentation.md#31-영역-나누기)) |
 | 암호화와 키 분리 | 백업을 암호화하되, 키를 백업과 같은 곳이나 운영 환경에만 두지 않는다. 키를 잃으면 백업도 쓸 수 없다 |
-| 범위 | 데이터만이 아니라 설정, 버전 관리되는 인프라 정의 코드(IaC(Infrastructure as Code)), 검증된 시스템 이미지(Golden Image), 신원 체계(디렉터리), 키 관리 정보, 복구에 필요한 소프트웨어, 문서화된 복구 절차까지 포함하고, 이것들도 운영 환경 밖에 따로 보관한다 |
+| 범위 | 데이터만이 아니라 설정, 버전 관리되는 인프라 정의 코드(IaC:Infrastructure as Code), 검증된 시스템 이미지(Golden Image), 신원 체계(디렉터리), 키 관리 정보, 복구에 필요한 소프트웨어, 문서화된 복구 절차까지 포함하고, 이것들도 운영 환경 밖에 따로 보관한다 |
 
 - **복구 시험이 없는 백업은 백업이 아니다.** 정기적으로 실제 복원을 해 보고, 복원에 걸린 시간을 RTO와 비교한다.
 - 백업 삭제·보존 정책 변경·백업 작업 중단은 공격의 전조일 수 있으므로 경보 대상으로 둔다.
@@ -245,7 +245,7 @@ flowchart LR
 
 - 이전: [Identity-Centric Architecture](identity-centric-architecture.md)
 - 다음: [Security Architecture in Practice](security-architecture-in-practice.md)
-- 여러 겹의 통제와 단일 실패 지점(SPOF(Single Point of Failure)): [Defense in Depth](defense-in-depth.md)
+- 여러 겹의 통제와 단일 실패 지점(SPOF:Single Point of Failure): [Defense in Depth](defense-in-depth.md)
 - 영역 분리와 백업 영역: [Network Segmentation](network-segmentation.md)
 - 키의 백업과 복구: [Key Management](../cryptography/key-management.md)
 - 위험 처리와 개선: [Risk Treatment](../threat-modeling/risk-treatment.md)

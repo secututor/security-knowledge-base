@@ -24,7 +24,7 @@
 | 08 | **[Web & Application Security](web-app-security/README.md)** | HTTP·Web·API 보안, OWASP |
 | 09 | **[Governance, Risk & Compliance](governance-risk-compliance/README.md)** | 거버넌스·정책·통제 프레임워크(Control Framework), 위험 관리(Risk Management) 체계, 법·규제·개인정보, 인적·제3자 보안, 인식 교육, 감사·인증 |
 | 10 | **[Asset & Data Security](asset-data-security/README.md)** | 자산 목록(Asset Inventory)·소유권, 데이터 분류(Data Classification), 데이터 수명주기(Data Lifecycle), 상태별 보호 통제, 매체 관리·삭제 |
-| 11 | **[Business Continuity](business-continuity/README.md)** | 업무 영향 분석(BIA(Business Impact Analysis)), 복구 전략(Recovery Strategy)·복구 사이트, 업무 연속성·재해 복구(DR(Disaster Recovery)) 계획, 시험·훈련 |
+| 11 | **[Business Continuity](business-continuity/README.md)** | 업무 영향 분석(BIA:Business Impact Analysis), 복구 전략(Recovery Strategy)·복구 사이트, 업무 연속성·재해 복구(DR:Disaster Recovery) 계획, 시험·훈련 |
 | 12 | **[Network Security](network-security/README.md)** | 네트워크 모델·보안 프로토콜, 장비, 접속 통제, 원격·제3자 통신 경로, 무선, 가상 네트워크, 네트워크 공격과 운영 |
 | 13 | **[Physical Security](physical-security/README.md)** | 시설 설계와 구역, 외곽·내부 출입 통제, 전원·공조·환경, 화재 보호, 비상 관리와 사람의 안전, 물리 보안 운영 |
 | — | **[References](references/README.md)** | NIST SP·FIPS·OWASP 등 공통 표준 정의집 (경량) |

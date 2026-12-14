@@ -20,12 +20,12 @@ SSDLC(Secure Software Development Life Cycle)는 별도의 개발 방법론이�
 
 | 단계 | 질문 | 대표 보안 활동 | 문서 |
 |------|------|----------------|:---:|
-| 요구사항 (Requirements) | 무엇을 지켜야 하는가? | 보안 요구사항 정의, 오용 사례(Abuse Case), 검증 수준 선택 | 03 |
+| 요구사항 (Requirements) | 무엇을 지켜야 하는가? | 보안 요구사항 정의, 오용 사례(Abuse Case), 검증 수준 선택 | [03](security-requirements.md) |
 | 설계 (Design) | 어떤 구조로 지키는가? | 위협 모델링, 보안 설계 리뷰 | [Threat Modeling](../threat-modeling/README.md) |
-| 구현 (Implementation) | 결함 없이 만드는가? | Secure Coding 기준, 코드 리뷰, 정적 분석(Static Analysis) | 04, 05 |
-| 빌드·통합 (Build·Integration) | 가져다 쓴 것과 빌드 결과를 믿을 수 있는가? | 의존성 분석, SBOM(Software Bill of Materials), 빌드 무결성(Integrity), 서명 | 06, 07 |
-| 검증 (Verification) | 실제로 막히는가? | 동적 분석(Dynamic Analysis), Fuzzing, 침투 테스트 | 05 |
-| 릴리스·운영 (Release·Operations) | 발견된 취약점에 어떻게 대응하는가? | 취약점 접수·분석·수정·공지, 근본 원인 분석 | 08 |
+| 구현 (Implementation) | 결함 없이 만드는가? | Secure Coding 기준, 코드 리뷰, 정적 분석(Static Analysis) | [04](secure-coding.md), [05](security-testing.md) |
+| 빌드·통합 (Build·Integration) | 가져다 쓴 것과 빌드 결과를 믿을 수 있는가? | 의존성 분석, SBOM(Software Bill of Materials), 빌드 무결성(Integrity), 서명 | [06](software-supply-chain.md), [07](cicd-pipeline-security.md) |
+| 검증 (Verification) | 실제로 막히는가? | 동적 분석(Dynamic Analysis), Fuzzing, 침투 테스트 | [05](security-testing.md) |
+| 릴리스·운영 (Release·Operations) | 발견된 취약점에 어떻게 대응하는가? | 취약점 접수·분석·수정·공지, 근본 원인 분석 | [08](vulnerability-response.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -146,20 +146,20 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 개발 보안 프레임워크 | *NIST SP 800-218* SSDF(Secure Software Development Framework) Version 1.1 (Final). 개정판 *NIST SP 800-218 Rev. 1* (Version 1.2)은 초안(Draft) | 01, 02 |
-| 생성형 AI 개발 보안 | *NIST SP 800-218A* (SSDF의 생성형 AI·이중 용도 기반 모델 Community Profile) | 09 |
-| 성숙도 모델 | OWASP SAMM(Software Assurance Maturity Model), BSIMM(Building Security In Maturity Model) | 02 |
-| 보안 요구사항·검증 | OWASP ASVS(Application Security Verification Standard) | 03 |
-| 결함 유형 | MITRE CWE, CWE Top 25 Most Dangerous Software Weaknesses | 04, 08 |
-| Secure Coding 지침 | OWASP Cheat Sheet Series, SEI(Software Engineering Institute) CERT Coding Standards (언어·플랫폼별 Secure Coding 표준 모음) | 04 |
-| 개발자 검증 | *NIST IR 8397* (개발자의 소프트웨어 검증 최소 기준) | 05 |
-| 웹 보안 테스트 | OWASP WSTG(Web Security Testing Guide) | 05 |
-| SBOM 형식 | SPDX(Software Package Data Exchange), CycloneDX | 06 |
-| 빌드 무결성 | SLSA | 06, 07 |
-| 공급망 위험 관리(Risk Management) | *NIST SP 800-161 Rev. 1* | 06 |
-| CI/CD 위험 | OWASP Top 10 CI/CD Security Risks | 07 |
-| 취약점 공개·처리 | *ISO/IEC 29147* (취약점 공개), *ISO/IEC 30111* (취약점 처리 절차), CVE, CSAF(Common Security Advisory Framework), VEX | 08 |
-| 제조사 책임 | CISA Secure by Design 원칙 | 01, 08 |
+| 개발 보안 프레임워크 | *NIST SP 800-218* SSDF(Secure Software Development Framework) Version 1.1 (Final). 개정판 *NIST SP 800-218 Rev. 1* (Version 1.2)은 초안(Draft) | [01](secure-development-fundamentals.md), [02](ssdf-maturity-models.md) |
+| 생성형 AI 개발 보안 | *NIST SP 800-218A* (SSDF의 생성형 AI·이중 용도 기반 모델 Community Profile) | [09](secure-development-in-practice.md) |
+| 성숙도 모델 | OWASP SAMM(Software Assurance Maturity Model), BSIMM(Building Security In Maturity Model) | [02](ssdf-maturity-models.md) |
+| 보안 요구사항·검증 | OWASP ASVS(Application Security Verification Standard) | [03](security-requirements.md) |
+| 결함 유형 | MITRE CWE, CWE Top 25 Most Dangerous Software Weaknesses | [04](secure-coding.md), [08](vulnerability-response.md) |
+| Secure Coding 지침 | OWASP Cheat Sheet Series, SEI(Software Engineering Institute) CERT Coding Standards (언어·플랫폼별 Secure Coding 표준 모음) | [04](secure-coding.md) |
+| 개발자 검증 | *NIST IR 8397* (개발자의 소프트웨어 검증 최소 기준) | [05](security-testing.md) |
+| 웹 보안 테스트 | OWASP WSTG(Web Security Testing Guide) | [05](security-testing.md) |
+| SBOM 형식 | SPDX(Software Package Data Exchange), CycloneDX | [06](software-supply-chain.md) |
+| 빌드 무결성 | SLSA | [06](software-supply-chain.md), [07](cicd-pipeline-security.md) |
+| 공급망 위험 관리(Risk Management) | *NIST SP 800-161 Rev. 1* | [06](software-supply-chain.md) |
+| CI/CD 위험 | OWASP Top 10 CI/CD Security Risks | [07](cicd-pipeline-security.md) |
+| 취약점 공개·처리 | *ISO/IEC 29147* (취약점 공개), *ISO/IEC 30111* (취약점 처리 절차), CVE, CSAF(Common Security Advisory Framework), VEX | [08](vulnerability-response.md) |
+| 제조사 책임 | CISA Secure by Design 원칙 | [01](secure-development-fundamentals.md), [08](vulnerability-response.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 

@@ -113,7 +113,7 @@ flowchart LR
 | 이 도메인 | 연결 도메인 | 연결되는 내용 |
 |---|---|---|
 | 5.2 인증 전략 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 인증서·디지털 서명(Digital Signature) 기반 인증은 PKI(Public Key Infrastructure) 위에서 동작한다 |
-| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙, 3.2 보안 모델 | 최소 권한·직무 분리(SoD(Separation of Duties))는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성(Confidentiality))와 Biba(무결성(Integrity))는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
+| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙, 3.2 보안 모델 | 최소 권한·직무 분리(SoD:Separation of Duties)는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성(Confidentiality))와 Biba(무결성(Integrity))는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
 | 5.5 수명주기 | [Domain 1](domain-1-security-and-risk-management.md) 1.8 인적 보안(Personnel Security) | 채용·이동·퇴사 절차가 계정 부여·회수의 출발점이다 |
 | 5.5 수명주기 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영(Security Operations) 기본 개념 | Need-to-know, 직무 분리, 특권 계정 관리 |
 | 5.5.1 접근 검토 | [Domain 6](domain-6-security-assessment-and-testing.md) 6.3 보안 프로세스 데이터 | 계정 관리 기록이 통제 평가의 근거가 된다 |

@@ -45,7 +45,7 @@ flowchart LR
 배포한 인텔리전스가 실제로 쓸모 있었는지 피드백을 받아 다음 요구 정의에 반영한다.
 
 - 이 순환은 정보기관의 인텔리전스 순환(Intelligence Cycle)에서 온 개념 모델로, 자료와 기관에 따라 단계 이름과 수가 다르다. 예를 들어 미국 정보공동체는 Planning, Collection, Processing, Analysis, Dissemination, Evaluation의 6단계로 설명하며, 위 그림의 "피드백"은 Evaluation을 실무적으로 풀어 쓴 것이다.
-- 가장 자주 빠지는 단계는 **요구 정의**다. 요구 없이 수집하면 피드(Feed)만 쌓이고 쓰이지 않는다. 조직이 꼭 답을 얻어야 하는 질문을 우선 정보 요구(PIR(Priority Intelligence Requirements))로 정해 두는 방식이 쓰인다. PIR은 원래 군사·정보 분야에서 지휘관의 의사결정에 필요한 우선순위 정보 요구를 뜻하는 용어이며, 사이버 위협 인텔리전스에서는 조직의 핵심 의사결정에 필요한 위협 질문을 정의하는 데 응용한다.
+- 가장 자주 빠지는 단계는 **요구 정의**다. 요구 없이 수집하면 피드(Feed)만 쌓이고 쓰이지 않는다. 조직이 꼭 답을 얻어야 하는 질문을 우선 정보 요구(PIR:Priority Intelligence Requirements)로 정해 두는 방식이 쓰인다. PIR은 원래 군사·정보 분야에서 지휘관의 의사결정에 필요한 우선순위 정보 요구를 뜻하는 용어이며, 사이버 위협 인텔리전스에서는 조직의 핵심 의사결정에 필요한 위협 질문을 정의하는 데 응용한다.
 
 ## 3. 상세 (Details)
 
@@ -80,7 +80,7 @@ flowchart LR
 | 출처 | 예 | 특징 |
 |------|----|------|
 | 내부 | 자체 사고·경보·헌팅 결과, 차단 기록 | 우리 환경에 가장 정확. 가장 먼저 쓸 출처 |
-| 공개(OSINT(Open Source Intelligence)) | 보안 업체 보고서, 연구자 공개 자료, 공개 피드 | 양이 많고 품질이 고르지 않음 |
+| 공개(OSINT:Open Source Intelligence) | 보안 업체 보고서, 연구자 공개 자료, 공개 피드 | 양이 많고 품질이 고르지 않음 |
 | 상용 | 위협 인텔리전스 서비스 | 정리·맥락이 풍부하지만 비용, 공급자마다 범위 다름 |
 | 정보 공유 조직 | ISAC(Information Sharing and Analysis Center)·ISAO(Information Sharing and Analysis Organization), 업계 협의체 | 같은 업종·지역의 실제 공격 정보 |
 | 정부·공공 | 국가 CERT(Computer Emergency Response Team), CISA 등의 경보와 지표 | 신뢰도가 높은 편, 공개 범위 제한이 있을 수 있음 |
@@ -129,7 +129,7 @@ flowchart LR
 
 | 표준 | 역할 |
 |------|------|
-| STIX(Structured Threat Information Expression) | 위협 정보(지표, 공격 그룹, 악성 프로그램, 공격 기법, 관계 등)를 객체·속성·관계·패턴으로 표현하는 언어와 직렬화 형식(JSON(JavaScript Object Notation)) |
+| STIX(Structured Threat Information Expression) | 위협 정보(지표, 공격 그룹, 악성 프로그램, 공격 기법, 관계 등)를 객체·속성·관계·패턴으로 표현하는 언어와 직렬화 형식(JSON:JavaScript Object Notation) |
 | TAXII(Trusted Automated eXchange of Intelligence Information) | 위협 정보를 HTTPS(Hypertext Transfer Protocol Secure) 기반 RESTful API(Application Programming Interface)로 주고받는 응용 계층 프로토콜 |
 
 - STIX와 TAXII는 OASIS CTI(Cyber Threat Intelligence) TC(Technical Committee)가 관리한다. STIX는 "무엇을", TAXII는 "어떻게 주고받는가"를 정한다. 두 표준은 서로 보완하지만 독립적이어서, TAXII는 STIX 이외의 데이터도 나를 수 있고 STIX도 특정 전송 방식에 묶이지 않는다.

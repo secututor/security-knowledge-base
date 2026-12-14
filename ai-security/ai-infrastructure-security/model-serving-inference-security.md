@@ -44,7 +44,7 @@ flowchart LR
 
 | 구간 | 보안에서 보는 점 |
 |------|----------------|
-| 게이트웨이 | 인증, 권한, 쿼터, 정책 집행. 정책 집행 지점이자 단일 실패 지점(SPOF(Single Point of Failure))이 될 수 있음 |
+| 게이트웨이 | 인증, 권한, 쿼터, 정책 집행. 정책 집행 지점이자 단일 실패 지점(SPOF:Single Point of Failure)이 될 수 있음 |
 | 전처리·후처리 | 입력 파싱과 출력 처리 코드는 일반 소프트웨어의 취약점(Vulnerability)을 가질 수 있음 |
 | 추론 서버 | 모델 로딩, 요청 배치 처리, 캐시, 상태 보유. 요청 사이 자원 공유 |
 | 가속기 | 메모리, 연산 시간, 공유 시 격리 → [GPU & Accelerator Security](gpu-accelerator-security.md) |
@@ -78,7 +78,7 @@ flowchart LR
 | 관리 인터페이스 | 모델 로딩·버전·설정·메트릭 | 추론 경로와 분리, 강한 인증, 접근 제한 |
 | 에이전트·도구 경유 | 에이전트가 모델·도구를 호출 | 위임 권한 확인, 최초 요청자 신원(Identity) 전달 → [Excessive Agency](../llm-security/excessive-agency.md) |
 
-- **인증(Authentication)**: API 키, 토큰, 클라이언트 인증서(mTLS(mutual TLS)) 등으로 호출자를 확인한다. 공개 API는 사용자 인증과 키의 수명·회수를 관리한다. 내부 호출은 서비스(워크로드) 신원으로 인증한다 → [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md).
+- **인증(Authentication)**: API 키, 토큰, 클라이언트 인증서(mTLS:mutual TLS) 등으로 호출자를 확인한다. 공개 API는 사용자 인증과 키의 수명·회수를 관리한다. 내부 호출은 서비스(워크로드) 신원으로 인증한다 → [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md).
 - **인가(Authorization)**: 호출자가 **어떤 모델·기능·데이터에 접근할 수 있는지**를 정한다. "인증된 사용자는 모든 모델을 호출할 수 있다"처럼 넓게 두지 않는다. 특히 **모델이 반환하는 데이터에 대한 접근 권한**은 모델이 아니라 호출자 권한에 근거해야 한다 → [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md).
 - **관리 인터페이스를 추론 경로와 분리**한다. 일부 서빙 소프트웨어는 기본 구성에서 인증 없이 요청을 받거나 관리 기능을 같은 포트로 노출할 수 있고, 인증이 일부 엔드포인트에만 적용되거나 내부 통신(분산 처리·캐시 전송) 포트에 별도의 네트워크 통제가 필요할 수 있으므로, 소프트웨어와 버전의 기본값을 확인하고 필요한 곳에만 열도록 설정한다. 기본값은 제품·버전·배포 방식에 따라 다르며, 특정 제품의 사례를 모든 서빙 소프트웨어의 기본 설정으로 일반화하지 않는다. 사용 중인 버전의 보안 문서와 엔드포인트 목록을 확인한다.
 - **전송 구간은 암호화**한다 → [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md).
@@ -114,7 +114,7 @@ flowchart LR
 | 크기·형식 검증 | 요청 본문 크기, 필드 길이, 허용 형식(스키마) 검증을 모델 이전에 수행 |
 | 파일·멀티모달 파싱 | 이미지·문서·음성 파서는 일반 소프트웨어 취약점을 가질 수 있어 격리된 환경에서 처리하고 의존성을 갱신 |
 | 인코딩·정규화 | 문자 인코딩·유니코드 변형·압축 해제 폭탄 같은 처리 부담과 우회를 줄이는 정규화. 모든 입력에 무차별 적용하면 의미나 서명 검증이 달라질 수 있어 용도별로 정함 |
-| 외부 참조 가져오기 | 요청 안의 URL을 서버가 가져오는 기능은 서버 측 요청 위조(SSRF(Server-Side Request Forgery)) 위험 → 송신 허용 목록(Allowlist) |
+| 외부 참조 가져오기 | 요청 안의 URL을 서버가 가져오는 기능은 서버 측 요청 위조(SSRF:Server-Side Request Forgery) 위험 → 송신 허용 목록(Allowlist) |
 | 컨텍스트 조립 | 사용자 입력과 시스템 지시·참조 문서의 경계를 코드로 구분 |
 | 요청 크기·깊이 상한 | 도구·에이전트 연쇄 횟수, 컨텍스트 길이 상한 |
 
@@ -167,7 +167,7 @@ flowchart LR
 
 - 가중치를 **볼 수 있는 사람**(운영자, 관리자 권한자)을 제한한다. 서빙 호스트에 접근하는 계정은 가중치 접근 권한을 가질 수 있다.
 - 추론 API를 통한 **질의 기반 복제**와 **파일 유출**은 다른 경로다. 전자는 쿼터·탐지로, 후자는 접근 통제·암호화·모니터링으로 줄인다.
-- 하드웨어 기반 보호(신뢰 실행 환경(TEE(Trusted Execution Environment)), 기밀 컴퓨팅(Confidential Computing))로 서빙 중 가중치·입력을 보호하려는 경우 **보호 범위와 증명 검증, 신뢰 조건**을 확인한다. 이 기술이 모든 위협을 막는 것은 아니다 → [AI Third-Party & Supply Chain Governance 3.5 인프라와 실행 환경](../ai-governance/ai-third-party-supply-chain-governance.md#35-인프라와-실행-환경).
+- 하드웨어 기반 보호(신뢰 실행 환경(TEE:Trusted Execution Environment), 기밀 컴퓨팅(Confidential Computing))로 서빙 중 가중치·입력을 보호하려는 경우 **보호 범위와 증명 검증, 신뢰 조건**을 확인한다. 이 기술이 모든 위협을 막는 것은 아니다 → [AI Third-Party & Supply Chain Governance 3.5 인프라와 실행 환경](../ai-governance/ai-third-party-supply-chain-governance.md#35-인프라와-실행-환경).
 
 ### 3.7 로그와 관측
 

@@ -49,7 +49,7 @@
 
 ### 3.1 비상 계획과 역할
 
-시설의 비상 계획은 화재·자연재해·범죄 공격·의료 응급 상황처럼 시설 사용자, 환경, 재산을 위협하는 상황에서 시설 안 사람의 안전을 확보하는 절차다. 미국 연방 지침에서는 이를 시설 사용자 비상 계획(OEP(Occupant Emergency Plan))이라 부르며, 업무 연속성 계획·재해 복구(DR(Disaster Recovery)) 계획과 구분되는 계획 유형으로 소개한다. 업무 연속성 계획의 부록으로 넣을 수 있지만 따로 실행된다 → [Business Continuity Fundamentals 3.5 계획 체계와 계획 유형](../business-continuity/business-continuity-fundamentals.md#35-계획-체계와-계획-유형)
+시설의 비상 계획은 화재·자연재해·범죄 공격·의료 응급 상황처럼 시설 사용자, 환경, 재산을 위협하는 상황에서 시설 안 사람의 안전을 확보하는 절차다. 미국 연방 지침에서는 이를 시설 사용자 비상 계획(OEP:Occupant Emergency Plan)이라 부르며, 업무 연속성 계획·재해 복구(DR:Disaster Recovery) 계획과 구분되는 계획 유형으로 소개한다. 업무 연속성 계획의 부록으로 넣을 수 있지만 따로 실행된다 → [Business Continuity Fundamentals 3.5 계획 체계와 계획 유형](../business-continuity/business-continuity-fundamentals.md#35-계획-체계와-계획-유형)
 
 | 계획에 들어갈 것 | 내용 |
 |------|------|
@@ -161,7 +161,7 @@
 |------|------|------|
 | 내부자 위협 | 출입 권한 남용, 협박이나 매수에 의한 내부자 협력, 이상 행동 신고 | [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md), [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md) |
 | 소셜 미디어 | 출입증 사진·사무실 내부 사진·출장 일정 공개가 사칭·침입·표적 공격에 쓰임 | [Security Awareness & Training 3.3 사회공학 유형과 교육 주제](../governance-risk-compliance/security-awareness-training.md#33-사회공학-유형과-교육-주제) |
-| 다중 인증(MFA(Multi-Factor Authentication)) 피로 공격 | 출장 중 낯선 시간대·장소에서 반복 승인 요청을 무심코 승인 | [Identity Attacks](../pki-identity/identity-attacks.md), [Authentication Methods](../pki-identity/authentication-methods.md) |
+| 다중 인증(MFA:Multi-Factor Authentication) 피로 공격 | 출장 중 낯선 시간대·장소에서 반복 승인 요청을 무심코 승인 | [Identity Attacks](../pki-identity/identity-attacks.md), [Authentication Methods](../pki-identity/authentication-methods.md) |
 | 비상 행동 | 경보 구분, 대피 경로, 집결지, 협박 시 행동 | 이 문서 3.2~3.5 |
 | 출장 | 기기·네트워크·분실 대응 | 이 문서 3.6 |
 

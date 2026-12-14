@@ -20,10 +20,10 @@ Adam Shostack의 Four Question Framework를 Threat Modeling Manifesto가 핵심 
 
 | 질문 | 하는 일 | 산출물 | 문서 |
 |------|---------|--------|:---:|
-| ① 무엇을 만들고 있는가?<br>What are we working on? | 범위를 정하고 구성요소·데이터 흐름·신뢰 경계(Trust Boundary)를 그린다 | DFD(Data Flow Diagram, 데이터 흐름도), 자산 목록(Asset Inventory) | 01 |
-| ② 무엇이 잘못될 수 있는가?<br>What can go wrong? | 위협을 체계적으로 찾는다 | 위협 목록, 공격 트리 | 02, 03, 04 |
-| ③ 그래서 무엇을 할 것인가?<br>What are we going to do about it? | 위험을 평가해 순위를 매기고 처리 방법을 정한다 | 위험 등록부(Risk Register), 대응 계획 | 05, 06, 07 |
-| ④ 충분히 잘했는가?<br>Did we do a good enough job? | 빠진 위협이 없는지, 대응이 실제로 반영됐는지 확인한다 | 검토 기록, 테스트 항목 | 08 |
+| ① 무엇을 만들고 있는가?<br>What are we working on? | 범위를 정하고 구성요소·데이터 흐름·신뢰 경계(Trust Boundary)를 그린다 | DFD(Data Flow Diagram, 데이터 흐름도), 자산 목록(Asset Inventory) | [01](threat-modeling-fundamentals.md) |
+| ② 무엇이 잘못될 수 있는가?<br>What can go wrong? | 위협을 체계적으로 찾는다 | 위협 목록, 공격 트리 | [02](stride.md), [03](attack-trees.md), [04](threat-modeling-methodologies.md) |
+| ③ 그래서 무엇을 할 것인가?<br>What are we going to do about it? | 위험을 평가해 순위를 매기고 처리 방법을 정한다 | 위험 등록부(Risk Register), 대응 계획 | [05](risk-assessment.md), [06](risk-scoring.md), [07](risk-treatment.md) |
+| ④ 충분히 잘했는가?<br>Did we do a good enough job? | 빠진 위협이 없는지, 대응이 실제로 반영됐는지 확인한다 | 검토 기록, 테스트 항목 | [08](threat-modeling-in-practice.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -58,12 +58,12 @@ flowchart LR
 
 | 방법론 | 중심 | 강점 | 약점 | 문서 |
 |--------|------|------|------|:---:|
-| STRIDE | 설계 요소(DFD)별 위협 유형 | 빠르고 배우기 쉽다, 개발팀과 보안팀의 공통 언어가 된다 | 가능성·영향·위험 점수는 스스로 산출하지 않는다 | 02 |
-| Attack Tree | 공격자 목표와 그 달성 경로 | 경로별 비용·난이도 분석, 가장 쉬운 경로 파악 | 목표마다 트리를 따로 만들어야 하고, 그 자체로 위험 평가가 끝나지는 않는다 | 03 |
-| PASTA(Process for Attack Simulation and Threat Analysis) | 비즈니스 영향과 공격 시뮬레이션 | 공격자 관점과 비즈니스 위험을 7단계로 연결한다 | 분석 범위가 넓어 시간과 비용이 커질 수 있다 | 04 |
-| LINDDUN(프라이버시 위협 유형의 머리글자) | 개인정보(프라이버시) 위협 | STRIDE가 놓치는 연결·식별·추적 위협을 다룬다 | 보안 위협 전체를 대체하지 않으므로 보안 위협은 별도로 봐야 한다 | 04 |
-| OCTAVE(Operationally Critical Threat, Asset, and Vulnerability Evaluation) | 조직의 핵심 자산과 운영 위험 | 자산·위협·취약점을 업무 맥락에서 평가한다(소규모 조직용 OCTAVE-S, 정보 자산 중심 OCTAVE Allegro 변형이 있다) | 개별 시스템 설계의 위협을 세밀하게 찾는 용도는 아니다 | 04 |
-| Kill Chain·MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) 매핑 | 실제 공격자의 단계와 기법 | 탐지·대응 설계와 바로 연결된다 | 설계 결함보다 침투 이후 행위에 치우친다 | 04 |
+| STRIDE | 설계 요소(DFD)별 위협 유형 | 빠르고 배우기 쉽다, 개발팀과 보안팀의 공통 언어가 된다 | 가능성·영향·위험 점수는 스스로 산출하지 않는다 | [02](stride.md) |
+| Attack Tree | 공격자 목표와 그 달성 경로 | 경로별 비용·난이도 분석, 가장 쉬운 경로 파악 | 목표마다 트리를 따로 만들어야 하고, 그 자체로 위험 평가가 끝나지는 않는다 | [03](attack-trees.md) |
+| PASTA(Process for Attack Simulation and Threat Analysis) | 비즈니스 영향과 공격 시뮬레이션 | 공격자 관점과 비즈니스 위험을 7단계로 연결한다 | 분석 범위가 넓어 시간과 비용이 커질 수 있다 | [04](threat-modeling-methodologies.md) |
+| LINDDUN(프라이버시 위협 유형의 머리글자) | 개인정보(프라이버시) 위협 | STRIDE가 놓치는 연결·식별·추적 위협을 다룬다 | 보안 위협 전체를 대체하지 않으므로 보안 위협은 별도로 봐야 한다 | [04](threat-modeling-methodologies.md) |
+| OCTAVE(Operationally Critical Threat, Asset, and Vulnerability Evaluation) | 조직의 핵심 자산과 운영 위험 | 자산·위협·취약점을 업무 맥락에서 평가한다(소규모 조직용 OCTAVE-S, 정보 자산 중심 OCTAVE Allegro 변형이 있다) | 개별 시스템 설계의 위협을 세밀하게 찾는 용도는 아니다 | [04](threat-modeling-methodologies.md) |
+| Kill Chain·MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) 매핑 | 실제 공격자의 단계와 기법 | 탐지·대응 설계와 바로 연결된다 | 설계 결함보다 침투 이후 행위에 치우친다 | [04](threat-modeling-methodologies.md) |
 
 > 예: 웹 서비스 신규 기능은 STRIDE로 빠르게 훑고, 결제 탈취처럼 핵심 목표 하나는 Attack Tree로 깊게 판다.
 > 개인정보를 많이 다루면 LINDDUN을 더하고, 탐지 설계는 ATT&CK 기법으로 연결한다.
@@ -143,21 +143,21 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 위협 모델링 원칙 | Threat Modeling Manifesto, Adam Shostack, *Threat Modeling: Designing for Security* | 01, 08 |
-| 데이터 중심 위협 모델링 | *NIST SP 800-154* (초안) | 01 |
-| STRIDE | Microsoft STRIDE, Microsoft Threat Modeling Tool | 02 |
-| Attack Tree | Bruce Schneier, "Attack Trees" (*Dr. Dobb's Journal*) — 공격 목표를 트리로 분해하는 접근을 널리 소개한 글 | 03 |
-| 프라이버시 위협 | LINDDUN (KU Leuven) | 04 |
-| 공격 시뮬레이션 | PASTA | 04 |
-| 조직 위험 평가 | OCTAVE, OCTAVE-S, OCTAVE Allegro (Carnegie Mellon University SEI(Software Engineering Institute)) | 04 |
-| 공격 기법·패턴 분류 | MITRE ATT&CK, MITRE CAPEC, Lockheed Martin Cyber Kill Chain | 04, 08 |
-| 위험 평가 | *NIST SP 800-30 Rev. 1*, *ISO/IEC 27005* | 05 |
-| 위험 관리 체계 | *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework), *NIST SP 800-39*, *ISO 31000* | 05, 07 |
-| 정량 위험 분석 | FAIR(Factor Analysis of Information Risk) 모델, The Open Group Open FAIR 표준(Risk Taxonomy·Risk Analysis) | 05 |
-| 취약점 점수 | FIRST(Forum of Incident Response and Security Teams) CVSS v4.0, FIRST EPSS, CISA(Cybersecurity and Infrastructure Security Agency) KEV(Known Exploited Vulnerabilities) 목록 | 06 |
-| 애플리케이션 위험 등급 | OWASP Risk Rating Methodology | 06 |
-| AI 위협 | MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems), OWASP Top 10 for LLM Applications | 04, 08 |
-| 5G 위협 | ENISA, "Threat Landscape for 5G Networks", MITRE FiGHT(5G Hierarchy of Threats), *3GPP TR 33.926* | 04, 08 |
+| 위협 모델링 원칙 | Threat Modeling Manifesto, Adam Shostack, *Threat Modeling: Designing for Security* | [01](threat-modeling-fundamentals.md), [08](threat-modeling-in-practice.md) |
+| 데이터 중심 위협 모델링 | *NIST SP 800-154* (초안) | [01](threat-modeling-fundamentals.md) |
+| STRIDE | Microsoft STRIDE, Microsoft Threat Modeling Tool | [02](stride.md) |
+| Attack Tree | Bruce Schneier, "Attack Trees" (*Dr. Dobb's Journal*) — 공격 목표를 트리로 분해하는 접근을 널리 소개한 글 | [03](attack-trees.md) |
+| 프라이버시 위협 | LINDDUN (KU Leuven) | [04](threat-modeling-methodologies.md) |
+| 공격 시뮬레이션 | PASTA | [04](threat-modeling-methodologies.md) |
+| 조직 위험 평가 | OCTAVE, OCTAVE-S, OCTAVE Allegro (Carnegie Mellon University SEI(Software Engineering Institute)) | [04](threat-modeling-methodologies.md) |
+| 공격 기법·패턴 분류 | MITRE ATT&CK, MITRE CAPEC, Lockheed Martin Cyber Kill Chain | [04](threat-modeling-methodologies.md), [08](threat-modeling-in-practice.md) |
+| 위험 평가 | *NIST SP 800-30 Rev. 1*, *ISO/IEC 27005* | [05](risk-assessment.md) |
+| 위험 관리 체계 | *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework), *NIST SP 800-39*, *ISO 31000* | [05](risk-assessment.md), [07](risk-treatment.md) |
+| 정량 위험 분석 | FAIR(Factor Analysis of Information Risk) 모델, The Open Group Open FAIR 표준(Risk Taxonomy·Risk Analysis) | [05](risk-assessment.md) |
+| 취약점 점수 | FIRST(Forum of Incident Response and Security Teams) CVSS v4.0, FIRST EPSS, CISA(Cybersecurity and Infrastructure Security Agency) KEV(Known Exploited Vulnerabilities) 목록 | [06](risk-scoring.md) |
+| 애플리케이션 위험 등급 | OWASP Risk Rating Methodology | [06](risk-scoring.md) |
+| AI 위협 | MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems), OWASP Top 10 for LLM Applications | [04](threat-modeling-methodologies.md), [08](threat-modeling-in-practice.md) |
+| 5G 위협 | ENISA, "Threat Landscape for 5G Networks", MITRE FiGHT(5G Hierarchy of Threats), *3GPP TR 33.926* | [04](threat-modeling-methodologies.md), [08](threat-modeling-in-practice.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 
@@ -170,7 +170,7 @@ flowchart LR
 - **AI 위험 관리 체계(*NIST AI RMF*·*ISO/IEC 42001*)** → [AI Governance](../../ai-security/ai-governance/README.md)
 - **클라우드 위험평가·인증 제도(ISMS-P 등)** → [Cloud Assessment](../../cloud-security/assessment/README.md), [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md)
 - **위협 대응을 위한 아키텍처 설계(Zero Trust·심층 방어(Defense in Depth))** → [Security Architecture](../security-architecture/README.md)
-- **개발 주기 안의 보안 활동 전체(SSDLC(Secure Software Development Life Cycle))** → [Secure Development](../secure-development/README.md)
+- **개발 주기 안의 보안 활동 전체(SSDLC:Secure Software Development Life Cycle)** → [Secure Development](../secure-development/README.md)
 - **위협 탐지(Threat Detection)·사고 대응** → [Security Operations](../security-operations/README.md)
 
 ## 5. 다른 영역과의 연결

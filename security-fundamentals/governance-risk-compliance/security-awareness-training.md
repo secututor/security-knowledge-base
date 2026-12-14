@@ -14,7 +14,7 @@
 | 학습 (Education) | 여러 분야에 걸친 보안 개념·원리를 공통 지식체계로 통합 | 보안 담당자, 전문 직무 등 | 학위·전문 과정, 심화 학습 | 원리에 근거해 새 상황을 판단 |
 
 - 세 구분은 *NIST SP 800-16*의 학습 연속체(Learning Continuum) 설명에서 나온 개념적 모델이다. 표의 대표 대상은 예이며, 학습(Education)이 전문 직무에만 한정되는 것은 아니다.
-- 현행 *NIST SP 800-50 Rev. 1*은 이 구분을 없앤 것이 아니라, 사이버보안·개인정보 학습 프로그램(CPLP(Cybersecurity and Privacy Learning Program))이라는 통합 관리 틀 안에서 인식 활동, 기초·역할 기반 교육, 전문 교육을 계획·운영·평가하도록 안내한다. 용어는 조직마다 다르게 쓰이며, 세 종류의 과정을 따로 운영하라는 규정은 아니다.
+- 현행 *NIST SP 800-50 Rev. 1*은 이 구분을 없앤 것이 아니라, 사이버보안·개인정보 학습 프로그램(CPLP:Cybersecurity and Privacy Learning Program)이라는 통합 관리 틀 안에서 인식 활동, 기초·역할 기반 교육, 전문 교육을 계획·운영·평가하도록 안내한다. 용어는 조직마다 다르게 쓰이며, 세 종류의 과정을 따로 운영하라는 규정은 아니다.
 - 피싱·계정 탈취(Account Takeover)의 기술적 방어는 [Identity Attacks 3.2 피싱과 AiTM 피싱](../pki-identity/identity-attacks.md#32-피싱과-aitm-피싱), 정책 동의와 인적 보안(Personnel Security) 절차는 [Personnel & Third-Party Security](personnel-third-party-security.md), 사고 신고 이후의 대응은 [Incident Response](../security-operations/incident-response.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -65,7 +65,7 @@ flowchart LR
 | 신규 입사자 | 위 내용 + 정책·허용 사용 규칙, 계정·단말 사용법 | 입사 과정에 포함, 권한 부여 전 이수 |
 | 개발자 | Secure Coding, 비밀 값 관리, 의존성 관리, 위협 모델링(Threat Modeling) | 실습, 코드 리뷰 사례, 언어별 과정 → [Secure Development Fundamentals](../secure-development/secure-development-fundamentals.md) |
 | 시스템·클라우드 관리자 | 관리자 계정 보호, 설정 실수, 로그와 변경 관리(Change Management) | 실습 환경, 사고 사례 |
-| 재무·구매 | 업무 메일 사칭·침해(BEC(Business Email Compromise))를 통한 결제 요청 사기, 계좌 변경 요청 확인 절차 | 사례 중심, 별도 경로 확인 절차 연습 |
+| 재무·구매 | 업무 메일 사칭·침해(BEC:Business Email Compromise)를 통한 결제 요청 사기, 계좌 변경 요청 확인 절차 | 사례 중심, 별도 경로 확인 절차 연습 |
 | 헬프데스크 | 전화·메신저 사칭, 계정·MFA 초기화 요청의 신원 확인 | 시나리오 역할극, 확인 절차표 → [Identity Attacks 3.3 MFA 우회](../pki-identity/identity-attacks.md#33-mfa-우회) |
 | 경영진 | 표적 피싱(Whaling), 사칭 결재 요청, 사고 시 의사결정 | 짧은 브리핑, 도상 훈련 |
 | 외주·계약직 | 우리 정책·신고 방법, 접근 범위 | 접근 부여 전 안내, 계약상 이수 의무 |
@@ -189,7 +189,7 @@ flowchart LR
 | 표준·자료 | 다루는 것 (요약) |
 |-----------|-----------------|
 | *NIST SP 800-50 Rev. 1* | 사이버보안·개인정보 학습 프로그램(CPLP)의 수립·운영. 수명주기 네 단계 Plan and Strategy, Analysis and Design, Development and Implementation, Assessment and Improvement(순차만이 아니라 병행 가능), 분석·설계에 ADDIE 모델 활용, 이해관계자 역할, 효과 측정 |
-| *NIST SP 800-53 Rev. 5* 인식·교육(Awareness and Training) 통제군 | 정책·절차, 보안·개인정보 기초 소양 교육과 인식(실습, 내부자 위협, 사회공학과 정보 수집(Mining), 의심스러운 통신·시스템 이상 동작, 지능형 지속 위협(APT(Advanced Persistent Threat)), 사이버 위협 환경을 다루는 선택 강화 포함), 역할 기반 교육(접근 권한 부여·업무 수행 승인 전, 이후 조직이 정한 주기와 시스템 변경 시), 교육 기록(개인별 기록을 조직이 정한 기간 보존), 교육 결과 피드백 |
+| *NIST SP 800-53 Rev. 5* 인식·교육(Awareness and Training) 통제군 | 정책·절차, 보안·개인정보 기초 소양 교육과 인식(실습, 내부자 위협, 사회공학과 정보 수집(Mining), 의심스러운 통신·시스템 이상 동작, 지능형 지속 위협(APT:Advanced Persistent Threat), 사이버 위협 환경을 다루는 선택 강화 포함), 역할 기반 교육(접근 권한 부여·업무 수행 승인 전, 이후 조직이 정한 주기와 시스템 변경 시), 교육 기록(개인별 기록을 조직이 정한 기간 보존), 교육 결과 피드백 |
 | *ISO/IEC 27001:2022* | 역량(Competence): 정보보안 성과에 영향을 주는 업무 수행자의 필요 역량을 정하고 교육·훈련·경험으로 확보, 필요한 조치의 효과 평가, 역량의 증거로 문서화된 정보 유지. 인식(Awareness): 업무 수행자가 정보보안 정책, 자기 기여와 개선의 이점, 요구사항 미준수의 영향을 알도록 함 |
 | *ISO/IEC 27002:2022* 인적 통제 | 정보보안 인식·교육·훈련 통제 |
 | NICE(National Initiative for Cybersecurity Education) Framework (*NIST SP 800-181 Rev. 1*) | 사이버보안 업무 역할(Work Role)과 그에 필요한 작업(Task)·지식(Knowledge)·기술(Skill)을 공통 용어로 기술하는 참조 체계. 채용·인력 개발·역할 기반 교육 설계에 활용. 교육 과정·시간을 정하는 교육 표준은 아님 |
@@ -206,7 +206,7 @@ flowchart LR
 | 근거 | 국가·범위 | 의무 주체 | 요구 (요약) |
 |------|----------|----------|------------|
 | 개인정보 보호법 | 한국 | 개인정보처리자 | 개인정보의 적정한 취급을 보장하기 위해 개인정보취급자에게 정기적으로 필요한 교육 실시. 내용·수준은 업무와 위험에 맞게 정함 |
-| GDPR(General Data Protection Regulation) | EU (역외 적용 포함) | Controller·Processor (데이터 보호 책임자(DPO(Data Protection Officer)) 지정은 법이 정한 조건에 해당할 때) | 지정된 DPO의 업무에 처리에 관여하는 직원의 의무 안내·인식 제고·교육이 포함. Controller·Processor는 DPO가 업무를 수행하도록 자원·독립성을 보장하며, 자기 보호 의무가 DPO에게 넘어가지 않음 |
+| GDPR(General Data Protection Regulation) | EU (역외 적용 포함) | Controller·Processor (데이터 보호 책임자(DPO:Data Protection Officer) 지정은 법이 정한 조건에 해당할 때) | 지정된 DPO의 업무에 처리에 관여하는 직원의 의무 안내·인식 제고·교육이 포함. Controller·Processor는 DPO가 업무를 수행하도록 자원·독립성을 보장하며, 자기 보호 의무가 DPO에게 넘어가지 않음 |
 | PCI DSS(Payment Card Industry Data Security Standard) | 카드 소지자 데이터를 저장·처리·전송하거나 그 환경의 보안에 영향을 주는 기관 (법률이 아니라 카드 브랜드·매입사 등과의 계약으로 요구되는 경우가 많음) | 적용 대상 기관 | 모든 인력이 정책·절차와 카드 소지자 데이터 보호에서 자기 역할을 알도록 하는 공식 보안 인식 프로그램, 최소 12개월마다 프로그램 검토·갱신, 인력 교육(피싱과 관련 공격·사회공학 등 위협 인식, 최종 사용자 기술의 허용 사용 포함). 피싱 탐지·차단 기술 통제는 교육과 별개 요구 |
 | HIPAA(Health Insurance Portability and Accountability Act) Security Rule | 미국 | 적용 대상 의료 기관(Covered Entity)과 Business Associate | 관리자를 포함한 전체 인력 대상 보안 인식·교육 프로그램(Required). 보안 알림, 악성 소프트웨어 방지, 로그인 모니터링, 비밀번호 관리를 구현 명세로 두며, 현행 규칙에서 네 명세는 Addressable. Addressable은 선택 사항이 아니라, 조직 환경에서 합리적·적절한지 평가해 적절하면 구현하고, 구현하지 않으면 목적을 달성할 대체 조치를 검토하고 판단 근거를 문서화한다는 뜻 |
 | ISMS-P(정보보호 및 개인정보보호 관리체계) 인증 기준 | 한국 (인증 제도) | 인증을 받거나 유지하려는 기관 (인증과 무관한 기관에 일괄 적용되는 법적 의무 아님) | 임직원·관련 외부자 대상 연간 인식 제고·교육훈련 계획 수립(경영진 승인), 정기 교육, 신규 인력·외부자의 업무 시작 전 교육, 전문 직무자 별도 교육, 기록과 효과성 평가, 결과를 다음 계획에 반영 |

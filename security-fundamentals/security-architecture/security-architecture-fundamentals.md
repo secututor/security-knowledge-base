@@ -157,7 +157,7 @@ flowchart LR
 | 영역 | 담는 것 | 주된 통제 |
 |------|---------|-----------|
 | 외부 | 인터넷 사용자, 외부 서비스 | 신뢰하지 않음. 모든 입력 검증(Input Validation) |
-| 공개 접점(DMZ(Demilitarized Zone)) | 웹 게이트웨이, 리버스 프록시, 공개 API 입구 | 트래픽 필터링, TLS(Transport Layer Security) 종료, 요청 제한 |
+| 공개 접점(DMZ:Demilitarized Zone) | 웹 게이트웨이, 리버스 프록시, 공개 API 입구 | 트래픽 필터링, TLS(Transport Layer Security) 종료, 요청 제한 |
 | 애플리케이션 | 업무 로직을 처리하는 서비스 | 서비스 간 인증·인가, 필요한 흐름만 허용 |
 | 데이터 | DB, 파일 저장소, 키 저장소 | 애플리케이션 영역에서 오는 지정된 흐름만 허용, 저장 시 암호화, 접근 기록 |
 | 관리 | 관리 콘솔, 배포 파이프라인, 점프 서버(Jump Server), 모니터링 | 강한 인증, 별도 경로, 세션 기록(Session Recording). 다른 영역보다 엄격 |
@@ -209,7 +209,7 @@ flowchart LR
 | 자산 바로 앞에서 무엇을 확인하나 | 자산 가까이 | DB 접근 권한, 객체 단위 인가, 저장 시 암호화 |
 | 우회되었을 때 무엇이 남나 | 영역 내부와 관찰 지점 | 내부 흐름 제한, 이상 행위 탐지, 변경 불가능한 로그 |
 
-- 판단(PDP(Policy Decision Point))과 집행(PEP(Policy Enforcement Point))을 나누는 구조는 [Access Control Fundamentals 2.2 판단과 집행의 분리](../access-control/access-control-fundamentals.md#22-판단과-집행의-분리)에 정리되어 있다. 아키텍처에서는 **PEP를 어느 경계에 몇 개 둘지**가 핵심 결정이다.
+- 판단(PDP:Policy Decision Point)과 집행(PEP:Policy Enforcement Point)을 나누는 구조는 [Access Control Fundamentals 2.2 판단과 집행의 분리](../access-control/access-control-fundamentals.md#22-판단과-집행의-분리)에 정리되어 있다. 아키텍처에서는 **PEP를 어느 경계에 몇 개 둘지**가 핵심 결정이다.
 - **피해 반경을 기준으로 검토한다.** "이 구성요소가 침해되면 공격자는 무엇에 닿을 수 있는가"를 구성요소마다 묻고, 닿는 범위가 너무 넓으면 영역을 더 나누거나 권한을 줄인다.
 - 통제를 예방·탐지·대응으로 나눠 겹치게 두는 방법은 [Defense in Depth](defense-in-depth.md)에서 다룬다.
 
@@ -224,7 +224,7 @@ flowchart LR
 | 영역·신뢰 경계도 | 보안 영역, 영역 간 허용 흐름, 경계별 통제 | 아키텍트, 네트워크·클라우드 담당 |
 | 데이터 흐름·분류 지도 | 민감 데이터가 저장·전송·처리되는 위치와 등급 | 개발자, 개인정보 담당 |
 | 통제 매핑표 | 요구사항 → 통제 → 구성요소 대응 | 점검자, 감사 |
-| 설계 결정 기록(ADR(Architecture Decision Record)) | 결정, 대안, 이유, 보안 영향, 다시 검토할 조건 | 아키텍트, 이후 담당자 |
+| 설계 결정 기록(ADR:Architecture Decision Record) | 결정, 대안, 이유, 보안 영향, 다시 검토할 조건 | 아키텍트, 이후 담당자 |
 | 가정·잔여 위험(Residual Risk) 목록 | 설계가 기대는 가정과 남는 위험, 승인 여부 | 위험 책임자 |
 
 - 통제 매핑표는 "이 요구사항은 어디서 지켜지는가"를 추적하게 해 준다. 매핑이 없는 요구사항은 지켜지지 않을 가능성이 높고, 매핑할 요구사항이 없는 통제는 불필요하거나 이유가 기록되지 않은 것이다.
@@ -284,7 +284,7 @@ flowchart LR
 | 개념 | 의미 | 보안 아키텍처에서의 예 |
 |------|------|------------------------|
 | 이해관계자(Stakeholder) | 시스템에 관심을 가진 사람·조직 | 서비스 책임자, 운영팀, 감사, 고객 |
-| 관심사(Concern) | 이해관계자가 시스템에 대해 갖는 관심 | 고객 데이터 유출 방지(DLP(Data Loss Prevention)), 관리 권한 남용 방지 |
+| 관심사(Concern) | 이해관계자가 시스템에 대해 갖는 관심 | 고객 데이터 유출 방지(DLP:Data Loss Prevention), 관리 권한 남용 방지 |
 | 관점(Viewpoint) | 특정 관심사를 다루는 뷰를 작성·해석·사용하는 규칙. 사람의 입장이 아니라 표현의 틀이다 | "영역·경계 관점", "데이터 흐름 관점" |
 | 뷰(View) | 관점에 따라 실제 시스템을 표현한 결과 | 이 서비스의 영역·경계도 |
 
@@ -317,8 +317,8 @@ SABSA(Sherwood Applied Business Security Architecture)는 비즈니스 요구에
 | 영역(Zone) | 공통 보안 요구사항을 공유하는 자산의 논리적 그룹. 같은 네트워크에 있다는 이유만으로 묶지 않는다 |
 | 연결 통로(Conduit) | 둘 이상의 영역을 잇는 통신 채널 중 공통 보안 요구사항을 공유하는 채널의 논리적 그룹. 단순한 연결선이 아니라 자체 보안 요구사항을 가진다 |
 
-- 위험 평가 결과에 따라 **영역과 연결 통로 각각에** 목표 보안 수준(SL-T(Target Security Level))을 정하고, 영역 사이의 통신은 정의된 통로를 거치게 한다.
-  구성요소·시스템이 제공할 수 있는 수준(SL-C(Capability Security Level))과 실제 달성한 수준(SL-A(Achieved Security Level))을 목표와 비교해 차이를 본다.
+- 위험 평가 결과에 따라 **영역과 연결 통로 각각에** 목표 보안 수준(SL-T:Target Security Level)을 정하고, 영역 사이의 통신은 정의된 통로를 거치게 한다.
+  구성요소·시스템이 제공할 수 있는 수준(SL-C:Capability Security Level)과 실제 달성한 수준(SL-A:Achieved Security Level)을 목표와 비교해 차이를 본다.
 - 이 모델은 [3.4 신뢰 경계와 보안 영역](#34-신뢰-경계와-보안-영역)의 "영역 간 허용 흐름 목록"을 정형화한 것으로 볼 수 있다.
 - 공장·에너지 설비처럼 IT(Information Technology)와 OT(Operational Technology)가 만나는 환경의 점검에서 기준으로 쓰인다.
 

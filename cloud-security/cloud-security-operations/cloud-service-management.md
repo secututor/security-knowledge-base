@@ -27,7 +27,7 @@
 | 운영 통제 프레임워크(Control Framework)와는 어떤 관계인가? | [3.9](#39-운영-통제-프레임워크와의-관계) |
 
 - 열두 활동은 이 지식베이스가 클라우드 보안 운영(Security Operations)과 맞닿는 대표 활동으로 고른 것이며, 특정 표준의 공식 목록이 아니다. 명칭 대응은 [5.1 활동 명칭의 대응](#51-활동-명칭의-대응)에 있다.
-- 보안 사고 대응은 [Cloud Incident Response](cloud-incident-response.md)에, 인프라 코드(IaC(Infrastructure as Code))와 설정 차이(Drift)는 [Cloud Application Development](../cloud-native/cloud-application-development.md)에, 업무 영향 분석(BIA(Business Impact Analysis))과 복구 전략(Recovery Strategy)은 [Business Continuity](../../security-fundamentals/business-continuity/README.md)에 있다.
+- 보안 사고 대응은 [Cloud Incident Response](cloud-incident-response.md)에, 인프라 코드(IaC:Infrastructure as Code)와 설정 차이(Drift)는 [Cloud Application Development](../cloud-native/cloud-application-development.md)에, 업무 영향 분석(BIA:Business Impact Analysis)과 복구 전략(Recovery Strategy)은 [Business Continuity](../../security-fundamentals/business-continuity/README.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -39,7 +39,7 @@
 | 구성 항목은 오래 사는 장비 | 자원이 자동 확장(Auto Scaling)·재배포로 생기고 사라짐 | 개별 자원보다 이미지·템플릿·인프라 코드를 구성의 기준으로 삼고, 실제 상태는 사업자의 자원 목록으로 확인 |
 | 인프라 변경은 조직이 결정 | 사업자가 유지보수·기능 변경·기본값 변경·API 버전 종료를 공지하고 수행 | 사업자 공지를 받아 고객의 변경·릴리스·사고 프로세스로 넣는 경로가 필요 |
 | 용량은 장비를 사서 늘림 | 자동 확장과 사업자의 할당량(Quota)·요청 속도 제한, 지역별 실제 자원 부족, 비용 한도 | 용량 관리가 성능뿐 아니라 할당량·실제 자원 확보·비용·사업자 제약을 함께 다룸 |
-| 가용성은 자체 설비 이중화 | 사업자의 서비스 가용성과 고객의 다중 영역·지역 설계가 함께 결정 | 사업자 서비스 수준 협약(SLA(Service Level Agreement))만으로 고객 서비스의 가용성이 정해지지 않음 |
+| 가용성은 자체 설비 이중화 | 사업자의 서비스 가용성과 고객의 다중 영역·지역 설계가 함께 결정 | 사업자 서비스 수준 협약(SLA:Service Level Agreement)만으로 고객 서비스의 가용성이 정해지지 않음 |
 | 장애는 내부 문제 | 사업자 장애, 연동 SaaS(Software as a Service) 장애, 고객 변경 실수가 섞임 | 사고 관리에서 원인 위치를 구분하고, 문제 관리에 사업자의 사후 분석 보고를 반영 |
 
 ### 2.2 활동의 묶음과 흐름
@@ -102,11 +102,11 @@ flowchart LR
 
 ### 3.3 구성 관리
 
-구성 관리(Configuration Management)는 **서비스를 이루는 구성 항목(CI(Configuration Item))과 그 관계·상태를 정확히 유지해, 변경·사고·보안 판단의 근거로 쓰는 활동**이다.
+구성 관리(Configuration Management)는 **서비스를 이루는 구성 항목(CI:Configuration Item)과 그 관계·상태를 정확히 유지해, 변경·사고·보안 판단의 근거로 쓰는 활동**이다.
 
 | 원칙 | 클라우드에서 |
 |-----|-----------|
-| 정보의 원천 | 수작업 대장보다 아래 표의 네 원천을 쓰고, 구성 관리 데이터베이스(CMDB(Configuration Management Database))는 이를 모아 관계를 잇는 곳으로 씀. 어느 하나만을 유일한 원천으로 삼지 않음 |
+| 정보의 원천 | 수작업 대장보다 아래 표의 네 원천을 쓰고, 구성 관리 데이터베이스(CMDB:Configuration Management Database)는 이를 모아 관계를 잇는 곳으로 씀. 어느 하나만을 유일한 원천으로 삼지 않음 |
 | 관리 단위 | 짧게 사는 자원이 많으므로 템플릿·이미지·인프라 코드·정책의 버전을 중심으로 관리하되, 실제로 존재하는 개별 자원도 생성·변경·삭제 이력을 추적하고 태그로 소유자·서비스에 연결 |
 | 기준선(Baseline) | 승인된 안전한 구성 기준선을 정하고, 실제 상태와의 차이를 정기적·자동으로 비교 |
 | 관계 | 서비스 → 계정 → 자원 → 신원·네트워크·데이터의 의존 관계. 사고 때 영향 범위와 연락 대상을 찾는 근거 |
@@ -140,11 +140,11 @@ flowchart LR
 | 활동 | 내용 | 클라우드에서 |
 |-----|------|-----------|
 | 서비스 수준 관리(Service Level Management) | 서비스 목표를 고객과 합의하고 측정·보고 | 고객이 약속하는 수준은 사업자 SLA, 연동 서비스, 고객 설계를 함께 고려해 정함. 측정 지점(사용자 관점 응답·오류율)을 정의 |
-| 가용성 관리(Availability Management) | 서비스가 필요할 때 쓸 수 있게 설계·감시 | 다중 영역·지역 배치, 관리 평면·신원 공급자(IdP(Identity Provider)) 같은 공통 의존 요소의 장애 대비, 사업자 유지보수 일정 반영 |
+| 가용성 관리(Availability Management) | 서비스가 필요할 때 쓸 수 있게 설계·감시 | 다중 영역·지역 배치, 관리 평면·신원 공급자(IdP:Identity Provider) 같은 공통 의존 요소의 장애 대비, 사업자 유지보수 일정 반영 |
 | 용량 관리(Capacity Management) | 현재와 미래의 수요에 맞는 성능·용량 확보 | 자동 확장 범위, 할당량·요청 속도 제한, 지역별 실제 자원 부족, 비용 한도. 재해 복구용 대체 지역의 할당량 확인·증설과 실제 자원 확보 가능성 검증 |
 
 - 주요 사업자의 서비스별 SLA는 가용성 목표를 밑돌 때 서비스 크레딧(Service Credit)이나 이에 준하는 요금상 보상을 정하는 경우가 많다. 크레딧은 대개 이후 이용료에 적용되며, 고객의 영업 손실·데이터 손실·간접 손해를 자동으로 보전하는 보험이나 손해배상과는 다르다. 보상 범위와 그것이 유일한 구제 수단인지는 서비스별 SLA와 기본 계약으로 확인하고, 가용성 목표는 고객 설계로 확보한다.
-- 할당량과 요청 속도 제한은 서비스, 계정이나 프로젝트, 지역·영역 같은 사업자별 범위로 적용된다. 할당량은 실제 자원 용량의 보장이 아니어서, 할당량이 충분해도 특정 지역에서 원하는 자원 유형(가속기 등)의 실제 용량을 확보하지 못할 수 있다. 할당량 증설 요청은 검토 시간이 걸릴 수 있으므로 재해 복구(DR(Disaster Recovery)) 전에 미리 확인한다.
+- 할당량과 요청 속도 제한은 서비스, 계정이나 프로젝트, 지역·영역 같은 사업자별 범위로 적용된다. 할당량은 실제 자원 용량의 보장이 아니어서, 할당량이 충분해도 특정 지역에서 원하는 자원 유형(가속기 등)의 실제 용량을 확보하지 못할 수 있다. 할당량 증설 요청은 검토 시간이 걸릴 수 있으므로 재해 복구(DR:Disaster Recovery) 전에 미리 확인한다.
 - 여러 구성요소에 직렬로 의존하는 서비스의 전체 가용성은 각 구성요소의 가용성보다 낮아진다(중복 구성이나 우회 경로가 없고 장애가 서로 독립이라고 가정하면 각 가용성의 곱). 같은 지역·네트워크·관리 평면을 함께 쓰는 공통 원인 장애처럼 장애가 서로 연관되면 단순 곱으로 계산할 수 없다. 그래서 사업자 SLA 값을 그대로 고객 서비스의 목표로 쓰지 않는다.
 - 용량은 보안과 이어진다. 자동 확장 한도가 없으면 공격이나 오용이 비용 폭증으로 이어지고, 할당량이 부족하면 사고 대응·복구 때 새 자원을 만들지 못한다. 성능·용량 감시 항목은 [Cloud Logging & Monitoring 3.7 성능·용량 감시](cloud-logging-monitoring.md#37-성능용량-감시)에 있다.
 
@@ -199,7 +199,7 @@ flowchart LR
 | NIST CSF(Cybersecurity Framework) 2.0 | 결과 중심 분류 | 자산 관리·플랫폼 보안·사고 대응·복구 결과를 운영 활동으로 달성 |
 | CIS Controls | 우선순위가 붙은 실행 목록 | 기업 자산 목록, 소프트웨어 자산 목록, 안전한 구성 관리가 구성 관리의 기반과 대응(관련되지만 같은 활동은 아님). 버전 관리되는 인프라 코드로 구성을 관리하는 방식도 다룸 |
 | COBIT (ISACA) | 정보·기술 거버넌스·관리 프레임워크 | 변경·구성·서비스 수준·가용성·용량·연속성 관련 관리 목표를 포함 |
-| COSO 내부 통제 프레임워크 | 재무 보고 등 내부 통제의 일반 프레임워크 | 통제 환경·위험 평가·통제 활동·정보와 의사소통·모니터링 활동으로 내부 통제를 설명하고, 기술에 대한 일반 통제를 통제 활동의 일부로 다룸. IT 일반 통제(ITGC(IT General Controls))의 세부 목록이나 변경 관리 절차를 직접 정하지는 않으며, 재무 보고 관련 내부 통제를 평가할 때 COSO 원칙을 IT 환경에 적용해 변경 관리·접근 통제(Access Control)의 운영을 평가함 |
+| COSO 내부 통제 프레임워크 | 재무 보고 등 내부 통제의 일반 프레임워크 | 통제 환경·위험 평가·통제 활동·정보와 의사소통·모니터링 활동으로 내부 통제를 설명하고, 기술에 대한 일반 통제를 통제 활동의 일부로 다룸. IT 일반 통제(ITGC:IT General Controls)의 세부 목록이나 변경 관리 절차를 직접 정하지는 않으며, 재무 보고 관련 내부 통제를 평가할 때 COSO 원칙을 IT 환경에 적용해 변경 관리·접근 통제(Access Control)의 운영을 평가함 |
 | HIPAA(Health Insurance Portability and Accountability Act) Security Rule | 미국 의료 정보 보호 규제(규제 예) | 비상 계획(백업·재해 복구(DR)·비상 운영), 보안 사고 절차, 감사 통제 같은 요구가 운영 프로세스로 실행됨. 세부 명세는 필수(Required)와 조건부(Addressable)로 나뉨 |
 | CSA CCM(Cloud Controls Matrix) 4.1 | 클라우드 통제 프레임워크 | Change Control and Configuration Management, Business Continuity Management and Operational Resilience 영역 등의 통제와 사업자·고객 책임 |
 

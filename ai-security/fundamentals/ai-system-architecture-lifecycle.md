@@ -82,7 +82,7 @@ flowchart TB
 | 실험 추적 | 학습 설정·결과·지표 기록 | 재현성과 감사의 근거, 민감 정보가 기록에 남지 않는지 |
 | 모델 저장소 | 모델 파일·버전·상태(개발·승인·운영) 관리 | 무결성(Integrity), 승인 절차, 누가 운영 상태로 올릴 수 있는지 |
 | 서빙(추론 엔드포인트) | 모델을 API로 제공 | 인증·인가(Authorization), 요청 제한, 입력·출력 기록 |
-| 게이트웨이 | 여러 모델 호출 앞의 공통 관문(인증, 요청 제한, 정책, 기록) | 정책 집행 지점이자 단일 실패 지점(SPOF(Single Point of Failure)) |
+| 게이트웨이 | 여러 모델 호출 앞의 공통 관문(인증, 요청 제한, 정책, 기록) | 정책 집행 지점이자 단일 실패 지점(SPOF:Single Point of Failure) |
 | 애플리케이션 | RAG·에이전트·업무 연동 | 컨텍스트 구성, 도구 권한 → [Agentic AI Systems](agentic-ai-systems.md) |
 | 감시 | 성능·드리프트·남용·비용 감시 | 탐지와 사고 대응(Incident Response)의 근거 |
 
@@ -179,7 +179,7 @@ flowchart TB
 | 가명 처리(Pseudonymization) | 직접 식별자를 가명으로 바꿈 | 다른 정보와 결합하면 재식별될 수 있음 |
 | k-익명성(k-anonymity) | 준식별자를 일반화해 같은 값의 사람이 최소 k명이 되게 함 | 같은 준식별자 묶음의 민감 속성이 같거나 비슷하면 추론 가능(동질성 공격), 배경지식으로 재식별 가능, 고차원 데이터에서 일반화로 정보 손실 |
 | 합성 데이터(Synthetic Data) | 실제 데이터를 흉내 낸 데이터로 대체 | 원본과 독립적이라는 보장이 없음. 생성 모델이 원본을 암기했으면 원본과 비슷한 기록이 나오거나 멤버십 추론(Membership Inference)이 가능할 수 있음. 실제 분포를 충분히 담지 못할 수 있음 |
-| 차등 프라이버시(Differential Privacy) | 기록 하나가 있고 없음에 따라 결과 분포가 달라지는 정도를 수학적으로 제한하는 보장(ε, δ로 표시). 학습에서는 기울기 크기 제한과 잡음 추가를 쓰는 방식(DP-SGD(Differentially Private Stochastic Gradient Descent))이 대표적 | 보호 수준과 모델 성능 사이 절충, 학습 전체의 프라이버시 예산(Privacy Budget) 관리 필요, 설정값에 따라 효과가 크게 다름 |
+| 차등 프라이버시(Differential Privacy) | 기록 하나가 있고 없음에 따라 결과 분포가 달라지는 정도를 수학적으로 제한하는 보장(ε, δ로 표시). 학습에서는 기울기 크기 제한과 잡음 추가를 쓰는 방식(DP-SGD:Differentially Private Stochastic Gradient Descent)이 대표적 | 보호 수준과 모델 성능 사이 절충, 학습 전체의 프라이버시 예산(Privacy Budget) 관리 필요, 설정값에 따라 효과가 크게 다름 |
 
 - 한 가지 기법으로 끝나지 않는다. 수집 최소화 → 식별 항목 처리 → 접근 통제 → 출력 감시를 함께 쓴다.
 - 법적 의무(어떤 처리가 개인정보 처리인지, 가명 정보를 어떻게 다루는지)는 관할마다 다르다 → [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md)
@@ -223,7 +223,7 @@ flowchart TB
 |-----------|------|-------------------|
 | CPU(Central Processing Unit) | 전체 제어, 데이터 전처리, 작은 모델 추론 | 일반 서버 보안 |
 | GPU(Graphics Processing Unit) | 대량 병렬 행렬 연산으로 학습·추론 가속 | 공유 시 격리, 드라이버·펌웨어 관리, 메모리 잔류 데이터 |
-| TPU(Tensor Processing Unit)·전용 가속기 | 텐서 연산에 특화한 전용 칩(ASIC(Application-Specific Integrated Circuit)). TPU는 Google이 설계한 가속기 제품군의 이름 | 주로 클라우드 서비스로 제공되어 사업자 책임 범위를 확인 |
+| TPU(Tensor Processing Unit)·전용 가속기 | 텐서 연산에 특화한 전용 칩(ASIC:Application-Specific Integrated Circuit). TPU는 Google이 설계한 가속기 제품군의 이름 | 주로 클라우드 서비스로 제공되어 사업자 책임 범위를 확인 |
 | NPU(Neural Processing Unit) | 신경망(Neural Network) 연산을 가속하는 프로세서의 일반적인 명칭. 모바일·PC·엣지 장비에 많이 쓰이며 서버에도 쓰임 | 단말에 탑재하면 모델의 추출·변조 |
 | 가속기 메모리 | 모델 가중치와 중간 계산값을 올려 두는 고대역폭 메모리 | 가중치 외에 중간 계산 캐시·활성화값·학습 시 최적화기 상태 등이 함께 올라가, 단일 장치에서 실행할 수 있는 모델 규모·배치 크기·컨텍스트 길이의 중요한 제약이 됨. 여러 장치로 나누기, 양자화, CPU 메모리로 일부 옮기기로 넘어설 수 있으나 성능·지연 비용이 생김. 작업 사이 메모리 초기화 여부 |
 | 스토리지 | 학습 데이터·체크포인트·모델 파일 저장 | 대용량 데이터의 접근 통제·암호화, 고속 공유 스토리지의 권한 |

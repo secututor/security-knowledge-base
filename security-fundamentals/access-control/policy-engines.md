@@ -9,11 +9,11 @@
 
 | 엔진 | 정책 언어 | 성격 | 대표 사용처 |
 |------|-----------|------|-------------|
-| OPA(Open Policy Agent) | Rego | 범용. JSON으로 된 어떤 입력이든 판단 | 마이크로서비스 API 인가, Kubernetes Admission, 인프라 코드(IaC(Infrastructure as Code)) 검사 |
+| OPA(Open Policy Agent) | Rego | 범용. JSON으로 된 어떤 입력이든 판단 | 마이크로서비스 API 인가, Kubernetes Admission, 인프라 코드(IaC:Infrastructure as Code) 검사 |
 | Cedar | Cedar | 인가 전용. 주체·행위·자원 중심 문법, 정책 분석을 고려한 설계 | 애플리케이션 권한, Amazon Verified Permissions |
 | ReBAC 엔진 | 관계 모델 | 관계 그래프 계산 | 문서 공유, 멀티테넌트 SaaS(Software as a Service) → [ReBAC](rebac.md) |
 
-이 문서는 OPA와 Cedar를 중심으로, 정책을 코드로 관리하는 방법(PBAC(Policy-Based Access Control))과 엔진을 배치하는 방식을 다룬다 → [ABAC & PBAC 3.3 정책을 코드로 관리하기 (PBAC)](abac-pbac.md#33-정책을-코드로-관리하기-pbac)
+이 문서는 OPA와 Cedar를 중심으로, 정책을 코드로 관리하는 방법(PBAC:Policy-Based Access Control)과 엔진을 배치하는 방식을 다룬다 → [ABAC & PBAC 3.3 정책을 코드로 관리하기 (PBAC)](abac-pbac.md#33-정책을-코드로-관리하기-pbac)
 
 ## 2. 배경 / 원리 (Why & How)
 

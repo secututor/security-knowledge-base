@@ -38,7 +38,7 @@
 | 자원이 짧게 삶 | 자동 확장(Auto Scaling)·재배포로 자원이 자주 바뀌어 자원 단위 기준선(Baseline)이 흔들린다 |
 | 기록에 지연·공백이 있음 | 전달 지연, 꺼진 데이터 접근 기록, 빠진 지역은 탐지의 사각지대가 된다 → [Cloud Logging & Monitoring 2.1 기록의 네 단계](cloud-logging-monitoring.md#21-기록의-네-단계) |
 | 여러 사업자·SaaS(Software as a Service)의 형식이 다름 | 같은 의미의 이벤트도 이름과 필드가 달라 규칙을 사업자마다 따로 만들어야 할 수 있다 |
-| 공격 경로가 계층을 넘나듦 | 피싱한 자격 증명(Credential) → 신원 공급자(IdP(Identity Provider)) 로그인 → 관리 작업 → 데이터 접근처럼 여러 원천에 조각으로 남는다 |
+| 공격 경로가 계층을 넘나듦 | 피싱한 자격 증명(Credential) → 신원 공급자(IdP:Identity Provider) 로그인 → 관리 작업 → 데이터 접근처럼 여러 원천에 조각으로 남는다 |
 
 ### 2.2 탐지의 구성과 운영 항목
 

@@ -42,7 +42,7 @@ flowchart LR
 ```
 
 텍스트 설명: 거버넌스는 현재 상태와 이해관계자의 요구를 평가하고, 방향·우선순위·책임을 지시하며, 관리·운영 결과를 지표·보고·감사로 감시한다. 감시 결과는 다음 평가로 이어진다.
-평가·지시·감시의 세 활동은 COBIT의 거버넌스 정의(EDM(Evaluate, Direct and Monitor))를 따른 것이고, 관리·운영과 이어지는 순환은 설명을 위한 그림이다.
+평가·지시·감시의 세 활동은 COBIT의 거버넌스 정의(EDM:Evaluate, Direct and Monitor)를 따른 것이고, 관리·운영과 이어지는 순환은 설명을 위한 그림이다.
 
 | 구성요소 | 내용 |
 |----------|------|
@@ -66,7 +66,7 @@ flowchart LR
 | 사명: "고객이 믿고 쓰는 금융 서비스" | 고객 자산·데이터의 기밀성(Confidentiality)과 무결성(Integrity)이 최우선 |
 | 목표: "해외 시장 진출" | 진출 국가의 개인정보·데이터 이전 규제 대응 |
 | 전략: "클라우드 전환" | 클라우드 공동 책임 범위 정의, 신원(Identity) 중심 접근 통제(Access Control) |
-| 목표: "24시간 서비스" | 가용성(Availability)·복구 목표, 서비스 거부(DoS(Denial of Service)) 대응 |
+| 목표: "24시간 서비스" | 가용성(Availability)·복구 목표, 서비스 거부(DoS:Denial of Service) 대응 |
 
 - 정렬이 되어 있으면 보안 투자를 "사업 목표 달성에 필요한 비용"으로 설명할 수 있다. 정렬이 없으면 보안은 사업을 막는 비용으로만 보인다.
 - 보안 전략은 사업 전략이 바뀔 때 함께 검토한다. 인수·합병, 신규 시장, 새 기술 도입이 대표적인 계기다.
@@ -95,7 +95,7 @@ flowchart TD
 | 위험 소유자 (Risk Owner) | 맡은 위험의 처리 방안 결정과 관리. 잔여 위험(Residual Risk)의 수용은 위임 체계에 따라 위험 소유자 또는 별도 승인권자가 한다 | 보안팀이 위험 소유자라고 생각, 위험 소유자가 언제나 수용 권한을 가진다고 생각 → [Risk Treatment 3.4 잔여 위험과 수용 승인](../threat-modeling/risk-treatment.md#34-잔여-위험과-수용-승인) |
 | 데이터 소유자 (Data Owner) | 데이터 분류(Data Classification) 등급 결정, 접근 승인 기준 | IT 부서가 데이터의 주인이라고 생각 — 데이터의 업무적 가치·목적·보호 요구를 책임지는 업무 책임자가 맡는다. 단순히 데이터를 쓰는 부서와도 다르다 |
 | 시스템 소유자 (System Owner) | 시스템의 조달·개발·운영·유지보수 전 수명주기 책임, 보안 요구 충족. 보안 통제(Security Control)·변경의 승인 권한은 조직의 위임에 따라 다른 역할과 나뉜다 | 데이터 소유자와 같은 사람이라고 가정 |
-| 관리 담당자 (Custodian) | 조직이 정한 권한에 따라 백업·접근 권한 설정·패치 같은 일상 통제 수행 | 운영자가 권한 부여 여부를 스스로 결정 — 권한 부여 결정과 설정을 나누는 것이 바람직한 직무 분리(SoD(Separation of Duties)) 설계다 |
+| 관리 담당자 (Custodian) | 조직이 정한 권한에 따라 백업·접근 권한 설정·패치 같은 일상 통제 수행 | 운영자가 권한 부여 여부를 스스로 결정 — 권한 부여 결정과 설정을 나누는 것이 바람직한 직무 분리(SoD:Separation of Duties) 설계다 |
 | 사용자 | 정책 준수, 이상 징후 보고 | 보안은 사용자와 무관하다고 생각 |
 | 감사 (내부·외부) | 통제가 설계·운영되는지 독립적으로 확인 | 감사인이 통제를 운영하거나 설계 결정을 대신 |
 
@@ -196,7 +196,7 @@ COBIT 2019는 거버넌스 영역 1개와 관리 영역 4개, 모두 다섯 영�
 | 거버넌스 | EDM — Evaluate, Direct and Monitor | 거버넌스 체계, 가치 전달, 위험 최적화, 자원 최적화, 이해관계자 참여 |
 | 관리 | APO — Align, Plan and Organize | 전략, 조직, 위험·보안 관리 등 계획과 조직화 |
 | 관리 | BAI — Build, Acquire and Implement | 솔루션 구축·도입, 변경 관리(Change Management) |
-| 관리 | DSS — Deliver, Service and Support | 운영, 서비스 요청·사고, 보안 서비스, 업무 연속성(BC(Business Continuity)) |
+| 관리 | DSS — Deliver, Service and Support | 운영, 서비스 요청·사고, 보안 서비스, 업무 연속성(BC:Business Continuity) |
 | 관리 | MEA — Monitor, Evaluate and Assess | 성과·통제 체계·외부 요구 준수의 감시와 평가 |
 
 - COBIT은 정보·기술 전반의 거버넌스·관리 프레임워크이며 보안 전용 프레임워크가 아니다. 보안 통제의 세부는 *ISO/IEC 27002*나 *NIST SP 800-53 Rev. 5* 같은 통제 목록과 함께 쓴다 → [Control Frameworks](control-frameworks.md)

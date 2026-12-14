@@ -257,7 +257,7 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Enterprise�
 | 100회보다 낮은 한도 적용 | MAY (100회는 허용 목표가 아니라 상한) |
 | 여러 인증자가 함께 공격에 쓰였다면 그 인증자들도 비활성화. 다시 쓰려면 계정에 재등록 | SHALL |
 | 정상 사용자 잠금을 줄이는 보조 수단: 봇 탐지·완화 챌린지, 점진적 지연, IP·위치·요청 간격 등을 쓰는 위험 기반 인증 | MAY |
-| 전화망(PSTN(Public Switched Telephone Network)) OTP 전송 전에 기기 교체, SIM 변경, 번호 이동 등 위험 지표를 고려 | SHOULD |
+| 전화망(PSTN:Public Switched Telephone Network) OTP 전송 전에 기기 교체, SIM 변경, 번호 이동 등 위험 지표를 고려 | SHOULD |
 | PSTN 인증 사용 시 다른 인증자 유형도 제공 | SHALL |
 
 - 4판은 CAPTCHA를 직접 열거하지 않고 "봇 탐지·완화 챌린지"로 표현한다. CAPTCHA는 그 구현 예다.

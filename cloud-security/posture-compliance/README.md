@@ -16,12 +16,12 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(Security Hygiene, 패치·기준선·불변 인프라(Immutable Infrastructure)·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일(Guardrail), 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | 01 |
-| 지키기 (Continuous Posture) | 기준에서 벗어난 것을 어떻게 찾고 고치는가? | 클라우드 보안 태세 관리(CSPM(Cloud Security Posture Management))의 개념, 설정 점검과 시정, 워크로드 취약점(Vulnerability) 평가, 예외 관리, 지속적 컴플라이언스 증거 | 02 |
-| 사업자 확인 (Assurance) | 사업자를 믿을 근거는 어디까지 유효한가? | 평가 기준 대조, 보증 자료의 종류(인증·보증 보고서(Assurance Report)·자가 평가), CSA STAR·CAIQ, 클라우드 보안·개인정보 지침의 쓰임, 제품 인증(Common Criteria·*FIPS 140*), 보고서의 범위와 제한, 지속 확인 | 03 |
-| 감사받기 (Audit) | 클라우드에서 감사는 무엇이 달라지는가? | 감사 요구의 영향, 감사 권리의 제약과 보고서 활용, 가상화·클라우드 보증의 어려움, 갭 분석·위험 통제 자가 평가(RCSA(Risk and Control Self-Assessment)), 감사 계획, 내부 관리체계·내부 통제와 클라우드, 클라우드 정책, 이해관계자, 규제 산업 요구, 분산된 IT의 영향 | 04 |
-| 법·개인정보 (Legal & Privacy) | 여러 관할에 걸친 데이터에 어떤 법이 적용되는가? | 국가 간 법 충돌, 클라우드 고유의 법적 위험, 전자 증거 개시(eDiscovery), 개인정보 보호 기준(클라우드 개인정보 지침·개인정보 원칙·GDPR(General Data Protection Regulation)), 투명성(Transparency) 요구(침해 통지·재무 보고 규제) | 05 |
-| 계약으로 묶기 (Contracts) | 계약으로 무엇을 확보하는가? | 업무 요구 문서(SLA(Service Level Agreement)·MSA(Master Service Agreement)·SOW(Statement of Work)), 공급자 평가·종속(Lock-in)·존속 가능성·에스크로, 계약 조항(감사권·지표·정의·해지·분쟁·보증·준수·데이터 접근과 소유·보안 요구·사이버 보험), 위험 환경 평가 | 06 |
+| 기준 세우기 (Baseline) | 안전한 설정의 기준은 무엇인가? | 안전한 기본 설정(Secure by Default), 보안 위생(Security Hygiene, 패치·기준선·불변 인프라(Immutable Infrastructure)·강화), 운영체제·워크로드 강화 기준선, 골든 이미지, 예방·탐지 가드레일(Guardrail), 설정 기준 자료(CIS Benchmarks 등)의 쓰임 | [01](cloud-secure-configuration.md) |
+| 지키기 (Continuous Posture) | 기준에서 벗어난 것을 어떻게 찾고 고치는가? | 클라우드 보안 태세 관리(CSPM:Cloud Security Posture Management)의 개념, 설정 점검과 시정, 워크로드 취약점(Vulnerability) 평가, 예외 관리, 지속적 컴플라이언스 증거 | [02](cspm-continuous-compliance.md) |
+| 사업자 확인 (Assurance) | 사업자를 믿을 근거는 어디까지 유효한가? | 평가 기준 대조, 보증 자료의 종류(인증·보증 보고서(Assurance Report)·자가 평가), CSA STAR·CAIQ, 클라우드 보안·개인정보 지침의 쓰임, 제품 인증(Common Criteria·*FIPS 140*), 보고서의 범위와 제한, 지속 확인 | [03](cloud-assurance-certifications.md) |
+| 감사받기 (Audit) | 클라우드에서 감사는 무엇이 달라지는가? | 감사 요구의 영향, 감사 권리의 제약과 보고서 활용, 가상화·클라우드 보증의 어려움, 갭 분석·위험 통제 자가 평가(RCSA:Risk and Control Self-Assessment), 감사 계획, 내부 관리체계·내부 통제와 클라우드, 클라우드 정책, 이해관계자, 규제 산업 요구, 분산된 IT의 영향 | [04](cloud-audit.md) |
+| 법·개인정보 (Legal & Privacy) | 여러 관할에 걸친 데이터에 어떤 법이 적용되는가? | 국가 간 법 충돌, 클라우드 고유의 법적 위험, 전자 증거 개시(eDiscovery), 개인정보 보호 기준(클라우드 개인정보 지침·개인정보 원칙·GDPR(General Data Protection Regulation)), 투명성(Transparency) 요구(침해 통지·재무 보고 규제) | [05](cloud-legal-privacy.md) |
+| 계약으로 묶기 (Contracts) | 계약으로 무엇을 확보하는가? | 업무 요구 문서(SLA(Service Level Agreement)·MSA(Master Service Agreement)·SOW(Statement of Work)), 공급자 평가·종속(Lock-in)·존속 가능성·에스크로, 계약 조항(감사권·지표·정의·해지·분쟁·보증·준수·데이터 접근과 소유·보안 요구·사이버 보험), 위험 환경 평가 | [06](cloud-contracts-vendor-management.md) |
 
 - 이 표의 여섯 단계는 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제로는 순서대로 한 번 진행하는 것이 아니라 계약·감사 결과가 다시 기준과 점검으로 돌아가는 순환이다. 여섯 영역은 서로 배타적이지 않다. 예를 들어 설정 점검에서 찾은 공개 저장소는 보안 태세 문제이면서 개인정보 규제 위반 위험이고 계약상 통지 의무와도 이어지므로, 문서끼리 서로 링크해 연결한다.
 
@@ -87,7 +87,7 @@ flowchart LR
 | 하위 영역 | 관계 |
 |---------|------|
 | [Cloud Security Fundamentals](../fundamentals/README.md) | 공동 책임 모델과 설계 고려사항이 기준선과 계약 요구의 출발점 |
-| [Cloud Native Security](../cloud-native/README.md) | 인프라 코드(IaC(Infrastructure as Code))·설정 차이(Drift)·이미지 강화는 그곳에서, 그 결과를 기준선으로 관리하고 점검하는 일은 이 하위 영역에서 |
+| [Cloud Native Security](../cloud-native/README.md) | 인프라 코드(IaC:Infrastructure as Code)·설정 차이(Drift)·이미지 강화는 그곳에서, 그 결과를 기준선으로 관리하고 점검하는 일은 이 하위 영역에서 |
 | [Cloud Security Operations](../cloud-security-operations/README.md) | 구성 관리(Configuration Management) 프로세스와 기록 보존, 포렌식 계약 요구는 그곳에서, 법적 의무와 감사 증거로서의 쓰임은 이 하위 영역에서 |
 | [Cloud Security Assessment](../assessment/README.md) | 사업자 위험 관리 프로그램 평가, 위험 평가(Risk Assessment), 침투 시험(Penetration Testing)은 그곳에서 |
 | [Data Protection](../data-protection/README.md) | 데이터 위치·보존·삭제의 기술 수단은 그곳에서, 법적 요구는 이 하위 영역에서 |
@@ -150,23 +150,23 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 설정 기준 | 업계 지침 | CIS Benchmarks — 제품·서비스별 안전한 설정 권고 | 01, 02 |
-| 보호 조치 우선순위 | 업계 지침 | CIS Controls — 자산 목록(Asset Inventory)·안전한 구성·취약점 관리 등 보호 조치 | 01, 02 |
-| 설정 점검 목록 | 지침 | *NIST SP 800-70 Rev. 5* — 보안 설정 점검 목록(Checklist)의 개발·사용 지침과 국가 점검 목록 프로그램(National Checklist Program) | 01 |
-| 구성 관리 | 지침 | *NIST SP 800-128* — 보안 중심 구성 관리 | 01 |
-| 패치 관리 | 지침 | *NIST SP 800-40 Rev. 4* — 예방적 유지보수로서의 패치 관리 계획 | 01, 02 |
-| 지속적 모니터링 | 지침 | *NIST SP 800-137* — 정보보호 지속적 모니터링(자산 가시성, 위협·취약점 인식, 통제 효과 확인). 클라우드 구성 관리나 배포 전 차단을 직접 규정하지는 않음 | 02 |
-| 퍼블릭 클라우드 보안·개인정보 | 지침 | *NIST SP 800-144* — 퍼블릭 클라우드 컴퓨팅의 보안·개인정보 지침. 클라우드 위탁의 기본 위험과 고려 사항의 근거로 쓰고, 현재 기능은 사업자 문서로 보완 | 05, 06 |
-| 클라우드 통제와 보증 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1, CAIQ(Consensus Assessments Initiative Questionnaire), CSA STAR(Security, Trust, Assurance and Risk) | 03, 04 |
-| 클라우드 보안·개인정보 통제 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 정보보안 통제 지침, *ISO/IEC 27018* — 퍼블릭 클라우드 개인정보 처리자의 개인정보 보호 지침 | 03, 05 |
-| 관리체계 | 국제표준 | *ISO/IEC 27001* — 정보보안 관리체계 요구사항 | 03, 04 |
-| 제품 보안 평가 | 국제표준 | *ISO/IEC 15408* (Common Criteria) — IT 제품 보안 평가 기준 | 03 |
-| 암호 모듈 | 표준 | *FIPS 140-3* — 암호 모듈 보안 요구사항(Security Requirements, *FIPS 140-2*의 후속). *ISO/IEC 15408* 평가와 암호 모듈 검증은 대상이 다르고, 검증 상태는 검증 기관의 목록으로 확인 | 03 |
-| 보증 보고서 | 업계 기준 | SOC(System and Organization Controls) 보고서 — AICPA SSAE(Statement on Standards for Attestation Engagements)와 관련 기준에 따른 서비스 조직 통제 보고서. IAASB ISAE(International Standard on Assurance Engagements) 3000 (Revised) — 역사적 재무 정보의 감사·검토가 아닌 보증 업무의 일반 기준, ISAE 3402 — 서비스 조직 통제가 이용 기업의 재무 보고 관련 내부 통제에 미치는 영향을 다루는 보증 보고서 기준. SOC 2와 ISAE 3402는 같은 종류의 보고서가 아님 | 03, 04 |
-| 전자 증거 개시 | 국제표준 | *ISO/IEC 27050* 계열 — 전자 증거 개시 | 05 |
-| 개인정보 원칙 | 업계 기준 | GAPP(Generally Accepted Privacy Principles) — AICPA와 캐나다 공인회계사회가 만든 개인정보 원칙. AICPA는 그 후속으로 Privacy Management Framework를 내어 GAPP를 갱신한 자료로 설명 | 05 |
-| 클라우드 SLA | 국제표준 | *ISO/IEC 19086* 계열 — 클라우드 서비스 수준 협약의 개념·용어·구성 요소와 요구. 사업자가 따라야 할 공통 서비스 수준 목표나 SLA 형식을 강제하지 않음 | 06 |
-| 공급자 관계 보안 | 국제표준 | *ISO/IEC 27036* 계열 — 공급자 관계의 정보보안. Part 4는 클라우드 서비스 고객과 사업자의 보안 위험 관리 지침 | 06 |
+| 설정 기준 | 업계 지침 | CIS Benchmarks — 제품·서비스별 안전한 설정 권고 | [01](cloud-secure-configuration.md), [02](cspm-continuous-compliance.md) |
+| 보호 조치 우선순위 | 업계 지침 | CIS Controls — 자산 목록(Asset Inventory)·안전한 구성·취약점 관리 등 보호 조치 | [01](cloud-secure-configuration.md), [02](cspm-continuous-compliance.md) |
+| 설정 점검 목록 | 지침 | *NIST SP 800-70 Rev. 5* — 보안 설정 점검 목록(Checklist)의 개발·사용 지침과 국가 점검 목록 프로그램(National Checklist Program) | [01](cloud-secure-configuration.md) |
+| 구성 관리 | 지침 | *NIST SP 800-128* — 보안 중심 구성 관리 | [01](cloud-secure-configuration.md) |
+| 패치 관리 | 지침 | *NIST SP 800-40 Rev. 4* — 예방적 유지보수로서의 패치 관리 계획 | [01](cloud-secure-configuration.md), [02](cspm-continuous-compliance.md) |
+| 지속적 모니터링 | 지침 | *NIST SP 800-137* — 정보보호 지속적 모니터링(자산 가시성, 위협·취약점 인식, 통제 효과 확인). 클라우드 구성 관리나 배포 전 차단을 직접 규정하지는 않음 | [02](cspm-continuous-compliance.md) |
+| 퍼블릭 클라우드 보안·개인정보 | 지침 | *NIST SP 800-144* — 퍼블릭 클라우드 컴퓨팅의 보안·개인정보 지침. 클라우드 위탁의 기본 위험과 고려 사항의 근거로 쓰고, 현재 기능은 사업자 문서로 보완 | [05](cloud-legal-privacy.md), [06](cloud-contracts-vendor-management.md) |
+| 클라우드 통제와 보증 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1, CAIQ(Consensus Assessments Initiative Questionnaire), CSA STAR(Security, Trust, Assurance and Risk) | [03](cloud-assurance-certifications.md), [04](cloud-audit.md) |
+| 클라우드 보안·개인정보 통제 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 정보보안 통제 지침, *ISO/IEC 27018* — 퍼블릭 클라우드 개인정보 처리자의 개인정보 보호 지침 | [03](cloud-assurance-certifications.md), [05](cloud-legal-privacy.md) |
+| 관리체계 | 국제표준 | *ISO/IEC 27001* — 정보보안 관리체계 요구사항 | [03](cloud-assurance-certifications.md), [04](cloud-audit.md) |
+| 제품 보안 평가 | 국제표준 | *ISO/IEC 15408* (Common Criteria) — IT 제품 보안 평가 기준 | [03](cloud-assurance-certifications.md) |
+| 암호 모듈 | 표준 | *FIPS 140-3* — 암호 모듈 보안 요구사항(Security Requirements, *FIPS 140-2*의 후속). *ISO/IEC 15408* 평가와 암호 모듈 검증은 대상이 다르고, 검증 상태는 검증 기관의 목록으로 확인 | [03](cloud-assurance-certifications.md) |
+| 보증 보고서 | 업계 기준 | SOC(System and Organization Controls) 보고서 — AICPA SSAE(Statement on Standards for Attestation Engagements)와 관련 기준에 따른 서비스 조직 통제 보고서. IAASB ISAE(International Standard on Assurance Engagements) 3000 (Revised) — 역사적 재무 정보의 감사·검토가 아닌 보증 업무의 일반 기준, ISAE 3402 — 서비스 조직 통제가 이용 기업의 재무 보고 관련 내부 통제에 미치는 영향을 다루는 보증 보고서 기준. SOC 2와 ISAE 3402는 같은 종류의 보고서가 아님 | [03](cloud-assurance-certifications.md), [04](cloud-audit.md) |
+| 전자 증거 개시 | 국제표준 | *ISO/IEC 27050* 계열 — 전자 증거 개시 | [05](cloud-legal-privacy.md) |
+| 개인정보 원칙 | 업계 기준 | GAPP(Generally Accepted Privacy Principles) — AICPA와 캐나다 공인회계사회가 만든 개인정보 원칙. AICPA는 그 후속으로 Privacy Management Framework를 내어 GAPP를 갱신한 자료로 설명 | [05](cloud-legal-privacy.md) |
+| 클라우드 SLA | 국제표준 | *ISO/IEC 19086* 계열 — 클라우드 서비스 수준 협약의 개념·용어·구성 요소와 요구. 사업자가 따라야 할 공통 서비스 수준 목표나 SLA 형식을 강제하지 않음 | [06](cloud-contracts-vendor-management.md) |
+| 공급자 관계 보안 | 국제표준 | *ISO/IEC 27036* 계열 — 공급자 관계의 정보보안. Part 4는 클라우드 서비스 고객과 사업자의 보안 위험 관리 지침 | [06](cloud-contracts-vendor-management.md) |
 
 - 성격 열의 구분: **지침**은 정부 기관의 권고, **표준**은 정부 기관의 표준, **국제표준**은 ISO/IEC 표준, **업계 지침**·**업계 기준**은 업계 단체·전문 기구의 자료다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - ISO/IEC 표준은 유료 문서이므로 명칭·역할만 인용하고 원문을 옮기지 않는다.

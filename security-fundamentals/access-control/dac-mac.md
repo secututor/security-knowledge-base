@@ -190,7 +190,7 @@ flowchart LR
 | IVP(Integrity Verification Procedure) | CDI가 유효한 상태인지 확인하는 절차 | 잔액과 거래 내역의 정합성 검증 |
 
 - 사용자는 CDI를 직접 고칠 수 없고, 허용된 TP를 통해서만 바꾼다. UDI는 TP를 거쳐야 CDI가 된다.
-- 업무를 나눠 한 사람이 혼자 처리하지 못하게 한다(직무 분리(SoD(Separation of Duties))).
+- 업무를 나눠 한 사람이 혼자 처리하지 못하게 한다(직무 분리(SoD:Separation of Duties)).
 - 은행 거래·회계처럼 "누가, 어떤 절차로" 바꿨는지가 중요한 시스템의 설계 원리이며, RBAC의 직무 분리와 이어진다.
 
 ### 5.2 Unix 권한 비트와 특수 비트

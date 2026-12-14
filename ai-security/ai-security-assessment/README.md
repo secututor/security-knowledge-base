@@ -17,13 +17,13 @@ AI 시스템을 **정해진 범위와 기준으로 평가하고, 통제가 실�
 
 | 활동 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 평가 기초 (Assessment Fundamentals) | 무엇을, 어느 범위에서, 어떤 증거로 평가하는가? | 평가 활동의 구분, 범위와 책임 경계, 접근 수준, 증거와 비결정적 결과의 기록, 재평가 트리거, 안전한 수행 | 01 |
-| 위협 모델링 (Threat Modeling) | 어디로 들어와 무엇이 위험한가? | 구성 패턴별 데이터 흐름도, 위협 도출 기법의 선택, 성립 조건과 우선순위, 위협을 점검 항목과 시험 시나리오로 옮기기 | 02 |
-| 요구사항 검증 (Verification) | 통제가 기준 요구사항을 충족하는가? | AISVS의 구조·검증 수준, 시스템 위험에 맞는 수준 선택, 요구사항을 점검 항목으로 쓰는 방법 | 03 |
-| 보안 시험 (Security Testing) | 통제가 실제 입력에서 작동하는가? | 기능·성능·부하·스트레스 시험, 가드레일(Guardrail) 시험, 적대적 시험, 반복·회귀 시험 | 04 |
-| 레드팀 (Red Teaming) | 공격자가 목표를 이룰 수 있는가? | 범위·목표·교전 규칙(Rules of Engagement), 모델 수준과 시스템 수준, 시나리오 설계, AI 보조 도구 | 05 |
-| 점검 (Checklist Review) | 영역별로 무엇을 확인해야 하는가? | 영역별 점검 항목과 통과 기준, 기준 자료 연결, 증거 유형, 자동·수동 구분 | 06 |
-| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 발견사항 분류, 보안 취약점(Vulnerability)과 모델 한계의 구분, 프레임워크 대응, 증거와 재현 단계, 완화 검증, 보고 대상별 소통 | 07 |
+| 평가 기초 (Assessment Fundamentals) | 무엇을, 어느 범위에서, 어떤 증거로 평가하는가? | 평가 활동의 구분, 범위와 책임 경계, 접근 수준, 증거와 비결정적 결과의 기록, 재평가 트리거, 안전한 수행 | [01](ai-security-assessment-fundamentals.md) |
+| 위협 모델링 (Threat Modeling) | 어디로 들어와 무엇이 위험한가? | 구성 패턴별 데이터 흐름도, 위협 도출 기법의 선택, 성립 조건과 우선순위, 위협을 점검 항목과 시험 시나리오로 옮기기 | [02](ai-threat-modeling.md) |
+| 요구사항 검증 (Verification) | 통제가 기준 요구사항을 충족하는가? | AISVS의 구조·검증 수준, 시스템 위험에 맞는 수준 선택, 요구사항을 점검 항목으로 쓰는 방법 | [03](ai-security-verification-standard.md) |
+| 보안 시험 (Security Testing) | 통제가 실제 입력에서 작동하는가? | 기능·성능·부하·스트레스 시험, 가드레일(Guardrail) 시험, 적대적 시험, 반복·회귀 시험 | [04](ai-security-testing.md) |
+| 레드팀 (Red Teaming) | 공격자가 목표를 이룰 수 있는가? | 범위·목표·교전 규칙(Rules of Engagement), 모델 수준과 시스템 수준, 시나리오 설계, AI 보조 도구 | [05](ai-red-teaming.md) |
+| 점검 (Checklist Review) | 영역별로 무엇을 확인해야 하는가? | 영역별 점검 항목과 통과 기준, 기준 자료 연결, 증거 유형, 자동·수동 구분 | [06](ai-security-checklist.md) |
+| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 발견사항 분류, 보안 취약점(Vulnerability)과 모델 한계의 구분, 프레임워크 대응, 증거와 재현 단계, 완화 검증, 보고 대상별 소통 | [07](ai-assessment-report.md) |
 
 - 일곱 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제 평가에서는 시험 결과가 위협 모델을 고치고, 보고 뒤의 완화 결과가 다음 평가의 범위가 된다.
 
@@ -60,11 +60,11 @@ flowchart TB
 
 | 활동 | 질문 | 결과 | 문서 |
 |------|------|------|------|
-| 위험 평가 | 어떤 위험이 얼마나 큰가? | 위험 목록과 수준, 처리 선택 | 01, [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md) |
-| 위협 모델링 | 어떤 공격이 어떤 조건에서 가능한가? | 위협 목록, 성립 조건, 통제 후보 | 02 |
-| 요구사항 검증 | 기준 요구사항을 충족하는가? | 요구사항별 충족 여부와 증거 | 03, 06 |
-| 보안 시험 | 통제가 정해진 시나리오에서 작동하는가? | 시험 기록(조건·성공 비율·영향) | 04 |
-| 레드팀 | 목표 지향 공격으로 시스템이 뚫리는가? | 공격 경로, 영향, 탐지·대응 여부 | 05 |
+| 위험 평가 | 어떤 위험이 얼마나 큰가? | 위험 목록과 수준, 처리 선택 | [01](ai-security-assessment-fundamentals.md), [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md) |
+| 위협 모델링 | 어떤 공격이 어떤 조건에서 가능한가? | 위협 목록, 성립 조건, 통제 후보 | [02](ai-threat-modeling.md) |
+| 요구사항 검증 | 기준 요구사항을 충족하는가? | 요구사항별 충족 여부와 증거 | [03](ai-security-verification-standard.md), [06](ai-security-checklist.md) |
+| 보안 시험 | 통제가 정해진 시나리오에서 작동하는가? | 시험 기록(조건·성공 비율·영향) | [04](ai-security-testing.md) |
+| 레드팀 | 목표 지향 공격으로 시스템이 뚫리는가? | 공격 경로, 영향, 탐지·대응 여부 | [05](ai-red-teaming.md) |
 | 성능·신뢰성 평가 | 정상 입력에서 정확하고 믿을 만한가? | 지표·벤치마크 결과 | [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
 | 안전성 평가 | 해로운 출력을 막는가? | 거절률·과잉 거절률 | [AI Security vs Safety](../fundamentals/ai-security-vs-safety.md) |
 | 감사·인증 | 기준 충족을 독립적으로 말할 수 있는가? | 감사 의견·인증 | [AI Governance & Risk](../ai-governance/README.md) |
@@ -153,16 +153,16 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 검증 요구사항 | 업계 표준 | OWASP AISVS 1.01 — AI 시스템 보안 검증 요구사항 | 03, 06 |
-| LLM 위험 목록 | 업계 지침 | OWASP Top 10 for LLM Applications 2026 — 대표 위험의 인식 문서. 완전한 요구사항 목록이나 인증 기준이 아님 | 02, 06, 07 |
-| 에이전트 위험 목록 | 업계 지침 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험 | 02, 05 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례. 통과·실패 판정 기준이 아니며 완전한 목록도 아님 | 02, 05, 07 |
-| 적대적 머신러닝(Adversarial Machine Learning) 분류 | 지침 | *NIST AI 100-2 E2025* — 공격·완화의 분류와 용어 | 02, 04 |
-| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀(측정 기능 포함), *NIST AI 600-1* — 생성형 AI(Generative AI) 프로파일 | 01, 07 |
-| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침 | 01, 02 |
-| 보안 시험 | 지침 | *NIST SP 800-115* — 정보보안 시험·평가의 기술 지침(계획·수행·분석·보고). AI 고유 방법은 위 자료로 보완 | 04, 05 |
-| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차 | 01, 06 |
-| 에이전트 위협 모델링 | 업계 프레임워크 | CSA MAESTRO(Cloud Security Alliance) — 에이전트 AI 시스템의 계층별 위협 모델링 프레임워크. ISO/IEC·NIST의 공식 표준이 아님. 개인정보 위협 분석 방법론 LINDDUN의 하위 방법과 이름이 같을 수 있어 CSA MAESTRO로 구분해 쓴다 | 02 |
+| 검증 요구사항 | 업계 표준 | OWASP AISVS 1.01 — AI 시스템 보안 검증 요구사항 | [03](ai-security-verification-standard.md), [06](ai-security-checklist.md) |
+| LLM 위험 목록 | 업계 지침 | OWASP Top 10 for LLM Applications 2026 — 대표 위험의 인식 문서. 완전한 요구사항 목록이나 인증 기준이 아님 | [02](ai-threat-modeling.md), [06](ai-security-checklist.md), [07](ai-assessment-report.md) |
+| 에이전트 위험 목록 | 업계 지침 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험 | [02](ai-threat-modeling.md), [05](ai-red-teaming.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례. 통과·실패 판정 기준이 아니며 완전한 목록도 아님 | [02](ai-threat-modeling.md), [05](ai-red-teaming.md), [07](ai-assessment-report.md) |
+| 적대적 머신러닝(Adversarial Machine Learning) 분류 | 지침 | *NIST AI 100-2 E2025* — 공격·완화의 분류와 용어 | [02](ai-threat-modeling.md), [04](ai-security-testing.md) |
+| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀(측정 기능 포함), *NIST AI 600-1* — 생성형 AI(Generative AI) 프로파일 | [01](ai-security-assessment-fundamentals.md), [07](ai-assessment-report.md) |
+| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침 | [01](ai-security-assessment-fundamentals.md), [02](ai-threat-modeling.md) |
+| 보안 시험 | 지침 | *NIST SP 800-115* — 정보보안 시험·평가의 기술 지침(계획·수행·분석·보고). AI 고유 방법은 위 자료로 보완 | [04](ai-security-testing.md), [05](ai-red-teaming.md) |
+| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차 | [01](ai-security-assessment-fundamentals.md), [06](ai-security-checklist.md) |
+| 에이전트 위협 모델링 | 업계 프레임워크 | CSA MAESTRO(Cloud Security Alliance) — 에이전트 AI 시스템의 계층별 위협 모델링 프레임워크. ISO/IEC·NIST의 공식 표준이 아님. 개인정보 위협 분석 방법론 LINDDUN의 하위 방법과 이름이 같을 수 있어 CSA MAESTRO로 구분해 쓴다 | [02](ai-threat-modeling.md) |
 
 - 성격 열의 구분은 [Cloud Assessment 3. 기준 표준](../../cloud-security/assessment/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 자료마다 역할이 다르다. 한 자료가 다른 자료를 대신하지 않는다 → [AI Attack Surface & Threat Model 3.4 위협 프레임워크의 역할](../fundamentals/ai-attack-surface-threat-model.md#34-위협-프레임워크의-역할)

@@ -124,7 +124,7 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | ECB 모드 사용 | 평문 패턴 노출 | AEAD 모드 사용 |
-| 암호화만 하고 무결성 생략 | 암호문 조작·패딩 오라클 | AEAD 또는 Encrypt-then-MAC(MAC: Message Authentication Code) |
+| 암호화만 하고 무결성 생략 | 암호문 조작·패딩 오라클 | AEAD 또는 Encrypt-then-MAC(MAC:Message Authentication Code) |
 | Nonce/IV 재사용 | 기밀성 붕괴, GCM은 위조 가능 | 카운터 기반 Nonce, 키 교체(Key Rotation) 주기 관리 |
 | 키 하드코딩·소스 저장 | 키 유출 = 전체 데이터 노출 | KMS(Key Management Service)/HSM(Hardware Security Module) 사용 |
 | 직접 구현 | 부채널(Side Channel)·구현 오류 | 검증된 라이브러리의 고수준 API 사용 |

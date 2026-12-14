@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, CSA=Cloud Security Alliance, CIS=Center for Internet Security
 
 클라우드에서 **무엇이 특권이고, 특권 접근이 어떤 경로로 들어오며, 그 경로와 권한을 어떻게 줄이고 기록하는지**를 다루는 문서다.
-클라우드의 특권은 서버 관리자 계정 하나로 끝나지 않는다. 권한을 바꾸는 권한, 로그·키·백업을 지우는 권한, 실행 자원에 신원(Identity)을 붙이는 권한이 모두 특권이며, 콘솔·관리 API·원격 접속·직렬 콘솔처럼 들어오는 경로도 여럿이다. 이 문서는 클라우드 특권의 범위, 최고 권한 계정, 관리 접근 경로, 필요 시점 권한 부여(JIT(Just-in-Time Access)), 비상 접근(Break-glass Access), 세션 기록(Session Recording)을 정리한다.
+클라우드의 특권은 서버 관리자 계정 하나로 끝나지 않는다. 권한을 바꾸는 권한, 로그·키·백업을 지우는 권한, 실행 자원에 신원(Identity)을 붙이는 권한이 모두 특권이며, 콘솔·관리 API·원격 접속·직렬 콘솔처럼 들어오는 경로도 여럿이다. 이 문서는 클라우드 특권의 범위, 최고 권한 계정, 관리 접근 경로, 필요 시점 권한 부여(JIT:Just-in-Time Access), 비상 접근(Break-glass Access), 세션 기록(Session Recording)을 정리한다.
 
 ## 1. 개요 (What)
 
@@ -23,7 +23,7 @@
 | 비상시에는 어떻게 들어가는가? | [3.6](#36-비상-접근) |
 | 특권 세션은 어떻게 기록하는가? | [3.7](#37-세션-기록과-검토) |
 
-- 특권 접근 관리(PAM(Privileged Access Management)) 일반, 비상 계정(Break-glass)의 기본 원칙, 비밀 관리(Secrets Management)는 [PAM](../../security-fundamentals/access-control/pam.md)에, 관리 평면(Management Plane)의 구성과 보호 원칙은 [Management Plane Security](../fundamentals/management-plane-security.md)에 있다. 이 문서는 그 원칙이 클라우드의 권한 모델과 접근 경로에서 무엇이 되는지를 다룬다.
+- 특권 접근 관리(PAM:Privileged Access Management) 일반, 비상 계정(Break-glass)의 기본 원칙, 비밀 관리(Secrets Management)는 [PAM](../../security-fundamentals/access-control/pam.md)에, 관리 평면(Management Plane)의 구성과 보호 원칙은 [Management Plane Security](../fundamentals/management-plane-security.md)에 있다. 이 문서는 그 원칙이 클라우드의 권한 모델과 접근 경로에서 무엇이 되는지를 다룬다.
 - 신원 유형과 정책 평가는 [Cloud IAM Fundamentals](cloud-iam-fundamentals.md), 조직 IdP(Identity Provider) 연합은 [Cloud Federation & Workload Identity](cloud-federation-workload-identity.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -39,7 +39,7 @@
 | 경계를 여는 권한 | 네트워크 규칙 공개, 저장소 공개, 외부 계정과 자원 공유 | 외부에서 직접 접근할 수 있게 된다 |
 | 대량 데이터 접근 | 민감 저장소 전체 읽기, 데이터베이스 내보내기 | 한 번에 큰 유출이 된다 |
 | 운영체제·실행 환경 관리 | 가상 머신 원격 접속, 직렬 콘솔, 원격 명령 실행 | 그 자원의 데이터와 서비스 신원 권한에 닿는다 |
-| 파이프라인·자동화 | 운영 배포, 인프라 코드(IaC(Infrastructure as Code)) 적용 | 위 작업을 대량으로 자동 실행한다 |
+| 파이프라인·자동화 | 운영 배포, 인프라 코드(IaC:Infrastructure as Code) 적용 | 위 작업을 대량으로 자동 실행한다 |
 
 - 특권은 **권한의 조합**으로도 생긴다. 하나씩은 좁아 보여도 "신원을 실행 자원에 연결" + "자원 생성" + "그 자원에서 코드 실행"이 모이면 연결한 신원의 권한을 얻는다 → [Cloud IAM Attacks](cloud-iam-attacks.md)
 - 그래서 특권 목록은 역할 이름이 아니라 **작업 단위**로 만든다. "관리자"라는 이름이 없어도 위 작업을 할 수 있는 신원은 특권 신원이다.
@@ -58,7 +58,7 @@ flowchart LR
     L --> G
 ```
 
-텍스트 설명: 관리자는 관리 단말에서 클라우드 관리 경로(콘솔·관리 API·명령줄 도구(CLI(Command-Line Interface)))로 자원·권한·설정을 바꾼다. 가상 머신 안을 관리할 때는 세션 관리(Session Management) 기능이나 점프 서버(Jump Server) 같은 중계 접근을 거쳐 SSH(Secure Shell)·RDP(Remote Desktop Protocol)로 운영체제에 들어가고, 네트워크·부팅 문제로 운영체제에 접속할 수 없을 때는 관리 API로 여는 직렬 콘솔 같은 저수준 경로를 쓴다. 운영체제나 저수준 경로로 들어가면 그 가상 머신의 데이터와 붙어 있는 서비스 신원의 권한에 닿는다. 이 그림은 설명용 모델이며, 경로의 종류와 이름은 사업자마다 다르다.
+텍스트 설명: 관리자는 관리 단말에서 클라우드 관리 경로(콘솔·관리 API·명령줄 도구(CLI:Command-Line Interface))로 자원·권한·설정을 바꾼다. 가상 머신 안을 관리할 때는 세션 관리(Session Management) 기능이나 점프 서버(Jump Server) 같은 중계 접근을 거쳐 SSH(Secure Shell)·RDP(Remote Desktop Protocol)로 운영체제에 들어가고, 네트워크·부팅 문제로 운영체제에 접속할 수 없을 때는 관리 API로 여는 직렬 콘솔 같은 저수준 경로를 쓴다. 운영체제나 저수준 경로로 들어가면 그 가상 머신의 데이터와 붙어 있는 서비스 신원의 권한에 닿는다. 이 그림은 설명용 모델이며, 경로의 종류와 이름은 사업자마다 다르다.
 
 | 경로 분류 | 예 | 통제의 중심 |
 |----------|----|-----------|

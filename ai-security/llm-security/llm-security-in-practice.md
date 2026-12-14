@@ -41,14 +41,14 @@ flowchart LR
 
 | 층 | 대표 통제 | 강제되는가 | 주로 다루는 문서 |
 |----|----------|:---:|:---:|
-| 입력·수집 | 출처 허용 목록(Allowlist), 크기 한도, 저장소 쓰기 권한 | 예 | 05, 07, 08, 09 |
-| 컨텍스트 조립 | 검색 전 권한 필터, 컨텍스트 최소화, 비밀 제외 | 예 | 03, 05, 06 |
-| 모델 | 시스템 지시, 입력 출처 표시, 안전 학습 | 아니오 (확률적) | 01, 06 |
-| 입력·출력 분류기 | 인젝션·정책 우회(Jailbreak)·민감 정보 탐지 | 아니오 (오탐(False Positive)·미탐(False Negative)) | 01, 03 |
-| 출력 처리 | 문맥별 인코딩, 렌더링 제한, 자동 요청 차단 | 예 (렌더러·프록시·CSP(Content Security Policy) 등 실제 실행·요청 지점에서. 출력 문자열 검사만으로는 부족) | 02 |
-| 도구 실행 | 도구 최소화, 결정론적 정책 검사, 승인, 실행 한도 | 예 | 04, 09 |
-| 하위 시스템 | 요청자 권한 인가, 행 수준 보안, 사용량 할당량(Quota) | 예 | 03, 04, 09 |
-| 사람 | 영향이 큰 출력의 확정, 근거 확인 | 사람 의존 (결정론적 통제가 아님. 검토자의 전문성·정보·시간·승인 절차가 있어야 효과가 있음) | 04, 10 |
+| 입력·수집 | 출처 허용 목록(Allowlist), 크기 한도, 저장소 쓰기 권한 | 예 | [05](vector-embedding-weaknesses.md), [07](llm-supply-chain.md), [08](data-model-poisoning.md), [09](unbounded-consumption.md) |
+| 컨텍스트 조립 | 검색 전 권한 필터, 컨텍스트 최소화, 비밀 제외 | 예 | [03](sensitive-information-disclosure.md), [05](vector-embedding-weaknesses.md), [06](hidden-context-exposure.md) |
+| 모델 | 시스템 지시, 입력 출처 표시, 안전 학습 | 아니오 (확률적) | [01](prompt-injection.md), [06](hidden-context-exposure.md) |
+| 입력·출력 분류기 | 인젝션·정책 우회(Jailbreak)·민감 정보 탐지 | 아니오 (오탐(False Positive)·미탐(False Negative)) | [01](prompt-injection.md), [03](sensitive-information-disclosure.md) |
+| 출력 처리 | 문맥별 인코딩, 렌더링 제한, 자동 요청 차단 | 예 (렌더러·프록시·CSP(Content Security Policy) 등 실제 실행·요청 지점에서. 출력 문자열 검사만으로는 부족) | [02](improper-output-handling.md) |
+| 도구 실행 | 도구 최소화, 결정론적 정책 검사, 승인, 실행 한도 | 예 | [04](excessive-agency.md), [09](unbounded-consumption.md) |
+| 하위 시스템 | 요청자 권한 인가, 행 수준 보안, 사용량 할당량(Quota) | 예 | [03](sensitive-information-disclosure.md), [04](excessive-agency.md), [09](unbounded-consumption.md) |
+| 사람 | 영향이 큰 출력의 확정, 근거 확인 | 사람 의존 (결정론적 통제가 아님. 검토자의 전문성·정보·시간·승인 절차가 있어야 효과가 있음) | [04](excessive-agency.md), [10](misinformation.md) |
 
 - "강제되는가"는 그 통제가 애플리케이션이나 하위 시스템에서 설계대로 구현되었을 때 실행을 거부할 수 있는가를 뜻한다. 실제 효과는 구현 결함, 설정 오류, 우회 경로, 운영상 예외의 영향을 받으므로 따로 검증한다.
 - "아니오"는 쓸모없다는 뜻이 아니다. 모델이나 분류기의 판단만으로는 보안 경계를 보장할 수 없어 보조 통제로 둔다는 뜻이다.
@@ -60,11 +60,11 @@ flowchart LR
 
 | 원칙 | 의미 | 근거 문서 |
 |------|------|----------|
-| 인젝션 성공 가능성을 전제로 설계 | 인젝션이 성공하더라도 권한 밖의 데이터 조회·도구 실행·외부 전송으로 이어지지 않게 한다 | 01, 04 |
-| 모델 출력은 신뢰할 수 없는 입력 | 출력이 SQL·HTML·Markdown·명령·API 인자·파일 경로·다른 에이전트로 갈 때 사용 위치에 맞게 검증·인코딩하고 실행 전에 정책을 확인한다 | 02, 10 |
-| 컨텍스트에 준 정보는 노출될 수 있다고 가정 | 모델이나 렌더러에 제공한 정보는 출력이나 외부 요청으로 노출될 수 있다고 보고, 비밀을 줄이고 반출 경로를 통제한다 | 03, 06 |
-| 권한은 인증된 요청자 기준으로 모델 밖에서 강제 | 인가·한도·승인은 인증된 요청자 신원(Identity)과 위임 범위로 하위 시스템과 코드가 강제하고, 모델의 판단을 인가 근거로 쓰지 않는다 | 03, 04, 05, 09 |
-| 유입 데이터와 지속 저장 데이터를 검증 | 외부 구성 요소·데이터의 출처·무결성(Integrity)을 확인하고, 지식 저장소·메모리·벡터 저장소의 쓰기 권한·변경 이력을 관리하며, 재색인·캐시 무효화를 포함해 되돌릴 수 있게 한다 | 07, 08 |
+| 인젝션 성공 가능성을 전제로 설계 | 인젝션이 성공하더라도 권한 밖의 데이터 조회·도구 실행·외부 전송으로 이어지지 않게 한다 | [01](prompt-injection.md), [04](excessive-agency.md) |
+| 모델 출력은 신뢰할 수 없는 입력 | 출력이 SQL·HTML·Markdown·명령·API 인자·파일 경로·다른 에이전트로 갈 때 사용 위치에 맞게 검증·인코딩하고 실행 전에 정책을 확인한다 | [02](improper-output-handling.md), [10](misinformation.md) |
+| 컨텍스트에 준 정보는 노출될 수 있다고 가정 | 모델이나 렌더러에 제공한 정보는 출력이나 외부 요청으로 노출될 수 있다고 보고, 비밀을 줄이고 반출 경로를 통제한다 | [03](sensitive-information-disclosure.md), [06](hidden-context-exposure.md) |
+| 권한은 인증된 요청자 기준으로 모델 밖에서 강제 | 인가·한도·승인은 인증된 요청자 신원(Identity)과 위임 범위로 하위 시스템과 코드가 강제하고, 모델의 판단을 인가 근거로 쓰지 않는다 | [03](sensitive-information-disclosure.md), [04](excessive-agency.md), [05](vector-embedding-weaknesses.md), [09](unbounded-consumption.md) |
+| 유입 데이터와 지속 저장 데이터를 검증 | 외부 구성 요소·데이터의 출처·무결성(Integrity)을 확인하고, 지식 저장소·메모리·벡터 저장소의 쓰기 권한·변경 이력을 관리하며, 재색인·캐시 무효화를 포함해 되돌릴 수 있게 한다 | [07](llm-supply-chain.md), [08](data-model-poisoning.md) |
 
 ## 3. 상세 (Details)
 
@@ -172,15 +172,15 @@ flowchart LR
 
 | 구성 요소 | 꼭 확인할 강제 통제 | 관련 문서 |
 |----------|-------------------|:---:|
-| 시스템 지시 | 비밀·보안 규칙이 없음 | 06 |
-| 검색·지식 저장소 | 검색 전 권한 필터, 쓰기 권한, 출처 표시, 스냅숏 | 03, 05, 08 |
-| 모델·어댑터 | 출처·해시·서명, 안전한 형식, 재평가 | 07, 08 |
-| 출력 렌더러 | 정제, 자동 요청 제한, CSP | 02 |
-| 도구 | 최소 기능, 도구별 최소 권한(Least Privilege), 정책 검사, 승인 | 04 |
-| 하위 시스템 | 요청자 권한 인가, 행 수준 보안 | 03, 04 |
-| 실행 환경 | 격리, 네트워크 제한, 자격 증명 없음 | 02, 07 |
-| 게이트웨이 | 신원별 토큰·비용 한도, 차단 장치 | 09 |
-| 기록 | 요청 단위 입력·검색 출처·도구 호출(Tool Calling)·출력·승인 | 01~10 |
+| 시스템 지시 | 비밀·보안 규칙이 없음 | [06](hidden-context-exposure.md) |
+| 검색·지식 저장소 | 검색 전 권한 필터, 쓰기 권한, 출처 표시, 스냅숏 | [03](sensitive-information-disclosure.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
+| 모델·어댑터 | 출처·해시·서명, 안전한 형식, 재평가 | [07](llm-supply-chain.md), [08](data-model-poisoning.md) |
+| 출력 렌더러 | 정제, 자동 요청 제한, CSP | [02](improper-output-handling.md) |
+| 도구 | 최소 기능, 도구별 최소 권한(Least Privilege), 정책 검사, 승인 | [04](excessive-agency.md) |
+| 하위 시스템 | 요청자 권한 인가, 행 수준 보안 | [03](sensitive-information-disclosure.md), [04](excessive-agency.md) |
+| 실행 환경 | 격리, 네트워크 제한, 자격 증명 없음 | [02](improper-output-handling.md), [07](llm-supply-chain.md) |
+| 게이트웨이 | 신원별 토큰·비용 한도, 차단 장치 | [09](unbounded-consumption.md) |
+| 기록 | 요청 단위 입력·검색 출처·도구 호출(Tool Calling)·출력·승인 | [01](prompt-injection.md)~[10](misinformation.md) |
 
 ### 5.2 문서별 핵심 점검 질문
 

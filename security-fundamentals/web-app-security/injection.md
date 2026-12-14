@@ -58,7 +58,7 @@ flowchart LR
 | 실행 파일의 인자 해석 | Argument Injection | 프로그램 옵션 조작 (파일 쓰기, 다른 명령 실행) |
 | 디렉터리 서버 | LDAP(Lightweight Directory Access Protocol) Injection | 인증 우회, 사용자·조직 정보 조회 |
 | 서버 쪽 템플릿 엔진 | SSTI(Server-Side Template Injection) | 템플릿 언어로 서버 객체 접근, 흔히 원격 코드 실행 |
-| 그 밖의 해석기 | XPath, 표현식 언어(Expression Language), HTTP 헤더(CRLF(Carriage Return Line Feed)), 로그 형식 | 질의 조작, 코드 실행, 응답 분할, 가짜 로그 줄 |
+| 그 밖의 해석기 | XPath, 표현식 언어(Expression Language), HTTP 헤더(CRLF:Carriage Return Line Feed), 로그 형식 | 질의 조작, 코드 실행, 응답 분할, 가짜 로그 줄 |
 
 ### 2.3 왜 계속 생기는가
 

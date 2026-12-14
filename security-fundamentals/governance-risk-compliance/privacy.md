@@ -94,7 +94,7 @@ flowchart LR
 | 남아공 POPIA(Protection of Personal Information Act) | 남아공에 주소를 둔 Responsible Party의 처리, 남아공 밖의 Responsible Party라도 남아공 안의 처리 수단을 쓰는 처리(단순 통과는 예외) | 적법 처리의 8개 조건, 살아 있는 자연인과 기존 법인의 정보 모두 보호, 감독기관 Information Regulator |
 | 캐나다 PIPEDA(Personal Information Protection and Electronic Documents Act) | 상업 활동에서 처리되는 개인정보에 적용되는 연방 민간 부문 법. 실질적으로 유사하다고 인정된 주 법이 있으면 그 주 안의 민간 활동에는 주 법이 적용될 수 있지만, 연방 규제 사업과 주·국경을 넘는 상업 활동에는 PIPEDA가 계속 적용된다 | 캐나다 표준협회 모델 코드에서 온 10개 공정 정보 원칙(책임성, 목적 식별, 동의, 수집 제한, 이용·공개·보유 제한, 정확성, 보호 조치, 개방성, 개인 접근, 준수 이의 제기), 의미 있는 동의(수집·이용·공개의 성격·목적·결과를 이해할 수 있어야 함), 준수 감독과 민원 조사는 캐나다 개인정보보호위원회(Office of the Privacy Commissioner of Canada) |
 | 인도 DPDP Act(Digital Personal Data Protection Act, 2023) | 인도 안에서 디지털 형태로 수집되거나 비디지털로 수집된 뒤 디지털화된 개인정보의 처리, 인도 밖의 처리라도 인도 안의 정보 주체(Data Principal)에게 재화·서비스를 제공하는 활동과 관련된 처리. 개인적·가정적 목적의 처리 등 적용 제외가 있다 | 동의와 법이 정한 특정 정당한 이용(Certain Legitimate Uses — GDPR의 정당한 이익과 같은 근거가 아님)을 처리 근거로 둠, Data Fiduciary(단독 또는 공동으로 목적·수단 결정)·Data Processor(Data Fiduciary를 대신해 처리) 용어, 감독기관 Data Protection Board of India. 2025년 11월 시행 통지에 따라 조항별로 단계 시행되며 처리 의무의 상당 부분은 2027년 5월 시행 예정 |
-| 한국 개인정보 보호법(PIPA(Personal Information Protection Act)) | 업무를 목적으로 개인정보파일을 운용하기 위해 개인정보를 처리하는 공공기관·법인·단체·개인 | 수집·이용·제공의 법적 근거(동의 외 근거 포함), 위탁 관리·감독, 가명정보, 개인정보 보호책임자, 국외 이전 요건, 유출 통지·신고, 감독기관 개인정보보호위원회 |
+| 한국 개인정보 보호법(PIPA:Personal Information Protection Act) | 업무를 목적으로 개인정보파일을 운용하기 위해 개인정보를 처리하는 공공기관·법인·단체·개인 | 수집·이용·제공의 법적 근거(동의 외 근거 포함), 위탁 관리·감독, 가명정보, 개인정보 보호책임자, 국외 이전 요건, 유출 통지·신고, 감독기관 개인정보보호위원회 |
 
 - 미국에는 민간 부문의 개인정보 처리를 전반적으로 규율하는 단일 연방 포괄법이 없고, HIPAA(Health Insurance Portability and Accountability Act, 의료)·GLBA(Gramm-Leach-Bliley Act, 금융)·COPPA(Children's Online Privacy Protection Act, 아동)·FERPA(Family Educational Rights and Privacy Act, 교육 — 미국 연방 교육부가 운영하는 프로그램의 자금을 받는 교육기관이 보유한, 법이 정의한 교육 기록과 학생·보호자의 권리) 같은 분야별 연방법과 여러 주의 개인정보 보호법이 함께 적용된다. 캘리포니아주 법은 대표적인 주법이다.
 - 보호 의무는 법에서도, 계약에서도 생긴다. 규제 대상 개인정보는 법이 보호 의무를 정한 데이터다. 예를 들어 HIPAA의 PHI(Protected Health Information)는 대상 기관(Covered Entity)이나 업무 수탁자(Business Associate)가 다루는 개인 식별 가능한 건강 정보 중 법이 정의한 범위로, 전자·비전자 매체를 모두 포함하지만 FERPA가 보호하는 교육 기록, 대상 기관이 고용주로서 보유한 고용 기록 같은 법정 제외가 있다. PII(Personally Identifiable Information)는 개인을 식별하거나 연결할 수 있는 정보를 가리키는 정보보호 용어(*NIST SP 800-122* 등)이며, 법마다 범위와 이름(개인정보, Personal Data)이 다르다. 계약상 보호 데이터는 고객·위탁 계약, 비밀 유지 약정, 카드 브랜드·매입사와의 계약으로 적용되는 *PCI DSS*(Payment Card Industry Data Security Standard) 같은 산업 표준(법률이 아님)이 의무를 만든다. 같은 데이터에 두 의무가 겹칠 수 있어 의무 목록에 근거를 함께 적는다 → [Legal, Regulatory & Investigations 3.5 계약과 산업 표준 요구](legal-regulatory-investigations.md#35-계약과-산업-표준-요구)
@@ -209,7 +209,7 @@ flowchart LR
 |------|------------------|
 | Web·개발 | 수집 항목 최소화, 동의·거부 상태 관리, 권리 요청 처리 기능, 로그·분석 도구로의 개인정보 유입 차단 → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 사업자와의 처리 위탁 계약, 데이터 저장 지역과 국외 이전, 삭제 요청의 백업·복제본 반영 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 가입자 식별자(SUPI(Subscription Permanent Identifier)) 보호, 위치 정보, 단말 추적 방지 → [5G UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md) |
+| 5G | 가입자 식별자(SUPI:Subscription Permanent Identifier) 보호, 위치 정보, 단말 추적 방지 → [5G UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md) |
 | AI | 학습 데이터(Training Data)의 개인정보, 모델을 통한 정보 노출, 자동화된 결정의 설명 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -294,7 +294,7 @@ NIST Privacy Framework는 개인정보 위험을 관리하는 자발적 프레�
 
 ### 5.5 ISO/IEC 27701
 
-*ISO/IEC 27701:2025*는 개인정보 관리체계(PIMS(Privacy Information Management System))를 수립·구현·유지·개선하기 위한 요구사항과 지침을 정한다.
+*ISO/IEC 27701:2025*는 개인정보 관리체계(PIMS:Privacy Information Management System)를 수립·구현·유지·개선하기 위한 요구사항과 지침을 정한다.
 
 - PII 컨트롤러와 프로세서를 모두 대상으로 한다.
 - 2025판은 독립적인 관리체계 표준이다. 이전 판(2019)은 *ISO/IEC 27001*·*ISO/IEC 27002*를 확장하는 구조였다. 2025판도 *ISO/IEC 27001*과 통합해 운영할 수 있지만 27001을 전제로 하지 않는다.

@@ -46,7 +46,7 @@ stateDiagram-v2
 
 | 단계 | 하는 일 | 핵심 원칙 |
 |------|---------|-----------|
-| 생성 (Generation) | 승인된 난수 생성기(RNG(Random Number Generator))로 키를 만든다 | 예측 불가능한 난수, 충분한 보안 강도 |
+| 생성 (Generation) | 승인된 난수 생성기(RNG:Random Number Generator)로 키를 만든다 | 예측 불가능한 난수, 충분한 보안 강도 |
 | 분배 (Distribution) | 키를 사용할 주체에게 전달한다 | 평문 전송 금지. 키 교환(→ [Key Exchange](key-exchange.md))이나 키 래핑으로 보호 |
 | 저장 (Storage) | 사용 전·후 키를 보관한다 | 평문 저장 금지. HSM(Hardware Security Module)·KMS(Key Management Service) 또는 KEK로 암호화해 보관 |
 | 사용 (Usage) | 정해진 용도로만 키를 쓴다 | **한 키 한 용도**(암호화·서명·키 래핑 분리), 최소 권한(Least Privilege) |

@@ -10,7 +10,7 @@ RBAC(Role-Based Access Control, 역할 기반 접근 통제)는 권한을 사람
 > 직원이 다른 팀으로 옮기면 역할 배정만 바꾸면 되고, 권한 하나하나를 찾아 지울 필요가 없다.
 
 기업 업무 시스템, 데이터베이스, Kubernetes, 클라우드 IAM(Identity and Access Management) 등 대부분의 시스템이 RBAC를 기본 인가(Authorization) 모델로 쓴다.
-NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층·직무 분리(SoD(Separation of Duties)) 제약을 정의한다.
+NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층·직무 분리(SoD:Separation of Duties) 제약을 정의한다.
 
 DAC(Discretionary Access Control)가 "소유자가 정한다", MAC(Mandatory Access Control)가 "등급 레이블로 강제한다"였다면, RBAC는 **"조직 안에서 맡은 일로 정한다"** 이다 → [DAC & MAC](dac-mac.md)
 
@@ -143,7 +143,7 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 관리자 역할을 넓게 배정 | 계정 하나 탈취가 전체 장악으로 이어진다 | 관리자 역할 최소 인원, 필요할 때만 활성화(JIT(Just-In-Time)) |
+| 관리자 역할을 넓게 배정 | 계정 하나 탈취가 전체 장악으로 이어진다 | 관리자 역할 최소 인원, 필요할 때만 활성화(JIT:Just-In-Time) |
 | 와일드카드 권한(`*`)을 역할에 넣음 | 새 자원·기능이 생기면 자동으로 권한 확대 | 필요한 자원·동사를 명시 |
 | 직무 이동 후 옛 역할 유지 (Privilege Creep) | 권한이 누적되어 과잉 권한 | 이동·퇴사 시 자동 회수, 정기 권한 검토 |
 | 역할 폭증 | 역할의 의미를 아무도 모름, 검토 불가 | 직무 단위 역할 + 속성 조건, 사용 안 하는 역할 정리 |
@@ -164,7 +164,7 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 
 | 구성 요소 | 내용 |
 |-----------|------|
-| Core RBAC | 사용자, 역할, 권한(행위 + 객체), 세션, 사용자 배정(UA(User Assignment)), 권한 배정(PA(Permission Assignment)). 세션은 한 사용자에 속하고 배정된 역할 중 일부를 활성화한다 |
+| Core RBAC | 사용자, 역할, 권한(행위 + 객체), 세션, 사용자 배정(UA:User Assignment), 권한 배정(PA:Permission Assignment). 세션은 한 사용자에 속하고 배정된 역할 중 일부를 활성화한다 |
 | Hierarchical RBAC | 역할 간 상속. 상위 역할(Senior)이 하위 역할(Junior)의 권한을 물려받는다. **General**은 역할 간 부분 순서를 허용해 다중 상속이 가능한 일반 계층이고, **Limited**는 다중 상속을 제한해 단순한 트리 구조로 만든 계층이다. 각 역할은 직접 상위 역할(immediate ascendant)을 여러 개 가질 수 있지만, 직접 하위 역할(immediate descendant)은 하나로 제한된다 |
 | Static SoD | 사용자 배정에 대한 제약. 역할 집합 RS와 정수 n(2 이상)으로 정의하며, 한 사용자의 역할 중 RS에 속하는 것이 n개 미만이어야 한다(최대 n-1개). 예: RS = {회계 담당자, 감사자}, n = 2면 둘을 함께 배정할 수 없다 |
 | Dynamic SoD | 세션 활성화에 대한 제약. "이 역할 집합에서 n개 이상을 한 세션에서 동시에 활성화할 수 없다" |

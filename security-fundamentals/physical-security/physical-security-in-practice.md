@@ -41,11 +41,11 @@
 
 | 묶음 | 질문 | 주로 보는 문서 |
 |------|------|------|
-| 위험 | 무엇이 가장 중요하고, 어떤 위협이 현실적인가? | 01, 02 |
-| 경계 | 모든 진입·우회 경로가 식별되고, 자산 중요도에 맞는 수준으로 통제되는가? | 02, 03 |
-| 설비 | 전원·냉각·화재 대비가 한 지점의 고장으로 무너지지 않는가? | 04, 05 |
-| 사람 | 비상시 사람이 안전하게 나가고, 위협 상황에서 보호되는가? | 03, 06 |
-| 운영 | 기록·경보·권한·시험이 실제로 돌아가는가? | 07 |
+| 위험 | 무엇이 가장 중요하고, 어떤 위협이 현실적인가? | [01](physical-security-fundamentals.md), [02](site-facility-design.md) |
+| 경계 | 모든 진입·우회 경로가 식별되고, 자산 중요도에 맞는 수준으로 통제되는가? | [02](site-facility-design.md), [03](perimeter-internal-controls.md) |
+| 설비 | 전원·냉각·화재 대비가 한 지점의 고장으로 무너지지 않는가? | [04](power-environmental-controls.md), [05](fire-protection.md) |
+| 사람 | 비상시 사람이 안전하게 나가고, 위협 상황에서 보호되는가? | [03](perimeter-internal-controls.md), [06](personnel-safety-emergency.md) |
+| 운영 | 기록·경보·권한·시험이 실제로 돌아가는가? | [07](physical-security-operations.md) |
 
 ## 3. 상세 (Details)
 
@@ -68,7 +68,7 @@
 | 점검 대상 | 확인할 것 | 문서 |
 |------|------|------|
 | 입지·구조 | 재해 위험, 전원·통신 인입 경로, 보안 구역의 벽 구조 | [02 3.1](site-facility-design.md#31-입지-선정), [02 3.3](site-facility-design.md#33-건물-구조의-약점) |
-| 출입 | 보안 출입실, 다중 인증(MFA(Multi-Factor Authentication)), 모든 출입 기록, 케이지·랙 잠금 | [03 3.2](perimeter-internal-controls.md#32-출입-통제-시스템과-출입-자격-증명), [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지) |
+| 출입 | 보안 출입실, 다중 인증(MFA:Multi-Factor Authentication), 모든 출입 기록, 케이지·랙 잠금 | [03 3.2](perimeter-internal-controls.md#32-출입-통제-시스템과-출입-자격-증명), [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지) |
 | 전원 | A/B 경로의 단일 경로 감당 능력, 공통 원인 고장, 발전기 부하 시험 | [04 2.2](power-environmental-controls.md#22-이중화와-단일-실패-지점), [04 3.3](power-environmental-controls.md#33-이중-급전과-전력-분배) |
 | 냉각 | 랙 흡입구 온도, 정전 시 냉각 공백, 누수 감지 | [04 3.5](power-environmental-controls.md#35-공조와-온습도), [04 3.6](power-environmental-controls.md#36-누수와-수해) |
 | 화재 | 공기 흐름을 고려한 감지기 배치, 준비작동식·가스계 설비, 공간 기밀 | [05 3.2](fire-protection.md#32-감지기와-경보), [05 3.5](fire-protection.md#35-가스계-소화-설비와-사람의-안전) |
@@ -123,12 +123,12 @@ flowchart LR
 | 단계 | 하는 일 | 문서 |
 |------|------|------|
 | 1 범위·승인 | 대상 시설·구역, 공용 건물·제3자 자산 포함 여부, 현장 출입 승인, 안전 제한 | [07 3.5](physical-security-operations.md#35-승인된-물리-침투-시험) |
-| 2 자료 검토 | 위험 평가(Risk Assessment), 구역 도면, 전원 단선도, 비상 계획, 계약·보증 보고서(Assurance Report) | 01, 02, 04, 06, 07 |
-| 3 현장 확인 | 진입 경로(천장 위·이중 마루·적재장·비상구), 잠금·센서·카메라, 설비 상태 | 02, 03, 04, 05 |
-| 4 기록 대조 | 권한 목록과 인사 기록, 출입 기록과 영상, 경보 처리 기록, 점검·시험 기록 | 07 |
-| 5 시험 | 설비 시험·통합 시험, 승인된 물리 침투 시험 | 04, 07 |
+| 2 자료 검토 | 위험 평가(Risk Assessment), 구역 도면, 전원 단선도, 비상 계획, 계약·보증 보고서(Assurance Report) | [01](physical-security-fundamentals.md), [02](site-facility-design.md), [04](power-environmental-controls.md), [06](personnel-safety-emergency.md), [07](physical-security-operations.md) |
+| 3 현장 확인 | 진입 경로(천장 위·이중 마루·적재장·비상구), 잠금·센서·카메라, 설비 상태 | [02](site-facility-design.md), [03](perimeter-internal-controls.md), [04](power-environmental-controls.md), [05](fire-protection.md) |
+| 4 기록 대조 | 권한 목록과 인사 기록, 출입 기록과 영상, 경보 처리 기록, 점검·시험 기록 | [07](physical-security-operations.md) |
+| 5 시험 | 설비 시험·통합 시험, 승인된 물리 침투 시험 | [04](power-environmental-controls.md), [07](physical-security-operations.md) |
 | 6 발견사항 | 근거(본 것·기록)와 판단(위험·영향 가능성)을 나눠 기록, 권고 | — |
-| 7 재점검 | 조치 결과 확인, 같은 경로가 막혔는지 확인 | 07 |
+| 7 재점검 | 조치 결과 확인, 같은 경로가 막혔는지 확인 | [07](physical-security-operations.md) |
 
 - 현장 확인은 인명 안전을 우선하고 시설 담당의 승인과 안전 절차에 따라 한다. 동행만으로 안전이 보장되지는 않는다. 가스계 소화 구역은 약제 방출 여부와 내부 공기 상태를 확인한 뒤 들어가고, 고압 전기실은 자격과 권한이 있는 인원의 통제 아래 접근하며, 배터리실은 환기·가스·전기·화학적 위험을 확인하고 필요한 보호 조치를 한다.
 - 점검 중 얻은 영상·출입 기록·직원 정보는 필요한 범위만 쓰고 보고서 접근을 제한한다.
@@ -168,28 +168,28 @@ flowchart LR
 
 | 문서 | 핵심 점검 질문 |
 |------|------|
-| 01 Fundamentals | 인명 안전을 다른 보안 통제(Security Control)보다 우선하는가? 침입 탐지 후 보호 대상까지 남은 유효 지연 시간이 예상 대응 시간(경보 전달·확인·출동·조치)과 안전 여유를 확보하는가? 보안 경계가 층·천장·바닥·관통부까지 이어지고 우회 경로가 통제되는가? 물리 보안 시스템도 정보 시스템으로서 접근 통제(Access Control)·망 분리·로그·취약점 관리(Vulnerability Management)를 받는가? |
-| 02 Site & Facility Design | 입지 위험을 검토했는가? 보안 구역의 모든 진입·우회 경로가 식별되고 자산 중요도에 맞는 수준으로 통제되는가? 배선실·서버실·매체·증거 보관 시설이 용도와 위험에 맞는 요구를 갖췄는가? |
-| 03 Perimeter & Internal Controls | 피난 경로의 안쪽 개방이 보장되면서 바깥에서의 무단 진입이 통제되는가? 카드 인증 방식이 복제·위조에 적절히 대응하고, 판독기·컨트롤러에서도 그 기능이 실제로 설정되어 있는가(구형 호환 모드 포함)? 뒤따라 들어오기·방문자·열쇠·출입 권한 회수가 관리되는가? |
-| 04 Power & Environmental Controls | 한 전원 경로 장애 시 남은 경로가 최대·순간 부하를 포함한 중요 부하 전체를 감당하는가? 이중화 경로에 공통 원인 고장이 없는가? 정전 시 무정전 전원 장치·발전기·냉각 설비 전환 사이의 열적 공백을 분석했는가? 랙 흡입구 온도와 누수가 적절한 위치에서 감시되는가? |
-| 05 Fire Protection | 감지기가 공조·환기 흐름, 천장 높이, 공간 구조를 고려해 배치되었는가? 소화 방식과 약제 농도·방출 절차가 공간의 화재 위험과 재실자 안전에 맞는가? 가스계 소화 구역의 관통부·개구부가 관리되고 설계 농도와 유지 시간을 확보할 공간 기밀이 확인되었는가? |
-| 06 Personnel Safety & Emergency Management | 화재·외부 위험·폭력 위협 등 상황별 행동(대피·현장 대기·봉쇄)이 구분되는가? 방문자와 이동 지원이 필요한 사람의 대피·인원 확인 절차가 있는가? 강도·폭력·협박 등 위협 유형별 대응과, 출장 중 기기 분실·국경 검사·숙소 보안 절차가 있는가? |
-| 07 Physical Security Operations | 출입 기록이 정기적으로 검토되고, 필요한 범위에서(목적·접근 권한·보존 기간(Retention Period)·개인정보 처리 근거를 정해) 시스템 로그와 상관분석되는가? 경보 발생부터 확인·대응·종료까지 기록되는가? 출입 권한 회수와 카드·열쇠 재고 대조가 되는가? 개별 설비 시험과 함께 설비 통합 시험, 출입 통제·감지·영상·관제·현장 대응이 이어지는 시나리오 시험이 있는가? |
+| [01 Fundamentals](physical-security-fundamentals.md) | 인명 안전을 다른 보안 통제(Security Control)보다 우선하는가? 침입 탐지 후 보호 대상까지 남은 유효 지연 시간이 예상 대응 시간(경보 전달·확인·출동·조치)과 안전 여유를 확보하는가? 보안 경계가 층·천장·바닥·관통부까지 이어지고 우회 경로가 통제되는가? 물리 보안 시스템도 정보 시스템으로서 접근 통제(Access Control)·망 분리·로그·취약점 관리(Vulnerability Management)를 받는가? |
+| [02 Site & Facility Design](site-facility-design.md) | 입지 위험을 검토했는가? 보안 구역의 모든 진입·우회 경로가 식별되고 자산 중요도에 맞는 수준으로 통제되는가? 배선실·서버실·매체·증거 보관 시설이 용도와 위험에 맞는 요구를 갖췄는가? |
+| [03 Perimeter & Internal Controls](perimeter-internal-controls.md) | 피난 경로의 안쪽 개방이 보장되면서 바깥에서의 무단 진입이 통제되는가? 카드 인증 방식이 복제·위조에 적절히 대응하고, 판독기·컨트롤러에서도 그 기능이 실제로 설정되어 있는가(구형 호환 모드 포함)? 뒤따라 들어오기·방문자·열쇠·출입 권한 회수가 관리되는가? |
+| [04 Power & Environmental Controls](power-environmental-controls.md) | 한 전원 경로 장애 시 남은 경로가 최대·순간 부하를 포함한 중요 부하 전체를 감당하는가? 이중화 경로에 공통 원인 고장이 없는가? 정전 시 무정전 전원 장치·발전기·냉각 설비 전환 사이의 열적 공백을 분석했는가? 랙 흡입구 온도와 누수가 적절한 위치에서 감시되는가? |
+| [05 Fire Protection](fire-protection.md) | 감지기가 공조·환기 흐름, 천장 높이, 공간 구조를 고려해 배치되었는가? 소화 방식과 약제 농도·방출 절차가 공간의 화재 위험과 재실자 안전에 맞는가? 가스계 소화 구역의 관통부·개구부가 관리되고 설계 농도와 유지 시간을 확보할 공간 기밀이 확인되었는가? |
+| [06 Personnel Safety & Emergency Management](personnel-safety-emergency.md) | 화재·외부 위험·폭력 위협 등 상황별 행동(대피·현장 대기·봉쇄)이 구분되는가? 방문자와 이동 지원이 필요한 사람의 대피·인원 확인 절차가 있는가? 강도·폭력·협박 등 위협 유형별 대응과, 출장 중 기기 분실·국경 검사·숙소 보안 절차가 있는가? |
+| [07 Physical Security Operations](physical-security-operations.md) | 출입 기록이 정기적으로 검토되고, 필요한 범위에서(목적·접근 권한·보존 기간(Retention Period)·개인정보 처리 근거를 정해) 시스템 로그와 상관분석되는가? 경보 발생부터 확인·대응·종료까지 기록되는가? 출입 권한 회수와 카드·열쇠 재고 대조가 되는가? 개별 설비 시험과 함께 설비 통합 시험, 출입 통제·감지·영상·관제·현장 대응이 이어지는 시나리오 시험이 있는가? |
 
 ### 5.2 점검 자료 요청 목록
 
 | 자료 | 확인 목적 | 문서 |
 |------|------|------|
-| 시설·구역별 위험 평가와 구역 등급 도면 | 보호 수준의 근거 | 01, 02 |
-| 동선 도면과 진입 경로 목록 | 우회 경로 | 02 |
-| 구역별 출입 권한 목록, 정기 검토 기록 | 최소 권한(Least Privilege), 회수 | 03, 07 |
-| 출입 기록·경보 처리 기록·영상 보존 정책 | 기록 검토와 대응 | 03, 07 |
-| 전원 단선도, 경로별 부하, 배터리·발전기 시험 기록 | 이중화와 실제 동작 | 04 |
-| 온습도·누수 감시 기록과 경보 기준 | 환경 감시 | 04 |
-| 감지기 배치도, 소화 설비 점검·기밀 시험 기록 | 화재 보호 | 05 |
-| 비상 계획, 훈련 기록, 협박·출장 절차 | 사람의 안전 | 06 |
-| 침투 시험 승인서와 보고서, 개선 조치 | 시험과 개선 | 07 |
-| 시설 공급자 계약·보증 보고서 | 제3자 책임 | 07 |
+| 시설·구역별 위험 평가와 구역 등급 도면 | 보호 수준의 근거 | [01](physical-security-fundamentals.md), [02](site-facility-design.md) |
+| 동선 도면과 진입 경로 목록 | 우회 경로 | [02](site-facility-design.md) |
+| 구역별 출입 권한 목록, 정기 검토 기록 | 최소 권한(Least Privilege), 회수 | [03](perimeter-internal-controls.md), [07](physical-security-operations.md) |
+| 출입 기록·경보 처리 기록·영상 보존 정책 | 기록 검토와 대응 | [03](perimeter-internal-controls.md), [07](physical-security-operations.md) |
+| 전원 단선도, 경로별 부하, 배터리·발전기 시험 기록 | 이중화와 실제 동작 | [04](power-environmental-controls.md) |
+| 온습도·누수 감시 기록과 경보 기준 | 환경 감시 | [04](power-environmental-controls.md) |
+| 감지기 배치도, 소화 설비 점검·기밀 시험 기록 | 화재 보호 | [05](fire-protection.md) |
+| 비상 계획, 훈련 기록, 협박·출장 절차 | 사람의 안전 | [06](personnel-safety-emergency.md) |
+| 침투 시험 승인서와 보고서, 개선 조치 | 시험과 개선 | [07](physical-security-operations.md) |
+| 시설 공급자 계약·보증 보고서 | 제3자 책임 | [07](physical-security-operations.md) |
 
 ## 관련 문서
 
@@ -203,7 +203,7 @@ flowchart LR
 
 | 문서 | 이 문서에서의 사용 |
 |------|-------------------|
-| 이 하위 영역의 01~07 문서 | 각 표의 점검 항목과 근거 |
+| 이 하위 영역의 [01](physical-security-fundamentals.md)~[07](physical-security-operations.md) 문서 | 각 표의 점검 항목과 근거 |
 | *NIST SP 800-53 Rev. 5*, *ISO/IEC 27002:2022* | 물리·환경 통제의 범위(01~07 문서에서 인용) |
 
 - 환경별 우선순위 표, 다섯 질문 표, 환경별 점검 표, 점검 절차 그림과 표, 발견사항 예, 실수 표, 문서별 점검 질문 표, 자료 요청 목록은 앞선 문서를 재구성한 해설이며 새 표준 사실을 더하지 않는다.

@@ -16,11 +16,11 @@ LLM 애플리케이션의 위험은 대부분 "신뢰할 수 없는 글이 지�
 
 | 위치 | 공격자가 할 수 있는 일 | 대표 공격 | 문서 |
 |------|-------------------|-----------|:---:|
-| 학습 데이터·레이블 | 데이터나 레이블을 넣거나 바꿈 | 데이터 포이즈닝(Data Poisoning), 백도어(Backdoor) | 02 |
-| 학습 과정·모델 | 학습 코드·업데이트·모델 파일을 바꿈 | 모델 포이즈닝, 백도어 삽입 | 02, 05 |
-| 추론 입력 | 모델에 입력을 보내 오판을 유도 | 회피(Evasion), 적대적 예제(Adversarial Example) | 03 |
-| 추론 출력(질의 접근) | 질의로 출력을 모아 분석 | 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 모델 반전(Model Inversion) | 04 |
-| 분산 학습 | 참여자로서 업데이트를 보냄 | 연합 학습(Federated Learning) 포이즈닝·추론 | 05 |
+| 학습 데이터·레이블 | 데이터나 레이블을 넣거나 바꿈 | 데이터 포이즈닝(Data Poisoning), 백도어(Backdoor) | [02](ml-data-poisoning-backdoor.md) |
+| 학습 과정·모델 | 학습 코드·업데이트·모델 파일을 바꿈 | 모델 포이즈닝, 백도어 삽입 | [02](ml-data-poisoning-backdoor.md), [05](federated-learning-security.md) |
+| 추론 입력 | 모델에 입력을 보내 오판을 유도 | 회피(Evasion), 적대적 예제(Adversarial Example) | [03](evasion-attacks.md) |
+| 추론 출력(질의 접근) | 질의로 출력을 모아 분석 | 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 모델 반전(Model Inversion) | [04](model-extraction-privacy-attacks.md) |
+| 분산 학습 | 참여자로서 업데이트를 보냄 | 연합 학습(Federated Learning) 포이즈닝·추론 | [05](federated-learning-security.md) |
 
 ### 1.2 문서가 따르는 분류 틀
 
@@ -132,11 +132,11 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 공격 분류·용어 | 지침 | *NIST AI 100-2 E2025* — 적대적 머신러닝 공격과 완화의 분류·용어. 방어의 한계도 함께 다룸 | 01~05 |
-| 위험 목록 | 업계 지침 | OWASP ML Security Top 10 — 머신러닝 시스템의 대표 보안 위험의 인식 문서 | 01 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례. 완전한 목록이 아니며 판정 기준이 아님 | 01~05 |
-| 검증 요구사항 | 업계 표준 | OWASP AISVS 1.01 — 학습 데이터 무결성, 적대적 견고성, 모델 수명주기 등의 영역 | 02, 03, 04 |
-| AI 위험 관리(Risk Management) | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀 | 01, 06 |
+| 공격 분류·용어 | 지침 | *NIST AI 100-2 E2025* — 적대적 머신러닝 공격과 완화의 분류·용어. 방어의 한계도 함께 다룸 | [01](adversarial-ml-fundamentals.md)~[05](federated-learning-security.md) |
+| 위험 목록 | 업계 지침 | OWASP ML Security Top 10 — 머신러닝 시스템의 대표 보안 위험의 인식 문서 | [01](adversarial-ml-fundamentals.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례. 완전한 목록이 아니며 판정 기준이 아님 | [01](adversarial-ml-fundamentals.md)~[05](federated-learning-security.md) |
+| 검증 요구사항 | 업계 표준 | OWASP AISVS 1.01 — 학습 데이터 무결성, 적대적 견고성, 모델 수명주기 등의 영역 | [02](ml-data-poisoning-backdoor.md), [03](evasion-attacks.md), [04](model-extraction-privacy-attacks.md) |
+| AI 위험 관리(Risk Management) | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀 | [01](adversarial-ml-fundamentals.md), [06](ml-security-in-practice.md) |
 
 - 성격 열의 구분은 [AI Security Assessment 3. 기준 표준](../ai-security-assessment/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 자료마다 역할이 다르다. OWASP ML Top 10은 위험 인식, *NIST AI 100-2 E2025*는 분류와 용어, MITRE ATLAS는 공격 기법, AISVS는 검증 요구사항이다 → [AI Attack Surface & Threat Model 3.4 위협 프레임워크의 역할](../fundamentals/ai-attack-surface-threat-model.md#34-위협-프레임워크의-역할).

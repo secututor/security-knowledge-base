@@ -208,7 +208,7 @@ sequenceDiagram
 
 ### 5.1 *NIST SP 800-63B-4*의 재인증 기준
 
-*NIST SP 800-63B-4*는 인증 보증 수준(AAL(Authentication Assurance Level))별로 세션을 얼마나 자주 다시 인증해야 하는지 정한다.
+*NIST SP 800-63B-4*는 인증 보증 수준(AAL:Authentication Assurance Level)별로 세션을 얼마나 자주 다시 인증해야 하는지 정한다.
 
 | 수준 | 전체 재인증 시간 (Overall) | 유휴 시간 (Inactivity) |
 |------|---------------------------|------------------------|
@@ -227,7 +227,7 @@ sequenceDiagram
 
 | 규격 | 방식 | 특징 |
 |------|------|------|
-| *OpenID Connect RP-Initiated Logout 1.0* | 서비스(RP(Relying Party))가 사용자를 OP(OpenID Provider)의 로그아웃 엔드포인트로 보냄 | `id_token_hint`(RECOMMENDED), 로그아웃 후 이동 주소 `post_logout_redirect_uri`(OPTIONAL) |
+| *OpenID Connect RP-Initiated Logout 1.0* | 서비스(RP:Relying Party)가 사용자를 OP(OpenID Provider)의 로그아웃 엔드포인트로 보냄 | `id_token_hint`(RECOMMENDED), 로그아웃 후 이동 주소 `post_logout_redirect_uri`(OPTIONAL) |
 | *OpenID Connect Front-Channel Logout 1.0* | OP가 브라우저를 통해 각 RP의 로그아웃 주소를 호출 (iframe 등) | 서드파티 쿠키 제한의 영향을 받는다 |
 | *OpenID Connect Back-Channel Logout 1.0* | OP가 각 RP에 서버 간 직접 Logout Token(JWT)을 보냄 | 브라우저와 무관해 안정적. RP가 OP에서 접근 가능해야 한다 |
 

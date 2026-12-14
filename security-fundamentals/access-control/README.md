@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ANSI=미국 국가표준협회, INCITS=국제정보기술표준위원회, OASIS=구조화 정보 표준 촉진 기구, ISO/IEC=국제표준화기구/국제전기기술위원회, 3GPP=3세대 이동통신 표준화 기구
 
 인증을 마친 주체가 **무엇을, 어떤 조건에서 할 수 있는지** 정하고 집행하는 인가(Authorization)를 다루는 하위 영역이다.
-접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진(Policy Engine), 최소 권한(Least Privilege), 특권 접근 관리(PAM(Privileged Access Management)), 인가 공격까지 하나의 흐름으로 정리한다.
+접근 통제 모델(DAC·MAC·RBAC·ABAC·ReBAC), 정책 엔진(Policy Engine), 최소 권한(Least Privilege), 특권 접근 관리(PAM:Privileged Access Management), 인가 공격까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 인증(Authentication, 누구인가)은 [PKI & Identity](../pki-identity/README.md)에서 다룬다.
 > 인증이 성공해도 인가가 없으면 접근할 수 없고, 인가가 잘못 설계되면 정상 로그인한 사용자가 남의 데이터를 읽는다.
@@ -138,21 +138,21 @@ RBAC의 한계를 이해하면 속성(04)과 관계(05) 모델로 넓힐 수 있
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 보호 설계 원칙 | Saltzer·Schroeder, "The Protection of Information in Computer Systems" — 최소 권한·기본 거부·완전 중재 원칙의 출처 | 01, 07 |
-| 기밀성(Confidentiality)·무결성(Integrity) 모델 | Bell-LaPadula 모델, Biba 모델 | 02 |
-| RBAC | *ANSI INCITS 359* | 03 |
-| ABAC | *NIST SP 800-162*, *NIST SP 800-178* (XACML과 NGAC(Next Generation Access Control) 비교) | 04 |
-| 정책 언어 | *OASIS XACML 3.0* | 04, 06 |
-| 관계 기반 인가 | Google, "Zanzibar: Google's Consistent, Global Authorization System" | 05 |
-| 정책 엔진 | OPA(Rego), Cedar | 06 |
-| 표준 인가 API | OpenID AuthZEN Authorization API | 06 |
-| 정책 검증 | *NIST SP 800-192* | 06 |
-| 접근 통제 통제군 | *NIST SP 800-53 Rev. 5* AC(Access Control) 통제군, *ISO/IEC 27002* 접근 통제 관련 통제 | 07, 08 |
-| 웹 인가 위험 | OWASP(Open Worldwide Application Security Project) Top 10:2025 — A01 Broken Access Control | 09 |
-| API 인가 위험 | OWASP API Security Top 10 2023 — API1 BOLA, API3 BOPLA(Broken Object Property Level Authorization), API5 BFLA(Broken Function Level Authorization) | 09 |
-| 공격 기법 분류 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Privilege Escalation 전술 | 09 |
-| 5G SBA 인가 | *3GPP TS 33.501 V19.7.0 (Release 19)* — NF(Network Function) 서비스 접근의 OAuth 2.0 인가 | 10 |
-| Kubernetes 인가 | Kubernetes RBAC, Admission Control | 10 |
+| 보호 설계 원칙 | Saltzer·Schroeder, "The Protection of Information in Computer Systems" — 최소 권한·기본 거부·완전 중재 원칙의 출처 | [01](access-control-fundamentals.md), [07](least-privilege.md) |
+| 기밀성(Confidentiality)·무결성(Integrity) 모델 | Bell-LaPadula 모델, Biba 모델 | [02](dac-mac.md) |
+| RBAC | *ANSI INCITS 359* | [03](rbac.md) |
+| ABAC | *NIST SP 800-162*, *NIST SP 800-178* (XACML과 NGAC(Next Generation Access Control) 비교) | [04](abac-pbac.md) |
+| 정책 언어 | *OASIS XACML 3.0* | [04](abac-pbac.md), [06](policy-engines.md) |
+| 관계 기반 인가 | Google, "Zanzibar: Google's Consistent, Global Authorization System" | [05](rebac.md) |
+| 정책 엔진 | OPA(Rego), Cedar | [06](policy-engines.md) |
+| 표준 인가 API | OpenID AuthZEN Authorization API | [06](policy-engines.md) |
+| 정책 검증 | *NIST SP 800-192* | [06](policy-engines.md) |
+| 접근 통제 통제군 | *NIST SP 800-53 Rev. 5* AC(Access Control) 통제군, *ISO/IEC 27002* 접근 통제 관련 통제 | [07](least-privilege.md), [08](pam.md) |
+| 웹 인가 위험 | OWASP(Open Worldwide Application Security Project) Top 10:2025 — A01 Broken Access Control | [09](authorization-attacks.md) |
+| API 인가 위험 | OWASP API Security Top 10 2023 — API1 BOLA, API3 BOPLA(Broken Object Property Level Authorization), API5 BFLA(Broken Function Level Authorization) | [09](authorization-attacks.md) |
+| 공격 기법 분류 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) Privilege Escalation 전술 | [09](authorization-attacks.md) |
+| 5G SBA 인가 | *3GPP TS 33.501 V19.7.0 (Release 19)* — NF(Network Function) 서비스 접근의 OAuth 2.0 인가 | [10](access-control-in-practice.md) |
+| Kubernetes 인가 | Kubernetes RBAC, Admission Control | [10](access-control-in-practice.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 

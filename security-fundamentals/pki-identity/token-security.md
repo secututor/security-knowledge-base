@@ -51,7 +51,7 @@ eyJhbGciOiJFUzI1NiIsImtpZCI6ImtleS0yMDI2In0 . eyJpc3MiOiJodHRwczovL...  . MEUCIQ
 | 서명 | 헤더와 페이로드에 대한 서명 또는 MAC | 바이너리 값을 Base64url로 인코딩 |
 
 - **Base64url은 암호화가 아니다.** 누구나 페이로드를 디코딩해 읽을 수 있다. 비밀번호, 주민등록번호 같은 민감 정보를 넣지 않는다.
-- 서명은 **변조 여부**만 보장한다. 내용을 숨기려면 암호화(JWE(JSON Web Encryption))가 필요하다.
+- 서명은 **변조 여부**만 보장한다. 내용을 숨기려면 암호화(JWE:JSON Web Encryption)가 필요하다.
 
 ### 2.3 서명(JWS)과 암호화(JWE)
 
@@ -213,7 +213,7 @@ API를 호출할 때마다 클라이언트는 요청 주소·메서드·토큰 �
 |------|------|------|
 | 브라우저 `localStorage`·`sessionStorage` | XSS(Cross-Site Scripting)로 즉시 탈취 | 피한다 |
 | 브라우저 JavaScript 메모리 | XSS 중에는 여전히 접근 가능, 새로고침 시 사라짐 | 브라우저에 둬야 한다면 이쪽이 낫다 |
-| 서버 (BFF(Backend for Frontend)) + `HttpOnly`·`Secure`·`SameSite` 쿠키 세션 | 토큰은 브라우저에 없음. 대신 쿠키 기반 CSRF(Cross-Site Request Forgery) 방어 필요 | 브라우저 앱에 권장 → [OAuth 2.0 · OpenID Connect 3.6 앱 형태별 구현 방향](oauth2-oidc.md#36-앱-형태별-구현-방향) |
+| 서버 (BFF:Backend for Frontend) + `HttpOnly`·`Secure`·`SameSite` 쿠키 세션 | 토큰은 브라우저에 없음. 대신 쿠키 기반 CSRF(Cross-Site Request Forgery) 방어 필요 | 브라우저 앱에 권장 → [OAuth 2.0 · OpenID Connect 3.6 앱 형태별 구현 방향](oauth2-oidc.md#36-앱-형태별-구현-방향) |
 | 모바일 OS 키 저장소 (Keychain, Keystore 등) | 기기 장악 시 위험 | 모바일 앱에 권장 |
 | URL, 로그, 오류 메시지 | 저장·공유·전송 과정에서 광범위 노출 | **금지** |
 
@@ -273,7 +273,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 
 ### 5.1 JWS 알고리즘 (`alg`)
 
-*RFC 7518*(JWA(JSON Web Algorithms))이 정의한 주요 값이다.
+*RFC 7518*(JWA:JSON Web Algorithms)이 정의한 주요 값이다.
 
 | `alg` | 종류 | 알고리즘 |
 |-------|------|----------|
@@ -327,7 +327,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 페이로드 | `jti` | 증명 고유 ID (재사용 탐지) |
 | 페이로드 | `htm`, `htu` | 요청 HTTP 메서드와 대상 URI(Uniform Resource Identifier). `htu`에는 Query와 Fragment를 넣지 않는다 |
 | 페이로드 | `iat` | 생성 시각 |
-| 페이로드 | `ath` | 자원 서버 호출 시 필수. Access Token 문자열(ASCII(American Standard Code for Information Interchange))의 SHA-256 해시를 Base64url로 인코딩한 값 |
+| 페이로드 | `ath` | 자원 서버 호출 시 필수. Access Token 문자열(ASCII:American Standard Code for Information Interchange)의 SHA-256 해시를 Base64url로 인코딩한 값 |
 | 페이로드 | `nonce` | 서버가 요구한 경우 필수. 서버가 준 값 |
 
 DPoP 요청에는 **두 개의 헤더**가 함께 간다. 하나는 토큰을, 하나는 이 요청에 대한 소유 증명을 전달한다.

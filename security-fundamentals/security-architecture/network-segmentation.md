@@ -141,7 +141,7 @@ DMZ 설계의 요점:
 | 관찰 | 내부 흐름 로그를 수집하고, 평소에 없던 흐름(새 서버 간 연결, 내부 스캔)을 탐지한다 |
 
 - 내부 트래픽이 암호화되면 네트워크 장비에서 내용을 볼 수 없다. 이 경우 흐름 메타데이터(출발지·목적지, 포트, 시각, 양, 빈도)와 수집할 수 있는 DNS(Domain Name System)·TLS 핸드셰이크 정보, 호스트·애플리케이션 로그, 서비스 메시의 텔레메트리를 함께 써서 관찰한다.
-  TLS 1.3과 ClientHello 암호화(ECH(Encrypted Client Hello))처럼 핸드셰이크 정보도 줄어드는 추세이므로, 호스트·애플리케이션 쪽 로그의 수집 누락을 확인해 둔다.
+  TLS 1.3과 ClientHello 암호화(ECH:Encrypted Client Hello)처럼 핸드셰이크 정보도 줄어드는 추세이므로, 호스트·애플리케이션 쪽 로그의 수집 누락을 확인해 둔다.
 
 ### 3.5 관리망 분리
 
@@ -150,9 +150,9 @@ DMZ 설계의 요점:
 | 대상 | 분리 방법 |
 |------|-----------|
 | 서버·장비 관리 포트 | 원격 관리 포트를 서비스 인터페이스가 아닌 관리망 쪽에만 열어 둔다 |
-| 하드웨어 원격 관리(BMC(Baseboard Management Controller)) | 별도 관리망에 두고 인터넷·사용자망에서 접근할 수 없게 한다 |
+| 하드웨어 원격 관리(BMC:Baseboard Management Controller) | 별도 관리망에 두고 인터넷·사용자망에서 접근할 수 없게 한다 |
 | 관리 접속 | 점프 서버(Bastion)를 거치게 하고, 접속 세션을 기록한다 |
-| 관리자 기기 | 메일·웹 서핑을 하지 않는 관리 전용 기기(PAW(Privileged Access Workstation))에서만 관리한다 |
+| 관리자 기기 | 메일·웹 서핑을 하지 않는 관리 전용 기기(PAW:Privileged Access Workstation)에서만 관리한다 |
 | 클라우드 관리 | 관리 콘솔·관리 API 접근을 조건부 접근, 지정 기기, 피싱 저항 MFA(Multi-Factor Authentication)로 제한한다 |
 | 배포 파이프라인 | 운영 환경을 바꿀 수 있는 CI/CD(Continuous Integration/Continuous Delivery) 구성요소를 관리 영역 수준으로 보호한다 |
 
@@ -167,7 +167,7 @@ DMZ 설계의 요점:
 | 사내 IT | 사용자망·서버망·관리망·DMZ·백업 영역 분리, 단말 간 통신 차단 |
 | Cloud | 계정·구독 단위 분리, VPC(Virtual Private Cloud)·서브넷, 보안 그룹, 비공개 연결, 관리 API 접근 제한 → [Cloud Network Security](../../cloud-security/network-security/README.md) |
 | Kubernetes | 네임스페이스와 네트워크 정책으로 파드 간 흐름 제한, 서비스 메시로 서비스 간 인증 → [Cloud Native Security](../../cloud-security/cloud-native/README.md) |
-| 5G | RAN(Radio Access Network)·전송망·코어·운영관리(OAM(Operations, Administration and Maintenance))망 분리, 사업자 간 연결 지점 한정, 슬라이스별 자원 격리 → [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
+| 5G | RAN(Radio Access Network)·전송망·코어·운영관리(OAM:Operations, Administration and Maintenance)망 분리, 사업자 간 연결 지점 한정, 슬라이스별 자원 격리 → [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
 | AI | 학습 데이터(Training Data)·학습 환경·추론(Inference) 서비스 분리, 에이전트 도구 실행 환경의 외부 출구 제한(내부 자원과 메타데이터 엔드포인트 접근 차단) |
 | OT | 업무망과 제어망 분리, 영역과 연결 통로 모델 → [Security Architecture Fundamentals 5.4 영역과 연결 통로 모델](security-architecture-fundamentals.md#54-영역과-연결-통로-모델) |
 
@@ -177,7 +177,7 @@ DMZ 설계의 요점:
 |------|------|------|
 | 평평한 내부망 | 한 대 침해가 전체로 확산 | 신뢰 수준·민감도 기준 영역 분리 |
 | "any → any" 같은 넓은 허용 규칙 | 분리가 있어도 사실상 평평한 구조 | 흐름 단위 허용, 넓은 규칙의 정기 검토·제거 |
-| 나가는 흐름을 통제하지 않음 | 명령 서버 통신, 데이터 유출, 서버 측 요청 위조(SSRF(Server-Side Request Forgery))로 내부 자원 접근 | Egress 허용 목록(Allowlist), 프록시 경유 |
+| 나가는 흐름을 통제하지 않음 | 명령 서버 통신, 데이터 유출, 서버 측 요청 위조(SSRF:Server-Side Request Forgery)로 내부 자원 접근 | Egress 허용 목록(Allowlist), 프록시 경유 |
 | DMZ에 핵심 데이터 저장소를 두거나 DMZ에서 내부로 넓은 접근을 허용 | 공개 서비스 침해가 곧 데이터 침해 | 핵심 데이터는 내부에, DMZ → 내부 흐름은 지정 서비스로 최소화 |
 | 관리 포트·BMC가 서비스망·인터넷에 노출 | 관리 권한 탈취 | 관리망 분리, 점프 서버, PAW |
 | 백업이 운영망에서 쓰기·삭제 가능 | 랜섬웨어가 백업까지 암호화 | 백업 영역 분리, 운영 계정으로 백업 삭제 불가 |
@@ -203,10 +203,10 @@ DMZ 설계의 요점:
 | 애플리케이션 방화벽 | 애플리케이션 프로토콜의 내용 | 처리 부하, 암호화 트래픽은 복호화 필요 |
 | 애플리케이션 프록시 게이트웨이 | 연결을 중계하며 내용 검사 | 지원하는 프로토콜에 한정 |
 
-- 이 지침은 위 네 가지 외에도 전용 프록시 서버, VPN, 네트워크 접근 통제(NAC(Network Access Control)), 통합 위협 관리(UTM(Unified Threat Management)), 웹 애플리케이션 방화벽(WAF(Web Application Firewall)), 가상 인프라용 방화벽을 함께 다룬다.
+- 이 지침은 위 네 가지 외에도 전용 프록시 서버, VPN, 네트워크 접근 통제(NAC:Network Access Control), 통합 위협 관리(UTM:Unified Threat Management), 웹 애플리케이션 방화벽(WAF:Web Application Firewall), 가상 인프라용 방화벽을 함께 다룬다.
 
 - 정책은 기본 거부를 바탕으로 하고, 명시적으로 허용하지 않은 들어오는 흐름과 나가는 흐름을 모두 차단한다.
-- 차세대 방화벽(NGFW(Next-Generation Firewall))은 상태 추적에 애플리케이션 식별, 사용자 식별, 침입 방지 등을 결합한 방화벽 제품군을 가리키는 업계 용어다. NIST 용어집과 *NIST SP 800-215*에도 쓰이지만, 기능과 성능을 하나로 규정한 표준 규격은 아니어서 제품마다 지원 범위(애플리케이션 식별, TLS 검사 등)가 다르다.
+- 차세대 방화벽(NGFW:Next-Generation Firewall)은 상태 추적에 애플리케이션 식별, 사용자 식별, 침입 방지 등을 결합한 방화벽 제품군을 가리키는 업계 용어다. NIST 용어집과 *NIST SP 800-215*에도 쓰이지만, 기능과 성능을 하나로 규정한 표준 규격은 아니어서 제품마다 지원 범위(애플리케이션 식별, TLS 검사 등)가 다르다.
 - 기업 네트워크 전반의 보안 설계는 *NIST SP 800-215*에서 클라우드·원격 접속·Zero Trust를 포함한 현대 환경 기준으로 다룬다.
 
 ### 5.2 클라우드 네트워크 통제의 특성
@@ -239,7 +239,7 @@ DMZ 설계의 요점:
 | 실제 시험 | 각 영역에서 다른 영역으로 연결을 시도해 차단되는지 확인 |
 | 침투 테스트 | 분리를 우회하는 경로(이중 인터페이스 서버, 공통 서비스, 관리 경로)를 공격자 관점으로 탐색 |
 
-- 결제 카드 산업 표준인 PCI DSS(Payment Card Industry Data Security Standard)는 네트워크 분리 자체를 의무로 두지 않는다. 다만 카드 데이터 환경(CDE(Cardholder Data Environment))을 다른 네트워크와 효과적으로 분리하면 평가 범위를 줄일 수 있고, 분리가 없거나 효과가 입증되지 않으면 연결된 시스템도 범위에 포함될 수 있다.
+- 결제 카드 산업 표준인 PCI DSS(Payment Card Industry Data Security Standard)는 네트워크 분리 자체를 의무로 두지 않는다. 다만 카드 데이터 환경(CDE:Cardholder Data Environment)을 다른 네트워크와 효과적으로 분리하면 평가 범위를 줄일 수 있고, 분리가 없거나 효과가 입증되지 않으면 연결된 시스템도 범위에 포함될 수 있다.
   분리를 범위 축소에 쓰는 경우, 사용 중인 모든 분리 통제가 실제로 CDE를 분리하는지 **최소 12개월마다, 그리고 분리 통제·방법이 바뀔 때** 침투 테스트로 확인해야 한다. 테스트는 자격을 갖추고 조직적으로 독립된 테스터가 수행한다.
   분리 테스트를 했다고 다른 네트워크 보안 요구사항(Security Requirements)이 면제되지는 않는다.
 - 검증 결과는 "차단된 흐름 목록"이 아니라 **의도와 다른 도달 경로**를 중심으로 정리한다.

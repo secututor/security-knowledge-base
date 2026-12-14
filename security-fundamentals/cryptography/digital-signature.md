@@ -70,7 +70,7 @@ RSA(Rivest-Shamir-Adleman)에서는 서명 연산이 수학적으로 복호화�
 
 ECDSA는 서명할 때마다 일회용 비밀 값(Nonce k)을 새로 만든다. 같은 값을 서로 다른 메시지의 서명에 다시 쓰면 **공개된 그 서명들로 개인키를 계산**할 수 있고, 값이 통째로 알려지면 서명 하나로 충분하다.
 값의 일부만 새거나 통계적으로 편향된 경우에도 여러 서명을 모아 암호 분석으로 개인키를 복구할 수 있으며, 필요한 서명 수는 새는 정도에 따라 다르다.
-난수 생성기(RNG(Random Number Generator)) 결함으로 실제 개인키가 유출된 사례가 있다.
+난수 생성기(RNG:Random Number Generator) 결함으로 실제 개인키가 유출된 사례가 있다.
 
 - 대응 1: **Deterministic ECDSA** — Nonce를 난수 생성기 대신 개인키와 메시지로부터 정해진 절차로 만든다. 같은 메시지에는 같은 값, 다른 메시지에는 예측할 수 없는 다른 값이 나온다. 검증 방법은 기존과 같다. → [5.2 Deterministic ECDSA](digital-signature.md#52-deterministic-ecdsa--rfc-6979와-fips-186-5의-관계)
 - 대응 2: 처음부터 Deterministic Nonce를 쓰도록 설계된 **EdDSA**

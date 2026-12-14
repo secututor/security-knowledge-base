@@ -52,13 +52,13 @@ flowchart LR
 | 일반 개념 | 기본 설명 | 이 영역에서 더하는 것 |
 |-----------|-----------|----------------------|
 | 접근 통제와 신원 | [Access Control](../security-fundamentals/access-control/README.md), [PKI & Identity](../security-fundamentals/pki-identity/README.md) | 클라우드 정책 모델, 계정 구조, 관리 평면 접근 |
-| 암호와 키 관리 | [Cryptography](../security-fundamentals/cryptography/README.md) | 사업자 관리 키(Provider-Managed Key)와 고객 관리 키(Customer-Managed Key), 키 관리 서비스(KMS(Key Management Service))의 책임 경계 |
+| 암호와 키 관리 | [Cryptography](../security-fundamentals/cryptography/README.md) | 사업자 관리 키(Provider-Managed Key)와 고객 관리 키(Customer-Managed Key), 키 관리 서비스(KMS:Key Management Service)의 책임 경계 |
 | 데이터 보호 | [Asset & Data Security](../security-fundamentals/asset-data-security/README.md) | 저장소 유형별 위협, 데이터 위치와 분산, 사업자 삭제의 확인 |
 | 네트워크 | [Network Security](../security-fundamentals/network-security/README.md), [Network Virtualization & Edge](../security-fundamentals/network-security/network-virtualization-edge.md) | 가상 사설 네트워크, 보안 그룹, 사업자 흐름 기록(Flow Log) |
 | 보안 운영 | [Security Operations](../security-fundamentals/security-operations/README.md) | 관리 평면 감사 로그, 클라우드 격리 조치, 사업자와의 협조 |
 | 업무 연속성 | [Business Continuity in Practice 3.2 Cloud](../security-fundamentals/business-continuity/business-continuity-in-practice.md#32-cloud) | 지역·가용 영역(Availability Zone) 설계와 사업자 의존 (기본 내용은 이미 이 절에 있다) |
 | 거버넌스·감사·법 | [Governance, Risk & Compliance](../security-fundamentals/governance-risk-compliance/README.md) | 사업자 보증 보고서(Assurance Report)의 범위, 감사 권리의 제약, 관할 충돌 |
-| 개발 보안 | [Secure Development](../security-fundamentals/secure-development/README.md) | 인프라 코드(IaC(Infrastructure as Code)), 클라우드 개발의 흔한 실수 |
+| 개발 보안 | [Secure Development](../security-fundamentals/secure-development/README.md) | 인프라 코드(IaC:Infrastructure as Code), 클라우드 개발의 흔한 실수 |
 
 - 일반 개념은 다시 설명하지 않고 링크한다. 이 영역의 문서는 "클라우드에서 무엇이 달라지는가"와 "누가 그 통제를 맡는가"에 집중한다.
 

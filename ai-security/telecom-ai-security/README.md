@@ -30,11 +30,11 @@ flowchart LR
 
 | 질문 | 다루는 내용 | 문서 |
 |------|-----------|:---:|
-| 통신망 AI는 어디에서 무엇을 결정하는가? | 사용 위치(RAN·코어 분석·관리 자동화·운영·보안), 제어 루프의 시간 규모, 데이터 원천, 다중 공급자 신뢰 경계(Trust Boundary) | 01 |
-| RAN의 AI 앱과 모델은 어떻게 공격받는가? | RIC 플랫폼과 xApp·rApp, 측정 데이터 위조·오염, 제3자 앱·모델 반입, 앱 간 충돌, 무선 접속 구간 AI | 02 |
-| 코어 분석과 망 자동화는 어떻게 보호하는가? | 분석 데이터 수집·인가(Authorization), 분석 결과 오염, 분석 결과를 통한 가입자 정보 추론(Inference), 폐루프(Closed Loop) 자동화의 안전 장치 | 03 |
-| 망 운영·보안 관제의 AI는 무엇을 조심하는가? | 운영 자동화·LLM 운영 보조·에이전트의 권한, AI 기반 위협 탐지와 회피, 오탐(False Positive)·미탐(False Negative)의 비용 | 04 |
-| 실제 통신망에는 어떻게 점검·적용하는가? | 운영자·공급자·앱 개발자별 점검, 5G 위협 문서와 AI 문서 연결, 문서별 점검 질문 | 05 |
+| 통신망 AI는 어디에서 무엇을 결정하는가? | 사용 위치(RAN·코어 분석·관리 자동화·운영·보안), 제어 루프의 시간 규모, 데이터 원천, 다중 공급자 신뢰 경계(Trust Boundary) | [01](telecom-ai-fundamentals.md) |
+| RAN의 AI 앱과 모델은 어떻게 공격받는가? | RIC 플랫폼과 xApp·rApp, 측정 데이터 위조·오염, 제3자 앱·모델 반입, 앱 간 충돌, 무선 접속 구간 AI | [02](ran-ai-ml-security.md) |
+| 코어 분석과 망 자동화는 어떻게 보호하는가? | 분석 데이터 수집·인가(Authorization), 분석 결과 오염, 분석 결과를 통한 가입자 정보 추론(Inference), 폐루프(Closed Loop) 자동화의 안전 장치 | [03](network-analytics-automation-security.md) |
+| 망 운영·보안 관제의 AI는 무엇을 조심하는가? | 운영 자동화·LLM 운영 보조·에이전트의 권한, AI 기반 위협 탐지와 회피, 오탐(False Positive)·미탐(False Negative)의 비용 | [04](ai-network-operations-security.md) |
+| 실제 통신망에는 어떻게 점검·적용하는가? | 운영자·공급자·앱 개발자별 점검, 5G 위협 문서와 AI 문서 연결, 문서별 점검 질문 | [05](telecom-ai-security-in-practice.md) |
 
 ### 1.2 제어 루프의 시간 규모
 
@@ -55,13 +55,13 @@ O-RAN 구조는 무선 제어 루프를 시간 규모에 따라 구분한다. �
 
 | 특성 | 보안상 의미 | 문서 |
 |------|-----------|:---:|
-| 결정이 서비스에 직결 | 잘못된 모델 결정이 셀 용량·접속·이동성 관리·에너지 절감 동작에 바로 영향을 줄 수 있다. 공격 목표가 정보 탈취보다 서비스 품질 저하나 장애일 수 있다 | 01, 02, 03 |
-| 입력의 출처 | 측정값과 보고 데이터는 단말(UE), RAN 노드, 다른 망 기능 등에서 수집될 수 있다. 조작된 단말이 허용된 보고 경로로 잘못된 측정값을 보내거나, 수집 경로에 있는 망 기능이 침해되면 일부 입력의 정확성과 무결성(Integrity)이 영향을 받을 수 있다. 가짜 기지국은 단말을 속이거나 수집 경로에 개입할 수 있는 조건에서 위협원이 된다. 입력의 신뢰도는 출처·인증·검증 수준에 따라 평가하며, 모든 단말 보고를 신뢰할 수 없다고 보는 것도 아니다 | 02, 03 |
-| 다중 공급자와 제3자 앱 | 개방형 구조에서는 RIC 플랫폼, xApp·rApp, 모델의 공급자가 서로 다를 수 있다. 앱과 모델마다 신원(Identity)·권한·반입 검증이 필요하다 | 02 |
-| 자동 실행 | 분석 결과가 사람 확인 없이 설정 변경으로 이어지는 폐루프 구성이 있다. 변경 범위 제한과 되돌림이 필요하다 | 03 |
-| 분산 배치 | 제어기와 분석 기능이 중앙 데이터센터, 엣지 사이트, 클라우드에 나뉘어 배치될 수 있다. 플랫폼 격리와 물리 보호가 함께 필요하다 | 02, 05 |
-| 가입자 데이터 | 위치·이동·사용 패턴이 학습 데이터와 분석 결과에 들어갈 수 있다. 분석 결과로 개인을 추론하는 경로를 막아야 한다 | 03 |
-| 규제 환경 | 일부 관할에서는 통신망이나 통신사업자를 핵심 기반시설로 지정하고 별도 보안 의무를 부과할 수 있다. 적용 여부와 의무 범위는 관할 법령, 지정 여부, 사업자 지위에 따라 달라진다 | 05 |
+| 결정이 서비스에 직결 | 잘못된 모델 결정이 셀 용량·접속·이동성 관리·에너지 절감 동작에 바로 영향을 줄 수 있다. 공격 목표가 정보 탈취보다 서비스 품질 저하나 장애일 수 있다 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md), [03](network-analytics-automation-security.md) |
+| 입력의 출처 | 측정값과 보고 데이터는 단말(UE), RAN 노드, 다른 망 기능 등에서 수집될 수 있다. 조작된 단말이 허용된 보고 경로로 잘못된 측정값을 보내거나, 수집 경로에 있는 망 기능이 침해되면 일부 입력의 정확성과 무결성(Integrity)이 영향을 받을 수 있다. 가짜 기지국은 단말을 속이거나 수집 경로에 개입할 수 있는 조건에서 위협원이 된다. 입력의 신뢰도는 출처·인증·검증 수준에 따라 평가하며, 모든 단말 보고를 신뢰할 수 없다고 보는 것도 아니다 | [02](ran-ai-ml-security.md), [03](network-analytics-automation-security.md) |
+| 다중 공급자와 제3자 앱 | 개방형 구조에서는 RIC 플랫폼, xApp·rApp, 모델의 공급자가 서로 다를 수 있다. 앱과 모델마다 신원(Identity)·권한·반입 검증이 필요하다 | [02](ran-ai-ml-security.md) |
+| 자동 실행 | 분석 결과가 사람 확인 없이 설정 변경으로 이어지는 폐루프 구성이 있다. 변경 범위 제한과 되돌림이 필요하다 | [03](network-analytics-automation-security.md) |
+| 분산 배치 | 제어기와 분석 기능이 중앙 데이터센터, 엣지 사이트, 클라우드에 나뉘어 배치될 수 있다. 플랫폼 격리와 물리 보호가 함께 필요하다 | [02](ran-ai-ml-security.md), [05](telecom-ai-security-in-practice.md) |
+| 가입자 데이터 | 위치·이동·사용 패턴이 학습 데이터와 분석 결과에 들어갈 수 있다. 분석 결과로 개인을 추론하는 경로를 막아야 한다 | [03](network-analytics-automation-security.md) |
+| 규제 환경 | 일부 관할에서는 통신망이나 통신사업자를 핵심 기반시설로 지정하고 별도 보안 의무를 부과할 수 있다. 적용 여부와 의무 범위는 관할 법령, 지정 여부, 사업자 지위에 따라 달라진다 | [05](telecom-ai-security-in-practice.md) |
 
 - 이 표는 통신망 AI에서 두드러질 수 있는 **경향**이며 모든 통신 AI 기능에 공통인 성질이 아니다. 같은 위치의 기능이라도 모델이 권고만 하는지 직접 실행하는지에 따라 위험이 크게 다르다. 학습 방식(승인된 일괄 학습, 온라인 학습 등)도 모델·서비스·사업자 설계에 따라 다르다.
 
@@ -145,15 +145,15 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 5G 보안 구조 | 3GPP 기술 규격 | *3GPP TS 33.501 V19.7.0 (Release 19)* — 5G 시스템 보안 구조와 절차. 5G SBA(Service Based Architecture) 환경에서 NWDAF를 포함한 망 기능 간 인증과 서비스 접근 인가의 보안 기반을 정의하며 OAuth 2.0 기반 토큰 인가 절차도 규정한다. 실제 적용 방식은 규격의 절차와 망 구성에 따라 구분해야 한다. 이 지식베이스 전체의 5G 기준판 | 01, 03 |
-| 코어 분석 | 3GPP 기술 규격 | *3GPP TS 23.288* — NWDAF를 포함한 망 데이터 분석 서비스를 지원하는 5G 시스템 구조 | 03 |
-| 관리 분석·AI/ML 관리 | 3GPP 기술 규격 | *3GPP TS 28.104* — 관리 데이터 분석. *3GPP TS 28.105* — 3GPP 관리·오케스트레이션 관점의 AI/ML 관리(학습·시험·배포 등 모델 수명주기(Lifecycle) 관리). AI 개발·운영 실무 전반을 다루는 일반 표준은 아님 | 01, 03 |
-| RAN AI/ML | 3GPP 기술 보고서 | *3GPP TR 37.817* — NR·EN-DC의 데이터 수집 개선 연구. AI/ML 관련 데이터 수집과 연계해 참고할 수 있음(AI/ML 전용 연구는 아님). *3GPP TR 38.843* — NR 무선 접속 구간의 AI/ML 적용 연구. 둘 다 연구 결과를 담은 보고서이며 그 자체로 규범적 구현 요구사항을 부과하지 않음 | 01, 02 |
-| O-RAN | 단체 규격 | O-RAN Alliance 규격 — 구조와 인터페이스(E2·A1·O1 등), AI/ML 작업 흐름, WG11의 보안 요구사항(Security Requirements)·위협 모델. 3GPP와 별개 단체의 규격이지만 3GPP의 RAN 구조·인터페이스를 활용·연계해 개방형 인터페이스를 더한다. 채택 여부와 범위는 사업자가 정하며, 규격의 보안 요구사항과 실제 구현·운영 통제는 따로 검증한다 | 01, 02 |
-| 5G 위협 지형 | 기관 보고서 | ENISA 5G Threat Landscape ([EU-1](../../5g-security/references/enisa-framework/README.md)) — 5G 자산·위협·통제의 종합 지형 | 01 |
-| O-RAN 도입 보안 | 정부 기관 지침 | NSA·CISA, *Open RAN Security Considerations* — O-RAN 도입 시 보안 고려 사항. 권고이며 그 자체로 법적 의무가 아니지만, 관할의 법령·규정이나 사업자 계약·보안 정책(Security Policy)이 채택하면 별도의 준수 의무가 생길 수 있음 | 02 |
-| AI 공통 | 분류·지식 베이스·검증 표준 | *NIST AI 100-2 E2025*(적대적 머신러닝(Adversarial Machine Learning) 분류), MITRE ATLAS(공격 기법), OWASP AISVS 1.01(검증 요구사항) — 통신 AI에도 같은 분류와 기준을 적용 | 02, 04, 05 |
-| 연구 | 논문 | O-RAN 보안 조사 논문 ([P8](../../5g-security/references/research-papers/README.md)) — RIC·xApp·인터페이스·AI/ML 위협 개관 | 02 |
+| 5G 보안 구조 | 3GPP 기술 규격 | *3GPP TS 33.501 V19.7.0 (Release 19)* — 5G 시스템 보안 구조와 절차. 5G SBA(Service Based Architecture) 환경에서 NWDAF를 포함한 망 기능 간 인증과 서비스 접근 인가의 보안 기반을 정의하며 OAuth 2.0 기반 토큰 인가 절차도 규정한다. 실제 적용 방식은 규격의 절차와 망 구성에 따라 구분해야 한다. 이 지식베이스 전체의 5G 기준판 | [01](telecom-ai-fundamentals.md), [03](network-analytics-automation-security.md) |
+| 코어 분석 | 3GPP 기술 규격 | *3GPP TS 23.288* — NWDAF를 포함한 망 데이터 분석 서비스를 지원하는 5G 시스템 구조 | [03](network-analytics-automation-security.md) |
+| 관리 분석·AI/ML 관리 | 3GPP 기술 규격 | *3GPP TS 28.104* — 관리 데이터 분석. *3GPP TS 28.105* — 3GPP 관리·오케스트레이션 관점의 AI/ML 관리(학습·시험·배포 등 모델 수명주기(Lifecycle) 관리). AI 개발·운영 실무 전반을 다루는 일반 표준은 아님 | [01](telecom-ai-fundamentals.md), [03](network-analytics-automation-security.md) |
+| RAN AI/ML | 3GPP 기술 보고서 | *3GPP TR 37.817* — NR·EN-DC의 데이터 수집 개선 연구. AI/ML 관련 데이터 수집과 연계해 참고할 수 있음(AI/ML 전용 연구는 아님). *3GPP TR 38.843* — NR 무선 접속 구간의 AI/ML 적용 연구. 둘 다 연구 결과를 담은 보고서이며 그 자체로 규범적 구현 요구사항을 부과하지 않음 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
+| O-RAN | 단체 규격 | O-RAN Alliance 규격 — 구조와 인터페이스(E2·A1·O1 등), AI/ML 작업 흐름, WG11의 보안 요구사항(Security Requirements)·위협 모델. 3GPP와 별개 단체의 규격이지만 3GPP의 RAN 구조·인터페이스를 활용·연계해 개방형 인터페이스를 더한다. 채택 여부와 범위는 사업자가 정하며, 규격의 보안 요구사항과 실제 구현·운영 통제는 따로 검증한다 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
+| 5G 위협 지형 | 기관 보고서 | ENISA 5G Threat Landscape ([EU-1](../../5g-security/references/enisa-framework/README.md)) — 5G 자산·위협·통제의 종합 지형 | [01](telecom-ai-fundamentals.md) |
+| O-RAN 도입 보안 | 정부 기관 지침 | NSA·CISA, *Open RAN Security Considerations* — O-RAN 도입 시 보안 고려 사항. 권고이며 그 자체로 법적 의무가 아니지만, 관할의 법령·규정이나 사업자 계약·보안 정책(Security Policy)이 채택하면 별도의 준수 의무가 생길 수 있음 | [02](ran-ai-ml-security.md) |
+| AI 공통 | 분류·지식 베이스·검증 표준 | *NIST AI 100-2 E2025*(적대적 머신러닝(Adversarial Machine Learning) 분류), MITRE ATLAS(공격 기법), OWASP AISVS 1.01(검증 요구사항) — 통신 AI에도 같은 분류와 기준을 적용 | [02](ran-ai-ml-security.md), [04](ai-network-operations-security.md), [05](telecom-ai-security-in-practice.md) |
+| 연구 | 논문 | O-RAN 보안 조사 논문 ([P8](../../5g-security/references/research-papers/README.md)) — RIC·xApp·인터페이스·AI/ML 위협 개관 | [02](ran-ai-ml-security.md) |
 
 - **표준의 정의와 배치를 구분한다.** 규격이 분석 기능이나 AI/ML 관리 절차를 정의해도 실제 통신망이 그 기능을 쓰는지, 어떤 모델을 어느 위치에 두는지는 사업자와 제품이 정한다.
 - **3GPP 기술 보고서(TR)와 기술 규격(TS)을 구분한다.** TR은 연구 결과이며, 그 안의 사용 사례를 표준 기능이나 요구사항처럼 쓰지 않는다.

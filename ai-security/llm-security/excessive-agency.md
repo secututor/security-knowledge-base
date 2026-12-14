@@ -287,7 +287,7 @@ MCP(Model Context Protocol) 같은 도구 연결 프로토콜은 도구를 쉽�
 - 이전: [Sensitive Information Disclosure](sensitive-information-disclosure.md)
 - 다음: [Vector & Embedding Weaknesses](vector-embedding-weaknesses.md)
 - 에이전트 구조와 권한 설계: [Agentic AI Systems 3.7 권한과 격리 설계의 출발점](../fundamentals/agentic-ai-systems.md#37-권한과-격리-설계의-출발점)
-- 자율성 수준과 사람 개입(HITL(Human-in-the-Loop)): [Agentic AI Systems 3.6 자율성 수준과 사람 개입](../fundamentals/agentic-ai-systems.md#36-자율성-수준과-사람-개입)
+- 자율성 수준과 사람 개입(HITL:Human-in-the-Loop): [Agentic AI Systems 3.6 자율성 수준과 사람 개입](../fundamentals/agentic-ai-systems.md#36-자율성-수준과-사람-개입)
 - 인가 공격의 일반 원리: [Authorization Attacks](../../security-fundamentals/access-control/authorization-attacks.md)
 - 로드맵: [LLM Security](README.md)
 

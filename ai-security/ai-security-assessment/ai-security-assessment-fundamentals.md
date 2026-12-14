@@ -44,9 +44,9 @@ AI 시스템은 출력이 확률적이고, 동작이 코드와 함께 데이터�
 |------|------|----------|------|:---:|
 | 위험 평가 | 어떤 위험이 얼마나 큰가? | 자산·위협·취약점 정보, 영향 분석 | 위험 목록·수준·처리 선택 | 이 문서, [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md) |
 | 위협 모델링 | 어떤 공격이 어떤 조건에서 가능한가? | 데이터 흐름도, 구성 문서 | 위협 목록·성립 조건 | [02](ai-threat-modeling.md) |
-| 요구사항 검증 | 기준 요구사항을 충족하는가? | 설정, 코드, 정책, 시험 결과 | 요구사항별 충족 여부 | 03, 06 |
-| 보안 시험 | 통제가 정해진 시나리오에서 작동하는가? | 시험 기록 | 시나리오별 성공 비율·영향 | 04 |
-| 레드팀 | 목표 지향 공격으로 뚫리는가? | 공격 기록, 로그 | 공격 경로·영향·탐지 여부 | 05 |
+| 요구사항 검증 | 기준 요구사항을 충족하는가? | 설정, 코드, 정책, 시험 결과 | 요구사항별 충족 여부 | [03](ai-security-verification-standard.md), [06](ai-security-checklist.md) |
+| 보안 시험 | 통제가 정해진 시나리오에서 작동하는가? | 시험 기록 | 시나리오별 성공 비율·영향 | [04](ai-security-testing.md) |
+| 레드팀 | 목표 지향 공격으로 뚫리는가? | 공격 기록, 로그 | 공격 경로·영향·탐지 여부 | [05](ai-red-teaming.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%

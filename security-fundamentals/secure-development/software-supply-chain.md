@@ -7,7 +7,7 @@
 소프트웨어 공급망 보안은 **내가 만든 코드뿐 아니라, 가져다 쓴 구성요소와 그것을 빌드·배포하는 과정 전체를 믿을 수 있게 만드는 활동**이다.
 현대 애플리케이션은 직접 작성한 코드보다 오픈소스 라이브러리·컨테이너 기본 이미지·빌드 도구가 훨씬 많은 경우가 흔하다. 그중 하나가 취약하거나 변조되면 내 제품도 함께 위험해진다.
 
-식당에 비유하면, 주방 위생을 아무리 지켜도 납품받은 재료가 상했거나 배송 중에 누가 바꿔치기하면 손님이 탈이 난다. 그래서 재료의 원산지 표시(SBOM(Software Bill of Materials)), 납품 과정의 봉인(서명), 생산 이력(출처 증명)을 확인한다.
+식당에 비유하면, 주방 위생을 아무리 지켜도 납품받은 재료가 상했거나 배송 중에 누가 바꿔치기하면 손님이 탈이 난다. 그래서 재료의 원산지 표시(SBOM:Software Bill of Materials), 납품 과정의 봉인(서명), 생산 이력(출처 증명)을 확인한다.
 
 이 문서는 네 가지를 다룬다.
 - 의존성에서 생기는 위험은 무엇인가 ([3.1 의존성 위험](#31-의존성-위험))
@@ -15,7 +15,7 @@
 - SBOM은 무엇이고 어떻게 관리하는가 ([3.3 SBOM](#33-sbom))
 - 빌드 결과를 어떻게 믿게 하는가 ([3.4 출처 증명과 서명](#34-출처-증명과-서명), [3.5 SLSA](#35-slsa))
 
-구성요소를 찾는 도구(SCA(Software Composition Analysis))의 동작은 [Security Testing 3.4 SCA](security-testing.md#34-sca), 파이프라인 안에서 SBOM 생성·서명을 실제로 배치하는 방법은 [CI/CD Pipeline Security](cicd-pipeline-security.md), 새로 공개된 취약점이 내 제품에 해당하는지 판단하고 알리는 일은 [Vulnerability Response](vulnerability-response.md)에서 다룬다.
+구성요소를 찾는 도구(SCA:Software Composition Analysis)의 동작은 [Security Testing 3.4 SCA](security-testing.md#34-sca), 파이프라인 안에서 SBOM 생성·서명을 실제로 배치하는 방법은 [CI/CD Pipeline Security](cicd-pipeline-security.md), 새로 공개된 취약점이 내 제품에 해당하는지 판단하고 알리는 일은 [Vulnerability Response](vulnerability-response.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -110,7 +110,7 @@ NTIA가 정리한 SBOM 최소 요소는 세 묶음이다.
 | 형식 | 성격 |
 |------|------|
 | SPDX | Linux Foundation 프로젝트에서 시작한 형식. SPDX 2.x 계열의 한 판이 *ISO/IEC 5962*로 국제 표준화되었다(그 뒤의 SPDX 3.0이 별도 ISO 표준이 된 것은 아니다) |
-| CycloneDX | OWASP 프로젝트에서 시작한 형식. *ECMA-424*로 표준화되었다. 소프트웨어 외에 서비스·하드웨어·머신러닝(ML(Machine Learning)) 모델·암호 구성요소와 취약점 정보(VEX(Vulnerability Exploitability eXchange))도 표현할 수 있다 |
+| CycloneDX | OWASP 프로젝트에서 시작한 형식. *ECMA-424*로 표준화되었다. 소프트웨어 외에 서비스·하드웨어·머신러닝(ML:Machine Learning) 모델·암호 구성요소와 취약점 정보(VEX:Vulnerability Exploitability eXchange)도 표현할 수 있다 |
 
 - 구성요소 식별에는 패키지 식별자(PURL(Package URL), *ECMA-427*로도 표준화)나 CPE(Common Platform Enumeration)를 쓴다. 식별자가 정확해야 취약점 정보와 자동으로 대조된다.
 
@@ -204,7 +204,7 @@ SLSA(Supply-chain Levels for Software Artifacts)는 **산출물이 변조되지 
 
 | 자료 | 내용 |
 |------|------|
-| *NIST SP 800-161 Rev. 1* | 조직 차원의 사이버보안 공급망 위험 관리(C-SCRM(Cybersecurity Supply Chain Risk Management)). 소프트웨어만이 아니라 하드웨어·서비스 공급자까지 다룬다 |
+| *NIST SP 800-161 Rev. 1* | 조직 차원의 사이버보안 공급망 위험 관리(C-SCRM:Cybersecurity Supply Chain Risk Management). 소프트웨어만이 아니라 하드웨어·서비스 공급자까지 다룬다 |
 | *NIST SP 800-218* | SSDF의 코드·산출물 보호(PS)와 포함된 구성요소 관련 실천 |
 | *NIST SP 800-204D* | 클라우드 네이티브 CI/CD(Continuous Integration/Continuous Delivery) 파이프라인에 공급망 보안을 통합하는 전략 → [CI/CD Pipeline Security](cicd-pipeline-security.md) |
 | NTIA SBOM 최소 요소 | SBOM의 데이터 필드·자동화 지원·실천과 절차 |

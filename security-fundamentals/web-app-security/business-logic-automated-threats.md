@@ -161,7 +161,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 자동화 | 마찰의 단계화 | 위험이 낮으면 통과, 중간이면 사람 확인·추가 인증, 높으면 차단. 모든 사용자에게 같은 마찰을 주지 않음 |
 | 설계 | 오용 사례 | 기능 설계 때 "이 규칙을 어기면 누가 무엇을 얻는가"를 오용 사례로 정리 → [Security Requirements 3.3 오용 사례](../secure-development/security-requirements.md#33-오용-사례) |
 
-- **사람 확인 장치(CAPTCHA(Completely Automated Public Turing test to tell Computers and Humans Apart))는 단독 방어가 아니다.** 자동 인식, 사람이 대신 풀어 주는 풀이 대행으로 통과될 수 있고(OAT-009), 장애가 있는 사용자에게 장벽이 된다. W3C 문서는 CAPTCHA의 접근성 문제와, 사용자 상호작용이 없는 방식도 사용자 데이터 수집이라는 프라이버시 대가가 있을 수 있음을 지적한다. CAPTCHA가 무효라는 뜻은 아니며, 위험이 높은 요청에 접근 가능한 대안·다른 위험 기반 방어와 함께 쓴다.
+- **사람 확인 장치(CAPTCHA:Completely Automated Public Turing test to tell Computers and Humans Apart)는 단독 방어가 아니다.** 자동 인식, 사람이 대신 풀어 주는 풀이 대행으로 통과될 수 있고(OAT-009), 장애가 있는 사용자에게 장벽이 된다. W3C 문서는 CAPTCHA의 접근성 문제와, 사용자 상호작용이 없는 방식도 사용자 데이터 수집이라는 프라이버시 대가가 있을 수 있음을 지적한다. CAPTCHA가 무효라는 뜻은 아니며, 위험이 높은 요청에 접근 가능한 대안·다른 위험 기반 방어와 함께 쓴다.
 - 기기·브라우저 신호를 조합한 식별(핑거프린팅)은 사용자 재식별·추적에 쓰일 수 있어 프라이버시 문제가 된다. 법률상 개인정보에 해당하는지는 식별 가능성·목적·결합 정보·적용 법률에 따라 판단하며, 수집 범위·보존 기간(Retention Period)·목적을 정하고 개인정보 처리 방침에 반영한다.
 - 멱등 키를 HTTP 헤더로 표준화하려는 IETF 작업은 아직 Internet-Draft 단계다. 구현은 서비스마다 다르므로 키의 범위(사용자·기능)·보존 기간·같은 키 다른 본문 처리를 정한다.
 
@@ -205,7 +205,7 @@ OWASP Automated Threats to Web Applications 프로젝트는 웹 애플리케이�
 | 업무 논리 결함 전반 | Top 10:2025 A06 | CWE-840 Business Logic Errors (Grouping) | — |
 | 흐름 우회 | Top 10:2025 A06 | CWE-841 Improper Enforcement of Behavioral Workflow | — |
 | 1회성 동작 미보장 | — | CWE-837 Improper Enforcement of a Single, Unique Action | — |
-| 경쟁 조건 | — | CWE-362 (공유 자원의 부적절한 동기화), CWE-367 (TOCTOU(Time-of-Check to Time-of-Use)) | CAPEC-26 Leveraging Race Conditions |
+| 경쟁 조건 | — | CWE-362 (공유 자원의 부적절한 동기화), CWE-367 (TOCTOU:Time-of-Check to Time-of-Use) | CAPEC-26 Leveraging Race Conditions |
 | 상호작용 빈도 통제 부재 | 관련: API6:2023 | CWE-799 Improper Control of Interaction Frequency (CWE-837의 상위) | — |
 | 자동화 위협 | API6:2023, OWASP Automated Threats | 위협별로 다름 | — |
 

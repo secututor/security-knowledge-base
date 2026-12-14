@@ -65,7 +65,7 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 | 요구사항 | 데이터 분류(Data Classification), 규제·계약 요구 확인, 보안 요구사항(Security Requirements)과 오용 사례 작성, 검증 수준 선택 | 보안 요구사항 목록 | 제품 책임자, 보안 담당 |
 | 설계 | 위협 모델링, 신뢰 경계(Trust Boundary) 확인, 보안 설계 리뷰, 사용할 보안 구성요소(인증·암호 라이브러리) 결정 | 위협 모델, 설계 리뷰 기록 | 설계자, 보안 담당 |
 | 구현 | Secure Coding 기준 적용, 동료 코드 리뷰, IDE(Integrated Development Environment)·커밋 단계 검사, 비밀 정보 하드코딩 방지 | 리뷰 기록, 정적 분석(Static Analysis) 결과 | 개발자 |
-| 빌드·통합 | 의존성 분석(SCA(Software Composition Analysis)), SBOM(Software Bill of Materials) 생성, 빌드 환경 보호, 산출물 서명 | SBOM, 빌드 기록, 서명 | 플랫폼·DevOps |
+| 빌드·통합 | 의존성 분석(SCA:Software Composition Analysis), SBOM(Software Bill of Materials) 생성, 빌드 환경 보호, 산출물 서명 | SBOM, 빌드 기록, 서명 | 플랫폼·DevOps |
 | 검증 | 동적 분석(Dynamic Analysis), Fuzzing, 보안 요구사항 기반 테스트, 침투 테스트 | 테스트 결과, 발견사항 목록 | QA(Quality Assurance), 보안 담당 |
 | 릴리스 | 남은 발견사항 판단, 잔여 위험(Residual Risk) 승인, 출고 설정 점검(디버그 기능·기본 계정 제거) | 릴리스 승인 기록 | 제품 책임자 |
 | 운영·대응 | 취약점 접수, 분석·수정·공지, 근본 원인 분석, 결과를 요구사항·기준에 반영 | 보안 권고, 원인 분석 기록 | 제품 보안 조직, 개발자 |
@@ -136,10 +136,10 @@ flowchart LR
 |------|------|-----------|
 | 개발자 | 보안 요구사항 구현, Secure Coding, 리뷰, 발견사항 수정 | 보안 교육 부족, 수정 방법을 모름 |
 | 보안 챔피언(Security Champion) | 개발 팀 안에서 보안 질문의 첫 창구, 위협 모델링·리뷰 참여 | 시간 배정 없이 이름만 지정 |
-| 애플리케이션 보안 담당(AppSec(Application Security)) | 기준·도구 선정, 결과 분류 지원, 고위험 변경 검토, 예외 판단 지원 | 모든 검토를 혼자 맡아 병목 |
+| 애플리케이션 보안 담당(AppSec:Application Security) | 기준·도구 선정, 결과 분류 지원, 고위험 변경 검토, 예외 판단 지원 | 모든 검토를 혼자 맡아 병목 |
 | 플랫폼·DevOps | 파이프라인·빌드 환경 보호, 안전한 템플릿·공통 구성요소 제공 | 파이프라인 권한 과다 |
 | 제품 책임자 | 보안 활동 일정 확보, 위험 소유자(Risk Owner)로 지정된 경우 잔여 위험 승인 | 일정 압박으로 보안 항목을 계속 미룸 |
-| 제품 보안 조직(PSIRT(Product Security Incident Response Team)) | 출시 후 취약점 접수·처리·공지 | 접수 창구 부재, 개발과 연결 안 됨 |
+| 제품 보안 조직(PSIRT:Product Security Incident Response Team) | 출시 후 취약점 접수·처리·공지 | 접수 창구 부재, 개발과 연결 안 됨 |
 
 - 보안 챔피언은 공식 자격이나 직책이 아니라 업계에서 널리 쓰는 조직 운영 실천이다. 보안 담당이 모든 팀을 직접 지원할 수 없을 때 개발 팀과 보안 팀을 잇고 지식을 팀 안으로 옮긴다.
 - 잔여 위험의 **수용·승인 권한**은 보안 담당에게 자동으로 있는 것이 아니라, 조직의 위험 관리(Risk Management) 정책이 지정한 위험 소유자 또는 승인 권한자에게 둔다. 제품·사업·시스템 책임자 중 누가 맡을지는 조직마다 다르다. 보안 담당은 위험 분석과 통제 대책을 제시하고, 승인 권한자가 조직의 위험 허용 수준(Risk Tolerance)을 고려해 수용 여부를 결정한다.

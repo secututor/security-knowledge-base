@@ -7,7 +7,7 @@ Attack Tree(공격 트리)는 **공격자의 목표 하나를 뿌리(root)에 �
 가장 아래의 잎(leaf)은 공격자가 실제로 하는 구체적인 행동이 된다.
 
 Bruce Schneier가 *Dr. Dobb's Journal*에 발표한 "Attack Trees"로 널리 알려졌다. 그 글의 대표 예시가 "금고를 연다"는 목표를 자물쇠 따기·비밀번호(조합) 알아내기·절단하기·금고를 부적절하게 설치하기로 나누는 트리다.
-구조는 안전 공학에서 사고 원인을 분석하는 결함 트리 분석(FTA(Fault Tree Analysis))과 닮았다. 둘 다 최상위 사건을 하위 사건으로 나누고 AND·OR로 잇지만, 같은 기법은 아니다. 결함 트리가 "사고가 어떻게 일어날 수 있나"를 묻는다면, 공격 트리는 "공격자가 어떻게 목표를 이룰 수 있나"를 묻는다.
+구조는 안전 공학에서 사고 원인을 분석하는 결함 트리 분석(FTA:Fault Tree Analysis)과 닮았다. 둘 다 최상위 사건을 하위 사건으로 나누고 AND·OR로 잇지만, 같은 기법은 아니다. 결함 트리가 "사고가 어떻게 일어날 수 있나"를 묻는다면, 공격 트리는 "공격자가 어떻게 목표를 이룰 수 있나"를 묻는다.
 
 [STRIDE](stride.md)가 설계 요소마다 넓게 훑는 방식이라면, Attack Tree는 **핵심 목표 하나를 깊게** 판다.
 그래서 "결제 시스템이 뚫리면 회사가 망한다"처럼 반드시 지켜야 할 목표가 있을 때, 그 목표에 이르는 경로 중 가장 쉬운 것이 무엇인지 찾는 데 쓴다.
@@ -136,7 +136,7 @@ flowchart TD
 
 | 영역 | 뿌리 목표 예 | 주요 가지 |
 |------|--------------|-----------|
-| Web·API | 다른 고객 주문 정보 열람 | 객체 ID 변경(BOLA(Broken Object Level Authorization)), 관리자 계정 탈취, DB 백업 유출 |
+| Web·API | 다른 고객 주문 정보 열람 | 객체 ID 변경(BOLA:Broken Object Level Authorization), 관리자 계정 탈취, DB 백업 유출 |
 | Cloud | 고객 데이터 저장소 유출 | 공개 설정된 버킷, 유출된 액세스 키, 과도한 권한 역할 위임, 스냅숏 공유 |
 | 5G | 특정 가입자 위치 추적 | 영구 식별자 노출([SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md)), 가짜 기지국([False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md)), 임시 식별자 추적([Temporary Identity Tracking](../../5g-security/security-risks/01-ue-privacy/01-07-Temporary_Identity_Tracking.md)) |
 | AI | 에이전트를 통해 사내 문서 외부 유출 | 직접 프롬프트 주입, 검색 문서에 숨긴 지시(간접 주입), 과도한 도구 권한, 응답의 링크·이미지를 통한 전송 |

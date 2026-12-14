@@ -25,7 +25,7 @@
 
 | 구현 영역 → / 기능 ↓ | 관리적 (Administrative) | 기술적 (Technical) | 물리적 (Physical) |
 |------|------|------|------|
-| 예방 (Preventive) | 직무 분리(SoD(Separation of Duties)), 채용 심사 | 접근 통제(Access Control), 암호화, MFA(Multi-Factor Authentication) | 출입문 잠금, 울타리 |
+| 예방 (Preventive) | 직무 분리(SoD:Separation of Duties), 채용 심사 | 접근 통제(Access Control), 암호화, MFA(Multi-Factor Authentication) | 출입문 잠금, 울타리 |
 | 탐지 (Detective) | 접근 권한 정기 검토(회수는 교정), 감사 | 로그 감시, 침입 탐지 | CCTV(Closed-Circuit Television), 출입 기록 |
 | 교정 (Corrective) | 사고 대응(Incident Response) 절차, 징계 | 확인된 취약점(Vulnerability) 패치, 격리, 악성코드 제거 | 손상 설비 교체 |
 
@@ -68,7 +68,7 @@ flowchart LR
 | *ISO/IEC 27001:2022* | ISMS(Information Security Management System) **요구사항**. 인증 심사의 기준 | 관리체계(조직 상황·범위, 리더십, 위험 평가·처리 기획, 지원, 운영, 성과 평가, 개선)를 수립·구현·유지·개선한다. 위험 처리(Risk Treatment)로 필요한 통제를 정한 뒤 참조 통제 목록과 비교해 빠진 통제가 없는지 확인한다 |
 | *ISO/IEC 27002:2022* | 정보보안 **통제 지침**. 그 자체로 인증 기준은 아님 | 27001이 참조하는 통제마다 속성, 목적, 구현 지침을 설명한다. 통제를 조직·인적·물리적·기술적 네 주제로 묶는다 |
 
-- 27001은 참조 통제를 모두 적용하라고 요구하지 않는다. 참조 목록은 누락을 확인하는 기준이지 고정 목록이 아니다. 조직은 위험 처리 결과로 고른 통제와 선정 근거, 구현 여부, 제외한 참조 통제의 사유를 **적용성 보고서(SoA(Statement of Applicability))**에 적는다. 참조 목록에 없는 통제라도 위험 처리상 필요하면 SoA에 넣는다 → [Risk Treatment](../threat-modeling/risk-treatment.md)
+- 27001은 참조 통제를 모두 적용하라고 요구하지 않는다. 참조 목록은 누락을 확인하는 기준이지 고정 목록이 아니다. 조직은 위험 처리 결과로 고른 통제와 선정 근거, 구현 여부, 제외한 참조 통제의 사유를 **적용성 보고서(SoA:Statement of Applicability)**에 적는다. 참조 목록에 없는 통제라도 위험 처리상 필요하면 SoA에 넣는다 → [Risk Treatment](../threat-modeling/risk-treatment.md)
 - 27002는 통제마다 다섯 가지 속성을 붙여, 조직이 필요한 관점으로 통제를 다시 묶어 볼 수 있게 한다.
 
 | 속성 | 값의 예 |

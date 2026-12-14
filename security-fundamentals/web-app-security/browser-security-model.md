@@ -72,12 +72,12 @@ SOP(Same-Origin Policy, 동일 출처 정책)는 **한 Origin의 스크립트가
 
 - **SOP는 읽기를 막지, 요청을 막지 않는다.** 그래서 상태를 바꾸는 요청은 서버가 직접 CSRF 방어를 해야 한다.
 - 끼워 넣기가 허용된다고 그 내용을 읽을 수 있는 것은 아니다. 다른 Origin 스크립트를 불러와 실행할 수는 있어도 그 소스를 읽지는 못한다. 다만 이미지 크기·로딩 성공 여부처럼 제한적인 정보는 새어 나갈 수 있어, SOP가 모든 교차 출처 정보 노출을 막는 장치는 아니다.
-- 같은 Origin 안에서는 제한이 없다. 같은 Origin의 어느 페이지에서든 스크립트 주입(XSS(Cross-Site Scripting))이 생기면 SOP는 아무것도 막지 못한다. 사용자 업로드 콘텐츠처럼 위험한 내용은 **별도 Origin(별도 도메인)** 에서 제공하는 것이 좋다.
+- 같은 Origin 안에서는 제한이 없다. 같은 Origin의 어느 페이지에서든 스크립트 주입(XSS:Cross-Site Scripting)이 생기면 SOP는 아무것도 막지 못한다. 사용자 업로드 콘텐츠처럼 위험한 내용은 **별도 Origin(별도 도메인)** 에서 제공하는 것이 좋다.
 - 창 사이 통신 `postMessage`는 다른 Origin과 메시지를 주고받는 허용된 통로다. 받는 쪽은 `event.origin`을 확인하고 메시지의 구조와 허용된 명령인지도 검증하며, 보내는 쪽은 대상 Origin을 `*` 대신 명시한다.
 
 ### 3.3 Site와 쿠키 전송 — SameSite
 
-쿠키의 전송 범위는 Origin이 아니라 **Site** 기준으로 판단하는 경우가 많다. Site는 대략 **스킴 + 등록 가능한 도메인**(예: `example.com`, `example.co.kr`)이다. 등록 가능한 도메인은 공개 접미사 목록(PSL(Public Suffix List))으로 정한다.
+쿠키의 전송 범위는 Origin이 아니라 **Site** 기준으로 판단하는 경우가 많다. Site는 대략 **스킴 + 등록 가능한 도메인**(예: `example.com`, `example.co.kr`)이다. 등록 가능한 도메인은 공개 접미사 목록(PSL:Public Suffix List)으로 정한다.
 
 | 비교 | 같은 Origin | 같은 Site |
 |------|:---:|:---:|

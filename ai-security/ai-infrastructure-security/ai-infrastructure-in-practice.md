@@ -50,11 +50,11 @@ flowchart LR
 
 | 배포 형태 | 조직이 먼저 볼 것 | 공급자 쪽은 무엇으로 확인하는가 | 관련 문서 |
 |----------|----------------|---------------------------|---------|
-| 외부 모델 API | 호출 키·게이트웨이, 입력 데이터 범위, 출력 처리, 프롬프트·색인·도구 구성, 모델 변경 감지, 기록 | 계약·데이터 처리 조건, 보안 보고서, 변경 통지 | 03, 06, 07, [AI Third-Party & Supply Chain Governance](../ai-governance/ai-third-party-supply-chain-governance.md) |
-| 관리형 AI 플랫폼 | 계정·권한, 네트워크 노출, 모델 저장소(Model Registry)·배포 권한, 키, 로그 활성화, 플랫폼 기능의 설정 | 공동 책임 문서, 인증·보고서 | 01, 04, 05, 06, 07 |
-| 자체 운영(클라우드 인스턴스) | 위 항목 + 서빙 소프트웨어·이미지·드라이버 패치, 가속기 공유 방식, 클러스터 | 인스턴스 아래 계층(물리·하이퍼바이저)의 사업자 보고서 | 02, 03, 04, 05 |
-| 자체 운영(온프렘) | 위 항목 + 가속기·펌웨어·고속 연결·관리 경로·물리 환경 | 장비 제조사의 보안 공지·지원(공지는 조직의 패치 적용을 증명하지 않으므로 내부 적용 기록과 함께) | 02, 07, 08 |
-| 엣지·장치 배포 | 모델 파일 보호, 서명 업데이트(오프라인 포함)와 실패 시 복구, 추출 위험, 장치 신원·자격 증명(Credential) 폐기, 분실·탈취 시 보호, 원격 관리 채널 | 장치 제조사의 보안 기능·펌웨어 지원 기간·취약점(Vulnerability) 대응 정책·초기화 절차 | 05, 06 |
+| 외부 모델 API | 호출 키·게이트웨이, 입력 데이터 범위, 출력 처리, 프롬프트·색인·도구 구성, 모델 변경 감지, 기록 | 계약·데이터 처리 조건, 보안 보고서, 변경 통지 | [03](model-serving-inference-security.md), [06](ai-workload-identity-access.md), [07](ai-telemetry-detection-posture.md), [AI Third-Party & Supply Chain Governance](../ai-governance/ai-third-party-supply-chain-governance.md) |
+| 관리형 AI 플랫폼 | 계정·권한, 네트워크 노출, 모델 저장소(Model Registry)·배포 권한, 키, 로그 활성화, 플랫폼 기능의 설정 | 공동 책임 문서, 인증·보고서 | [01](ai-infrastructure-fundamentals.md), [04](mlops-llmops-pipeline-security.md), [05](model-data-asset-protection.md), [06](ai-workload-identity-access.md), [07](ai-telemetry-detection-posture.md) |
+| 자체 운영(클라우드 인스턴스) | 위 항목 + 서빙 소프트웨어·이미지·드라이버 패치, 가속기 공유 방식, 클러스터 | 인스턴스 아래 계층(물리·하이퍼바이저)의 사업자 보고서 | [02](gpu-accelerator-security.md), [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md), [05](model-data-asset-protection.md) |
+| 자체 운영(온프렘) | 위 항목 + 가속기·펌웨어·고속 연결·관리 경로·물리 환경 | 장비 제조사의 보안 공지·지원(공지는 조직의 패치 적용을 증명하지 않으므로 내부 적용 기록과 함께) | [02](gpu-accelerator-security.md), [07](ai-telemetry-detection-posture.md), [08](ai-incident-response-recovery.md) |
+| 엣지·장치 배포 | 모델 파일 보호, 서명 업데이트(오프라인 포함)와 실패 시 복구, 추출 위험, 장치 신원·자격 증명(Credential) 폐기, 분실·탈취 시 보호, 원격 관리 채널 | 장치 제조사의 보안 기능·펌웨어 지원 기간·취약점(Vulnerability) 대응 정책·초기화 절차 | [05](model-data-asset-protection.md), [06](ai-workload-identity-access.md) |
 
 - 외부 모델 API만 쓰는 조직도 **자기 애플리케이션의 프롬프트·검색·도구 구성, 사용자·서비스 신원(Service Identity), 호출 권한, 업무 기록과 사용량 관리**는 직접 책임진다. 모델 내부 운영·실행 기록과 플랫폼 기능의 책임은 계약과 서비스 구성에 따라 공급자와 나뉜다. 공급자 보안 보고서는 고객 쪽 설정까지 보증하지 않는다. "인프라가 없다"는 이유로 점검을 생략하지 않는다 → [MLOps & LLMOps Pipeline Security 3.8 LLMOps에서 더해지는 요소](mlops-llmops-pipeline-security.md#38-llmops에서-더해지는-요소).
 - 배포 형태가 여럿 섞인 경우(외부 API + 자체 색인 + 관리형 학습) 형태마다 표를 따로 적용하고, 형태 사이의 데이터 이동 경로를 따로 본다.

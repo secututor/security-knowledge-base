@@ -4,8 +4,8 @@
 
 ## 1. 개요 (What)
 
-업무 영향 분석(BIA(Business Impact Analysis))은 **제품·서비스나 업무 활동의 중단이 시간이 지남에 따라 조직에 미치는 영향을 분석해, 업무 연속성(BC(Business Continuity))의 우선순위와 요구사항을 정하는 활동**이다. 쉽게 말해 무엇을 얼마나 빨리, 어느 수준까지 되살려야 하는지 정한다.
-주요 결과는 영향이 받아들일 수 없게 되는 시점(최대 허용 중단 시간), 우선순위 활동과 그 재개 목표 시간·최소 운영 수준, 필요한 자원과 의존성이며, 그 자원에 필요한 복구 목표 시간(RTO(Recovery Time Objective))과 해당하는 경우 데이터의 복구 목표 시점(RPO(Recovery Point Objective))도 정한다. 이것이 이후 복구 전략(Recovery Strategy)과 계획의 기준이 된다.
+업무 영향 분석(BIA:Business Impact Analysis)은 **제품·서비스나 업무 활동의 중단이 시간이 지남에 따라 조직에 미치는 영향을 분석해, 업무 연속성(BC:Business Continuity)의 우선순위와 요구사항을 정하는 활동**이다. 쉽게 말해 무엇을 얼마나 빨리, 어느 수준까지 되살려야 하는지 정한다.
+주요 결과는 영향이 받아들일 수 없게 되는 시점(최대 허용 중단 시간), 우선순위 활동과 그 재개 목표 시간·최소 운영 수준, 필요한 자원과 의존성이며, 그 자원에 필요한 복구 목표 시간(RTO:Recovery Time Objective)과 해당하는 경우 데이터의 복구 목표 시점(RPO:Recovery Point Objective)도 정한다. 이것이 이후 복구 전략(Recovery Strategy)과 계획의 기준이 된다.
 
 병원 응급실의 환자 분류(트리아지)와 비슷하다. 모든 환자를 동시에 치료할 수 없으니 얼마나 빨리 악화되는지를 보고 순서를 정한다. BIA도 모든 업무를 동시에 복구할 수 없다는 전제에서, **중단이 길어질수록 피해가 빨리 커지는 업무**를 먼저 찾는다.
 
@@ -44,7 +44,7 @@
 | 쓰임 | 복구 전략·계획의 기준 | 예방 통제와 대비 수준 결정 |
 
 - *ISO 22301*은 업무 영향 분석과 위험 평가를 함께 수행하도록 요구하며, 수행 순서를 일률적으로 정하지 않는다. 다만 연속성 관점의 위험 평가는 우선순위 활동과 그 자원에 대한 중단 위험을 다루므로, 업무 영향 분석 결과가 주요 입력이 된다.
-- 위험 평가 일반은 [Risk Assessment](../threat-modeling/risk-assessment.md)에 있다. 업무 연속성 관점의 위험 평가는 중단을 일으킬 수 있는 위험과, BIA에서 찾은 단일 실패 지점(SPOF(Single Point of Failure))·집중 위험에 초점을 둔다.
+- 위험 평가 일반은 [Risk Assessment](../threat-modeling/risk-assessment.md)에 있다. 업무 연속성 관점의 위험 평가는 중단을 일으킬 수 있는 위험과, BIA에서 찾은 단일 실패 지점(SPOF:Single Point of Failure)·집중 위험에 초점을 둔다.
 
 ### 2.3 분석의 흐름
 
@@ -158,7 +158,7 @@ flowchart LR
 | 내부 업무 | 이 활동이 기대는 다른 부서의 활동 | 출고는 재고 확인 업무에 의존 |
 
 - **의존 관계는 방향이 있다.** 업무 재개에 필요한 하위 자원은 그 업무의 RTO를 충족할 수 있도록 복구 순서와 목표를 설계한다. 예를 들어 결제 업무의 RTO가 4시간인데 대체 수단 없이 기대는 인증 서비스의 RTO가 8시간이면 결제 목표는 지킬 수 없다. 대체 자원이나 우회 절차가 있으면 예외가 될 수 있으므로, 통합 단계에서 이런 모순을 찾아 근거와 함께 고친다. 일반적인 설계 원칙이며 표준이 정한 산식은 아니다.
-- **보안 구성요소도 의존 대상이다.** 신원 관리(IdP(Identity Provider)), 키 관리(Key Management), DNS(Domain Name System), 로그 수집, 원격 접속 경로는 거의 모든 업무가 기대는 공통 자원이다. 이들이 BIA에서 빠지면 업무 시스템은 복구해도 아무도 로그인하지 못한다 → [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)
+- **보안 구성요소도 의존 대상이다.** 신원 관리(IdP:Identity Provider), 키 관리(Key Management), DNS(Domain Name System), 로그 수집, 원격 접속 경로는 거의 모든 업무가 기대는 공통 자원이다. 이들이 BIA에서 빠지면 업무 시스템은 복구해도 아무도 로그인하지 못한다 → [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)
 - 한 사람의 지식에 기대는 활동(문서화되지 않은 절차, 한 명만 가진 권한)은 사람 자원의 단일 실패 지점으로 표시한다.
 - 자산 목록이 있으면 의존 관계 파악의 출발점이 된다 → [Asset & Data Security Fundamentals](../asset-data-security/asset-data-fundamentals.md)
 

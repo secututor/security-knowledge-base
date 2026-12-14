@@ -16,11 +16,11 @@
 
 | 활동 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 저장소 보호 (Storage Security) | 데이터를 어떤 저장소에 두고, 그 저장소는 어떻게 노출되는가? | 저장소 유형(객체·볼륨·파일·데이터베이스·임시·장기 보관), 유형별 위협, 공개 설정과 접근 경로, 데이터 분산(Data Dispersion), 스냅숏(Snapshot)과 복제본의 접근 | 01 |
-| 암호화와 키 관리 (Encryption & Key Management) | 누가 데이터를 복호화할 수 있는가? | 저장·전송 중 암호화(Encryption in Transit)의 클라우드 적용, 서버 측과 클라이언트 측 암호화(Client-side Encryption), 사업자 관리 키(Provider-Managed Key)·고객 관리 키(Customer-Managed Key)·외부 키 저장소, 키 관리 서비스(KMS(Key Management Service))와 클라우드 HSM(Hardware Security Module)의 책임 경계, 키 권한과 회전·폐기 | 02 |
-| 비밀·인증서 관리 (Secrets & Certificates) | 접속 정보와 인증서를 어디에 두고 어떻게 바꾸는가? | 비밀 저장·주입·회전, 코드·이미지·설정에 남는 비밀, 인증서 발급·갱신·폐기와 만료 장애, 사설 인증 기관(CA(Certificate Authority)) 서비스 | 03 |
-| 데이터 거버넌스 (Data Governance) | 데이터가 어디에 무엇이 있고 어디로 흐르는가? | 수명주기 단계별 통제, 데이터 위치·지역·계정 간 흐름, 구조·반정형·비정형 데이터 발견(Data Discovery), 데이터 매핑과 태깅, 문서 권한 관리(IRM(Information Rights Management)), 마스킹·토큰화(Tokenization)·데이터 유출 방지(DLP(Data Loss Prevention))의 배치 | 04 |
-| 백업·보관·보존 (Backup, Archive & Retention) | 사고 뒤에 되돌릴 수 있고, 보관과 삭제가 정책대로 되는가? | 백업·스냅숏·복제·아카이브의 구분, 보존 정책과 수명주기 규칙(Lifecycle Rule), 변경 불가 저장(Immutable Storage)과 객체 잠금(Object Lock), 계정 분리 백업, 법적 보존(Legal Hold), 복구 시험, 삭제와 잔존 사본 | 05 |
+| 저장소 보호 (Storage Security) | 데이터를 어떤 저장소에 두고, 그 저장소는 어떻게 노출되는가? | 저장소 유형(객체·볼륨·파일·데이터베이스·임시·장기 보관), 유형별 위협, 공개 설정과 접근 경로, 데이터 분산(Data Dispersion), 스냅숏(Snapshot)과 복제본의 접근 | [01](cloud-storage-security.md) |
+| 암호화와 키 관리 (Encryption & Key Management) | 누가 데이터를 복호화할 수 있는가? | 저장·전송 중 암호화(Encryption in Transit)의 클라우드 적용, 서버 측과 클라이언트 측 암호화(Client-side Encryption), 사업자 관리 키(Provider-Managed Key)·고객 관리 키(Customer-Managed Key)·외부 키 저장소, 키 관리 서비스(KMS:Key Management Service)와 클라우드 HSM(Hardware Security Module)의 책임 경계, 키 권한과 회전·폐기 | [02](cloud-encryption-key-management.md) |
+| 비밀·인증서 관리 (Secrets & Certificates) | 접속 정보와 인증서를 어디에 두고 어떻게 바꾸는가? | 비밀 저장·주입·회전, 코드·이미지·설정에 남는 비밀, 인증서 발급·갱신·폐기와 만료 장애, 사설 인증 기관(CA:Certificate Authority) 서비스 | [03](cloud-secrets-certificates.md) |
+| 데이터 거버넌스 (Data Governance) | 데이터가 어디에 무엇이 있고 어디로 흐르는가? | 수명주기 단계별 통제, 데이터 위치·지역·계정 간 흐름, 구조·반정형·비정형 데이터 발견(Data Discovery), 데이터 매핑과 태깅, 문서 권한 관리(IRM:Information Rights Management), 마스킹·토큰화(Tokenization)·데이터 유출 방지(DLP:Data Loss Prevention)의 배치 | [04](cloud-data-governance.md) |
+| 백업·보관·보존 (Backup, Archive & Retention) | 사고 뒤에 되돌릴 수 있고, 보관과 삭제가 정책대로 되는가? | 백업·스냅숏·복제·아카이브의 구분, 보존 정책과 수명주기 규칙(Lifecycle Rule), 변경 불가 저장(Immutable Storage)과 객체 잠금(Object Lock), 계정 분리 백업, 법적 보존(Legal Hold), 복구 시험, 삭제와 잔존 사본 | [05](cloud-backup-archive-retention.md) |
 
 - 다섯 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제로는 한 데이터가 저장소(01)에 있고, 키(02)로 보호되고, 접속 정보(03)로 접근되고, 정책(04)에 따라 흐르고, 백업(05)으로 복제되므로 문제가 한 활동에서 끝나지 않는다.
 
@@ -152,17 +152,17 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 키 관리 | 지침 | *NIST SP 800-57 Part 1 Rev. 5* — 키 유형·수명주기·사용 기간·키 침해 대응 등 키 관리 일반 지침 | 02, 03, 05 |
-| 암호 모듈 | 표준 | *FIPS 140-3* — 암호 모듈의 보안 요구. 클라우드 키 관리 서비스·HSM의 검증 주장은 인증서가 적용되는 모듈, 버전, 운영 환경, 승인 모드(Approved Mode), 알고리즘 범위를 확인해야 하며, 서비스 전체나 모든 데이터 처리 경로의 보증이 아님 | 02 |
-| 저장 보안 | 국제표준 | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호를 다루는 저장 보안 표준. 유료 표준이므로 명칭·역할만 둔다 | 01, 05 |
-| 저장 인프라 | 지침 | *NIST SP 800-209* — 저장 인프라의 보안 지침. 개정판 Rev. 1은 초기 공개 초안(Initial Public Draft)이며 최종판이 아니므로 현행 최종 지침과 구분해 참조 | 01 |
-| 클라우드 통제 지침 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 이용자·제공자별 보안 통제 지침. 유료 표준 | 01~05 |
-| 클라우드 개인정보 | 국제표준 | *ISO/IEC 27018* — 퍼블릭 클라우드에서 개인정보 처리자(PII Processor)로 활동하는 사업자를 위한 보호 지침. 유료 표준 | 04, 05 |
-| 클라우드 통제 | 업계 지침 | CSA CCM 4.1 — 암호화·키 관리(CEK), 데이터 보안·개인정보 수명주기 관리(DSP, 영문 도메인 명칭 Data Security and Privacy Lifecycle Management), 업무 연속성 관리와 운영 복원력(BCR) 등의 도메인 | 01~05 |
-| 매체 삭제 | 지침 | *NIST SP 800-88 Rev. 2* — 매체 삭제 프로그램과 Clear·Purge·Destroy 방법. 암호 삭제는 Purge의 한 기법으로 다룸 | 05 |
-| 비상 계획 | 지침 | *NIST SP 800-34 Rev. 1* — 백업·복구를 포함한 비상 계획 지침 | 05 |
-| 인증서 | 표준 | *RFC 5280* — X.509 인증서·인증서 폐기(Certificate Revocation) 목록 프로파일, *RFC 8555* — 인증서 자동 관리 프로토콜(ACME(Automatic Certificate Management Environment), 계정·발급·식별자 소유 검증·폐기) | 03 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) — 클라우드 저장소 접근·유출·파괴 관련 기법과 자격 증명 접근 기법. 모든 위협을 담은 완전한 목록이 아님 | 01, 03, 05 |
+| 키 관리 | 지침 | *NIST SP 800-57 Part 1 Rev. 5* — 키 유형·수명주기·사용 기간·키 침해 대응 등 키 관리 일반 지침 | [02](cloud-encryption-key-management.md), [03](cloud-secrets-certificates.md), [05](cloud-backup-archive-retention.md) |
+| 암호 모듈 | 표준 | *FIPS 140-3* — 암호 모듈의 보안 요구. 클라우드 키 관리 서비스·HSM의 검증 주장은 인증서가 적용되는 모듈, 버전, 운영 환경, 승인 모드(Approved Mode), 알고리즘 범위를 확인해야 하며, 서비스 전체나 모든 데이터 처리 경로의 보증이 아님 | [02](cloud-encryption-key-management.md) |
+| 저장 보안 | 국제표준 | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호를 다루는 저장 보안 표준. 유료 표준이므로 명칭·역할만 둔다 | [01](cloud-storage-security.md), [05](cloud-backup-archive-retention.md) |
+| 저장 인프라 | 지침 | *NIST SP 800-209* — 저장 인프라의 보안 지침. 개정판 Rev. 1은 초기 공개 초안(Initial Public Draft)이며 최종판이 아니므로 현행 최종 지침과 구분해 참조 | [01](cloud-storage-security.md) |
+| 클라우드 통제 지침 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 이용자·제공자별 보안 통제 지침. 유료 표준 | [01](cloud-storage-security.md)~[05](cloud-backup-archive-retention.md) |
+| 클라우드 개인정보 | 국제표준 | *ISO/IEC 27018* — 퍼블릭 클라우드에서 개인정보 처리자(PII Processor)로 활동하는 사업자를 위한 보호 지침. 유료 표준 | [04](cloud-data-governance.md), [05](cloud-backup-archive-retention.md) |
+| 클라우드 통제 | 업계 지침 | CSA CCM 4.1 — 암호화·키 관리(CEK), 데이터 보안·개인정보 수명주기 관리(DSP, 영문 도메인 명칭 Data Security and Privacy Lifecycle Management), 업무 연속성 관리와 운영 복원력(BCR) 등의 도메인 | [01](cloud-storage-security.md)~[05](cloud-backup-archive-retention.md) |
+| 매체 삭제 | 지침 | *NIST SP 800-88 Rev. 2* — 매체 삭제 프로그램과 Clear·Purge·Destroy 방법. 암호 삭제는 Purge의 한 기법으로 다룸 | [05](cloud-backup-archive-retention.md) |
+| 비상 계획 | 지침 | *NIST SP 800-34 Rev. 1* — 백업·복구를 포함한 비상 계획 지침 | [05](cloud-backup-archive-retention.md) |
+| 인증서 | 표준 | *RFC 5280* — X.509 인증서·인증서 폐기(Certificate Revocation) 목록 프로파일, *RFC 8555* — 인증서 자동 관리 프로토콜(ACME(Automatic Certificate Management Environment), 계정·발급·식별자 소유 검증·폐기) | [03](cloud-secrets-certificates.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) — 클라우드 저장소 접근·유출·파괴 관련 기법과 자격 증명 접근 기법. 모든 위협을 담은 완전한 목록이 아님 | [01](cloud-storage-security.md), [03](cloud-secrets-certificates.md), [05](cloud-backup-archive-retention.md) |
 
 - 성격 열의 구분은 [Cloud Posture & Compliance 3. 기준 표준](../posture-compliance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 표준의 요구와 사업자의 실제 구현은 다르다. 저장 서비스의 암호화 방식·기본값·키 통제 옵션은 사업자와 서비스마다 달라서, 각 문서는 일반 원리와 확인할 질문을 쓰고 사업자별 동작은 단정하지 않는다.

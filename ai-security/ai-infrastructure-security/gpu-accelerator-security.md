@@ -159,7 +159,7 @@ flowchart LR
 |------|------|
 | 서버 원격 관리 장치(BMC(Baseboard Management Controller) 등) | 전용 관리망, 강한 인증, 기본 자격 증명 변경, 펌웨어 갱신 |
 | 패브릭·스위치 관리 | 관리망 분리, 접근 기록 |
-| 클러스터 관리 도구 | 특권 접근 관리(PAM(Privileged Access Management)), 사용 기록 → [PAM](../../security-fundamentals/access-control/pam.md) |
+| 클러스터 관리 도구 | 특권 접근 관리(PAM:Privileged Access Management), 사용 기록 → [PAM](../../security-fundamentals/access-control/pam.md) |
 
 **물리 환경**
 

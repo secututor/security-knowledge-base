@@ -104,7 +104,7 @@ BSIMM은 여러 조직의 소프트웨어 보안 프로그램을 **관찰해, �
 |-----------|------|-------------|
 | Microsoft SDL(Security Development Lifecycle) | 한 제조사의 개발 보안 절차를 공개한 것 | 절차 설계의 참고 |
 | *ISO/IEC 27034* | 애플리케이션 보안을 조직·프로젝트 수준에서 관리하는 국제 표준 | 정보보호 관리체계와 연계 |
-| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS(Industrial Automation and Control Systems)) 제품의 보안 개발 수명주기 요구사항 | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
+| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS:Industrial Automation and Control Systems) 제품의 보안 개발 수명주기 요구사항 | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
 | OWASP DSOMM(DevSecOps Maturity Model) | DevSecOps 파이프라인 활동의 성숙도 | 자동화 중심 조직 |
 | OWASP ASVS | 애플리케이션 단위의 보안 요구사항 검증 기준 | 제품 검증·조달 요구사항 |
 

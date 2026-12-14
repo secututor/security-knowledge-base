@@ -1,6 +1,6 @@
 # Standards & Policy (표준과 정책)
 
-양자내성 암호(PQC(Post-Quantum Cryptography))의 **표준화와 기관별 전환 정책**을 다루는 하위 영역입니다.
+양자내성 암호(PQC:Post-Quantum Cryptography)의 **표준화와 기관별 전환 정책**을 다루는 하위 영역입니다.
 NIST 표준과 후속 표준화, 미국 정부 지침, 유럽·한국의 표준화와 전환 정책, 기관별 일정의 적용 대상과 차이를 정리합니다.
 
 ## 문서 목록

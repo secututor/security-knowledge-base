@@ -135,7 +135,7 @@ flowchart TD
 | 접근 | 출발점 | 맞는 경우 |
 |------|--------|-----------|
 | 위협 중심(Threat-oriented) | 위협 출처와 위협 사건 | 위협 모델링 결과가 있을 때, 표적 공격이 걱정될 때 |
-| 자산·영향 중심(Asset/Impact-oriented) | 핵심 자산과 치명적 영향 | 지켜야 할 자산이 분명할 때, 업무 연속성(BC(Business Continuity)) 관점 |
+| 자산·영향 중심(Asset/Impact-oriented) | 핵심 자산과 치명적 영향 | 지켜야 할 자산이 분명할 때, 업무 연속성(BC:Business Continuity) 관점 |
 | 취약점 중심(Vulnerability-oriented) | 알려진 취약점과 전제 조건 | 진단 결과가 많은 운영 중 시스템 |
 
 - 어느 방향에서 시작하든 결국 위협·취약점·자산·영향을 모두 연결해야 한다. 출발점은 **누락을 줄이는 순서**의 차이다.
@@ -224,11 +224,11 @@ flowchart TD
 
 ### 5.3 고전적 정량 지표: ALE
 
-정량 분석의 가장 단순한 형태는 연간 예상 손실(ALE(Annualized Loss Expectancy))이다.
+정량 분석의 가장 단순한 형태는 연간 예상 손실(ALE:Annualized Loss Expectancy)이다.
 
 | 지표 | 식 | 의미 |
 |------|----|------|
-| SLE(Single Loss Expectancy) | 자산 가치(AV(Asset Value)) × 노출 계수(EF(Exposure Factor)) | 한 번 발생할 때의 손실 |
+| SLE(Single Loss Expectancy) | 자산 가치(AV:Asset Value) × 노출 계수(EF:Exposure Factor) | 한 번 발생할 때의 손실 |
 | ARO(Annualized Rate of Occurrence) | 추정 | 1년에 발생할 것으로 예상되는 횟수 |
 | ALE | SLE × ARO | 1년 평균 예상 손실 |
 

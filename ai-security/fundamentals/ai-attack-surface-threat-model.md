@@ -72,7 +72,7 @@ flowchart LR
 | ⑤ 사용자 입력 | 프롬프트, 업로드 파일, 이미지·음성 | 서비스 사용 권한(일반 사용자도 해당) | 직접 프롬프트 인젝션(Prompt Injection), 정책 우회, 회피, 자원 소모 |
 | ⑥ 컨텍스트 조립 | 시스템 지시, 이력, 역할 표시 | 애플리케이션 코드·설정 접근 또는 입력을 통한 간접 영향 | 지시 유출, 역할 혼동 |
 | ⑦ 지식 저장소 | 검색 문서, 벡터 데이터베이스(Vector Database) | 문서 등록 권한, 수집 대상 콘텐츠 작성 | 간접 프롬프트 인젝션(Indirect Prompt Injection), 지식 오염, 권한 밖 문서 노출 |
-| ⑧ 추론 서빙 | 추론 API, 출력 확률값 | 질의 권한 | 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 모델 반전(Model Inversion), 서비스 거부(DoS(Denial of Service)) |
+| ⑧ 추론 서빙 | 추론 API, 출력 확률값 | 질의 권한 | 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 모델 반전(Model Inversion), 서비스 거부(DoS:Denial of Service) |
 | ⑨ 출력 사용처 | 화면 표시, 데이터베이스, 명령 실행, 사람의 판단 | 출력에 영향을 줄 수 있는 모든 입력 경로 | 출력을 통한 인젝션, 오정보 전파 |
 | ⑩ 도구·에이전트 | 도구 정의, 도구 결과, 메모리, 다른 에이전트 | 도구 서버 게시, 도구가 읽는 콘텐츠 작성 | 도구 오용, 데이터 유출, 메모리 오염(Memory Poisoning), 권한 혼동 |
 | 인프라 | 가속기, 스토리지, 네트워크, 관리 평면(Management Plane) | 공유 자원 사용, 관리 권한 | 메모리 잔류 데이터, 격리 실패, 관리 계정 탈취(Account Takeover) |

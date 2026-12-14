@@ -30,12 +30,12 @@ flowchart LR
 
 | 지점 | 무엇이 잘못되는가 | 대표 공격 | 문서 |
 |------|------------------|-----------|:---:|
-| 브라우저 | 다른 사이트의 스크립트·요청이 사용자 권한으로 동작 | XSS(Cross-Site Scripting), CSRF(Cross-Site Request Forgery), 클릭재킹 | 02, 04, 05 |
-| 경계 | 보안 헤더·TLS(Transport Layer Security)·노출 설정 누락, 경계 장비에만 의존 | 설정 오류, 우회 | 02, 09 |
-| 애플리케이션 | 요청한 사용자가 그 객체·기능을 쓸 수 있는지 확인하지 않음, 업무 규칙 우회 | BOLA(Broken Object Level Authorization), 업무 흐름 악용, 자동화 공격 | 07, 08 |
-| 해석기·저장소 | 외부 데이터가 질의·명령의 **코드 부분**으로 들어감 | SQL(Structured Query Language) Injection, OS(Operating System) 명령 주입, 템플릿 주입 | 03 |
-| 내부 서비스 | 서버가 공격자가 고른 목적지로 대신 요청 | SSRF(Server-Side Request Forgery) | 05 |
-| 파일·파서 | 파일 이름·형식·구조를 믿고 처리 | 경로 조작(Path Traversal), XXE(XML(Extensible Markup Language) External Entity), 안전하지 않은 역직렬화(Deserialization) | 06 |
+| 브라우저 | 다른 사이트의 스크립트·요청이 사용자 권한으로 동작 | XSS(Cross-Site Scripting), CSRF(Cross-Site Request Forgery), 클릭재킹 | [02](browser-security-model.md), [04](cross-site-scripting.md), [05](request-forgery.md) |
+| 경계 | 보안 헤더·TLS(Transport Layer Security)·노출 설정 누락, 경계 장비에만 의존 | 설정 오류, 우회 | [02](browser-security-model.md), [09](web-app-security-in-practice.md) |
+| 애플리케이션 | 요청한 사용자가 그 객체·기능을 쓸 수 있는지 확인하지 않음, 업무 규칙 우회 | BOLA(Broken Object Level Authorization), 업무 흐름 악용, 자동화 공격 | [07](api-security.md), [08](business-logic-automated-threats.md) |
+| 해석기·저장소 | 외부 데이터가 질의·명령의 **코드 부분**으로 들어감 | SQL(Structured Query Language) Injection, OS(Operating System) 명령 주입, 템플릿 주입 | [03](injection.md) |
+| 내부 서비스 | 서버가 공격자가 고른 목적지로 대신 요청 | SSRF(Server-Side Request Forgery) | [05](request-forgery.md) |
+| 파일·파서 | 파일 이름·형식·구조를 믿고 처리 | 경로 조작(Path Traversal), XXE(XML(Extensible Markup Language) External Entity), 안전하지 않은 역직렬화(Deserialization) | [06](file-parser-attacks.md) |
 
 ### 1.2 웹 취약점을 묶는 세 가지 질문
 
@@ -102,7 +102,7 @@ API Security Top 10은 API에서 특히 자주 드러나는 위험을 고른 목
 |:---:|------|-----------|:---:|
 | 01 | [Web Security Fundamentals](web-security-fundamentals.md) | 웹 애플리케이션 구성과 요청 경로, HTTP(Hypertext Transfer Protocol) 요청·응답과 상태 관리, 신뢰 경계와 공격 표면(Attack Surface), 취약점 분류 체계(OWASP Top 10·CWE(Common Weakness Enumeration)·CAPEC(Common Attack Pattern Enumeration and Classification))의 관계 | 핵심 |
 | 02 | [Browser Security Model](browser-security-model.md) | Origin과 SOP(Same-Origin Policy), Site와 쿠키 `SameSite`, CORS(Cross-Origin Resource Sharing), CSP(Content Security Policy), 보안 응답 헤더(HSTS(HTTP Strict Transport Security)·클릭재킹 방어 등) | 핵심 |
-| 03 | [Injection](injection.md) | 데이터가 명령으로 해석되는 구조, SQL·NoSQL·OS 명령·LDAP(Lightweight Directory Access Protocol)·템플릿 주입(SSTI(Server-Side Template Injection)), 매개변수화·허용 목록(Allowlist)·최소 권한(Least Privilege) | 핵심 |
+| 03 | [Injection](injection.md) | 데이터가 명령으로 해석되는 구조, SQL·NoSQL·OS 명령·LDAP(Lightweight Directory Access Protocol)·템플릿 주입(SSTI:Server-Side Template Injection), 매개변수화·허용 목록(Allowlist)·최소 권한(Least Privilege) | 핵심 |
 | 04 | [Cross-Site Scripting](cross-site-scripting.md) | Reflected·Stored·DOM(Document Object Model) 기반 XSS, 출력 맥락별 인코딩, 자동 이스케이프 템플릿과 HTML(Hypertext Markup Language) 정제, CSP·Trusted Types | 핵심 |
 | 05 | [Request Forgery — CSRF·SSRF](request-forgery.md) | 요청 주체의 혼동, CSRF와 `SameSite`·토큰·Origin 확인, SSRF와 내부·메타데이터 주소, 목적지 허용 목록·네트워크 분리(Network Segmentation) | 핵심 |
 | 06 | [File & Parser Attacks](file-parser-attacks.md) | 파일 업로드, 경로 조작, XXE, 안전하지 않은 역직렬화, 구성 요소 간 해석 차이 | 확장 |
@@ -164,21 +164,21 @@ API 보안(07)은 업무 논리·자동화 위협(08)으로 넓어진다. 모두
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 웹 위험 목록 | OWASP Top 10:2025 (최신 정식판) | 01, 1.3 |
-| API 위험 목록 | OWASP API Security Top 10 2023 | 07, 1.4 |
-| 검증 요구사항 | OWASP ASVS 5.0 (안정판) | 09 |
-| 점검 방법 | OWASP WSTG — 안정판 4.2 기준. 5.0은 개발 중이라 기준에서 제외 | 09 |
-| 방어 구현 지침 | OWASP Cheat Sheet Series (주제별 방어 지침 모음) | 02~08 |
-| 자동화 위협 | OWASP Automated Threats to Web Applications — 자동화된 소프트웨어로 정상 기능을 대량·비정상적으로 쓰는 행위까지 포함한 분류 | 08 |
-| HTTP | *RFC 9110* HTTP Semantics (Internet Standard) | 01 |
-| Origin | *RFC 6454* The Web Origin Concept (Proposed Standard) | 02 |
-| 쿠키 | *RFC 6265* (Proposed Standard), *draft-ietf-httpbis-rfc6265bis* (Internet-Draft, 아직 RFC 아님) | 02, 05 |
-| CORS | WHATWG *Fetch Standard* (Living Standard) | 02 |
-| CSP | W3C *Content Security Policy Level 3* (Working Draft) | 02, 04 |
-| HSTS | *RFC 6797* (Proposed Standard) | 02 |
-| 결함·공격 분류 | MITRE CWE, MITRE CAPEC | 01 |
-| API 명세 | OpenAPI Specification | 07 |
-| LLM 애플리케이션 출력 처리 | OWASP LLM Top 10 2026 | 09 |
+| 웹 위험 목록 | OWASP Top 10:2025 (최신 정식판) | [01](web-security-fundamentals.md), 1.3 |
+| API 위험 목록 | OWASP API Security Top 10 2023 | [07](api-security.md), 1.4 |
+| 검증 요구사항 | OWASP ASVS 5.0 (안정판) | [09](web-app-security-in-practice.md) |
+| 점검 방법 | OWASP WSTG — 안정판 4.2 기준. 5.0은 개발 중이라 기준에서 제외 | [09](web-app-security-in-practice.md) |
+| 방어 구현 지침 | OWASP Cheat Sheet Series (주제별 방어 지침 모음) | [02](browser-security-model.md)~[08](business-logic-automated-threats.md) |
+| 자동화 위협 | OWASP Automated Threats to Web Applications — 자동화된 소프트웨어로 정상 기능을 대량·비정상적으로 쓰는 행위까지 포함한 분류 | [08](business-logic-automated-threats.md) |
+| HTTP | *RFC 9110* HTTP Semantics (Internet Standard) | [01](web-security-fundamentals.md) |
+| Origin | *RFC 6454* The Web Origin Concept (Proposed Standard) | [02](browser-security-model.md) |
+| 쿠키 | *RFC 6265* (Proposed Standard), *draft-ietf-httpbis-rfc6265bis* (Internet-Draft, 아직 RFC 아님) | [02](browser-security-model.md), [05](request-forgery.md) |
+| CORS | WHATWG *Fetch Standard* (Living Standard) | [02](browser-security-model.md) |
+| CSP | W3C *Content Security Policy Level 3* (Working Draft) | [02](browser-security-model.md), [04](cross-site-scripting.md) |
+| HSTS | *RFC 6797* (Proposed Standard) | [02](browser-security-model.md) |
+| 결함·공격 분류 | MITRE CWE, MITRE CAPEC | [01](web-security-fundamentals.md) |
+| API 명세 | OpenAPI Specification | [07](api-security.md) |
+| LLM 애플리케이션 출력 처리 | OWASP LLM Top 10 2026 | [09](web-app-security-in-practice.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 
@@ -204,5 +204,5 @@ API 보안(07)은 업무 논리·자동화 위협(08)으로 넓어진다. 모두
 | PKI & Identity | 로그인 API를 겨냥한 자격 증명(Credential) 공격, 세션 쿠키 탈취, 토큰 검증 누락 → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | Security Operations | 웹 서버·WAF·애플리케이션 로그, 비정상 API 호출과 계정 탈취 탐지 → [Threat Detection](../security-operations/threat-detection.md) |
 | Cloud | SSRF로 메타데이터 서비스에 접근해 임시 자격 증명 탈취, API 게이트웨이와 관리형 WAF → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)로 상호작용하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful 서비스 구조를 쓴다(*3GPP TS 29.500*). 보안 아키텍처와 보호 절차는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 통신은 이 구조가 아니다. 객체·파라미터 조작, OAuth 2.0 토큰 오용, HTTP/2 자원 고갈(DoS(Denial of Service))은 웹·API 공격과 원리가 같다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md) |
+| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)로 상호작용하며, SBI는 HTTP/2와 JSON(JavaScript Object Notation) 기반의 RESTful 서비스 구조를 쓴다(*3GPP TS 29.500*). 보안 아키텍처와 보호 절차는 *3GPP TS 33.501 V19.7.0 (Release 19)*이 정한다. 사용자 평면 통신은 이 구조가 아니다. 객체·파라미터 조작, OAuth 2.0 토큰 오용, HTTP/2 자원 고갈(DoS:Denial of Service)은 웹·API 공격과 원리가 같다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md) |
 | AI | LLM 애플리케이션도 웹·API 위에서 동작한다. 모델 출력을 출력 문맥에 맞는 검증·인코딩 없이 HTML·질의·명령·파일 경로·요청 주소에 쓰면 XSS·주입·경로 조작·SSRF로 이어질 수 있다(OWASP LLM Top 10 2026 기준 LLM10:2026 Improper Output Handling). 도구 호출(Tool Calling)은 API 인가 문제가 된다 → [Improper Output Handling](../../ai-security/llm-security/improper-output-handling.md) |

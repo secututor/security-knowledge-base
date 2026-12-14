@@ -16,7 +16,7 @@
 | 상태마다 무엇으로 지키는가? | [3.5 저장 중 데이터](#35-저장-중-데이터), [3.6 전송 중 데이터](#36-전송-중-데이터), [3.7 사용 중 데이터](#37-사용-중-데이터) |
 | 통제 기준을 우리 환경에 어떻게 맞추는가? | [3.8 기준 선택과 범위 지정·조정](#38-기준-선택과-범위-지정조정) |
 
-- 수명주기의 끝인 보존 기간(Retention Period)과 삭제는 [Data Retention & Disposal](data-retention-disposal.md), 매체 삭제는 [Media Sanitization](media-sanitization.md), 데이터 유출 방지(DLP(Data Loss Prevention))·마스킹 같은 보호 기술은 [Data Protection Technologies](data-protection-technologies.md)에서 다룬다.
+- 수명주기의 끝인 보존 기간(Retention Period)과 삭제는 [Data Retention & Disposal](data-retention-disposal.md), 매체 삭제는 [Media Sanitization](media-sanitization.md), 데이터 유출 방지(DLP:Data Loss Prevention)·마스킹 같은 보호 기술은 [Data Protection Technologies](data-protection-technologies.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -43,11 +43,11 @@ flowchart LR
 | 상태 | 뜻 | 예 | 주된 위험 |
 |------|-----|-----|---------|
 | 저장 중 (Data at Rest) | 저장 매체에 기록되어 있는 데이터 | 데이터베이스, 파일 서버, 노트북 디스크, 백업, 클라우드 객체 저장소 | 매체 분실·도난, 저장소 무단 접근, 잘못된 공개 설정, 백업 유출 |
-| 전송 중 (Data in Transit, Data in Motion) | 네트워크나 버스를 통해 이동하는 데이터 | 웹 요청, 서비스 간 API(Application Programming Interface) 호출, 메일, 파일 전송, 복제 트래픽 | 도청, 변조, 중간자 공격(MITM(Man-in-the-Middle)), 잘못된 수신자 |
+| 전송 중 (Data in Transit, Data in Motion) | 네트워크나 버스를 통해 이동하는 데이터 | 웹 요청, 서비스 간 API(Application Programming Interface) 호출, 메일, 파일 전송, 복제 트래픽 | 도청, 변조, 중간자 공격(MITM:Man-in-the-Middle), 잘못된 수신자 |
 | 사용 중 (Data in Use) | 메모리·CPU(Central Processing Unit)의 레지스터·캐시 등에서 처리되고 있는 데이터. 실무에서는 사용자에게 화면에 표시되어 활용되는 데이터도 함께 다룸 | 애플리케이션 메모리, 캐시, 화면, 클립보드 | 메모리 탈취, 화면 노출, 권한 있는 내부자·관리자의 접근, 처리 중 평문 노출 |
 
 - 같은 데이터가 동시에 여러 상태에 있다. 고객 기록은 데이터베이스에 저장되어 있으면서, 조회 요청에 따라 네트워크로 전송되고, 상담원의 화면에서 사용된다. **세 상태 중 하나만 지키면 나머지가 빈틈이 된다.**
-- 암호화는 저장 중·전송 중 보호의 대표 수단이다. 일반적인 컴퓨팅 환경에서는 처리 중인 데이터가 메모리에 평문으로 존재할 수 있으므로, 사용 중 데이터에는 접근 통제, 프로세스·메모리 격리, 실행 환경 보호, 화면·세션 통제 등을 적용하고, 메모리 암호화와 신뢰 실행 환경(TEE(Trusted Execution Environment))으로 보호를 강화할 수 있다 → [3.7 사용 중 데이터](#37-사용-중-데이터)
+- 암호화는 저장 중·전송 중 보호의 대표 수단이다. 일반적인 컴퓨팅 환경에서는 처리 중인 데이터가 메모리에 평문으로 존재할 수 있으므로, 사용 중 데이터에는 접근 통제, 프로세스·메모리 격리, 실행 환경 보호, 화면·세션 통제 등을 적용하고, 메모리 암호화와 신뢰 실행 환경(TEE:Trusted Execution Environment)으로 보호를 강화할 수 있다 → [3.7 사용 중 데이터](#37-사용-중-데이터)
 - **수명주기와 상태는 서로 다른 축이다.** 수명주기는 데이터가 거치는 과정이고, 상태는 어느 시점에 데이터가 놓인 모습이다. 공유 단계의 데이터는 전송 중일 수도, 받는 시스템에 저장된 상태일 수도 있다. 두 분류는 서로를 대체하지 않으므로 "어느 단계에서 어느 상태인가"의 조합으로 통제를 고른다.
 
 ## 3. 상세 (Details)
@@ -106,7 +106,7 @@ flowchart LR
 
 | 통제 | 막거나 드러내는 것 | 예 |
 |------|-----------------|-----|
-| 접근 통제·직무 분리(SoD(Separation of Duties)) | 허가되지 않은 변경 | 쓰기 권한 최소화, 중요 변경의 이중 승인 |
+| 접근 통제·직무 분리(SoD:Separation of Duties) | 허가되지 않은 변경 | 쓰기 권한 최소화, 중요 변경의 이중 승인 |
 | 입력 검증(Input Validation) | 잘못되거나 악의적인 입력 | 형식·범위 검사, 업무 규칙 검사 → [Secure Coding 3.1 입력 검증](../secure-development/secure-coding.md#31-입력-검증) |
 | 해시·MAC(Message Authentication Code)·디지털 서명 | 저장·전송 중 변조 | 파일 해시 대조, 메시지 인증, 배포 파일 서명 → [Hashing & MAC](../cryptography/hashing-mac.md), [Digital Signature](../cryptography/digital-signature.md) |
 | 버전 관리·변경 기록 | 누가 언제 무엇을 바꿨는지 모름 | 변경 이력, 감사 로그 |
@@ -258,7 +258,7 @@ flowchart LR
 | 보호 대상 | 신뢰 실행 환경은 내부 코드·데이터의 기밀성, 데이터 무결성, 코드 무결성을 일정 수준으로 보장하도록 설계됨. 상대는 호스트의 다른 애플리케이션·운영체제·하이퍼바이저·시스템 관리자·서비스 제공자·인프라 운영자 등 |
 | 원격 증명 | 신뢰 실행 환경이 정상 하드웨어와 기대한 코드로 실행 중인지 외부에서 확인. 확인 결과에 따라 키를 내주는 방식으로 쓰임 |
 | 구현 형태 | Confidential Computing Consortium 용어로 Confidential Process·Confidential Container·Confidential VM(Virtual Machine)·Confidential Library 등. 격리 범위와 신뢰 경계는 구현 기술마다 다름 |
-| 한계 | 내부 애플리케이션 취약점·권한 설계 오류, 부채널 공격, 구현·펌웨어·마이크로코드 취약점, 증명 이후의 구성 변경과 키 관리, 서비스 거부(DoS(Denial of Service)), 성능·호환성 제약은 별도로 평가 |
+| 한계 | 내부 애플리케이션 취약점·권한 설계 오류, 부채널 공격, 구현·펌웨어·마이크로코드 취약점, 증명 이후의 구성 변경과 키 관리, 서비스 거부(DoS:Denial of Service), 성능·호환성 제약은 별도로 평가 |
 
 - 기밀 컴퓨팅은 저장 중·전송 중 암호화(Encryption in Transit)를 대체하지 않고 보완한다. 세 상태를 함께 보호해야 데이터가 처리 환경 밖으로 평문으로 나가지 않는다.
 

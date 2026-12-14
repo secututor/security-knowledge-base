@@ -77,7 +77,7 @@ flowchart LR
 | 브라우저 ↔ API | S: 탈취된 토큰 재사용 / I: 브라우저 저장소의 토큰을 XSS(Cross-Site Scripting)로 탈취 | 짧은 토큰 수명, 토큰 저장 위치 설계, XSS 방어 | [Token Security](../pki-identity/token-security.md) |
 | 사용자 ↔ 사용자(객체) | E: 객체 ID 변경으로 남의 데이터 접근 | 객체 단위 인가 | [Authorization Attacks](../access-control/authorization-attacks.md) |
 | API ↔ IdP | S: 토큰 서명·발급자·대상 미검증 | 서명·`iss`·`aud`·만료 검증 | [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md) |
-| API → 외부 웹훅 URL | I·E: 사용자가 지정한 URL로 내부 자원에 요청(SSRF(Server-Side Request Forgery)) | 허용 목록(Allowlist), 내부 주소 차단, 별도 송신 구간 | — |
+| API → 외부 웹훅 URL | I·E: 사용자가 지정한 URL로 내부 자원에 요청(SSRF:Server-Side Request Forgery) | 허용 목록(Allowlist), 내부 주소 차단, 별도 송신 구간 | — |
 | 운영자 ↔ 관리 API | S·E: 관리 기능이 일반 API와 같은 경로·인증 | 관리 경로 분리, 강한 인증, 접근 경로 제한 | [PAM](../access-control/pam.md) |
 
 ### 3.2 Cloud
@@ -103,7 +103,7 @@ flowchart LR
 | 신뢰 경계 | 대표 위협 | 관련 문서 |
 |-----------|-----------|-----------|
 | UE ↔ 무선 구간 ↔ gNB | S: 가짜 기지국 / I: 가입자 식별자 노출 | [False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| UE ↔ Core(NAS(Non-Access Stratum)) | T: 시그널링 메시지 변조 / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) |
+| UE ↔ Core(NAS:Non-Access Stratum) | T: 시그널링 메시지 변조 / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) |
 | NF ↔ NF(SBA 내부) | S: NF 위장 / E: 접근 토큰 오용, NF 간 과도한 신뢰 | [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/06-10-Inter-NF_Trust_Abuse.md) |
 | NF ↔ NRF | T: 탐색 결과 오염 / E: NRF 장악 | [NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/06-02-NF_Discovery_Poisoning.md), [NRF Compromise](../../5g-security/security-risks/06-sba-security/06-03-NRF_Compromise.md) |
 | RAN ↔ UPF(사용자 평면 터널) | S: 터널 패킷 위조 | [GTP-U Spoofing](../../5g-security/security-risks/05-core-security/05-09-GTP-U_Spoofing.md) |

@@ -34,7 +34,7 @@
 | 주문형 셀프서비스 (On-demand Self-service) | 사업자 담당자를 거치지 않고 고객이 직접 자원을 만들고 조정한다 | 자원 생성이 구매·승인 절차를 거치지 않는다. 누가 무엇을 만들 수 있는지를 권한과 정책으로 통제하고, 만들어진 자원을 계속 목록으로 파악해야 한다 |
 | 폭넓은 네트워크 접근 (Broad Network Access) | 표준 방식으로 네트워크를 통해 다양한 단말에서 접근한다 | 관리 기능까지 인터넷으로 열려 있는 경우가 많다. 신원(Identity) 확인과 접근 경로 통제가 경계 방화벽(Firewall)보다 중요해진다 |
 | 자원 풀링 (Resource Pooling) | 사업자가 물리·가상 자원을 풀로 묶어 여러 고객에게 동적으로 할당한다. 고객은 보통 자원의 정확한 물리 위치를 모르지만 지역 같은 상위 수준의 위치는 고를 수 있다 | 다른 고객과 같은 하드웨어를 나눠 쓸 수 있어 격리가 핵심 통제가 된다. 데이터의 물리 위치는 지역 선택과 계약으로 통제한다. 지정할 수 있는 수준(국가·지역·가용 영역(Availability Zone))은 서비스 기능과 계약에 따라 다르다 |
-| 빠른 탄력성 (Rapid Elasticity) | 수요에 따라 자원을 빠르게 늘리고 줄인다. 고객에게는 거의 무한한 자원처럼 보인다. 실제로 무한하다는 뜻은 아니며, 계약·할당 한도·서비스 수준 계약(SLA(Service Level Agreement))의 제한이 있다 | 자원이 짧게 생겼다 사라지므로 수작업 점검이 따라가지 못한다. 기준 이미지와 자동 점검, 사라진 자원의 로그 보존이 필요하다 |
+| 빠른 탄력성 (Rapid Elasticity) | 수요에 따라 자원을 빠르게 늘리고 줄인다. 고객에게는 거의 무한한 자원처럼 보인다. 실제로 무한하다는 뜻은 아니며, 계약·할당 한도·서비스 수준 계약(SLA:Service Level Agreement)의 제한이 있다 | 자원이 짧게 생겼다 사라지므로 수작업 점검이 따라가지 못한다. 기준 이미지와 자동 점검, 사라진 자원의 로그 보존이 필요하다 |
 | 측정 서비스 (Measured Service) | 자원 사용량을 계측해 모니터링·통제·보고하고 자원 사용을 최적화한다. 사용량 기반 과금은 이 계측을 활용하는 일반적인 방식이다 | 사용량 기록이 이상 징후의 단서가 된다(예: 탈취된 계정의 대량 연산 자원 생성). 반대로 공격이 곧바로 비용 피해로 이어진다 |
 
 - 다섯 특성은 클라우드라고 부를 수 있는 기준이다. 서버를 외부 데이터센터에 두고 요청이 사업자의 수작업 승인과 위탁 운영에 크게 의존한다면 주문형 셀프서비스 특성이 약해 위탁 운영이나 호스팅에 가깝다. 다만 SaaS처럼 고객이 내부 자원의 할당·회수를 직접 하지 않는 서비스도 클라우드다.
@@ -88,9 +88,9 @@ flowchart TB
 
 | 주요 역할 | 뜻 | 하위 역할 |
 |-----------|-----|---------------|
-| 클라우드 서비스 고객 (CSC(Cloud Service Customer)) | 클라우드 서비스를 이용하기 위해 사업자와 관계를 맺은 당사자 | 서비스 사용자(Cloud Service User), 서비스 관리자(Cloud Service Administrator), 사업 관리자(Cloud Service Business Manager), 서비스 통합자(Cloud Service Integrator) |
-| 클라우드 서비스 사업자 (CSP(Cloud Service Provider)) | 클라우드 서비스를 제공하는 당사자 | 운영 관리자(Cloud Service Operations Manager), 배포 관리자(Cloud Service Deployment Manager), 서비스 관리자(Cloud Service Manager), 사업 관리자(Cloud Service Business Manager), 고객 지원 담당(Customer Support and Care Representative), 클라우드 간 제공자(Inter-cloud Provider), 보안·위험 관리자(Cloud Service Security and Risk Manager), 네트워크 제공자(Network Provider) |
-| 클라우드 서비스 파트너 (CSN(Cloud Service Partner)) | 사업자나 고객의 활동을 지원하거나 보조하는 당사자 | 서비스 개발자(Cloud Service Developer), 감사자(Cloud Auditor), 중개자(Cloud Service Broker) |
+| 클라우드 서비스 고객 (CSC:Cloud Service Customer) | 클라우드 서비스를 이용하기 위해 사업자와 관계를 맺은 당사자 | 서비스 사용자(Cloud Service User), 서비스 관리자(Cloud Service Administrator), 사업 관리자(Cloud Service Business Manager), 서비스 통합자(Cloud Service Integrator) |
+| 클라우드 서비스 사업자 (CSP:Cloud Service Provider) | 클라우드 서비스를 제공하는 당사자 | 운영 관리자(Cloud Service Operations Manager), 배포 관리자(Cloud Service Deployment Manager), 서비스 관리자(Cloud Service Manager), 사업 관리자(Cloud Service Business Manager), 고객 지원 담당(Customer Support and Care Representative), 클라우드 간 제공자(Inter-cloud Provider), 보안·위험 관리자(Cloud Service Security and Risk Manager), 네트워크 제공자(Network Provider) |
+| 클라우드 서비스 파트너 (CSN:Cloud Service Partner) | 사업자나 고객의 활동을 지원하거나 보조하는 당사자 | 서비스 개발자(Cloud Service Developer), 감사자(Cloud Auditor), 중개자(Cloud Service Broker) |
 
 - **역할은 조직도의 직책이 아니라 클라우드 서비스를 제공·이용하며 하는 활동의 묶음이다.** 한 사람이 여러 하위 역할을 맡을 수 있고, 한 조직이 서비스 관계마다 다른 역할을 맡는다. 사업자의 서비스 위에 자체 SaaS를 만들어 파는 회사는 아래쪽 사업자와의 관계에서는 고객이고, 자기 고객과의 관계에서는 사업자다.
 - 감사자와 중개자는 독립된 주요 역할이 아니라 파트너의 하위 역할이다.
@@ -133,7 +133,7 @@ ISO/IEC 분류는 클라우드가 고객에게 주는 **기능 유형(Cloud Capa
 | DSaaS(Data Storage as a Service) | 데이터 저장과 관련 기능 |
 
 - 네트워크·연산·데이터 저장은 네 번째 기능 유형이 아니라 서비스 범주다. NaaS 같은 범주는 통신 사업자의 네트워크 서비스와 네트워크 API를 설명할 때 쓸모가 있다.
-- 업계에서는 함수형 서비스(FaaS(Function as a Service))·컨테이너 서비스·보안 서비스처럼 더 많은 "~ as a Service" 이름을 쓴다. 이름보다 **고객이 무엇을 통제하고 무엇을 통제하지 못하는가**로 서비스를 분류해야 책임이 정확해진다.
+- 업계에서는 함수형 서비스(FaaS:Function as a Service)·컨테이너 서비스·보안 서비스처럼 더 많은 "~ as a Service" 이름을 쓴다. 이름보다 **고객이 무엇을 통제하고 무엇을 통제하지 못하는가**로 서비스를 분류해야 책임이 정확해진다.
 
 ### 3.4 서비스 모델 (IaaS·PaaS·SaaS)
 
@@ -172,7 +172,7 @@ flowchart LR
 
 - **멀티 클라우드(Multi-cloud)** 는 여러 사업자의 클라우드를 함께 쓰는 아키텍처·운영 방식을 가리키는 말로, *NIST SP 800-145*의 네 가지 배포 모델에 들어가지 않는다. *ISO/IEC 22123*은 둘 이상의 사업자가 제공하는 퍼블릭 클라우드 서비스를 쓰는 배포 모델로 정의하므로, 어느 기준의 용어인지 밝혀 쓴다. 사업자마다 권한 모델·로그 형식·보안 기능이 달라, 통제를 일관되게 적용하고 점검하는 부담이 커진다.
 - "프라이빗 클라우드"가 곧 "더 안전하다"는 뜻은 아니다. 공유 위험이 줄어드는 대신 사업자가 하던 패치·격리·물리 보안을 조직이 직접 해야 한다. 어느 모델이 더 안전한지는 조직의 운영 역량과 위협에 따라 다르다.
-- 퍼블릭 클라우드가 제공하는 일반적인 "가상 프라이빗 클라우드(VPC(Virtual Private Cloud))"는 퍼블릭 인프라 안에 고객별로 논리적으로 격리된 네트워크 환경을 만드는 기능이며, 그 자체로 프라이빗 배포 모델을 뜻하지 않는다. 일부 상품은 전용 자원 같은 추가 격리를 함께 제공하므로, 실제 배포 모델은 자원의 전용성·사용 범위·운영 구조로 판단한다 → [Cloud Network Security](../network-security/README.md)
+- 퍼블릭 클라우드가 제공하는 일반적인 "가상 프라이빗 클라우드(VPC:Virtual Private Cloud)"는 퍼블릭 인프라 안에 고객별로 논리적으로 격리된 네트워크 환경을 만드는 기능이며, 그 자체로 프라이빗 배포 모델을 뜻하지 않는다. 일부 상품은 전용 자원 같은 추가 격리를 함께 제공하므로, 실제 배포 모델은 자원의 전용성·사용 범위·운영 구조로 판단한다 → [Cloud Network Security](../network-security/README.md)
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -226,7 +226,7 @@ flowchart LR
 | 서비스 집계 (Service Aggregation) | 여러 서비스를 하나로 묶어 새 서비스로 제공한다 | 데이터가 여러 사업자 사이를 오가며, 사고 시 책임 소재가 복잡해진다 |
 | 서비스 차익 (Service Arbitrage) | 집계와 비슷하지만 묶는 서비스를 고정하지 않고, 조건(가격·성능 등)에 따라 바꿔 고른다. 실시간 자동 전환을 뜻하는 것은 아니고, 조합이 미리 고정되지 않는다는 점이 핵심이다 | 데이터가 어느 사업자·지역에 있는지 시점마다 달라질 수 있다 |
 
-- 클라우드 접근 보안 중개(CASB(Cloud Access Security Broker))는 클라우드 접근 과정에서 보안 정책(Security Policy)을 집행하는 보안 제품·서비스 범주다. 이름에 "Broker"가 들어가지만 NIST의 중개자 행위자와 같은 개념은 아니다. 다만 보안 강화 기능을 더한다는 점에서 서비스 중개와 비슷한 일부 기능을 할 수 있다 → [Data Protection Technologies 3.3 CASB](../../security-fundamentals/asset-data-security/data-protection-technologies.md#33-casb)
+- 클라우드 접근 보안 중개(CASB:Cloud Access Security Broker)는 클라우드 접근 과정에서 보안 정책(Security Policy)을 집행하는 보안 제품·서비스 범주다. 이름에 "Broker"가 들어가지만 NIST의 중개자 행위자와 같은 개념은 아니다. 다만 보안 강화 기능을 더한다는 점에서 서비스 중개와 비슷한 일부 기능을 할 수 있다 → [Data Protection Technologies 3.3 CASB](../../security-fundamentals/asset-data-security/data-protection-technologies.md#33-casb)
 
 ### 5.3 점검 질문
 

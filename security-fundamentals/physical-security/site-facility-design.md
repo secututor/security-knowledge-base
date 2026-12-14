@@ -37,7 +37,7 @@
 
 ### 2.2 환경 설계를 통한 범죄 예방
 
-환경 설계를 통한 범죄 예방(CPTED(Crime Prevention Through Environmental Design))은 건축과 공간 배치, 동선, 시야, 관리 상태를 이용해 범죄의 기회와 범죄에 대한 두려움을 줄이는 접근이다. CCTV(Closed-Circuit Television)와 울타리를 설치하는 것만을 뜻하지 않는다. *ISO 22341*은 조직이 신규 또는 기존 건축 환경에서 CPTED 전략·프로세스·대응책을 세우고 적용하도록 돕는 지침이다. 공간 설계만이 아니라 조직 차원의 전략과 실행 과정도 다룬다.
+환경 설계를 통한 범죄 예방(CPTED:Crime Prevention Through Environmental Design)은 건축과 공간 배치, 동선, 시야, 관리 상태를 이용해 범죄의 기회와 범죄에 대한 두려움을 줄이는 접근이다. CCTV(Closed-Circuit Television)와 울타리를 설치하는 것만을 뜻하지 않는다. *ISO 22341*은 조직이 신규 또는 기존 건축 환경에서 CPTED 전략·프로세스·대응책을 세우고 적용하도록 돕는 지침이다. 공간 설계만이 아니라 조직 차원의 전략과 실행 과정도 다룬다.
 
 | 원리 | 의미 | 예 |
 |------|------|-----|
@@ -110,7 +110,7 @@ flowchart LR
 
 ### 3.4 배선실과 중간 분배 시설
 
-배선실은 건물의 통신 회선이 모이고 층·구역으로 나뉘는 곳이다. 건물 전체의 회선이 들어오고 주요 장비가 있는 곳을 주 분배 시설(MDF(Main Distribution Frame)), 층이나 구역마다 회선을 나누는 곳을 중간 분배 시설(IDF(Intermediate Distribution Frame))이라 부른다. MDF·IDF는 배선 분배 지점을 가리키는 실무 용어이며, 구내 통신 배선 규격(ANSI/TIA 계열)의 공간 분류인 장비실(Equipment Room)·통신실(Telecommunications Room)·인입 시설(Entrance Facility)과 1:1로 대응하지 않는다. 쓰임은 조직과 설계 문서마다 다르다.
+배선실은 건물의 통신 회선이 모이고 층·구역으로 나뉘는 곳이다. 건물 전체의 회선이 들어오고 주요 장비가 있는 곳을 주 분배 시설(MDF:Main Distribution Frame), 층이나 구역마다 회선을 나누는 곳을 중간 분배 시설(IDF:Intermediate Distribution Frame)이라 부른다. MDF·IDF는 배선 분배 지점을 가리키는 실무 용어이며, 구내 통신 배선 규격(ANSI/TIA 계열)의 공간 분류인 장비실(Equipment Room)·통신실(Telecommunications Room)·인입 시설(Entrance Facility)과 1:1로 대응하지 않는다. 쓰임은 조직과 설계 문서마다 다르다.
 
 | 요구 | 이유 |
 |------|------|
@@ -235,7 +235,7 @@ flowchart LR
 
 ### 5.3 고보안 작업 공간
 
-정부·국방 분야에는 민감 정보를 다루는 공간의 구조·차음·정보 누설 전자기 신호(Compromising Emanations)·출입을 정한 별도 체계가 있다. 미국 정보공동체의 민감 구획 정보(SCI(Sensitive Compartmented Information))를 보호하는 시설인 SCIF(Sensitive Compartmented Information Facility)가 대표적이며, 미국 정보공동체 지침(ICD(Intelligence Community Directive)) *ICD 705*와 관련 기술 사양에 따라 물리·기술 보안과 시설 인증 요건을 적용한다. 이 체계는 해당 정부 업무와 계약·인가(Authorization) 범위에서 적용되며 일반 기업 시설의 보편적 기준이 아니다. 일반 기업이 참고할 때는 다음 요소를 위험에 맞게 고른다.
+정부·국방 분야에는 민감 정보를 다루는 공간의 구조·차음·정보 누설 전자기 신호(Compromising Emanations)·출입을 정한 별도 체계가 있다. 미국 정보공동체의 민감 구획 정보(SCI:Sensitive Compartmented Information)를 보호하는 시설인 SCIF(Sensitive Compartmented Information Facility)가 대표적이며, 미국 정보공동체 지침(ICD:Intelligence Community Directive) *ICD 705*와 관련 기술 사양에 따라 물리·기술 보안과 시설 인증 요건을 적용한다. 이 체계는 해당 정부 업무와 계약·인가(Authorization) 범위에서 적용되며 일반 기업 시설의 보편적 기준이 아니다. 일반 기업이 참고할 때는 다음 요소를 위험에 맞게 고른다.
 
 | 요소 | 내용 |
 |------|------|

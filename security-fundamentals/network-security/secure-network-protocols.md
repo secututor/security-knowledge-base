@@ -61,7 +61,7 @@ IPsec은 **IP 계층에서 패킷을 보호하는 프로토콜 묶음**이다. �
 
 | 구성요소 | 하는 일 |
 |----------|---------|
-| ESP(Encapsulating Security Payload) | SA 구성에 따라 기밀성(Confidentiality), 무결성·출처 인증, 재전송 방지를 제공한다. 암호화와 인증을 함께 쓰거나 하나의 알고리즘(AEAD(Authenticated Encryption with Associated Data))으로 둘 다 얻을 수 있고, 무결성만 쓰는 구성도 가능하다. 일반적인 VPN 구성에서 주로 쓰인다 |
+| ESP(Encapsulating Security Payload) | SA 구성에 따라 기밀성(Confidentiality), 무결성·출처 인증, 재전송 방지를 제공한다. 암호화와 인증을 함께 쓰거나 하나의 알고리즘(AEAD:Authenticated Encryption with Associated Data)으로 둘 다 얻을 수 있고, 무결성만 쓰는 구성도 가능하다. 일반적인 VPN 구성에서 주로 쓰인다 |
 | AH(Authentication Header) | 무결성·출처 인증(재전송 방지 선택)만 제공하고 기밀성은 없다. 전송 중 바뀌지 않는 IP 헤더 필드까지 보호하므로 주소를 바꾸는 NAT(Network Address Translation)와 함께 쓰기 어렵다 |
 | IKEv2(Internet Key Exchange Protocol Version 2) | 두 끝점이 서로를 인증하고, 보호에 쓸 SA(Security Association, 보안 연관)와 키를 설정·갱신. SA는 단방향이라 양방향 통신에는 보통 방향마다 하나씩 쓴다 |
 | 보안 정책(Security Policy) | 어떤 트래픽을 보호하고, 통과시키고, 버릴지 정한 규칙 |
@@ -105,7 +105,7 @@ SSH의 보안은 **서버 신원(Identity) 확인과 키 관리**에서 갈린�
 | 약점 | 결과 | 대응 |
 |------|------|------|
 | 처음 접속 때 호스트 키를 확인 없이 수락 | 중간자가 자기 키를 내밀어도 알아채지 못함 | 호스트 키를 미리 배포하거나 인증서로 서명, 키 변경 경고를 무시하지 않음 |
-| 비밀번호 인증 허용 | 무차별 대입(Brute Force)·자격 증명(Credential) 재사용 공격 | 공개키·인증서 기반 인증, 필요 시 다중 인증(MFA(Multi-Factor Authentication)) |
+| 비밀번호 인증 허용 | 무차별 대입(Brute Force)·자격 증명(Credential) 재사용 공격 | 공개키·인증서 기반 인증, 필요 시 다중 인증(MFA:Multi-Factor Authentication) |
 | 관리되지 않는 사용자 키 | 퇴사자·옛 시스템의 키가 계속 유효 | 키 목록 관리, 만료가 있는 SSH 인증서, 주기적 회수 |
 | 포트 전달 허용 | SSH 채널이 방화벽을 우회하는 터널이 됨 | 필요한 계정만 전달 허용, 점프 서버(Jump Server)에서 통제 |
 | 에이전트 전달 | 개인키는 넘어가지 않지만, 중간 서버가 침해되면 전달된 에이전트로 사용자 대신 서명을 요청해 연결이 유지되는 동안 다른 서버에 인증할 수 있음 | 꼭 필요한 경우만, 점프 호스트 기능으로 대체 |
@@ -120,9 +120,9 @@ TLS는 TCP(Transmission Control Protocol) 위에서 **두 애플리케이션 끝
 | 한계 | 내용 | 대응 |
 |------|------|------|
 | 종단 위치 | 부하 분산기·리버스 프록시·CDN(Content Delivery Network)에서 TLS가 끝나면, 그 뒤 서버까지는 처음 연결의 보호 범위 밖이다 | 내부 구간의 위험과 보호 요구에 따라 TLS 재적용·mTLS(mutual TLS)·접근 통제를 정하고, 종단 지점 목록 관리 |
-| 보이는 정보 | IP 주소·포트·패킷 크기·통신량·시간은 관찰할 수 있다. 접속할 서버 이름(SNI(Server Name Indication))은 ClientHello에서 보이며, ECH(Encrypted Client Hello, *RFC 9849*)를 적용해야 보호된다. ECH를 써도 IP·크기·시간 같은 정보는 남는다 | 메타데이터 노출을 전제로 설계 |
+| 보이는 정보 | IP 주소·포트·패킷 크기·통신량·시간은 관찰할 수 있다. 접속할 서버 이름(SNI:Server Name Indication)은 ClientHello에서 보이며, ECH(Encrypted Client Hello, *RFC 9849*)를 적용해야 보호된다. ECH를 써도 IP·크기·시간 같은 정보는 남는다 | 메타데이터 노출을 전제로 설계 |
 | 검사와의 충돌 | 내용 검사를 위해 TLS를 중간에서 풀고 다시 묶으면(TLS 검사), 그 장비가 모든 평문을 보는 고가치 표적이 된다 | 검사 대상 최소화, 검사 장비의 인증서 검증·키 보호 |
-| 인증서 검증 누락 | 클라이언트가 인증서를 확인하지 않으면 암호화돼도 중간자 공격(MITM(Man-in-the-Middle))이 가능하다 | 검증 끄기 금지, 내부 CA(Certificate Authority) 관리 |
+| 인증서 검증 누락 | 클라이언트가 인증서를 확인하지 않으면 암호화돼도 중간자 공격(MITM:Man-in-the-Middle)이 가능하다 | 검증 끄기 금지, 내부 CA(Certificate Authority) 관리 |
 
 - QUIC은 UDP 위에서 TLS 1.3 핸드셰이크를 통합해 같은 보호를 제공한다. UDP 443을 막으면 HTTP/3 연결이 실패해 브라우저가 TCP 443 기반 HTTPS로 대체 연결하는 경우가 많고, 허용하면 UDP 443 흐름도 TCP와 같은 수준으로 통제·기록해야 한다.
 
@@ -157,11 +157,11 @@ flowchart LR
 | 구간 | 위협 | 보호 수단 |
 |------|------|-----------|
 | 조직 내부 라우팅 | 허가되지 않은 장비가 경로 정보를 주입 | 라우팅 프로토콜의 이웃 인증, 사용자 포트에서 라우팅 프로토콜 차단, 경로 필터 |
-| 조직 간 라우팅 (BGP(Border Gateway Protocol)) | 남의 주소를 자기 것처럼 알리는 경로 하이재킹, 잘못된 설정으로 인한 경로 누출 | 이웃 세션 보호, 경로 필터링, RPKI(Resource Public Key Infrastructure) 기반 출발지 검증 |
+| 조직 간 라우팅 (BGP:Border Gateway Protocol) | 남의 주소를 자기 것처럼 알리는 경로 하이재킹, 잘못된 설정으로 인한 경로 누출 | 이웃 세션 보호, 경로 필터링, RPKI(Resource Public Key Infrastructure) 기반 출발지 검증 |
 | 라우팅 세션 자체 | 위조 패킷으로 세션을 끊거나 가로챔 | 세션 인증, 이웃에서 온 패킷인지 확인하는 기법 |
 
 - RPKI 기반 출발지 검증은 **경로를 처음 알린 AS(Autonomous System)가 그 주소를 알릴 권한이 있는지**를 확인한다. 경로 전체가 정당한지는 확인하지 않으므로, 경로 중간을 위조하는 공격은 막지 못한다. AS 경로 전체를 서명·검증하는 BGPsec은 출발지 검증을 대체하지 않고 보완하며, 실제로 쓰려면 경로에 참여하는 AS들의 상호 운용·키 관리·배치가 필요하다. BGPsec도 실제 패킷이 지나는 경로나 경로상 AS의 정직한 동작까지 보장하지는 않는다.
-- 출발지 검증은 주소 소유자가 RPKI에 권한 정보(ROA(Route Origin Authorization))를 등록하고, 경로를 받는 쪽이 검증을 켜야 효과가 있다. 한쪽만으로는 동작하지 않는다.
+- 출발지 검증은 주소 소유자가 RPKI에 권한 정보(ROA:Route Origin Authorization)를 등록하고, 경로를 받는 쪽이 검증을 켜야 효과가 있다. 한쪽만으로는 동작하지 않는다.
 - 위조 출발지 주소 필터링은 [Network Security Fundamentals 5.2 주소 범위와 특수 주소](network-security-fundamentals.md#52-주소-범위와-특수-주소)에 있다.
 
 ### 3.6 시간 동기화 보안
@@ -175,7 +175,7 @@ flowchart LR
 | 공격자가 조작 | 시간 기반 일회용 비밀번호와 재전송 방지 우회, 서비스 장애 |
 
 - NTP(Network Time Protocol) 버전 4에는 대칭키 인증 기능이 있지만, 별도 설정 없이 인증 없이 쓰이는 경우가 많아 위조 시간 응답에 취약하다. NTS(Network Time Security)는 TLS로 서버를 인증하고 키를 설정한 뒤, NTP 패킷을 인증하고 NTS 관련 필드를 암호화해 보호한다. NTS는 통신을 보호할 뿐 시간 서버가 옳은 시간을 주는지까지 보장하지는 않으므로 여러 시간원을 함께 쓴다.
-- 여러 시간원을 쓰고, 내부 장비는 지정한 내부 시간 서버에서만 시간을 받도록 한다. 정밀 시간이 필요한 통신·산업망에서는 *IEEE 1588* 정밀 시간 프로토콜(PTP(Precision Time Protocol))을 쓰며, 별도의 보호 설계가 필요하다.
+- 여러 시간원을 쓰고, 내부 장비는 지정한 내부 시간 서버에서만 시간을 받도록 한다. 정밀 시간이 필요한 통신·산업망에서는 *IEEE 1588* 정밀 시간 프로토콜(PTP:Precision Time Protocol)을 쓰며, 별도의 보호 설계가 필요하다.
 - 로그 시각 형식과 시간대 문제는 [Security Logging](../security-operations/security-logging.md)에 있다.
 
 ### 3.7 관리 프로토콜과 평문 프로토콜의 대체
@@ -232,8 +232,8 @@ flowchart LR
 
 | 요소 | 내용 | 점검에서 볼 점 |
 |------|------|---------------|
-| 보안 정책 데이터베이스(SPD(Security Policy Database)) | 트래픽별로 보호·통과·폐기를 정함 | 보호 대상이 필요한 범위로 좁은가, 예상 밖 통과 규칙은 없는가 |
-| 보안 연관 데이터베이스(SAD(Security Association Database)) | 수립된 SA의 키·알고리즘·수명 | SA 수명과 키 갱신 주기 |
+| 보안 정책 데이터베이스(SPD:Security Policy Database) | 트래픽별로 보호·통과·폐기를 정함 | 보호 대상이 필요한 범위로 좁은가, 예상 밖 통과 규칙은 없는가 |
+| 보안 연관 데이터베이스(SAD:Security Association Database) | 수립된 SA의 키·알고리즘·수명 | SA 수명과 키 갱신 주기 |
 | IKEv2 인증 | 인증서 또는 사전 공유 키, EAP(Extensible Authentication Protocol) | 사전 공유 키의 길이·공유 범위, 인증서 검증 |
 | ESP | SA 구성에 따른 기밀성·무결성·재전송 방지 | 인증 없는 암호화만 쓰는 구성이 없는가, 기밀성이 필요한 흐름에 암호화가 켜져 있는가, 현행 알고리즘 |
 | NAT 통과 | ESP를 UDP 4500으로 감싸 NAT를 통과 (*RFC 3948*). IKE는 UDP 500에서 시작해 NAT 감지 후 4500으로 이동 | UDP 500·4500 허용 범위 |
@@ -259,7 +259,7 @@ flowchart LR
 |------|------|------|
 | BGP 출발지 검증 | *RFC 6480*(RPKI 구조, Informational), *RFC 6811* | 경로 출발지 AS의 권한 확인 |
 | BGP 경로 검증 | *RFC 8205* (BGPsec) | AS 경로 서명·검증. 참여 AS 간 배치가 필요하고 출발지 검증을 보완 |
-| 라우팅 세션 보호 | *RFC 5925* (TCP-AO(TCP Authentication Option)), *RFC 5082* (GTSM(Generalized TTL Security Mechanism)) | TCP 세그먼트 인증(기밀성 없음), 이웃에서 직접 온 패킷인지 TTL(Time to Live) 값으로 확인(암호학적 인증이 아닌 단일 홉 확인) |
+| 라우팅 세션 보호 | *RFC 5925* (TCP-AO:TCP Authentication Option), *RFC 5082* (GTSM:Generalized TTL Security Mechanism) | TCP 세그먼트 인증(기밀성 없음), 이웃에서 직접 온 패킷인지 TTL(Time to Live) 값으로 확인(암호학적 인증이 아닌 단일 홉 확인) |
 | 도메인 간 지침 | *NIST SP 800-189* | BGP 보안, 출발지 주소 검증, DDoS(Distributed Denial of Service) 완화 |
 | 시간 | *RFC 5905* (NTPv4), *RFC 8915* (NTS) | NTP와 그 인증 |
 | 장비 감시 | *RFC 3414* (SNMPv3 사용자 기반 보안 모델) | 보안 수준 세 가지(noAuthNoPriv·authNoPriv·authPriv) |

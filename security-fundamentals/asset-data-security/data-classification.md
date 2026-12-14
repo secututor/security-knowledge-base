@@ -23,7 +23,7 @@
 
 - **보호 비용을 배분한다.** 암호화, 접근 승인, 모니터링, 안전한 폐기는 비용이 든다. 등급이 있어야 어디에 더 쓰고 어디에 덜 쓸지 정할 수 있다.
 - **판단을 일관되게 만든다.** "이 파일을 외부에 보내도 되는가?"를 직원마다 다르게 판단하지 않도록, 등급과 처리 규칙이 기준을 준다.
-- **다른 통제의 입력이 된다.** 접근 통제 정책, 데이터 유출 방지(DLP(Data Loss Prevention)) 규칙, 보존 기간(Retention Period), 사고 시 영향 판단이 등급을 참조한다 → [Access Control Fundamentals](../access-control/access-control-fundamentals.md), [Risk Assessment 3.3 영향 판단](../threat-modeling/risk-assessment.md#33-영향-판단)
+- **다른 통제의 입력이 된다.** 접근 통제 정책, 데이터 유출 방지(DLP:Data Loss Prevention) 규칙, 보존 기간(Retention Period), 사고 시 영향 판단이 등급을 참조한다 → [Access Control Fundamentals](../access-control/access-control-fundamentals.md), [Risk Assessment 3.3 영향 판단](../threat-modeling/risk-assessment.md#33-영향-판단)
 - **법·계약 요구를 드러낸다.** 개인정보, 결제 카드 정보, 영업비밀, 수출 통제 기술처럼 법·계약이 별도 보호를 요구하는 데이터를 구분해 둬야 의무를 놓치지 않는다 → [Legal, Regulatory & Investigations](../governance-risk-compliance/legal-regulatory-investigations.md)
 
 ### 2.2 분류에서 처리까지
@@ -95,7 +95,7 @@ flowchart LR
 | 방식 | 대상 | 예 |
 |------|------|-----|
 | 사람이 읽는 표시 (Marking) | 문서·화면·출력물·물리 매체 | 머리글·바닥글의 등급, 표지, 워터마크, 매체 겉면 라벨, 메일 제목 접두어 |
-| 시스템이 읽는 라벨 (Labeling) | 파일·메일·데이터베이스·클라우드 자원 | 파일 메타데이터, 메일 헤더, 데이터베이스 열 태그, 클라우드 자원 태그, 문서 권한 관리(DRM(Digital Rights Management)) 라벨 |
+| 시스템이 읽는 라벨 (Labeling) | 파일·메일·데이터베이스·클라우드 자원 | 파일 메타데이터, 메일 헤더, 데이터베이스 열 태그, 클라우드 자원 태그, 문서 권한 관리(DRM:Digital Rights Management) 라벨 |
 
 - 실무에서는 표시(Marking)가 분류·보안 속성을 사람이 읽을 수 있는 형태로 문서·매체에 나타내는 것을, 라벨(Label)이 정보 객체에 결합되어 시스템의 정책 집행에 쓰이는 속성을 가리키는 경우가 많다. 다만 표준과 구현에 따라 두 말은 겹치거나 바꿔 쓰이며, 라벨과 매체 표시가 같은 값을 가질 수도 있다.
 - 시스템 라벨은 다른 통제가 등급을 **자동으로 참조**하게 해 준다. 데이터 유출 방지 도구는 라벨로 외부 전송을 막고, 속성 기반 접근 통제는 라벨을 자원 속성으로 쓴다 → [ABAC & PBAC 2.2 네 종류의 속성](../access-control/abac-pbac.md#22-네-종류의-속성)
@@ -219,8 +219,8 @@ flowchart LR
 
 ### 5.3 분류와 접근 통제
 
-- **강제적 접근 통제(MAC(Mandatory Access Control))** 는 주체의 보안 인가(Authorization) 수준과 객체의 보안 라벨을 시스템이 비교해 접근을 결정한다. 분류 등급이 정책의 직접 입력이 되는 대표적인 방식이다 → [DAC & MAC 3.4 고전 MAC 모델 — 기밀성과 무결성](../access-control/dac-mac.md#34-고전-mac-모델--기밀성과-무결성)
-- **속성 기반 접근 통제(ABAC(Attribute-Based Access Control))** 에서는 등급 라벨이 자원 속성 중 하나가 된다. 이때 라벨이 정확하고 위조되지 않아야 정책도 믿을 수 있다 → [ABAC & PBAC 3.1 속성은 믿을 수 있어야 한다](../access-control/abac-pbac.md#31-속성은-믿을-수-있어야-한다)
+- **강제적 접근 통제(MAC:Mandatory Access Control)** 는 주체의 보안 인가(Authorization) 수준과 객체의 보안 라벨을 시스템이 비교해 접근을 결정한다. 분류 등급이 정책의 직접 입력이 되는 대표적인 방식이다 → [DAC & MAC 3.4 고전 MAC 모델 — 기밀성과 무결성](../access-control/dac-mac.md#34-고전-mac-모델--기밀성과-무결성)
+- **속성 기반 접근 통제(ABAC:Attribute-Based Access Control)** 에서는 등급 라벨이 자원 속성 중 하나가 된다. 이때 라벨이 정확하고 위조되지 않아야 정책도 믿을 수 있다 → [ABAC & PBAC 3.1 속성은 믿을 수 있어야 한다](../access-control/abac-pbac.md#31-속성은-믿을-수-있어야-한다)
 - 업무상 알 필요(Need to Know)는 MAC 정의 자체와 구분한다. 미국 국가안보 비밀정보 접근에는 인가 수준 외에 기관의 접근 적격성 판단, 승인된 비밀유지 협약, **업무상 알 필요**가 별도로 요구된다. 모든 MAC 구현이 같은 형태로 이를 포함하는 것은 아니며, 민간 조직의 "업무상 필요한 사람만"은 같은 원리를 정책으로 적용한 것이다 → [Least Privilege](../access-control/least-privilege.md)
 
 ### 5.4 점검 증거

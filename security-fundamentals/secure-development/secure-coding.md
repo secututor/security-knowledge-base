@@ -87,7 +87,7 @@ flowchart LR
 | OS 명령 | 먼저 명령 실행 자체를 피하고 같은 기능의 라이브러리 함수·API 사용. 불가피하면 셸을 거치지 않고 실행 파일과 인자를 따로 전달하며, 각 인자를 허용 목록으로 검증 | 입력을 포함한 명령 문자열을 셸로 실행 |
 | 파일 경로 | 정규화한 경로가 허용된 기준 디렉터리 안인지 확인, 가능하면 사용자 입력 대신 내부 ID로 파일 선택 | 입력을 경로에 그대로 연결 |
 | 역직렬화(Deserialization) | 신뢰할 수 없는 데이터는 언어 고유 객체 직렬화 형식 대신 JSON 같은 데이터 전용 형식. JSON도 스키마·타입·입력 크기·중첩 깊이를 검증하고, 객체 역직렬화가 불가피하면 허용된 타입만 생성 | 신뢰할 수 없는 데이터를 언어 고유 직렬화 형식(예: 역직렬화 중 코드가 실행될 수 있는 Python pickle)으로 역직렬화, JSON 라이브러리의 임의 클래스 생성 기능 허용 |
-| 서버 측 요청 | 요청할 대상을 허용 목록으로 제한, 내부 주소·메타데이터 주소 차단 | 사용자가 준 URL(Uniform Resource Locator)로 서버가 그대로 요청(SSRF(Server-Side Request Forgery)) |
+| 서버 측 요청 | 요청할 대상을 허용 목록으로 제한, 내부 주소·메타데이터 주소 차단 | 사용자가 준 URL(Uniform Resource Locator)로 서버가 그대로 요청(SSRF:Server-Side Request Forgery) |
 | 디렉터리 질의 | LDAP(Lightweight Directory Access Protocol) 질의용 이스케이프·필터 API | 입력을 필터 문자열에 그대로 연결 |
 
 - 원리는 하나다. **입력이 질의·명령의 구조를 바꾸지 못하게 한다.** 매개변수화는 데이터와 명령을 처음부터 다른 통로로 보내는 방법이다.
@@ -118,7 +118,7 @@ flowchart LR
 | 유출되면 폐기 | 저장소에 올라간 비밀은 이력에서 지워도 이미 복제되었을 수 있다. 즉시 폐기·재발급한다 |
 | 환경 변수의 한계 | 환경 변수는 소스 코드 하드코딩 문제를 줄이지만 안전한 비밀 저장소를 대체하지 않는다. 다른 프로세스가 읽거나 자식 프로세스로 전달될 수 있고, 로그·시스템 덤프에 남을 수 있다. 전용 비밀 관리 도구를 우선 쓰고, 불가피하면 접근 권한과 노출 범위를 최소화한다. 컨테이너 이미지 빌드 설정에 넣은 값은 하드코딩과 같다 |
 
-- 암호 기능은 직접 구현하지 않는다. 검증된 라이브러리의 고수준 API를 쓰고, 난수는 암호학적으로 안전한 난수 생성기(CSPRNG(Cryptographically Secure Pseudo-Random Number Generator))를 쓴다. 알고리즘 선택과 흔한 실수는 [Cryptography in Practice](../cryptography/cryptography-in-practice.md), 키의 수명주기는 [Key Management](../cryptography/key-management.md)에 있다.
+- 암호 기능은 직접 구현하지 않는다. 검증된 라이브러리의 고수준 API를 쓰고, 난수는 암호학적으로 안전한 난수 생성기(CSPRNG:Cryptographically Secure Pseudo-Random Number Generator)를 쓴다. 알고리즘 선택과 흔한 실수는 [Cryptography in Practice](../cryptography/cryptography-in-practice.md), 키의 수명주기는 [Key Management](../cryptography/key-management.md)에 있다.
 - 파이프라인·빌드 환경의 비밀 정보는 CI/CD(Continuous Integration/Continuous Delivery) 파이프라인 보안을 다루는 [CI/CD Pipeline Security](cicd-pipeline-security.md)에서 다룬다.
 
 ### 3.6 메모리 안전
@@ -130,8 +130,8 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 | 메모리 안전 언어 | Rust, Go, Java, C#, Python, Swift처럼 경계 검사·자동 메모리 관리를 제공하는 언어를 새 코드에 우선 적용 |
 | 위험 구성요소 우선 전환 | 외부 입력을 파싱하는 코드, 네트워크에 노출된 코드처럼 위험이 큰 부분부터 단계적으로 전환 |
 | 기존 C·C++ 코드 | 안전한 문자열·버퍼 함수, 경계 검사, 정적 분석(Static Analysis), Fuzzing, 런타임 검사 도구로 결함을 줄임 |
-| 컴파일러·플랫폼 보호 | Stack Canary, 주소 공간 무작위화(ASLR(Address Space Layout Randomization)), 실행 불가 스택, 제어 흐름 무결성(CFI(Control-Flow Integrity)) 같은 완화 기능을 켬 |
-| 안전하지 않은 영역 관리 | 메모리 안전 언어의 `unsafe` 영역과 다른 언어 호출(FFI(Foreign Function Interface)) 경계를 최소화하고 집중 리뷰 |
+| 컴파일러·플랫폼 보호 | Stack Canary, 주소 공간 무작위화(ASLR:Address Space Layout Randomization), 실행 불가 스택, 제어 흐름 무결성(CFI:Control-Flow Integrity) 같은 완화 기능을 켬 |
+| 안전하지 않은 영역 관리 | 메모리 안전 언어의 `unsafe` 영역과 다른 언어 호출(FFI:Foreign Function Interface) 경계를 최소화하고 집중 리뷰 |
 
 - 메모리 안전 언어도 언어마다 보장 범위가 다르고, 안전성 보장 밖의 코드·네이티브 라이브러리·FFI에서는 메모리 문제가 생길 수 있다. Injection, 인가 누락, 업무 논리 결함은 언어와 관계없이 생긴다.
 - 컴파일러·플랫폼 보호 기능은 악용을 어렵게 하는 완화 기능이지 결함을 없애지는 않는다. 우회 사례도 알려져 있다.
@@ -141,7 +141,7 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 
 | 결함 | 예 | 대응 |
 |------|----|------|
-| 검사와 사용 사이의 경쟁(TOCTOU(Time-of-Check to Time-of-Use)) | 잔액 확인 후 차감 사이에 동시 요청으로 중복 출금 | 확인과 변경을 하나의 원자적 연산·트랜잭션으로, 데이터베이스 제약 조건 |
+| 검사와 사용 사이의 경쟁(TOCTOU:Time-of-Check to Time-of-Use) | 잔액 확인 후 차감 사이에 동시 요청으로 중복 출금 | 확인과 변경을 하나의 원자적 연산·트랜잭션으로, 데이터베이스 제약 조건 |
 | 클라이언트 값 신뢰 | 요청에 담긴 가격·할인율·역할 값을 그대로 사용 | 서버에서 다시 계산하거나 서버 데이터에서 조회 |
 | 객체 단위 인가 누락 | ID만 바꾸면 남의 데이터 접근 | 객체마다 소유자·권한 확인 → [Authorization Attacks](../access-control/authorization-attacks.md) |
 | 절차 건너뛰기 | 결제 단계를 건너뛰고 완료 요청 | 서버에서 상태 전이 검증 |
@@ -209,7 +209,7 @@ CWE는 소프트웨어·하드웨어 결함 유형의 공통 목록이다. CVE(C
 - Category와 View는 Weakness의 추상화 단계가 아니라 항목을 묶는 방식이다. Category 자체가 하나의 결함 유형을 뜻하지는 않는다.
 
 - MITRE의 근본 원인 매핑 지침은 결함을 정확히 설명하는 범위에서 Base·Variant 수준을 우선 쓰도록 권고한다. 구체성을 높이려고 맞지 않는 하위 항목을 억지로 고르지 않는다. 원인 유형이 정확해야 재발 방지 대책을 세울 수 있다.
-- CWE Top 25는 공개된 CVE 기록의 근본 원인 CWE 매핑을 분석해, 각 CWE의 발생 빈도와 해당 취약점의 평균 심각도(CVSS(Common Vulnerability Scoring System))를 결합해 순위를 매긴다. 매핑을 검토·보정하는 과정도 포함한다. 순위는 해마다 바뀌므로 특정 판의 순위를 고정값처럼 인용하지 않는다.
+- CWE Top 25는 공개된 CVE 기록의 근본 원인 CWE 매핑을 분석해, 각 CWE의 발생 빈도와 해당 취약점의 평균 심각도(CVSS:Common Vulnerability Scoring System)를 결합해 순위를 매긴다. 매핑을 검토·보정하는 과정도 포함한다. 순위는 해마다 바뀌므로 특정 판의 순위를 고정값처럼 인용하지 않는다.
 - CVE 기록에 근본 원인 CWE를 정확히 적는 것은 [Secure by Design 3.4 제조사 책임과 투명성](../security-architecture/secure-by-design.md#34-제조사-책임과-투명성)의 투명성(Transparency) 요구와 연결된다.
 
 ### 5.2 코딩 기준과 CWE 대응

@@ -45,7 +45,7 @@ VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접�
 
 | 질문 | 확인할 것 | 예 |
 |------|-----------|----|
-| 누가 쓰는가 | 개인별 계정과 강한 인증 | 다중 인증(MFA(Multi-Factor Authentication)), 공유 계정 금지 |
+| 누가 쓰는가 | 개인별 계정과 강한 인증 | 다중 인증(MFA:Multi-Factor Authentication), 공유 계정 금지 |
 | 어떤 기기로 쓰는가 | 기기의 관리 여부와 상태 | 회사 관리 기기만 허용, 패치·보안 도구 상태 확인 |
 | 어디까지 닿는가 | 연결 뒤에 접근할 수 있는 범위 | 네트워크 전체가 아니라 필요한 서버·애플리케이션만 |
 | 무엇으로 보호하는가 | 암호화와 무결성(Integrity) 보호, 그리고 그 보호가 끝나는 지점 | IPsec·TLS 터널, 암호화가 풀리는 장비의 위치 |
@@ -73,7 +73,7 @@ flowchart LR
 | IPsec 원격 접속 VPN | 네트워크 계층 터널. 접속하면 허용된 내부 주소 대역에 닿음 | 거의 모든 애플리케이션을 그대로 씀 | 기본 설정이 넓으면 사내망 상당 부분이 열림. 전용 클라이언트 필요 |
 | TLS VPN | 브라우저 포털로 특정 애플리케이션만 쓰거나, 클라이언트로 네트워크 터널을 만듦 | 보통 HTTPS(Hypertext Transfer Protocol Secure) 포트를 써서 방화벽(Firewall)을 통과하기 쉬움 | TLS로 원격 접속을 보호하는 제품·기술 범주다(SSL VPN이라고도 부름). TLS는 IETF 표준이지만 TLS VPN이라는 단일 표준 프로토콜은 없고, 터널·프록시·인증 구조는 제품마다 다르다. 포털이 인터넷에 노출된 표적 |
 | ZTNA | 정책이 허용한 애플리케이션 단위 | 네트워크 대신 애플리케이션만 열어 줌, 요청마다 판단 | 제품 범주이며 기능·구조가 제품마다 다름. 정책이 넓으면 VPN과 다르지 않음 |
-| 원격·가상 데스크톱 (VDI(Virtual Desktop Infrastructure)) | 화면과 입력만 오가고, 작업은 내부의 데스크톱에서 함 | 데이터가 단말에 덜 남음 | 클립보드·파일 전송·드라이브 연결을 허용하면 데이터가 나감. 접속 게이트웨이 보호 필요 |
+| 원격·가상 데스크톱 (VDI:Virtual Desktop Infrastructure) | 화면과 입력만 오가고, 작업은 내부의 데스크톱에서 함 | 데이터가 단말에 덜 남음 | 클립보드·파일 전송·드라이브 연결을 허용하면 데이터가 나감. 접속 게이트웨이 보호 필요 |
 | 원격 데스크톱 포트 직접 노출 | 인터넷에서 내부 서버의 원격 데스크톱 포트로 바로 접속 | 구성이 단순 | 비밀번호 추측과 취약점 공격에 그대로 노출. 피해야 할 구성 |
 
 - 방식은 섞어 쓴다. 예를 들어 일반 업무 애플리케이션은 ZTNA로, 장비 관리는 VPN 뒤의 점프 서버(Jump Server)로, 외부 협력사는 가상 데스크톱으로 연결할 수 있다.
@@ -145,7 +145,7 @@ flowchart LR
 
 ### 3.5 음성·영상·협업
 
-인터넷 전화(VoIP(Voice over Internet Protocol))와 화상회의는 **신호(Signaling)와 미디어(Media)** 를 나눠 보낸다. 신호는 "누가 누구에게 전화를 건다, 받는다, 끊는다"를 주고받는 제어 메시지이고, 미디어는 실제 음성·영상 데이터다. 둘은 경로도 보호 수단도 다르다.
+인터넷 전화(VoIP:Voice over Internet Protocol)와 화상회의는 **신호(Signaling)와 미디어(Media)** 를 나눠 보낸다. 신호는 "누가 누구에게 전화를 건다, 받는다, 끊는다"를 주고받는 제어 메시지이고, 미디어는 실제 음성·영상 데이터다. 둘은 경로도 보호 수단도 다르다.
 
 | 구분 | 대표 프로토콜 | 보호 수단 | 보호하지 않으면 |
 |------|---------------|-----------|----------------|
@@ -153,14 +153,14 @@ flowchart LR
 | 미디어 | RTP(Real-time Transport Protocol) | SRTP(Secure Real-time Transport Protocol). 키는 신호 메시지에 담아 전달하거나 미디어 경로에서 따로 합의. 기밀성(Confidentiality)·인증의 적용 여부는 설정에 따라 다르다 | 통화·회의 내용 엿듣기와 녹음 |
 
 - 미디어 키를 신호 메시지에 담는 방식은 **신호의 기밀성과 무결성이 보호될 때만** 의미가 있다. 신호를 평문으로 두고 미디어만 SRTP로 암호화하면, 신호를 엿본 공격자가 키를 얻거나 보안 설정을 바꿔 미디어 보호를 무력화할 수 있다. 신호가 중간 SIP 서버에서 풀리는 구조라면 그 서버들도 키를 본다. 키 전달 방식의 차이는 [5.2 음성·영상 보안 규격](#52-음성영상-보안-규격)에 있다.
-- 브라우저 기반 실시간 통신(WebRTC(Web Real-Time Communication))은 규격상 미디어 암호화를 선택이 아니라 필수로 두고, 키 설정에 DTLS-SRTP(DTLS(Datagram Transport Layer Security)로 SRTP 키를 합의하는 방식)를 쓰며 신호에 키를 담는 방식은 쓰지 않는다.
+- 브라우저 기반 실시간 통신(WebRTC:Web Real-Time Communication)은 규격상 미디어 암호화를 선택이 아니라 필수로 두고, 키 설정에 DTLS-SRTP(DTLS(Datagram Transport Layer Security)로 SRTP 키를 합의하는 방식)를 쓰며 신호에 키를 담는 방식은 쓰지 않는다.
 
 **음성 고유의 위협**
 
 | 위협 | 내용 | 대응 |
 |------|------|------|
 | 과금 사기 (Toll Fraud) | 교환기·SIP 계정을 탈취해 국제·유료 번호로 대량 발신 | 내선 계정의 강한 비밀번호, 국제·유료 발신 제한, 발신량 이상 감시 |
-| 발신 번호 위조 (Caller ID Spoofing) | 다른 번호로 위장해 전화를 걸어 사람을 속임 | 발신자 신원 서명(STIR(Secure Telephone Identity Revisited)) 같은 통신사 측 기술, 사용자 교육. STIR는 발신 번호의 진위를 보증할 뿐 통화 내용을 암호화하지 않는다 |
+| 발신 번호 위조 (Caller ID Spoofing) | 다른 번호로 위장해 전화를 걸어 사람을 속임 | 발신자 신원 서명(STIR:Secure Telephone Identity Revisited) 같은 통신사 측 기술, 사용자 교육. STIR는 발신 번호의 진위를 보증할 뿐 통화 내용을 암호화하지 않는다 |
 | 신호 플러딩 | 대량의 통화 요청으로 교환기를 마비 | 경계의 SBC(Session Border Controller)에서 요청량 제한, 출발지 제한 |
 | 음성망과 데이터망의 혼재 | 전화기가 붙은 포트로 다른 기기가 들어옴 | 음성용 VLAN(Virtual Local Area Network) 분리, 포트 기반 접근 통제 |
 
@@ -174,7 +174,7 @@ flowchart LR
 | 회의 접근 | 회의별 고유 링크와 암호, 대기실, 인증된 사용자로 참여 제한, 주최자만 화면 공유·녹화 허용 |
 | 외부 참여자 | 외부인이 참여할 수 있는 회의 유형을 정하고, 외부인의 파일 공유·녹화 권한을 제한 |
 | 녹화·전사·채팅 | 저장 위치, 보존 기간(Retention Period), 접근 권한을 정함. 녹화본은 회의보다 오래 남아 유출 대상이 됨 |
-| 암호화 | 서비스 구간 암호화는 기본. 엄밀한 종단 간 암호화(E2EE(End-to-End Encryption))에서는 키가 참여 단말에만 있어 사업자의 중계 서버도 내용을 복호화하지 못한다. 그래서 서버에서 평문을 처리하는 녹화·전사는 제한될 수 있고, 단말에서 하는 녹화·전사나 녹화용 참여자 추가 방식은 가능할 수 있다(서비스마다 다름). 참가자·접속 시간·주소 같은 메타데이터는 E2EE로 숨겨지지 않는다 |
+| 암호화 | 서비스 구간 암호화는 기본. 엄밀한 종단 간 암호화(E2EE:End-to-End Encryption)에서는 키가 참여 단말에만 있어 사업자의 중계 서버도 내용을 복호화하지 못한다. 그래서 서버에서 평문을 처리하는 녹화·전사는 제한될 수 있고, 단말에서 하는 녹화·전사나 녹화용 참여자 추가 방식은 가능할 수 있다(서비스마다 다름). 참가자·접속 시간·주소 같은 메타데이터는 E2EE로 숨겨지지 않는다 |
 | 회의실 장비 | 회의실 단말·카메라·마이크를 네트워크 장비처럼 관리: 기본 비밀번호 변경, 펌웨어 갱신, 원격 관리 포트 제한, 별도 영역 배치 |
 
 - 협업 도구는 메시지·파일·회의 기록이 한곳에 모이는 데이터 저장소이기도 하다. 데이터 분류(Data Classification)와 보존 기준은 [Asset & Data Security](../asset-data-security/README.md)에 있다.
@@ -186,19 +186,19 @@ flowchart LR
 | 회선 | 설명 | 보안 관점 |
 |------|------|-----------|
 | 전용 회선 | 통신사가 고객에게 물리적 또는 논리적으로 전용 경로를 제공하는 회선 | 경로를 전용으로 쓰는 것이지 그 자체로 종단 간 암호화나 무결성을 보장하지 않는다 |
-| 통신사 VPN | 다중 프로토콜 레이블 교환(MPLS(Multiprotocol Label Switching)) 기반 L3VPN(Layer 3 VPN) 등 통신사 망 안에서 고객별 라우팅 영역을 나눠 제공하는 VPN | 고객별 라우팅 영역의 **논리적 분리**이며, 분리는 암호화나 변조 탐지가 아니다. IPsec 같은 암호화를 따로 얹지 않으면 통신사 망 안에서 평문으로 전달될 수 있다 |
+| 통신사 VPN | 다중 프로토콜 레이블 교환(MPLS:Multiprotocol Label Switching) 기반 L3VPN(Layer 3 VPN) 등 통신사 망 안에서 고객별 라우팅 영역을 나눠 제공하는 VPN | 고객별 라우팅 영역의 **논리적 분리**이며, 분리는 암호화나 변조 탐지가 아니다. IPsec 같은 암호화를 따로 얹지 않으면 통신사 망 안에서 평문으로 전달될 수 있다 |
 | 인터넷 기반 회선 | 일반 인터넷 회선 위에 IPsec 터널이나 SD-WAN(Software-Defined Wide Area Network)으로 연결 | 터널 암호화가 기본. 회선 품질은 보장되지 않음 |
 | 백홀 (Backhaul) | 기지국·무선 접속점·기업 지점 같은 말단 접속망의 트래픽을 상위 집선망이나 코어망으로 전달하는 중간 구간. 이동통신에서는 보통 기지국과 코어망(또는 상위 사업자 망) 사이 | 많은 사용자의 트래픽이 모여 지나가는 구간이라 엿듣기·장애의 영향이 큼 |
 | 마이크로파·위성 | 무선 전파로 지점이나 외딴 지역을 연결 | 전파가 넓게 퍼져 수신 장비만 있으면 엿들을 수 있음. 링크 암호화나 상위 계층 암호화가 필요 |
 
-- 원칙은 **사업자 망을 신뢰 영역으로 보지 않는 것**이다. 기밀성(Confidentiality)이 필요한 트래픽은 회선 종류와 관계없이 IPsec이나 링크 계층 암호화(MACsec(Media Access Control Security))를 위에 얹는다([Secure Network Protocols 2.1 보호를 두는 계층](secure-network-protocols.md#21-보호를-두는-계층)).
-- 일부 정지궤도(GEO(Geostationary Earth Orbit)) 위성 링크에서 이동통신 백홀, 음성·문자, 기업 내부 통신 같은 트래픽이 암호화 없이 전송되어 수신 장비로 수동 관찰할 수 있었다는 연구(2025년 공개 등)가 보고되었다. 위성 사업자가 링크를 암호화한다고 가정하지 말고, 계약과 시험으로 확인하거나 직접 암호화한다.
+- 원칙은 **사업자 망을 신뢰 영역으로 보지 않는 것**이다. 기밀성(Confidentiality)이 필요한 트래픽은 회선 종류와 관계없이 IPsec이나 링크 계층 암호화(MACsec:Media Access Control Security)를 위에 얹는다([Secure Network Protocols 2.1 보호를 두는 계층](secure-network-protocols.md#21-보호를-두는-계층)).
+- 일부 정지궤도(GEO:Geostationary Earth Orbit) 위성 링크에서 이동통신 백홀, 음성·문자, 기업 내부 통신 같은 트래픽이 암호화 없이 전송되어 수신 장비로 수동 관찰할 수 있었다는 연구(2025년 공개 등)가 보고되었다. 위성 사업자가 링크를 암호화한다고 가정하지 말고, 계약과 시험으로 확인하거나 직접 암호화한다.
 - 위성 서비스는 단말과 지상국, 그리고 사업자의 관리망으로 이루어진다. 지상국이나 관리·제어망이 침해되면 그 사업자 망에 연결된 많은 단말과 서비스로 영향이 번질 가능성이 있다(실제 범위는 관리망의 권한과 분리 구조에 따라 다르다). 그래서 위성 회선에 의존하는 업무는 대체 통신 경로를 함께 둔다([Recovery Strategies](../business-continuity/recovery-strategies.md)). 위성 통신의 무선 측면은 [Wireless & Mobile Network Security](wireless-security.md)에 있다.
-- 5G에서 기지국(gNB(next generation Node B))과 코어 사이의 제어 평면(Control Plane) 구간(N2)과 사용자 평면 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
+- 5G에서 기지국(gNB:next generation Node B)과 코어 사이의 제어 평면(Control Plane) 구간(N2)과 사용자 평면 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
 
 ### 3.7 제3자 연결
 
-통신사, 장비·소프트웨어 지원 업체, 관리형 서비스 사업자(MSP(Managed Service Provider)), 업무 협력사는 **우리 망에 닿는 경로를 가진 외부 조직**이다. 이들이 침해되면 그 경로로 공격자가 들어온다.
+통신사, 장비·소프트웨어 지원 업체, 관리형 서비스 사업자(MSP:Managed Service Provider), 업무 협력사는 **우리 망에 닿는 경로를 가진 외부 조직**이다. 이들이 침해되면 그 경로로 공격자가 들어온다.
 
 | 유형 | 연결 형태 | 주의 |
 |------|-----------|------|
@@ -266,11 +266,11 @@ sequenceDiagram
 
 | 문서 | 다루는 내용 |
 |------|------------|
-| *NIST SP 800-46 Rev. 2* | 원격 근무·원격 접속·개인 기기 사용(BYOD(Bring Your Own Device)) 보안. 원격 접속 서버와 클라이언트 기기의 보호, 원격 접속 방식별 고려 사항 |
+| *NIST SP 800-46 Rev. 2* | 원격 근무·원격 접속·개인 기기 사용(BYOD:Bring Your Own Device) 보안. 원격 접속 서버와 클라이언트 기기의 보호, 원격 접속 방식별 고려 사항 |
 | *NIST SP 800-77 Rev. 1* | IPsec VPN의 계획·구성·구현 지침 |
 | *NIST SP 800-207* | Zero Trust 구조. 정책 판단·집행 지점과 배치 모델 |
 | *NIST SP 800-215* | 클라우드·여러 사업장·원격 접근이 섞인 현대 기업망의 보안 지침 |
-| *RFC 4301*, *RFC 7296* | IPsec 보안 구조, IKEv2(Internet Key Exchange Protocol Version 2). IKEv2는 EAP로 원격 사용자를 인증할 수 있다. 보통 VPN 서버는 인증서로 자신을 인증하고 사용자는 EAP로 인증하며, 키를 만들지 않는 EAP 방식은 중간자 공격(MITM(Man-in-the-Middle)) 위험 때문에 피한다 |
+| *RFC 4301*, *RFC 7296* | IPsec 보안 구조, IKEv2(Internet Key Exchange Protocol Version 2). IKEv2는 EAP로 원격 사용자를 인증할 수 있다. 보통 VPN 서버는 인증서로 자신을 인증하고 사용자는 EAP로 인증하며, 키를 만들지 않는 EAP 방식은 중간자 공격(MITM:Man-in-the-Middle) 위험 때문에 피한다 |
 | *RFC 9846* | TLS 1.3 |
 
 **IPsec VPN과 TLS VPN의 경향 비교**
@@ -279,7 +279,7 @@ sequenceDiagram
 |------|-----------|---------|
 | 규격 | IETF 표준(IPsec·IKEv2) | TLS는 표준이지만 TLS VPN이라는 단일 표준 프로토콜은 없음 |
 | 보호 계층 | 네트워크 계층 | TLS 위(애플리케이션 전달 또는 터널) |
-| 주소 변환 장비 통과 | IKE는 보통 UDP(User Datagram Protocol) 500으로 시작하고, 주소 변환이 감지되면 이후 IKE와 ESP(Encapsulating Security Payload)를 UDP 4500으로 캡슐화(NAT-T(Network Address Translation Traversal)). 주소 변환이 없어도 처음부터 4500을 쓰는 구현도 있다 | 흔히 TCP(Transmission Control Protocol) 443을 써서 통과가 쉬움. 일부 제품은 DTLS나 별도 UDP 전송도 지원 |
+| 주소 변환 장비 통과 | IKE는 보통 UDP(User Datagram Protocol) 500으로 시작하고, 주소 변환이 감지되면 이후 IKE와 ESP(Encapsulating Security Payload)를 UDP 4500으로 캡슐화(NAT-T:Network Address Translation Traversal). 주소 변환이 없어도 처음부터 4500을 쓰는 구현도 있다 | 흔히 TCP(Transmission Control Protocol) 443을 써서 통과가 쉬움. 일부 제품은 DTLS나 별도 UDP 전송도 지원 |
 | 쓰임 | 사이트 간 연결, 관리형 기기의 원격 접속 | 원격 사용자 접속, 브라우저 포털 |
 
 - 위 비교는 경향이다. 같은 제품이 두 방식을 모두 지원하기도 하고, 상호 운용성(Interoperability)은 제조사 구현에 좌우된다.
@@ -292,9 +292,9 @@ sequenceDiagram
 | *RFC 3711* | SRTP와 SRTCP(Secure RTCP). RTP·RTCP(RTP Control Protocol) 미디어에 기밀성, 메시지 인증, 재전송 방지를 제공할 수 있다. SRTP의 기밀성과 인증은 선택이고(인증은 권고), 재전송 방지는 무결성 보호와 함께 쓴다. SRTCP는 무결성 보호가 필수다. 실제 보호 수준은 협상된 암호 묶음과 설정에 따라 다르다 |
 | *RFC 4568* | SDES(Session Description Protocol Security Descriptions). SDP(Session Description Protocol)의 `a=crypto` 속성에 SRTP 키와 파라미터를 담아 신호로 전달. 키 교환 보안을 스스로 제공하지 않으며, 키가 든 SDP에 기밀성·무결성 보호가 필요하다 |
 | *RFC 5764* | DTLS-SRTP. 미디어 경로에서 DTLS로 키를 합의해 SRTP에 씀 |
-| *RFC 6189* (Informational) | ZRTP. 단말 사이에서 미디어 경로로 키를 합의하고, 짧은 확인 문자열(SAS(Short Authentication String))을 만든다. 양쪽 사용자가 실제로 비교해야 중간자 공격(MITM)을 찾아낼 수 있고, 비교하지 않으면 이 보호는 없다 |
+| *RFC 6189* (Informational) | ZRTP. 단말 사이에서 미디어 경로로 키를 합의하고, 짧은 확인 문자열(SAS:Short Authentication String)을 만든다. 양쪽 사용자가 실제로 비교해야 중간자 공격(MITM)을 찾아낼 수 있고, 비교하지 않으면 이 보호는 없다 |
 | *RFC 8827* | WebRTC 보안 구조. 모든 미디어를 SRTP·SRTCP로 보호하고 키 설정에 DTLS-SRTP를 필수로 둔다. 평문 RTP와 SDES는 쓰지 않는다 |
-| *RFC 8224*, *RFC 8225* | STIR. SIP 요청에 발신자 신원을 서명해 붙이는 방식과 그 서명 토큰 형식(PASSporT(Personal Assertion Token)) |
+| *RFC 8224*, *RFC 8225* | STIR. SIP 요청에 발신자 신원을 서명해 붙이는 방식과 그 서명 토큰 형식(PASSporT:Personal Assertion Token) |
 
 - 미디어 키를 어디서 정하느냐가 보호 범위를 정한다. SDES는 키가 신호 경로의 각 SIP 서버를 지나므로 그 서버들을 믿어야 하고, DTLS-SRTP·ZRTP는 미디어 경로 끝점끼리 키를 합의한다. 다만 회의 서버가 미디어를 섞거나 중계하는 구조에서는 그 서버에서 미디어가 풀릴 수 있다.
 

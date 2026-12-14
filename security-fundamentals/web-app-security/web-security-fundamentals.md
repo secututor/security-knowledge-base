@@ -172,7 +172,7 @@ flowchart LR
 | 서버가 대신 하는 일 | URL로 이미지 가져오기, 웹훅 발송, 문서 변환, 미리보기 생성 |
 | 제3자 구성 요소 | 외부에서 불러오는 스크립트, 오픈소스 라이브러리와 프레임워크 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
 
-- 단일 페이지 애플리케이션(SPA(Single-Page Application))에서는 화면 로직이 브라우저로 옮겨 가고 서버는 API만 남는다. 화면에서 메뉴를 숨겨도 **API는 그대로 열려 있다.** 인가는 API마다 서버에서 한다.
+- 단일 페이지 애플리케이션(SPA:Single-Page Application)에서는 화면 로직이 브라우저로 옮겨 가고 서버는 API만 남는다. 화면에서 메뉴를 숨겨도 **API는 그대로 열려 있다.** 인가는 API마다 서버에서 한다.
 - 공격 표면을 줄이는 가장 확실한 방법은 **쓰지 않는 것을 없애는 것**이다. 쓰지 않는 엔드포인트·이전 API 버전·디버그 기능을 운영 환경에서 제거한다 → [Secure by Design](../security-architecture/secure-by-design.md)
 
 ### 3.6 취약점 분류 체계 — Top 10·CWE·CAPEC·CVE
@@ -277,7 +277,7 @@ HTTP는 버전과 관계없는 **의미(Semantics)** 와 버전별 **전송 형�
 | CSRF | A01 Broken Access Control | CWE-352 | CAPEC-62 |
 | SSRF | A01 Broken Access Control | CWE-918 | CAPEC-664 |
 | 경로 조작 (Path Traversal) | A01 Broken Access Control | CWE-22 | CAPEC-126 |
-| 사용자가 바꿀 수 있는 키로 인가 우회 (IDOR(Insecure Direct Object Reference)) | A01 Broken Access Control | CWE-639 | 직접 대응하는 단일 항목을 지정하지 않음 |
+| 사용자가 바꿀 수 있는 키로 인가 우회 (IDOR:Insecure Direct Object Reference) | A01 Broken Access Control | CWE-639 | 직접 대응하는 단일 항목을 지정하지 않음 |
 | 신뢰할 수 없는 데이터의 역직렬화(Deserialization) | A08 Software or Data Integrity Failures | CWE-502 | CAPEC-586 |
 
 - 표는 대표 연결 예다. Top 10은 공격 이름별로 범주를 정하는 체계가 아니라 범주마다 CWE 목록을 묶는다. 실제 범주는 그 범주의 공식 CWE 매핑 목록과 대조해 정하고, CAPEC의 관련 CWE도 각 프로젝트의 공식 목록에서 확인한다.

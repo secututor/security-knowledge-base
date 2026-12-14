@@ -157,7 +157,7 @@ IaC는 서버·네트워크·권한 같은 인프라를 코드(Terraform, Kubern
 | 드리프트(Drift) 탐지 | 코드와 실제 인프라의 차이(누군가 콘솔에서 직접 바꾼 설정)를 찾는다 |
 | 컨테이너 이미지 | 기본 이미지의 취약 구성요소, 이미지 안의 비밀, 불필요한 패키지 |
 
-- IaC 검사는 PR 단계에 두어 개발자가 바로 고치게 하고, 같은 정책을 운영 중인 클라우드 설정 점검(CSPM(Cloud Security Posture Management))에도 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md).
+- IaC 검사는 PR 단계에 두어 개발자가 바로 고치게 하고, 같은 정책을 운영 중인 클라우드 설정 점검(CSPM:Cloud Security Posture Management)에도 쓰면 기준이 하나로 맞는다 → [Cloud Posture & Compliance](../../cloud-security/posture-compliance/README.md).
 - 클라우드 설정의 세부 기준은 Cloud 영역에서 다룬다. 여기서는 파이프라인 안의 검사 배치만 다룬다.
 
 ### 3.7 외부 작업과 도구
@@ -182,7 +182,7 @@ IaC는 서버·네트워크·권한 같은 인프라를 코드(Terraform, Kubern
 | Web·SaaS(Software as a Service) | 외부 기여 PR과 배포 작업 분리, 운영 배포 승인, 패키지 게시 토큰 보호 |
 | Cloud | OIDC 연동 단기 자격 증명, IaC 검사, 배포 시 이미지 서명 검증 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 네트워크 기능 소프트웨어의 빌드·배포 자동화에서 산출물 무결성과 배포 승인, 사업자 환경으로의 전달 경로 보호 → [5G Security](../../5g-security/README.md) |
-| AI | 모델 학습·배포 파이프라인(MLOps(Machine Learning Operations))의 데이터·모델 산출물 무결성, 학습 환경의 비밀 정보 보호 → [AI Security](../../ai-security/README.md) |
+| AI | 모델 학습·배포 파이프라인(MLOps:Machine Learning Operations)의 데이터·모델 산출물 무결성, 학습 환경의 비밀 정보 보호 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

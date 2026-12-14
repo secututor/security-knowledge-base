@@ -85,7 +85,7 @@
 |------|------|---------|
 | 망 자산 목록 | 망 기능(가상화·컨테이너 기반 포함)·장비·관리 시스템, 소프트웨어 버전과 지원 기간. 클라우드 네이티브 망에서는 컨테이너 이미지, 클러스터, 오케스트레이션 시스템, 인터페이스 연결 관계, 인증서·키도 포함 | [01 3.6 지원 종료 자산](asset-data-fundamentals.md#36-지원-종료-자산) |
 | 가입자 데이터 분류 | 가입자 식별자, 위치, 통신·과금 기록을 높은 등급으로 관리, 결합 시 재평가 | [02 3.7 집적과 재분류](data-classification.md#37-집적과-재분류) |
-| 식별자 보호 | 가입자 영구 식별자(SUPI(Subscription Permanent Identifier))는 은닉된 형태(SUCI(Subscription Concealed Identifier))로 무선 구간을 보호하도록 설계됨. 다만 Null-scheme은 SUPI를 은닉하지 않고, 홈 네트워크 식별자와 라우팅 정보는 SUCI에서 드러남. 홈 네트워크 공개키의 USIM(Universal Subscriber Identity Module) 설정, 보호 방식, Null-scheme 사용 여부 확인 | [01-01 SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
+| 식별자 보호 | 가입자 영구 식별자(SUPI:Subscription Permanent Identifier)는 은닉된 형태(SUCI:Subscription Concealed Identifier)로 무선 구간을 보호하도록 설계됨. 다만 Null-scheme은 SUPI를 은닉하지 않고, 홈 네트워크 식별자와 라우팅 정보는 SUCI에서 드러남. 홈 네트워크 공개키의 USIM(Universal Subscriber Identity Module) 설정, 보호 방식, Null-scheme 사용 여부 확인 | [01-01 SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
 | 운영·분석 데이터 | 운영 데이터를 분석·외부 제공할 때 가명 처리(Pseudonymization)·일반화, 운영자 조회 화면의 마스킹·조회 기록. 가명정보도 개인정보일 수 있고 위치·시간·희귀한 조합은 결합으로 재식별될 수 있어 필요하면 집계·일반화 수준을 높임 | [04 3.6 가명·익명 처리와의 구분](data-protection-technologies.md#36-가명익명-처리와의-구분) |
 | 보존 | 통신 기록·위치 기록의 법정 보존과 그 이후 처분. 구체적 기간과 의무는 국가 법률과 사업자 유형에 따라 다름 | [05 3.2 보존 기간 정하기](data-retention-disposal.md#32-보존-기간-정하기) |
 | 장비 교체 | 기지국·코어 장비 반납·매각 전 설정·인증서·키·가입자 데이터와 운영 로그·진단 덤프·임시 파일·로컬 캐시·백업·관리 계정 정보 삭제 확인 | [06 3.4 매체 유형별 차이](media-sanitization.md#34-매체-유형별-차이) |
@@ -203,7 +203,7 @@
 
 | 문서 | 이 문서에서의 사용 |
 |------|-------------------|
-| 이 하위 영역 01~06 문서 | 영역별 적용과 점검 질문의 근거 |
+| 이 하위 영역 [01](asset-data-fundamentals.md)~[06](media-sanitization.md) 문서 | 영역별 적용과 점검 질문의 근거 |
 | *3GPP TS 33.501 V19.7.0 (Release 19)* | 5G 보안 기준판 |
 
 - 이 문서는 새 표준 사실을 더하지 않고 앞 문서의 내용을 영역별 적용과 점검으로 재구성한 해설이다. 발견사항 표와 우선순위 표는 가상의 예다.

@@ -169,7 +169,7 @@ SSO는 사용자 편의 기능이기 전에 **보안 통제(Security Control)를
 
 - **상태 정보의 신뢰도를 따진다.** 기기 안의 소프트웨어가 스스로 보고하는 상태는 기기가 침해되면 위조될 수 있다. TPM 같은 하드웨어 신뢰점에 묶인 키와 플랫폼 측정값을 이용한 원격 증명(Attestation)이 더 강한 근거가 될 수 있다.
   다만 TPM이 있다고 기기 전체가 안전하다는 뜻은 아니다. 증명 결과의 신뢰성은 측정 체인, 비교할 기준값, 증명을 검증하는 절차와 그 결과에 대한 정책 적용에 달려 있다.
-- **관리하지 않는 기기는 제한된 접근으로.** 개인 기기(BYOD(Bring Your Own Device))나 협력사 기기는 브라우저 기반 포털, 다운로드 금지, 짧은 세션 같은 제한된 방식으로 접근시킨다([Zero Trust 3.3 배치 모델](zero-trust.md#33-배치-모델)).
+- **관리하지 않는 기기는 제한된 접근으로.** 개인 기기(BYOD:Bring Your Own Device)나 협력사 기기는 브라우저 기반 포털, 다운로드 금지, 짧은 세션 같은 제한된 방식으로 접근시킨다([Zero Trust 3.3 배치 모델](zero-trust.md#33-배치-모델)).
 - **훔친 토큰을 다른 기기에서 못 쓰게 한다.** 세션·토큰을 기기에 결합하면 탈취한 쿠키를 다른 기기에서 재사용하기 어려워진다. 방식은 [Session & Token Lifecycle 3.3 사용 — 훔친 세션을 쓰기 어렵게](../pki-identity/session-token-lifecycle.md#33-사용--훔친-세션을-쓰기-어렵게)에 있다.
 
 ### 3.6 사람이 아닌 신원
@@ -187,7 +187,7 @@ SSO는 사용자 편의 기능이기 전에 **보안 통제(Security Control)를
 관리자 신원은 신원 중심 아키텍처에서 가장 엄격한 정책을 받는다.
 
 - 일상 업무 계정과 관리자 계정을 분리하고, 관리자 계정은 관리 전용 기기와 피싱 저항 MFA로만 쓴다.
-- 상시 관리자 권한 대신 필요할 때 승인을 받아 일정 시간만 쓰는 방식(JIT(Just-In-Time))을 쓴다.
+- 상시 관리자 권한 대신 필요할 때 승인을 받아 일정 시간만 쓰는 방식(JIT:Just-In-Time)을 쓴다.
 - 특권 계정의 계층 분리는 [Enterprise Identity 3.1 특권 계정 분리 — 계층 모델](../pki-identity/enterprise-identity.md#31-특권-계정-분리--계층-모델)에, 특권 접근 관리는 [PAM](../access-control/pam.md)에 있다.
 
 ### 3.8 어디에 쓰이는가
@@ -224,7 +224,7 @@ SSO는 사용자 편의 기능이기 전에 **보안 통제(Security Control)를
 
 ### 5.1 보증 수준과 자원 민감도 연결
 
-*NIST SP 800-63-4*는 신원 증명 보증 수준(IAL(Identity Assurance Level)), 인증 보증 수준(AAL(Authentication Assurance Level)), 연합 보증 수준(FAL(Federation Assurance Level))을 나눠 정의한다. 개념은 [Identity Fundamentals 5.1 NIST SP 800-63-4의 보증 수준](../pki-identity/identity-fundamentals.md#51-nist-sp-800-63-4의-보증-수준)에 있다.
+*NIST SP 800-63-4*는 신원 증명 보증 수준(IAL:Identity Assurance Level), 인증 보증 수준(AAL:Authentication Assurance Level), 연합 보증 수준(FAL:Federation Assurance Level)을 나눠 정의한다. 개념은 [Identity Fundamentals 5.1 NIST SP 800-63-4의 보증 수준](../pki-identity/identity-fundamentals.md#51-nist-sp-800-63-4의-보증-수준)에 있다.
 
 세 수준은 서로 대체하지 않는다. IAL이 높다고 AAL이 높아지는 것이 아니며, FAL은 IdP와 서비스 사이의 연합 과정을 따로 본다.
 조건부 접근 정책을 설계할 때 자원 민감도별로 요구 수준을 정하면 정책의 근거가 분명해진다. 아래는 조직의 위험 평가(Risk Assessment)에 따라 정하는 **설계 예시**이며, NIST가 정한 업무별 매핑이 아니다.

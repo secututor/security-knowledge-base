@@ -52,7 +52,7 @@
 
 | 출처 | 흐름 | 주된 대응 |
 |------|------|----------|
-| 코드 저장소·설정 파일 | 공개·내부 저장소, 컨테이너 이미지, 인프라 코드(IaC(Infrastructure as Code)) 상태 파일에 남은 장기 키를 자동 검색으로 찾음 | 장기 키 제거, 비밀 검사, 유출 키 즉시 폐기 |
+| 코드 저장소·설정 파일 | 공개·내부 저장소, 컨테이너 이미지, 인프라 코드(IaC:Infrastructure as Code) 상태 파일에 남은 장기 키를 자동 검색으로 찾음 | 장기 키 제거, 비밀 검사, 유출 키 즉시 폐기 |
 | 파이프라인 | 빌드 로그·환경 변수·러너에 남은 자격 증명, 파이프라인 설정 변경으로 배포 신원 탈취 | 워크로드 연합, 파이프라인 신원 분리, 저장소 보호 규칙 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md) |
 | 관리 단말 | 명령줄 도구의 자격 증명 파일·캐시, 브라우저 세션 | 연합 로그인과 짧은 세션, 관리 단말 분리 |
 | 피싱·세션 탈취 | 실시간 중계 피싱으로 콘솔 세션 쿠키 탈취, 연합 인증 토큰·세션 탈취 | 피싱 저항 인증, 세션 수명 제한 → [Identity Attacks 3.2 피싱과 AiTM 피싱](../../security-fundamentals/pki-identity/identity-attacks.md#32-피싱과-aitm-피싱) |

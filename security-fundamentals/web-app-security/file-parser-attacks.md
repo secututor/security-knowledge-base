@@ -11,7 +11,7 @@
 |------|-------------|------|
 | 위험한 파일 업로드 | 파일 이름·확장자·`Content-Type` | 서버에서 코드 실행, 같은 Origin에서 스크립트 실행, 악성 파일 배포 |
 | 경로 조작 (Path Traversal) | 입력으로 만든 파일 경로 | 허용 디렉터리 밖 파일 읽기·쓰기 |
-| XXE(XML External Entity) | XML(Extensible Markup Language) 문서 안의 엔티티 선언 | 서버 파일 읽기, 서버 측 요청 위조(SSRF(Server-Side Request Forgery)), 자원 고갈 |
+| XXE(XML External Entity) | XML(Extensible Markup Language) 문서 안의 엔티티 선언 | 서버 파일 읽기, 서버 측 요청 위조(SSRF:Server-Side Request Forgery), 자원 고갈 |
 | 안전하지 않은 역직렬화(Deserialization) | 직렬화된 데이터가 만들 객체의 종류와 구조 | 원격 코드 실행, 객체 조작, 자원 고갈 |
 | 구성 요소 간 해석 차이 | 프록시와 서버가 같은 요청을 같게 해석한다는 가정 | 경계 통제 우회, 다른 사용자 요청 오염 |
 
@@ -224,7 +224,7 @@ flowchart LR
 | `../` 문자열 제거 | `....//` 우회 | 제거하지 말고 정규화 결과로 판단, 이상하면 거부 |
 | 문자열 접두사 비교 (`/files`) | `/files_secret` 통과 | 구분자를 포함한 비교 또는 경로 구성 요소 단위로 비교하는 함수(예: Java `Path.startsWith`) |
 | 심볼릭 링크 미해석 | 링크로 밖에 접근 | 실제 경로로 해석한 뒤 비교, 저장 디렉터리에서 링크 생성 금지 |
-| 검사와 열기 사이 변경 | 검사 후 파일이 링크로 바뀜(TOCTOU(Time-of-Check to Time-of-Use)). `realpath` 검사만으로는 완전하지 않음 | 열기 과정에서 경계를 보장하는 API(`openat2`+`RESOLVE_BENEATH`, Go `os.Root` 등), 사용자 쓰기 불가 디렉터리 |
+| 검사와 열기 사이 변경 | 검사 후 파일이 링크로 바뀜(TOCTOU:Time-of-Check to Time-of-Use). `realpath` 검사만으로는 완전하지 않음 | 열기 과정에서 경계를 보장하는 API(`openat2`+`RESOLVE_BENEATH`, Go `os.Root` 등), 사용자 쓰기 불가 디렉터리 |
 
 ### 6.3 언어별 역직렬화 위험 함수 예
 

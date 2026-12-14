@@ -29,7 +29,7 @@ SSO(Single Sign-On)는 **한 번 로그인하면 여러 서비스를 다시 로�
 | 퇴사자 계정을 서비스마다 지워야 한다 | IdP 계정을 막으면 새 로그인이 모두 막힌다 |
 | 외부 협력사 직원에게 계정을 새로 만들어 준다 | 협력사 IdP를 신뢰해 그 직원 계정으로 접속시킨다 |
 
-- 대신 **IdP가 단일 실패 지점(SPOF(Single Point of Failure))**이 된다. IdP가 뚫리거나 서명 키가 유출되면 위조된 인증 결과가 그 IdP를 신뢰하는 여러 서비스로 퍼질 수 있다(4장의 Golden SAML). 실제 영향 범위는 서명 키의 사용 범위와 각 서비스의 검증·인가(Authorization)·세션 통제에 따라 다르다.
+- 대신 **IdP가 단일 실패 지점(SPOF:Single Point of Failure)**이 된다. IdP가 뚫리거나 서명 키가 유출되면 위조된 인증 결과가 그 IdP를 신뢰하는 여러 서비스로 퍼질 수 있다(4장의 Golden SAML). 실제 영향 범위는 서명 키의 사용 범위와 각 서비스의 검증·인가(Authorization)·세션 통제에 따라 다르다.
 - IdP 계정을 막아도 **이미 만들어진 서비스 세션**은 남아 있을 수 있다. 서비스 세션 수명과 로그아웃 처리를 함께 설계해야 한다(3.5).
 
 ### 2.2 신뢰는 어떻게 맺어지나 — 메타데이터
@@ -40,7 +40,7 @@ IdP와 SP는 연결 전에 **메타데이터(Metadata)** 를 교환한다.
 |-----------------|----|
 | Entity ID | IdP·SP의 고유 식별자 (보통 URL(Uniform Resource Locator) 형태) |
 | 서명·암호화 인증서 | IdP의 Assertion 서명 검증용 공개키, SP의 암호화용 공개키 |
-| 엔드포인트 | SSO 요청을 받는 주소, Assertion을 받는 주소(ACS(Assertion Consumer Service)), 로그아웃 주소 |
+| 엔드포인트 | SSO 요청을 받는 주소, Assertion을 받는 주소(ACS:Assertion Consumer Service), 로그아웃 주소 |
 | 지원 방식 | 사용 가능한 바인딩, 이름 식별자 형식 |
 
 - SP가 신뢰하는 것은 결국 **메타데이터에 적힌 IdP 서명 인증서**다. 메타데이터를 어떤 경로로 받고 언제 갱신하는지가 신뢰의 출발점이다.
@@ -166,7 +166,7 @@ SSO 환경에는 세션이 여러 겹 있다.
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | 서명 없는 Assertion·Response 수용, 서명 검증 생략 | 누구나 임의 사용자로 로그인 | 서명 필수, 메타데이터의 IdP 인증서로만 검증 |
-| XML 서명 래핑(XSW(XML Signature Wrapping)): 서명된 요소와 실제로 읽는 요소가 다름 | 서명은 통과하고 위조된 사용자 정보가 사용됨 | 검증한 노드와 사용하는 노드의 동일성 보장, 서명 참조가 처리할 Assertion ID를 가리키는지 확인, 중복 ID 거부, 구조·Namespace 검증, 검증된 라이브러리 |
+| XML 서명 래핑(XSW:XML Signature Wrapping): 서명된 요소와 실제로 읽는 요소가 다름 | 서명은 통과하고 위조된 사용자 정보가 사용됨 | 검증한 노드와 사용하는 노드의 동일성 보장, 서명 참조가 처리할 Assertion ID를 가리키는지 확인, 중복 ID 거부, 구조·Namespace 검증, 검증된 라이브러리 |
 | `NameID`에 XML 주석을 끼워 넣는 공격 (`user@victim.example<!---->.attacker.example`) | 서명 검증(정규화)과 값 추출이 주석을 다르게 처리해 다른 사용자로 인식 | 서명 검증과 값 추출에 같은 해석 방식 적용, 전체 문자열 엄격 비교, 패치된 라이브러리 (사례는 아래 5.3) |
 | XML 외부 엔티티 처리 허용 | XXE(XML External Entity)로 서버 파일 읽기·SSRF(Server-Side Request Forgery)·외부 유출, 엔티티 확장으로 DoS(Denial of Service) | DTD(Document Type Definition)·외부 엔티티 비활성화, 외부 DTD·스키마 로딩 제한, 엔티티 확장 제한. **서명 검증이 XXE를 막아 주지 않는다** |
 | `Destination`·`Audience`·`Recipient`·`InResponseTo`·유효기간 미검증 | 다른 SP용 Assertion 재사용, 재전송 | 조건 전부 검증, 사용한 Assertion ID를 제시 기한까지 저장해 재사용 차단 |

@@ -16,13 +16,13 @@ AI 보안의 나머지 하위 영역(LLM·ML·인프라·거버넌스·점검)�
 
 | 활동 | 질문 | 대표 주제 | 문서 |
 |------|------|-----------|:---:|
-| 개념 (Concepts) | AI·ML(Machine Learning)·딥러닝(Deep Learning)은 무엇이 다르고 어떻게 학습하는가? | AI 유형, 학습 방식, 신경망(Neural Network), 학습과 추론(Inference)의 구분 | 01 |
-| 생성형 모델 (GenAI & LLM) | 언어 모델은 어떻게 입력을 받아 출력을 만드는가? | 토큰, 임베딩, 컨텍스트 윈도우, 프롬프트, RAG(Retrieval-Augmented Generation), 벡터 데이터베이스(Vector Database), 미세 조정(Fine-tuning) | 02 |
-| 에이전트 (Agents) | 모델이 도구를 쓰고 스스로 행동하면 무엇이 달라지는가? | 도구 호출(Tool Calling), 메모리, 세션, 에이전트 간 협력, 자율성 수준 | 03 |
-| 시스템과 수명주기 (System & Lifecycle) | 데이터에서 서비스까지 어떤 단계를 거치는가? | 데이터 수명주기(Data Lifecycle), 학습·배포·운영, 드리프트(Drift), AI 하드웨어 | 04 |
-| 신뢰성과 평가 (Reliability & Evaluation) | 모델 출력을 얼마나 믿을 수 있고 어떻게 재는가? | 환각(Hallucination), 비결정성(Non-determinism), 불확실성, 지표·벤치마크, 사람 개입(HITL(Human-in-the-Loop)) | 05 |
-| 위협 (Threats) | 어디가 공격 표면(Attack Surface)이고 어떤 틀로 위협을 정리하는가? | 공격 표면, 위협 모델, 적대적 위협 분류, 위협 프레임워크, 제로 트러스트 | 06 |
-| 보안과 안전 (Security & Safety) | 보안과 안전은 무엇이 다르고 통제는 어떻게 나뉘는가? | Responsible AI 원칙, 가드레일(Guardrail), 모델 검증, 환경 격리 | 07 |
+| 개념 (Concepts) | AI·ML(Machine Learning)·딥러닝(Deep Learning)은 무엇이 다르고 어떻게 학습하는가? | AI 유형, 학습 방식, 신경망(Neural Network), 학습과 추론(Inference)의 구분 | [01](ai-ml-fundamentals.md) |
+| 생성형 모델 (GenAI & LLM) | 언어 모델은 어떻게 입력을 받아 출력을 만드는가? | 토큰, 임베딩, 컨텍스트 윈도우, 프롬프트, RAG(Retrieval-Augmented Generation), 벡터 데이터베이스(Vector Database), 미세 조정(Fine-tuning) | [02](generative-ai-llm-fundamentals.md) |
+| 에이전트 (Agents) | 모델이 도구를 쓰고 스스로 행동하면 무엇이 달라지는가? | 도구 호출(Tool Calling), 메모리, 세션, 에이전트 간 협력, 자율성 수준 | [03](agentic-ai-systems.md) |
+| 시스템과 수명주기 (System & Lifecycle) | 데이터에서 서비스까지 어떤 단계를 거치는가? | 데이터 수명주기(Data Lifecycle), 학습·배포·운영, 드리프트(Drift), AI 하드웨어 | [04](ai-system-architecture-lifecycle.md) |
+| 신뢰성과 평가 (Reliability & Evaluation) | 모델 출력을 얼마나 믿을 수 있고 어떻게 재는가? | 환각(Hallucination), 비결정성(Non-determinism), 불확실성, 지표·벤치마크, 사람 개입(HITL:Human-in-the-Loop) | [05](ai-reliability-evaluation.md) |
+| 위협 (Threats) | 어디가 공격 표면(Attack Surface)이고 어떤 틀로 위협을 정리하는가? | 공격 표면, 위협 모델, 적대적 위협 분류, 위협 프레임워크, 제로 트러스트 | [06](ai-attack-surface-threat-model.md) |
+| 보안과 안전 (Security & Safety) | 보안과 안전은 무엇이 다르고 통제는 어떻게 나뉘는가? | Responsible AI 원칙, 가드레일(Guardrail), 모델 검증, 환경 격리 | [07](ai-security-vs-safety.md) |
 
 - 일곱 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며 특정 표준의 공식 단계가 아니다. 개념(01~03)이 구성 요소를 정하고, 시스템과 수명주기(04)가 그 구성 요소의 위치를 정하며, 신뢰성(05)과 위협(06)·보안과 안전(07)이 "무엇이 잘못될 수 있는가"를 나눠 본다.
 
@@ -99,7 +99,7 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [AI & ML Fundamentals](ai-ml-fundamentals.md) | AI 유형·발전 과정·생태계, 머신러닝 학습 방식(지도·비지도·강화), 딥러닝과 진화적 계산(Evolutionary Computation), 신경망(CNN(Convolutional Neural Network)·RNN(Recurrent Neural Network)·트랜스포머)의 개념, 학습과 추론의 구분, 보안 관점의 시사점 | 핵심 |
-| 02 | [Generative AI & LLM Fundamentals](generative-ai-llm-fundamentals.md) | 생성형 모델·언어 모델(LLM(Large Language Model))·멀티모달 모델, 자연어 처리 구성 요소, 토큰과 토큰 관리, 임베딩과 컨텍스트 윈도우, 프롬프트 설계 개념, RAG와 벡터 데이터베이스, 미세 조정 기법(LoRA(Low-Rank Adaptation)·PEFT(Parameter-Efficient Fine-Tuning)), 구조에서 오는 보안 경계 | 핵심 |
+| 02 | [Generative AI & LLM Fundamentals](generative-ai-llm-fundamentals.md) | 생성형 모델·언어 모델(LLM:Large Language Model)·멀티모달 모델, 자연어 처리 구성 요소, 토큰과 토큰 관리, 임베딩과 컨텍스트 윈도우, 프롬프트 설계 개념, RAG와 벡터 데이터베이스, 미세 조정 기법(LoRA(Low-Rank Adaptation)·PEFT(Parameter-Efficient Fine-Tuning)), 구조에서 오는 보안 경계 | 핵심 |
 | 03 | [Agentic AI Systems](agentic-ai-systems.md) | 자율 시스템과 에이전트, 도구 호출, 메모리·세션 지속, 에이전트 간 통신, 자율성 수준과 사람 개입, 권한·격리 설계의 출발점 | 확장 |
 | 04 | [AI System Architecture & Lifecycle](ai-system-architecture-lifecycle.md) | AI 시스템 아키텍처, 데이터 유형·수명주기·품질·출처, 학습·배포·운영 단계, 드리프트, AI 하드웨어 인프라(GPU(Graphics Processing Unit)·TPU(Tensor Processing Unit)·메모리, 그리고 CPU·NPU·스토리지·가속기 간 연결), 단계별 보안 고려 | 핵심 |
 | 05 | [AI Reliability & Evaluation](ai-reliability-evaluation.md) | 신뢰성 한계(환각·비결정성·불확실성), 수명주기 성능 저하(드리프트·모델 붕괴(Model Collapse)), 평가 지표와 벤치마크, 사람 개입(HITL)과 자동 실행, 평가의 한계 | 확장 |
@@ -128,13 +128,13 @@ flowchart LR
 
 | 주제 | 주 문서 | 다른 문서에서 다룰 범위 |
 |------|:---:|-----------------------|
-| 학습·추론·모델 기본 개념 | 01 | 02는 생성형 모델 고유 특성만 |
-| 트랜스포머·LLM·토큰 | 02 | 03은 에이전트에서의 활용만 |
-| 도구 호출·메모리·계획 | 03 | 06은 공격 경로로만 |
-| 데이터·모델·인프라 수명주기 | 04 | 06은 공격 대상 자산으로만 |
-| 정확성·평가·드리프트 | 05 | 04는 운영 단계 관리 절차로만 |
-| 프롬프트 인젝션·포이즈닝·모델 반전의 분류 | 06 | 02는 작동 원리만, 상세 방어는 LLM·ML Security |
-| 보안과 안전의 개념 경계 | 07 | 01·06은 개요 수준으로만 |
+| 학습·추론·모델 기본 개념 | [01](ai-ml-fundamentals.md) | 02는 생성형 모델 고유 특성만 |
+| 트랜스포머·LLM·토큰 | [02](generative-ai-llm-fundamentals.md) | 03은 에이전트에서의 활용만 |
+| 도구 호출·메모리·계획 | [03](agentic-ai-systems.md) | 06은 공격 경로로만 |
+| 데이터·모델·인프라 수명주기 | [04](ai-system-architecture-lifecycle.md) | 06은 공격 대상 자산으로만 |
+| 정확성·평가·드리프트 | [05](ai-reliability-evaluation.md) | 04는 운영 단계 관리 절차로만 |
+| 프롬프트 인젝션·포이즈닝·모델 반전의 분류 | [06](ai-attack-surface-threat-model.md) | 02는 작동 원리만, 상세 방어는 LLM·ML Security |
+| 보안과 안전의 개념 경계 | [07](ai-security-vs-safety.md) | 01·06은 개요 수준으로만 |
 
 - 데이터 보안(수집·정제·레이블·분리·계보), 모델 공급망(사전 학습 모델·가중치·어댑터·토크나이저·직렬화 형식), AI 프라이버시(학습 데이터 노출·모델 반전·멤버십 추론(Membership Inference)), AI 인프라(가속기·분산 학습·모델 저장소(Model Registry))는 별도 문서를 만들지 않고 04와 06에 핵심을 두고 이후 [ML Security](../ml-security/README.md)·[AI Infrastructure Security](../ai-infrastructure-security/README.md)에서 깊게 다룬다.
 
@@ -170,16 +170,16 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — AI 위험 관리 프레임워크. 신뢰할 수 있는 AI의 특성을 정의하며 안전(Safe)과 보안·복원력(Secure and Resilient)을 구분해 제시 | 04, 07 |
-| 생성형 AI 위험 | 지침 | *NIST AI 600-1* — 생성형 AI 프로파일(AI RMF의 생성형 AI 적용) | 02, 07 |
-| 적대적 ML 분류 | 지침 | *NIST AI 100-2 E2025* — 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어(공격 유형·공격자 역량·수명주기·완화) | 06 |
-| AI 개념·용어 | 국제표준 | *ISO/IEC 22989* — AI 개념과 용어(AI 시스템 수명주기의 개념과 단계 포함). 유료 표준이므로 명칭·역할만 둔다 | 01, 02, 04 |
-| AI 관리체계 | 국제표준 | *ISO/IEC 42001* — AI 관리체계. 유료 표준이므로 명칭·역할만 둔다 | 07 |
-| AI 수명주기 프로세스 | 국제표준 | *ISO/IEC 5338* — AI 시스템 수명주기 프로세스. 유료 표준이므로 명칭·역할만 둔다 | 04 |
-| LLM 위협 | 업계 지침 | OWASP LLM Top 10 2026 — LLM 애플리케이션 보안 위험의 분류·인식 문서. 모든 위험의 완전한 목록은 아님 | 02, 06 |
-| AI 검증 기준 | 업계 지침 | OWASP AISVS 1.01 — AI 시스템 보안 검증 표준 | 06, 07 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템에 대한 공격자 전술·기법·사례 지식베이스. 완전한 목록이 아님 | 06 |
-| 제로 트러스트 | 지침 | *NIST SP 800-207* — 제로 트러스트 아키텍처 | 06 |
+| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — AI 위험 관리 프레임워크. 신뢰할 수 있는 AI의 특성을 정의하며 안전(Safe)과 보안·복원력(Secure and Resilient)을 구분해 제시 | [04](ai-system-architecture-lifecycle.md), [07](ai-security-vs-safety.md) |
+| 생성형 AI 위험 | 지침 | *NIST AI 600-1* — 생성형 AI 프로파일(AI RMF의 생성형 AI 적용) | [02](generative-ai-llm-fundamentals.md), [07](ai-security-vs-safety.md) |
+| 적대적 ML 분류 | 지침 | *NIST AI 100-2 E2025* — 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어(공격 유형·공격자 역량·수명주기·완화) | [06](ai-attack-surface-threat-model.md) |
+| AI 개념·용어 | 국제표준 | *ISO/IEC 22989* — AI 개념과 용어(AI 시스템 수명주기의 개념과 단계 포함). 유료 표준이므로 명칭·역할만 둔다 | [01](ai-ml-fundamentals.md), [02](generative-ai-llm-fundamentals.md), [04](ai-system-architecture-lifecycle.md) |
+| AI 관리체계 | 국제표준 | *ISO/IEC 42001* — AI 관리체계. 유료 표준이므로 명칭·역할만 둔다 | [07](ai-security-vs-safety.md) |
+| AI 수명주기 프로세스 | 국제표준 | *ISO/IEC 5338* — AI 시스템 수명주기 프로세스. 유료 표준이므로 명칭·역할만 둔다 | [04](ai-system-architecture-lifecycle.md) |
+| LLM 위협 | 업계 지침 | OWASP LLM Top 10 2026 — LLM 애플리케이션 보안 위험의 분류·인식 문서. 모든 위험의 완전한 목록은 아님 | [02](generative-ai-llm-fundamentals.md), [06](ai-attack-surface-threat-model.md) |
+| AI 검증 기준 | 업계 지침 | OWASP AISVS 1.01 — AI 시스템 보안 검증 표준 | [06](ai-attack-surface-threat-model.md), [07](ai-security-vs-safety.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템에 대한 공격자 전술·기법·사례 지식베이스. 완전한 목록이 아님 | [06](ai-attack-surface-threat-model.md) |
+| 제로 트러스트 | 지침 | *NIST SP 800-207* — 제로 트러스트 아키텍처 | [06](ai-attack-surface-threat-model.md) |
 
 - 성격 열의 구분은 [Cloud Posture & Compliance 3. 기준 표준](../../cloud-security/posture-compliance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 위 자료는 서로 역할이 다르다. OWASP는 위험 분류·검증 기준, MITRE ATLAS는 공격 전술·기법, NIST는 위험 관리·용어 분류, ISO/IEC는 개념·관리체계다. 한 자료가 다른 자료를 대체하지 않는다 → [AI Security 2. 기준 프레임워크](../README.md#2-기준-프레임워크-역할-구분)

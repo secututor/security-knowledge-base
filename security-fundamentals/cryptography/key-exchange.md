@@ -9,7 +9,7 @@
 
 **왜 필요한가.** 대칭키 암호(→ [Symmetric Encryption](symmetric-encryption.md))는 빠르지만, 양쪽이 같은 키를 미리 갖고 있어야 한다.
 키를 어떻게 안전하게 나눠 가질지가 문제인데, 키 교환은 **비밀을 직접 보내지 않고도** 양쪽이 같은 비밀에 도달하게 해 준다.
-TLS(Transport Layer Security), VPN(Virtual Private Network), 메신저, 5G 가입자 식별자 보호(SUCI(Subscription Concealed Identifier))가 모두 이 원리를 쓴다.
+TLS(Transport Layer Security), VPN(Virtual Private Network), 메신저, 5G 가입자 식별자 보호(SUCI:Subscription Concealed Identifier)가 모두 이 원리를 쓴다.
 
 이 문서에서 구분해야 할 세 가지는 다음과 같다.
 

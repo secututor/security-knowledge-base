@@ -82,7 +82,7 @@ flowchart TB
 
 ### 3.3 전자 증거 개시와 법적 보존
 
-전자 증거 개시(eDiscovery)는 소송에서 전자적으로 저장된 정보(ESI(Electronically Stored Information))를 식별·보존·수집·검토해 제출하는 절차이고, 법적 보존(Legal Hold)은 소송·분쟁이 합리적으로 예상되거나 진행 중일 때 관련 자료의 삭제·변경을 막는 조치다. 일반 개념은 [Legal, Regulatory & Investigations 3.7 증거와 법적 보존](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#37-증거와-법적-보존)에 있다. 클라우드에서는 아래가 달라진다.
+전자 증거 개시(eDiscovery)는 소송에서 전자적으로 저장된 정보(ESI:Electronically Stored Information)를 식별·보존·수집·검토해 제출하는 절차이고, 법적 보존(Legal Hold)은 소송·분쟁이 합리적으로 예상되거나 진행 중일 때 관련 자료의 삭제·변경을 막는 조치다. 일반 개념은 [Legal, Regulatory & Investigations 3.7 증거와 법적 보존](../../security-fundamentals/governance-risk-compliance/legal-regulatory-investigations.md#37-증거와-법적-보존)에 있다. 클라우드에서는 아래가 달라진다.
 
 | 쟁점 | 클라우드에서의 내용 |
 |------|-------------------|
@@ -129,7 +129,7 @@ flowchart TB
 |----------|---------------|-------------------|
 | 개인정보 침해 통지(GDPR, 각국 개인정보 보호법) | 개인정보 침해를 감독기관·정보 주체에게 | GDPR에서 프로세서는 침해를 알게 되면 지체 없이 컨트롤러에 알린다. 감독기관 통지(기한 포함)는 컨트롤러의 의무이고, 정보 주체 통지는 높은 위험 기준에 따라 컨트롤러가 한다. 법령의 예외·면제 조건도 함께 본다. 사업자 계약에 통지 시점·내용·연락 경로를 정하고, 고객의 통지 기한 계산에 사업자 통지 지연을 반영 |
 | 침해사고 신고(업종·국가별 사이버 보안 법) | 중대한 사고를 감독기관에 | 사업자 장애·침해가 고객의 신고 대상 사고가 될 수 있어, 사업자 사고 정보를 받는 방법과 판단 절차를 둠 |
-| 재무 보고 규제(SOX(Sarbanes-Oxley Act) 등) | 재무 보고 관련 내부 통제(ICFR(Internal Control over Financial Reporting))의 상태 | SOX는 적용 대상 발행 기업의 경영진에게 재무 보고 관련 내부 통제의 평가·보고 책임을 지우고, 외부 감사인의 검증 보고 의무는 신흥 성장 기업(EGC(Emerging Growth Company))·비가속 신고 기업(Non-accelerated Filer) 같은 법정 예외를 고려해 적용된다. 재무 보고를 지원하는 클라우드 서비스가 범위에 들어가면 이용 기업 감사인은 사업자 통제와 관련 보고서(SOC 1 등)를 감사 증거로 쓸 수 있으나, 보고서의 범위·기간·예외와 고객 측 보완 통제를 따로 평가한다. SOX가 특정 보고서 종류를 요구하는 것은 아니다 → [Cloud Audit 3.5 내부 관리체계와 내부 통제](cloud-audit.md#35-내부-관리체계와-내부-통제) |
+| 재무 보고 규제(SOX(Sarbanes-Oxley Act) 등) | 재무 보고 관련 내부 통제(ICFR:Internal Control over Financial Reporting)의 상태 | SOX는 적용 대상 발행 기업의 경영진에게 재무 보고 관련 내부 통제의 평가·보고 책임을 지우고, 외부 감사인의 검증 보고 의무는 신흥 성장 기업(EGC:Emerging Growth Company)·비가속 신고 기업(Non-accelerated Filer) 같은 법정 예외를 고려해 적용된다. 재무 보고를 지원하는 클라우드 서비스가 범위에 들어가면 이용 기업 감사인은 사업자 통제와 관련 보고서(SOC 1 등)를 감사 증거로 쓸 수 있으나, 보고서의 범위·기간·예외와 고객 측 보완 통제를 따로 평가한다. SOX가 특정 보고서 종류를 요구하는 것은 아니다 → [Cloud Audit 3.5 내부 관리체계와 내부 통제](cloud-audit.md#35-내부-관리체계와-내부-통제) |
 | 상장 기업 공시 규제 | 중대한 사이버 보안 사고(Security Incident)와 위험 관리(Risk Management) 체계 | 미국 SEC(Securities and Exchange Commission) 공시 규칙에서는 제3자 시스템에서 생긴 사고라는 이유만으로 공시 판단에서 제외되지 않고, 등록 기업은 자사에 미치는 영향으로 중대성을 판단한다. 사업자 쪽 사고 정보를 받을 경로를 둠 |
 | 처리 투명성(GDPR 등) | 정보 주체에게 처리 목적·수령인·국외 이전 등 | 개인정보 처리 방침에 사업자(수탁자)와 국외 이전 정보를 반영 |
 
@@ -178,7 +178,7 @@ flowchart TB
 
 ### 5.2 전자 증거 개시 단계별 고려 사항
 
-전자 증거 개시의 단계는 업계 참조 모델(EDRM(Electronic Discovery Reference Model))과 *ISO/IEC 27050* 계열이 설명한다. EDRM은 국제표준이 아닌 업계 참조 모델이고, 두 체계는 서로 보완해 참고할 수 있으나 같은 규격이나 법적 절차를 뜻하지 않는다. 아래는 단계별 클라우드 고려 사항을 이 지식베이스가 정리한 것이다.
+전자 증거 개시의 단계는 업계 참조 모델(EDRM:Electronic Discovery Reference Model)과 *ISO/IEC 27050* 계열이 설명한다. EDRM은 국제표준이 아닌 업계 참조 모델이고, 두 체계는 서로 보완해 참고할 수 있으나 같은 규격이나 법적 절차를 뜻하지 않는다. 아래는 단계별 클라우드 고려 사항을 이 지식베이스가 정리한 것이다.
 
 | 단계 | 클라우드 고려 사항 |
 |------|-----------------|
@@ -263,7 +263,7 @@ GAPP는 다음 10개 원칙으로 구성된다. 클라우드에서는 원칙마�
 | AICPA, GAPP와 Privacy Management Framework | 개인정보 원칙 |
 | EU GDPR, EDPB 지침 | 개인정보 역할·통지·이전 |
 | 미국 Sarbanes-Oxley Act, SEC 사이버보안 공시 규칙, PCAOB 서비스 조직 관련 감사 기준 | 재무 보고 관련 내부 통제, 제3자 시스템 사고의 공시 판단 |
-| 미국 연방 민사소송 규칙(FRCP(Federal Rules of Civil Procedure)) | 보유·관리·통제 기준 |
+| 미국 연방 민사소송 규칙(FRCP:Federal Rules of Civil Procedure) | 보유·관리·통제 기준 |
 | *NIST SP 800-88 Rev. 2*, NIST IR 8006 | 암호 삭제, 클라우드 포렌식 과제 |
 | 여러 사업자의 데이터 처리 조건과 법적 요청 처리 원칙 공식 문서 | 사업자 역할과 약속의 공통 구조 |
 

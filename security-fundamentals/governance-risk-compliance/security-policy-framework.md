@@ -181,7 +181,7 @@ flowchart LR
 | 유형 | 다루는 것 (요약) | 예 |
 |------|-----------------|-----|
 | Program Policy | 조직 보안 프로그램의 전략적 방향, 목적·범위·책임·자원·준수 | 최상위 정보보호 정책 |
-| Issue-Specific Policy | 조직에 중요하거나 현재 문제가 되는 특정 주제의 사용 규칙 | 인터넷 사용, 개인 기기(BYOD(Bring Your Own Device)), 소셜 미디어 |
+| Issue-Specific Policy | 조직에 중요하거나 현재 문제가 되는 특정 주제의 사용 규칙 | 인터넷 사용, 개인 기기(BYOD:Bring Your Own Device), 소셜 미디어 |
 | System-Specific Policy | 특정 시스템의 보안 목표(Security Objectives)와 운영 보안 규칙(Operational Security Rules). 통제를 구현하는 담당자에게 보안 구성을 지시 | 결제 시스템 접근 규칙 |
 
 - Program Policy는 *ISO/IEC 27002*의 최상위 정보보호 정책, Issue-Specific Policy는 주제별 정책과 개념적으로 비슷하다. System-Specific Policy에 직접 대응하는 유형은 *ISO/IEC 27002*에 따로 없다.

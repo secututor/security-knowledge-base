@@ -44,15 +44,15 @@
 | A-1 | 계정 목록 | 조직의 모든 클라우드 계정·구독·프로젝트가 목록에 있고 소유자가 정해짐 | 조직 단위 계정 목록과 자산 목록의 대조, 비용·신원(Identity) 기록으로 찾은 미등록 계정 | 혼합 | [Cloud IAM Fundamentals](../iam/cloud-iam-fundamentals.md) |
 | A-2 | 환경 분리 | 운영·개발·시험, 규제 대상 업무가 계정 또는 조직 단위로 분리됨 | 계정 구조도, 계정별 용도 기록 | 혼합 | [Secure Cloud Design](../fundamentals/secure-cloud-design.md) |
 | A-3 | 조직 수준 가드레일(Guardrail) | 허용 지역, 공개 접근, 기록 비활성화 같은 핵심 금지 사항이 조직 정책으로 적용되고, 예외가 승인·기록됨 | 조직 정책 설정 내보내기, 예외 기록 | 자동 | [Cloud Secure Configuration](../posture-compliance/cloud-secure-configuration.md) |
-| A-4 | 최상위 권한·비상 계정 보호 | 사업자 구조에 따른 최상위 권한 계정(계정 생성 시 만들어지는 계정, 조직 최상위 관리자, 비상 접근(Break-glass Access) 계정 등. 권한 범위와 구조는 사업자마다 다름)에 피싱 저항 인증 같은 강한 다중 인증(MFA(Multi-Factor Authentication))이 있고, 일반 업무 계정과 분리되어 비상·필수 관리 작업에만 쓰이며, 로그인·권한 변경·중요 작업이 경보되고 사용이 정기 검토됨 | 인증 설정, 최근 사용 기록, 경보 규칙, 사용 검토 기록 | 혼합 | [Cloud Privileged Access](../iam/cloud-privileged-access.md) |
+| A-4 | 최상위 권한·비상 계정 보호 | 사업자 구조에 따른 최상위 권한 계정(계정 생성 시 만들어지는 계정, 조직 최상위 관리자, 비상 접근(Break-glass Access) 계정 등. 권한 범위와 구조는 사업자마다 다름)에 피싱 저항 인증 같은 강한 다중 인증(MFA:Multi-Factor Authentication)이 있고, 일반 업무 계정과 분리되어 비상·필수 관리 작업에만 쓰이며, 로그인·권한 변경·중요 작업이 경보되고 사용이 정기 검토됨 | 인증 설정, 최근 사용 기록, 경보 규칙, 사용 검토 기록 | 혼합 | [Cloud Privileged Access](../iam/cloud-privileged-access.md) |
 | A-5 | 비용·사용량 이상 감시 | 예상 밖 자원 생성과 사용량 급증이 경보됨 | 경보 설정, 최근 경보 처리 기록 | 혼합 | [Cloud Threats & Risks](../fundamentals/cloud-threats-risks.md) |
 
 ### B. 신원과 접근
 
 | ID | 점검 항목 | 통과 기준 | 증거 | 방식 | 관련 문서 |
 |----|----------|----------|------|:---:|----------|
-| B-1 | 사람 신원의 연동 | 사람 사용자는 조직의 중앙 신원 공급자(IdP(Identity Provider))나 승인된 연합 신원으로 인증함. 클라우드 자체 사용자(비상 접근 계정처럼 연동 장애에 대비해 일부러 독립적으로 두는 계정 포함)는 필요성·권한·인증 강도·용도·감시·정기 검토가 승인·관리되는 경우에만 허용. 서비스·자동화 계정은 B-6에서 따로 점검 | 연동 설정, 자체 사용자 목록과 승인 기록 | 자동 | [Cloud Federation & Workload Identity](../iam/cloud-federation-workload-identity.md) |
-| B-2 | 다중 인증 | 콘솔과 명령줄·API·인프라 코드(IaC(Infrastructure as Code)) 도구를 통한 사람의 관리 접근에 다중 인증이 적용되고, 관리자에게는 피싱 저항 인증을 우선 적용(일회용 코드를 손으로 입력하는 방식은 피싱 저항 인증이 아님) | 인증 정책, 다중 인증 미적용 사용자 목록 | 자동 | [Cloud IAM Fundamentals](../iam/cloud-iam-fundamentals.md) |
+| B-1 | 사람 신원의 연동 | 사람 사용자는 조직의 중앙 신원 공급자(IdP:Identity Provider)나 승인된 연합 신원으로 인증함. 클라우드 자체 사용자(비상 접근 계정처럼 연동 장애에 대비해 일부러 독립적으로 두는 계정 포함)는 필요성·권한·인증 강도·용도·감시·정기 검토가 승인·관리되는 경우에만 허용. 서비스·자동화 계정은 B-6에서 따로 점검 | 연동 설정, 자체 사용자 목록과 승인 기록 | 자동 | [Cloud Federation & Workload Identity](../iam/cloud-federation-workload-identity.md) |
+| B-2 | 다중 인증 | 콘솔과 명령줄·API·인프라 코드(IaC:Infrastructure as Code) 도구를 통한 사람의 관리 접근에 다중 인증이 적용되고, 관리자에게는 피싱 저항 인증을 우선 적용(일회용 코드를 손으로 입력하는 방식은 피싱 저항 인증이 아님) | 인증 정책, 다중 인증 미적용 사용자 목록 | 자동 | [Cloud IAM Fundamentals](../iam/cloud-iam-fundamentals.md) |
 | B-3 | 장기 자격 증명(Credential) | 장기 자격 증명은 단기 토큰·관리형 신원·연합 신원으로 대체할 수 없는 경우에만 예외 승인되고, 소유자·목적·만료일·마지막 사용 시점이 관리되며, 미사용·불필요·소유자 불명 자격 증명은 확인 후 비활성화·폐기됨. 교체 주기·미사용 기간 값은 조직 기준선(CIS Benchmarks를 쓰면 적용한 판의 값)을 따름 | 자격 증명 목록과 마지막 사용 시점, 예외 승인 | 자동 | [Cloud IAM Attacks](../iam/cloud-iam-attacks.md) |
 | B-4 | 최소 권한 | 넓은 관리 권한과 와일드카드 권한이 필요한 신원에만 있고, 사용하지 않는 권한이 주기적으로 회수됨 | 권한 분석 결과, 권한 검토 기록 | 혼합 | [Least Privilege](../../security-fundamentals/access-control/least-privilege.md) |
 | B-5 | 특권 접근 | 관리 권한은 필요할 때만 승인을 거쳐 일시적으로 얻고, 세션이 기록됨 | 특권 승인 기록, 세션 기록(Session Recording) | 혼합 | [Cloud Privileged Access](../iam/cloud-privileged-access.md) |

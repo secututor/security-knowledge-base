@@ -8,7 +8,7 @@
 
 ## 1. 개요 (What)
 
-클라우드 보안 태세 관리(CSPM(Cloud Security Posture Management))는 **클라우드 자원의 설정 정보를 관리 API로 수집해 보안 기준선(Security Baseline)·규칙과 비교하고, 위반을 찾아 알리고 시정을 돕는 활동과 그 도구 범주**다. 여기에 워크로드 안의 취약점 평가(Vulnerability Assessment)를 더해, 고객이 관리하는 계층의 보안 상태를 계속 확인하는 것이 이 문서의 범위다. 지속적 컴플라이언스(Continuous Compliance)는 그 점검 결과를 통제 기준에 연결해 컴플라이언스 상태를 계속 보여 주는 일이다.
+클라우드 보안 태세 관리(CSPM:Cloud Security Posture Management)는 **클라우드 자원의 설정 정보를 관리 API로 수집해 보안 기준선(Security Baseline)·규칙과 비교하고, 위반을 찾아 알리고 시정을 돕는 활동과 그 도구 범주**다. 여기에 워크로드 안의 취약점 평가(Vulnerability Assessment)를 더해, 고객이 관리하는 계층의 보안 상태를 계속 확인하는 것이 이 문서의 범위다. 지속적 컴플라이언스(Continuous Compliance)는 그 점검 결과를 통제 기준에 연결해 컴플라이언스 상태를 계속 보여 주는 일이다.
 
 건물 순찰에 비유할 수 있다. 시방서(기준선)대로 지은 건물도 입주자가 문을 열어 두거나 잠금 장치를 바꾼다. 순찰(설정 점검)은 모든 층을 정해진 경로로 돌며 열린 문을 기록하고, 정비(시정) 담당자에게 넘긴다. 자물쇠 제조사가 결함을 공지하면(새 취약점) 그 자물쇠가 달린 문을 찾아 바꾼다(취약점 평가). 순찰 기록은 나중에 보험사·감독기관에 보여 주는 증거가 된다. 다만 순찰은 복도에서 보이는 것만 확인한다. 사무실 안(워크로드 내부)은 따로 들어가 봐야 한다.
 
@@ -38,7 +38,7 @@
 | 판단 | 규칙과 기준선 대비 위반 | 업무 맥락(의도된 공개, 보완 통제의 존재), 공격이 실제로 일어나는지 |
 
 - CSPM은 **설정 상태**를 보고, 위협 탐지(Threat Detection)는 **행위**를 본다. 공개된 저장소는 CSPM이 찾고, 그 저장소에서 대량 다운로드가 일어나는 것은 탐지가 찾는다. 둘은 서로를 대신하지 않는다. 한 제품에 두 기능이 통합되어 있어도 평가 대상과 방식은 다르다 → [Cloud Threat Detection 2.2 탐지의 구성과 운영 항목](../cloud-security-operations/cloud-threat-detection.md#22-탐지의-구성과-운영-항목)
-- 업계에서는 CSPM과 함께 워크로드 보호(CWPP(Cloud Workload Protection Platform)), 클라우드 권한 관리(CIEM(Cloud Infrastructure Entitlement Management)), SaaS 설정 관리(SSPM(SaaS Security Posture Management)), 데이터 보안 태세 관리(DSPM(Data Security Posture Management)) 같은 범주와, 이를 묶은 통합 플랫폼(CNAPP(Cloud-Native Application Protection Platform)) 같은 이름을 쓴다. 이 이름들은 업계·시장 분류이며 표준이 정의한 것이 아니어서, 같은 이름이라도 도구마다 수집 대상·분석·시정 기능과 지원 환경이 다르다.
+- 업계에서는 CSPM과 함께 워크로드 보호(CWPP:Cloud Workload Protection Platform), 클라우드 권한 관리(CIEM:Cloud Infrastructure Entitlement Management), SaaS 설정 관리(SSPM:SaaS Security Posture Management), 데이터 보안 태세 관리(DSPM:Data Security Posture Management) 같은 범주와, 이를 묶은 통합 플랫폼(CNAPP:Cloud-Native Application Protection Platform) 같은 이름을 쓴다. 이 이름들은 업계·시장 분류이며 표준이 정의한 것이 아니어서, 같은 이름이라도 도구마다 수집 대상·분석·시정 기능과 지원 환경이 다르다.
 
 ### 2.2 지속 점검의 흐름
 
@@ -71,7 +71,7 @@ flowchart LR
 | 지역 | 사용하지 않는 지역을 포함한 모든 활성 지역. 자원이 없다는 이유로 빼지 않음. 공격자는 감시가 없는 지역에 자원을 만드는 경우가 있음. 자동 포함 여부는 도구 설정별로 확인 |
 | 서비스 | 도구가 지원하는 서비스 목록과 조직이 실제로 쓰는 서비스의 차이 |
 | 클러스터·워크로드 | Kubernetes 클러스터 설정, 컨테이너 이미지, 가상 머신의 운영체제·패키지 |
-| 인프라 코드(IaC(Infrastructure as Code)) | 배포 전 인프라 코드·템플릿의 설정 검사(배포 후 점검과 같은 규칙 사용) |
+| 인프라 코드(IaC:Infrastructure as Code) | 배포 전 인프라 코드·템플릿의 설정 검사(배포 후 점검과 같은 규칙 사용) |
 | SaaS | 업무에 쓰는 SaaS의 공유·인증·연동 설정 |
 | 신원(Identity)·권한 | 과도한 권한, 쓰지 않는 신원·키, 외부 계정에 대한 신뢰 관계(Trust Relationship) |
 

@@ -17,12 +17,12 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 프로그램 (Program) | 누가 책임지고, 어디까지 다루는가? | 경영진 후원, 정책·범위, 역할과 조직, 계획 체계(업무 연속성·재해 복구(DR(Disaster Recovery))·위기 소통 등) | 01 |
-| 분석 (Analysis) | 무엇이 멈추면 안 되고, 얼마나 버틸 수 있는가? | 업무 영향 분석(BIA(Business Impact Analysis)), 중단 한계와 복구 목표, 중요 자원, 외부 의존성, 연속성 관점의 위험 평가(Risk Assessment) | 02 |
-| 전략 (Strategy) | 어디서, 무엇으로 이어 가는가? | 백업 저장 전략, 대체 시설(Alternate Site, 복구 사이트)과 상호 지원 협약(Reciprocal Agreement), 다중 처리 사이트, 고가용성(HA(High Availability))·내결함성(Fault Tolerance)의 선택, 비용과 복구 목표의 균형 | 03 |
-| 계획 (Plan) | 사고가 나면 누가 무엇을 하는가? | 계획 발동, 비상 대응과의 연계, 대응 조직과 인원, 소통 방법, 피해 평가, 복구와 원래 환경으로의 복귀, 교육과 인식, 교훈 | 04 |
-| 시험 (Testing·Exercise) | 계획이 실제로 동작하는가? | 계획 문서 검토, 토론형 훈련(Tabletop·Walk-through), 모의 훈련(Simulation), 실제 전환 시험(Parallel·Full Interruption), 시험 결과 소통 | 05 |
-| 개선 (Improvement) | 바뀐 환경에 계획이 맞는가? | 시험·실제 사고의 교훈 반영, 변경 시 재검토, 계획 유지 관리 | 04, 05 |
+| 프로그램 (Program) | 누가 책임지고, 어디까지 다루는가? | 경영진 후원, 정책·범위, 역할과 조직, 계획 체계(업무 연속성·재해 복구(DR:Disaster Recovery)·위기 소통 등) | [01](business-continuity-fundamentals.md) |
+| 분석 (Analysis) | 무엇이 멈추면 안 되고, 얼마나 버틸 수 있는가? | 업무 영향 분석(BIA:Business Impact Analysis), 중단 한계와 복구 목표, 중요 자원, 외부 의존성, 연속성 관점의 위험 평가(Risk Assessment) | [02](business-impact-analysis.md) |
+| 전략 (Strategy) | 어디서, 무엇으로 이어 가는가? | 백업 저장 전략, 대체 시설(Alternate Site, 복구 사이트)과 상호 지원 협약(Reciprocal Agreement), 다중 처리 사이트, 고가용성(HA:High Availability)·내결함성(Fault Tolerance)의 선택, 비용과 복구 목표의 균형 | [03](recovery-strategies.md) |
+| 계획 (Plan) | 사고가 나면 누가 무엇을 하는가? | 계획 발동, 비상 대응과의 연계, 대응 조직과 인원, 소통 방법, 피해 평가, 복구와 원래 환경으로의 복귀, 교육과 인식, 교훈 | [04](bc-dr-plans.md) |
+| 시험 (Testing·Exercise) | 계획이 실제로 동작하는가? | 계획 문서 검토, 토론형 훈련(Tabletop·Walk-through), 모의 훈련(Simulation), 실제 전환 시험(Parallel·Full Interruption), 시험 결과 소통 | [05](bc-dr-testing-exercises.md) |
+| 개선 (Improvement) | 바뀐 환경에 계획이 맞는가? | 시험·실제 사고의 교훈 반영, 변경 시 재검토, 계획 유지 관리 | [04](bc-dr-plans.md), [05](bc-dr-testing-exercises.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -45,10 +45,10 @@ flowchart LR
 
 | 활동 | 목적 | 주 대상 | 문서 |
 |------|------|---------|:---:|
-| 업무 연속성 (BC(Business Continuity)) | 중단 상황에서도 핵심 제품·서비스와 업무 활동을 허용 가능한 수준으로 유지하거나 재개함. 관리 체계로서는 중단에 대한 준비·대응·복구 전반을 포함 | 업무 프로세스·인력·시설·공급자 | 01, 04 |
-| 재해 복구 (DR) | 재해나 중대한 장애 이후 IT 시스템·데이터·인프라 등 필요한 자원을 복구함 | 시스템·데이터·데이터센터 | 03, 04 |
+| 업무 연속성 (BC:Business Continuity) | 중단 상황에서도 핵심 제품·서비스와 업무 활동을 허용 가능한 수준으로 유지하거나 재개함. 관리 체계로서는 중단에 대한 준비·대응·복구 전반을 포함 | 업무 프로세스·인력·시설·공급자 | [01](business-continuity-fundamentals.md), [04](bc-dr-plans.md) |
+| 재해 복구 (DR) | 재해나 중대한 장애 이후 IT 시스템·데이터·인프라 등 필요한 자원을 복구함 | 시스템·데이터·데이터센터 | [03](recovery-strategies.md), [04](bc-dr-plans.md) |
 | 사고 대응 (Incident Response) | 사고를 탐지·분석하고, 확산을 막고, 원인을 없앰. 보안 사고 외 사고까지 다룰지는 조직의 대응 체계에 따라 다름 | 침해된 시스템·계정·데이터 | [Incident Response](../security-operations/incident-response.md) |
-| 위기 관리 (Crisis Management) | 조직 차원의 중대한 위기에서 경영진의 판단·우선순위 결정과 이해관계자·대외 소통을 조정 | 경영 판단·평판·이해관계자 | 01, 04 |
+| 위기 관리 (Crisis Management) | 조직 차원의 중대한 위기에서 경영진의 판단·우선순위 결정과 이해관계자·대외 소통을 조정 | 경영 판단·평판·이해관계자 | [01](business-continuity-fundamentals.md), [04](bc-dr-plans.md) |
 
 - 랜섬웨어 사고라면 사고 대응이 침해 범위 확인·확산 방지·근절을 맡고, 재해 복구는 백업과 복원 대상의 무결성(Integrity)을 확인한 뒤 신뢰할 수 있는 환경에서 시스템과 데이터를 복원한다. 업무 연속성 계획은 수작업, 대체 경로, 대체 인력·시설·공급자 같은 대체 자원으로 핵심 업무를 허용 가능한 수준으로 유지하고, 위기 관리는 경영진의 의사결정과 대내외 소통을 조정한다.
 - 업무 연속성과 재해 복구는 상하 관계라기보다 서로 연계되는 영역이다. 재해 복구는 업무 연속성 전략을 뒷받침하는 중요한 수단이지만, 업무 연속성이 재해 복구만을 뜻하지는 않는다.
@@ -125,15 +125,15 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 업무 연속성 관리 체계 | *ISO 22301* — 업무 연속성 관리 체계(BCMS(Business Continuity Management System))의 요구사항. 조직의 BCMS 적합성 평가와 인증 심사의 기준으로 쓰인다. 인증 취득은 표준 자체의 의무가 아니며, 인증서는 ISO가 아니라 인증 기관이 발급한다. 유료 표준 | 01~05 |
-| 업무 연속성 관리 지침 | *ISO 22313* — *ISO 22301* 적용을 위한 지침. 유료 표준 | 01~05 |
-| 업무 영향 분석 | *ISO/TS 22317* — 업무 영향 분석 지침. 하나의 획일적인 절차를 강제하지 않는다. 유료 표준 | 02 |
-| ICT 연속성 준비 | *ISO/IEC 27031* — 업무 연속성을 위한 ICT(Information and Communication Technology) 준비(IRBC(ICT Readiness for Business Continuity)) 지침. ICT가 업무 연속성 목표를 지원하도록 준비하는 방법을 다룬다. 유료 표준 | 03, 04 |
-| 정보보안 통제 | *ISO/IEC 27002:2022* — 통제 "Information security during disruption"(중단 중에도 적절한 정보보안 수준 유지)과 "ICT readiness for business continuity"(업무 연속성 목표에 따른 ICT 준비의 계획·구현·유지·시험) 등의 통제 지침. 유료 표준 | 01, 03 |
-| 정보 시스템 비상 계획 | *NIST SP 800-34 Rev. 1* — 미국 연방 정보 시스템의 비상 계획(Contingency Planning) 지침. 계획 유형, 업무 영향 분석, 예방 통제, 복구 전략, 계획 작성, 시험·훈련·유지 관리의 틀. 오래된 정식판 | 01~05 |
-| 시험·교육·훈련 | *NIST SP 800-84* — IT 계획과 역량을 위한 시험·교육·훈련(TT&E(Test, Training, and Exercise)) 프로그램의 설계·개발·수행·평가 지침. 오래된 정식판 | 05 |
-| 사이버 사고 복구 | *NIST SP 800-184* — 사이버 사고 이후 복구 계획, 플레이북 개발, 시험, 개선 | 04 |
-| 사이버보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0 — 사고로 영향을 받은 자산과 운영을 복원하는 복구(Recover) 기능. 사고 복구 계획 실행(복원 전 백업 무결성 확인 포함)과 복구 소통 | 04 |
+| 업무 연속성 관리 체계 | *ISO 22301* — 업무 연속성 관리 체계(BCMS:Business Continuity Management System)의 요구사항. 조직의 BCMS 적합성 평가와 인증 심사의 기준으로 쓰인다. 인증 취득은 표준 자체의 의무가 아니며, 인증서는 ISO가 아니라 인증 기관이 발급한다. 유료 표준 | [01](business-continuity-fundamentals.md)~[05](bc-dr-testing-exercises.md) |
+| 업무 연속성 관리 지침 | *ISO 22313* — *ISO 22301* 적용을 위한 지침. 유료 표준 | [01](business-continuity-fundamentals.md)~[05](bc-dr-testing-exercises.md) |
+| 업무 영향 분석 | *ISO/TS 22317* — 업무 영향 분석 지침. 하나의 획일적인 절차를 강제하지 않는다. 유료 표준 | [02](business-impact-analysis.md) |
+| ICT 연속성 준비 | *ISO/IEC 27031* — 업무 연속성을 위한 ICT(Information and Communication Technology) 준비(IRBC:ICT Readiness for Business Continuity) 지침. ICT가 업무 연속성 목표를 지원하도록 준비하는 방법을 다룬다. 유료 표준 | [03](recovery-strategies.md), [04](bc-dr-plans.md) |
+| 정보보안 통제 | *ISO/IEC 27002:2022* — 통제 "Information security during disruption"(중단 중에도 적절한 정보보안 수준 유지)과 "ICT readiness for business continuity"(업무 연속성 목표에 따른 ICT 준비의 계획·구현·유지·시험) 등의 통제 지침. 유료 표준 | [01](business-continuity-fundamentals.md), [03](recovery-strategies.md) |
+| 정보 시스템 비상 계획 | *NIST SP 800-34 Rev. 1* — 미국 연방 정보 시스템의 비상 계획(Contingency Planning) 지침. 계획 유형, 업무 영향 분석, 예방 통제, 복구 전략, 계획 작성, 시험·훈련·유지 관리의 틀. 오래된 정식판 | [01](business-continuity-fundamentals.md)~[05](bc-dr-testing-exercises.md) |
+| 시험·교육·훈련 | *NIST SP 800-84* — IT 계획과 역량을 위한 시험·교육·훈련(TT&E:Test, Training, and Exercise) 프로그램의 설계·개발·수행·평가 지침. 오래된 정식판 | [05](bc-dr-testing-exercises.md) |
+| 사이버 사고 복구 | *NIST SP 800-184* — 사이버 사고 이후 복구 계획, 플레이북 개발, 시험, 개선 | [04](bc-dr-plans.md) |
+| 사이버보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0 — 사고로 영향을 받은 자산과 운영을 복원하는 복구(Recover) 기능. 사고 복구 계획 실행(복원 전 백업 무결성 확인 포함)과 복구 소통 | [04](bc-dr-plans.md) |
 
 - 표준마다 성격이 다르다. *ISO 22301*은 인증 가능한 관리 체계 요구사항이고, *ISO 22313*·*ISO/TS 22317*·*ISO/IEC 27031*은 지침이다. *NIST SP 800-34 Rev. 1*·*SP 800-84*는 미국 연방 기관과 정보 시스템을 대상으로 한 지침이다. 민간 조직도 계획·시험의 틀로 참고할 수 있지만, 연방 기관에 대한 적용 맥락과는 구분한다.
 - 비슷한 개념도 표준마다 용어와 정의가 다르다. *NIST SP 800-34 Rev. 1*은 업무 프로세스 중단을 조직이 감당할 수 있는 최대 시간을 MTD로, ISO 업무 연속성 분야는 제품·서비스 제공 활동의 중단이 받아들일 수 없는 영향을 일으키기 전까지의 최대 기간을 MTPD(Maximum Tolerable Period of Disruption)로 쓴다. 두 용어는 업무 중단을 허용할 수 있는 최대 시간이라는 실무적 목적에서 비슷하지만, 정의와 적용 맥락이 완전히 같다고 단정하지 않는다. 문서에서는 표준을 밝히고 용어를 섞지 않는다.

@@ -58,7 +58,7 @@ sequenceDiagram
 클라이언트는 인증서를 검증한 뒤 Finished로 핸드셰이크를 마친다. 한 번의 왕복(1-RTT, Round Trip Time)으로 데이터 전송을 시작할 수 있다.
 
 - 키 교환의 세부(공유 비밀 계산, PFS(Perfect Forward Secrecy), 하이브리드 키 교환(Hybrid Key Exchange)) → [Key Exchange 3.3 TLS 1.3 핸드셰이크에서의 키 교환](key-exchange.md#33-tls-13-핸드셰이크에서의-키-교환)
-- **서명이 빠지면 키 교환은 중간자 공격(MITM(Man-in-the-Middle))에 무력하다.** TLS에서 "상대가 누구인가"를 보장하는 것은 인증서와 CertificateVerify 서명이다.
+- **서명이 빠지면 키 교환은 중간자 공격(MITM:Man-in-the-Middle)에 무력하다.** TLS에서 "상대가 누구인가"를 보장하는 것은 인증서와 CertificateVerify 서명이다.
 
 ### 2.3 TLS 1.2와 무엇이 달라졌나
 

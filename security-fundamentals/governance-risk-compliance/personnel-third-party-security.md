@@ -10,7 +10,7 @@
 | 대상 | 대표 위험 | 대표 통제 |
 |------|----------|----------|
 | 지원자·신규 입사자 | 신원(Identity)·경력 허위, 부적격자의 민감 직무 배치 | 채용 심사, 고용 계약, 정책 동의 |
-| 재직자 | 권한 누적, 부정 행위, 내부자 유출 | 직무 분리(SoD(Separation of Duties)), 권한 검토, 의무 휴가·직무 순환, 징계 절차 |
+| 재직자 | 권한 누적, 부정 행위, 내부자 유출 | 직무 분리(SoD:Separation of Duties), 권한 검토, 의무 휴가·직무 순환, 징계 절차 |
 | 이동·퇴사자 | 남은 계정·권한, 자료 반출 | 이동·퇴사 절차, 계정 회수, 자산 반납, 퇴직 후 의무 고지 |
 | 외주·컨설턴트 | 과도한 접근, 관리 밖 단말 | 계약상 보안 의무, 최소 권한(Least Privilege), 접근 기간 제한 |
 | 공급자·서비스 사업자 | 공급자 침해가 우리 침해로 번짐, 서비스 중단 | 평가, 계약 조항, 지속 모니터링, 종료 절차 |
@@ -62,8 +62,8 @@ flowchart LR
 | 문서 | 담는 것 |
 |------|--------|
 | 고용 계약의 보안 조항 | 정보보호 책임, 비밀 유지, 지식재산 귀속, 위반 시 조치 |
-| 비밀유지계약 (NDA(Non-Disclosure Agreement)) | 비밀 정보의 범위, 사용 제한, 유효 기간(퇴직 후 포함) |
-| 허용 사용 정책 (AUP(Acceptable Use Policy)) 동의 | 시스템·단말·메일·인터넷 사용 규칙, 모니터링 고지 |
+| 비밀유지계약 (NDA:Non-Disclosure Agreement) | 비밀 정보의 범위, 사용 제한, 유효 기간(퇴직 후 포함) |
+| 허용 사용 정책 (AUP:Acceptable Use Policy) 동의 | 시스템·단말·메일·인터넷 사용 규칙, 모니터링 고지 |
 | 접근 동의 (Access Agreement) | 특정 시스템·정보 접근 전에 보안 요구사항(Security Requirements)과 의무를 확인·수락. 별도 문서 형식보다 접근 전 확인이 핵심 |
 
 - 위 문서들은 보안 의무를 전달하고 확인하는 수단이며, 표준이 네 문서를 각각 따로 요구하는 것은 아니다. 지식재산 귀속, 퇴직 후 비밀 유지 기간은 국가별 법과 계약에 따라 달라진다.
@@ -179,7 +179,7 @@ flowchart LR
 | 종료 | 사용자·관리자 계정, VPN, API 키, 인증서, 원격 접속 경로 회수, 데이터·자산 반환·파기 확인, 남은 연동 제거 |
 
 - 재평가 주기는 조직이 정한다. 사고·변경 같은 계기가 생기면 주기와 무관하게 다시 본다.
-- 공급망 위험 관리의 체계적 지침은 *NIST SP 800-161 Rev. 1*(C-SCRM(Cybersecurity Supply Chain Risk Management))이 다루고, NIST CSF 2.0은 Govern 기능 안에 사이버보안 공급망 위험 관리 범주를 둔다 → [Security Governance Fundamentals 5.1 NIST CSF 2.0 Govern 기능의 범주](security-governance-fundamentals.md#51-nist-csf-20-govern-기능의-범주)
+- 공급망 위험 관리의 체계적 지침은 *NIST SP 800-161 Rev. 1*(C-SCRM:Cybersecurity Supply Chain Risk Management)이 다루고, NIST CSF 2.0은 Govern 기능 안에 사이버보안 공급망 위험 관리 범주를 둔다 → [Security Governance Fundamentals 5.1 NIST CSF 2.0 Govern 기능의 범주](security-governance-fundamentals.md#51-nist-csf-20-govern-기능의-범주)
 
 ### 3.9 어디에 쓰이는가
 
@@ -244,7 +244,7 @@ flowchart LR
 | 포함된 기준 | Security 외에 Availability·Confidentiality 등 필요한 범주가 포함되었는가 |
 | 예외 사항 | 통제 시험에서 발견된 예외와 경영진 답변(원인·영향·시정 조치·잔여 위험(Residual Risk)) |
 | 하위 서비스 조직 | 공급자가 다시 의존하는 조직(Subservice Organization)을 포함(Inclusive — 그 통제도 설명·검증 범위에 포함)했는가, 제외(Carve-out — 범위에서 빼서 별도 확인 필요)했는가 |
-| 고객 책임 통제 | 고객이 갖춰야 보고서의 결론이 성립하는 통제(CUEC(Complementary User Entity Controls)). 예: 퇴사자 계정 비활성화, 사용자별 접근 승인, 관리자 MFA(Multi-Factor Authentication), 고객 쪽 권한 검토 |
+| 고객 책임 통제 | 고객이 갖춰야 보고서의 결론이 성립하는 통제(CUEC:Complementary User Entity Controls). 예: 퇴사자 계정 비활성화, 사용자별 접근 승인, 관리자 MFA(Multi-Factor Authentication), 고객 쪽 권한 검토 |
 
 - 보고서 기간과 우리 확인 시점 사이에 공백이 있으면 Bridge Letter를 요청하기도 한다. Bridge Letter는 보통 서비스 조직 경영진이 공백 기간의 중대한 변경·사고 여부를 진술하는 문서이며, 그 기간에 독립 감사인이 SOC 2 Type 2와 같은 절차로 보증한 것이 아니다. 공백 기간을 확인하는 보조 자료로만 쓴다.
 

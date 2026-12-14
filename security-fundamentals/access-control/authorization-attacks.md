@@ -152,7 +152,7 @@ sequenceDiagram
 
 | 형태 | 예 |
 |------|----|
-| 서버 측 요청 위조(SSRF(Server-Side Request Forgery)) | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스(Metadata Service)에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
+| 서버 측 요청 위조(SSRF:Server-Side Request Forgery) | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스(Metadata Service)에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 교차 계정(Cross-account) 위임 | 외부 서비스에 역할을 위임했는데, 다른 고객이 내 계정 자원을 지정해 그 서비스를 움직임 |
 | AI 에이전트 | 문서·웹페이지에 숨긴 지시(프롬프트 인젝션(Prompt Injection))가 에이전트를 움직여, 사용자가 시키지 않은 도구 호출(Tool Calling) 실행 |
 

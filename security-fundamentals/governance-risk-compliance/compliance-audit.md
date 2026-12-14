@@ -84,7 +84,7 @@ flowchart LR
 - 평가자는 통제의 성격·평가 목적·위험에 따라 세 방법을 선택하거나 조합한다. 문서만 보면 운영을, 면담만 하면 사실을, 시험만 하면 절차의 일관성을 놓치기 쉽다.
 - 평가 결과는 통제가 요구를 충족했는지와, 충족을 입증하지 못한 부분을 위험과 함께 보고한다. 평가 깊이와 범위를 정하는 방식은 → [5.1 NIST SP 800-53A의 평가 구조](#51-nist-sp-800-53a의-평가-구조)
 - 설계 효과와 운영 효과의 구분은 [Control Frameworks 5.3 통제 평가의 두 질문](control-frameworks.md#53-통제-평가의-두-질문)에 있다.
-- 목표 기준(표준·규제·계약·내부 기준선(Baseline))을 항목별로 현재 통제와 대조해 차이를 찾는 갭 분석(Gap Analysis)과, 업무 부서가 자기 위험과 통제의 설계·운영 상태를 스스로 평가하는 위험 통제 자가 평가(RCSA(Risk and Control Self-Assessment))도 통제 평가에 쓰인다. 자가 평가는 보통 1선의 위험 소유와 관리를 바탕으로 하고, 조직의 방법론에 따라 2선이 평가 방법·모니터링·검토·이의 제기를 지원하거나 함께 수행한다. 2선이 관여해도 1선의 위험 관리 책임은 남고, 어느 방식이든 3선인 내부 감사의 독립적 확신을 대신하지 않는다 → [2.3 독립성과 세 개의 선](#23-독립성과-세-개의-선). 클라우드 적용은 [Cloud Audit 3.3 갭 분석과 위험 통제 자가 평가](../../cloud-security/posture-compliance/cloud-audit.md#33-갭-분석과-위험-통제-자가-평가)에 있다.
+- 목표 기준(표준·규제·계약·내부 기준선(Baseline))을 항목별로 현재 통제와 대조해 차이를 찾는 갭 분석(Gap Analysis)과, 업무 부서가 자기 위험과 통제의 설계·운영 상태를 스스로 평가하는 위험 통제 자가 평가(RCSA:Risk and Control Self-Assessment)도 통제 평가에 쓰인다. 자가 평가는 보통 1선의 위험 소유와 관리를 바탕으로 하고, 조직의 방법론에 따라 2선이 평가 방법·모니터링·검토·이의 제기를 지원하거나 함께 수행한다. 2선이 관여해도 1선의 위험 관리 책임은 남고, 어느 방식이든 3선인 내부 감사의 독립적 확신을 대신하지 않는다 → [2.3 독립성과 세 개의 선](#23-독립성과-세-개의-선). 클라우드 적용은 [Cloud Audit 3.3 갭 분석과 위험 통제 자가 평가](../../cloud-security/posture-compliance/cloud-audit.md#33-갭-분석과-위험-통제-자가-평가)에 있다.
 
 ### 3.3 인증과 보증 — 무엇이 다른가
 
@@ -92,10 +92,10 @@ flowchart LR
 |------|------|------|------|------|
 | 성격 | 관리체계 인증 (국제 표준) | 관리체계 인증 (한국 법정 제도) | 보증 업무의 보고서 (인증 아님) | 산업 표준 준수 평가 |
 | 기준 | *ISO/IEC 27001* 요구사항 | ISMS-P(정보보호 및 개인정보보호 관리체계) 인증 기준 | AICPA Trust Services Criteria | *PCI DSS* 요구사항 |
-| 수행자 | 해당 범위로 인정받은 인증기관 | 법령·고시에 따라 지정된 인증기관·심사기관 | 독립 회계사(CPA(Certified Public Accountant)) | QSA(Qualified Security Assessor) 평가, 또는 허용되는 경우 자체 평가 |
+| 수행자 | 해당 범위로 인정받은 인증기관 | 법령·고시에 따라 지정된 인증기관·심사기관 | 독립 회계사(CPA:Certified Public Accountant) | QSA(Qualified Security Assessor) 평가, 또는 허용되는 경우 자체 평가 |
 | 결과물 | 범위가 적힌 인증서 | 범위가 적힌 인증서 | 감사인 의견이 담긴 보고서(Type 1·Type 2) | ROC(Report on Compliance) 또는 SAQ(Self-Assessment Questionnaire), AOC(Attestation of Compliance) |
 | 유지 | 3년 주기, 사후 심사, 만료 전 재인증 심사 | 유효기간 3년, 매년 사후 심사, 만료 전 갱신 심사 | 유효기간 개념 없음. 보고서가 다룬 시점·기간이 지나면 계약·이용자 요구에 따라 새 보고서 | 카드 브랜드·매입사 검증 프로그램에 따른 정기 검증 |
-| 받는 쪽이 볼 것 | 인증 범위, 적용성 보고서(SoA(Statement of Applicability)) | 인증 범위 | 범위, 기간, 예외 사항, 고객 책임 통제 | 평가 범위, 준수 상태 |
+| 받는 쪽이 볼 것 | 인증 범위, 적용성 보고서(SoA:Statement of Applicability) | 인증 범위 | 범위, 기간, 예외 사항, 고객 책임 통제 | 평가 범위, 준수 상태 |
 
 - **인증**은 인증기관이 기준에 대한 적합성을 확인해 인증서를 발행하는 것이고, **보증 보고서**는 독립 전문가가 정해진 기준에 대해 의견을 표명한 보고서다. 인증서에는 조직·범위·기준과 인증 상태가 담기고 심사 세부는 인증기관의 심사 보고서에 남는 반면, SOC(System and Organization Controls) 2 Type 2 보고서는 통제와 시험 내용, 예외까지 담는다.
 - *PCI DSS*의 평가 방식(QSA의 ROC 또는 SAQ)은 조직이 임의로 고르지 않는다. 결제 환경과 카드 브랜드·매입사의 검증 프로그램이 허용 방식을 정하며, AOC는 그 평가에 따른 준수 상태를 확인하는 공식 문서다.
@@ -142,7 +142,7 @@ flowchart LR
 | 사건 기반 확인 | 사고·큰 변경·조직 개편 후 관련 통제 재확인 | 계기를 정해 두지 않으면 누락 |
 
 - 자동화는 증거 수집·분석·경보를 돕지만, 통제의 적절성과 잔여 위험(Residual Risk), 관리 통제(위험 수용(Risk Acceptance) 승인, 교육, 공급자 평가)의 질은 사람이 판단한다.
-- *NIST SP 800-137*의 정보보안 지속적 모니터링(ISCM(Information Security Continuous Monitoring)) 프로그램 → [Security Operations Fundamentals 5.3 지속적 모니터링 프로그램](../security-operations/security-operations-fundamentals.md#53-지속적-모니터링-프로그램)
+- *NIST SP 800-137*의 정보보안 지속적 모니터링(ISCM:Information Security Continuous Monitoring) 프로그램 → [Security Operations Fundamentals 5.3 지속적 모니터링 프로그램](../security-operations/security-operations-fundamentals.md#53-지속적-모니터링-프로그램)
 - 모니터링 결과는 감사 증거로도 쓰인다. 이때 감사인은 모니터링 도구 자체의 설정, 수집 범위, 데이터 완전성(무엇을 보지 않는가), 예외 처리 절차도 확인한다. 이는 표준의 직접 의무라기보다 감사 실무의 확인 사항이다.
 
 ### 3.6 발견사항과 시정
@@ -213,7 +213,7 @@ flowchart LR
 | 속성 | 깊이(Depth — 얼마나 자세히), 범위(Coverage — 얼마나 넓게). 각각 Basic, Focused, Comprehensive |
 | 판정 문장 (Determination Statement) | 통제를 평가 목표(Assessment Objective)로 나누고, 목표를 확인 가능한 판정 문장으로 구체화한 것. 문장마다 충족(Satisfied) 또는 충족 아님(Other than Satisfied)으로 기록. Other than Satisfied는 결함이 발견된 경우뿐 아니라 충분한 증거를 얻지 못해 충족을 판정할 수 없는 경우도 포함 |
 
-- 평가 결과는 평가 보고서로 정리한다. 조직은 발견사항의 위험과 중요도를 평가해 시정·완화·수용을 정하고, 필요한 조치를 조치 계획(POA&M(Plan of Action and Milestones))에 기록·갱신한다. Other than Satisfied가 모두 자동으로 같은 방식의 시정 대상이 되는 것은 아니다. 평가 보고서와 POA&M은 운영 승인 패키지에 포함되어 승인권자의 위험 판단(RMF(Risk Management Framework)의 Authorize 단계)에 쓰인다 → [Risk Management Program 5.4 RMF와 프로그램의 관계](risk-management-program.md#54-rmf와-프로그램의-관계)
+- 평가 결과는 평가 보고서로 정리한다. 조직은 발견사항의 위험과 중요도를 평가해 시정·완화·수용을 정하고, 필요한 조치를 조치 계획(POA&M:Plan of Action and Milestones)에 기록·갱신한다. Other than Satisfied가 모두 자동으로 같은 방식의 시정 대상이 되는 것은 아니다. 평가 보고서와 POA&M은 운영 승인 패키지에 포함되어 승인권자의 위험 판단(RMF(Risk Management Framework)의 Authorize 단계)에 쓰인다 → [Risk Management Program 5.4 RMF와 프로그램의 관계](risk-management-program.md#54-rmf와-프로그램의-관계)
 - 깊이와 범위는 조직이 정한 보증 요구사항, 평가 대상 시스템의 특성, 평가 목적, 잠재적 손실 영향을 함께 고려해 고른다. 보증 요구가 높을수록 깊이와 범위를 넓히는 것이 일반적이며, 영향 수준만으로 자동 결정되거나 모든 통제를 가장 깊고 넓게 평가하라는 뜻은 아니다.
 
 ### 5.2 ISO/IEC 27001 인증의 구조
@@ -245,7 +245,7 @@ flowchart LR
 
 | 보고서 | 대상 | 배포 |
 |--------|------|------|
-| SOC 1 | 서비스 조직의 통제 중 이용 기관의 재무 보고 관련 내부 통제(ICFR(Internal Control over Financial Reporting))에 영향을 주는 것 | 이용 기관의 경영진과 재무제표 감사인 |
+| SOC 1 | 서비스 조직의 통제 중 이용 기관의 재무 보고 관련 내부 통제(ICFR:Internal Control over Financial Reporting)에 영향을 주는 것 | 이용 기관의 경영진과 재무제표 감사인 |
 | SOC 2 | Trust Services Criteria(보안·가용성(Availability)·처리 무결성·기밀성(Confidentiality)·개인정보) 관련 통제 | 보고서를 이해할 지식이 있는 지정된 이용자 (제한 배포) |
 | SOC 3 | SOC 2와 같은 기준에 대한 일반용 보고. 통제·시험의 상세는 담지 않음 | 일반 공개 가능 |
 

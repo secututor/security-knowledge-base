@@ -103,7 +103,7 @@ SCA는 애플리케이션이 쓰는 오픈소스·외부 구성요소를 식별�
 | 운영 | 잠금 파일(Lock File)로 실제 설치 버전을 고정·분석, 일부 도구는 애플리케이션 코드에서 취약한 함수로 이어지는 호출 경로가 있는지(도달 가능성, Reachability) 분석 |
 
 - 호출 경로가 있다는 것(Reachable)이 곧 공격자가 악용할 수 있다는 뜻은 아니다. 반대로 경로가 확인되지 않았다는 것도 분석 범위 안의 결과다.
-- 출시 후 새로 공개된 취약점이 내 제품에 해당하는지 판단하고 공지하는 일은 [Vulnerability Response](vulnerability-response.md), 구성요소 목록(SBOM(Software Bill of Materials))의 관리는 [Software Supply Chain Security](software-supply-chain.md)에서 다룬다.
+- 출시 후 새로 공개된 취약점이 내 제품에 해당하는지 판단하고 공지하는 일은 [Vulnerability Response](vulnerability-response.md), 구성요소 목록(SBOM:Software Bill of Materials)의 관리는 [Software Supply Chain Security](software-supply-chain.md)에서 다룬다.
 
 ### 3.5 Fuzzing
 
@@ -130,7 +130,7 @@ Fuzzing은 비정상·변형 입력을 대량으로 자동 생성해 넣고, 충
 | 잘 찾는 것 | 업무 논리·인가 결함, 여러 결함을 이은 공격 경로, 도구가 해석하지 못하는 맥락 |
 | 한계가 생기기 쉬운 부분 | 정해진 범위·기간 안의 결과다. 범위 밖은 보지 않으며, 결과는 수행자의 역량에 따라 달라진다 |
 | 시점 | 큰 기능 출시 전, 구조 변경 후, 정기 점검 |
-| 준비 | 서면 승인, 범위·제외 대상·시간대·연락 체계를 정한 교전 규칙(RoE(Rules of Engagement)), 테스트 계정 |
+| 준비 | 서면 승인, 범위·제외 대상·시간대·연락 체계를 정한 교전 규칙(RoE:Rules of Engagement), 테스트 계정 |
 
 | 접근 | 테스터가 아는 것 |
 |------|-----------------|
@@ -176,7 +176,7 @@ flowchart TD
 ```
 
 텍스트 설명: 여러 도구의 결과에서 중복을 없앤 뒤 실제 결함인지 판단한다. 오탐이면 사유를 기록하고 규칙을 조정한다.
-실제 결함이면 노출 여부와 악용 가능성(Exploitability)으로 위험을 평가하고, 담당자와 기한을 정해 수정한다. 수정 후에는 반드시 재검사로 확인하고, 원인 유형(CWE(Common Weakness Enumeration))을 기록해 재발 방지에 쓴다.
+실제 결함이면 노출 여부와 악용 가능성(Exploitability)으로 위험을 평가하고, 담당자와 기한을 정해 수정한다. 수정 후에는 반드시 재검사로 확인하고, 원인 유형(CWE:Common Weakness Enumeration)을 기록해 재발 방지에 쓴다.
 
 | 단계 | 할 일 | 흔한 실수 |
 |------|------|----------|
@@ -246,8 +246,8 @@ flowchart TD
 
 | 지표 | 의미 |
 |------|------|
-| 정탐률(TPR(True Positive Rate)) | 실제 결함 중 도구가 찾은 비율. TP / (TP + FN) |
-| 오탐률(FPR(False Positive Rate)) | 결함이 아닌 것 중 도구가 결함으로 보고한 비율. FP / (FP + TN) |
+| 정탐률(TPR:True Positive Rate) | 실제 결함 중 도구가 찾은 비율. TP / (TP + FN) |
+| 오탐률(FPR:False Positive Rate) | 결함이 아닌 것 중 도구가 결함으로 보고한 비율. FP / (FP + TN) |
 
 TP·FN·FP·TN은 각각 정탐, 미탐, 오탐, 정상으로 바르게 판단한 경우(True Negative)다.
 

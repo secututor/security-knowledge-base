@@ -28,7 +28,7 @@
 | 어떤 기준 자료를 고르는가? | [3.6](#36-기준-자료의-선택과-적용) |
 | 예외와 기준선 갱신은 어떻게 다루는가? | [3.7](#37-예외와-기준선-갱신) |
 
-- 기준선에서 벗어난 설정을 계속 찾아 시정하는 일은 [CSPM & Continuous Compliance](cspm-continuous-compliance.md)에, 인프라 코드(IaC(Infrastructure as Code))와 실제 상태의 설정 차이(Drift)는 [Cloud Application Development 3.5 설정 차이](../cloud-native/cloud-application-development.md#35-설정-차이)에, 컨테이너 이미지와 컨테이너 호스트의 강화는 [Container Security](../cloud-native/container-security.md)에 있다.
+- 기준선에서 벗어난 설정을 계속 찾아 시정하는 일은 [CSPM & Continuous Compliance](cspm-continuous-compliance.md)에, 인프라 코드(IaC:Infrastructure as Code)와 실제 상태의 설정 차이(Drift)는 [Cloud Application Development 3.5 설정 차이](../cloud-native/cloud-application-development.md#35-설정-차이)에, 컨테이너 이미지와 컨테이너 호스트의 강화는 [Container Security](../cloud-native/container-security.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -109,7 +109,7 @@ flowchart LR
 | 대상 | 기준선의 대표 항목 (예) |
 |-----|---------------------|
 | Windows 계열 서버 | 계정·암호 정책, 불필요한 서비스·기능 제거, 원격 접속 설정과 노출 범위, 감사 정책과 기록 전달, 스크립트 실행 제한 |
-| Linux 계열 서버 | 불필요한 패키지·서비스 제거, 원격 접속(SSH(Secure Shell)) 설정, 커널 매개변수, 파일·디렉터리 권한, 감사 설정과 기록 전달 |
+| Linux 계열 서버 | 불필요한 패키지·서비스 제거, 원격 접속(SSH:Secure Shell) 설정, 커널 매개변수, 파일·디렉터리 권한, 감사 설정과 기록 전달 |
 | 가상화 호스트 | 관리 인터페이스의 네트워크 분리(Network Segmentation)와 접근 제한, 불필요한 서비스 중지, 기록 전달, 패치 수준 → [Virtualization Security 5.1 하이퍼바이저의 기본 기능과 보안 권고](../fundamentals/virtualization-security.md#51-하이퍼바이저의-기본-기능과-보안-권고) |
 | 컨테이너 호스트 | 최소 운영체제, 런타임 제어 소켓 접근 제한 → [Container Security 3.6 호스트 운영체제 강화](../cloud-native/container-security.md#36-호스트-운영체제-강화) |
 

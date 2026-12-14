@@ -229,7 +229,7 @@ Content-Security-Policy: require-trusted-types-for 'script'; trusted-types app-s
 
 - 프레임워크의 기본 보호가 모든 DOM 조작·외부 라이브러리·URL 검증을 해결하지는 않는다.
 - `javascript:` URL 처리는 프레임워크와 버전에 따라 다르다. OWASP Cheat Sheet는 React 19가 `href`·`src`의 `javascript:` URL을 차단한다고 설명하고, Angular는 일반 URL 바인딩에서 위험한 URL을 자동 정제한다. Vue 공식 문서는 사용자 URL의 `javascript:` 스킴을 백엔드에서 저장 전에 정제하도록 권한다. 프레임워크가 막아 주는 경우에도 애플리케이션 전체의 URL 검증을 대신하지 않으므로 허용 스킴을 직접 확인한다.
-- 사용자 입력이 템플릿 문법으로 해석되는 경우(CSTI(Client-Side Template Injection))는 [Injection 3.5 SSTI](injection.md#35-ssti--서버-쪽-템플릿-주입)를 함께 본다.
+- 사용자 입력이 템플릿 문법으로 해석되는 경우(CSTI:Client-Side Template Injection)는 [Injection 3.5 SSTI](injection.md#35-ssti--서버-쪽-템플릿-주입)를 함께 본다.
 
 ### 6.4 점검 증거
 

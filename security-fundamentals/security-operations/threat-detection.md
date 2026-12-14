@@ -65,7 +65,7 @@ Pyramid of Pain은 David Bianco가 제시한 개념으로, 탐지·차단된 지
 | 위협 인텔리전스(Threat Intelligence) 기반 | 최근 위협 정보의 지표·기법을 탐지에 반영 | 지금 활동하는 위협에 집중 | 정보의 신뢰도·유효기간 관리 필요 |
 
 - 한 방식으로 충분한 경우는 드물다. 알려진 위협은 지표로 빠르게, 기법은 행위 규칙으로, 남은 빈틈은 이상 탐지와 헌팅으로 메운다.
-- 기계 학습(ML(Machine Learning))을 쓰는 탐지도 결국 이상 탐지나 분류의 한 형태다. 탐지 품질은 기준선과 학습 데이터(Training Data)의 정확성·완전성(Completeness)·최신성·대표성에 달려 있다. 대표성이 없거나 편향·오염된 데이터, 이미 침해된 상태에서 만든 기준선은 오탐과 미탐을 늘린다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다.
+- 기계 학습(ML:Machine Learning)을 쓰는 탐지도 결국 이상 탐지나 분류의 한 형태다. 탐지 품질은 기준선과 학습 데이터(Training Data)의 정확성·완전성(Completeness)·최신성·대표성에 달려 있다. 대표성이 없거나 편향·오염된 데이터, 이미 침해된 상태에서 만든 기준선은 오탐과 미탐을 늘린다. 결과를 분석가가 이해하고 검증할 수 있어야 대응으로 이어진다.
 - 위협 정보의 수집·검증·유효기간 관리는 [Threat Intelligence](threat-intelligence.md)에서 다룬다.
 
 ### 3.2 무엇을 탐지할지 정하기
@@ -288,7 +288,7 @@ flowchart TD
 
 | 필드 | 내용 |
 |------|------|
-| `title`, `id`, `description` | 규칙 이름, 고유 식별자(UUID(Universally Unique Identifier)), 설명 |
+| `title`, `id`, `description` | 규칙 이름, 고유 식별자(UUID:Universally Unique Identifier), 설명 |
 | `status` | 규칙의 성숙도(`stable`, `test`, `experimental`, `deprecated`, `unsupported`). 경보 중요도인 `level`과 다른 개념 |
 | `logsource` | 대상 로그(`category`, `product`, `service`) |
 | `detection` | 선택 조건(selection)과 이를 조합하는 `condition` |

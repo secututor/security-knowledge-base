@@ -105,7 +105,7 @@ flowchart LR
 
 - **VXLAN·GENEVE 헤더 자체에는 암호화와 인증이 없다.** 다른 오버레이 형식은 프로토콜마다 보호 기능을 확인한다. 언더레이에 접근한 공격자는 감싼 패킷을 엿보거나 바꾸거나 새로 넣을 수 있고, 터널 끝점의 상대 확인·매핑 통제가 약하면 다른 테넌트 망에 패킷을 넣을 수 있다. 언더레이를 신뢰 영역으로 엄격히 분리하고, 터널 끝점이 허용된 상대에게서 온 패킷만 받게 한다. 신뢰할 수 없는 구간을 지나면 터널 끝점 사이를 IPsec으로 보호한다. MACsec(Media Access Control Security)은 이더넷 링크 한 구간만 보호하므로 여러 라우팅 구간을 지나는 터널 전체를 보호하지는 못한다.
 - 감싼 트래픽은 기존 경계 방화벽·IDS(Intrusion Detection System)가 안쪽 내용을 보지 못할 수 있다. 검사는 터널 끝점이나 호스트에서 하거나, 캡슐화를 이해하는 장비를 둔다([Secure Network Protocols 2.2 다층 프로토콜과 캡슐화의 영향](secure-network-protocols.md#22-다층-프로토콜과-캡슐화의-영향)).
-- 캡슐화는 패킷을 키워 최대 전송 단위(MTU(Maximum Transmission Unit)) 문제를 낳는다. 단편화나 패킷 손실이 장애로 이어지지 않게 언더레이 MTU를 맞춘다.
+- 캡슐화는 패킷을 키워 최대 전송 단위(MTU:Maximum Transmission Unit) 문제를 낳는다. 단편화나 패킷 손실이 장애로 이어지지 않게 언더레이 MTU를 맞춘다.
 
 ### 3.4 분산 방화벽
 
@@ -149,7 +149,7 @@ SD-WAN은 **인터넷·전용 회선·이동통신 같은 여러 회선을 소�
 |------|---------------|
 | 지점 회선 비용 절감, 회선 장애 시 자동 전환 | 지점 장비가 인터넷에 직접 노출되므로 강화와 패치 |
 | 지점에서 클라우드로 바로 나가는 경로(Local Breakout) | 본사 경계의 검사를 건너뜀 → 지점 장비의 보안 기능이나 클라우드형 보안 서비스로 검사 |
-| 중앙에서 수백 개 지점 정책을 일괄 배포 | 관리 도구(오케스트레이터)가 장악되면 전 지점이 영향. 관리 계정 다중 인증(MFA(Multi-Factor Authentication)), 관리 접근 경로 제한 |
+| 중앙에서 수백 개 지점 정책을 일괄 배포 | 관리 도구(오케스트레이터)가 장악되면 전 지점이 영향. 관리 계정 다중 인증(MFA:Multi-Factor Authentication), 관리 접근 경로 제한 |
 | 지점 간 오버레이 터널(IPsec이 흔하고, 자체 캡슐화를 쓰는 제품도 있음) | 터널 키와 장비 인증서의 관리, 장비 분실·도난 시 회수 |
 
 - 네트워크 보안 기능과 SD-WAN을 클라우드 서비스로 묶는 방식은 SASE(Secure Access Service Edge)라는 업계 아키텍처 용어로 불린다. *NIST SP 800-215*도 이 구성을 다루지만 독립된 프로토콜 표준은 아니며, 구성 요소는 사업자마다 다르다.
@@ -160,9 +160,9 @@ NFV는 **방화벽·라우터·부하 분산기(Load Balancer) 같은 네트워�
 
 | 구성 (*ETSI GS NFV 002* 구조) | 역할 | 보안에서 볼 점 |
 |-------------------------------|------|---------------|
-| 가상 네트워크 기능 (VNF(Virtualized Network Function)) | 소프트웨어로 만든 네트워크 기능 | 소프트웨어 취약점, 이미지 무결성, 기능 사이 격리 |
-| NFV 인프라 (NFVI(NFV Infrastructure)) | 서버·저장소·네트워크와 가상화 계층 | 여러 기능이 하드웨어와 하이퍼바이저를 공유. 가상화 계층 침해는 모든 기능에 영향 |
-| 관리·오케스트레이션 (MANO(Management and Orchestration)) | 기능의 배치·확장·수명주기(Lifecycle) 관리. 단일 구성 요소가 아니라 서비스 오케스트레이터, 기능 관리자, 가상 인프라 관리자 같은 기능 블록의 묶음 | 장악되면 기능을 바꾸거나 멈출 수 있음. 관리 평면 최고 수준 보호 |
+| 가상 네트워크 기능 (VNF:Virtualized Network Function) | 소프트웨어로 만든 네트워크 기능 | 소프트웨어 취약점, 이미지 무결성, 기능 사이 격리 |
+| NFV 인프라 (NFVI:NFV Infrastructure) | 서버·저장소·네트워크와 가상화 계층 | 여러 기능이 하드웨어와 하이퍼바이저를 공유. 가상화 계층 침해는 모든 기능에 영향 |
+| 관리·오케스트레이션 (MANO:Management and Orchestration) | 기능의 배치·확장·수명주기(Lifecycle) 관리. 단일 구성 요소가 아니라 서비스 오케스트레이터, 기능 관리자, 가상 인프라 관리자 같은 기능 블록의 묶음 | 장악되면 기능을 바꾸거나 멈출 수 있음. 관리 평면 최고 수준 보호 |
 
 - 전용 장비가 맡던 물리 경계가 같은 서버 안의 가상 경계로 바뀐다. 서로 다른 신뢰 수준의 기능을 같은 하드웨어에 둘지는 위험에 따라 정한다.
 - 5G 코어의 NFV·클라우드 네이티브 환경의 위협은 [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md)에 있다.
@@ -188,8 +188,8 @@ CDN은 **전 세계 엣지 서버에 콘텐츠를 캐시해 사용자 가까이�
 
 | 효과 | 주의 |
 |------|------|
-| 대규모 트래픽을 엣지에서 흡수해 서비스 거부(DoS(Denial of Service)) 공격 완화 | 원본 서버 주소가 알려지면 공격자가 CDN을 건너뛰고 원본을 직접 공격 → 원본은 CDN 사업자가 공개한 주소 범위에서 오는 요청만 받게 제한하고, CDN–원본 사이를 TLS와 원본 인증(상호 TLS 등)으로 보호하며 원본 주소 노출을 줄임 |
-| 엣지에서 웹 방화벽(WAF(Web Application Firewall))·봇 차단 적용 | 규칙 범위 밖의 경로나 CDN을 거치지 않는 경로는 보호받지 못함 |
+| 대규모 트래픽을 엣지에서 흡수해 서비스 거부(DoS:Denial of Service) 공격 완화 | 원본 서버 주소가 알려지면 공격자가 CDN을 건너뛰고 원본을 직접 공격 → 원본은 CDN 사업자가 공개한 주소 범위에서 오는 요청만 받게 제한하고, CDN–원본 사이를 TLS와 원본 인증(상호 TLS 등)으로 보호하며 원본 주소 노출을 줄임 |
+| 엣지에서 웹 방화벽(WAF:Web Application Firewall)·봇 차단 적용 | 규칙 범위 밖의 경로나 CDN을 거치지 않는 경로는 보호받지 못함 |
 | 엣지에서 TLS 처리 | TLS를 CDN에서 끝내는 구성이면 CDN 사업자가 복호화된 요청·응답을 처리한다(TLS를 그대로 통과시키는 구성은 다름). 인증서 개인키(Private Key)나 발급 권한도 CDN에 있음. CDN–원본 구간도 TLS로 보호 |
 | 캐시로 원본 부하 감소 | 사용자별 응답이 캐시되면 다른 사용자에게 노출. 캐시 키와 캐시 금지 설정 확인 → [Web & Application Security](../web-app-security/README.md) |
 
@@ -213,7 +213,7 @@ flowchart LR
 | 방향 | 목적 | 대표 통제 |
 |------|------|-----------|
 | Ingress | 공개할 서비스만 받고 나머지는 차단 | 기본 거부(Default Deny), 공개 서비스는 DMZ로, 위조 출발지 주소 필터링(*BCP 38*), 서비스 거부 완화 |
-| Egress | 악성코드의 명령 서버 통신과 데이터 유출 방지(DLP(Data Loss Prevention)), 내부에서 시작한 공격 차단 | 서버의 외부 목적지 제한, 프록시 경유 강제, 외부 DNS(Domain Name System) 직접 사용 제한, 내부 주소가 아닌 출발지 차단 |
+| Egress | 악성코드의 명령 서버 통신과 데이터 유출 방지(DLP:Data Loss Prevention), 내부에서 시작한 공격 차단 | 서버의 외부 목적지 제한, 프록시 경유 강제, 외부 DNS(Domain Name System) 직접 사용 제한, 내부 주소가 아닌 출발지 차단 |
 | Peering | 사업자·조직과 경로 정보를 주고받는 연결 | 상대별 허용 경로(Prefix) 목록으로 받고 보내는 경로 필터링, RPKI(Resource Public Key Infrastructure) 기반 출발지 AS(Autonomous System) 검증, 경로 세션 보호. 출발지 검증은 광고한 AS가 그 주소 대역을 광고할 권한이 있는지만 보며, AS 경로 전체나 모든 경로 누출을 막지는 못함 → [Secure Network Protocols](secure-network-protocols.md) |
 
 - Egress 통제는 자주 빠진다. "나가는 것은 괜찮다"는 기본값이면, 침입 뒤의 통신과 유출을 막을 지점이 없다. 설계 원칙은 [Network Segmentation 3.1 영역 나누기](../security-architecture/network-segmentation.md#31-영역-나누기)에 있다.
@@ -226,7 +226,7 @@ flowchart LR
 |----------|-----------|---------------|
 | iSCSI(Internet Small Computer Systems Interface) | 저장 장치 연결(SCSI)을 TCP/IP 위로 | 저장 데이터가 IP망으로 흐름. 규격은 개시자·대상의 CHAP(Challenge-Handshake Authentication Protocol) 인증 구현과 IPsec 지원을 요구하며, 실제 적용은 비밀값 강도와 망 환경에 따라 정함(평문 망의 CHAP은 오프라인 사전 공격 위험). CHAP은 인증만 하고 데이터를 암호화하지 않으므로 기밀성(Confidentiality)·무결성은 IPsec으로 얻음. 저장 전용 망 분리 |
 | VoIP(Voice over Internet Protocol) | 전화망을 IP 위로 | 신호·미디어 보호, 음성 VLAN 분리 → [Secure Communication Channels 3.5 음성·영상·협업](secure-communication-channels.md#35-음성영상협업) |
-| InfiniBand over Ethernet (RoCE(RDMA over Converged Ethernet)) | 고속 연산망의 원격 메모리 직접 접근(RDMA(Remote Direct Memory Access))을 이더넷 위로 | 데이터 이동을 네트워크 카드 하드웨어가 처리하고 데이터 경로가 운영체제 커널의 네트워크 스택을 우회할 수 있다. 그래서 커널 기반 호스트 방화벽·검사 도구가 데이터 경로를 보지 못할 수 있다(카드·드라이버·가상화 계층·네트워크 장비에 따라 다르며, 모든 RDMA 트래픽이 방화벽을 우회하는 것은 아님). 전용 망 분리, 카드·스위치·호스트에서의 RDMA 접근 통제 검토, 메모리 등록·접근 권한 관리, 카드·드라이버 보안 설정 |
+| InfiniBand over Ethernet (RoCE:RDMA over Converged Ethernet) | 고속 연산망의 원격 메모리 직접 접근(RDMA:Remote Direct Memory Access)을 이더넷 위로 | 데이터 이동을 네트워크 카드 하드웨어가 처리하고 데이터 경로가 운영체제 커널의 네트워크 스택을 우회할 수 있다. 그래서 커널 기반 호스트 방화벽·검사 도구가 데이터 경로를 보지 못할 수 있다(카드·드라이버·가상화 계층·네트워크 장비에 따라 다르며, 모든 RDMA 트래픽이 방화벽을 우회하는 것은 아님). 전용 망 분리, 카드·스위치·호스트에서의 RDMA 접근 통제 검토, 메모리 등록·접근 권한 관리, 카드·드라이버 보안 설정 |
 | CXL | 프로세서·메모리·가속기 사이의 PCIe 기반 고속 연결 | 서버 안이나 랙 안의 연결이 공유 메모리로 확장됨. 규격은 PCIe IDE(Integrity and Data Encryption) 기반 링크 보호(기밀성·무결성·재전송 방지)를 정의하지만, 어떤 데이터·제어 정보가 암호화·무결성 보호되는지는 CXL 프로토콜과 동작 모드에 따라 다름. 장치·플랫폼의 지원 범위와 실제 활성화 확인 |
 
 - 저장·고속 연산망은 성능 때문에 암호화를 끄는 경우가 많다. 그렇다면 **물리 또는 논리 분리와 접근 통제가 주된 보호**이므로 업무망과 섞지 않는다.
@@ -236,7 +236,7 @@ flowchart LR
 
 | 영역 | 이 문서의 개념이 쓰이는 곳 |
 |------|---------------------------|
-| Web·개발 | CDN·WAF 뒤의 원본 보호, 개발·운영 환경의 VPC 분리, 인프라 코드(IaC(Infrastructure as Code))로 만드는 네트워크 정책의 검토 → [Secure Development](../secure-development/README.md) |
+| Web·개발 | CDN·WAF 뒤의 원본 보호, 개발·운영 환경의 VPC 분리, 인프라 코드(IaC:Infrastructure as Code)로 만드는 네트워크 정책의 검토 → [Secure Development](../secure-development/README.md) |
 | Cloud | VPC·서브넷·라우팅·접근 규칙, 클라우드 간·사내망 연결, 흐름 기록, 쿠버네티스 네트워크 정책 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | NFV·클라우드 네이티브 코어, 네트워크 슬라이스의 논리 분리, 사업자 간 Peering, 운영관리망의 대역 외 관리 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 클러스터의 RDMA 고속망 분리, 추론 엔드포인트의 CDN·엣지 보호, 외부 모델 API로 나가는 Egress 통제 → [AI Security](../../ai-security/README.md) |

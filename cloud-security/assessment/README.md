@@ -16,10 +16,10 @@
 
 | 활동 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 위험 평가 (Risk Assessment) | 무엇이 얼마나 위험한가? | 평가 범위와 입력(공동 책임, 보증 자료, 가시성 한계, 위협), 위험 식별·분석, 위험 처리 전략의 선택, 사업자 위험 관리(Risk Management) 프로그램 평가 | 01 |
-| 점검 (Checklist Review) | 통제가 기준대로 있는가? | 영역별 점검 항목과 통과 기준, 근거 통제·설정 기준·관련 위협의 연결, 증거 유형, 자동 점검과 수동 확인 | 02 |
-| 침투 시험 (Penetration Testing) | 취약점(Vulnerability)이 실제 공격 경로에서 악용될 수 있는가? | 사업자 시험 정책 안의 범위와 허용 활동, 교전 규칙(Rules of Engagement), 클라우드 공격 경로 시험, 탐지 검증(시험 목적에 포함한 경우) | 03 |
-| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 보고서 구성, 발견사항 기록, 위험 등급, 공동 책임 표시, 시정 추적과 재평가 | 04 |
+| 위험 평가 (Risk Assessment) | 무엇이 얼마나 위험한가? | 평가 범위와 입력(공동 책임, 보증 자료, 가시성 한계, 위협), 위험 식별·분석, 위험 처리 전략의 선택, 사업자 위험 관리(Risk Management) 프로그램 평가 | [01](cloud-risk-assessment.md) |
+| 점검 (Checklist Review) | 통제가 기준대로 있는가? | 영역별 점검 항목과 통과 기준, 근거 통제·설정 기준·관련 위협의 연결, 증거 유형, 자동 점검과 수동 확인 | [02](cloud-security-checklist.md) |
+| 침투 시험 (Penetration Testing) | 취약점(Vulnerability)이 실제 공격 경로에서 악용될 수 있는가? | 사업자 시험 정책 안의 범위와 허용 활동, 교전 규칙(Rules of Engagement), 클라우드 공격 경로 시험, 탐지 검증(시험 목적에 포함한 경우) | [03](cloud-penetration-testing.md) |
+| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 보고서 구성, 발견사항 기록, 위험 등급, 공동 책임 표시, 시정 추적과 재평가 | [04](cloud-assessment-report.md) |
 
 - 네 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제 평가에서는 점검과 침투 시험의 결과가 위험 평가를 고치고, 보고 뒤의 시정이 다음 평가의 범위가 된다.
 
@@ -55,10 +55,10 @@ flowchart TB
 
 | 활동 | 질문 | 결과 | 문서 |
 |------|------|------|------|
-| 위험 평가 | 어떤 위험이 얼마나 큰가? | 위험 목록과 수준, 처리 선택 | 01 |
-| 점검 | 통제가 기준대로 구현·운영되는가? | 항목별 충족 여부와 증거 | 02 |
+| 위험 평가 | 어떤 위험이 얼마나 큰가? | 위험 목록과 수준, 처리 선택 | [01](cloud-risk-assessment.md) |
+| 점검 | 통제가 기준대로 구현·운영되는가? | 항목별 충족 여부와 증거 | [02](cloud-security-checklist.md) |
 | 취약점 평가(Vulnerability Assessment) | 알려진 취약점(Vulnerability)·약점·설정 오류가 어디에 있는가? (자동 스캔과 수동 점검 포함) | 취약점 목록, 심각도, 조치 권고 | [CSPM & Continuous Compliance 3.3 워크로드 취약점 평가](../posture-compliance/cspm-continuous-compliance.md#33-워크로드-취약점-평가) |
-| 침투 시험 | 정의된 범위에서 공격 기법을 적용할 때 취약점이 악용될 수 있는가? 안전과 업무 영향 때문에 증거가 충분하면 악용을 멈출 수 있음 | 악용 가능성(Exploitability), 공격 경로와 영향, 통제 효과. 탐지·대응 여부는 시험 목적에 포함한 경우(탐지·대응 역량이 목적이면 레드팀(Red Teaming)·공격 시뮬레이션과 연계) | 03 |
+| 침투 시험 | 정의된 범위에서 공격 기법을 적용할 때 취약점이 악용될 수 있는가? 안전과 업무 영향 때문에 증거가 충분하면 악용을 멈출 수 있음 | 악용 가능성(Exploitability), 공격 경로와 영향, 통제 효과. 탐지·대응 여부는 시험 목적에 포함한 경우(탐지·대응 역량이 목적이면 레드팀(Red Teaming)·공격 시뮬레이션과 연계) | [03](cloud-penetration-testing.md) |
 | 감사 | 기준을 충족한다고 독립적으로 말할 수 있는가? | 감사 의견·발견사항 | [Cloud Audit](../posture-compliance/cloud-audit.md) |
 | 지속 점검 | 지금도 기준을 지키고 있는가? | 설정 발견사항과 추세 | [CSPM & Continuous Compliance](../posture-compliance/cspm-continuous-compliance.md) |
 
@@ -139,15 +139,15 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침 | 01 |
-| 정보보안 위험 관리 | 국제표준 | *ISO/IEC 27005* — 정보보안 위험 관리 지침 | 01 |
-| 공급망(Supply Chain) 위험 | 지침 | *NIST SP 800-161 Rev. 1* — 사이버 보안 공급망 위험 관리(SCRM(Supply Chain Risk Management)) | 01 |
-| 클라우드 통제 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1, CAIQ(Consensus Assessments Initiative Questionnaire) — 클라우드 통제 기준과 자가 평가 질문서 | 01, 02 |
-| 설정 기준 | 업계 지침 | CIS Benchmarks — 제품·서비스별 안전한 설정 권고 | 02 |
-| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차 | 02 |
-| 보안 시험 | 지침 | *NIST SP 800-115* — 정보보안 시험·평가의 기술 지침(계획·수행·분석·보고, 완화 전략). 기본 시험 방법론으로 참조하고, 클라우드 API·컨테이너·관리형 서비스는 사업자 정책과 최신 기술 지침으로 보완 | 03, 04 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) — 실제 관찰된 공격자 행동을 바탕으로 한 전술·기법 지식베이스(클라우드 관련 플랫폼 포함). 취약점 평가 기준이나 인증 표준이 아니며, 모든 공격 기법을 담은 완전한 목록도 아님 | 01, 02, 03 |
-| 웹 애플리케이션 시험 | 업계 지침 | OWASP Web Security Testing Guide — 웹 애플리케이션 보안 시험 방법 | 03 |
+| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침 | [01](cloud-risk-assessment.md) |
+| 정보보안 위험 관리 | 국제표준 | *ISO/IEC 27005* — 정보보안 위험 관리 지침 | [01](cloud-risk-assessment.md) |
+| 공급망(Supply Chain) 위험 | 지침 | *NIST SP 800-161 Rev. 1* — 사이버 보안 공급망 위험 관리(SCRM:Supply Chain Risk Management) | [01](cloud-risk-assessment.md) |
+| 클라우드 통제 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1, CAIQ(Consensus Assessments Initiative Questionnaire) — 클라우드 통제 기준과 자가 평가 질문서 | [01](cloud-risk-assessment.md), [02](cloud-security-checklist.md) |
+| 설정 기준 | 업계 지침 | CIS Benchmarks — 제품·서비스별 안전한 설정 권고 | [02](cloud-security-checklist.md) |
+| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차 | [02](cloud-security-checklist.md) |
+| 보안 시험 | 지침 | *NIST SP 800-115* — 정보보안 시험·평가의 기술 지침(계획·수행·분석·보고, 완화 전략). 기본 시험 방법론으로 참조하고, 클라우드 API·컨테이너·관리형 서비스는 사업자 정책과 최신 기술 지침으로 보완 | [03](cloud-penetration-testing.md), [04](cloud-assessment-report.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) — 실제 관찰된 공격자 행동을 바탕으로 한 전술·기법 지식베이스(클라우드 관련 플랫폼 포함). 취약점 평가 기준이나 인증 표준이 아니며, 모든 공격 기법을 담은 완전한 목록도 아님 | [01](cloud-risk-assessment.md), [02](cloud-security-checklist.md), [03](cloud-penetration-testing.md) |
+| 웹 애플리케이션 시험 | 업계 지침 | OWASP Web Security Testing Guide — 웹 애플리케이션 보안 시험 방법 | [03](cloud-penetration-testing.md) |
 
 - 성격 열의 구분은 [Cloud Posture & Compliance 3. 기준 표준](../posture-compliance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 사업자의 침투 시험 정책은 공통 표준이 아니라 각 사업자의 계약·이용 조건이다. 허용 서비스·활동, 금지 행위, 사전 승인·통지 요건, 제3자 시험자의 권한(리소스 소유자의 승인 등)이 사업자뿐 아니라 서비스와 시험 유형에 따라 다르므로, 시험 전에 해당 사업자의 현행 정책과 적용 범위를 확인한다. 어느 사업자에서도 고객의 시험 허용은 자기 자원에 한정되며, 사업자 기반 인프라와 다른 고객의 자원은 시험 대상이 아니다.

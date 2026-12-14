@@ -4,8 +4,8 @@
 
 ## 1. 개요 (What)
 
-업무 연속성(BC(Business Continuity))은 **중단 상황에서도 조직이 제품·서비스를 사전에 정한 수용 가능한 수준으로 계속 제공할 수 있는 능력**이다. 실무에서는 이 수준을 "얼마 안에, 어느 정도의 처리량으로"처럼 복구 목표 시간(RTO(Recovery Time Objective))과 제공 수준으로 구체화한다.
-업무 연속성 관리(BCM(Business Continuity Management))는 그 능력을 구현하고 유지하는 관리 과정이고, 이를 조직 차원의 관리 체계로 수립·운영하는 것이 업무 연속성 관리 체계(BCMS(Business Continuity Management System))다.
+업무 연속성(BC:Business Continuity)은 **중단 상황에서도 조직이 제품·서비스를 사전에 정한 수용 가능한 수준으로 계속 제공할 수 있는 능력**이다. 실무에서는 이 수준을 "얼마 안에, 어느 정도의 처리량으로"처럼 복구 목표 시간(RTO:Recovery Time Objective)과 제공 수준으로 구체화한다.
+업무 연속성 관리(BCM:Business Continuity Management)는 그 능력을 구현하고 유지하는 관리 과정이고, 이를 조직 차원의 관리 체계로 수립·운영하는 것이 업무 연속성 관리 체계(BCMS:Business Continuity Management System)다.
 
 건물에 화재 대피 계획만 있고 "대피한 다음 날 고객 주문은 어디서 누가 처리하는가"가 정해져 있지 않다면 업무 연속성은 없는 것이다. 반대로 데이터센터 이중화는 갖췄지만 그 시스템을 쓰는 직원이 출근할 수 없거나 핵심 공급자가 멈추면 업무는 여전히 멈춘다.
 업무 연속성은 IT 복구만이 아니라 **사람·시설·정보·기술·공급자** 전체를 대상으로 한다.
@@ -15,7 +15,7 @@
 | 왜 미리 준비해야 하는가? | [2.1 왜 업무 연속성인가](#21-왜-업무-연속성인가) |
 | 원인마다 계획을 따로 세우는가? | [2.2 원인보다 영향으로 계획하기](#22-원인보다-영향으로-계획하기) |
 | 사고 이후 시간 흐름에서 무엇이 일어나는가? | [2.3 중단 이후의 시간 흐름](#23-중단-이후의-시간-흐름) |
-| 재해 복구(DR(Disaster Recovery))·사고 대응(Incident Response)·위기 관리(Crisis Management)와는 어떻게 이어지는가? | [3.1 관련 활동 사이의 연계](#31-관련-활동-사이의-연계) |
+| 재해 복구(DR:Disaster Recovery)·사고 대응(Incident Response)·위기 관리(Crisis Management)와는 어떻게 이어지는가? | [3.1 관련 활동 사이의 연계](#31-관련-활동-사이의-연계) |
 | 프로그램은 무엇으로 이루어지는가? | [3.2 업무 연속성 관리 프로그램](#32-업무-연속성-관리-프로그램), [3.3 경영진과 역할](#33-경영진과-역할), [3.4 범위 정하기](#34-범위-정하기) |
 | 어떤 계획을 두는가? | [3.5 계획 체계와 계획 유형](#35-계획-체계와-계획-유형) |
 | 프로그램은 어떻게 돌아가는가? | [3.6 업무 연속성 관리의 수명주기](#36-업무-연속성-관리의-수명주기) |
@@ -28,7 +28,7 @@
 | 수준 | 대표 자료 | 이 문서에서의 역할 |
 |------|-----------|-------------------|
 | 국제 표준 요구사항 | *ISO 22301* | 업무 연속성 관리 체계가 갖춰야 할 요구사항 |
-| 표준 적용 지침 | *ISO 22313*, *ISO/TS 22317* | 관리 체계와 업무 영향 분석(BIA(Business Impact Analysis))을 실제로 적용하는 방법 |
+| 표준 적용 지침 | *ISO 22313*, *ISO/TS 22317* | 관리 체계와 업무 영향 분석(BIA:Business Impact Analysis)을 실제로 적용하는 방법 |
 | 기술·운영 참고 모델 | *NIST SP 800-34 Rev. 1*, *NIST SP 800-53 Rev. 5*, NIST CSF(Cybersecurity Framework) 2.0 | 정보 시스템 비상 계획, 보안 통제(Security Control), 사이버 사고 복구의 구체적 방법 |
 
 그 밖의 시간 흐름·넘겨받는 지점·역할 구성은 조직이 설계하는 **실무 모델**이며, 해당 절에 그렇게 밝힌다.
@@ -163,13 +163,13 @@ flowchart LR
 
 | 계획 | 목적 | 대상 |
 |------|------|------|
-| 업무 연속성 계획(BCP(Business Continuity Plan)) | 중대한 중단 중에 업무 프로세스를 유지하면서 복구하는 절차. 운영 연속성 계획의 필수 기능보다 넓은 업무 프로세스를 다룰 수 있음 | 업무 프로세스 |
-| 운영 연속성 계획(COOP(Continuity of Operations) Plan) | 조직의 필수 기능(MEF(Mission Essential Functions))을 대체 장소에서 유지. 미국 연방 정부의 연속성 정책·지침과 연계된 개념 | 필수 기능 |
+| 업무 연속성 계획(BCP:Business Continuity Plan) | 중대한 중단 중에 업무 프로세스를 유지하면서 복구하는 절차. 운영 연속성 계획의 필수 기능보다 넓은 업무 프로세스를 다룰 수 있음 | 업무 프로세스 |
+| 운영 연속성 계획(COOP(Continuity of Operations) Plan) | 조직의 필수 기능(MEF:Mission Essential Functions)을 대체 장소에서 유지. 미국 연방 정부의 연속성 정책·지침과 연계된 개념 | 필수 기능 |
 | 위기 소통 계획(Crisis Communications Plan) | 직원과 대중 등에 대한 내부·대외 소통, 상황 정보 공유, 소문 통제 절차 | 소통 |
 | 사이버 사고 대응 계획(Cyber Incident Response Plan) | 정보 시스템에 대한 사이버 공격을 식별·완화하고 피해를 줄이는 절차 | 정보 시스템 |
-| 재해 복구 계획(DRP(Disaster Recovery Plan)) | 정보 시스템 운영을 대체 장소로 옮기는 계획. 주 시설을 장기간 쓸 수 없는 중대한 물리적 중단을 주로 다룸 | 정보 시스템·시설 |
-| 정보 시스템 비상 계획(ISCP(Information System Contingency Plan)) | 개별 정보 시스템의 중단을 평가하고 현재 장소나 대체 장소에서 복구하는 절차 | 개별 시스템 |
-| 시설 사용자 비상 계획(OEP(Occupant Emergency Plan)) | 물리적 위협에 대응해 인명 피해를 줄이고 재산을 보호 | 시설과 사람 |
+| 재해 복구 계획(DRP:Disaster Recovery Plan) | 정보 시스템 운영을 대체 장소로 옮기는 계획. 주 시설을 장기간 쓸 수 없는 중대한 물리적 중단을 주로 다룸 | 정보 시스템·시설 |
+| 정보 시스템 비상 계획(ISCP:Information System Contingency Plan) | 개별 정보 시스템의 중단을 평가하고 현재 장소나 대체 장소에서 복구하는 절차 | 개별 시스템 |
+| 시설 사용자 비상 계획(OEP:Occupant Emergency Plan) | 물리적 위협에 대응해 인명 피해를 줄이고 재산을 보호 | 시설과 사람 |
 
 - 이 밖에 핵심 기반시설 보호 계획(CIP(Critical Infrastructure Protection) Plan)도 함께 소개된다. 국가 핵심 기반시설 구성요소를 보호하는 정책·절차로, 일반 조직의 업무 연속성 계획과는 성격이 다르다.
 - 재해 복구 계획과 시스템별 비상 계획은 범위가 다르다. 재해 복구 계획으로 운영을 대체 시설(Alternate Site)로 옮긴 뒤, 각 시스템의 비상 계획으로 그 시스템을 복구·시험해 운영 상태로 만든다.
@@ -199,13 +199,13 @@ flowchart TB
 
 | 단계 | 하는 일 | 문서 |
 |------|--------|:---:|
-| 조직 상황 이해 | 내외부 상황, 이해관계자 요구, 법·규제 요구, 범위 결정 | 01 |
-| 리더십 | 경영진의 의지, 정책, 역할·책임·권한 | 01 |
-| 계획 수립 | 위험과 기회에 대한 조치, 연속성 목표 | 01 |
-| 지원 | 자원, 역량, 인식, 소통, 문서 관리 | 01, 04 |
-| 운영 | 운영 계획과 통제, 업무 영향 분석과 위험 평가, 전략과 해결책, 계획과 절차, 연습 프로그램, 업무 연속성 문서와 연속성 역량의 적절성 평가 | 02~05 |
-| 성과 평가 | 모니터링·측정, 내부 감사, 경영진 검토 | 05 |
-| 개선 | 부적합과 시정 조치, 지속적 개선 | 05 |
+| 조직 상황 이해 | 내외부 상황, 이해관계자 요구, 법·규제 요구, 범위 결정 | [01](business-continuity-fundamentals.md) |
+| 리더십 | 경영진의 의지, 정책, 역할·책임·권한 | [01](business-continuity-fundamentals.md) |
+| 계획 수립 | 위험과 기회에 대한 조치, 연속성 목표 | [01](business-continuity-fundamentals.md) |
+| 지원 | 자원, 역량, 인식, 소통, 문서 관리 | [01](business-continuity-fundamentals.md), [04](bc-dr-plans.md) |
+| 운영 | 운영 계획과 통제, 업무 영향 분석과 위험 평가, 전략과 해결책, 계획과 절차, 연습 프로그램, 업무 연속성 문서와 연속성 역량의 적절성 평가 | [02](business-impact-analysis.md)~[05](bc-dr-testing-exercises.md) |
+| 성과 평가 | 모니터링·측정, 내부 감사, 경영진 검토 | [05](bc-dr-testing-exercises.md) |
+| 개선 | 부적합과 시정 조치, 지속적 개선 | [05](bc-dr-testing-exercises.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -298,7 +298,7 @@ flowchart LR
 
 - 비상 계획 수립 절차(정책 → 업무 영향 분석 → 예방 통제 → 복구 전략 → 계획 작성 → 시험·교육·훈련 → 유지 관리)는 [Resilience & Recovery 5.2 비상 계획 수립 절차](../security-architecture/resilience-recovery.md#52-비상-계획-수립-절차)에 정리되어 있다.
 - 시스템 비상 계획은 발동·통지(Activation and Notification: 상황 평가·발동 결정·통지), 복구(Recovery: 시스템 복구 절차 수행), 재구성(Reconstitution: 기능·데이터 검증, 정상 운영 전환, 계획 종료와 기록) 단계로 구성된다. 이는 개별 시스템의 모델이며 조직 전체의 업무 연속성 활동 순서를 정한 것은 아니다. 세부는 [BC & DR Plans](bc-dr-plans.md)에서 다룬다.
-- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선(Baseline)을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP(Contingency Planning)) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
+- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선(Baseline)을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP:Contingency Planning) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
 - 연방 기관을 대상으로 한 지침이므로, 민간 조직은 틀을 참고하되 COOP의 필수 기능 같은 연방 고유 개념을 그대로 옮기지 않고 자기 제품·서비스와 업무 프로세스에 맞게 적용한다.
 
 ### 5.3 정보보안 체계와의 연결

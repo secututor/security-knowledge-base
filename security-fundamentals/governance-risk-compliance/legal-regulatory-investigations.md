@@ -59,7 +59,7 @@ flowchart LR
 
 | 유형 | 예 |
 |------|-----|
-| 시스템 자체를 노리는 범죄 | 무단 접근, 통신 불법 감청, 데이터 변조·삭제, 서비스 방해(DDoS(Distributed Denial of Service)), 해킹 도구의 제작·유포 |
+| 시스템 자체를 노리는 범죄 | 무단 접근, 통신 불법 감청, 데이터 변조·삭제, 서비스 방해(DDoS:Distributed Denial of Service), 해킹 도구의 제작·유포 |
 | 시스템을 수단으로 쓰는 범죄 | 컴퓨터를 이용한 사기·위조, 랜섬웨어 갈취, 불법 콘텐츠 유통, 저작권 침해 |
 
 - 국가마다 형사법으로 처벌한다. 예를 들어 미국 CFAA(Computer Fraud and Abuse Act)는 권한 없는 접근(without authorization)과 권한을 넘는 접근(exceeds authorized access), 정보 취득·손상 등을 처벌한다. 한국은 행위 유형에 따라 정보통신망법의 침해 행위 금지·처벌 규정과 형법의 정보처리장치 관련 범죄 규정이 적용될 수 있다.
@@ -89,10 +89,10 @@ flowchart LR
 | 상표 (Trademark) | 상품·서비스를 구별하는 표지 | 피싱·도메인 사칭(타이포스쿼팅) 대응 |
 | 영업비밀 (Trade Secret) | 공개되지 않은 경제적 가치의 정보 | 내부자 유출, 퇴직자 유출. 법적 보호에는 비공지성·경제적 가치와 함께 비밀로 관리했다는 점이 인정되어야 하는 경우가 많다 |
 
-- 영업비밀은 특허처럼 등록해서 생기는 권리가 아니다. 예를 들어 한국 부정경쟁방지법은 공공연히 알려지지 않고, 독립된 경제적 가치가 있으며, 비밀로 관리된 정보를 영업비밀로 보고, 미국 DTSA(Defend Trade Secrets Act)도 합리적인 비밀 유지 조치를 요구한다. 접근 통제(Access Control), 비밀 표시, 비밀유지계약(NDA(Non-Disclosure Agreement)), 퇴직자 자료 회수 같은 **보안 통제(Security Control)는 비밀관리성을 확보하고 입증하는 수단**이다. 통제가 있다고 해서 정보가 자동으로 영업비밀이 되지는 않으며, 요건과 판단 기준은 나라마다 다르다.
+- 영업비밀은 특허처럼 등록해서 생기는 권리가 아니다. 예를 들어 한국 부정경쟁방지법은 공공연히 알려지지 않고, 독립된 경제적 가치가 있으며, 비밀로 관리된 정보를 영업비밀로 보고, 미국 DTSA(Defend Trade Secrets Act)도 합리적인 비밀 유지 조치를 요구한다. 접근 통제(Access Control), 비밀 표시, 비밀유지계약(NDA:Non-Disclosure Agreement), 퇴직자 자료 회수 같은 **보안 통제(Security Control)는 비밀관리성을 확보하고 입증하는 수단**이다. 통제가 있다고 해서 정보가 자동으로 영업비밀이 되지는 않으며, 요건과 판단 기준은 나라마다 다르다.
 - **라이선스**는 남의 저작물을 쓸 수 있는 조건이다. 상용 소프트웨어는 사용자 수·설치 수·용도 같은 조건을, 오픈소스는 고지 의무나 소스 공개 의무 같은 조건을 붙인다. 조건을 어기면 계약 위반이나 저작권 침해가 될 수 있다 → [5.4 오픈소스 라이선스 유형](#54-오픈소스-라이선스-유형)
 - 사용 중인 오픈소스 구성요소의 목록과 라이선스는 SBOM(Software Bill of Materials)으로 관리할 수 있다 → [Software Supply Chain Security](../secure-development/software-supply-chain.md)
-- 디지털 저작물의 복제를 막는 기술적 보호 조치(DRM(Digital Rights Management))를 우회하는 행위를 저작권 침해와 별도로 규제하는 법도 있다(미국 DMCA(Digital Millennium Copyright Act), 한국 저작권법 등). 암호 연구 같은 법정 예외가 있어 모든 우회가 예외 없이 금지되는 것은 아니다.
+- 디지털 저작물의 복제를 막는 기술적 보호 조치(DRM:Digital Rights Management)를 우회하는 행위를 저작권 침해와 별도로 규제하는 법도 있다(미국 DMCA(Digital Millennium Copyright Act), 한국 저작권법 등). 암호 연구 같은 법정 예외가 있어 모든 우회가 예외 없이 금지되는 것은 아니다.
 
 ### 3.3 수출입 통제
 
@@ -130,7 +130,7 @@ flowchart LR
 | 계약·표준 | 요구의 예 |
 |----------|----------|
 | 고객·위탁 계약 | 보안 통제 수준, 사고 통지 기한, 감사 권리(Right to Audit), 재위탁 제한, 계약 종료 시 데이터 반환·파기 |
-| 서비스 수준 계약 (SLA(Service Level Agreement)) | 가용성(Availability)·복구 시간, 위반 시 보상 |
+| 서비스 수준 계약 (SLA:Service Level Agreement) | 가용성(Availability)·복구 시간, 위반 시 보상 |
 | *PCI DSS v4.0.1* (Payment Card Industry Data Security Standard) | 카드 결제 데이터를 다루는 조직에 적용되는 산업 보안 표준. 그 자체로 조약이나 일반 법률은 아니며, 주로 카드 브랜드·매입사 등이 운영하는 준수 프로그램과 계약 관계를 통해 적용된다. 일부 국가·지역의 법령·규제가 이를 참조할 수 있어 관할권별 확인이 필요하다 |
 | 인증·보증 보고서(Assurance Report) 요구 | 고객이 *ISO/IEC 27001* 인증, SOC(System and Organization Controls) 2 보고서, 국내 ISMS-P 인증 등을 요구 |
 
@@ -160,7 +160,7 @@ flowchart LR
 | 증거 능력과 증명력 | 사건과의 관련성, 진정성, 무결성(Integrity), 적법한 취득을 설명할 수 있어야 한다. 디지털 증거는 무결성 입증과 취급 이력 설명이 핵심이다. 구체적 요건은 각국의 증거법·절차법에 따른다 |
 | 관리 연속성 (Chain of Custody) | 누가 언제 무엇을 수집했고 누구에게 넘겼는지 끊김 없이 기록 → [Incident Response 3.7 디지털 포렌식과 증거 보존](../security-operations/incident-response.md#37-디지털-포렌식과-증거-보존) |
 | 법적 보존 (Legal Hold) | 소송·법적 분쟁이 합리적으로 예상되거나 진행 중일 때 관련 자료의 삭제·변경을 막는 보존 조치. 보존 대상 자료와 보관자의 범위를 정하고, 통상의 보존 기간(Retention Period)·자동 삭제 정책을 그 범위에서 중지·조정한다. 규제 조사·감사에서도 보존 의무가 생길 수 있으나 근거는 관할권과 절차에 따라 다르다 |
-| 전자 증거 개시 (eDiscovery) | 소송에서 전자적으로 저장된 정보(ESI(Electronically Stored Information))를 식별·보존·수집·검토해 제출하는 절차 |
+| 전자 증거 개시 (eDiscovery) | 소송에서 전자적으로 저장된 정보(ESI:Electronically Stored Information)를 식별·보존·수집·검토해 제출하는 절차 |
 
 - 법적 보존 통지를 받으면 로그 순환 삭제, 메일 자동 삭제, 백업 덮어쓰기를 해당 범위에서 멈추거나 조정한다. 모든 데이터의 삭제를 무조건 멈추는 것이 아니다. 보존 정책에 **보존 중지(Hold) 절차**를 미리 넣어 둔다.
 - 수사기관·규제기관의 자료 제출 요구는 법무 검토를 거쳐 범위를 확인한 뒤 응한다. 요구 범위를 넘는 개인정보 제공은 별도의 법적 문제가 될 수 있다.

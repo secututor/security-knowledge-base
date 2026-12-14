@@ -68,7 +68,7 @@ OTP는 "어느 사이트에 입력하는지"를 모르는 값이라 이 공격�
 **피싱 저항성**은 인증 증거가 **접속한 사이트(또는 통신 채널)와 묶여 있어서** 다른 사이트로 옮겨 쓸 수 없는 성질이다.
 
 - **FIDO2·Passkey**: 브라우저가 실제 접속 중인 도메인(Origin)을 서명 대상에 넣는다. 가짜 도메인에서 만든 서명은 진짜 사이트에서 통과하지 않는다.
-- **클라이언트 인증서(mTLS(mutual TLS))**: 서명이 그 TLS(Transport Layer Security) 연결의 핸드셰이크 내용에 묶인다. 공격자가 중간에서 연결을 끊고 새로 맺으면 서명을 재사용할 수 없다.
+- **클라이언트 인증서(mTLS:mutual TLS)**: 서명이 그 TLS(Transport Layer Security) 연결의 핸드셰이크 내용에 묶인다. 공격자가 중간에서 연결을 끊고 새로 맺으면 서명을 재사용할 수 없다.
 - 비밀번호·SMS OTP·TOTP·단순 Push 승인은 피싱 저항성이 없다.
 
 → 정의의 두 방식(채널 바인딩, 검증자 이름 바인딩)은 아래 5.4 참조.
@@ -250,7 +250,7 @@ flowchart LR
 | 주기적 변경 | 정기 변경 강제 금지 | SHALL NOT |
 | 침해 증거가 있을 때 | 변경 요구 | SHALL |
 | 차단 목록(Denylist) | 흔하거나 예상 가능하거나 유출된 비밀번호 차단 | SHALL |
-| 힌트·지식 기반 질문(KBA(Knowledge-Based Authentication)) | 사용 금지 | SHALL NOT |
+| 힌트·지식 기반 질문(KBA:Knowledge-Based Authentication) | 사용 금지 | SHALL NOT |
 | 비밀번호 관리자·자동 입력 | 허용 | SHALL |
 | 붙여넣기 | 허용 | SHOULD |
 | 실패 횟수 제한 (Rate Limiting) | 적용 | SHALL |

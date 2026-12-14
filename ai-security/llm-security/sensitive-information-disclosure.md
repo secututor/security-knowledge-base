@@ -88,7 +88,7 @@ flowchart LR
 
 - 이 요인들은 연구에서 확인된 경향이며 모든 모델·데이터·학습 조건에 같은 크기로 나타나는 법칙은 아니다. 데이터 크기, 최적화, 모델 구조, 정규화도 영향을 준다.
 
-- **미세 조정 데이터는 모델 사용자의 질의로 추출될 수 있다고 가정한다.** 인사팀 문서로 미세 조정한 모델을 전 직원이 쓰면, 문서 전체가 열리지는 않더라도 암기된 부분이 권한 없는 직원에게 출력될 위험이 생긴다. 실제 추출 가능성은 데이터의 중복·민감도, 모델·어댑터의 암기 정도, 질의 접근 권한과 횟수, 출력 제한에 따라 다르다. 사용자별 권한이 다른 데이터는 가중치에 넣기보다 검색 단계에서 권한을 확인할 수 있는 검색(RAG(Retrieval-Augmented Generation))이 적절한 경우가 많다. 다만 RAG도 검색 권한 필터와 데이터 분리가 없으면 다른 사용자의 정보를 노출한다 → [Generative AI & LLM Fundamentals 3.8 적응 방법 선택](../fundamentals/generative-ai-llm-fundamentals.md#38-적응-방법-선택)
+- **미세 조정 데이터는 모델 사용자의 질의로 추출될 수 있다고 가정한다.** 인사팀 문서로 미세 조정한 모델을 전 직원이 쓰면, 문서 전체가 열리지는 않더라도 암기된 부분이 권한 없는 직원에게 출력될 위험이 생긴다. 실제 추출 가능성은 데이터의 중복·민감도, 모델·어댑터의 암기 정도, 질의 접근 권한과 횟수, 출력 제한에 따라 다르다. 사용자별 권한이 다른 데이터는 가중치에 넣기보다 검색 단계에서 권한을 확인할 수 있는 검색(RAG:Retrieval-Augmented Generation)이 적절한 경우가 많다. 다만 RAG도 검색 권한 필터와 데이터 분리가 없으면 다른 사용자의 정보를 노출한다 → [Generative AI & LLM Fundamentals 3.8 적응 방법 선택](../fundamentals/generative-ai-llm-fundamentals.md#38-적응-방법-선택)
 - 특정 기록이 학습에 쓰였는지 알아내는 멤버십 추론(Membership Inference)과 모델 반전(Model Inversion)의 일반 원리는 [ML Security](../ml-security/README.md)에서 다룬다.
 
 ### 3.2 추론 시점 — 컨텍스트와 다른 세션의 데이터
@@ -191,7 +191,7 @@ sequenceDiagram
 | 파이프라인 | 로그 마스킹과 보존 | 기록 전에 민감 정보 마스킹(Masking), 원문 보존이 필요하면 접근 권한과 보존 기간을 좁힘 |
 | 파이프라인 | 복사본 목록과 계보 | 대화·문서가 복사되는 곳을 목록으로 관리하고 삭제 요청 때 함께 처리 |
 | 파이프라인 | 외부 사업자 조건 확인 | 요청 데이터의 보존, 학습 이용, 처리 지역, 하위 처리자를 계약과 설정으로 확인 |
-| 출력 | 출력 검사 | 데이터 유출 방지(DLP(Data Loss Prevention))·패턴 탐지로 자격 증명·개인정보 형식의 출력을 가리거나 막는다. 형식이 없는 기밀(계약 조건)은 못 잡는다 → [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md) |
+| 출력 | 출력 검사 | 데이터 유출 방지(DLP:Data Loss Prevention)·패턴 탐지로 자격 증명·개인정보 형식의 출력을 가리거나 막는다. 형식이 없는 기밀(계약 조건)은 못 잡는다 → [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md) |
 | 관찰 특성 | 부채널 줄이기 | 스트리밍 길이 패딩·묶음 전송, 확률 정보 비공개, 일관된 오류 응답 |
 
 - **가장 효과가 큰 통제는 앞쪽이다.** 모델에게 보여 주지 않은 데이터는 어떤 프롬프트로도 출력되지 않는다. 출력 검사는 마지막 안전망이다.

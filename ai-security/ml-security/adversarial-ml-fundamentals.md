@@ -51,12 +51,12 @@ flowchart LR
 
 | 단계 | 공격자가 할 수 있는 것 | 공격 갈래 | 문서 |
 |------|-------------------|---------|:---:|
-| 수집·레이블링 | 수집 원천에 데이터를 넣거나 레이블을 바꿈 | 데이터 포이즈닝(Data Poisoning) | 02 |
-| 학습 | 학습 코드·설정·업데이트에 개입 | 모델 포이즈닝, 백도어 삽입 | 02, 05 |
-| 평가·승격 | 평가 데이터에 영향, 승격 승인 우회 | 포이즈닝이 평가에서 숨음 | 02 |
+| 수집·레이블링 | 수집 원천에 데이터를 넣거나 레이블을 바꿈 | 데이터 포이즈닝(Data Poisoning) | [02](ml-data-poisoning-backdoor.md) |
+| 학습 | 학습 코드·설정·업데이트에 개입 | 모델 포이즈닝, 백도어 삽입 | [02](ml-data-poisoning-backdoor.md), [05](federated-learning-security.md) |
+| 평가·승격 | 평가 데이터에 영향, 승격 승인 우회 | 포이즈닝이 평가에서 숨음 | [02](ml-data-poisoning-backdoor.md) |
 | 배포 | 모델 파일을 바꿔치기 | 모델 변조, 공급망(Supply Chain) | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
-| 추론 | 입력을 조작, 질의로 출력을 수집 | 회피, 추출, 멤버십 추론(Membership Inference), 모델 반전(Model Inversion) | 03, 04 |
-| 재학습 | 운영 데이터·피드백에 오염 데이터를 섞음 | 데이터 포이즈닝(순환) | 02 |
+| 추론 | 입력을 조작, 질의로 출력을 수집 | 회피, 추출, 멤버십 추론(Membership Inference), 모델 반전(Model Inversion) | [03](evasion-attacks.md), [04](model-extraction-privacy-attacks.md) |
+| 재학습 | 운영 데이터·피드백에 오염 데이터를 섞음 | 데이터 포이즈닝(순환) | [02](ml-data-poisoning-backdoor.md) |
 
 ## 3. 상세 (Details)
 
@@ -78,11 +78,11 @@ flowchart LR
 
 | 공격 갈래 | 주된 목표 | 단계 | 필요한 능력(예) | 문서 |
 |---------|---------|------|--------------|:---:|
-| 데이터 포이즈닝 | 무결성(표적·백도어), 가용성(전반 성능 저하) | 학습, 재학습 | 학습 데이터·레이블에 영향 | 02 |
-| 모델 포이즈닝 | 무결성, 가용성 | 학습·모델 생성/갱신 과정 | 학습 과정 또는 모델 파라미터·업데이트에 대한 제어 | 02 |
-| 회피 | 무결성 | 추론 | 모델에 입력을 보낼 수 있음 | 03 |
-| 모델 추출(Model Extraction) | 프라이버시(모델 프라이버시. 모델의 구조·파라미터·기능 보호라는 실무 관점에서 지식재산과 연결) | 추론 | 질의 접근, 질의 횟수와 출력 정보량에 따라 달라짐 | 04 |
-| 멤버십 추론·모델 반전·속성 추론(Attribute Inference)·속성 분포 추론(Property Inference) | 프라이버시(학습 데이터) | 추론 | 질의 접근, 공격별로 필요한 출력 정보와 질의 조건이 다름 | 04 |
+| 데이터 포이즈닝 | 무결성(표적·백도어), 가용성(전반 성능 저하) | 학습, 재학습 | 학습 데이터·레이블에 영향 | [02](ml-data-poisoning-backdoor.md) |
+| 모델 포이즈닝 | 무결성, 가용성 | 학습·모델 생성/갱신 과정 | 학습 과정 또는 모델 파라미터·업데이트에 대한 제어 | [02](ml-data-poisoning-backdoor.md) |
+| 회피 | 무결성 | 추론 | 모델에 입력을 보낼 수 있음 | [03](evasion-attacks.md) |
+| 모델 추출(Model Extraction) | 프라이버시(모델 프라이버시. 모델의 구조·파라미터·기능 보호라는 실무 관점에서 지식재산과 연결) | 추론 | 질의 접근, 질의 횟수와 출력 정보량에 따라 달라짐 | [04](model-extraction-privacy-attacks.md) |
+| 멤버십 추론·모델 반전·속성 추론(Attribute Inference)·속성 분포 추론(Property Inference) | 프라이버시(학습 데이터) | 추론 | 질의 접근, 공격별로 필요한 출력 정보와 질의 조건이 다름 | [04](model-extraction-privacy-attacks.md) |
 | 계산을 키우는 입력 | 가용성 | 추론 | 모델에 입력을 보낼 수 있음 | [Unbounded Consumption](../llm-security/unbounded-consumption.md) |
 
 - 모델 파일을 바꾸는 경로는 모델 공급망 공격과 겹칠 수 있으므로 공격 경로를 설명할 때 구분한다. 오염된 모델의 영향이 배포 후 나타나는 것과 공격이 수행되는 시점은 다르다.

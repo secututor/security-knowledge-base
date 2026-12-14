@@ -31,11 +31,11 @@
 
 | 묶음 | 핵심 질문 | 문서 |
 |------|-----------|:---:|
-| 흐름 | 무엇이 어디서 어디로 흐르고, 어떤 흐름만 허용되는가 | 01, 07 |
-| 보호 | 각 구간은 암호화·무결성(Integrity)·상대 인증으로 보호되고, 보호가 끝나는 지점은 어디인가 | 02, 05, 06 |
-| 통제 지점 | 흐름을 판단하는 장비·정책은 어디에 있고, 우회 경로는 없는가 | 03, 04, 07 |
-| 위협 | 어떤 공격이 가능하고, 그 조건을 없앴는가 | 08 |
-| 관찰·유지 | 흐름과 구성 변화가 보이고, 의도한 상태가 유지되는가 | 09 |
+| 흐름 | 무엇이 어디서 어디로 흐르고, 어떤 흐름만 허용되는가 | [01](network-security-fundamentals.md), [07](network-virtualization-edge.md) |
+| 보호 | 각 구간은 암호화·무결성(Integrity)·상대 인증으로 보호되고, 보호가 끝나는 지점은 어디인가 | [02](secure-network-protocols.md), [05](secure-communication-channels.md), [06](wireless-security.md) |
+| 통제 지점 | 흐름을 판단하는 장비·정책은 어디에 있고, 우회 경로는 없는가 | [03](network-components.md), [04](network-access-control.md), [07](network-virtualization-edge.md) |
+| 위협 | 어떤 공격이 가능하고, 그 조건을 없앴는가 | [08](network-attacks.md) |
+| 관찰·유지 | 흐름과 구성 변화가 보이고, 의도한 상태가 유지되는가 | [09](network-monitoring-operations.md) |
 
 ### 2.2 점검은 언제 하는가
 
@@ -56,7 +56,7 @@
 | 부하 분산기(Load Balancer)·프록시 | TLS(Transport Layer Security)가 끝나는 지점 뒤의 구간은 누가 보호하는가, 출발지 정보 헤더를 믿는 범위는 맞는가 | [03 3.2 프록시와 부하 분산기](network-components.md#32-프록시와-부하-분산기), [02 3.3 TLS의 위치와 한계](secure-network-protocols.md#33-tls의-위치와-한계) |
 | 서비스 사이 | 서버·서비스 사이의 East-West 흐름이 필요한 것만 허용되는가 | [07 3.4 분산 방화벽](network-virtualization-edge.md#34-분산-방화벽) |
 | 관리 | 관리 화면과 배포 경로가 일반 경로와 분리되었는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
-| 가용성(Availability) | 서비스 거부(DoS(Denial of Service)) 대비가 있는가, 외부 방어 서비스로 전환하는 방식(이름 해석 변경·경로 우회 등)과 전환 권한·연락 체계가 정해져 있는가 | [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭), [09 3.6 외부 보안 서비스](network-monitoring-operations.md#36-외부-보안-서비스) |
+| 가용성(Availability) | 서비스 거부(DoS:Denial of Service) 대비가 있는가, 외부 방어 서비스로 전환하는 방식(이름 해석 변경·경로 우회 등)과 전환 권한·연락 체계가 정해져 있는가 | [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭), [09 3.6 외부 보안 서비스](network-monitoring-operations.md#36-외부-보안-서비스) |
 
 - HTTP·API 수준의 공격과 WAF 규칙은 [Web & Application Security](../web-app-security/README.md)에 있다.
 
@@ -66,7 +66,7 @@
 |-------|-----------|------|
 | 가상 네트워크 | 비공개 서브넷이라는 이름과 달리 인터넷 경로(주소 변환·게이트웨이·프록시, IPv6(Internet Protocol version 6) 경로 포함)가 없는가, 접근 규칙에 전체 대역·과도한 포트 허용이 없는가 | [07 3.8 VPC](network-virtualization-edge.md#38-vpc) |
 | 연결 | 사내망·다른 VPC(Virtual Private Cloud)·다른 클라우드와의 연결 목록, 연결 방식에 맞는 터널 보호·경로 필터링, 연결된 영역의 범위 | [05 3.2 VPN](secure-communication-channels.md#32-vpn), [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
-| 관리 | 관리 콘솔·API는 계정·인증·권한·다중 인증(MFA(Multi-Factor Authentication))이 주 통제임을 반영했는가. 관리 경로를 전용 경로·VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)로 제한하는 네트워크 통제는 보조로 유효하지만, 네트워크 위치만으로 관리 권한을 주지 않는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
+| 관리 | 관리 콘솔·API는 계정·인증·권한·다중 인증(MFA:Multi-Factor Authentication)이 주 통제임을 반영했는가. 관리 경로를 전용 경로·VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)로 제한하는 네트워크 통제는 보조로 유효하지만, 네트워크 위치만으로 관리 권한을 주지 않는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
 | 출구 | 서버의 외부 목적지가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
 | 가시성 | 흐름 기록(Flow Log)이 켜져 있고 중앙에 모이는가 | [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
 

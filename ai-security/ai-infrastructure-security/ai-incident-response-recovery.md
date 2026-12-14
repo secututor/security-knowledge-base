@@ -83,7 +83,7 @@ flowchart LR
 
 | 기준 | 내용 |
 |------|------|
-| 사람 개입(HITL(Human-in-the-Loop)) 기준 | 사람이 출력을 무시·번복·중지할 수 있는 지점과 그 기준을 출시 전에 정함 |
+| 사람 개입(HITL:Human-in-the-Loop) 기준 | 사람이 출력을 무시·번복·중지할 수 있는 지점과 그 기준을 출시 전에 정함 |
 | 거부율·오류율 한계 | 정상 범위를 정하고, 벗어나면 경보·자동 축소·사람 검토로 넘김 |
 | 롤백 조건 | 어떤 지표·사건이면 이전 버전으로 되돌리는지 |
 | 중지 조건 | 어떤 상황이면 기능·서비스를 멈추는지(예: 민감 정보 노출 확인, 고위험 도구의 승인 없는 실행) |
@@ -228,7 +228,7 @@ flowchart LR
 | 외부 모델 대체 | 다른 모델·공급자로 전환 | 사전에 대체 경로와 평가가 있어야 함, 데이터 전송·국외 이전·보존 조건과 보안 통제(Security Control)의 차이 확인 |
 | 기능 축소 운영 | AI 기능을 끄고 기존 절차나 사람 처리로 운영 | 업무가 수동 처리로 견딜 수 있는지 미리 확인 |
 
-- 복구 목표 시간(RTO(Recovery Time Objective))과 목표 시점(RPO(Recovery Point Objective))을 AI 자산에도 정한다. 대형 모델의 재배포·재학습은 시간이 오래 걸릴 수 있어 목표와 실제 소요 시간을 시험으로 확인한다 → [Resilience & Recovery 2.3 목표 시간과 목표 시점](../../security-fundamentals/security-architecture/resilience-recovery.md#23-목표-시간과-목표-시점).
+- 복구 목표 시간(RTO:Recovery Time Objective)과 목표 시점(RPO:Recovery Point Objective)을 AI 자산에도 정한다. 대형 모델의 재배포·재학습은 시간이 오래 걸릴 수 있어 목표와 실제 소요 시간을 시험으로 확인한다 → [Resilience & Recovery 2.3 목표 시간과 목표 시점](../../security-fundamentals/security-architecture/resilience-recovery.md#23-목표-시간과-목표-시점).
 - 복구는 **단계적으로** 한다. 일부 사용자·기능부터 재개하고 지표를 확인한 뒤 넓힌다.
 - 복구용 백업·체크포인트·이전 버전이 운영과 같은 권한으로 접근되면 침해 때 함께 손상될 수 있다 → [Model & Data Asset Protection 3.7 백업·복구와 삭제](model-data-asset-protection.md#37-백업복구와-삭제).
 

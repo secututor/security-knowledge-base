@@ -2,7 +2,7 @@
 
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, NIST IR=NIST 내부·기관 보고서(Interagency or Internal Report), FIPS=미국 연방 정보 처리 표준, NCCoE=NIST 국가 사이버보안 우수 센터, CISA=미국 사이버보안·인프라보안청, NSA=미국 국가안보국, IETF=인터넷 표준화 기구(Internet Engineering Task Force), RFC=IETF 표준 문서(Request for Comments), ETSI=유럽 전기통신 표준협회(European Telecommunications Standards Institute), 3GPP=3세대 이동통신 표준화 기구, KISA=한국인터넷진흥원
 
-양자 컴퓨터(Quantum Computer) 시대에 대비해 조직의 공개키 암호(Public-Key Cryptography)를 **양자내성 암호(PQC(Post-Quantum Cryptography))로 옮기는 일**을 다루는 최상위 영역이다.
+양자 컴퓨터(Quantum Computer) 시대에 대비해 조직의 공개키 암호(Public-Key Cryptography)를 **양자내성 암호(PQC:Post-Quantum Cryptography)로 옮기는 일**을 다루는 최상위 영역이다.
 충분히 큰 오류 보정 양자 컴퓨터가 구현되면 Shor 알고리즘으로 인수분해와 이산로그 문제를 효율적으로 풀 수 있어, 이 문제에 기반한 RSA·유한체 DH(Diffie-Hellman)·ECC(Elliptic Curve Cryptography) 같은 공개키 방식의 보안이 근본적으로 무너질 수 있다. 대칭키 암호와 해시 함수(Hash Function)는 같은 방식으로 무너지지 않지만, Grover 알고리즘 등에 따른 보안 강도 저하를 고려해 키 길이와 출력 길이를 정해야 한다. 새 알고리즘은 표준으로 나왔지만, 실제 과제는 알고리즘보다 **어디에 어떤 암호가 쓰이는지 찾고, 무엇부터 바꾸고, 프로토콜·인증서·장비를 함께 바꾸며, 다음 변화에도 대비하는 것**이다.
 중심 질문은 **무엇이 언제 위험해지고, 무엇부터 어떻게 바꾸며, 바꾼 것을 어떻게 확인하는가**다.
 
@@ -67,10 +67,10 @@ flowchart LR
 | 키 캡슐화 사용 지침 | *NIST SP 800-227* — KEM(Key Encapsulation Mechanism)의 정의·보안 요구·사용과 구현 고려사항, 하이브리드 구성 | 정식판 |
 | 전환 일정 | *NIST IR 8547* — 양자 취약 알고리즘에서 PQC 표준으로의 전환 방향과 일정 | 정식판 |
 | 전환 실증 | NIST NCCoE *SP 1800-38* 시리즈 — PQC 전환 실증 가이드. 1800-38A 개요, 1800-38B 공개키 사용 발견 도구의 접근·구조·보안 특성, 1800-38C 양자내성 암호 기술의 상호 운용성·성능 | 권별로 다름 (초안 단계 권 포함) |
-| 미국 정부 지침 | CISA·NSA·NIST 공동 "Quantum-Readiness: Migration to Post-Quantum Cryptography", NSA CNSA(Commercial National Security Algorithm Suite) 2.0 — 미국 국가안보시스템(NSS(National Security Systems))의 알고리즘 전환 정책 | 공개 지침 (CNSA 2.0은 적용 대상 한정) |
+| 미국 정부 지침 | CISA·NSA·NIST 공동 "Quantum-Readiness: Migration to Post-Quantum Cryptography", NSA CNSA(Commercial National Security Algorithm Suite) 2.0 — 미국 국가안보시스템(NSS:National Security Systems)의 알고리즘 전환 정책 | 공개 지침 (CNSA 2.0은 적용 대상 한정) |
 | 프로토콜 | 프로토콜 — IPsec | *RFC 9370* — IKEv2(Internet Key Exchange Protocol Version 2) 다중 키 교환(기존 (EC)DH와 PQC 키 교환의 결합) | Standards Track |
 | 프로토콜 — TLS | *RFC 9954* — TLS 1.3 하이브리드 키 교환의 설계 구조, *RFC 10024* — TLS 1.3의 ECDHE(Elliptic Curve Diffie-Hellman Ephemeral)·ML-KEM 하이브리드 그룹 | Informational / Proposed Standard |
-| 프로토콜 — 인증서·서명 메시지 | LAMPS(Limited Additional Mechanisms for PKIX and S/MIME) 작업반 — ML-DSA: *RFC 9881*(X.509), *RFC 9882*(CMS(Cryptographic Message Syntax)) / 복합(Composite) ML-DSA: *RFC 10073*(X.509), *RFC 10082*(CMS) / SLH-DSA: *RFC 9909*(X.509), *RFC 9814*(CMS) / ML-KEM: *RFC 9935*(X.509), *RFC 9936*(CMS) | Proposed Standard |
+| 프로토콜 — 인증서·서명 메시지 | LAMPS(Limited Additional Mechanisms for PKIX and S/MIME) 작업반 — ML-DSA: *RFC 9881*(X.509), *RFC 9882*(CMS:Cryptographic Message Syntax) / 복합(Composite) ML-DSA: *RFC 10073*(X.509), *RFC 10082*(CMS) / SLH-DSA: *RFC 9909*(X.509), *RFC 9814*(CMS) / ML-KEM: *RFC 9935*(X.509), *RFC 9936*(CMS) | Proposed Standard |
 | 프로토콜 — 복합 키 캡슐화 | LAMPS 작업반 — 복합(Composite) ML-KEM: *draft-ietf-lamps-pq-composite-kem*(X.509), *draft-ietf-lamps-cms-composite-kem*(CMS) | Internet-Draft (RFC 아님) |
 | 유럽 | ETSI TC CYBER WG-QSC(Technical Committee Cyber Security, Working Group Quantum-Safe Cryptography)의 기술 보고서·규격 | 문서별로 다름 |
 | 한국 | KpqC(Korean Post-Quantum Cryptography, 한국형 양자내성 암호) 공모 최종 선정 — 서명 AIMer·HAETAE, 키 캡슐화 NTRU+·SMAUG-T. 최종 규격 문서 공개 | 공모 선정 (국가표준 제정은 별도 절차) |
@@ -128,7 +128,7 @@ flowchart LR
 | 영역 | 연결되는 양자 전환 주제 |
 |------|------------------------|
 | 5G | 가입자 식별자 보호, 망 기능 사이의 인증서와 보안 통신, 오래 운용되는 장비의 전환 → [5G Security](../5g-security/README.md) |
-| Cloud | 사업자의 키 관리 서비스(KMS(Key Management Service))와 TLS 종단의 PQC 지원, 고객과 사업자의 전환 책임 분담 → [Cloud Security](../cloud-security/README.md) |
+| Cloud | 사업자의 키 관리 서비스(KMS:Key Management Service)와 TLS 종단의 PQC 지원, 고객과 사업자의 전환 책임 분담 → [Cloud Security](../cloud-security/README.md) |
 | AI | 모델·데이터의 서명과 출처 증명, 장기 보존 학습 데이터(Training Data)의 기밀성(Confidentiality) → [AI Security](../ai-security/README.md) |
 | Web·API | TLS 하이브리드 키 교환, 토큰 서명 알고리즘의 전환 → [Web & Application Security](../security-fundamentals/web-app-security/README.md) |
 

@@ -64,7 +64,7 @@ flowchart LR
 | 구성 요소 | 역할 | 보안 의미 |
 |-----------|------|-----------|
 | DC | 디렉터리 데이터베이스 보관, Kerberos KDC(Key Distribution Center) 역할 | 모든 계정의 비밀키를 가진다. **DC를 장악하면 도메인 전체를 장악**한다 |
-| 그룹 정책 (GPO(Group Policy Object)) | 도메인 컴퓨터에 설정·스크립트를 일괄 배포 | GPO 수정 권한은 연결된 모든 컴퓨터의 관리자 권한과 같다 |
+| 그룹 정책 (GPO:Group Policy Object) | 도메인 컴퓨터에 설정·스크립트를 일괄 배포 | GPO 수정 권한은 연결된 모든 컴퓨터의 관리자 권한과 같다 |
 | 특권 그룹 | Domain Admins, Enterprise Admins 등 | 구성원 수를 최소화하고 변경을 감시한다 |
 | 트러스트 | 다른 도메인·포리스트의 사용자 인증 허용 | 신뢰한 쪽이 뚫리면 이쪽도 영향받는다 |
 | 서비스 계정 | 애플리케이션·서비스가 쓰는 계정 | 비밀번호가 오래 바뀌지 않고 권한이 과한 경우가 많다 |
@@ -160,9 +160,9 @@ AD 침해의 대부분은 **관리자 계정이 덜 안전한 컴퓨터에 로�
 | 사용자 (Tier 2) | 직원 PC, 업무 단말 | 일상 업무 계정. 상위 계층 계정으로 로그인 금지 |
 
 - **상위 계층 계정은 하위 계층 시스템에 로그인하지 않는다.** 직원 PC가 악성코드에 감염되어도 도메인 관리자 자격 증명이 그 PC 메모리에 남지 않게 하기 위해서다.
-- 관리 작업은 관리 전용 기기(PAW(Privileged Access Workstation))에서 한다.
+- 관리 작업은 관리 전용 기기(PAW:Privileged Access Workstation)에서 한다.
 - Microsoft는 이 계층 모델을 폐기하지 않고, 클라우드·SaaS·API·자동화까지 포함하는 Enterprise Access Model로 확장했다. 대략 Tier 0은 Control Plane, Tier 1은 Management Plane과 Data/Workload Plane, Tier 2는 일반 사용자·애플리케이션 접근 경로(User and App Access)에 대응한다.
-- 특권 접근 관리(PAM(Privileged Access Management)) 전반은 [Access Control](../access-control/README.md)에서 다룬다.
+- 특권 접근 관리(PAM:Privileged Access Management) 전반은 [Access Control](../access-control/README.md)에서 다룬다.
 
 ### 3.2 서비스 계정 관리
 

@@ -285,7 +285,7 @@ sequenceDiagram
 |------|-------------------|
 | OWASP Top 10 for LLM Applications 2026 | LLM06:2026의 범위(가용성, 지속하기 어려운 비용, 질의 기반 모델 복제) |
 | OWASP API Security Top 10 2023 | API 자원 소비 |
-| MITRE ATLAS | AI 서비스 거부(DoS(Denial of Service)), 비용 소모, 모델 추출 기법 |
+| MITRE ATLAS | AI 서비스 거부(DoS:Denial of Service), 비용 소모, 모델 추출 기법 |
 | MITRE CWE | 자원 할당·빈도·반복 제어 결함과 매핑 상태 |
 
 - 그 외 내용은 LLM 서비스 자원 관리의 일반 원리와 공개된 연구·사례를 재구성한 해설이다.

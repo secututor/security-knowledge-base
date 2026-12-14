@@ -80,7 +80,7 @@ flowchart LR
 
 | 자료 | 역할 | 성격 | 주요 인용 문서 |
 |------|------|------|-------------|
-| *ISO/IEC 42001* | AI 관리체계(AIMS(AI Management System)) 요구사항. 인증 기준이 된다. 인증이 법 준수를 자동으로 뜻하지 않는다 | 요구사항, 인증 가능 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
+| *ISO/IEC 42001* | AI 관리체계(AIMS:AI Management System) 요구사항. 인증 기준이 된다. 인증이 법 준수를 자동으로 뜻하지 않는다 | 요구사항, 인증 가능 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
 | *ISO/IEC 42006* | *ISO/IEC 42001*에 따른 심사·인증을 수행하는 기관의 추가 요구사항. 조직이 아니라 인증기관을 대상으로 한다 | 인증기관 요구사항 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
 | *ISO/IEC 42005* | AI 시스템이 개인·집단·사회에 미치는 영향의 평가 지침. 법적 영향 평가 의무와 구분된다 | 지침 | [AI Risk & Impact Assessment](../ai-governance/ai-risk-impact-assessment.md) |
 | *ISO/IEC 23894* | AI 위험 관리 지침. 인증 요구사항 표준이 아니다 | 지침 | [NIST AI Risk Management Framework](../ai-governance/nist-ai-rmf.md) |
@@ -96,7 +96,7 @@ flowchart LR
 
 | 자료 | 역할 | 지위 | 주요 인용 하위 영역 |
 |------|------|------|----------------|
-| *Deploying AI Systems Securely* | NSA 인공지능보안센터(AISC(Artificial Intelligence Security Center))가 CISA·FBI 및 호주·캐나다·뉴질랜드·영국의 사이버보안 기관과 공동으로 발표한 사이버보안 정보 시트(CSI(Cybersecurity Information Sheet)). AI 시스템의 안전한 배포·운영을 위한 권고 | 권고(법적 의무 아님) | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
+| *Deploying AI Systems Securely* | NSA 인공지능보안센터(AISC:Artificial Intelligence Security Center)가 CISA·FBI 및 호주·캐나다·뉴질랜드·영국의 사이버보안 기관과 공동으로 발표한 사이버보안 정보 시트(CSI:Cybersecurity Information Sheet). AI 시스템의 안전한 배포·운영을 위한 권고 | 권고(법적 의무 아님) | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
 | *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* | NSA 인공지능보안센터가 CISA·FBI 및 호주·뉴질랜드·영국의 사이버보안 기관과 공동으로 발표한 사이버보안 정보 시트. AI 개발·시험·운영 데이터의 보안 모범 사례. 공동 발표 기관 구성은 위 자료와 다르다 | 권고(법적 의무 아님) | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
 | NSA·CISA, *Open RAN Security Considerations* | 개방형 RAN 도입 시 보안 고려 사항. 통신망 AI 앱·다중 공급자 구조의 배경 | 권고(법적 의무 아님) | [Telecom AI Security](../telecom-ai-security/README.md) |
 

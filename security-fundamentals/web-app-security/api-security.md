@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 API(Application Programming Interface) 보안은 **사람이 보는 화면이 아니라 프로그램이 직접 호출하는 인터페이스에서, 누가 어떤 객체·속성·기능을 얼마나 쓸 수 있는지를 지키는 일**이다.
-모바일 앱, 단일 페이지 애플리케이션(SPA(Single-Page Application)), 파트너 연동, 서비스 간 호출은 대부분 API로 이루어진다. 화면이 숨겨 주던 것이 API에서는 그대로 드러난다.
+모바일 앱, 단일 페이지 애플리케이션(SPA:Single-Page Application), 파트너 연동, 서비스 간 호출은 대부분 API로 이루어진다. 화면이 숨겨 주던 것이 API에서는 그대로 드러난다.
 
 | 화면 중심 웹과 다른 점 | 결과 |
 |----------------------|------|
@@ -26,7 +26,7 @@ OWASP(Open Worldwide Application Security Project) API Security Top 10 2023이 �
 |--------|------|-----------------|
 | REST(Representational State Transfer) | 자원마다 URL, HTTP 메서드로 동작 구분 (`GET /orders/1001`) | 경로의 객체 ID, 메서드별 인가 차이, 엔드포인트 수가 많아 누락이 생김 |
 | GraphQL | 하나의 엔드포인트에 질의 언어로 필요한 필드·관계를 요청 | 엔드포인트 단위 통제가 무의미, 필드·관계마다 인가 필요, 한 요청의 비용이 질의에 따라 크게 달라짐, 스키마 조회(Introspection) |
-| gRPC·메시지 기반 | 정의 파일(IDL(Interface Definition Language))로 메서드 호출, 이진 형식 | 일반 웹 도구로 보기 어려워 점검에서 빠지기 쉬움. 원리는 같다 |
+| gRPC·메시지 기반 | 정의 파일(IDL:Interface Definition Language)로 메서드 호출, 이진 형식 | 일반 웹 도구로 보기 어려워 점검에서 빠지기 쉬움. 원리는 같다 |
 | WebSocket | 한 번 연결 후 양방향 메시지 | 연결 수립 때만 인증하고 메시지마다 인가하지 않는 문제(인증된 연결이 모든 메시지의 실행 권한을 뜻하지 않음), 브라우저가 쿠키를 자동으로 보내는 점을 노린 CSWSH(Cross-Site WebSocket Hijacking). 핸드셰이크 때 `Origin`을 허용 목록(Allowlist)으로 확인한다 |
 
 ### 2.2 왜 API에서 결함이 많은가
@@ -61,7 +61,7 @@ BOPLA(Broken Object Property Level Authorization)는 객체에는 접근할 수 
 | 쓰기 | 대량 할당 (Mass Assignment) | `PATCH /users/me`에 `{"nickname": "kim", "role": "admin"}`을 보내면 프레임워크가 `role`까지 객체에 채워 저장한다 |
 
 - API Security Top 10 2019판에서는 이 둘이 별개 항목이었고, 2023판에서 BOPLA로 합쳐졌다. 공통 원인이 **속성 단위 인가의 부재나 부적절한 검증**이기 때문이다. 읽기 권한과 쓰기 권한은 따로 확인한다.
-- 방어는 **응답과 입력의 필드를 명시적으로 정하는 것**이다. 응답은 객체를 그대로 직렬화하지 말고 역할별 응답 형식(DTO(Data Transfer Object))으로 필요한 필드만 담는다. 입력은 수정 가능한 필드 허용 목록으로 받고, 자동 바인딩을 끄거나 제한한다.
+- 방어는 **응답과 입력의 필드를 명시적으로 정하는 것**이다. 응답은 객체를 그대로 직렬화하지 말고 역할별 응답 형식(DTO:Data Transfer Object)으로 필요한 필드만 담는다. 입력은 수정 가능한 필드 허용 목록으로 받고, 자동 바인딩을 끄거나 제한한다.
 
 ### 3.3 기능 수준 인가 결함 — BFLA
 
@@ -78,7 +78,7 @@ BFLA(Broken Function Level Authorization)는 일반 사용자가 **관리자 기
 
 ### 3.4 제한 없는 자원 소비
 
-API4:2023 Unrestricted Resource Consumption은 **한 호출자가 쓸 수 있는 자원의 양에 한도가 없어** 서비스 거부(DoS(Denial of Service))나 비용 폭증이 일어나는 결함이다.
+API4:2023 Unrestricted Resource Consumption은 **한 호출자가 쓸 수 있는 자원의 양에 한도가 없어** 서비스 거부(DoS:Denial of Service)나 비용 폭증이 일어나는 결함이다.
 
 | 자원 | 남용 예 |
 |------|--------|

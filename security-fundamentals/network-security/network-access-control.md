@@ -36,7 +36,7 @@
 | 패치가 안 된 기기도 그대로 붙는다 | 상태가 기준에 못 미치면 격리 영역으로 보낸다 |
 | 퇴사자 노트북도 계속 붙는다 | 계정·기기 인증서를 회수하면 바로 막힌다 |
 
-- 접속 통제는 [Network Segmentation](../security-architecture/network-segmentation.md)의 영역 분리를 **사람과 기기 단위로 자동 적용하는 수단**이기도 하다. 판단 결과에 따라 어느 영역(VLAN(Virtual Local Area Network))에 넣을지 정할 수 있다.
+- 접속 통제는 [Network Segmentation](../security-architecture/network-segmentation.md)의 영역 분리를 **사람과 기기 단위로 자동 적용하는 수단**이기도 하다. 판단 결과에 따라 어느 영역(VLAN:Virtual Local Area Network)에 넣을지 정할 수 있다.
 
 ### 2.2 판단 결과의 적용
 
@@ -60,7 +60,7 @@ flowchart LR
 
 ### 3.1 포트 기반 접근 통제
 
-*IEEE 802.1X*는 **포트(유선 스위치 포트나 무선 연결)의 일반 데이터 통신을 인증 전에는 막아 두고, 인증에 성공한 뒤 허용하는** 포트 기반 접근 통제 프레임워크다. 인증 전에도 인증 메시지(EAPOL(EAP over LAN))는 오갈 수 있다. 표준은 이를 일반 데이터용 통제 포트(Controlled Port)와 인증용 비통제 포트(Uncontrolled Port)로 나눠 설명한다. 802.1X 자체는 데이터를 암호화하지 않는다.
+*IEEE 802.1X*는 **포트(유선 스위치 포트나 무선 연결)의 일반 데이터 통신을 인증 전에는 막아 두고, 인증에 성공한 뒤 허용하는** 포트 기반 접근 통제 프레임워크다. 인증 전에도 인증 메시지(EAPOL:EAP over LAN)는 오갈 수 있다. 표준은 이를 일반 데이터용 통제 포트(Controlled Port)와 인증용 비통제 포트(Uncontrolled Port)로 나눠 설명한다. 802.1X 자체는 데이터를 암호화하지 않는다.
 
 | 역할 | 하는 일 | 예 |
 |------|---------|----|
@@ -122,7 +122,7 @@ AAA(Authentication, Authorization, Accounting)는 **인증, 인가, 사용 기�
 
 | 방식 | 동작 | 한계 |
 |------|------|------|
-| MAC 주소 기반 우회(MAB(MAC Authentication Bypass)) | 기기의 링크 주소를 목록과 비교해 허용 | 링크 주소는 쉽게 바꿀 수 있어 신원 증명이 아니다. 같은 주소로 위조한 기기가 대신 붙을 수 있다 |
+| MAC 주소 기반 우회(MAB:MAC Authentication Bypass) | 기기의 링크 주소를 목록과 비교해 허용 | 링크 주소는 쉽게 바꿀 수 있어 신원 증명이 아니다. 같은 주소로 위조한 기기가 대신 붙을 수 있다 |
 | 기기 식별(프로파일링) | 접속 때의 통신 특징(주소 배정 요청, 통신 상대, 제조사 정보)으로 기기 종류를 추정 | 추정일 뿐이고 위조할 수 있다 |
 | 웹 인증 화면(Captive Portal) | 브라우저로 로그인해야 인터넷에 나가게 함 | 주로 손님망용. 인증 뒤 같은 기기라는 보장이 약함 |
 
@@ -140,7 +140,7 @@ NAC는 하나의 표준 프로토콜이 아니라, 802.1X·RADIUS·MAB·주소 �
 | 가시성 | 어떤 기기가 어느 포트·접속점에 붙어 있는지 목록화 |
 | 물리·가상 형태 | 전용 장비, 가상 장비, 클라우드 서비스 형태로 제공 |
 
-- 기기 상태 중 일부는 **기기에 설치한 에이전트가 보고**한 값이고, 네트워크 관찰·디렉터리·인증서·단말 관리(MDM(Mobile Device Management))·탐지 도구 연동 정보도 쓰인다. 침해된 기기는 에이전트 보고값을 거짓으로 꾸밀 수 있으므로 다른 정보원과 교차 확인한다. 상태 확인은 관리되는 기기를 걸러 내는 데 유용하지만, 침해 여부를 증명하지는 않는다.
+- 기기 상태 중 일부는 **기기에 설치한 에이전트가 보고**한 값이고, 네트워크 관찰·디렉터리·인증서·단말 관리(MDM:Mobile Device Management)·탐지 도구 연동 정보도 쓰인다. 침해된 기기는 에이전트 보고값을 거짓으로 꾸밀 수 있으므로 다른 정보원과 교차 확인한다. 상태 확인은 관리되는 기기를 걸러 내는 데 유용하지만, 침해 여부를 증명하지는 않는다.
 - 상태 확인 결과는 [Zero Trust](../security-architecture/zero-trust.md)가 접근 판단에 쓰는 기기 신호와 같은 정보다. 네트워크 입구에서 쓰면 NAC, 애플리케이션 접근에서 쓰면 조건부 접근이 된다.
 
 ### 3.6 링크 계층 암호화
@@ -160,7 +160,7 @@ NAC는 하나의 표준 프로토콜이 아니라, 802.1X·RADIUS·MAB·주소 �
 | 허용 목록 (Allowlist) | 승인한 프로그램만 실행 | 관리 부담. 허용된 프로그램의 취약점(Vulnerability)·기능 악용, 스크립트·매크로는 별도 통제 필요 |
 | 차단 목록 (Denylist) | 알려진 악성 프로그램·주소를 막음 | 처음 보는 공격은 못 막음 |
 | 악성코드 방지 (Anti-malware) | 시그니처·행위 분석으로 악성 실행을 탐지·차단 | 우회 기법이 계속 나온다. 탐지 도구 하나에 의존하지 않음 |
-| 단말 탐지·대응 (EDR(Endpoint Detection and Response)) | 프로세스·파일·네트워크 활동을 기록하고 분석해 침해를 탐지·대응. NIST 지침이 정의한 기술이 아니라 제품 범주 | 운영 인력과 탐지 규칙(Detection Rule)이 필요, 센서 비활성화·탐지 우회·정책 오설정 위험 → [Threat Detection](../security-operations/threat-detection.md) |
+| 단말 탐지·대응 (EDR:Endpoint Detection and Response) | 프로세스·파일·네트워크 활동을 기록하고 분석해 침해를 탐지·대응. NIST 지침이 정의한 기술이 아니라 제품 범주 | 운영 인력과 탐지 규칙(Detection Rule)이 필요, 센서 비활성화·탐지 우회·정책 오설정 위험 → [Threat Detection](../security-operations/threat-detection.md) |
 | 기기 구성 기준 | 불필요 서비스 제거, 관리자 권한 최소화, 디스크 암호화, 패치 | 기준과 실제의 차이를 계속 확인해야 함 → [Vulnerability & Patch Management](../security-operations/vulnerability-patch-management.md) |
 
 - 허용 목록과 차단 목록은 서로 대신하지 않는다. 서버처럼 실행할 프로그램이 정해진 기기에는 허용 목록이 잘 맞고, 사용자 단말처럼 다양한 프로그램을 쓰는 곳은 차단 목록과 행위 탐지를 함께 쓰는 경우가 많다.
@@ -200,7 +200,7 @@ NAC는 하나의 표준 프로토콜이 아니라, 802.1X·RADIUS·MAB·주소 �
 
 | 규격 | 내용 |
 |------|------|
-| *IEEE 802.1X* | 포트 기반 네트워크 접근 통제. 신청자·인증자·인증 서버의 역할과 LAN(Local Area Network) 위 EAP 전달(EAPOL(EAP over LAN)) |
+| *IEEE 802.1X* | 포트 기반 네트워크 접근 통제. 신청자·인증자·인증 서버의 역할과 LAN(Local Area Network) 위 EAP 전달(EAPOL:EAP over LAN) |
 | *RFC 3748* | EAP 틀 |
 | *RFC 3579* (Informational) | RADIUS의 EAP 지원 |
 | *RFC 5216* | EAP-TLS. TLS 1.3 적용은 *RFC 9190* |

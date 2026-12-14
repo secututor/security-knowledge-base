@@ -18,7 +18,7 @@
 |------|---------|---------|
 | 백업(Backup) | 특정 시점의 사본을 별도로 보관해 복구 | 운영 환경과 같은 신뢰 경계(Trust Boundary) 안에 있으면 함께 침해됨 |
 | 스냅숏(Snapshot) | 저장소·볼륨·데이터베이스의 시점 사본을 빠르게 만듦(보존 수단) | 원본과 같은 계정·서비스에 종속되기 쉬움. 백업 역할을 하는지는 구성에 따라 다름 |
-| 복제(Replication) | 가용성(Availability)·재해 복구(DR(Disaster Recovery))·접근 지연 감소를 위해 여러 사본을 동기식 또는 비동기식으로 유지 | 삭제·변조·악성 암호화가 복제본에 반영될 수 있음. 삭제 작업의 전파 여부는 서비스·설정마다 다르며(일부는 삭제 표시나 특정 버전 삭제를 복제하지 않는 설정이 있음) 복제는 특정 시점 복구를 보장하지 않음 |
+| 복제(Replication) | 가용성(Availability)·재해 복구(DR:Disaster Recovery)·접근 지연 감소를 위해 여러 사본을 동기식 또는 비동기식으로 유지 | 삭제·변조·악성 암호화가 복제본에 반영될 수 있음. 삭제 작업의 전파 여부는 서비스·설정마다 다르며(일부는 삭제 표시나 특정 버전 삭제를 복제하지 않는 설정이 있음) 복제는 특정 시점 복구를 보장하지 않음 |
 | 아카이브(Archive) | 장기 보존·저빈도 접근 | 복원 시간·권한, 형식·알고리즘 노후화 |
 | 버전·휴지통 | 삭제·덮어쓰기 실수 복구 | 보존 기간(Retention Period)이 짧고 삭제 권한으로 함께 지워질 수 있음 |
 
@@ -101,8 +101,8 @@ flowchart LR
 |------|-------------|------|
 | 데이터베이스·저장소 데이터 | 시점 복구용 기록, 스냅숏, 내보내기 | 애플리케이션 일관성(여러 저장소가 함께 일치하는 시점)을 보장하는지 확인 |
 | 가상 머신·볼륨 | 볼륨 스냅숏, 이미지, 에이전트 기반 백업 | 실행 중인 상태의 일관성(메모리·열린 파일)은 별도 조치가 필요할 수 있음 |
-| 구성·정책 | 인프라 코드(IaC(Infrastructure as Code))와 버전 관리의 저장소, 정책 내보내기 | 구성 백업이 없으면 데이터는 있어도 환경을 재구성하지 못함 → [Cloud Application Development](../cloud-native/cloud-application-development.md) |
-| 키·비밀·인증서 | 키 백업·복구 절차, 비밀 관리(Secrets Management) 서비스 내보내기 | 복구 목표 시점(RPO(Recovery Point Objective))의 키 버전이 필요. 키는 데이터와 다른 보호 영역에 → [Cloud Encryption & Key Management](cloud-encryption-key-management.md), [Cloud Secrets & Certificates](cloud-secrets-certificates.md) |
+| 구성·정책 | 인프라 코드(IaC:Infrastructure as Code)와 버전 관리의 저장소, 정책 내보내기 | 구성 백업이 없으면 데이터는 있어도 환경을 재구성하지 못함 → [Cloud Application Development](../cloud-native/cloud-application-development.md) |
+| 키·비밀·인증서 | 키 백업·복구 절차, 비밀 관리(Secrets Management) 서비스 내보내기 | 복구 목표 시점(RPO:Recovery Point Objective)의 키 버전이 필요. 키는 데이터와 다른 보호 영역에 → [Cloud Encryption & Key Management](cloud-encryption-key-management.md), [Cloud Secrets & Certificates](cloud-secrets-certificates.md) |
 | SaaS 데이터 | 서비스 내보내기, API 기반 백업, 외부 백업 | 내보내기 형식·범위·소유권 제한, 삭제 복구 기간 |
 | 컨테이너·클러스터 | 영속 볼륨 백업, 클러스터 구성 정보 | 클러스터 상태와 영속 데이터를 구분 → [Kubernetes Security](../cloud-native/kubernetes-security.md) |
 
@@ -130,13 +130,13 @@ flowchart LR
 | 별도 키 | 백업을 운영과 다른 키로 보호 | 키 접근이 끊기면 복구 불가. 키 복구 절차 필요 |
 | 오프라인·논리적 단절 | 평소 연결하지 않는 보관 | 복구 속도, 운영 절차 |
 
-- **분리는 한 침해 지점이 다른 쪽으로 번지는 가능성을 낮추는 다중 방어 수단이다.** 조직 최상위 관리 권한, 청구 계정, 사업자의 계정 정지·폐쇄, 같은 신원 공급자(IdP(Identity Provider)), 같은 키 서비스와 키 접근 경로, 같은 백업·복구 자동화 시스템 같은 공통 의존이 남아 있으면 독립성이 충분하지 않다. 백업 영역까지 조직 관리자가 통제하는지, 운영 계정 관리자가 침해되어도 백업이 삭제·변경되지 않는지 확인한다 → [Cloud Security Checklist](../assessment/cloud-security-checklist.md)
+- **분리는 한 침해 지점이 다른 쪽으로 번지는 가능성을 낮추는 다중 방어 수단이다.** 조직 최상위 관리 권한, 청구 계정, 사업자의 계정 정지·폐쇄, 같은 신원 공급자(IdP:Identity Provider), 같은 키 서비스와 키 접근 경로, 같은 백업·복구 자동화 시스템 같은 공통 의존이 남아 있으면 독립성이 충분하지 않다. 백업 영역까지 조직 관리자가 통제하는지, 운영 계정 관리자가 침해되어도 백업이 삭제·변경되지 않는지 확인한다 → [Cloud Security Checklist](../assessment/cloud-security-checklist.md)
 - 백업 신원의 자격 증명(Credential)이 운영 환경에 남아 있으면(장기 키, 같은 파이프라인) 분리가 무너진다. 복사 신원은 단기 자격 증명으로 쓰고 복원 신원은 평소에 쓰지 않게 한다.
 - 다른 사업자나 지역에 두면 장애 영향은 줄지만 **위치·개인정보 이전 요구**와 충돌할 수 있다 → [Cloud Legal & Privacy](../posture-compliance/cloud-legal-privacy.md)
 
 ### 3.3 변경 불가 저장과 객체 잠금
 
-변경 불가 저장(Immutable Storage)은 **정해진 기간 동안 객체나 사본의 삭제·덮어쓰기를 막는** 기능이다. 한 번 쓰면 수정할 수 없게 하는 방식(WORM(Write Once Read Many))이 이에 해당한다. 서비스마다 이름과 모드가 다르다.
+변경 불가 저장(Immutable Storage)은 **정해진 기간 동안 객체나 사본의 삭제·덮어쓰기를 막는** 기능이다. 한 번 쓰면 수정할 수 없게 하는 방식(WORM:Write Once Read Many)이 이에 해당한다. 서비스마다 이름과 모드가 다르다.
 
 | 구분 (일반적 경향) | 설명 | 주의 |
 |------------------|------|------|
@@ -208,7 +208,7 @@ flowchart LR
 | 데이터 복원 | 선택한 시점의 데이터가 읽히는가, 일관성이 맞는가 |
 | 키·비밀 | 복구 시점에 필요한 키 버전과 비밀에 접근할 수 있는가, 키 접근 권한이 복구 신원에 있는가 |
 | 권한·신원 | 복구를 수행하는 신원이 평소 사용하는 신원이 침해되었을 때도 쓸 수 있는가 |
-| 구성·의존성 | 네트워크·정책·보안 설정·이름 해석(DNS(Domain Name System))·부하 분산기(Load Balancer)·인증서·애플리케이션 설정·외부 의존 시스템까지 재구성되는가 |
+| 구성·의존성 | 네트워크·정책·보안 설정·이름 해석(DNS:Domain Name System)·부하 분산기(Load Balancer)·인증서·애플리케이션 설정·외부 의존 시스템까지 재구성되는가 |
 | 교차 계정(Cross-account)·지역 복구 | 분리된 백업에서 다른 계정·지역으로 복원 가능한가 |
 | 시간 | 복구 시간이 복구 목표를 만족하는가 |
 | 복구 후 처리 | 삭제 기록 재적용, 패치·기준선 재적용, 침해 흔적 점검 |

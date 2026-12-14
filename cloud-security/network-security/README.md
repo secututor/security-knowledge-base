@@ -16,8 +16,8 @@
 
 | 활동 | 질문 | 대표 구성 요소 | 문서 |
 |------|------|----------------|:---:|
-| 구조 (Architecture) | 자원을 어떤 네트워크에 두고 어떻게 연결하는가? | 가상 사설 네트워크, 서브넷, 라우팅, 피어링, 전송 허브(Transit Hub), 사설 엔드포인트(Private Endpoint), DHCP 옵션, DNS, 사업자 VPN, 전용 회선 | 01 |
-| 통제 (Controls) | 어떤 트래픽을 허용·차단·검사하는가? | 보안 그룹(Security Group), 네트워크 ACL(Access Control List), 클라우드 방화벽, 트래픽 미러링(Traffic Mirroring), 인라인 검사(Inline Inspection), 지오펜싱, 점프 서버(Jump Server), 관리형 WAF(Web Application Firewall), 부하 분산기(Load Balancer), API 게이트웨이, DDoS(Distributed Denial of Service) 방어 | 02 |
+| 구조 (Architecture) | 자원을 어떤 네트워크에 두고 어떻게 연결하는가? | 가상 사설 네트워크, 서브넷, 라우팅, 피어링, 전송 허브(Transit Hub), 사설 엔드포인트(Private Endpoint), DHCP 옵션, DNS, 사업자 VPN, 전용 회선 | [01](cloud-network-architecture.md) |
+| 통제 (Controls) | 어떤 트래픽을 허용·차단·검사하는가? | 보안 그룹(Security Group), 네트워크 ACL(Access Control List), 클라우드 방화벽, 트래픽 미러링(Traffic Mirroring), 인라인 검사(Inline Inspection), 지오펜싱, 점프 서버(Jump Server), 관리형 WAF(Web Application Firewall), 부하 분산기(Load Balancer), API 게이트웨이, DDoS(Distributed Denial of Service) 방어 | [02](cloud-network-controls.md) |
 | 가시성 (Visibility) | 무엇이 흘렀고 누가 변경했는가? | 흐름 기록(Flow Log), 관리 평면(Management Plane) 감사 기록(Audit Log), 탐지 규칙(Detection Rule) | [Cloud Security Operations](../cloud-security-operations/README.md) |
 
 - 구조 안에서도 **분할(주소·서브넷), 라우팅(경로), 트래픽 필터링(허용·차단), 사설 연결, 트래픽 가시성(기록·복제)** 은 서로 다른 통제 영역이다. 한 구성 요소가 여러 영역에 걸쳐도 각각의 효과와 한계를 따로 확인한다.
@@ -99,7 +99,7 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Cloud Network Architecture](cloud-network-architecture.md) | 가상 사설 네트워크와 서브넷 설계, 주소 계획, 라우팅과 경로 통제, 피어링·전송 허브 같은 네트워크 간 연결과 전이 연결의 한계, 사설 엔드포인트와 서비스 엔드포인트, DHCP 옵션과 DNS의 보안 영향, 사업자 VPN·전용 회선의 암호화와 경로 광고, 구성 오류가 만드는 노출 | 핵심 |
-| 02 | [Cloud Network Controls](cloud-network-controls.md) | 보안 그룹과 네트워크 ACL의 역할 차이와 규칙 평가 방식을 확인할 질문, 클라우드 방화벽과 인라인 검사, 트래픽 미러링, 지오펜싱(Geofencing), 점프 서버·관리 접근 경로, 관리형 WAF·부하 분산기·API 게이트웨이·데이터베이스 활동 모니터링(DAM(Database Activity Monitoring))·XML 방화벽의 배치와 한계, DDoS 방어 | 핵심 |
+| 02 | [Cloud Network Controls](cloud-network-controls.md) | 보안 그룹과 네트워크 ACL의 역할 차이와 규칙 평가 방식을 확인할 질문, 클라우드 방화벽과 인라인 검사, 트래픽 미러링, 지오펜싱(Geofencing), 점프 서버·관리 접근 경로, 관리형 WAF·부하 분산기·API 게이트웨이·데이터베이스 활동 모니터링(DAM:Database Activity Monitoring)·XML 방화벽의 배치와 한계, DDoS 방어 | 핵심 |
 
 - **01**: 자원을 어디에 두고 어떻게 연결하는가를 먼저 정한다. 02의 통제는 01이 정한 경계와 경로 위에 얹힌다.
 - **02**: 허용·차단·검사 수단의 위치와 한계를 다룬다. 01 없이 읽으면 규칙의 적용 범위를 가늠하기 어렵다.
@@ -138,16 +138,16 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 가상 네트워크 구성 | 지침 | *NIST SP 800-125B* — 가상 머신 보호를 위한 가상 네트워크 구성 | 01 |
-| 방화벽 | 지침 | *NIST SP 800-41 Rev. 1* — 방화벽과 방화벽 정책 지침 | 02 |
-| 제로 트러스트(Zero Trust) | 지침 | *NIST SP 800-207* — 제로 트러스트 아키텍처 | 01, 02 |
-| 사설 주소 | 표준 | *RFC 1918* — 사설 IPv4 주소 공간 (BCP 5) | 01 |
-| IPsec | 표준 | *RFC 4301* — IP 보안 구조 | 01 |
-| 클라우드 보안 일반 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 정보보안 통제 지침 | 01, 02 |
-| 클라우드 통제 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1 — 네트워크 관련 통제는 인프라·접근 통제·암호화·운영 보안 등 여러 도메인에 걸쳐 있음 | 01, 02 |
-| 설정 기준 | 업계 지침 | CIS Benchmarks — 서비스별 네트워크 설정 권고 | 01, 02 |
-| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK — 클라우드 관련 플랫폼의 전술·기법 지식베이스. 모든 공격을 담은 완전한 목록은 아님 | 01, 02 |
-| API 보안 | 업계 지침 | OWASP API Security Top 10:2023 — API 보안 위험의 분류·인식 문서. 모든 API 취약점의 완전한 목록이나 인증 표준은 아님 | 02 |
+| 가상 네트워크 구성 | 지침 | *NIST SP 800-125B* — 가상 머신 보호를 위한 가상 네트워크 구성 | [01](cloud-network-architecture.md) |
+| 방화벽 | 지침 | *NIST SP 800-41 Rev. 1* — 방화벽과 방화벽 정책 지침 | [02](cloud-network-controls.md) |
+| 제로 트러스트(Zero Trust) | 지침 | *NIST SP 800-207* — 제로 트러스트 아키텍처 | [01](cloud-network-architecture.md), [02](cloud-network-controls.md) |
+| 사설 주소 | 표준 | *RFC 1918* — 사설 IPv4 주소 공간 (BCP 5) | [01](cloud-network-architecture.md) |
+| IPsec | 표준 | *RFC 4301* — IP 보안 구조 | [01](cloud-network-architecture.md) |
+| 클라우드 보안 일반 | 국제표준 | *ISO/IEC 27017* — 클라우드 서비스 정보보안 통제 지침 | [01](cloud-network-architecture.md), [02](cloud-network-controls.md) |
+| 클라우드 통제 | 업계 지침 | CSA CCM(Cloud Controls Matrix) 4.1 — 네트워크 관련 통제는 인프라·접근 통제·암호화·운영 보안 등 여러 도메인에 걸쳐 있음 | [01](cloud-network-architecture.md), [02](cloud-network-controls.md) |
+| 설정 기준 | 업계 지침 | CIS Benchmarks — 서비스별 네트워크 설정 권고 | [01](cloud-network-architecture.md), [02](cloud-network-controls.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATT&CK — 클라우드 관련 플랫폼의 전술·기법 지식베이스. 모든 공격을 담은 완전한 목록은 아님 | [01](cloud-network-architecture.md), [02](cloud-network-controls.md) |
+| API 보안 | 업계 지침 | OWASP API Security Top 10:2023 — API 보안 위험의 분류·인식 문서. 모든 API 취약점의 완전한 목록이나 인증 표준은 아님 | [02](cloud-network-controls.md) |
 
 - 성격 열의 구분은 [Cloud Posture & Compliance 3. 기준 표준](../posture-compliance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - 보안 그룹·ACL·사설 엔드포인트·전송 허브 같은 구성 요소의 이름과 동작은 **NIST·IETF가 모든 클라우드에 공통으로 규정한 것이 아니라 사업자의 구현**이다. 사설 엔드포인트처럼 개념은 일반적이어도 구현과 지원 범위가 다르고, 전송 허브처럼 일반 네트워크 개념으로 설명할 수 있어도 특정 제품과 동일시하지 않는다. 비슷한 기능이라도 규칙 평가 방식·상태 추적(Stateful Inspection)·적용 범위·지원 기능이 다를 수 있다. 이 하위 영역은 구성 요소의 목적을 일반 용어로 설명하고, 사업자마다 달라지는 규칙 평가 방식·기본값·제약은 "확인할 질문"으로 쓴다.

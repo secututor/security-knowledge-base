@@ -23,7 +23,7 @@
 | 질문 | 원칙·패턴 | 문서 |
 |------|-----------|------|
 | 무엇을 지키고, 무엇을 나누는가 | 보안 요구사항(Security Requirements), 보안 영역(Security Zone)과 신뢰 경계(Trust Boundary), 통제 매핑 | [01](security-architecture-fundamentals.md) |
-| 한 겹이 뚫리면 무엇이 남는가 | 서로 다른 종류의 통제 여러 겹, 계층 간 독립성, 단일 실패 지점(SPOF(Single Point of Failure)) 제거 | [02](defense-in-depth.md) |
+| 한 겹이 뚫리면 무엇이 남는가 | 서로 다른 종류의 통제 여러 겹, 계층 간 독립성, 단일 실패 지점(SPOF:Single Point of Failure) 제거 | [02](defense-in-depth.md) |
 | 무엇을 근거로 접근을 허용하는가 | 위치가 아닌 신원(Identity)·기기·맥락, 자원·세션 단위 판단, PEP(Policy Enforcement Point)·PDP(Policy Decision Point) 배치 | [03](zero-trust.md) |
 | 침해가 어디까지 번지는가 | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, 관리망 분리 | [04](network-segmentation.md) |
 | 처음부터 안전하게 만들었는가 | 기본 보안 설정(Secure by Default), 공격 표면(Attack Surface) 축소, 취약점(Vulnerability) 유형 제거 | [05](secure-by-design.md) |
@@ -97,7 +97,7 @@ flowchart LR
 | RAN–Core 연결 | 전송망과 RAN(Radio Access Network)–Core 인터페이스(N2 등) 보호, 기지국 신원 확인. 인터페이스마다 보호 방식(IPsec, DTLS(Datagram Transport Layer Security) 등)과 적용 조건이 다르다 | [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md) |
 | 코어 내부 | SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security)로 채널을 보호하고 상호 인증으로 상대 NF의 신원을 확인하며, OAuth 2.0 액세스 토큰으로 서비스 접근 권한을 판단. NF 등록·탐색을 맡는 NRF(Network Repository Function) 보호 | [SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
 | 사업자 간 연결 | 로밍 연결을 사업자 경계의 SEPP(Security Edge Protection Proxy)로 한정하고 메시지를 필터링·보호. SEPP 하나로 끝나지 않고 사업자 간 인터페이스(N32) 보호와 사업자 간 보안 정책(Security Policy)을 함께 둔다 | [Core Network Security](../../5g-security/security-risks/05-core-security/README.md) |
-| 영역 | RAN·전송·코어·운영관리(OAM(Operations, Administration and Maintenance))망 분리, 슬라이스 격리. 슬라이스는 논리적으로 분리된 서비스이며 물리 자원까지 항상 분리되지는 않으므로 격리 수준을 따로 확인한다 | [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
+| 영역 | RAN·전송·코어·운영관리(OAM:Operations, Administration and Maintenance)망 분리, 슬라이스 격리. 슬라이스는 논리적으로 분리된 서비스이며 물리 자원까지 항상 분리되지는 않으므로 격리 수준을 따로 확인한다 | [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
 | 클라우드 기반 | 가상화·컨테이너 플랫폼 위의 NF 격리, 플랫폼 관리 평면 보호 | [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | 복원력 | 코어 NF 지역 이중화, 장애 시 서비스 지속 | — |
 

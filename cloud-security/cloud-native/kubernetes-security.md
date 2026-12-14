@@ -62,7 +62,7 @@ API 서버로 들어온 요청은 **인증 → 인가 → 어드미션 제어 �
 
 | 단계 | 묻는 것 | 주된 수단 | 절 |
 |------|--------|----------|:---:|
-| 인증 (Authentication) | 누가 보냈는가? | 클라이언트 인증서, 서비스 계정 토큰, 외부 신원 공급자(IdP(Identity Provider)) 연동 토큰, 인증 웹훅 | 3.1 |
+| 인증 (Authentication) | 누가 보냈는가? | 클라이언트 인증서, 서비스 계정 토큰, 외부 신원 공급자(IdP:Identity Provider) 연동 토큰, 인증 웹훅 | 3.1 |
 | 인가 (Authorization) | 그 주체가 이 자원에 이 작업을 해도 되는가? | RBAC, 노드 인가, 인가 웹훅 | 3.2 |
 | 어드미션 제어 (Admission Control) | 이 요청의 내용(Pod 설정 등)이 정책에 맞는가? 기본값을 채워야 하는가? | 내장 어드미션 컨트롤러, Pod 보안 기준 적용, 정책 기반 검사, 변경·검증 웹훅 | 3.4 |
 | 저장 | 상태를 etcd에 쓴다 | 저장 시 암호화(Encryption at Rest) 설정 | 3.6 |
@@ -185,7 +185,7 @@ Kubernetes의 Secret 값은 **인코딩된 표현일 뿐 암호화가 아니다.
 | 외부 비밀 저장소 | 클라우드 비밀 관리(Secrets Management) 서비스에 원본을 두고 실행 시 가져오는 방식도 있음 → [Data Protection](../data-protection/README.md) |
 | 기록 | 감사 로그에 Secret 요청 본문이 남지 않도록 감사 수준을 정함(3.8) |
 
-- Secret 원본을 인프라 코드(IaC(Infrastructure as Code))나 배포 정의 저장소에 평문으로 두지 않는다. 저장소에 둬야 하면 암호화된 형태로 두고 클러스터에서 복호화한다.
+- Secret 원본을 인프라 코드(IaC:Infrastructure as Code)나 배포 정의 저장소에 평문으로 두지 않는다. 저장소에 둬야 하면 암호화된 형태로 두고 클러스터에서 복호화한다.
 
 ### 3.7 노드 보안
 

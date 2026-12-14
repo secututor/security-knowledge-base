@@ -147,11 +147,11 @@ flowchart LR
 |------|---------------|
 | 사람 | 경보를 보는 사람과 시간대, 사고 선언 권한자, 야간·휴일 연락 체계 |
 | 절차 | 경보 분류 기준, 에스컬레이션 기준, 대응 절차서, 보고·연락 목록, 사후 검토 절차 |
-| 기술 | 핵심 로그 원천의 수집, 검색·상관분석 도구(SIEM(Security Information and Event Management)), 단말 탐지·대응(EDR(Endpoint Detection and Response)), 사례 관리 도구 |
+| 기술 | 핵심 로그 원천의 수집, 검색·상관분석 도구(SIEM:Security Information and Event Management), 단말 탐지·대응(EDR:Endpoint Detection and Response), 사례 관리 도구 |
 
 - 대응 절차서는 실무에서 흔히 두 수준으로 나눈다. Playbook은 사고 유형별 **판단·의사결정·대응 흐름**을, Runbook은 개별 작업의 **실행 절차·명령·체크리스트**를 강조한다. 예를 들어 랜섬웨어 Playbook은 분류·격리 여부·보고 기준을, 단말 격리 Runbook은 EDR에서 수행할 작업 순서를 담는다. 다만 표준이 정한 고정 정의는 없고, 두 용어를 같은 뜻으로 쓰거나 Playbook에 기술 절차까지 담는 공식 가이드도 있다.
 - 도구를 먼저 사고 나중에 로그 원천과 절차를 맞추면, 도구는 있지만 정작 중요한 시스템의 로그가 빠진 상태가 되기 쉽다. **지킬 자산과 탐지할 위협에서 출발해** 필요한 로그와 도구를 정한다.
-- 자동화 도구(SOAR(Security Orchestration, Automation and Response))는 반복 작업을 줄이지만, 업무를 중단시키는 조치(계정 정지·시스템 격리)는 자동화 범위와 승인 조건을 미리 정한다.
+- 자동화 도구(SOAR:Security Orchestration, Automation and Response)는 반복 작업을 줄이지만, 업무를 중단시키는 조치(계정 정지·시스템 격리)는 자동화 범위와 승인 조건을 미리 정한다.
 
 ### 3.5 이벤트 경보 사고
 

@@ -106,7 +106,7 @@ sequenceDiagram
 
 ### 3.3 메타데이터 서비스 악용
 
-인스턴스 메타데이터 서비스는 가상 머신 안에서 자기 정보와 임시 자격 증명을 조회하는 내부 주소다. 웹 애플리케이션에 서버 측 요청 위조(SSRF(Server-Side Request Forgery)) 취약점이 있고 메타데이터 보호가 부족하면, 공격자는 애플리케이션을 시켜 이 주소를 호출하게 하고 **인스턴스에 붙은 역할의 임시 자격 증명**을 얻는다. 그 뒤는 3.2와 같은 관리 평면 악용으로 이어진다.
+인스턴스 메타데이터 서비스는 가상 머신 안에서 자기 정보와 임시 자격 증명을 조회하는 내부 주소다. 웹 애플리케이션에 서버 측 요청 위조(SSRF:Server-Side Request Forgery) 취약점이 있고 메타데이터 보호가 부족하면, 공격자는 애플리케이션을 시켜 이 주소를 호출하게 하고 **인스턴스에 붙은 역할의 임시 자격 증명**을 얻는다. 그 뒤는 3.2와 같은 관리 평면 악용으로 이어진다.
 
 - 대응은 겹겹이 둔다. 애플리케이션의 SSRF 방어, 메타데이터 서비스의 강화된 접근 방식(세션 토큰 방식 등. 방식과 효과는 사업자 구현마다 다르며 일부 SSRF 경로만 어렵게 한다), 메타데이터 접근 제한, 인스턴스 역할의 최소 권한. 하나만으로는 충분하지 않다 → [Request Forgery 3.2 SSRF 시나리오](../../security-fundamentals/web-app-security/request-forgery.md#32-ssrf-시나리오), [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../../security-fundamentals/pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스)
 
@@ -127,16 +127,16 @@ sequenceDiagram
 |------|------|------|
 | 자원 탈취 (Resource Hijacking) | 탈취한 권한으로 대량의 연산 자원을 만들어 암호화폐 채굴 등에 씀. 평소 쓰지 않는 지역을 고르기도 함 | 비용 폭증, 서비스 한도 고갈 |
 | 비용 소진 공격 | 사용량 과금 서비스(함수, 저장소 전송, 외부 API)에 요청을 쏟아 비용을 키움. 연구 문헌과 업계에서 Denial of Wallet이라고 부른다(ATT&CK의 독립 기법명은 아님) | 예산 초과, 서비스 중단 결정 강요 |
-| 서비스 거부 (DoS(Denial of Service)) | 공개 엔드포인트에 대량 트래픽이나 무거운 요청 | 가용성(Availability) 저하. 자동 확장(Auto Scaling)이 있으면 비용 피해가 커지고, 할당량(Quota) 초과·데이터베이스 연결·큐·외부 API 고갈로 가용성 피해도 함께 생길 수 있음 |
+| 서비스 거부 (DoS:Denial of Service) | 공개 엔드포인트에 대량 트래픽이나 무거운 요청 | 가용성(Availability) 저하. 자동 확장(Auto Scaling)이 있으면 비용 피해가 커지고, 할당량(Quota) 초과·데이터베이스 연결·큐·외부 API 고갈로 가용성 피해도 함께 생길 수 있음 |
 
-- 자동 확장과 사용량 기반 과금은 공격 트래픽에 맞춰 자원을 계속 늘리므로 **비용 피해를 키울 수 있고**, 확장 한계·할당량에 닿으면 가용성 피해도 생긴다. 확장 상한, 예산 경보, 요청 한도, 사업자의 분산 서비스 거부(DDoS(Distributed Denial of Service)) 방어를 함께 쓴다.
+- 자동 확장과 사용량 기반 과금은 공격 트래픽에 맞춰 자원을 계속 늘리므로 **비용 피해를 키울 수 있고**, 확장 한계·할당량에 닿으면 가용성 피해도 생긴다. 확장 상한, 예산 경보, 요청 한도, 사업자의 분산 서비스 거부(DDoS:Distributed Denial of Service) 방어를 함께 쓴다.
 
 ### 3.6 공급망과 제3자 경로
 
 | 경로 | 예 |
 |------|---|
 | 서드파티 연동 | 관리 권한을 위임받은 외부 도구·서비스가 침해되어 그 권한으로 고객 환경에 접근 |
-| 이미지·템플릿·모듈 | 공용 이미지 저장소의 변조된 이미지, 출처 불명의 인프라 코드(IaC(Infrastructure as Code)) 모듈 |
+| 이미지·템플릿·모듈 | 공용 이미지 저장소의 변조된 이미지, 출처 불명의 인프라 코드(IaC:Infrastructure as Code) 모듈 |
 | 파이프라인 | 배포 파이프라인의 침해로 정상 배포 흐름 안에서 악성 변경 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md) |
 | 사업자의 공급망 | 사업자가 쓰는 하위 서비스 조직·하드웨어·소프트웨어의 결함 → [Personnel & Third-Party Security](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md) |
 

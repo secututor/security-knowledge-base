@@ -11,7 +11,7 @@ Security Fundamentals의 여러 하위영역이 함께 인용하는 표준·자�
 
 | 발행 체계 | 문서 종류 | 지위 표기 | 읽는 법 |
 |-----------|-----------|-----------|---------|
-| NIST | FIPS, SP, IR, CSWP | Final / Draft(Initial Public Draft 등) | FIPS는 NIST가 개발하고 미국 상무부 장관이 승인하는 연방 정보처리 표준이다. 모든 FIPS가 모든 연방 기관에 의무인 것은 아니며, 적용 범위와 의무 여부는 각 FIPS의 적용 조항을 따른다(국가안보시스템(NSS(National Security Systems))은 별도 체계). SP는 NIST의 기술 지침·권고·연구 문서 시리즈로 FIPS와 구별되지만, 법률·정책·계약이 특정 SP의 적용을 요구할 수 있다. 민간 조직도 참고한다. Draft는 최종판이 아니다 |
+| NIST | FIPS, SP, IR, CSWP | Final / Draft(Initial Public Draft 등) | FIPS는 NIST가 개발하고 미국 상무부 장관이 승인하는 연방 정보처리 표준이다. 모든 FIPS가 모든 연방 기관에 의무인 것은 아니며, 적용 범위와 의무 여부는 각 FIPS의 적용 조항을 따른다(국가안보시스템(NSS:National Security Systems)은 별도 체계). SP는 NIST의 기술 지침·권고·연구 문서 시리즈로 FIPS와 구별되지만, 법률·정책·계약이 특정 SP의 적용을 요구할 수 있다. 민간 조직도 참고한다. Draft는 최종판이 아니다 |
 | IETF | RFC, Internet-Draft | Standards Track(Proposed Standard·Internet Standard), Informational, Experimental, BCP, Historic | 발행된 RFC라고 모두 표준은 아니다. Standards Track의 성숙도는 *RFC 6410*에 따라 Proposed Standard와 Internet Standard 두 단계다. Informational·Experimental은 RFC로 정식 발행될 수 있는 비표준 트랙 문서이며 그 자체로 Internet Standard 지위를 갖지 않는다. Internet-Draft는 RFC 발행 전의 작업 문서로 정식 RFC가 아니며 바뀌거나 철회될 수 있다 |
 | ISO/IEC | 국제표준(IS), 기술 시방서(TS) | 판 연도(예: `:2022`) | 유료 표준이다. 판에 따라 통제 구조가 달라지면 판을 함께 적는다 |
 | 3GPP | TS, TR | Release·Version | 이 지식베이스는 *3GPP TS 33.501 V19.7.0 (Release 19)*를 기준판으로 쓴다. 기준판은 최신판과 다를 수 있다 |

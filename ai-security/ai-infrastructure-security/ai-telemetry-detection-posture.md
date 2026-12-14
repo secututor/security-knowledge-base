@@ -160,7 +160,7 @@ AI 이벤트만 보면 정상처럼 보여도 **인프라·신원 이벤트와 �
 
 ### 3.6 AI를 활용한 보안 운영
 
-보안 운영에도 AI를 쓴다. 이상 행동 분석(UEBA(User and Entity Behavior Analytics)), 경보 자동 분류, 조사 요약, 위협 헌팅(Threat Hunting) 질의 작성 보조 같은 용도다.
+보안 운영에도 AI를 쓴다. 이상 행동 분석(UEBA:User and Entity Behavior Analytics), 경보 자동 분류, 조사 요약, 위협 헌팅(Threat Hunting) 질의 작성 보조 같은 용도다.
 
 | 용도 | 도움이 되는 점 | 주의 |
 |------|-------------|------|

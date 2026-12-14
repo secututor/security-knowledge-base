@@ -87,7 +87,7 @@ flowchart TD
 | 변조를 탐지한다 | MAC, 서명 | 해시만으로는 키가 없어 공격자가 해시를 다시 계산할 수 있다 |
 | 누가 보냈는지 증명한다 | 서명, 인증서 | MAC은 비밀키를 공유한 양쪽 모두 만들 수 있어 부인방지가 안 된다 |
 | 비밀번호를 저장한다 | 패스워드 해시(느린 KDF) | 일반 해시(SHA(Secure Hash Algorithm)-2 등)를 단독으로 쓰면 무차별 대입(Brute Force)에 취약하다 |
-| 안전하게 키를 합의한다 | 키 교환(DH(Diffie-Hellman)/ECDH(Elliptic Curve Diffie-Hellman)) | 인증 없는 키 교환은 중간자 공격(MITM(Man-in-the-Middle))에 취약하다 |
+| 안전하게 키를 합의한다 | 키 교환(DH(Diffie-Hellman)/ECDH(Elliptic Curve Diffie-Hellman)) | 인증 없는 키 교환은 중간자 공격(MITM:Man-in-the-Middle)에 취약하다 |
 
 ### 3.2 인코딩·난독화와의 구분
 

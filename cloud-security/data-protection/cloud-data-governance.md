@@ -3,7 +3,7 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, CSA=Cloud Security Alliance, MITRE=미국 비영리 연구기관
 
 클라우드에서 **데이터가 어디에 있고, 어디로 흐르고, 무엇이 들어 있고, 어떤 등급이며, 누가 어떤 권리로 쓸 수 있는지를 조직이 알고 통제하는 일**을 다루는 문서다.
-클라우드에서는 데이터가 자동으로 복제되고, 계정과 서비스 사이를 설정 몇 개로 오가고, 외부 서비스(SaaS(Software as a Service))로 퍼진다. 그래서 "우리 데이터가 어디에 있는가"라는 단순한 질문에 답하려면 **발견(어디에 무엇이 있는가), 분류와 표시(무엇이 중요한가), 매핑(누가 어디서 쓰는가), 흐름 통제(어디로 나갈 수 있는가)**를 함께 갖춰야 한다.
+클라우드에서는 데이터가 자동으로 복제되고, 계정과 서비스 사이를 설정 몇 개로 오가고, 외부 서비스(SaaS:Software as a Service)로 퍼진다. 그래서 "우리 데이터가 어디에 있는가"라는 단순한 질문에 답하려면 **발견(어디에 무엇이 있는가), 분류와 표시(무엇이 중요한가), 매핑(누가 어디서 쓰는가), 흐름 통제(어디로 나갈 수 있는가)**를 함께 갖춰야 한다.
 분류·수명주기·보존의 일반 개념은 [Asset & Data Security](../../security-fundamentals/asset-data-security/README.md)에 있고, 이 문서는 그 개념이 **클라우드에서 어떻게 달라지고 어떤 수단으로 적용하는가**를 다룬다. 마스킹·토큰화(Tokenization)·DLP(Data Loss Prevention)·CASB(Cloud Access Security Broker)의 원리는 [Data Protection Technologies](../../security-fundamentals/asset-data-security/data-protection-technologies.md)에 있다.
 
 ## 1. 개요 (What)
@@ -167,7 +167,7 @@ flowchart LR
 
 ### 3.5 SaaS 문서의 사용 권리 통제
 
-문서 권한 관리(IRM(Information Rights Management))는 **파일을 암호화하고 사용 권한 정책(열람·편집·인쇄·복사·전달·유효 기간)을 결합해, 파일이 어디에 있든 허가된 사용자만 허가된 동작을 하게 하는** 기술이다 → [Data Protection Technologies 3.2 문서 권한 관리](../../security-fundamentals/asset-data-security/data-protection-technologies.md#32-문서-권한-관리)
+문서 권한 관리(IRM:Information Rights Management)는 **파일을 암호화하고 사용 권한 정책(열람·편집·인쇄·복사·전달·유효 기간)을 결합해, 파일이 어디에 있든 허가된 사용자만 허가된 동작을 하게 하는** 기술이다 → [Data Protection Technologies 3.2 문서 권한 관리](../../security-fundamentals/asset-data-security/data-protection-technologies.md#32-문서-권한-관리)
 
 IRM의 요소는 세 가지로 나눠 볼 수 있다. 이 구분은 이 지식베이스의 설명 틀이다.
 

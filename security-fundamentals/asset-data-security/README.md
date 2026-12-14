@@ -17,13 +17,13 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 식별 (Identification) | 무엇을 가지고 있고, 어디에 있으며, 누가 책임지는가? | 정보와 관련 자산(시스템·기기·서비스·무형 자산)의 목록, 데이터 발견(Data Discovery), 소유자 지정, 자산 수명주기 | 01 |
-| 분류 (Classification) | 얼마나 중요한가? | 가치와 위험(기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability) 영향)에 따른 등급, 표시, 집적(Aggregation)·재분류 | 02 |
-| 처리 (Handling) | 등급마다 어떻게 다루는가? | 등급별 접근·저장·전송·공유·출력 규칙 | 02 |
-| 보호 (Protection) | 수명주기와 상태마다 무엇을 지키는가? | 수집 최소화, 데이터 흐름, 무결성, 저장·전송·사용 중 보호, 기준 선택과 조정 | 03 |
-| 보호 기술 (Protection Technologies) | 어떤 기술로 노출과 유출을 줄이는가? | 데이터 유출 방지(DLP(Data Loss Prevention)), 문서 권한 관리(DRM(Digital Rights Management)), 클라우드 접근 보안 중개(CASB(Cloud Access Security Broker)), 마스킹·토큰화(Tokenization) | 04 |
-| 보존·폐기 (Retention·Disposal) | 언제까지 두고, 언제 없애는가? | 보존 기간(Retention Period)과 삭제 일정, 법적 보존(Legal Hold)과의 충돌, 백업·복제본, 위탁 삭제 확인 | 05 |
-| 매체 삭제(Media Sanitization) | 어떻게 확실히 없앴다고 보증하는가? | 데이터 잔존(Data Remanence), 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase), 검증과 타당성 확인 | 06 |
+| 식별 (Identification) | 무엇을 가지고 있고, 어디에 있으며, 누가 책임지는가? | 정보와 관련 자산(시스템·기기·서비스·무형 자산)의 목록, 데이터 발견(Data Discovery), 소유자 지정, 자산 수명주기 | [01](asset-data-fundamentals.md) |
+| 분류 (Classification) | 얼마나 중요한가? | 가치와 위험(기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability) 영향)에 따른 등급, 표시, 집적(Aggregation)·재분류 | [02](data-classification.md) |
+| 처리 (Handling) | 등급마다 어떻게 다루는가? | 등급별 접근·저장·전송·공유·출력 규칙 | [02](data-classification.md) |
+| 보호 (Protection) | 수명주기와 상태마다 무엇을 지키는가? | 수집 최소화, 데이터 흐름, 무결성, 저장·전송·사용 중 보호, 기준 선택과 조정 | [03](data-lifecycle-states.md) |
+| 보호 기술 (Protection Technologies) | 어떤 기술로 노출과 유출을 줄이는가? | 데이터 유출 방지(DLP:Data Loss Prevention), 문서 권한 관리(DRM:Digital Rights Management), 클라우드 접근 보안 중개(CASB:Cloud Access Security Broker), 마스킹·토큰화(Tokenization) | [04](data-protection-technologies.md) |
+| 보존·폐기 (Retention·Disposal) | 언제까지 두고, 언제 없애는가? | 보존 기간(Retention Period)과 삭제 일정, 법적 보존(Legal Hold)과의 충돌, 백업·복제본, 위탁 삭제 확인 | [05](data-retention-disposal.md) |
+| 매체 삭제(Media Sanitization) | 어떻게 확실히 없앴다고 보증하는가? | 데이터 잔존(Data Remanence), 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase), 검증과 타당성 확인 | [06](media-sanitization.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -127,14 +127,14 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 보안 범주화 | *FIPS 199* — 미국 연방 정보와 정보 시스템을 기밀성·무결성·가용성 손실의 잠재적 영향(Low·Moderate·High)으로 범주화하는 표준 | 02 |
-| 정보 유형 매핑 | *NIST SP 800-60* — 정보 유형을 *FIPS 199*의 보안 범주와 영향 수준에 대응시키는 지침. 정식판은 Rev. 1이고 Rev. 2는 Initial Working Draft(최종판 아님) | 02 |
-| 데이터 분류 개념 | *NIST IR 8496* — 데이터 분류의 기본 개념·용어·고려사항을 설명한 Initial Public Draft. 추가 개발이 중단된 초안이라 최종 지침으로 취급하지 않음 | 02 |
-| 정보보안 통제 | *ISO/IEC 27002:2022* — 정보와 관련 자산의 목록, 정보 분류, 정보 표시, 정보 전송, 정보 삭제, 데이터 마스킹, 데이터 유출 방지 등의 통제 지침. 유료 표준 | 01~06 |
-| 매체 삭제 | *NIST SP 800-88 Rev. 2* — 조직 차원의 매체 삭제 프로그램과 삭제 방법(Clear·Purge·Destroy), 검증·타당성 확인. 암호 삭제를 뺀 기술별 세부 기법은 *IEEE 2883* 등 관련 표준을 참조 | 06 |
-| 저장 장치 삭제 | *IEEE 2883* — 저장 장치의 논리적·물리적 데이터 삭제 방법과 기술별 요구사항 | 06 |
-| 저장 보안 | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호와 수명 종료까지 다루는 저장 보안 표준. 유료 표준 | 03, 06 |
-| 개인정보 | GDPR, 한국 개인정보 보호법 — 수집 최소화, 보존 기간, 파기 의무 (상세는 [Privacy](../governance-risk-compliance/privacy.md)) | 03, 05 |
+| 보안 범주화 | *FIPS 199* — 미국 연방 정보와 정보 시스템을 기밀성·무결성·가용성 손실의 잠재적 영향(Low·Moderate·High)으로 범주화하는 표준 | [02](data-classification.md) |
+| 정보 유형 매핑 | *NIST SP 800-60* — 정보 유형을 *FIPS 199*의 보안 범주와 영향 수준에 대응시키는 지침. 정식판은 Rev. 1이고 Rev. 2는 Initial Working Draft(최종판 아님) | [02](data-classification.md) |
+| 데이터 분류 개념 | *NIST IR 8496* — 데이터 분류의 기본 개념·용어·고려사항을 설명한 Initial Public Draft. 추가 개발이 중단된 초안이라 최종 지침으로 취급하지 않음 | [02](data-classification.md) |
+| 정보보안 통제 | *ISO/IEC 27002:2022* — 정보와 관련 자산의 목록, 정보 분류, 정보 표시, 정보 전송, 정보 삭제, 데이터 마스킹, 데이터 유출 방지 등의 통제 지침. 유료 표준 | [01](asset-data-fundamentals.md)~[06](media-sanitization.md) |
+| 매체 삭제 | *NIST SP 800-88 Rev. 2* — 조직 차원의 매체 삭제 프로그램과 삭제 방법(Clear·Purge·Destroy), 검증·타당성 확인. 암호 삭제를 뺀 기술별 세부 기법은 *IEEE 2883* 등 관련 표준을 참조 | [06](media-sanitization.md) |
+| 저장 장치 삭제 | *IEEE 2883* — 저장 장치의 논리적·물리적 데이터 삭제 방법과 기술별 요구사항 | [06](media-sanitization.md) |
+| 저장 보안 | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호와 수명 종료까지 다루는 저장 보안 표준. 유료 표준 | [03](data-lifecycle-states.md), [06](media-sanitization.md) |
+| 개인정보 | GDPR, 한국 개인정보 보호법 — 수집 최소화, 보존 기간, 파기 의무 (상세는 [Privacy](../governance-risk-compliance/privacy.md)) | [03](data-lifecycle-states.md), [05](data-retention-disposal.md) |
 
 - 표준마다 범위와 강제력이 다르다. *FIPS 199*·*NIST SP 800-60*은 미국 연방 정보와 정보 시스템의 보안 범주화 기준이다. 다른 조직도 영향 평가와 정보 유형 매핑 방법을 참고할 수 있지만, 연방 기관의 적용 의무와 민간 조직의 자발적 참고는 구분하며, 조직은 자체 분류 목적·등급·처리 요구를 따로 정의한다. *ISO/IEC 27002*는 통제 지침이다.
 - *ISO/IEC 27002:2022*는 이전 판과 통제 구조가 달라 통제를 인용할 때 판을 섞지 않는다. 자산 목록 통제는 정보만이 아니라 관련 자산까지 대상으로 하므로 데이터 목록과 같지 않다.

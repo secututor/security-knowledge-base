@@ -203,7 +203,7 @@ sequenceDiagram
 
 | 위험 | 대응 |
 |------|------|
-| 금고가 단일 실패 지점(SPOF(Single Point of Failure)) | 고가용성(HA(High Availability)) 구성, 금고 장애 시 비상 접근(Break-glass Access) 절차 |
+| 금고가 단일 실패 지점(SPOF:Single Point of Failure) | 고가용성(HA:High Availability) 구성, 금고 장애 시 비상 접근(Break-glass Access) 절차 |
 | 금고 관리자가 모든 비밀 조회 가능 | 관리 권한과 비밀 조회 권한 분리, 이중 승인 |
 | 금고와 대상 시스템 사이의 교체 계정 | 교체용 계정 자체가 강한 특권. 별도 보호와 감사 |
 | 금고 백업 | 백업 파일과 복호화 키를 분리 보관 |

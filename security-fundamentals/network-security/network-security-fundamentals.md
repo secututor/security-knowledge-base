@@ -102,7 +102,7 @@ IP(Internet Protocol)는 출발지와 목적지 주소를 붙여 패킷을 여�
 | 주소 길이 | 32비트 | 128비트 |
 | 주소 부족 대응 | 사설 주소와 NAT(Network Address Translation)로 여러 장비가 공인 주소를 나눠 씀 | 주소 공간이 커서 장비마다 전역 주소를 줄 수 있음 |
 | 같은 링크의 주소 확인 | ARP | NDP(Neighbor Discovery Protocol), ICMPv6(Internet Control Message Protocol for IPv6) 메시지를 사용 |
-| 주소 자동 설정 | 주로 DHCP(Dynamic Host Configuration Protocol) | 라우터 광고를 이용한 자동 설정(SLAAC(Stateless Address Autoconfiguration)) 또는 DHCPv6. 환경에 따라 함께 쓰며, 기본 라우터 정보는 DHCPv6가 아니라 라우터 광고로 전달된다 |
+| 주소 자동 설정 | 주로 DHCP(Dynamic Host Configuration Protocol) | 라우터 광고를 이용한 자동 설정(SLAAC:Stateless Address Autoconfiguration) 또는 DHCPv6. 환경에 따라 함께 쓰며, 기본 라우터 정보는 DHCPv6가 아니라 라우터 광고로 전달된다 |
 | 전달 방식 | Unicast·Broadcast·Multicast (Anycast는 라우팅으로 구현) | Unicast·Multicast·Anycast (Broadcast 없음) |
 
 - NAT는 주소와 포트를 바꾸는 기능이지 그 자체가 보안 통제(Security Control)는 아니다. 장비의 매핑·필터링 동작에 따라 외부에서 먼저 시작한 연결이 제한되는 부수 효과는 있지만, 안쪽에서 시작한 악성 통신과 허용된 포트 전달을 통한 공격은 막지 않는다. 필요한 차단은 방화벽(Firewall) 정책으로 명시한다.
@@ -115,7 +115,7 @@ IP(Internet Protocol)는 출발지와 목적지 주소를 붙여 패킷을 여�
 | Unicast | 한 출발지에서 한 목적지로 | 대부분의 통신 | 출발지 주소 위조(IP Spoofing), 경로 가로채기 |
 | Broadcast | 같은 네트워크(브로드캐스트 영역)의 모든 장비로 | IPv4의 ARP 요청, DHCP 발견 | 같은 영역의 모든 장비가 듣는다. 위조 응답, 폭주 시 영역 전체의 성능 저하. 영역이 클수록 영향이 커진다 |
 | Multicast | 가입한 장비 묶음으로 | 영상 배포, 라우팅 프로토콜, IPv6 이웃 탐색 | 가입 범위를 넘는 전달, 위조된 라우팅·이웃 탐색 메시지 |
-| Anycast | 같은 주소를 여러 곳에 두고, 라우팅상 가까운 한 곳으로 | DNS 서버, CDN(Content Delivery Network) | 라우팅에 따라 트래픽이 여러 거점으로 나뉘어 한 거점의 부하를 줄이고 서비스 거부(DoS(Denial of Service)) 공격의 흡수 능력을 높일 수 있다. 다만 효과는 공격 규모와 경로 구조에 따라 달라지고, 공격 패킷을 걸러 내지는 않는다. 경로 정보가 위조되면 엉뚱한 거점으로 갈 수 있다 |
+| Anycast | 같은 주소를 여러 곳에 두고, 라우팅상 가까운 한 곳으로 | DNS 서버, CDN(Content Delivery Network) | 라우팅에 따라 트래픽이 여러 거점으로 나뉘어 한 거점의 부하를 줄이고 서비스 거부(DoS:Denial of Service) 공격의 흡수 능력을 높일 수 있다. 다만 효과는 공격 규모와 경로 구조에 따라 달라지고, 공격 패킷을 걸러 내지는 않는다. 경로 정보가 위조되면 엉뚱한 거점으로 갈 수 있다 |
 
 - 브로드캐스트 영역을 작게 나누는 일(VLAN(Virtual Local Area Network) 분리 등)은 성능과 보안 모두에 도움이 된다. 구현 기술은 [Network Virtualization & Edge](network-virtualization-edge.md)에서 다룬다.
 - Broadcast를 악용한 증폭형 서비스 거부 공격처럼, 전달 방식 자체가 공격에 쓰이기도 한다. 공격 유형은 [Network Attacks](network-attacks.md)에 있다.
@@ -145,7 +145,7 @@ IPv6는 IPv4의 단순한 주소 확장이 아니다. 같은 보안 목표라도
 |--------|------|----------|-----------|
 | DNS | 이름을 주소로 바꿈 | 위조된 응답으로 사용자를 가짜 서버로 보냄, 내부 이름 정보 노출, 외부로 데이터를 몰래 내보내는 통로 | 응답 검증, 암호화 DNS, 내부·외부 이름 해석 분리, DNS 로그 |
 | DHCP | 주소·기본 게이트웨이·DNS 서버를 배정 (IPv6에서는 기본 라우터 정보를 라우터 광고가 전달) | 가짜 DHCP 서버가 공격자를 게이트웨이·DNS로 지정 | 스위치의 DHCP 감시(DHCP Snooping) 기능으로 허용된 포트의 서버만 응답. 프로토콜이 아니라 스위치 제조사가 구현하는 기능 |
-| 시간 동기화 (NTP(Network Time Protocol)) | 장비의 시각을 맞춤 | 로그 시각이 어긋나 사고 분석이 어려워지고, 시각에 의존하는 인증서·토큰 검증이 틀어짐 | 신뢰할 수 있는 시간원, 인증된 시간 동기화 |
+| 시간 동기화 (NTP:Network Time Protocol) | 장비의 시각을 맞춤 | 로그 시각이 어긋나 사고 분석이 어려워지고, 시각에 의존하는 인증서·토큰 검증이 틀어짐 | 신뢰할 수 있는 시간원, 인증된 시간 동기화 |
 | 주소 확인 (ARP·NDP) | IP 주소에 대응하는 링크 주소를 찾음 | 위조 응답으로 중간에서 통신을 가로챔 | 스위치 보호 기능(ARP 검사, 포트별 출발지 주소 확인 등 제조사 구현 기능), 감시 |
 
 - 각 서비스의 보안 프로토콜은 [Secure Network Protocols](secure-network-protocols.md), 공격은 [Network Attacks](network-attacks.md)에 있다.
@@ -199,7 +199,7 @@ flowchart TB
 | 지연 (Latency) | 데이터가 출발지에서 목적지까지 가는 데 걸린 시간 | 경로가 갑자기 길어지면 경로 가로채기 신호일 수 있다. 직렬 배치한 검사 장비와 암호화는 지연을 늘린다 |
 | 지터 (Jitter) | 패킷 지연 시간의 변동. 연속 패킷 간 지연 차이나 통계값 등 측정 방법이 여러 가지다 | 음성·영상 품질에 직접 영향. 서비스 거부 공격의 초기 증상으로 나타나기도 한다 |
 | 패킷 손실 (Packet Loss) | 전달되지 못한 패킷의 비율 | 혼잡·장애·공격의 공통 증상. 재전송으로 처리량이 더 떨어진다 |
-| 신호 대 잡음비 (SNR(Signal-to-Noise Ratio)) | 수신 신호 전력과 잡음 전력의 비(dB) | 무선 구간에서 낮아지면 전송 속도와 안정성이 떨어진다. 고의적인 전파 방해(재밍)는 간섭 신호를 더해 수신기의 SINR(Signal-to-Interference-plus-Noise Ratio, 신호 대 간섭·잡음비)을 낮추는 공격이다 |
+| 신호 대 잡음비 (SNR:Signal-to-Noise Ratio) | 수신 신호 전력과 잡음 전력의 비(dB) | 무선 구간에서 낮아지면 전송 속도와 안정성이 떨어진다. 고의적인 전파 방해(재밍)는 간섭 신호를 더해 수신기의 SINR(Signal-to-Interference-plus-Noise Ratio, 신호 대 간섭·잡음비)을 낮추는 공격이다 |
 
 - 같은 증상(지연 증가, 손실 증가)이 장애일 수도 공격일 수도 있다. 그래서 성능 감시와 보안 감시의 정보를 함께 본다. 운영 방법은 [Network Monitoring & Operations](network-monitoring-operations.md)에서 다룬다.
 - 보안 장비를 넣을 때는 장비의 처리 용량이 회선 용량과 맞는지 확인한다. 검사 장비가 감당하지 못할 때 트래픽을 그대로 통과시킬지(fail-open) 막을지(fail-closed)도 미리 정한다.
@@ -242,7 +242,7 @@ flowchart TB
 | OSI 계층 | TCP/IP 계층 | 데이터 단위 | 대표 프로토콜·기술 | 주소·식별자 |
 |----------|-------------|-------------|--------------------|-------------|
 | 7 응용 · 6 표현 · 5 세션 | 애플리케이션 | 메시지·데이터 | HTTP(Hypertext Transfer Protocol), DNS, SMTP(Simple Mail Transfer Protocol), SSH(Secure Shell), TLS(Transport Layer Security, 위치는 아래 설명) | 이름, URL(Uniform Resource Locator) |
-| 4 전송 | 전송 | 세그먼트(TCP)·데이터그램(UDP(User Datagram Protocol)) | TCP, UDP, QUIC(UDP 위에서 동작) | 포트 번호 |
+| 4 전송 | 전송 | 세그먼트(TCP)·데이터그램(UDP:User Datagram Protocol) | TCP, UDP, QUIC(UDP 위에서 동작) | 포트 번호 |
 | 3 네트워크 | 인터넷 | 패킷 | IPv4, IPv6, ICMP(Internet Control Message Protocol), IPsec | IP 주소 |
 | 2 데이터 링크 | 링크 | 프레임 | 이더넷, 무선 LAN(Local Area Network), ARP(위치에 대한 견해가 갈림) | MAC(Media Access Control) 주소 |
 | 1 물리 | 링크 | 비트·신호 | 구리선, 광섬유, 전파 | — |
@@ -271,7 +271,7 @@ flowchart TB
 |--------|:---:|---------|----------|
 | Router Solicitation | 133 | 단말이 라우터를 찾음 | — |
 | Router Advertisement | 134 | 라우터가 접두사·기본 경로·설정 방식을 알림 | 단말의 기본 게이트웨이를 공격자로 바꿈, 악성 접두사나 DNS 관련 설정 정보를 퍼뜨림 |
-| Neighbor Solicitation | 135 | 이웃의 링크 주소 확인, 주소 중복 확인(DAD(Duplicate Address Detection)) | 이웃 캐시를 교란할 수 있다 |
+| Neighbor Solicitation | 135 | 이웃의 링크 주소 확인, 주소 중복 확인(DAD:Duplicate Address Detection) | 이웃 캐시를 교란할 수 있다 |
 | Neighbor Advertisement | 136 | 자기 링크 주소를 알림, 주소 중복 확인에 응답 | 이웃 캐시를 조작해 트래픽을 공격자로 유도(ARP 스푸핑과 같은 가로채기). 주소 중복 확인 중 위조 응답을 보내면 실제 중복이 없어도 주소를 쓸 수 없게 만들어 주소 설정을 막음 |
 | Redirect | 137 | 더 나은 다음 경로를 알림 | 트래픽을 공격자 쪽으로 돌림 |
 

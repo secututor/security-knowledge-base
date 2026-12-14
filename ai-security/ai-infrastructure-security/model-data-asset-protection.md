@@ -155,8 +155,8 @@ flowchart LR
 |------|------|------|
 | 접근 통제·권한 검토 | 가장 기본이고 효과가 큰 수단 | 권한자의 남용은 막기 어려움 |
 | 다운로드·반출 탐지 | 대량 다운로드, 이상 위치·시간 접근 탐지 | 정상 대용량 이동과 구분 필요 |
-| 송신 통제 | 서빙·학습 환경의 외부 송신 허용 목록(Allowlist), 데이터 반출 통제(DLP(Data Loss Prevention)) | 암호화·분할 전송을 우회할 수 있음 |
-| 직무 분리(SoD(Separation of Duties)) | 한 사람이 가중치 접근과 외부 반출 수단을 모두 갖지 않게 함 | 소규모 팀에서는 보완 통제 필요 |
+| 송신 통제 | 서빙·학습 환경의 외부 송신 허용 목록(Allowlist), 데이터 반출 통제(DLP:Data Loss Prevention) | 암호화·분할 전송을 우회할 수 있음 |
+| 직무 분리(SoD:Separation of Duties) | 한 사람이 가중치 접근과 외부 반출 수단을 모두 갖지 않게 함 | 소규모 팀에서는 보완 통제 필요 |
 | 워터마킹·지문 | 유출·무단 사본이 의심될 때 출처·소유권을 확인하는 사후 보조 수단 | 예방 통제를 대체하지 않음. 미세 조정·가지치기(Pruning)·재학습·변환 등에 따라 검출 가능성이 낮아질 수 있어 방식별 강건성을 평가해야 함 → [ML Security in Practice 3.2 모델 보호: 워터마킹과 지문](../ml-security/ml-security-in-practice.md#32-모델-보호-워터마킹과-지문) |
 | 질의 기반 복제 억제 | 쿼터·이상 질의 탐지 | 파일 유출과 다른 경로이며 완전한 차단이 아님 → [Model Serving & Inference Security 3.2](model-serving-inference-security.md#32-요청-제한과-가용성-통제) |
 

@@ -17,11 +17,11 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 보기 (Visibility) | 무엇이 일어나고 있는지 기록되는가? | 로그 원천 선정, 수집, 시간 동기화, 보존 | 02, 03 |
-| 알아차리기 (Detection) | 공격을 구별해 낼 수 있는가? | 탐지 규칙(Detection Rule), 이상 탐지, 위협 인텔리전스, 위협 헌팅 | 04, 06, 08 |
-| 대응하기 (Response) | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존(Evidence Preservation) | 05 |
-| 줄이기 (Exposure Reduction) | 같은 일이 덜 일어나게 하는가? | 운영 측 취약점·패치 관리(Patch Management), 노출 축소 | 07 |
-| 배우기 (Lessons Learned) | 다음에는 더 빨리 찾고 막는가? | 사후 검토, 탐지 개선, 훈련 | 05, 08 |
+| 보기 (Visibility) | 무엇이 일어나고 있는지 기록되는가? | 로그 원천 선정, 수집, 시간 동기화, 보존 | [02](security-logging.md), [03](siem-data-pipeline.md) |
+| 알아차리기 (Detection) | 공격을 구별해 낼 수 있는가? | 탐지 규칙(Detection Rule), 이상 탐지, 위협 인텔리전스, 위협 헌팅 | [04](threat-detection.md), [06](threat-intelligence.md), [08](threat-hunting-emulation.md) |
+| 대응하기 (Response) | 확인하고 막고 없애고 되살릴 수 있는가? | 분류, 격리, 근절, 복구, 증거 보존(Evidence Preservation) | [05](incident-response.md) |
+| 줄이기 (Exposure Reduction) | 같은 일이 덜 일어나게 하는가? | 운영 측 취약점·패치 관리(Patch Management), 노출 축소 | [07](vulnerability-patch-management.md) |
+| 배우기 (Lessons Learned) | 다음에는 더 빨리 찾고 막는가? | 사후 검토, 탐지 개선, 훈련 | [05](incident-response.md), [08](threat-hunting-emulation.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -48,7 +48,7 @@ flowchart LR
 | 절차 | 경보 분류 기준, 대응 절차서(Playbook), 보고·연락 체계, 사후 검토 | 절차서가 있지만 훈련하지 않음 |
 | 기술 | 로그 수집, SIEM, EDR(Endpoint Detection and Response), 자동화 도구 | 도구는 있지만 로그 원천이 빠져 있음 |
 
-- SOC(Security Operations Center)는 조직의 보안 운영과 네트워크 방어를 맡아 지속적인 모니터링·탐지·분석·대응을 하는 조직 기능이다. 물리적 장소와 같은 말이 아니다. 별도 시설을 갖춘 형태뿐 아니라, 분산된 내부 인력이나 외부 관리형 보안 서비스(MSSP(Managed Security Service Provider))를 결합한 형태로도 운영한다.
+- SOC(Security Operations Center)는 조직의 보안 운영과 네트워크 방어를 맡아 지속적인 모니터링·탐지·분석·대응을 하는 조직 기능이다. 물리적 장소와 같은 말이 아니다. 별도 시설을 갖춘 형태뿐 아니라, 분산된 내부 인력이나 외부 관리형 보안 서비스(MSSP:Managed Security Service Provider)를 결합한 형태로도 운영한다.
 
 ### 1.3 보안 운영과 다른 하위 영역
 
@@ -68,7 +68,7 @@ flowchart LR
 |:---:|------|-----------|:---:|
 | 01 | [Security Operations Fundamentals](security-operations-fundamentals.md) | 보안 운영의 정의와 목표, SOC·CSIRT 기능과 역할, 사람·절차·기술, 운영 지표의 개념 | 핵심 |
 | 02 | [Security Logging](security-logging.md) | 무엇을 기록할지, 로그 원천, 형식과 시간 동기화, 보존과 무결성(Integrity), 로그와 개인정보 | 핵심 |
-| 03 | [SIEM & Security Data Pipeline](siem-data-pipeline.md) | 수집·정규화·저장·상관분석, SIEM과 데이터 레이크, 자동화(SOAR(Security Orchestration, Automation and Response)) | 핵심 |
+| 03 | [SIEM & Security Data Pipeline](siem-data-pipeline.md) | 수집·정규화·저장·상관분석, SIEM과 데이터 레이크, 자동화(SOAR:Security Orchestration, Automation and Response) | 핵심 |
 | 04 | [Threat Detection](threat-detection.md) | 시그니처·행위·이상 탐지, 탐지 엔지니어링과 규칙 관리, MITRE ATT&CK 기반 커버리지, 경보 분류와 오탐(False Positive) 관리 | 핵심 |
 | 05 | [Incident Response](incident-response.md) | *NIST SP 800-61 Rev. 3* 기반 대응 흐름, 준비·탐지·분석·격리·근절·복구, 디지털 포렌식(Digital Forensics)과 증거 보존과 관리 연속성(Chain of Custody), 소통, 사후 검토와 재발 방지 | 핵심 |
 | 06 | [Threat Intelligence](threat-intelligence.md) | 전략·운영·전술 인텔리전스, IoC(Indicator of Compromise)와 TTP(Tactics, Techniques, and Procedures), IoC의 수집·검증·공유(STIX·TAXII, ISAC(Information Sharing and Analysis Center)·ISAO(Information Sharing and Analysis Organization)), 정보의 신뢰도·유효기간·배포 범위 | 확장 |
@@ -127,19 +127,19 @@ flowchart LR
 
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
-| 사고 대응 | *NIST SP 800-61 Rev. 3* (CSF 2.0 Community Profile 형식의 사고 대응 권고) | 01, 05 |
-| 보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0. Detect·Respond·Recover는 탐지·대응·복구와 직접 연결되고, Govern·Identify·Protect는 보안 운영과 사고 대응 준비의 기반이 된다 | 01, 05 |
-| 로그 관리 | *NIST SP 800-92* (보안 로그 관리, 정식판). 개정판 *NIST SP 800-92 Rev. 1* (로그 관리 계획 지침)은 초안(Draft) | 02 |
-| 지속적 모니터링 | *NIST SP 800-137* (정보보호 지속적 모니터링(ISCM(Information Security Continuous Monitoring)) 전략·프로그램) | 01, 07 |
-| 포렌식과 사고 대응 연계 | *NIST SP 800-86* (포렌식 기법을 사고 대응에 통합하는 지침) | 05 |
-| 공격자 행동 | MITRE ATT&CK — 실제 관찰된 공격자 행동을 전술·기법·하위 기법·절차로 체계화한 지식베이스 | 04, 06, 08 |
-| 방어 대응책 | MITRE D3FEND — 사이버 방어 대응책의 기술 개념과 관계를 체계화한 지식 그래프(방어책을 처방하거나 효과를 보장하지는 않음) | 04 |
-| 탐지 규칙 형식 | Sigma — 특정 SIEM에 종속되지 않는 개방형 탐지 규칙 형식(변환 도구로 제품별 질의로 바꾸며, 모든 제품에서 똑같이 동작하지는 않음) | 04 |
-| 인텔리전스 공유 | STIX(Structured Threat Information Expression, 위협 정보의 표현·직렬화 형식), TAXII(Trusted Automated eXchange of Intelligence Information, 위협 정보 교환 프로토콜). OASIS CTI(Cyber Threat Intelligence) TC(Technical Committee)가 관리 | 06 |
-| 사고 관리 | *ISO/IEC 27035* | 05 |
-| CSIRT 서비스 | FIRST CSIRT(Computer Security Incident Response Team) Services Framework — CSIRT가 제공할 수 있는 서비스와 기능의 구조(모든 서비스를 제공하라는 요구는 아님) | 01, 05 |
-| 운영 측 취약점 대응 | CISA KEV(Known Exploited Vulnerabilities) 목록, CISA *Federal Government Cybersecurity Incident and Vulnerability Response Playbooks* (연방 민간 기관용 표준 절차, 일반 조직은 참고용) | 05, 07 |
-| 애플리케이션 로깅 | OWASP(Open Worldwide Application Security Project) Logging Cheat Sheet | 02 |
+| 사고 대응 | *NIST SP 800-61 Rev. 3* (CSF 2.0 Community Profile 형식의 사고 대응 권고) | [01](security-operations-fundamentals.md), [05](incident-response.md) |
+| 보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0. Detect·Respond·Recover는 탐지·대응·복구와 직접 연결되고, Govern·Identify·Protect는 보안 운영과 사고 대응 준비의 기반이 된다 | [01](security-operations-fundamentals.md), [05](incident-response.md) |
+| 로그 관리 | *NIST SP 800-92* (보안 로그 관리, 정식판). 개정판 *NIST SP 800-92 Rev. 1* (로그 관리 계획 지침)은 초안(Draft) | [02](security-logging.md) |
+| 지속적 모니터링 | *NIST SP 800-137* (정보보호 지속적 모니터링(ISCM:Information Security Continuous Monitoring) 전략·프로그램) | [01](security-operations-fundamentals.md), [07](vulnerability-patch-management.md) |
+| 포렌식과 사고 대응 연계 | *NIST SP 800-86* (포렌식 기법을 사고 대응에 통합하는 지침) | [05](incident-response.md) |
+| 공격자 행동 | MITRE ATT&CK — 실제 관찰된 공격자 행동을 전술·기법·하위 기법·절차로 체계화한 지식베이스 | [04](threat-detection.md), [06](threat-intelligence.md), [08](threat-hunting-emulation.md) |
+| 방어 대응책 | MITRE D3FEND — 사이버 방어 대응책의 기술 개념과 관계를 체계화한 지식 그래프(방어책을 처방하거나 효과를 보장하지는 않음) | [04](threat-detection.md) |
+| 탐지 규칙 형식 | Sigma — 특정 SIEM에 종속되지 않는 개방형 탐지 규칙 형식(변환 도구로 제품별 질의로 바꾸며, 모든 제품에서 똑같이 동작하지는 않음) | [04](threat-detection.md) |
+| 인텔리전스 공유 | STIX(Structured Threat Information Expression, 위협 정보의 표현·직렬화 형식), TAXII(Trusted Automated eXchange of Intelligence Information, 위협 정보 교환 프로토콜). OASIS CTI(Cyber Threat Intelligence) TC(Technical Committee)가 관리 | [06](threat-intelligence.md) |
+| 사고 관리 | *ISO/IEC 27035* | [05](incident-response.md) |
+| CSIRT 서비스 | FIRST CSIRT(Computer Security Incident Response Team) Services Framework — CSIRT가 제공할 수 있는 서비스와 기능의 구조(모든 서비스를 제공하라는 요구는 아님) | [01](security-operations-fundamentals.md), [05](incident-response.md) |
+| 운영 측 취약점 대응 | CISA KEV(Known Exploited Vulnerabilities) 목록, CISA *Federal Government Cybersecurity Incident and Vulnerability Response Playbooks* (연방 민간 기관용 표준 절차, 일반 조직은 참고용) | [05](incident-response.md), [07](vulnerability-patch-management.md) |
+| 애플리케이션 로깅 | OWASP(Open Worldwide Application Security Project) Logging Cheat Sheet | [02](security-logging.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
 

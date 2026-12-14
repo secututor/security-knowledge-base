@@ -17,13 +17,13 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 기초 (Fundamentals) | 물리 공간에서 무엇을 무엇으로부터 지키는가? | 인명 안전 우선, 물리 위협의 분류(자연·인위적·기술적 원인, 의도적·우발적), 통제 기능(억제·지연·탐지·평가·대응), 동심원 형태의 계층 방어, 물리 보안과 정보 보안의 결합 | 01 |
-| 시설 설계 (Site & Facility Design) | 어디에, 어떤 구조로 지을 것인가? | 입지 선정, 환경 설계를 통한 범죄 예방(CPTED(Crime Prevention Through Environmental Design)), 구역 설계와 동선, 배선실·서버실·데이터센터·매체 보관 시설·증거 보관 시설·제한 구역과 근무 구역의 요구 | 02 |
-| 출입 통제 (Perimeter & Internal Controls) | 누가 어디까지 들어오는가? | 외곽 통제(울타리·차량 장벽·조명·경비), 출입 통제 시스템(카드·PIN(Personal Identification Number)·생체), 보안 출입실, 뒤따라 들어오기(Tailgating) 방지, 방문자 관리, 잠금장치와 열쇠 관리, 침입 탐지·영상 감시, 근무 구역 보안 | 03 |
-| 전원·환경 (Power & Environmental Controls) | 설비가 멈추거나 환경이 바뀌면 어떻게 되는가? | 전원 이상의 종류, 무정전 전원 장치(UPS(Uninterruptible Power Supply))·발전기·이중 급전, 공조(HVAC(Heating, Ventilation, and Air Conditioning))와 온습도, 누수·수해, 자연재해와 인위적 재해 대비 | 04 |
-| 화재 (Fire Protection) | 불을 어떻게 막고, 알고, 끄는가? | 화재 예방, 감지기 종류와 경보, 스프링클러 방식, 가스계 소화 설비, 소화와 장비·사람의 안전 사이의 균형 | 05 |
-| 사람의 안전 (Personnel Safety) | 비상·위협 상황에서 사람을 어떻게 지키는가? | 비상 관리(대피·인원 확인·비상 연락·훈련), 협박 상황(Duress) 대응, 출장·여행 중 보안, 근무자 안전과 관련 교육의 연결 | 06 |
-| 운영 (Operations) | 통제가 실제로 동작하는가? | 출입 기록 검토, 경보 감시·대응, 출입 수단의 발급·회수, 설비 점검과 시험, 승인된 물리 침투 시험(Penetration Testing), 물리 보안 사고(Security Incident) 대응, 시설 공급자 관리 | 07 |
+| 기초 (Fundamentals) | 물리 공간에서 무엇을 무엇으로부터 지키는가? | 인명 안전 우선, 물리 위협의 분류(자연·인위적·기술적 원인, 의도적·우발적), 통제 기능(억제·지연·탐지·평가·대응), 동심원 형태의 계층 방어, 물리 보안과 정보 보안의 결합 | [01](physical-security-fundamentals.md) |
+| 시설 설계 (Site & Facility Design) | 어디에, 어떤 구조로 지을 것인가? | 입지 선정, 환경 설계를 통한 범죄 예방(CPTED:Crime Prevention Through Environmental Design), 구역 설계와 동선, 배선실·서버실·데이터센터·매체 보관 시설·증거 보관 시설·제한 구역과 근무 구역의 요구 | [02](site-facility-design.md) |
+| 출입 통제 (Perimeter & Internal Controls) | 누가 어디까지 들어오는가? | 외곽 통제(울타리·차량 장벽·조명·경비), 출입 통제 시스템(카드·PIN(Personal Identification Number)·생체), 보안 출입실, 뒤따라 들어오기(Tailgating) 방지, 방문자 관리, 잠금장치와 열쇠 관리, 침입 탐지·영상 감시, 근무 구역 보안 | [03](perimeter-internal-controls.md) |
+| 전원·환경 (Power & Environmental Controls) | 설비가 멈추거나 환경이 바뀌면 어떻게 되는가? | 전원 이상의 종류, 무정전 전원 장치(UPS:Uninterruptible Power Supply)·발전기·이중 급전, 공조(HVAC:Heating, Ventilation, and Air Conditioning)와 온습도, 누수·수해, 자연재해와 인위적 재해 대비 | [04](power-environmental-controls.md) |
+| 화재 (Fire Protection) | 불을 어떻게 막고, 알고, 끄는가? | 화재 예방, 감지기 종류와 경보, 스프링클러 방식, 가스계 소화 설비, 소화와 장비·사람의 안전 사이의 균형 | [05](fire-protection.md) |
+| 사람의 안전 (Personnel Safety) | 비상·위협 상황에서 사람을 어떻게 지키는가? | 비상 관리(대피·인원 확인·비상 연락·훈련), 협박 상황(Duress) 대응, 출장·여행 중 보안, 근무자 안전과 관련 교육의 연결 | [06](personnel-safety-emergency.md) |
+| 운영 (Operations) | 통제가 실제로 동작하는가? | 출입 기록 검토, 경보 감시·대응, 출입 수단의 발급·회수, 설비 점검과 시험, 승인된 물리 침투 시험(Penetration Testing), 물리 보안 사고(Security Incident) 대응, 시설 공급자 관리 | [07](physical-security-operations.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -47,11 +47,11 @@ flowchart LR
 
 | 기능 | 의미 | 예 | 문서 |
 |------|------|-----|:---:|
-| 억제 (Deter) | 시도할 마음을 줄인다 | 조명, 경고 표지, 눈에 보이는 경비와 카메라 | 02, 03 |
-| 지연 (Delay) | 목표에 닿기까지 시간을 늘린다 | 울타리, 잠긴 문, 보안 출입실, 잠긴 랙 | 03 |
-| 탐지 (Detect) | 침입이나 이상을 알아챈다 | 출입문 개방 감지, 동작 감지 센서, 영상 감시, 연기·누수 감지 | 03, 04, 05 |
-| 평가 (Assess) | 경보가 실제 위협인지 확인한다 | 영상 확인, 현장 확인, 출입 기록 대조 | 03, 07 |
-| 대응 (Respond) | 피해를 막고 줄인다 | 경비 출동, 신고, 대피, 소화 | 05, 06, 07 |
+| 억제 (Deter) | 시도할 마음을 줄인다 | 조명, 경고 표지, 눈에 보이는 경비와 카메라 | [02](site-facility-design.md), [03](perimeter-internal-controls.md) |
+| 지연 (Delay) | 목표에 닿기까지 시간을 늘린다 | 울타리, 잠긴 문, 보안 출입실, 잠긴 랙 | [03](perimeter-internal-controls.md) |
+| 탐지 (Detect) | 침입이나 이상을 알아챈다 | 출입문 개방 감지, 동작 감지 센서, 영상 감시, 연기·누수 감지 | [03](perimeter-internal-controls.md), [04](power-environmental-controls.md), [05](fire-protection.md) |
+| 평가 (Assess) | 경보가 실제 위협인지 확인한다 | 영상 확인, 현장 확인, 출입 기록 대조 | [03](perimeter-internal-controls.md), [07](physical-security-operations.md) |
+| 대응 (Respond) | 피해를 막고 줄인다 | 경비 출동, 신고, 대피, 소화 | [05](fire-protection.md), [06](personnel-safety-emergency.md), [07](physical-security-operations.md) |
 
 - 탐지·지연·평가·대응은 함께 설계한다. 탐지 뒤 경보 전달·상황 평가·출동·조치가 끝나기 전에 공격자가 보호 대상에 닿을 수 있으면, 탐지가 일렀더라도 보호는 실패한다. 이때는 탐지 위치, 지연 수단, 경보 전달, 대응 시간을 함께 다시 본다. 탐지 이후 남은 지연 시간이 대응 시간보다 길어야 한다는 설계 관계는 [Physical Security Fundamentals 3.3 탐지·지연·대응의 시간 관계](physical-security-fundamentals.md#33-탐지지연대응의-시간-관계)에 있다.
 - 같은 장치가 여러 기능을 한다. 눈에 보이는 카메라는 억제와 탐지를, 잠긴 문은 지연과 기록을 함께 맡는다.
@@ -61,7 +61,7 @@ flowchart LR
 
 | 하위 영역 | 물리 보안과의 관계 |
 |-----------|--------------------|
-| [Security Architecture](../security-architecture/README.md) | 겹겹의 통제와 단일 실패 지점(SPOF(Single Point of Failure)) 제거 → [Defense in Depth](../security-architecture/defense-in-depth.md), 설비 이중화와 가용성(Availability) 설계 → [Resilience & Recovery](../security-architecture/resilience-recovery.md) |
+| [Security Architecture](../security-architecture/README.md) | 겹겹의 통제와 단일 실패 지점(SPOF:Single Point of Failure) 제거 → [Defense in Depth](../security-architecture/defense-in-depth.md), 설비 이중화와 가용성(Availability) 설계 → [Resilience & Recovery](../security-architecture/resilience-recovery.md) |
 | [Access Control](../access-control/README.md) | 출입 권한도 최소 권한(Least Privilege)과 업무상 알 필요를 따른다 → [Access Control Fundamentals](../access-control/access-control-fundamentals.md), [Least Privilege](../access-control/least-privilege.md) |
 | [PKI & Identity](../pki-identity/README.md) | 출입 카드·생체 인증의 원리와 약점 → [Authentication Methods](../pki-identity/authentication-methods.md) |
 | [Asset & Data Security](../asset-data-security/README.md) | 장비·매체의 목록과 취급, 매체 삭제 → [Asset & Data Fundamentals](../asset-data-security/asset-data-fundamentals.md), [Media Sanitization](../asset-data-security/media-sanitization.md) |
@@ -81,7 +81,7 @@ flowchart LR
 | 03 | [Perimeter & Internal Controls](perimeter-internal-controls.md) | 외곽 통제(울타리·차량 장벽·조명·출입문·경비), 출입 통제 시스템과 출입 자격 증명(Credential, 카드·PIN·생체), 보안 출입실과 뒤따라 들어오기 방지, 방문자 관리, 잠금장치·열쇠 관리, 출입문의 전원 상실 시 동작(Fail-safe=잠금 해제, Fail-secure=잠금 유지)과, 이와 별도로 검토하는 피난 방향의 탈출 가능성, 침입 탐지 센서·영상 감시·경보, 근무 구역 보안(클린 데스크·화면 잠금) | 핵심 |
 | 04 | [Power & Environmental Controls](power-environmental-controls.md) | 전력 품질 문제의 종류(정전·전압 저하·전압 상승·과도 현상·고조파·잡음·주파수 변동), UPS·발전기·이중 급전·전력 분배, 비상 전원 차단, 공조와 온습도·정전기, 냉각 구조, 누수 감지와 수해 대비, 자연재해·인위적 재해 대비, 설비 감시 | 핵심 |
 | 05 | [Fire Protection](fire-protection.md) | 화재의 요소와 예방, 감지기의 기본 유형(연기·열·불꽃)과 세부 유형, 경보, 화재 등급과 소화 원리, 스프링클러의 대표 방식(습식·건식·준비작동식·일제살수식), 가스계 소화 설비와 사람의 안전, 장비 피해를 줄이는 설계, 국가별 소방 기준과의 관계 | 핵심 |
-| 06 | [Personnel Safety & Emergency Management](personnel-safety-emergency.md) | 비상 관리(비상 계획·대피·인원 확인·비상 연락·훈련), 협박 상황 대응(협박 신호·무음 경보), 출장·여행 중 보안(기기 최소화·공용 네트워크·기기 검사·분실 대응), 근무자 안전, 내부자 위협·소셜 미디어·다중 인증(MFA(Multi-Factor Authentication)) 피로 공격 교육의 연결 | 핵심 |
+| 06 | [Personnel Safety & Emergency Management](personnel-safety-emergency.md) | 비상 관리(비상 계획·대피·인원 확인·비상 연락·훈련), 협박 상황 대응(협박 신호·무음 경보), 출장·여행 중 보안(기기 최소화·공용 네트워크·기기 검사·분실 대응), 근무자 안전, 내부자 위협·소셜 미디어·다중 인증(MFA:Multi-Factor Authentication) 피로 공격 교육의 연결 | 핵심 |
 | 07 | [Physical Security Operations](physical-security-operations.md) | 출입 기록 검토와 이상 징후, 경보 감시와 대응, 출입 수단의 발급·변경·회수, 설비 점검·유지보수·시험(UPS·발전기·감지기·소화 설비), 승인된 물리 침투 시험, 물리 보안 사고 대응(도난·분실·무단 출입), 공동 사용 시설과 시설 공급자 관리 | 핵심 |
 | 08 | [Physical Security in Practice](physical-security-in-practice.md) | 사무실·데이터센터·클라우드·5G 기지국과 엣지 사이트·AI 연산 시설의 물리 보안 적용, 점검 방법 | 확장 |
 
@@ -139,17 +139,17 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| 통제 목록 | 지침 | *NIST SP 800-53 Rev. 5* — 물리·환경 보호(PE(Physical and Environmental Protection)) 통제 계열. 물리 접근 권한·통제·감시, 방문자 기록, 비상 전원·조명·전원 차단, 화재·수해 보호, 온습도 통제, 대체 작업 장소 등 | 01, 03, 04, 05, 07 |
-| 통제 목록 | 지침 | *ISO/IEC 27002:2022* — 통제를 조직·인적·물리·기술 네 주제로 나눈다. 물리 주제의 14개 통제는 보안 경계, 출입, 사무실·시설 보호, 물리 보안 감시, 물리·환경 위협 대비, 보안 구역 작업, 클린 데스크와 화면 잠금, 장비 배치, 외부 반출 자산, 저장 매체, 지원 설비, 케이블, 장비 유지보수, 장비의 안전한 폐기·재사용을 다룬다 | 01~07 |
-| 출입 자격 증명 | 규격·지침 | *FIPS 201-3* — 연방 직원·계약자의 PIV(Personal Identity Verification) 자격 증명, *NIST SP 800-116 Rev. 1* — PIV 자격 증명을 물리 출입 통제 시스템에 쓰는 지침 | 03 |
-| 환경 설계 | 지침 | *ISO 22341* — 환경 설계를 통한 범죄 예방(CPTED) 지침. 시공 기준이 아니라 조직이 CPTED 전략과 대응책을 세우도록 돕는 지침이다 | 02 |
-| 데이터센터 | 규격 | *ANSI/TIA-942* — 통신 인프라를 포함해 전력·냉각·건축·화재 방호·물리 보안 등 데이터센터 기반 인프라의 요구사항과 등급 체계, *ISO/IEC 22237* 시리즈 — 데이터센터 시설과 기반 인프라. Part마다 국제표준(IS)과 기술 시방서(TS)로 문서 유형이 다르다 | 02, 04 |
-| 환경 조건 | 업계 지침 | ASHRAE TC 9.9, *Thermal Guidelines for Data Processing Environments* — 정보기술 장비 등급별 온습도 범위. 권장(Recommended) 범위와 허용(Allowable) 범위를 구분하며, 허용 범위가 최적 운영 조건을 뜻하지는 않는다 | 04 |
-| 화재 | 규격(코드) | *NFPA 75* — 정보기술 장비의 화재 보호, *NFPA 72* — 화재 경보와 신호, *NFPA 13* — 스프링클러 설비 설치, *NFPA 2001* — 청정 소화약제 소화 설비, *NFPA 101* — 인명 안전 코드 | 05, 06 |
-| 비상 관리 | 지침 | *ISO 22320* — 비상 관리 분야의 사고 관리 지침. 사고 관리의 원칙, 역할·책임, 자원 관리, 지휘와 조직 간 협력을 다룬다 | 06 |
+| 통제 목록 | 지침 | *NIST SP 800-53 Rev. 5* — 물리·환경 보호(PE:Physical and Environmental Protection) 통제 계열. 물리 접근 권한·통제·감시, 방문자 기록, 비상 전원·조명·전원 차단, 화재·수해 보호, 온습도 통제, 대체 작업 장소 등 | [01](physical-security-fundamentals.md), [03](perimeter-internal-controls.md), [04](power-environmental-controls.md), [05](fire-protection.md), [07](physical-security-operations.md) |
+| 통제 목록 | 지침 | *ISO/IEC 27002:2022* — 통제를 조직·인적·물리·기술 네 주제로 나눈다. 물리 주제의 14개 통제는 보안 경계, 출입, 사무실·시설 보호, 물리 보안 감시, 물리·환경 위협 대비, 보안 구역 작업, 클린 데스크와 화면 잠금, 장비 배치, 외부 반출 자산, 저장 매체, 지원 설비, 케이블, 장비 유지보수, 장비의 안전한 폐기·재사용을 다룬다 | [01](physical-security-fundamentals.md)~[07](physical-security-operations.md) |
+| 출입 자격 증명 | 규격·지침 | *FIPS 201-3* — 연방 직원·계약자의 PIV(Personal Identity Verification) 자격 증명, *NIST SP 800-116 Rev. 1* — PIV 자격 증명을 물리 출입 통제 시스템에 쓰는 지침 | [03](perimeter-internal-controls.md) |
+| 환경 설계 | 지침 | *ISO 22341* — 환경 설계를 통한 범죄 예방(CPTED) 지침. 시공 기준이 아니라 조직이 CPTED 전략과 대응책을 세우도록 돕는 지침이다 | [02](site-facility-design.md) |
+| 데이터센터 | 규격 | *ANSI/TIA-942* — 통신 인프라를 포함해 전력·냉각·건축·화재 방호·물리 보안 등 데이터센터 기반 인프라의 요구사항과 등급 체계, *ISO/IEC 22237* 시리즈 — 데이터센터 시설과 기반 인프라. Part마다 국제표준(IS)과 기술 시방서(TS)로 문서 유형이 다르다 | [02](site-facility-design.md), [04](power-environmental-controls.md) |
+| 환경 조건 | 업계 지침 | ASHRAE TC 9.9, *Thermal Guidelines for Data Processing Environments* — 정보기술 장비 등급별 온습도 범위. 권장(Recommended) 범위와 허용(Allowable) 범위를 구분하며, 허용 범위가 최적 운영 조건을 뜻하지는 않는다 | [04](power-environmental-controls.md) |
+| 화재 | 규격(코드) | *NFPA 75* — 정보기술 장비의 화재 보호, *NFPA 72* — 화재 경보와 신호, *NFPA 13* — 스프링클러 설비 설치, *NFPA 2001* — 청정 소화약제 소화 설비, *NFPA 101* — 인명 안전 코드 | [05](fire-protection.md), [06](personnel-safety-emergency.md) |
+| 비상 관리 | 지침 | *ISO 22320* — 비상 관리 분야의 사고 관리 지침. 사고 관리의 원칙, 역할·책임, 자원 관리, 지휘와 조직 간 협력을 다룬다 | [06](personnel-safety-emergency.md) |
 
 - 성격 열의 구분: **지침**은 통제 목록·설계·운영에 관한 권고, **규격**은 설비·시설·자격 증명의 기술 요구, **규격(코드)**은 화재·인명 안전 설비의 설치·성능 요구를 정한 문서, **업계 지침**은 학회·업계 단체의 기술 권고다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
-- NFPA 코드는 그 자체로 법령이 아니다. 관할기관이 법령·규정에 채택하거나 인용한 범위에서 법적 강제력을 가질 수 있고, 계약·발주 요건으로 준수 의무가 생기기도 한다. 국내 시설에는 소방 관계 법령과 화재안전기준(화재안전성능기준(NFPC(National Fire Performance Code))·화재안전기술기준(NFTC(National Fire Technical Code)))이 적용되므로, 문서에서는 소화·감지 원리를 설명할 때 NFPA를 참고하고 설치 기준은 각 나라의 법령이 우선한다는 점을 밝힌다. 이 지식베이스의 설명은 법률 자문이 아니다.
+- NFPA 코드는 그 자체로 법령이 아니다. 관할기관이 법령·규정에 채택하거나 인용한 범위에서 법적 강제력을 가질 수 있고, 계약·발주 요건으로 준수 의무가 생기기도 한다. 국내 시설에는 소방 관계 법령과 화재안전기준(화재안전성능기준(NFPC:National Fire Performance Code)·화재안전기술기준(NFTC:National Fire Technical Code))이 적용되므로, 문서에서는 소화·감지 원리를 설명할 때 NFPA를 참고하고 설치 기준은 각 나라의 법령이 우선한다는 점을 밝힌다. 이 지식베이스의 설명은 법률 자문이 아니다.
 - NIST SP와 FIPS는 미국 연방 기관을 주요 대상으로 하지만 민간 기업과 일반 조직도 참고할 수 있다. PIV는 미국 연방 체계이며, 민간 출입 카드가 같은 방식을 쓴다고 가정하지 않는다.
 - 데이터센터 등급 체계는 발행 기관마다 분류 기준·설계 요구·평가 범위·인증 방식이 다르다. 등급 명칭이나 숫자가 비슷해도 같은 수준으로 보지 않으며, 등급이나 인증을 받았다는 사실이 실제 운영 상태의 가용성과 보안을 보장하지는 않는다.
 - 국내 [ISMS-P](../governance-risk-compliance/compliance-audit.md) 인증 기준에도 보호구역 지정, 출입 통제, 정보시스템과 보호 설비, 보호구역 내 작업, 반출입 기기 통제, 업무 환경 보안을 다루는 물리 보안 분야가 있다.

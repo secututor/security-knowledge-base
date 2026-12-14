@@ -112,7 +112,7 @@ EPSS는 FIRST의 EPSS SIG(Special Interest Group)가 관리하는 **악용 예�
 CISA(Cybersecurity and Infrastructure Security Agency)의 KEV 목록은 **실제로 악용된 것이 확인된** 취약점의 목록이다.
 목록에 오르려면 CVE 번호가 있고, 실제 악용 증거가 있으며, 공급사 패치나 완화 조치 같은 실행 가능한 조치 방법이 있어야 한다.
 
-- 미국 연방 민간 행정부 기관에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지시(BOD(Binding Operational Directive)) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
+- 미국 연방 민간 행정부 기관에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지시(BOD:Binding Operational Directive) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
 - KEV는 "있다/없다"의 신호다. 목록에 없다고 악용되지 않는 것은 아니다. 목록은 확인된 사례만 담는다.
 
 ### 3.4 SSVC
@@ -122,7 +122,7 @@ CISA 버전은 아래 판단 요소를 차례로 물어 네 가지 결정 중 �
 
 | 판단 요소 | 값 |
 |-----------|----|
-| 악용 상태(Exploitation) | 없음 / 공개 개념 증명(PoC(Proof of Concept)) / 실제 악용(Active) |
+| 악용 상태(Exploitation) | 없음 / 공개 개념 증명(PoC:Proof of Concept) / 실제 악용(Active) |
 | 기술적 영향(Technical Impact) | 부분적 / 전체 |
 | 자동화 가능성(Automatable) | 예 / 아니오 |
 | 임무·복지 영향(Mission & Well-being) | 낮음 / 중간 / 높음 — 별도 판단 요소인 임무 보급도(Mission Prevalence, 조직 임무가 그 제품에 얼마나 기대는가)와 공공 복지 영향(Public Well-being Impact)을 합쳐 정한다 |
@@ -206,7 +206,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | 영역 | 점수화의 쓰임 |
 |------|----------------|
 | Web·API | 진단·버그 바운티 발견사항의 심각도(CVSS 또는 OWASP Risk Rating), 조치 기한 |
-| Cloud | 보안 설정 점검 도구(CSPM(Cloud Security Posture Management))가 내는 발견사항의 등급, 컨테이너 이미지 취약점의 EPSS·KEV 기반 우선순위 |
+| Cloud | 보안 설정 점검 도구(CSPM:Cloud Security Posture Management)가 내는 발견사항의 등급, 컨테이너 이미지 취약점의 EPSS·KEV 기반 우선순위 |
 | 5G | 망 장비·NF(Network Function) 소프트웨어 취약점의 CVSS 평가, 장비 공급사 보안 권고의 조치 우선순위 |
 | AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) |
 

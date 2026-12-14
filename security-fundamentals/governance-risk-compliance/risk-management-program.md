@@ -65,7 +65,7 @@ flowchart LR
 | 문서 | 범위 | 이 문서에서의 쓰임 |
 |------|------|-------------------|
 | *ISO 31000* | 분야를 가리지 않는 일반 위험 관리 지침(원칙·프레임워크·절차) | 조직 전체의 위험 관리 체계 뼈대 |
-| COSO ERM | 전략·성과와 통합한 경영 위험 관리(ERM(Enterprise Risk Management)) 프레임워크 | 경영 위험 관리와의 연결 |
+| COSO ERM | 전략·성과와 통합한 경영 위험 관리(ERM:Enterprise Risk Management) 프레임워크 | 경영 위험 관리와의 연결 |
 | *NIST SP 800-39* | 조직의 정보보안 위험 관리 구조(네 구성요소, 세 계층) | 보안 위험 관리 프로그램의 구조 |
 | *NIST SP 800-37 Rev. 2* | 정보 시스템과 조직의 RMF(Risk Management Framework) 수명주기 절차 | 시스템 계층의 통제 선택·평가·승인 절차 |
 | *NIST IR 8286* 시리즈 | 사이버보안 위험 관리와 ERM의 통합 | 보안 위험 등록부를 경영 위험으로 올리는 방법 |
@@ -242,13 +242,13 @@ flowchart BT
 
 | 문서 | 다루는 것 (요약) |
 |------|-----------------|
-| *NIST IR 8286* (본편) | 사이버보안 위험 관리와 ERM 통합의 전체 구조, 사이버보안 위험 등록부(CSRR(Cybersecurity Risk Register))와 경영 위험 등록부의 관계 |
+| *NIST IR 8286* (본편) | 사이버보안 위험 관리와 ERM 통합의 전체 구조, 사이버보안 위험 등록부(CSRR:Cybersecurity Risk Register)와 경영 위험 등록부의 관계 |
 | *NIST IR 8286A* | 위험 식별, 위험 시나리오 작성, 가능성·영향 추정 |
 | *NIST IR 8286B* | 위험 우선순위 결정, 대응 선택과 등록부 기록 |
 | *NIST IR 8286C* | 사이버보안 위험 정보를 기업 차원에서 통합·정규화·집계해 경영 위험 등록부·프로파일을 구성하고 거버넌스 감독에 쓰는 방법 |
-| *NIST IR 8286D* | 업무 영향 분석(BIA(Business Impact Analysis))으로 업무·자산의 중요도와 손실 영향을 분석해 위험 우선순위와 대응을 지원 |
+| *NIST IR 8286D* | 업무 영향 분석(BIA:Business Impact Analysis)으로 업무·자산의 중요도와 손실 영향을 분석해 위험 우선순위와 대응을 지원 |
 
-- 핵심 개념은 하위 조직·시스템 단위의 CSRR과 위험 프로파일을 정규화·집계해 경영 위험 등록부(ERR(Enterprise Risk Register))를 만들고, ERR을 바탕으로 경영 위험 프로파일(ERP(Enterprise Risk Profile))을 구성해 다른 경영 위험과 비교·우선순위화하는 흐름이다. CSRR은 단일 시스템만이 아니라 조직의 여러 단위에서 작성할 수 있고, ERR과 ERP는 서로 다른 산출물이다.
+- 핵심 개념은 하위 조직·시스템 단위의 CSRR과 위험 프로파일을 정규화·집계해 경영 위험 등록부(ERR:Enterprise Risk Register)를 만들고, ERR을 바탕으로 경영 위험 프로파일(ERP:Enterprise Risk Profile)을 구성해 다른 경영 위험과 비교·우선순위화하는 흐름이다. CSRR은 단일 시스템만이 아니라 조직의 여러 단위에서 작성할 수 있고, ERR과 ERP는 서로 다른 산출물이다.
 - 모니터링·보고·소통은 시리즈 전체에 걸친 활동이다.
 
 ### 5.4 RMF와 프로그램의 관계
@@ -259,7 +259,7 @@ flowchart BT
 |----------|------------------|
 | Prepare (조직·임무/업무 프로세스 수준) | 위험 관리 역할 지정, 위험 관리 전략과 위험 허용 수준 수립, 조직 차원의 위험 평가, 조직 맞춤 통제 기준선(Baseline)·CSF Profile(선택), 공통 통제 식별, 지속적 모니터링(Continuous Monitoring) 전략 등. 프로그램의 프레이밍과 직접 겹친다 |
 | Prepare (정보 시스템 수준) ~ Monitor | 시스템 계층에서 조직의 전략을 적용해 통제를 고르고 평가·승인·모니터링 |
-| Authorize | 권한을 위임받은 승인권자(AO(Authorizing Official))가 임무·업무 목적, 평가 결과, 통제 효과, 잔여 위험을 조직의 허용 수준에 비추어 시스템 운영이나 공통 통제 사용을 승인할지 결정 → [Risk Treatment 5.3 NIST RMF의 위험 수용](../threat-modeling/risk-treatment.md#53-nist-rmf의-위험-수용) |
+| Authorize | 권한을 위임받은 승인권자(AO:Authorizing Official)가 임무·업무 목적, 평가 결과, 통제 효과, 잔여 위험을 조직의 허용 수준에 비추어 시스템 운영이나 공통 통제 사용을 승인할지 결정 → [Risk Treatment 5.3 NIST RMF의 위험 수용](../threat-modeling/risk-treatment.md#53-nist-rmf의-위험-수용) |
 
 ### 5.5 점검 증거
 

@@ -38,7 +38,7 @@ Saltzer·Schroeder의 보호 설계 원칙 가운데 하나이며 → [Access Co
 |------|------|-------------|
 | 행위 (What) | 무엇을 할 수 있는가 | 읽기·쓰기·삭제·관리 권한을 나눈다. 와일드카드(`*`) 금지 |
 | 범위 (Where) | 어느 자원에 대해 | 전체 계정이 아니라 특정 프로젝트·네임스페이스·테이블 |
-| 시간 (When) | 언제, 얼마 동안 | 상시 권한 대신 필요할 때만 일시적으로 (JIT(Just-In-Time)) |
+| 시간 (When) | 언제, 얼마 동안 | 상시 권한 대신 필요할 때만 일시적으로 (JIT:Just-In-Time) |
 | 조건 (How) | 어떤 상황에서 | MFA(Multi-Factor Authentication) 인증, 관리 기기, 사내망에서만 |
 | 주체 (Who) | 누가 갖는가 | 사람·서비스마다 별도 계정, 공유 계정 금지 |
 
@@ -114,7 +114,7 @@ sequenceDiagram
 | 방법 | 내용 | 주의 |
 |------|------|------|
 | 정기 권한 검토 (Access Review) | 관리자·자원 소유자가 주기적으로 "이 사람에게 이 권한이 아직 필요한가" 확인 | 검토자가 내용을 보지 않고 일괄 승인(rubber-stamping)하기 쉽다 |
-| 사용 기반 정리 | 일정 기간 쓰지 않은 권한·역할·계정을 찾아 회수 | 분기·연간 작업, 재해 복구(DR(Disaster Recovery))처럼 드물게 쓰는 권한까지 지우면 장애 |
+| 사용 기반 정리 | 일정 기간 쓰지 않은 권한·역할·계정을 찾아 회수 | 분기·연간 작업, 재해 복구(DR:Disaster Recovery)처럼 드물게 쓰는 권한까지 지우면 장애 |
 | 이벤트 기반 회수 | 이동·퇴사·프로젝트 종료 이벤트에 맞춰 자동 회수 | 이벤트 연동이 빠진 시스템 |
 | 만료일 부여 | 임시 권한은 처음부터 만료일을 붙여 준다 | 만료 연장 요청이 습관화 |
 
@@ -157,17 +157,17 @@ sequenceDiagram
 |------|-------------------|
 | Web·API | 사용자 역할별 기능 제한, 객체 단위 인가(Authorization), 관리 API 분리 |
 | 클라우드 | 계정·프로젝트 분리, 권한 경계, 사용하지 않는 권한 정리, 루트 계정 사용 금지 |
-| 5G | NF(Network Function)는 필요한 서비스 소비자에게만 서비스 허용, NRF(Network Repository Function) 토큰의 scope를 필요한 서비스로 한정, 운영·관리 인터페이스(OAM(Operations, Administration and Maintenance)) 접근 분리 |
+| 5G | NF(Network Function)는 필요한 서비스 소비자에게만 서비스 허용, NRF(Network Repository Function) 토큰의 scope를 필요한 서비스로 한정, 운영·관리 인터페이스(OAM:Operations, Administration and Maintenance) 접근 분리 |
 | AI 에이전트 | 필요한 도구만 연결, 도구별 권한을 사용자 권한 이하로 제한, 쓰기·삭제·송금 같은 영향 큰 행동은 사람 확인 |
 
-- AI 에이전트에서 이 원칙은 "최소 행위 권한(Least Agency)"으로도 불린다. OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications 2025의 LLM06:2025 Excessive Agency는 에이전트에 필요 이상의 기능(도구), 권한, 자율성을 준 결과로 생기는 위험이며, 이 세 가지를 각각 줄이는 것이 대응이다.
+- AI 에이전트에서 이 원칙은 "최소 행위 권한(Least Agency)"으로도 불린다. OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications 2026의 LLM03:2026 Excessive Agency는 에이전트에 필요 이상의 기능(도구), 권한, 자율성을 준 결과로 생기는 위험이며, 이 세 가지를 각각 줄이는 것이 대응이다.
 
 ## 4. 보안 관점 (Security Relevance)
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | 상시 관리자 권한 | 계정 탈취(Account Takeover) 즉시 전체 장악 | JIT 접근, 관리자 수 최소화 |
-| 이동 시 이전 권한 미회수 | 권한 누적, 직무 분리(SoD(Separation of Duties)) 붕괴 | 이동 이벤트에 회수 연동, 정기 검토 |
+| 이동 시 이전 권한 미회수 | 권한 누적, 직무 분리(SoD:Separation of Duties) 붕괴 | 이동 이벤트에 회수 연동, 정기 검토 |
 | 퇴사 시 토큰·API 키 미폐기 | 퇴사 후 접근 지속 | 퇴사 절차에 세션·토큰·키 폐기 포함 |
 | "옆 사람과 똑같이" 권한 복사 | 그 사람의 누적 권한까지 복사 | 역할 기반 배정, 복사 금지 |
 | 와일드카드 권한 | 새 자원·기능에 자동 권한 | 행위·자원 명시 |
@@ -248,7 +248,7 @@ sequenceDiagram
 | *ISO/IEC 27002* | 접근 권한 관리, 특권 접근 권한 |
 | AWS CloudTrail 문서 | 관리 이벤트와 데이터 이벤트 기록 범위 |
 | Microsoft JEA(Just Enough Administration) 문서 | 제한된 관리 창구 |
-| OWASP Top 10 for LLM Applications 2025 | LLM06:2025 Excessive Agency |
+| OWASP Top 10 for LLM Applications 2026 | LLM03:2026 Excessive Agency |
 | *RFC 7643*, *RFC 7644* | SCIM 스키마와 프로토콜 |
 | Microsoft Entra PIM·Access Reviews, AWS IAM Access Analyzer, Google Cloud IAM Recommender 문서 | JIT 배정, 정기 검토, 사용 기반 분석과 한계 |
 

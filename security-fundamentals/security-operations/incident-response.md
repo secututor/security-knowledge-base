@@ -148,7 +148,7 @@ flowchart TD
 - 백업은 침해 이전의 정상 시점인지, 악성코드나 지속성 수단이 들어 있지 않은지, 무결성(Integrity)과 복원 가능성이 확인되었는지, 백업 시스템 자체가 침해되지 않았는지 검증한 뒤 쓴다. 공격자가 오래 머물렀다면 최근 백업에도 지속성 수단이 들어 있을 수 있다.
 - 서비스 중요도와 시스템 간 의존성을 고려해 **단계적으로** 되돌리고, 되돌린 시스템은 비정상적인 인증·네트워크·시스템 활동을 중심으로 한동안 **감시를 강화**한다. 재침투는 복구 직후에 자주 드러난다.
 - 업무 담당자와 함께 정상 동작을 확인한 뒤 사고 종료를 판단한다.
-- 복구 설계(복구 목표 시간(RTO(Recovery Time Objective))·시점, 격리된 백업, 재구축 절차)는 [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)에 있다.
+- 복구 설계(복구 목표 시간(RTO:Recovery Time Objective)·시점, 격리된 백업, 재구축 절차)는 [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)에 있다.
 
 ### 3.7 디지털 포렌식과 증거 보존
 
@@ -224,7 +224,7 @@ flowchart TD
 | 5G | 사업자 간 연결을 통한 공격, 가입자 정보 유출, 망 기능 침해 시 규제 보고와 사업자 간 협력 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트 주입으로 인한 데이터 유출, 모델·학습 데이터(Training Data) 오염 의심 시 모델 버전 되돌리기와 영향 분석 → [AI Security](../../ai-security/README.md) |
 | 공급망 | 사용 중인 소프트웨어·서비스 사업자의 침해 통보 대응, 영향 범위 확인 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
-| 제품 취약점 | 자사 제품의 취약점이 악용된 경우 제품 보안 조직(PSIRT(Product Security Incident Response Team))과 연계 → [Vulnerability Response](../secure-development/vulnerability-response.md) |
+| 제품 취약점 | 자사 제품의 취약점이 악용된 경우 제품 보안 조직(PSIRT:Product Security Incident Response Team)과 연계 → [Vulnerability Response](../secure-development/vulnerability-response.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -308,7 +308,7 @@ NIST는 관리 연속성을 증거를 취급한 사람, 수집·이전 시각, �
 
 ### 5.5 참고 절차서
 
-- CISA *Federal Government Cybersecurity Incident and Vulnerability Response Playbooks*는 미국 행정명령 14028에 따라 만들어진, 연방 민간 기관(FCEB(Federal Civilian Executive Branch))의 사고·취약점 대응 표준 절차다. 기관 간 대응 절차·조정·보고를 표준화하는 것이 목적이다. 민간 조직도 대응 절차와 조직 간 협력 체계를 설계할 때 참고할 수 있지만, 직접 적용되는 의무 절차는 아니다.
+- CISA *Federal Government Cybersecurity Incident and Vulnerability Response Playbooks*는 미국 행정명령 14028에 따라 만들어진, 연방 민간 기관(FCEB:Federal Civilian Executive Branch)의 사고·취약점 대응 표준 절차다. 기관 간 대응 절차·조정·보고를 표준화하는 것이 목적이다. 민간 조직도 대응 절차와 조직 간 협력 체계를 설계할 때 참고할 수 있지만, 직접 적용되는 의무 절차는 아니다.
 - FIRST(Forum of Incident Response and Security Teams) CSIRT(Computer Security Incident Response Team) Services Framework의 사고 관리 서비스 영역은 CSIRT가 제공할 수 있는 사고 관련 서비스를 정리한다 → [Security Operations Fundamentals 5.2 FIRST CSIRT Services Framework의 서비스 영역](security-operations-fundamentals.md#52-first-csirt-services-framework의-서비스-영역).
 
 ### 5.6 점검 증거

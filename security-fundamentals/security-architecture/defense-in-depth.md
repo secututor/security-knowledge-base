@@ -13,7 +13,7 @@
 이 문서는 세 가지를 다룬다.
 - 신원(Identity)·기기·네트워크·애플리케이션·데이터 계층별로 무엇을 두는가 ([3.1 계층별 통제](#31-계층별-통제))
 - 겹을 쌓을 때 통제의 **종류**를 어떻게 다양하게 하는가 ([3.3 통제 종류의 다양성](#33-통제-종류의-다양성))
-- 모든 겹이 한꺼번에 무너지는 단일 실패 지점(SPOF(Single Point of Failure))을 어떻게 찾고 없애는가 ([3.5 단일 실패 지점 제거](#35-단일-실패-지점-제거))
+- 모든 겹이 한꺼번에 무너지는 단일 실패 지점(SPOF:Single Point of Failure)을 어떻게 찾고 없애는가 ([3.5 단일 실패 지점 제거](#35-단일-실패-지점-제거))
 
 설계 원칙의 기초는 [Security Architecture Fundamentals](security-architecture-fundamentals.md), 네트워크를 나누는 방법은 [Network Segmentation](network-segmentation.md), 침해 이후 회복은 [Resilience & Recovery](resilience-recovery.md)에서 다룬다.
 
@@ -27,7 +27,7 @@
 |-----------|---------------|------------------|
 | 외곽 방화벽(Firewall) | 허용된 포트의 취약한 서비스, 내부자, 피싱으로 들어온 단말 | 내부 전체가 노출 |
 | 비밀번호 | 유출·재사용·추측 | 계정 탈취(Account Takeover) = 데이터 접근 |
-| 웹 방화벽(WAF(Web Application Firewall)) | 우회 페이로드, 규칙에 없는 로직 결함 | 애플리케이션 취약점(Vulnerability)이 그대로 악용 |
+| 웹 방화벽(WAF:Web Application Firewall) | 우회 페이로드, 규칙에 없는 로직 결함 | 애플리케이션 취약점(Vulnerability)이 그대로 악용 |
 | 백신·단말 보호 | 새로운 악성코드, 정상 도구를 악용한 공격 | 단말 침해를 아무도 모름 |
 | 암호화 | 키가 같은 곳에 저장, 정상 권한으로 복호화 | 저장소 접근 = 평문 접근 |
 
@@ -165,7 +165,7 @@ flowchart LR
 | 종류 | 의미 | 예 |
 |------|------|----|
 | 침해 측면 | 하나를 얻으면 많은 것이 열린다 | 전사 공용 관리자 계정, 모든 서비스가 쓰는 하나의 서명 키, 모든 서버에 배포된 같은 SSH(Secure Shell) 키, 디렉터리 서비스 관리자 권한 |
-| 가용성(Availability) 측면 | 하나가 멈추면 보안 기능이나 서비스 전체가 멈춘다 | 이중화되지 않은 IdP(Identity Provider), 단일 인가 서비스, 단일 키 관리 서비스(KMS(Key Management Service)), 단일 로그 수집기 |
+| 가용성(Availability) 측면 | 하나가 멈추면 보안 기능이나 서비스 전체가 멈춘다 | 이중화되지 않은 IdP(Identity Provider), 단일 인가 서비스, 단일 키 관리 서비스(KMS:Key Management Service), 단일 로그 수집기 |
 
 찾는 방법:
 1. 신원·키·관리 경로·공통 보안 서비스 목록을 만든다.

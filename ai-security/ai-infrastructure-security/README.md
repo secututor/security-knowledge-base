@@ -32,27 +32,27 @@ flowchart LR
 
 | 질문 | 다루는 내용 | 문서 |
 |------|-----------|:---:|
-| AI 인프라는 무엇으로 이루어지고 어디가 공격 표면인가? | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형·자체 운영), 신뢰 경계(Trust Boundary), 구조적 절충 | 01 |
-| 가속기와 클러스터는 어떻게 보호하는가? | 멀티테넌트 환경의 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 물리 환경 | 02 |
-| 모델 서버와 추론 API는 어떻게 보호하는가? | 인증·권한·쿼터, 입력 한계, 워크로드 격리, 서빙 구성요소의 노출, 가용성(Availability) 통제 | 03 |
-| 학습·배포 파이프라인은 어떻게 지키는가? | 데이터 수집·학습·평가·배포 흐름, 실험 환경, 승인·검증 게이트, 롤백, 계보 | 04 |
-| 모델 가중치와 데이터는 어떻게 지키는가? | 기밀성(Confidentiality)·무결성(Integrity), 암호화·키 관리, 비밀 관리(Secrets Management), 저장소 접근, 삭제 | 05 |
-| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원(Non-Human Identity), 기계 간 인증, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | 06 |
-| 무엇을 기록하고 어떻게 탐지·관리하는가? | AI 텔레메트리, 런타임 탐지, 취약점(Vulnerability)·패치·구성 변경, 노출 목록 | 07 |
-| AI 사고에서는 무엇을 멈추고 어떻게 되돌리는가? | 사고 분류, 격리 조치, 증거 보존(Evidence Preservation), 포렌식, 근절, 복구, 폐기 | 08 |
-| 실제 환경에는 어떻게 적용·점검하는가? | 환경별 적용, 아키텍처 검토, 점검 질문 | 09 |
+| AI 인프라는 무엇으로 이루어지고 어디가 공격 표면인가? | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형·자체 운영), 신뢰 경계(Trust Boundary), 구조적 절충 | [01](ai-infrastructure-fundamentals.md) |
+| 가속기와 클러스터는 어떻게 보호하는가? | 멀티테넌트 환경의 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 물리 환경 | [02](gpu-accelerator-security.md) |
+| 모델 서버와 추론 API는 어떻게 보호하는가? | 인증·권한·쿼터, 입력 한계, 워크로드 격리, 서빙 구성요소의 노출, 가용성(Availability) 통제 | [03](model-serving-inference-security.md) |
+| 학습·배포 파이프라인은 어떻게 지키는가? | 데이터 수집·학습·평가·배포 흐름, 실험 환경, 승인·검증 게이트, 롤백, 계보 | [04](mlops-llmops-pipeline-security.md) |
+| 모델 가중치와 데이터는 어떻게 지키는가? | 기밀성(Confidentiality)·무결성(Integrity), 암호화·키 관리, 비밀 관리(Secrets Management), 저장소 접근, 삭제 | [05](model-data-asset-protection.md) |
+| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원(Non-Human Identity), 기계 간 인증, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | [06](ai-workload-identity-access.md) |
+| 무엇을 기록하고 어떻게 탐지·관리하는가? | AI 텔레메트리, 런타임 탐지, 취약점(Vulnerability)·패치·구성 변경, 노출 목록 | [07](ai-telemetry-detection-posture.md) |
+| AI 사고에서는 무엇을 멈추고 어떻게 되돌리는가? | 사고 분류, 격리 조치, 증거 보존(Evidence Preservation), 포렌식, 근절, 복구, 폐기 | [08](ai-incident-response-recovery.md) |
+| 실제 환경에는 어떻게 적용·점검하는가? | 환경별 적용, 아키텍처 검토, 점검 질문 | [09](ai-infrastructure-in-practice.md) |
 
 ### 1.2 통제 계층
 
 | 계층 | 보호 대상 | AI에서 더 중요해지는 점 | 문서 |
 |------|---------|----------------------|:---:|
-| 물리·기반 | 시설, 전원·냉각, 가속기 서버 | 가속기 서버는 고밀도·고전력·고가인 경우가 많으며, 클라우드·클러스터 환경에서는 자원 공유와 물리적 접근 통제(Access Control)가 중요해짐 | 02 |
-| 가속기·클러스터 | GPU·가속기, 드라이버·펌웨어, 고속 상호 연결, 오케스트레이션 | 멀티테넌트 환경의 가속기 자원 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어 보안 갱신 | 02 |
-| 워크로드 | 컨테이너·VM, 모델 서버, 노트북·실험 환경 | 모델 파일과 직렬화 형식의 안전한 로딩, 대규모 의존성 관리, 실험·개발 환경의 권한과 격리 | 03, 04 |
-| 파이프라인 | 데이터 수집, 학습, 평가, 배포 | 학습·평가 데이터의 무결성과 출처가 모델 동작에 직접 영향을 미치므로(데이터가 실행 코드라는 뜻이 아님) 데이터 검증·승인·검증 게이트가 중요 | 04 |
-| 자산 | 모델 가중치, 데이터셋, 임베딩·벡터 저장소 | 모델 가중치는 복제·유출 시 지식재산과 보안상 손실을 낳을 수 있는 핵심 자산이며 접근·저장·배포 방식에 따라 위험이 달라 이를 통제해야 함 | 05 |
-| 신원·권한 | 워크로드·에이전트·도구·사람 | 서비스 계정(Service Account)·워크로드 신원(Workload Identity)·에이전트 같은 비인간 신원이 늘어날 수 있고, 에이전트·도구 연동에서는 위임 권한 사슬의 추적·제한이 중요 | 06 |
-| 관측·대응 | 텔레메트리, 탐지, 사고 대응 | 프롬프트·출력·추론 데이터가 로그에 포함되면 민감 정보 노출 위험이 있어 로그 최소화·마스킹·접근 통제가 필요. 모델 롤백·서비스 중지는 모든 플랫폼이 기본 제공하는 기능이 아니라 조직이 준비해야 할 대응 능력 | 07, 08 |
+| 물리·기반 | 시설, 전원·냉각, 가속기 서버 | 가속기 서버는 고밀도·고전력·고가인 경우가 많으며, 클라우드·클러스터 환경에서는 자원 공유와 물리적 접근 통제(Access Control)가 중요해짐 | [02](gpu-accelerator-security.md) |
+| 가속기·클러스터 | GPU·가속기, 드라이버·펌웨어, 고속 상호 연결, 오케스트레이션 | 멀티테넌트 환경의 가속기 자원 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어 보안 갱신 | [02](gpu-accelerator-security.md) |
+| 워크로드 | 컨테이너·VM, 모델 서버, 노트북·실험 환경 | 모델 파일과 직렬화 형식의 안전한 로딩, 대규모 의존성 관리, 실험·개발 환경의 권한과 격리 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
+| 파이프라인 | 데이터 수집, 학습, 평가, 배포 | 학습·평가 데이터의 무결성과 출처가 모델 동작에 직접 영향을 미치므로(데이터가 실행 코드라는 뜻이 아님) 데이터 검증·승인·검증 게이트가 중요 | [04](mlops-llmops-pipeline-security.md) |
+| 자산 | 모델 가중치, 데이터셋, 임베딩·벡터 저장소 | 모델 가중치는 복제·유출 시 지식재산과 보안상 손실을 낳을 수 있는 핵심 자산이며 접근·저장·배포 방식에 따라 위험이 달라 이를 통제해야 함 | [05](model-data-asset-protection.md) |
+| 신원·권한 | 워크로드·에이전트·도구·사람 | 서비스 계정(Service Account)·워크로드 신원(Workload Identity)·에이전트 같은 비인간 신원이 늘어날 수 있고, 에이전트·도구 연동에서는 위임 권한 사슬의 추적·제한이 중요 | [06](ai-workload-identity-access.md) |
+| 관측·대응 | 텔레메트리, 탐지, 사고 대응 | 프롬프트·출력·추론 데이터가 로그에 포함되면 민감 정보 노출 위험이 있어 로그 최소화·마스킹·접근 통제가 필요. 모델 롤백·서비스 중지는 모든 플랫폼이 기본 제공하는 기능이 아니라 조직이 준비해야 할 대응 능력 | [07](ai-telemetry-detection-posture.md), [08](ai-incident-response-recovery.md) |
 
 - 아래 계층이 침해되면 위 계층의 통제가 의미를 잃을 수 있다. 예를 들어 모델 저장소의 가중치가 바뀌면 서빙 계층의 입력 검증(Input Validation)이 엄격해도 변조된 모델이 응답한다 → [AI System Architecture & Lifecycle 2.2 아키텍처는 계층이다](../fundamentals/ai-system-architecture-lifecycle.md#22-아키텍처는-계층이다).
 - 이 표는 이 지식베이스의 설명용 정리이며 표준이 정한 계층 모델이 아니다. "AI에서 더 중요해지는 점"은 모든 AI 환경에 공통인 사실이 아니라 GPU·대규모 모델 운영 환경에서 두드러질 수 있는 경향이며, 단일 서버·자체 구축 클러스터·관리형 AI 클라우드·외부 API 사용 환경마다 통제 책임과 구현 방식이 다르다.
@@ -153,19 +153,19 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| AI 위험 관리(Risk Management) | 자발적 프레임워크 | *NIST AI RMF 1.0* — AI 위험 관리 틀. 인프라 통제의 위험 판단 근거로 참고 | 01 |
-| AI 공격 분류 | 분류·용어 자료 | *NIST AI 100-2 E2025* — 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어. 인프라 통제의 위협 근거로 참고 | 01, 03, 05 |
-| 보안 검증 | 커뮤니티 기반 검증 표준 | OWASP AISVS 1.01(정식 발표판 기준, 개발 중인 판은 기준에서 제외) — AI 시스템의 기술적 보안 요구사항(Security Requirements) 카탈로그. 인프라 보안 요구를 포함하며 장 구성은 원문 확인. 법적 지위나 국제표준과 같은 지위를 갖지 않음 | 03, 04, 05, 09 |
-| 공격 기법 | 지식 베이스 | MITRE ATLAS — AI 시스템 대상 공격 전술·기법·사례 | 07, 08 |
-| 개발 실무 | 지침 | *NIST SP 800-218*(SSDF) — 안전한 소프트웨어 개발 실천. *NIST SP 800-218A* — 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 | 04 |
-| 컨테이너 | 지침 | *NIST SP 800-190* — 애플리케이션 컨테이너 보안 지침 | 03, 04 |
-| 아키텍처 | 지침 | *NIST SP 800-207* — 제로 트러스트(Zero Trust) 아키텍처 | 01, 06 |
-| AI 안전한 배포·데이터 보안 | 정부 기관 공동 지침 | NSA 인공지능보안센터가 CISA·FBI와 협력국 사이버보안 기관과 함께 낸 공동 정보 시트 *Deploying AI Systems Securely*, 그리고 NSA·CISA·FBI와 협력국 기관의 *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* — AI 시스템 배포·데이터 보안에 관한 권고·모범 사례. 법적 의무가 아니며 계약·규제·내부 정책이 준수를 요구하면 해당 조직에는 별도 의무가 생길 수 있음 | 03, 05 |
-| 정보보호 관리체계 | 국제표준(요구사항, 인증 가능) | *ISO/IEC 27001*·*27002* — 정보보호 관리체계와 통제. AI 인프라의 일반 통제 틀로 참고. 유료 표준이므로 명칭·역할만 인용 | 01, 09 |
+| AI 위험 관리(Risk Management) | 자발적 프레임워크 | *NIST AI RMF 1.0* — AI 위험 관리 틀. 인프라 통제의 위험 판단 근거로 참고 | [01](ai-infrastructure-fundamentals.md) |
+| AI 공격 분류 | 분류·용어 자료 | *NIST AI 100-2 E2025* — 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어. 인프라 통제의 위협 근거로 참고 | [01](ai-infrastructure-fundamentals.md), [03](model-serving-inference-security.md), [05](model-data-asset-protection.md) |
+| 보안 검증 | 커뮤니티 기반 검증 표준 | OWASP AISVS 1.01(정식 발표판 기준, 개발 중인 판은 기준에서 제외) — AI 시스템의 기술적 보안 요구사항(Security Requirements) 카탈로그. 인프라 보안 요구를 포함하며 장 구성은 원문 확인. 법적 지위나 국제표준과 같은 지위를 갖지 않음 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md), [05](model-data-asset-protection.md), [09](ai-infrastructure-in-practice.md) |
+| 공격 기법 | 지식 베이스 | MITRE ATLAS — AI 시스템 대상 공격 전술·기법·사례 | [07](ai-telemetry-detection-posture.md), [08](ai-incident-response-recovery.md) |
+| 개발 실무 | 지침 | *NIST SP 800-218*(SSDF) — 안전한 소프트웨어 개발 실천. *NIST SP 800-218A* — 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 | [04](mlops-llmops-pipeline-security.md) |
+| 컨테이너 | 지침 | *NIST SP 800-190* — 애플리케이션 컨테이너 보안 지침 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
+| 아키텍처 | 지침 | *NIST SP 800-207* — 제로 트러스트(Zero Trust) 아키텍처 | [01](ai-infrastructure-fundamentals.md), [06](ai-workload-identity-access.md) |
+| AI 안전한 배포·데이터 보안 | 정부 기관 공동 지침 | NSA 인공지능보안센터가 CISA·FBI와 협력국 사이버보안 기관과 함께 낸 공동 정보 시트 *Deploying AI Systems Securely*, 그리고 NSA·CISA·FBI와 협력국 기관의 *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* — AI 시스템 배포·데이터 보안에 관한 권고·모범 사례. 법적 의무가 아니며 계약·규제·내부 정책이 준수를 요구하면 해당 조직에는 별도 의무가 생길 수 있음 | [03](model-serving-inference-security.md), [05](model-data-asset-protection.md) |
+| 정보보호 관리체계 | 국제표준(요구사항, 인증 가능) | *ISO/IEC 27001*·*27002* — 정보보호 관리체계와 통제. AI 인프라의 일반 통제 틀로 참고. 유료 표준이므로 명칭·역할만 인용 | [01](ai-infrastructure-fundamentals.md), [09](ai-infrastructure-in-practice.md) |
 
 - 성격 열의 구분은 [AI Governance & Risk 3. 기준 표준](../ai-governance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - **표준 요구사항과 구현 예시를 구분한다.** 관리체계 표준은 요구사항을 정할 뿐 특정 가속기 격리 기술이나 모델 롤백 구현을 지정하지 않는다.
-- **기술 통제와 제품 기능을 구분한다.** 신뢰 실행 환경(TEE(Trusted Execution Environment)), 가속기 메모리 격리, 모델 서명, 킬 스위치는 통제 수단이며 특정 제품이 이를 어떻게 제공하는지는 별도로 확인할 사항이다.
+- **기술 통제와 제품 기능을 구분한다.** 신뢰 실행 환경(TEE:Trusted Execution Environment), 가속기 메모리 격리, 모델 서명, 킬 스위치는 통제 수단이며 특정 제품이 이를 어떻게 제공하는지는 별도로 확인할 사항이다.
 - **적용 조건을 표시한다.** 단일 서버, 자체 구축 클러스터, 관리형 AI 클라우드, 외부 API 사용 환경은 통제 책임과 구현 방식이 다르다.
 - 유료 표준(*ISO/IEC*)은 원문을 옮기지 않고 명칭·역할·공개 요약만 둔다.
 - 기준판은 [AI Security 3. 기준 프레임워크 버전](../README.md#3-기준-프레임워크-버전)을 따르며, 그 표에 없는 자료는 각 문서가 인용한 판을 문서에 적는다. 공통 정의는 [AI Security References](../references/README.md)에 있다.
