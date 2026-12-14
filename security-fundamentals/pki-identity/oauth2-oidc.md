@@ -250,7 +250,7 @@ sequenceDiagram
 - Access Token은 JWT이며, JWS 서명 또는 MAC(Message Authentication Code)으로 보호된다.
 - 일반 웹 OAuth와 달리 **NF Instance ID, NF Type, 서비스 이름(Scope), 대상 NF(Audience)** 같은 네트워크 기능별 정보가 권한 판단의 핵심이다.
 - NF 간 통신은 mTLS로 보호되며, 토큰은 그 위에서 서비스 단위의 인가를 담당한다 → [TLS Overview](../cryptography/tls-overview.md)
-- 토큰 탈취·대상 검증 누락 같은 위협은 [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)에서 다룬다.
+- 토큰 탈취·대상 검증 누락 같은 위협은 [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -367,7 +367,7 @@ sequenceDiagram
 - 다음: [Token Security](token-security.md)
 - 연합 인증: [Federation & SSO](federation-sso.md)
 - API 취약점: [API Security](../web-app-security/api-security.md)
-- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)
+- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md)
 - 로드맵: [PKI & Identity](README.md)
 
 ## 출처

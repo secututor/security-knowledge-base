@@ -103,10 +103,10 @@ flowchart LR
 | 신뢰 경계 | 대표 위협 | 관련 문서 |
 |-----------|-----------|-----------|
 | UE ↔ 무선 구간 ↔ gNB | S: 가짜 기지국 / I: 가입자 식별자 노출 | [False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| UE ↔ Core(NAS:Non-Access Stratum) | T: 시그널링 메시지 변조 / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) |
-| NF ↔ NF(SBA 내부) | S: NF 위장 / E: 접근 토큰 오용, NF 간 과도한 신뢰 | [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/06-10-Inter-NF_Trust_Abuse.md) |
-| NF ↔ NRF | T: 탐색 결과 오염 / E: NRF 장악 | [NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/06-02-NF_Discovery_Poisoning.md), [NRF Compromise](../../5g-security/security-risks/06-sba-security/06-03-NRF_Compromise.md) |
-| RAN ↔ UPF(사용자 평면 터널) | S: 터널 패킷 위조 | [GTP-U Spoofing](../../5g-security/security-risks/05-core-security/05-09-GTP-U_Spoofing.md) |
+| UE ↔ Core(NAS:Non-Access Stratum) | T: 시그널링 메시지 변조 / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/README.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/README.md) |
+| NF ↔ NF(SBA 내부) | S: NF 위장 / E: 접근 토큰 오용, NF 간 과도한 신뢰 | [NF Impersonation](../../5g-security/security-risks/06-sba-security/README.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md), [Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
+| NF ↔ NRF | T: 탐색 결과 오염 / E: NRF 장악 | [NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/README.md), [NRF Compromise](../../5g-security/security-risks/06-sba-security/README.md) |
+| RAN ↔ UPF(사용자 평면 터널) | S: 터널 패킷 위조 | [GTP-U Spoofing](../../5g-security/security-risks/05-core-security/README.md) |
 
 - 5G는 **"망 내부라서 믿는다"는 가정**이 가장 위험하다. SBA 내부 NF 사이도 신뢰 경계로 그리고, 상호 인증과 토큰 기반 인가가 실제로 적용되는지 본다.
 - 상호 인증(상대 NF가 누구인가)과 토큰 기반 인가(그 NF가 이 서비스·작업을 해도 되는가)는 서로 다른 기능이다. 둘 중 하나만 있으면 위협이 남는다. 인증서 신원과 토큰 주체를 맞춰 보는 절차는 [Workload Identity 3.7 다른 영역에서의 사용](../pki-identity/workload-identity.md#37-다른-영역에서의-사용)에 있다.

@@ -256,7 +256,7 @@ API 서버 감사 로그는 **누가, 언제, 어느 자원에, 어떤 작업을
 
 | 영역 | 적용 |
 |------|------|
-| 5G | 망 기능이 컨테이너 형태로 배치되는 클러스터의 RBAC·네트워크 정책·노드 분리, 오케스트레이터 침해 위협 → [08-08. Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/08-08-Orchestrator_Compromise.md) |
+| 5G | 망 기능이 컨테이너 형태로 배치되는 클러스터의 RBAC·네트워크 정책·노드 분리, 오케스트레이터 침해 위협 → [08-08. Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | AI | 학습·서빙 클러스터의 고가 연산 노드 분리, 모델·데이터 Secret, 사용자 코드 실행 네임스페이스의 격리 → [AI Security](../../ai-security/README.md) |
 | Web·API | 서비스 공개 방식(부하 분산기·인그레스)과 내부 서비스의 네트워크 정책 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 
@@ -326,7 +326,7 @@ Kubernetes 침해는 **API 서버에 닿는 자격 증명과 넓은 RBAC**, 그�
 - 다음: [Serverless Security](serverless-security.md)
 - 워크로드 신원: [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)
 - 클라우드 IAM: [Identity & Access Management](../iam/README.md)
-- 5G 위협: [08-08. Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/08-08-Orchestrator_Compromise.md)
+- 5G 위협: [08-08. Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/README.md)
 - 로드맵: [Cloud Native Security](README.md)
 
 ## 출처

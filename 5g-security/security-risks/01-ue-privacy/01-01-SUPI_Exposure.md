@@ -1,202 +1,140 @@
-# 01-01. SUPI Exposure
+# 01-01. SUPI Exposure (SUPI 노출)
+
+> 약어: 3GPP=3rd Generation Partnership Project, TS=Technical Specification, TR=Technical Report, NIST=미국 국립표준기술연구소, ENISA=유럽연합 사이버보안청
 
 ## 1. 개요 (What)
 
-SUPI Exposure는 5G 가입자의 유일한 영구 식별자인 **SUPI(Subscription Permanent Identifier)**가 공격자에게 노출되는 문제다. SUPI는 4G의 IMSI에 대응하는 핵심 자산으로, SIM(USIM)에 저장되며 5G 보안 아키텍처의 신뢰 앵커(Trust Anchor) 역할을 한다. 5G는 설계 단계부터 SUPI가 무선 구간(Air Interface)에 평문으로 노출되지 않도록 고안되었다.
+SUPI Exposure는 5G 가입자의 영구 식별자인 **SUPI(Subscription Permanent Identifier)** 가 무선 구간이나 망 안의 시스템에서 허가되지 않은 쪽에 알려지는 문제다. SUPI는 4G의 IMSI(International Mobile Subscriber Identity)에 대응하는 식별자이고 가입자에게 하나가 할당된다. 5G는 단말이 SUPI를 평문으로 보내지 않고, 공개키로 은폐한 **SUCI(Subscription Concealed Identifier)** 로 보내도록 설계했다. 보호 구조의 원리는 [Subscriber Identity & Privacy](../../fundamentals/subscriber-identity-privacy.md)에 있고, 이 문서는 그 구조가 **어디서 약해지는가**를 다룬다.
 
-이를 위해 5G는 **SUCI(Subscription Concealed Identifier)**를 도입했다. SUCI는 비대칭 암호화(ECIES)로 SUPI를 은폐한 식별자로, 평문 IMSI를 무선 구간에 그대로 노출했던 4G의 구조적 결함을 해결한다. 5G 표준은 초기 접속 시 오직 암호화된 SUCI만 전송하도록 규정한다.
+- SUPI가 노출되어도 가입자 키가 유출되는 것은 아니다. 인증의 신뢰 기반은 식별자가 아니라 USIM(Universal Subscriber Identity Module)과 홈망이 공유하는 가입자 키다.
+- 그러나 SUPI는 쉽게 바뀌지 않는 식별자라서, 한 번 알려지면 이후 위치·이동 추적과 표적을 정한 공격의 입력으로 계속 쓰일 수 있다.
+- 노출은 크게 세 경로에서 생긴다: SUCI가 은폐되지 않는 설정(Null 방식), 5G가 아닌 접속(4G) 경로, 망 안에서 SUPI를 처리하는 시스템(로그·분석)이다.
 
-그럼에도 설정 오류(Null-Scheme), 초기 비암호화 시그널링 구간, 가짜 기지국 유인 등으로 SUPI가 노출되면 그 파급력은 크다. 단순 개인정보 유출을 넘어 5G 신뢰 모델이 무력화되고, 위치·신원(Identity) 추적, Paging Attack·Targeted DoS·Signaling Spoofing 같은 고도화된 후속 표적 공격의 발판이 마련된다.
-
-### 1.1 가입자 식별자 포맷 및 필드 구조
-
-**SUPI 포맷 (*3GPP TS 23.003*)** — SUPI 구조와 IMSI 매핑
-
-```text
-+-------------------------------------------------------------------+
-|                    SUPI Format (3GPP TS 23.003)                   |
-+-------------------+-------------------+---------------------------+
-|    MCC (3 dgt)    |  MNC (2 or 3 dgt) |       MSIN (9-10 dgt)     |
-| (Mobile Cntry Cd) | (Mobile Ntwk Cd)  |  (Subscr Stn Ident Nbr)   |
-+-------------------+-------------------+---------------------------+
-|              Plaintext Area           |  ★ Target for Encryption ★|
-+---------------------------------------+---------------------------+
-```
-
-**SUCI 포맷 (*3GPP TS 23.003* / *TS 33.501*)** — 데이터 구조는 *TS 23.003*, 보안 아키텍처(Subscription Identifier Privacy)는 *TS 33.501*이 정의한다.
-
-```text
-+--------------------------------------------------------------------------------------------------------------------------+
-|                                         SUCI Format (3GPP TS 23.003 / TS 33.501)                                         |
-+-----------+------------+------------+-------------------+----------------------+--------------------+--------------------+
-| SUPI Type |    MCC     |    MNC     | Routing Indicator | Protection Scheme ID | Home Net PK ID     |   Scheme Output    |
-| (1 Byte)  |  (3 dgt)   | (2-3 dgt)  |    (4 Hex dgt)    |       (1 Byte)       |     (1 Byte)       |  (Var-Length Bytes)|
-+-----------+------------+------------+-------------------+----------------------+--------------------+--------------------+
-| Type ID   | Country    | Network    | Target UDM/AUSF   | Crypto Algorithm ID  | Public Key Version | Encrypted MSIN     |
-| (e.g. 0)  | Code       | Code       | Routing Code      | (0x0:Null, 0x1/2:EC) | Number of HN       | (Ciphertext + MAC) |
-+-----------+------------+------------+-------------------+----------------------+--------------------+--------------------+
-|<----------------------- Plaintext Area (Header for Routing) ------------------------------------->|<-- Encrypted Area -|
-```
-
-**Protection Scheme ID 규격 (*3GPP TS 33.501*)**
-
-- `0x0`: Null-Scheme (No Encryption)
-- `0x1`: Profile A (ECIES Sequence — Curve25519)
-- `0x2`: Profile B (ECIES Sequence — Secp256r1)
-
-> MCC와 MNC는 홈 네트워크(HN)로의 정확한 패킷 라우팅을 위해 반드시 평문(Plaintext)으로 유지되어야 한다. 실제 암호화 대상은 MSIN이다.
-
-### 1.2 End-to-End 은폐/복원 흐름
-
-SUCI 생성(Calculation)과 복호화(De-concealment) 절차(ECIES 연산 포함)는 *TS 33.501*에 정의된다.
-
-```text
-[ User Equipment (UE) ]
-  │  (3GPP TS 33.501 - ECIES Calculation)
-  ├─ 1. Generate Raw SUPI (TS 23.003)
-  │     └─ [ MCC: 450 ] [ MNC: 05 ] [ MSIN: 01012345678 ]
-  │
-  ├─ 2. Asymmetric Encryption via ECIES (Home Net Public Key)
-  │     └─ MSIN --------------------------------------------┐
-  │                                                         ▼
-  ├─ 3. Construct SUCI Packet (TS 23.003)             [ Scheme Output ]
-  │     └─ [ 0x0 | 450 | 05 | 0001 | 0x1 | 0x01 | 8f9a2b...c3d4e5f ]
-  │
-  └─( Air Interface : 3GPP TS 38.331 RRC / TS 24.501 NAS )──┐
-                                                            │
-                                                            ▼
-[ Home Network (5G Core UDM / SIDF) ]
-  │  (3GPP TS 33.501 - De-concealment via SIDF)
-  ├─ 1. Receive SUCI & Route Packet by Header (MCC: 450, MNC: 05)
-  │
-  ├─ 2. Asymmetric Decryption via ECIES (Home Net Private Key at SIDF)
-  │     └─ [ Scheme Output ] ───────────( Decrypt )────────┐
-  │                                                        ▼
-  └─ 3. Restore Original SUPI                         [ MSIN: 01012345678 ]
-        └─ [ MCC: 450 ] [ MNC: 05 ] [ MSIN: 01012345678 ]
-```
-
-> 핵심: UE는 HN 공개키로 MSIN만 암호화해 SUCI를 만들고, 라우팅용 헤더(MCC/MNC 등)는 평문으로 남긴다.
-> HN의 SIDF(Subscription Identifier De-concealing Function)만이 개인키로 복호화해 원본 SUPI를 복원할 수 있다.
+| 이 문서에서 | 위치 |
+|-------------|------|
+| 무엇이 노출 대상인가 | [2. 공격 대상](#2-공격-대상-target) |
+| 왜 노출이 가능한가 | [3. 취약점](#3-취약점-why-possible) |
+| 어떤 조건에서 성립하는가 | [4. 공격 시나리오](#4-공격-시나리오-attack-scenario) |
+| 무엇이 영향을 받는가 | [5. 영향](#5-영향-impact) |
+| 어떻게 줄이고 확인하는가 | [6. 대응 방안](#6-대응-방안-countermeasure) |
 
 ## 2. 공격 대상 (Target)
 
-| 대상 | 설명 |
-|------|------|
-| UE (USIM) | SUPI 저장 및 SUCI 생성 로직 |
-| RAN (Uu 무선 구간) | UE ↔ gNB 초기 접속/식별자 전송 구간 |
-| 초기 NAS 시그널링 | NAS SMC(Security Mode Control) 완료 이전 구간 |
-| HN / UDM(SIDF) | SUCI 복호화 및 SUPI 복구 지점 |
+| 대상 | 노출되는 것 | 설명 |
+|------|-------------|------|
+| 무선 구간(단말–기지국) | SUCI 또는 평문 식별자 | 접속 초기 단계는 보안 컨텍스트가 만들어지기 전이라 일부 정보가 평문으로 오간다 |
+| 단말의 SUCI 설정 | 보호 방식 선택 | 홈망 공개키·보호 방식 설정이 은폐 여부를 정한다 |
+| 홈망의 가입자 프로파일·공개키 프로비저닝 | 보호 방식, 공개키 | 잘못 설정되면 은폐가 꺼지거나 복원이 실패한다 |
+| 4G 접속 경로 | IMSI | 5G의 SUCI 체계가 아니라 4G의 식별 절차가 적용된다 |
+| 망 안 시스템(로그·분석·고객 지원) | 복원된 SUPI | 코어에서 SUPI를 처리하는 것은 정상이지만, 필요 없는 곳에 복제되면 노출 면이 된다 |
 
-핵심 표면은 **상호 인증(5G-AKA)과 보안 컨텍스트가 아직 확립되기 전인 초기 접속·등록 구간**이다. 이 구간에서 암호화가 누락되거나 우회되면 SUPI가 그대로 노출된다.
+- 노출 대상의 핵심은 **SUCI가 만들어지고 전송되는 초기 접속 구간**과 **복원된 SUPI를 다루는 망 안 시스템**이다.
+- SUCI에서 홈망 식별자와 라우팅 지시자는 라우팅에 필요해 평문으로 남는다. 이는 "어느 사업자의 가입자인가"를 드러내지만 SUPI 노출은 아니다([Subscriber Identity & Privacy 3.1 SUCI의 구성](../../fundamentals/subscriber-identity-privacy.md#31-suci의-구성)).
 
 ## 3. 취약점 (Why possible)
 
-SUPI 노출을 유발하는 핵심 메커니즘은 크게 세 가지다.
+노출 경로마다 원인의 성격이 다르다. 표준이 허용한 선택, 사업자 설정, 구현·운영을 구분해서 본다.
 
-1. **Null-Scheme (운영 설정 오류)**: *3GPP TS 33.501*이 테스트 목적으로 정의한 `0x0(Null-Scheme)`이 상용 환경에서 활성화된 경우다. PKI 프로비저닝 실패나 설정 오류로 암호화가 누락되면, 패킷은 SUCI 형식을 띠지만 내부에는 평문 SUPI가 담겨 무선 스니핑에 노출된다.
-2. **초기 비암호화 구간 (Initial Unprotected Signaling)**: 초기 NAS 등록 절차 중 NAS SMC 완료 이전의 보안 공백을 악용한다. 암호화 키 수립 전 전송되는 Registration Request 내 식별자·보안 역량(Capability) 정보가 중간자 공격(MITM)에 탈취될 수 있다.
-3. **가짜 기지국 유인 (Rogue gNB / FBS)**: 공격자가 고출력 가짜 기지국으로 단말 접속을 유도한 뒤 Identity Request를 보낸다. 단말이 SUCI 표준 절차를 우회해 예외 처리(Legacy Fallback)를 수행하도록 유도하면, 단말이 스스로 평문 SUPI를 응답(Catching)하게 만들 수 있다.
+| 경로 | 원인 | 성격 | 성립에 필요한 조건 |
+|------|------|------|---------------------|
+| Null 방식 | SUCI의 보호 방식으로 은폐하지 않는 Null 방식이 정의되어 있다. Null 방식은 SUCI 형식을 쓰지만 SUPI를 은폐하지 않으며 방식 출력에 가입자 식별 부분이 평문으로 들어간다 | 표준 기능이며 사용 조건은 규격이 정한다. 일반 상용 가입자에게 설정되는 것은 규격 위반이 아니라 보안 권고에 어긋나는 사업자 설정이다 | UE는 ① 홈망이 Null 방식을 쓰도록 설정한 경우(사업자 설정), ② 홈망 공개키가 프로비저닝되지 않은 경우(프로비저닝), ③ 선택한 PLMN(Public Land Mobile Network)에 대한 5G-GUTI가 없는 상태의 비인증 긴급 세션(규격상 예외)에서 Null 방식으로 SUCI를 만든다. ①·②는 홈망의 설정·프로비저닝 책임과 이어지고, ③은 사업자 설정 오류가 아니다 |
+| 공개키·프로파일 설정 | UE에 프로비저닝된 홈망 공개키와 홈망 SIDF의 개인키가 짝을 이루지 않거나, 키 식별자·보호 방식 설정이 맞지 않는다 | 사업자 운영·프로비저닝 | 공개키가 프로비저닝되지 않으면 규격상 Null 방식이 쓰일 수 있다. 키가 있으나 잘못 설정된 경우는 자동으로 Null 방식이 되는 것이 아니라 SUCI 복원이나 후속 등록·인증 실패로 나타날 수 있다 |
+| 4G 접속 | 4G EPS(Evolved Packet System) 접속에는 5G의 SUCI 보호가 적용되지 않는다. UE가 유효한 GUTI(Globally Unique Temporary Identity)를 갖지 않으면 Attach Request에 IMSI를 직접 포함할 수 있고, 임시 식별자를 제시했으나 MME(Mobility Management Entity)가 가입자를 확인하지 못하면 식별 절차로 IMSI를 요청할 수 있다. NAS 보안이 설정되기 전의 이 구간에서 IMSI가 평문으로 노출될 수 있다 | 4G EPS 규격의 절차 | 단말이 LTE 셀에 접속하는 상황(연동·이동 구성, 공격자의 유도 등). 유효한 GUTI로 접속하면 IMSI가 항상 노출되는 것은 아니다 |
+| 가짜 기지국 | UE는 초기 접속 전에 개별 기지국의 신원을 상호 인증하는 절차를 수행하지 않는다. 5G의 가입자 인증은 홈망과 UE 사이의 인증이며, 접속을 제공하는 개별 기지국의 신원을 직접 인증하는 것과 다르다 | 접속 구조의 특성 | 공격자가 단말 근처에서 가짜 기지국을 운용할 수 있고 단말이 그 셀을 선택한다. 이것만으로 SUPI가 얻어지지는 않으며 위의 Null 방식·4G 경로 같은 추가 조건이 필요하다 |
+| 망 안 복제 | 복원된 SUPI가 업무상 필요하지 않은 로그·분석·지원 시스템에 평문으로 쌓인다 | 구현·운영(사업자 내부의 데이터 처리·접근 통제(Access Control) 문제) | 해당 시스템에 평문 SUPI가 보관되어 있고 공격자가 그 데이터에 접근할 수 있음 |
 
-**4G와의 차이**: 4G는 평문 IMSI를 무선 구간에 노출하는 구조였으나, 5G는 SUCI(ECIES) 도입으로 이를 원천 차단하도록 설계됐다. 다만 위 세 메커니즘처럼 설정·구현·절차상의 갭이 남으면 5G에서도 노출이 발생한다.
+**4G와의 차이.** 4G에서는 유효한 임시 식별자가 없는 초기 접속 같은 상황에서 IMSI가 평문으로 노출될 수 있었다. 5G는 이를 SUCI로 줄이도록 설계했다. 다만 위 표처럼 Null 방식, 4G 접속, 망 안 복제가 남기 때문에 5G 표준이 있다고 해서 모든 가입자가 보호되는 것은 아니다.
 
 ## 4. 공격 시나리오 (Attack Scenario)
+
+| 시나리오 | 공격자 위치·능력 | 성립 조건 | 얻는 것 |
+|----------|-----------------|-----------|---------|
+| A. 무선 구간 수동 관찰 | 단말 근처의 무선 수신 능력 | 대상 단말이 Null 방식 SUCI를 보냄 | 평문 가입자 식별 부분(IMSI 형식 SUPI에서는 MSIN). 평문 홈망 식별 정보와 결합해 SUPI를 구성할 수 있다 |
+| B. 가짜 기지국 유인 | 근처에서 가짜 기지국 운용 | 단말이 그 셀을 선택하고, ① Null 방식이거나 ② LTE로 이동한 뒤 4G의 IMSI 식별 절차가 일어남. 5G SA(Standalone) 단말이 LTE로 가려면 단말의 LTE 지원, RAT(Radio Access Technology) 선택·재선택 조건, 망 구성, 공격자의 유도 능력이 맞아야 하며 모든 단말에 보편적으로 성립하는 동작은 아니다. 5G NSA(Non-Standalone)는 LTE를 앵커로 쓰는 구조라 따로 평가한다 | 평문 영구 식별자(Null 방식의 가입자 식별 부분 또는 IMSI) |
+| C. 망 안 시스템 접근 | 로그·분석 시스템에 대한 권한(내부자 또는 침해 후) | 평문 SUPI가 해당 시스템에 보관되어 있고 공격자가 그 데이터에 접근할 수 있음 | 접근한 범위에 저장된 가입자의 SUPI(계정 권한·접근 통제·보유 기간에 따라 범위가 다름) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
 sequenceDiagram
-    participant Attacker as 공격자
-    participant UE as UE (단말)
-    participant FBS as False Base Station
-    participant HN as HN / UDM(SIDF)
-
-    Note over Attacker,FBS: 고출력 가짜 기지국 구동
-    UE->>FBS: 셀 선택 / 접속 시도
-    FBS-->>UE: Identity Request (Legacy Fallback 유도)
-    alt Null-Scheme 또는 Fallback 성공
-        UE->>FBS: 평문 SUPI 응답 (Catching)
-        Note over Attacker: SUPI 수집 → 추적·표적 공격
-    else 정상 SUCI 절차
-        UE->>HN: 암호화된 SUCI 전송
-        HN-->>HN: SIDF가 개인키로 복호화 → SUPI 복구
+    participant UE as 단말 UE
+    participant FBS as 가짜 기지국
+    Note over FBS: 공격자가 가짜 기지국 운용
+    UE->>FBS: 셀 선택·접속 시도
+    FBS-->>UE: 식별 요청
+    alt 비-Null 방식 SUCI
+        UE->>FBS: SUCI (가입자 식별 부분은 은폐)
+        Note over FBS: 홈망 식별 정보만 보임
+    else Null 방식 또는 4G 접속
+        UE->>FBS: 평문 식별자 (가입자 식별 부분 또는 IMSI)
+        Note over FBS: 영구 식별자 수집
     end
 ```
 
-단계 설명:
-1. 공격자가 강한 신호의 가짜 기지국으로 단말 접속을 유도한다.
-2. FBS가 Identity Request를 보내 SUCI 절차 우회(Legacy Fallback)를 유도한다.
-3. Null-Scheme이 활성화됐거나 우회가 성공하면 단말이 평문 SUPI를 응답한다.
-4. 공격자는 수집한 SUPI로 위치 추적, Paging Attack, Targeted DoS 등 후속 공격을 수행한다.
+텍스트 설명: 공격자가 가짜 기지국으로 단말의 접속을 유도하고 식별 정보를 요청한다. 비-Null 방식 SUCI를 쓰는 단말은 가입자 식별 부분이 은폐된 값으로 응답하므로 영구 식별자를 얻기 어렵다. Null 방식이거나 단말이 4G로 접속한 경우에는 평문 식별자가 노출될 수 있다. 이 그림은 시나리오 B의 설명용 모델이다.
+
+- 시나리오 A와 B는 **공격자가 무선 범위 안에 있어야** 하고, 영향은 해당 조건의 단말·가입자에 한정된다.
+- 시나리오 C는 무선과 무관하며 영향 범위가 한 번에 넓다. 접근 권한 통제와 로그 설계의 문제다.
+- 공격자가 SUPI를 얻은 뒤 하는 일(위치 추정, 특정 가입자를 겨냥한 후속 시도)은 별도의 조건이 필요하며, 이 문서는 노출 자체까지를 다룬다.
 
 ## 5. 영향 (Impact)
 
-| 관점 | 영향 |
-|------|------|
-| 기밀성 (Confidentiality) | 영구 식별자 SUPI 노출 → 가입자 신원 유출 |
-| 무결성 (Integrity) | 탈취된 식별자 기반 Signaling Spoofing 가능 |
-| 가용성 (Availability) | Targeted DoS, Paging Attack 등 후속 공격의 발판 |
-| 프라이버시 (Privacy) | 이동 경로·체류 장소·통신 패턴에 대한 정밀 추적·감시 |
+| 관점 | 영향 | 조건 |
+|------|------|------|
+| 기밀성(Confidentiality) | 영구 가입자 식별자 노출 → 가입자 구독 식별정보 유출. 사업자 가입자 정보나 외부 데이터와 결합되면 실제 가입자 신원 식별로 이어질 수 있다 | 노출 경로에 해당하는 가입자·단말에 한정(시나리오 C는 접근한 범위) |
+| 프라이버시(Privacy) | 동일한 값이 노출되면 반복 관찰 결과를 연결할 수 있고, 관찰 시점·셀 정보와 결합하면 이동·체류 패턴을 추정할 수 있다 | Null 방식 SUCI나 4G의 평문 IMSI가 반복 관찰되는 경우. 실제 추적에는 반복 관찰과 위치·시간 정보의 확보가 필요하다. 비-Null 방식 SUCI는 계산마다 새 임시 키를 쓰므로 반복 관찰로 같은 SUPI를 직접 확인하기 어렵다(규격은 일정 조건에서 저장된 SUCI 재사용을 허용) |
+| 무결성(Integrity)·가용성(Availability) | 식별자를 알게 된 공격자가 특정 가입자를 겨냥한 후속 시도를 준비할 수 있음 | 후속 공격의 성립은 별도 조건에 달려 있다 |
 
-SUPI는 영구 식별자이므로 한 번 노출되면 재발급이 어렵고, 신뢰 앵커가 붕괴되어 통신 인프라의 신뢰 모델 전반이 위협받는다.
+- SUPI 노출은 **가입자 키 유출이나 인증 우회와는 다른 문제**다. SUPI는 가입자를 식별하는 값이고 장기 비밀키 K는 별도 정보로 변조 방지 보안 하드웨어에서 보호된다. SUPI를 안다는 사실만으로 K가 드러나거나, 인증 응답을 위조하거나, 인증을 우회하거나, 계정·세션을 직접 탈취할 수 있는 것은 아니다. 다만 식별정보가 다른 데이터와 결합되면 추적과 표적형 공격에 쓰일 수 있어 가볍게 볼 문제는 아니다.
+- 영구 식별자는 임시 식별자와 달리 갱신으로 무효화되지 않는다. 그래서 노출의 영향이 오래 갈 수 있다.
 
 ## 6. 대응 방안 (Countermeasure)
 
-**표준·기술적 통제**
-- 상용 환경에서 Null-Scheme(`0x0`) 사용 금지, 반드시 Profile A/B(ECIES) 적용
-- HN 공개키의 올바른 프로비저닝 및 키 버전(Home Net PK ID) 관리
-- Encrypted NAS Container(Protected Initial NAS)로 초기 단계 민감 필드 암호화 (Rel-16/17)
-- Security Mode Command 교환 시 초기 메시지 무결성 사후 검증 → Downgrade 공격 탐지·차단
-- 관련: [01-03 SUCI Null Scheme](01-03-SUCI_Null_Scheme.md), [01-04 SUCI Misconfiguration](01-04-SUCI_Misconfiguration.md), [01-05 False Base Station](01-05-False_Base_Station.md)
+### 6.1 예방
 
-**탐지·운영 통제**
-- SUCI가 아닌 평문 SUPI 전송 여부 모니터링 (설정 오류 조기 탐지)
-- 비정상 셀·Identity Request 패턴 모니터링으로 FBS 유인 탐지
-- SBA/Zero Trust 원칙 적용 — 하드웨어 신뢰 뿌리(Root of Trust)와 결합해 가상화·클라우드 인프라 취약점(Vulnerability)까지 통합 관리
+| 통제 | 구분 | 효과가 성립하는 조건과 한계 |
+|------|------|------------------------------|
+| 일반 상용 가입자에 비-Null 보호 방식(Profile A·B 등) 적용 | 표준이 정의한 기능, 홈망 설정·보안 정책(Security Policy) | 홈망 공개키·키 식별자·보호 방식이 USIM에 올바르게 프로비저닝되고 홈망 SIDF의 개인키·처리 설정과 맞아야 한다. 표준이 일반 상용 가입자에게 특정 프로파일 적용을 의무화하는 것은 아니며 Profile A·B 선택은 홈망의 운영 결정이다. Null 방식은 규격 예외 조건과 사업자 설정을 구분해 관리한다 |
+| 공개키·키 식별자·보호 방식의 일관성 검증, 키 교체(Key Rotation) 절차 | 사업자 운영 | 단말과 홈망 SIDF(Subscription Identifier De-concealing Function)의 프로파일이 같아야 한다 |
+| 4G 연동 구성 점검 | 사업자 운영 | 4G 접속에는 5G의 SUCI 보호가 적용되지 않는다. 유효한 GUTI 사용 여부와 식별 절차 조건에 따라 노출 여부가 달라지므로, 5G SA뿐 아니라 LTE 연동·NSA 구조의 식별정보 처리 경로를 별도로 점검한다 |
+| 망 안 시스템에서 식별정보 최소화(수집 제한, 마스킹, 가명 처리(Pseudonymization), 접근 통제(Access Control), 보유 기간 제한) | 사업자 운영 | 업무상 필요한 곳에서는 복원된 SUPI를 처리해야 한다. 필요 없는 곳으로 복제하지 않는 것이 목표다 |
+| 임시 식별자 재할당(초기 등록·이동 등록 갱신·페이징 응답 시 서비스 요청에서는 재할당 요구, 주기적 등록 갱신에서는 권고) | 표준 요구(shall)와 권고(should), 추가 재할당은 구현 선택 | 임시 식별자의 장기 연결 가능성을 줄이는 통제이며 SUPI 노출 자체를 막지는 않는다 → [01-07 Temporary Identity Tracking](README.md) |
 
-## 7. 3GPP / O-RAN 표준
+### 6.2 탐지
 
-*TS 33.501*
+- 홈망에서 Null 방식 SUCI를 수신하는 비율과 대상 가입자를 관찰해 설정 오류를 일찍 찾는다.
+- 비정상 식별 요청 패턴과 셀 환경 이상을 모니터링해 가짜 기지국 유인 시도를 찾는다 → [01-05 False Base Station](01-05-False_Base_Station.md).
+- 식별정보가 쌓이는 시스템에 대한 접근 기록을 점검한다.
 
-> 상세 정의는 [12. 3GPP / O-RAN 표준](../../references/3gpp-standards/README.md) 참조.
->
-> - ***TS 33.501***: 5G 보안 아키텍처. SUCI 생성을 위한 ECIES 프로파일(Profile A: Curve25519 / Profile B: secp256r1)과 SIDF 복호화 절차, Encrypted NAS Container를 정의한다.
-> - ***TS 23.003***: SUPI/SUCI의 필드 구조·비트 할당 규격 정의 (MSIN이 암호화 핵심 대상).
-> - ***TS 24.501*** (NAS) / ***TS 38.331*** (RRC): 식별자 교환 및 보안 모드 설정 등 시그널링 규격.
+### 6.3 점검
 
-## 8. 관련 US 가이드라인
+- 가입자 프로파일의 보호 방식, 홈망 공개키 프로비저닝 상태, 4G 연동 구성, 로그·분석 시스템의 식별정보 보관 현황을 점검한다. 방법은 [5G Security in Practice 3.4 발견사항 정리 예](../../fundamentals/5g-security-in-practice.md#34-발견사항-정리-예)에 있다.
+- 점검은 **표준이 요구하는 것**과 **사업자가 정한 정책**을 나눠 적는다. Null 방식은 규격이 정한 조건에서 허용되므로 모든 사용을 "표준 위반"으로 보고하지 않는다. 일반 상용 가입자에게 설정된 경우를 보안 정책에 어긋나는 후보로 보고, 비인증 긴급 세션 같은 규격 예외와 구분한다.
 
-US-2
+## 7. 관련 표준·자료
 
-> 상세 정의는 [14. US 보안 가이드라인](../../references/nist-series/README.md) 참조. US-2(*NIST CSWP 36A*)는 SUCI를 통한 가입자 식별자 보호를 다룬다.
->
-> - ***CSWP 36A***: 상용 환경에서 Null-Scheme 사용을 엄격히 금지하고, HN 공개키 관리 체계를 강화한다. 3GPP가 Optional로 둔 보안 기능을 Mandatory로 전환하는 관점.
-> - ***CSWP 36F***: 초기 NAS 보안 강화(Encrypted NAS Container, 무결성 사후 검증)를 통해 Downgrade 공격을 차단한다.
+| 구분 | 자료 | 이 문서에서의 쓰임 |
+|------|------|--------------------|
+| 3GPP | *3GPP TS 33.501* | SUCI 은폐·복원 절차와 보호 방식 |
+| 3GPP | *3GPP TS 23.003* | SUPI·SUCI 형식 |
+| 3GPP | *3GPP TS 24.501* | 5GS NAS에서의 식별자 교환 |
+| 3GPP | *3GPP TS 24.301* | 4G EPS의 Attach·식별 절차 |
+| 3GPP | *3GPP TR 33.809* | 가짜 기지국 위협 연구 |
+| 미국 | NIST CSWP 36A, NIST CSWP 36F(초안) | SUCI를 통한 식별자 보호, 초기 NAS 메시지 보안 |
+| 유럽 | ENISA 위협 지형 | 식별자 노출·추적을 5G 위협의 한 항목으로 정리 |
+| 논문 | P1, P2 | 5G SA 공격 표면(Attack Surface) 조사 |
 
-## 9. 관련 EU 가이드라인
+- 자료의 정의와 접근 경로는 [3GPP 규격](../../references/3gpp-standards/README.md), [NIST 시리즈](../../references/nist-series/README.md), [ENISA 자료](../../references/enisa-framework/README.md), [논문](../../references/research-papers/README.md)에 있다.
 
-EU-1
+## 관련 문서
 
-> 상세 정의는 [13. EU 보안 프레임워크](../../references/enisa-framework/README.md) 참조. EU-1(ENISA 5G Threat Landscape)은 가입자 식별자 노출 및 추적을 5G 위협 지형의 한 항목으로 다룬다.
-
-## 10. 참조 논문
-
-P1, P2
-
-> 상세 정의는 [15. 참조 논문](../../references/research-papers/README.md) 참조. 5G SA 공격 표면(Attack Surface) 분석 논문에서 SUPI/SUCI 노출 및 식별자 추적 계열 공격을 다룬다.
-
----
-
-## 관련 이슈
-- [01-02 IMSI-SUPI Catching](01-02-IMSI-SUPI_Catching.md)
-- [01-03 SUCI Null Scheme](01-03-SUCI_Null_Scheme.md)
-- [01-04 SUCI Misconfiguration](01-04-SUCI_Misconfiguration.md)
+- [Subscriber Identity & Privacy](../../fundamentals/subscriber-identity-privacy.md) — 식별자 은폐의 원리
+- [01-02 IMSI/SUPI Catching](01-05-False_Base_Station.md) — False Base Station 문서에서 함께 다룬다
 - [01-05 False Base Station](01-05-False_Base_Station.md)
+- [01-03 SUCI Null Scheme](README.md), [01-04 SUCI Misconfiguration](README.md) — 이슈 카탈로그 행
+- [Security Risks 01. UE & Privacy](README.md)
 
 ## 출처
-- 3GPP, *TS 23.003* "Numbering, addressing and identification". (표준)
-- 3GPP, *TS 33.501* "Security architecture and procedures for 5G System". (표준)
-- NIST, *CSWP 36A* "Protecting Subscriber Identifiers with SUCI". (US-2)
-- NIST, *CSWP 36F* "5G Cybersecurity White Paper". (US-2 계열)
-- ENISA, "Threat Landscape for 5G Networks". (EU-1)
 
-> 위 내용은 원문을 그대로 옮긴 것이 아니라 핵심을 한국어로 재구성한 해설이다.
+- 3GPP, *TS 33.501*, *TS 23.003*, *TS 24.501*, *TS 24.301*, *TR 33.809*.
+- NIST, *CSWP 36A*, *CSWP 36F*. ENISA 5G 위협 지형 자료.
+- 위 자료의 내용을 한국어로 재구성했고, 2의 대상 표, 3의 경로 표, 4의 시나리오 표, 6의 통제 표는 이 지식베이스의 설명 모델이다.

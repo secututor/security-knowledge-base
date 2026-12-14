@@ -190,7 +190,7 @@ sequenceDiagram
 
 | 영역 | 사용 예 |
 |------|---------|
-| 5G | 5G 코어의 NF(Network Function)는 각자 인증서를 갖고 mTLS로 서로를 인증하며, NRF(Network Repository Function)가 발급한 Access Token으로 서비스 단위 인가를 받는다. 직접 통신에서 서비스를 제공하는 NF는 Access Token의 `sub`에 든 NF Instance ID가 상대 TLS 클라이언트 인증서 SAN(Subject Alternative Name)의 NF Instance ID와 **일치하는지 확인해야 한다.** 인증서 기반 신원과 토큰 기반 권한이 같은 NF를 가리키는지 보는 절차다. 신원이 일치해도 발급자, 서명·MAC(Message Authentication Code), 대상, Scope, 만료, 슬라이스·NF Set 제한은 따로 확인한다. 간접 통신·로밍 시나리오는 절차가 달라 그대로 단순화하지 않는다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md) |
+| 5G | 5G 코어의 NF(Network Function)는 각자 인증서를 갖고 mTLS로 서로를 인증하며, NRF(Network Repository Function)가 발급한 Access Token으로 서비스 단위 인가를 받는다. 직접 통신에서 서비스를 제공하는 NF는 Access Token의 `sub`에 든 NF Instance ID가 상대 TLS 클라이언트 인증서 SAN(Subject Alternative Name)의 NF Instance ID와 **일치하는지 확인해야 한다.** 인증서 기반 신원과 토큰 기반 권한이 같은 NF를 가리키는지 보는 절차다. 신원이 일치해도 발급자, 서명·MAC(Message Authentication Code), 대상, Scope, 만료, 슬라이스·NF Set 제한은 따로 확인한다. 간접 통신·로밍 시나리오는 절차가 달라 그대로 단순화하지 않는다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [NF Impersonation](../../5g-security/security-risks/06-sba-security/README.md) |
 | Cloud | 역할 기반 워크로드 신원, Workload Identity Federation, 서비스 메시 mTLS → [Cloud IAM](../../cloud-security/iam/README.md) |
 | CI/CD | 파이프라인의 OIDC 토큰으로 배포 권한 획득, 장기 배포 키 제거 |
 | AI | AI 에이전트를 **별도의 워크로드 신원**으로 다루고, 사용자 대신 행동할 때는 위임 토큰으로 권한을 좁힌다. 에이전트에 장기 API Key를 주지 않는다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |

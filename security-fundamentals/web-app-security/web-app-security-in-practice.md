@@ -176,7 +176,7 @@ flowchart LR
 | 경계 | 서로 다른 PLMN(Public Land Mobile Network) 사이의 제어 평면 통신은 N32 인터페이스에서 SEPP(Security Edge Protection Proxy)가 보호한다(상호 인증, 메시지 보호, 토폴로지 은닉, 비정상 메시지 거부 등). 범용 웹 WAF 규칙은 3GPP API의 의미를 모르므로, SBI 메시지는 3GPP API 명세와 스키마에 기반한 검증을 함께 한다 |
 
 - 콜백 구조 자체는 3GPP 정의이지만, 이를 SSRF와 연결한 위험 설명과 범용 WAF 규칙의 한계는 웹 원리를 SBA에 적용한 해설이다. 3GPP가 이 구조를 SSRF 취약점으로 규정하거나 WAF 사용을 금지한 것은 아니다.
-- 관련 위협: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md)
+- 관련 위협: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/README.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/README.md)
 
 ### 3.6 AI 애플리케이션
 

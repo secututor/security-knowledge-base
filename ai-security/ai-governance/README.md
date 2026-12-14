@@ -192,4 +192,4 @@ flowchart LR
 | Risk | AI 위험 평가와 점수화 → [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md) |
 | Privacy | 학습 데이터·모델과 삭제 요구 → [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md) |
 | Cloud | 관리형 AI 서비스의 공동 책임과 규제 준수 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 통신망 AI의 위험 관리 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 5G | 통신망 AI의 위험 관리 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |

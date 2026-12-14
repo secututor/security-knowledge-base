@@ -138,7 +138,7 @@ flowchart TD
 |------|--------------|-----------|
 | Web·API | 다른 고객 주문 정보 열람 | 객체 ID 변경(BOLA:Broken Object Level Authorization), 관리자 계정 탈취, DB 백업 유출 |
 | Cloud | 고객 데이터 저장소 유출 | 공개 설정된 버킷, 유출된 액세스 키, 과도한 권한 역할 위임, 스냅숏 공유 |
-| 5G | 특정 가입자 위치 추적 | 영구 식별자 노출([SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md)), 가짜 기지국([False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md)), 임시 식별자 추적([Temporary Identity Tracking](../../5g-security/security-risks/01-ue-privacy/01-07-Temporary_Identity_Tracking.md)) |
+| 5G | 특정 가입자 위치 추적 | 영구 식별자 노출([SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md)), 가짜 기지국([False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md)), 임시 식별자 추적([Temporary Identity Tracking](../../5g-security/security-risks/01-ue-privacy/README.md)) |
 | AI | 에이전트를 통해 사내 문서 외부 유출 | 직접 프롬프트 주입, 검색 문서에 숨긴 지시(간접 주입), 과도한 도구 권한, 응답의 링크·이미지를 통한 전송 |
 
 - 5G 예시의 SUPI(Subscription Permanent Identifier)는 가입자 영구 식별자다.

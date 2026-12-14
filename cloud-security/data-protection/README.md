@@ -187,7 +187,7 @@ flowchart LR
 
 | 영역 | 연결되는 데이터 보호 주제 |
 |------|--------------------------|
-| 5G | 클라우드에 배치한 5G 망 기능이 가입자 데이터와 키를 다룰 때의 저장·키 통제 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md), [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
+| 5G | 클라우드에 배치한 5G 망 기능이 가입자 데이터와 키를 다룰 때의 저장·키 통제 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md), [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | AI | 학습 데이터·모델·임베딩 저장소의 보호와 접근 통제(Access Control) → [AI Security](../../ai-security/README.md) |
 | PQC | 장기 보관 데이터의 암호화는 양자 컴퓨터(Quantum Computer) 위협 시점과 보관 기간을 함께 본다 → [PQC Fundamentals](../../pqc-security/fundamentals/README.md), [PQC Migration](../../pqc-security/migration/README.md) |
 | Web | 업로드·다운로드·서명 기반 접근 주소 같은 애플리케이션의 저장소 이용 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |

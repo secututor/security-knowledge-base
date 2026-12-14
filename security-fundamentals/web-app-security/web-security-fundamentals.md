@@ -208,7 +208,7 @@ flowchart LR
 | 영역 | 웹 보안 기초의 적용 |
 |------|-------------------|
 | Cloud | 클라우드 콘솔과 관리 API도 웹 애플리케이션이다. 서버가 대신 요청을 보내는 기능은 메타데이터 서비스로 이어질 수 있다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
-| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md) |
+| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
 | AI | LLM(Large Language Model) 애플리케이션에서는 모델 출력과 검색해 온 문서도 신뢰 경계 밖에서 온 데이터로 다룬다 → [LLM Security](../../ai-security/llm-security/README.md) |
 | 보안 운영(Security Operations) | 요청 ID·인증 결과·인가 실패를 남겨 경로 전체를 추적한다 → [Security Logging](../security-operations/security-logging.md) |
 

@@ -5,7 +5,7 @@
 보안의 토대가 되는 **암호학**을 구조 중심으로 정리하는 하위 영역이다.
 알고리즘 나열이 아니라 **목적 → 수단 → 적용** 흐름으로 구성한다. 기밀성(Confidentiality)·무결성(Integrity)·인증·부인방지(Non-repudiation)라는 목적에서 출발해 대칭키·해시·공개키·서명·키 교환(Key Exchange)이라는 수단을 다루고, 키 관리(Key Management)와 TLS(Transport Layer Security)를 거쳐 5G·Cloud·Web·AI의 실제 사용처로 연결한다.
 
-> 이 영역의 개념은 [5G 키 계층](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md), [Cloud 데이터 보호](../../cloud-security/data-protection/README.md),
+> 이 영역의 개념은 [5G 키 계층](../../5g-security/fundamentals/key-hierarchy.md), [Cloud 데이터 보호](../../cloud-security/data-protection/README.md),
 > [PKI & Identity](../pki-identity/README.md)의 인증서·토큰 서명 등 다른 영역에서 기반 지식으로 쓰인다.
 
 ---
@@ -93,7 +93,7 @@ flowchart LR
 - **인증 방식·OAuth·OIDC(OpenID Connect)·토큰** → [PKI & Identity](../pki-identity/README.md)
 - **TLS 서버 설정 점검·웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
 - **위협 모델링 방법론** → [Threat Modeling](../threat-modeling/README.md). 여기서는 암호 관점의 공격자 능력만 다룬다.
-- **5G 키 계층·SUCI 상세** → [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md). 여기서는 일반 원리만 다룬다.
+- **5G 키 계층·SUCI 상세** → [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md). 여기서는 일반 원리만 다룬다.
 - **Cloud KMS 서비스별 구성** → [Cloud Data Protection](../../cloud-security/data-protection/README.md)
 
 ## 4. 다른 영역과의 연결

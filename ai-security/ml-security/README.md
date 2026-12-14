@@ -69,7 +69,7 @@ flowchart LR
 | [LLM Security](../llm-security/README.md) | 이 영역의 원리를 LLM 애플리케이션에 적용한 위험 |
 | [AI Infrastructure Security](../ai-infrastructure-security/README.md) | 모델 저장소(Model Registry)·서빙·가속기의 통제, 모델 파일 보호 |
 | [AI Security Assessment](../ai-security-assessment/README.md) | 이 영역의 공격을 시험하는 방법과 보고 |
-| [Telecom AI Security](../telecom-ai-security/README.md) | 통신망 AI 모델의 포이즈닝·회피, [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| [Telecom AI Security](../telecom-ai-security/README.md) | 통신망 AI 모델의 포이즈닝·회피, [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |
 
 ---
 
@@ -160,4 +160,4 @@ flowchart LR
 | Security Operations | 모델 입력·출력 기록과 이상 질의 탐지 → [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md) |
 | Cloud | 관리형 ML 서비스의 학습 데이터·모델 접근, 학습 환경 분리 → [Cloud Security](../../cloud-security/README.md) |
 | Privacy | 학습 데이터의 개인정보와 추론 공격, 삭제 요구 → [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md) |
-| 5G | O-RAN의 AI/ML 모델 포이즈닝 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 5G | O-RAN의 AI/ML 모델 포이즈닝 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |

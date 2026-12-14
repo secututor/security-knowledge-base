@@ -39,10 +39,10 @@ flowchart LR
 | 공격 표면(Attack Surface) | 무엇이 오가는가 | AI 관점에서 노려지는 것 | 망 요소 위협 문서 |
 |---------|-------------|-------------------|--------------|
 | 단말 → E2 Node | 측정 보고, 상태 정보 | 학습·추론(Inference) 입력 | [RAN Security](../../5g-security/security-risks/03-ran-security/README.md) |
-| E2 | RAN 정보, 제어 메시지 | 앱 입력, 앱이 내리는 제어 | [09-03 E2 Interface Attack](../../5g-security/security-risks/09-oran-security/09-03-E2_Interface_Attack.md) |
-| Near-RT RIC 플랫폼 | 앱 실행, 공용 데이터, 앱 간 조정 | 앱 격리, 공용 데이터 접근, 충돌 조정 | [09-01 Near-RT RIC Compromise](../../5g-security/security-risks/09-oran-security/09-01-Near-RT_RIC_Compromise.md) |
-| xApp·rApp | 앱 코드와 모델 | 악성·취약 앱, 과도한 권한, 모델 변조 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/09-02-Malicious_xApp.md) |
-| A1 | 정책, 보강 정보 | 조작된 정책·보강 정보로 앱 판단을 바꿈 | [09-04 A1 Interface Attack](../../5g-security/security-risks/09-oran-security/09-04-A1_Interface_Attack.md) |
+| E2 | RAN 정보, 제어 메시지 | 앱 입력, 앱이 내리는 제어 | [09-03 E2 Interface Attack](../../5g-security/security-risks/09-oran-security/README.md) |
+| Near-RT RIC 플랫폼 | 앱 실행, 공용 데이터, 앱 간 조정 | 앱 격리, 공용 데이터 접근, 충돌 조정 | [09-01 Near-RT RIC Compromise](../../5g-security/security-risks/09-oran-security/README.md) |
+| xApp·rApp | 앱 코드와 모델 | 악성·취약 앱, 과도한 권한, 모델 변조 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/README.md) |
+| A1 | 정책, 보강 정보 | 조작된 정책·보강 정보로 앱 판단을 바꿈 | [09-04 A1 Interface Attack](../../5g-security/security-risks/09-oran-security/README.md) |
 | R1·SMO | rApp의 데이터·서비스 접근, 모델 학습·배포 | 학습 데이터, 모델 저장·배포 경로 | — |
 | O1 | 관리·구성, 성능 데이터 | 학습 데이터 원천, 설정 변경 경로 | — |
 
@@ -72,7 +72,7 @@ flowchart LR
 - **경로**: 조작된 단말이 허용된 보고 경로로 잘못된 측정값을 보내거나, 침해된 RAN 노드·관리 경로가 성능 데이터를 바꾸거나, 학습 데이터 저장소에 직접 접근한다.
 - **성립 조건**: 오염된 값이 검증 없이 학습 데이터에 들어가고, 공격자가 결과를 바꿀 만큼의 비중을 차지할 수 있어야 한다(여러 단말 통제, 특정 셀·시간대에 집중 등). 학습 전 이상값 검사와 원천 간 교차 확인이 있으면 성립이 어려워진다.
 - **결과**: 특정 셀의 부하를 낮게 학습시켜 그 셀로 단말이 몰리게 하거나, 에너지 절감 모델이 필요한 시간대에 셀을 끄게 하는 식의 품질 저하.
-- 일반 원리와 방어의 한계는 [ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md)에 있다. 망 요소 관점의 사례는 [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md)에 있다.
+- 일반 원리와 방어의 한계는 [ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md)에 있다. 망 요소 관점의 사례는 [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/README.md)에 있다.
 
 ### 3.2 실행 중 입력 조작
 

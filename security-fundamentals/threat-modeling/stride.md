@@ -163,7 +163,7 @@ flowchart LR
 |------|------------------------|
 | Web·API | S: 세션 탈취(Session Hijacking) / T: 파라미터 변조 / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
 | Cloud | S: 유출된 액세스 키 사용 / T: 관리 평면(Management Plane)에서 보안 그룹(Security Group) 변경 / R: 감사 로그 비활성화 / I: 공개 버킷 / E: 과도한 IAM(Identity and Access Management) 역할 위임 |
-| 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md) / I: [SUPI 노출](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md) / E: [OAuth 토큰 오용](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
+| 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조](../../5g-security/security-risks/01-ue-privacy/README.md) / I: [SUPI 노출](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주](../../5g-security/security-risks/02-auth-nas/README.md) / E: [OAuth 토큰 오용](../../5g-security/security-risks/06-sba-security/README.md) |
 | AI | S: 다른 사용자·시스템 지시로 위장한 프롬프트 / T: 학습·검색 데이터 오염 / I: 시스템 프롬프트·다른 사용자 대화 노출 / D: 토큰 과소비 유발 / E: 에이전트가 사용자 권한을 넘는 도구 호출(Tool Calling) |
 
 - 5G 예시의 NAS(Non-Access Stratum)는 단말과 코어망 사이의 제어 신호 계층, SUPI(Subscription Permanent Identifier)는 가입자 영구 식별자다.

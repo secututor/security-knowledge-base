@@ -214,7 +214,7 @@ flowchart LR
 - 다음: [ML Security in Practice](ml-security-in-practice.md)
 - 분류 틀: [Adversarial ML Fundamentals](adversarial-ml-fundamentals.md)
 - 오염·추론 원리: [Data Poisoning & Backdoors](ml-data-poisoning-backdoor.md)
-- 5G 사례: [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md)
+- 5G 사례: [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md)
 - 시험: [AI Security Testing](../ai-security-assessment/ai-security-testing.md)
 
 ## 출처

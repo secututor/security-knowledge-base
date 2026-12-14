@@ -142,5 +142,5 @@ AEAD는 **암호화(기밀성)와 무결성·출처 검증을 한 번에 제공*
 ## 출처
 
 - AES 규격: NIST, *FIPS 197* (2023 개정판).
-- 5G 128-NEA2 = AES-CTR: 3GPP, *TS 33.501 V19.7.0 (Release 19)* (세부는 [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)에서 다룬다).
+- 5G 128-NEA2 = AES-CTR: 3GPP, *TS 33.501 V19.7.0 (Release 19)* (세부는 [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)에서 다룬다).
 - 그 외 내용은 대칭키 암호의 일반 원리를 재구성한 해설이다. 폐기 일정·권고 키 길이 등 구체 수치는 다루지 않았다.

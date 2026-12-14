@@ -120,7 +120,7 @@ LLM 보조에 넣은 **망 구성·가입자 관련 기록·자격 증명**이 �
 - **경로**: 공격 트래픽·시그널링의 속도·분포를 정상 패턴에 가깝게 조정, 여러 단말·시간대로 분산, 탐지 모델이 보지 않는 필드·계층을 이용.
 - **성립 조건**: 공격자가 탐지 모델의 구조를 몰라도, 관측 가능한 입력·출력이나 반복 시험, 다른 모델에서 만든 공격의 전이 같은 블랙박스 방식으로 회피할 수 있다. 공격자가 공격 패턴을 조정할 수 있으면 성립하며, 탐지 방식·정상 패턴에 대한 지식은 성공 가능성을 높인다. 한 모델·한 신호에 의존하는 탐지 구조는 특정 입력 조작에 더 취약할 수 있다. 서로 독립적인 여러 신호와 규칙 기반 검증을 결합하면 회피 난도를 높일 수 있지만 회피를 완전히 막지는 못한다. 여러 신호가 같은 오염된 원천을 쓰면 함께 영향을 받을 수도 있다.
 - **결과**: 시그널링 폭주·가입자 정보 수집·망 기능 공격을 늦게 발견하거나 놓침.
-- 회피의 일반 원리와 방어 한계는 [Evasion Attacks](../ml-security/evasion-attacks.md)에 있다. 탐지 대상 위협의 예는 [02-08 Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/02-08-Registration_Request_Flooding.md), [06-09 NF Service Flooding](../../5g-security/security-risks/06-sba-security/06-09-NF_Service_Flooding.md)에 있다.
+- 회피의 일반 원리와 방어 한계는 [Evasion Attacks](../ml-security/evasion-attacks.md)에 있다. 탐지 대상 위협의 예는 [02-08 Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/README.md), [06-09 NF Service Flooding](../../5g-security/security-risks/06-sba-security/README.md)에 있다.
 
 ### 3.7 탐지 학습 데이터 오염
 

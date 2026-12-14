@@ -181,7 +181,7 @@ flowchart LR
 
 | 영역 | 적용 |
 |------|------|
-| 5G | 클라우드에 배치한 망 기능이 가입자 데이터·설정·장기 키 관련 자료를 저장할 때 키 통제 방식과 키 서비스 가용성이 중요하다. 5G 규격의 키 계층 자체는 클라우드 키 관리와 별개다 → [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
+| 5G | 클라우드에 배치한 망 기능이 가입자 데이터·설정·장기 키 관련 자료를 저장할 때 키 통제 방식과 키 서비스 가용성이 중요하다. 5G 규격의 키 계층 자체는 클라우드 키 관리와 별개다 → [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | AI | 학습 데이터(Training Data)·모델 파일·임베딩 저장소의 암호화와 키 분리, 모델 서빙 서비스의 키 사용 권한 → [AI Security](../../ai-security/README.md) |
 | Web·API | 애플리케이션 수준 필드 암호화, 토큰·세션 서명 키를 키 서비스에서 서명만 하게 하는 구조 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 | PQC | 장기 보관 데이터의 암호화는 보관 기간과 양자 컴퓨터(Quantum Computer) 위협 시점을 함께 보고, 클라우드 키 서비스의 지원 알고리즘 변화를 추적한다 → [PQC Fundamentals](../../pqc-security/fundamentals/README.md), [PQC Migration](../../pqc-security/migration/README.md) |

@@ -156,7 +156,7 @@ OWASP ML Security Top 10은 ML 시스템의 대표 보안 위험을 정리한 �
 
 - Security Operations: 사기·이상 탐지 모델처럼 보안 도구가 ML이면 공격자가 회피를 시도한다 → [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md).
 - Cloud: 관리형 ML 서비스의 학습 데이터 저장소와 모델 접근을 통제한다 → [Cloud Security](../../cloud-security/README.md).
-- 5G·통신: 망 운영·트래픽 분석 모델의 포이즈닝과 회피 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md).
+- 5G·통신: 망 운영·트래픽 분석 모델의 포이즈닝과 회피 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md).
 - LLM: 같은 원리가 LLM 애플리케이션에서 변형되어 나타난다 → [LLM Security](../llm-security/README.md).
 
 ## 5. 심화 (Advanced)

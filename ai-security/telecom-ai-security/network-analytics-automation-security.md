@@ -49,12 +49,12 @@ flowchart LR
 
 | 공격 표면(Attack Surface) | 무엇이 오가는가 | 노려지는 것 | 망 요소 위협 문서 |
 |---------|-------------|----------|--------------|
-| 원천 → 수집 | 망 기능 이벤트·통계, 관리 데이터, 외부 응용 기능 데이터 | 학습·분석 입력의 무결성 | [06-10 Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/06-10-Inter-NF_Trust_Abuse.md) |
+| 원천 → 수집 | 망 기능 이벤트·통계, 관리 데이터, 외부 응용 기능 데이터 | 학습·분석 입력의 무결성 | [06-10 Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
 | 수집 저장소 | 장기간 쌓인 운영·가입자 관련 데이터 | 대량 노출, 학습 데이터(Training Data) 오염 | — |
 | 학습 → 분석 | 학습된 모델과 그 메타데이터 | 모델 변조, 승인되지 않은 모델 사용 | — |
-| 분석 → 소비자 | 분석 결과(통계·예측·권고) | 결과 조작, 인가되지 않은 소비자의 결과 조회 | [06-06 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
-| 소비자 → 실행 | 정책·설정 변경 | 분석 결과를 근거로 한 잘못된 자동 변경 | [05-07 PCF Manipulation](../../5g-security/security-risks/05-core-security/05-07-PCF_Manipulation.md) |
-| 관리 계층 | 관리 서비스, 자동화 규칙·의도 | 관리 접근 권한, 자동화 규칙 변경 | [07-10 Slice Management API Attack](../../5g-security/security-risks/07-network-slicing/07-10-Slice_Management_API_Attack.md) |
+| 분석 → 소비자 | 분석 결과(통계·예측·권고) | 결과 조작, 인가되지 않은 소비자의 결과 조회 | [06-06 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
+| 소비자 → 실행 | 정책·설정 변경 | 분석 결과를 근거로 한 잘못된 자동 변경 | [05-07 PCF Manipulation](../../5g-security/security-risks/05-core-security/README.md) |
+| 관리 계층 | 관리 서비스, 자동화 규칙·의도 | 관리 접근 권한, 자동화 규칙 변경 | [07-10 Slice Management API Attack](../../5g-security/security-risks/07-network-slicing/README.md) |
 | 외부 노출 | 외부 응용 기능에 주는 분석 결과, 외부에서 받는 데이터 | 노출 범위, 외부 입력 신뢰 | — |
 
 - NWDAF도 5G 코어의 망 기능이므로 SBA 보안 구조(망 기능 간 상호 인증, 서비스 접근 인가, 보안 통신)의 적용 대상이다. 분석 결과의 접근 통제(Access Control)는 아래처럼 여러 수준에서 생각할 수 있다.
@@ -101,7 +101,7 @@ flowchart LR
 - **경로**: 침해된 분석 기능, 분석 기능을 사칭하는 망 기능, 보호되지 않은 전달 구간.
 - **성립 조건**: 망 기능 간 상호 인증과 전달 구간 보호가 약하거나, 소비자가 분석 기능의 신원(Identity)을 확인하지 않거나, 망 기능 등록·탐색 과정이 오염되어 소비자가 잘못된 분석 기능을 찾는다.
 - **결과**: 소비자 기능이 조작된 결과로 정책·설정을 결정한다.
-- 망 기능 사칭과 등록·탐색 오염은 [06-01 NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md), [06-02 NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/06-02-NF_Discovery_Poisoning.md)에 있다.
+- 망 기능 사칭과 등록·탐색 오염은 [06-01 NF Impersonation](../../5g-security/security-risks/06-sba-security/README.md), [06-02 NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/README.md)에 있다.
 
 ### 3.3 인가되지 않은 결과 조회와 가입자 정보 추론
 
@@ -166,7 +166,7 @@ flowchart LR
 - **경로**: 슬라이스 단위 분석 결과의 조작, 슬라이스 관리 인터페이스를 통한 자동 변경, 한 테넌트가 다른 테넌트 슬라이스의 분석 결과를 조회.
 - **성립 조건**: 슬라이스 단위 결과의 소비자 인가가 테넌트별로 나뉘지 않았거나, 슬라이스 자원 변경 자동화에 범위 제한이 없다.
 - **결과**: 슬라이스 자원 배분 왜곡, 다른 테넌트 정보 노출.
-- 슬라이스 위협은 [07-05 Slice Configuration Tampering](../../5g-security/security-risks/07-network-slicing/07-05-Slice_Configuration_Tampering.md), [07-09 Slice Resource Starvation](../../5g-security/security-risks/07-network-slicing/07-09-Slice_Resource_Starvation.md)에 있다.
+- 슬라이스 위협은 [07-05 Slice Configuration Tampering](../../5g-security/security-risks/07-network-slicing/README.md), [07-09 Slice Resource Starvation](../../5g-security/security-risks/07-network-slicing/README.md)에 있다.
 
 ### 3.9 시나리오 예: 부하 예측 오염을 통한 정책 왜곡
 

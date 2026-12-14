@@ -65,7 +65,7 @@ flowchart LR
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
 | 가입자 영구 식별자 SUPI(Subscription Permanent Identifier) | 홈 네트워크 공개키 기반 ECIES(Elliptic Curve Integrated Encryption Scheme)로 SUCI(Subscription Concealed Identifier) 생성 | [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| 가입자 인증과 키 생성 | 장기 키 K에서 계층적으로 키 파생 (KDF:Key Derivation Function) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
+| 가입자 인증과 키 생성 | 장기 키 K에서 계층적으로 키 파생 (KDF:Key Derivation Function) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | NAS(Non-Access Stratum)·무선 구간 데이터 | 암호화(NEA, NR Encryption Algorithm)와 무결성(NIA, NR Integrity Algorithm)을 별도 알고리즘으로 적용 | [Symmetric Encryption 3.4 다른 영역에서의 사용](symmetric-encryption.md#34-다른-영역에서의-사용), [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 코어 NF(Network Function) 간 통신 | mTLS(mutual TLS)와 HTTPS | [TLS Overview 5.4 5G SBA의 TLS 요구사항](tls-overview.md#54-5g-sba의-tls-요구사항) |
 | NF 서비스 이용 권한 | 서명 또는 MAC으로 보호된 JWT(JSON Web Token) 형식 Access Token | [Digital Signature 5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token) |

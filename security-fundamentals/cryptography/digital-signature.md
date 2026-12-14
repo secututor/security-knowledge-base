@@ -115,7 +115,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | Web·API | JWT의 서명(RS256=RSA, ES256=ECDSA, EdDSA). HS256은 서명이 아니라 HMAC(Hash-based MAC)이다 → [Hashing & MAC](hashing-mac.md) |
 | 인증 | FIDO2/WebAuthn(Web Authentication)·Passkey는 서버가 보낸 Challenge에 기기의 개인키로 서명해 로그인한다 |
 | 소프트웨어 공급망(Software Supply Chain) | 코드 서명, 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
-| 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) (작성 예정) |
+| 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [SBA 위협 카탈로그의 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
 | Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 서명 키를 보관하고, 개인키를 반출하지 않은 채 서명 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)

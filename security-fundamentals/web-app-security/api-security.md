@@ -248,7 +248,7 @@ API10:2023 Unsafe Consumption of APIs는 **우리가 호출하는 외부·파트
 - 인가 공격 일반: [Authorization Attacks](../access-control/authorization-attacks.md)
 - 토큰: [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md), [Token Security](../pki-identity/token-security.md)
 - 위험 목록과 문서 대응: [Web & Application Security 1.4 OWASP API Security Top 10 2023과 이 지식베이스](README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)
-- 5G SBA API: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-05-API_Parameter_Manipulation.md)
+- 5G SBA API: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/README.md)
 - 로드맵: [Web & Application Security](README.md)
 
 ## 출처

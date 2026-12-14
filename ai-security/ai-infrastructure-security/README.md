@@ -192,4 +192,4 @@ flowchart LR
 | Cryptography | 가중치·데이터 암호화, 키 수명주기 → [Cryptography](../../security-fundamentals/cryptography/README.md) |
 | Physical Security | 고밀도 가속기 시설의 전원·냉각·화재 → [Physical Security](../../security-fundamentals/physical-security/README.md) |
 | PQC | 장기 보관 모델·데이터의 암호 전환 → [PQC Security](../../pqc-security/README.md) |
-| 5G | 통신망 AI 모델의 배포·무결성 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 5G | 통신망 AI 모델의 배포·무결성 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |

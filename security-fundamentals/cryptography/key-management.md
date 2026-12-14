@@ -148,7 +148,7 @@ flowchart LR
 ```
 
 텍스트 설명: 장기 키 K는 USIM과 홈 네트워크에만 있고 통신로로 나가지 않는다. 5G AKA(Authentication and Key Agreement) 인증을 할 때마다 K에서 새 키가 파생되고,
-계층을 따라 NAS(Non-Access Stratum) 보호 키와 기지국용 K_gNB, 다시 AS(Access Stratum) 키가 만들어진다(→ [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)).
+계층을 따라 NAS(Non-Access Stratum) 보호 키와 기지국용 K_gNB, 다시 AS(Access Stratum) 키가 만들어진다(→ [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)).
 
 | 키 관리 단계 | 5G에서의 구현 |
 |--------------|---------------|
@@ -158,7 +158,7 @@ flowchart LR
 | 교체 | 재인증으로 상위 키를 새로 만들고, 핸드오버 시 기지국 키를 새로 파생 |
 | 파기 | 세션·연결 종료 시 하위 키 폐기 |
 
-규격 기준은 [5.3 5G 키 계층 기준](key-management.md#53-5g-키-계층-기준), 5G 키 계층 상세는 [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)에서 다룬다.
+규격 기준은 [5.3 5G 키 계층 기준](key-management.md#53-5g-키-계층-기준), 5G 키 계층 상세는 [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)에서 다룬다.
 
 ### 3.5 암호 모듈 검증 — "FIPS 인증"이 뜻하는 것
 
@@ -261,7 +261,7 @@ IG는 이 전체를 실제 검증에서 어떻게 해석할지 설명하는 지�
 
 - 이전: [Digital Signature](digital-signature.md), [Key Exchange](key-exchange.md)
 - 다음: [TLS Overview](tls-overview.md)
-- 5G 키 계층: [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)
+- 5G 키 계층: [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)
 - Cloud: [Data Protection](../../cloud-security/data-protection/README.md)
 - 로드맵: [Cryptography](README.md)
 

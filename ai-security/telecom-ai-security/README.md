@@ -69,21 +69,21 @@ O-RAN 구조는 무선 제어 루프를 시간 규모에 따라 구분한다. �
 
 | AI 공통 개념 | 통신망에서의 모습 | AI 문서 | 5G 위협 문서 |
 |------------|----------------|--------|------------|
-| 데이터 포이즈닝(Data Poisoning) | 학습에 쓰이는 측정·운영 데이터의 오염 | [ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md) | [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 데이터 포이즈닝(Data Poisoning) | 학습에 쓰이는 측정·운영 데이터의 오염 | [ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md) | [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/README.md) |
 | 회피 공격(Evasion Attack) | 실행 중 입력 조작으로 제어·탐지 모델의 판단을 바꾸는 것 | [Evasion Attacks](../ml-security/evasion-attacks.md) | — |
-| 공급망(Supply Chain) | 제3자 xApp·rApp, 모델, 데이터셋, 컨테이너 이미지, 개발 도구, 빌드·배포 파이프라인의 반입 | [LLM Supply Chain](../llm-security/llm-supply-chain.md) | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/09-02-Malicious_xApp.md)(공급망을 통한 악성 앱 유입은 한 사례) |
-| 실행 플랫폼 | AI 앱과 모델이 실행되는 RIC 플랫폼 | [Model Serving & Inference Security](../ai-infrastructure-security/model-serving-inference-security.md) | [09-01 Near-RT RIC Compromise](../../5g-security/security-risks/09-oran-security/09-01-Near-RT_RIC_Compromise.md)(RIC 침해는 플랫폼 전체의 침해이며 모델 서빙 보안보다 넓음) |
+| 공급망(Supply Chain) | 제3자 xApp·rApp, 모델, 데이터셋, 컨테이너 이미지, 개발 도구, 빌드·배포 파이프라인의 반입 | [LLM Supply Chain](../llm-security/llm-supply-chain.md) | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/README.md)(공급망을 통한 악성 앱 유입은 한 사례) |
+| 실행 플랫폼 | AI 앱과 모델이 실행되는 RIC 플랫폼 | [Model Serving & Inference Security](../ai-infrastructure-security/model-serving-inference-security.md) | [09-01 Near-RT RIC Compromise](../../5g-security/security-risks/09-oran-security/README.md)(RIC 침해는 플랫폼 전체의 침해이며 모델 서빙 보안보다 넓음) |
 | 워크로드 신원·권한 | xApp·rApp의 실행 신원, 서비스 계정(Service Account), 인증서·토큰, 최소 권한(Least Privilege) | [AI Workload Identity & Access](../ai-infrastructure-security/ai-workload-identity-access.md) | — |
-| 인터페이스 보안 | E2·A1로 오가는 측정·제어·정책·보강 정보의 인증·무결성·접근 통제(Access Control) | — | [09-03 E2 Interface Attack](../../5g-security/security-risks/09-oran-security/09-03-E2_Interface_Attack.md), [09-04 A1 Interface Attack](../../5g-security/security-risks/09-oran-security/09-04-A1_Interface_Attack.md) |
-| 실행 기반 격리 | 제어기·분석 기능이 올라가는 가상화·컨테이너 기반 | [GPU & Accelerator Security](../ai-infrastructure-security/gpu-accelerator-security.md) | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/08-06-Multi-Tenant_Isolation_Failure.md), [08-08 Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/08-08-Orchestrator_Compromise.md) |
-| 망 기능 간 신뢰 | 분석 기능이 다른 망 기능에 데이터를 요청하거나 분석 결과를 제공할 때의 망 기능 인증·서비스 접근 인가 | [AI Workload Identity & Access](../ai-infrastructure-security/ai-workload-identity-access.md) | [06-10 Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/06-10-Inter-NF_Trust_Abuse.md) |
+| 인터페이스 보안 | E2·A1로 오가는 측정·제어·정책·보강 정보의 인증·무결성·접근 통제(Access Control) | — | [09-03 E2 Interface Attack](../../5g-security/security-risks/09-oran-security/README.md), [09-04 A1 Interface Attack](../../5g-security/security-risks/09-oran-security/README.md) |
+| 실행 기반 격리 | 제어기·분석 기능이 올라가는 가상화·컨테이너 기반 | [GPU & Accelerator Security](../ai-infrastructure-security/gpu-accelerator-security.md) | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/README.md), [08-08 Orchestrator Compromise](../../5g-security/security-risks/08-nfv-cloud/README.md) |
+| 망 기능 간 신뢰 | 분석 기능이 다른 망 기능에 데이터를 요청하거나 분석 결과를 제공할 때의 망 기능 인증·서비스 접근 인가 | [AI Workload Identity & Access](../ai-infrastructure-security/ai-workload-identity-access.md) | [06-10 Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
 | 과도한 권한(Excessive Agency) | 망 설정을 바꿀 수 있는 운영 에이전트 | [Excessive Agency](../llm-security/excessive-agency.md) | — |
 | 추론 공격 | 모델이나 분석 결과에서 학습 데이터의 가입자 정보나 위치·행동을 추론 | [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md) | — |
 | 사고 대응(Incident Response) | AI 제어 기능 중지와 기존 제어로의 전환 | [AI Incident Response & Recovery](../ai-infrastructure-security/ai-incident-response-recovery.md) | — |
 
 - "—"는 대응하는 문서가 없다는 뜻이다. 연결은 공격 대상·경로·통제 목적이 겹치는 위협을 묶은 것이며 위협 이름이 일대일로 대응한다는 뜻은 아니다. 5G 위협 문서는 상당수가 작성 중이며, 연결은 각 문서가 다루는 위협 범위를 기준으로 한다.
 - 인터페이스 보안(E2·A1로 오가는 데이터의 보호)과 워크로드 권한(그 인터페이스를 쓰는 앱의 신원·권한)은 다른 문제다. 둘 다 확인해야 한다.
-- 단말 식별자를 무선 구간에서 추적하는 위협([01-14 UE Identity Tracking](../../5g-security/security-risks/01-ue-privacy/01-14-UE_Identity_Tracking.md))은 피해(추적)가 비슷해도 경로가 달라 추론 공격과 같은 행으로 묶지 않았다.
+- 단말 식별자를 무선 구간에서 추적하는 위협([01-14 UE Identity Tracking](../../5g-security/security-risks/01-ue-privacy/README.md))은 피해(추적)가 비슷해도 경로가 달라 추론 공격과 같은 행으로 묶지 않았다.
 
 ---
 

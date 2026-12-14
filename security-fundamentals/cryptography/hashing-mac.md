@@ -91,7 +91,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 | 패스워드 기반 KDF | 사람이 고른 낮은 엔트로피 비밀 | 패스워드 저장, 패스워드로부터 키 생성 | PBKDF2(Password-Based KDF 2), scrypt, Argon2 |
 
 - 키 파생에는 보통 **용도 라벨(context)** 을 함께 넣어, 같은 마스터 비밀에서 나온 키라도 용도별로 서로 다른 값이 되게 한다.
-- 이 "마스터 → 용도별 키" 구조가 키 계층(Key hierarchy)의 기본 원리다(→ [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)).
+- 이 "마스터 → 용도별 키" 구조가 키 계층(Key hierarchy)의 기본 원리다(→ [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)).
 
 ### 3.3 패스워드 저장
 
@@ -110,7 +110,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 
 | 영역 | 사용처 |
 |------|--------|
-| 5G | 키 계층의 각 키는 상위 키에서 KDF로 파생된다. 범용 KDF는 HMAC-SHA-256 기반이며(*3GPP TS 33.220*), 5G 키별 입력 파라미터와 FC(Function Code) 값은 *TS 33.501*이 정의한다. 즉 모든 키가 "같은 연산"으로 나오는 것이 아니라 **키마다 입력 구성이 달라 서로 다른 키가 파생**된다. NAS(Non-Access Stratum)·RRC(Radio Resource Control) 메시지 무결성은 NIA(NR(New Radio) Integrity Algorithm) 알고리즘이 담당하며 128-NIA2는 AES-CMAC 기반이다(*TS 33.501*) → [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md) |
+| 5G | 키 계층의 각 키는 상위 키에서 KDF로 파생된다. 범용 KDF는 HMAC-SHA-256 기반이며(*3GPP TS 33.220*), 5G 키별 입력 파라미터와 FC(Function Code) 값은 *TS 33.501*이 정의한다. 즉 모든 키가 "같은 연산"으로 나오는 것이 아니라 **키마다 입력 구성이 달라 서로 다른 키가 파생**된다. NAS(Non-Access Stratum)·RRC(Radio Resource Control) 메시지 무결성은 NIA(NR(New Radio) Integrity Algorithm) 알고리즘이 담당하며 128-NIA2는 AES-CMAC 기반이다(*TS 33.501*) → [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | Web | 세션 토큰·JWT(JSON Web Token)의 HMAC 서명(HS256 등), 패스워드 저장 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 객체 무결성 검사(체크섬), API(Application Programming Interface) 요청 서명(HMAC 기반) → [Cloud Security](../../cloud-security/README.md) |
 | 공급망(Supply Chain) | 배포 파일 해시 게시 — 해시만으로는 게시처가 변조되면 무의미하므로 서명과 함께 쓴다 |
@@ -140,5 +140,5 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 
 - SHA-2: NIST, *FIPS 180-4* / SHA-3: NIST, *FIPS 202*.
 - 5G 128-NIA2 = AES-CMAC, 5G 키 파생 입력 구성: 3GPP, *TS 33.501 V19.7.0 (Release 19)* /
-  범용 KDF(HMAC-SHA-256): *TS 33.220* (세부는 [5G Key Hierarchy](../../5g-security/fundamentals/01-01-5G_Key_Hierarchy.md)에서 다룬다).
+  범용 KDF(HMAC-SHA-256): *TS 33.220* (세부는 [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)에서 다룬다).
 - 그 외 내용은 해시·MAC·KDF의 일반 원리를 재구성한 해설이다. 패스워드 해시 파라미터 등 구체 수치는 다루지 않았다.

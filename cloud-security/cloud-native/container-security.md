@@ -134,7 +134,7 @@ flowchart TB
 
 - 오케스트레이터 관리 권한을 얻는 것 자체는 탈출이 아니다. 그 권한으로 호스트 접근 경로를 만들어 호스트에 닿을 때 탈출이 되며, 다른 워크로드·네임스페이스로 옮기는 것은 별도의 권한 상승·내부 이동(Lateral Movement)이다.
 - 탈출 하나로 끝나지 않을 수 있다. 호스트에 닿으면 그 호스트의 다른 컨테이너, 노드 자격 증명(Credential), 클라우드 서비스 신원으로 이어질 수 있다. 그래서 노드에 붙은 서비스 신원도 최소화한다.
-- 5G 망 기능 환경의 같은 위협은 [08-02. Container Escape](../../5g-security/security-risks/08-nfv-cloud/08-02-Container_Escape.md)에서 다룬다.
+- 5G 망 기능 환경의 같은 위협은 [08-02. Container Escape](../../5g-security/security-risks/08-nfv-cloud/README.md)에서 다룬다.
 
 ### 3.5 샌드박스
 
@@ -202,7 +202,7 @@ flowchart TB
 | 영역 | 적용 |
 |------|------|
 | Web·API | 웹 백엔드·API 서버의 이미지 관리와 권한 축소 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
-| 5G | 망 기능 컨테이너의 이미지 무결성과 격리, 강한 권한이 필요한 네트워크 기능의 분리 → [08-04. Container Image Tampering](../../5g-security/security-risks/08-nfv-cloud/08-04-Container_Image_Tampering.md) |
+| 5G | 망 기능 컨테이너의 이미지 무결성과 격리, 강한 권한이 필요한 네트워크 기능의 분리 → [08-04. Container Image Tampering](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | AI | 모델 서빙 이미지와 모델 파일의 출처 확인, 사용자 제출 코드를 실행하는 환경의 샌드박스 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -277,7 +277,7 @@ flowchart TB
 - 다음: [Kubernetes Security](kubernetes-security.md)
 - 가상화 격리: [Virtualization Security](../fundamentals/virtualization-security.md)
 - 공급망: [Software Supply Chain](../../security-fundamentals/secure-development/software-supply-chain.md)
-- 5G 위협: [08-02. Container Escape](../../5g-security/security-risks/08-nfv-cloud/08-02-Container_Escape.md), [08-04. Container Image Tampering](../../5g-security/security-risks/08-nfv-cloud/08-04-Container_Image_Tampering.md)
+- 5G 위협: [08-02. Container Escape](../../5g-security/security-risks/08-nfv-cloud/README.md), [08-04. Container Image Tampering](../../5g-security/security-risks/08-nfv-cloud/README.md)
 - 로드맵: [Cloud Native Security](README.md)
 
 ## 출처

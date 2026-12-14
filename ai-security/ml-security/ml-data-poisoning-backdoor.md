@@ -249,7 +249,7 @@ sequenceDiagram
 - 다음: [Evasion Attacks](evasion-attacks.md)
 - LLM 맥락: [Data & Model Poisoning](../llm-security/data-model-poisoning.md), [LLM Supply Chain](../llm-security/llm-supply-chain.md)
 - 시험: [AI Security Testing](../ai-security-assessment/ai-security-testing.md)
-- 5G 사례: [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md)
+- 5G 사례: [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md)
 
 ## 출처
 

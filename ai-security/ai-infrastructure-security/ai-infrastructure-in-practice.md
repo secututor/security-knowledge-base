@@ -94,9 +94,9 @@ flowchart LR
 
 | 점검 대상 | 확인할 것 | 문서 |
 |---------|---------|------|
-| 모델 반입·배포 | 망 제어 애플리케이션과 모델의 출처·서명·승인 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/09-02-Malicious_xApp.md), [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 모델 반입·배포 | 망 제어 애플리케이션과 모델의 출처·서명·승인 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/README.md), [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/README.md) |
 | 학습 데이터(Training Data) | 망 측정·운영 데이터의 무결성(Integrity)과 오염 가능성 | [MLOps & LLMOps Pipeline Security 3.2](mlops-llmops-pipeline-security.md#32-데이터-수집변환의-무결성과-계보) |
-| 실행 기반 | 가상화·컨테이너 기반의 격리와 무결성 | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/08-06-Multi-Tenant_Isolation_Failure.md), [08-10 Hardware/Platform Integrity Failure](../../5g-security/security-risks/08-nfv-cloud/08-10-Hardware-Platform_Integrity_Failure.md) |
+| 실행 기반 | 가상화·컨테이너 기반의 격리와 무결성 | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/README.md), [08-10 Hardware/Platform Integrity Failure](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | 엣지 장비 | 기지국·엣지 사이트의 물리 접근, 모델 파일 보호 | [Model & Data Asset Protection 3.8](model-data-asset-protection.md#38-엣지와-조직-밖-배포), [Physical Security in Practice 3.3](../../security-fundamentals/physical-security/physical-security-in-practice.md#33-5g-기지국과-엣지-사이트) |
 | 중지·복구 | 모델이 잘못 동작할 때 AI 제어 기능만 끄고 검증된 기존 제어 로직·수동 운영·사전에 정한 대체 동작으로 전환할 수 있는가 | [AI Incident Response & Recovery 3.7](ai-incident-response-recovery.md#37-복구와-업무-연속성) |
 

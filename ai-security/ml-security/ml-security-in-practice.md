@@ -94,7 +94,7 @@ flowchart LR
 | Web·API | 모델 추론 API는 일반 API 통제(인증, 속도 제한, 입력 검증(Input Validation), 기록)에 ML 특화 통제(출력 정보 최소화, 반복 질의 감시)를 더한다 | [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 | Cloud | 관리형 ML 서비스의 데이터 저장소·모델 저장소·학습 환경 접근 통제, 서비스 신원(Service Identity), 로그 | [Cloud Security](../../cloud-security/README.md) |
 | 보안 운영(Security Operations) | 보안 도구가 ML이면 회피를 가정하고 보조 탐지·재평가를 둔다 | [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md) |
-| 5G·통신 | 망 운영·트래픽 분석 모델의 포이즈닝·회피와 학습 데이터 공급 경로 | [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/09-05-AI-ML_Model_Poisoning.md) |
+| 5G·통신 | 망 운영·트래픽 분석 모델의 포이즈닝·회피와 학습 데이터 공급 경로 | [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |
 | LLM | 같은 원리의 변형. 프롬프트 인젝션(Prompt Injection)·학습 데이터 오염·정보 노출·무제한 소비 | [LLM Security in Practice](../llm-security/llm-security-in-practice.md) |
 | 인프라 | 모델 파일·가속기·서빙의 통제 | [AI Infrastructure Security](../ai-infrastructure-security/README.md) |
 
