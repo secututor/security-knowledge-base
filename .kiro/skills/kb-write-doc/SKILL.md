@@ -9,6 +9,7 @@ description: Security Knowledge Base 하위영역 README 큰그림, 서브페이
 $ARGUMENTS
 
 규칙은 `.kiro/steering/`(rules-authoring·rules-diagrams·rules-privacy·rules-git)이 기준이다. 이 스킬은 **절차**만 정한다.
+steering은 상시 요약이고, 세부 규칙 원문은 이 스킬의 `references/`에 있다: `references/structure-templates.md`(구조·파일명·템플릿·SUMMARY), `references/style-sources.md`(스타일·출처), `references/diagrams.md`(그림). 문서를 쓰기 전에 앞의 두 파일을, 그림을 그리기 전에 diagrams.md를 읽는다.
 규칙과 이 스킬이 다르면 steering을 따른다.
 
 ## 0. 먼저 읽기
@@ -34,9 +35,9 @@ $ARGUMENTS
 
 1. 템플릿은 문서 성격으로 고른다.
    - 개념 문서: `# 제목` → `> 약어:` 줄 → 도입 → `## 1. 개요 (What)` → `## 2. 배경 / 원리 (Why & How)` → `## 3. 상세 (Details)` → `## 4. 보안 관점 (Security Relevance)` → `## 5. 심화 (Advanced)` → `## 관련 문서` → `## 출처`.
-   - 공격 유형 문서(예: Authorization Attacks, Web 03~08): rules-authoring 3.1 "Security Fundamentals 적용 예" — 1 개요 / 2 공격 대상과 원리 / 3 공격 유형과 시나리오 / 4 영향 / 5 대응 방안(5.1 예방·5.2 탐지·5.3 시험) / 6 심화. 형식 샘플은 `access-control/authorization-attacks.md`.
+   - 공격 유형 문서(예: Authorization Attacks, Web 03~08): structure-templates.md 3.1 "Security Fundamentals 적용 예" — 1 개요 / 2 공격 대상과 원리 / 3 공격 유형과 시나리오 / 4 영향 / 5 대응 방안(5.1 예방·5.2 탐지·5.3 시험) / 6 심화. 형식 샘플은 `access-control/authorization-attacks.md`.
    - 실무 적용 문서(`*-in-practice.md`): 개념 템플릿. 새 표준 사실을 늘리지 말고 앞선 문서를 Web·Cloud·5G·AI 적용과 점검 방법으로 잇는다. 1. 개요에 "질문 → 문서" 표, 3절에 점검 절차·발견사항 정리 예, 5. 심화에 문서별 핵심 점검 질문 표. 검증은 행·셀 단위로 요청하고 표 본문을 요청문에 붙인다.
-   - 5G 위협 문서, 점검 문서는 rules-authoring의 해당 템플릿을 쓴다.
+   - 5G 위협 문서, 점검 문서는 structure-templates.md의 해당 템플릿을 쓴다.
 2. 본문(1~4)은 일반 IT 실무자 수준. 규격 세부·파라미터·표준 체계는 5. 심화로 보내고 본문에서 링크한다.
 3. 4. 보안 관점에는 "실수 → 결과 → 대응" 표를 둔다. 5G·Cloud·Web·AI 사용처를 연결한다.
 4. 범위는 README 표의 "핵심 내용"을 넘지 않는다. 자격증 범위에서 출발한 하위영역이라도 본문에 자격증 이름을 쓰거나 `certifications/`를 링크하지 않는다(자격증 맵 → 문서의 한 방향 링크). 다른 문서 주제는 서술하지 말고 링크한다.
@@ -46,8 +47,8 @@ $ARGUMENTS
 ## B2. 자격증 도메인 페이지 1건 (`certifications/{cert}/domain-N-*.md`)
 
 1. 범위 데이터: `ai/{cert}-outline.tsv`(공식 Exam Outline 현행판 기준). tsv가 현행판과 대조되지 않았으면 먼저 사용자에게 알린다.
-2. 구성은 rules-authoring 3.5. 목표는 `### N.M {영문 목표명}`, 세부 목표는 표 행 `| N.M.K {영문명} | 한 줄 설명 | 관련 문서 |`.
-3. 설명은 직접 쓴 한국어 문장만 쓴다. 저장소 밖 개인 공부 자료(강의·교재·노트·문제)는 범위 확인에만 쓰고, 그 구성·표현·내용을 옮기지 않는다(rules-authoring 6.6).
+2. 구성은 structure-templates.md 3.5. 목표는 `### N.M {영문 목표명}`, 세부 목표는 표 행 `| N.M.K {영문명} | 한 줄 설명 | 관련 문서 |`.
+3. 설명은 직접 쓴 한국어 문장만 쓴다. 저장소 밖 개인 공부 자료(강의·교재·노트·문제)는 범위 확인에만 쓰고, 그 구성·표현·내용을 옮기지 않는다(style-sources.md 6.6).
 4. 관련 문서는 지식베이스 문서로 링크한다. 없으면 `이름 (작성 예정)` 또는 페이지 안 짧은 설명("이 페이지에서 설명").
 5. 커버리지 표를 본문과 맞춘다. 하위영역을 끝낼 때마다 해당 도메인 페이지의 연결·커버리지를 갱신한다.
 6. `python .kiro/scripts/kb_check.py certifications` — 누락 번호 0.

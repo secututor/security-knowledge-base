@@ -8,7 +8,7 @@ description: Security Knowledge Base의 용어 관리 — 한글 보안 용어�
 
 $ARGUMENTS
 
-규칙은 rules-authoring 5절(영어 명칭 병기, 같은 개념에는 하나의 기준 용어)이다. 이 스킬은 절차만 정한다.
+규칙은 rules-authoring 3절 요약과 `.kiro/skills/kb-write-doc/references/style-sources.md` 5절(영어 명칭 병기, 같은 개념에는 하나의 기준 용어)이다. 이 스킬은 절차만 정한다.
 
 ## 데이터와 도구
 

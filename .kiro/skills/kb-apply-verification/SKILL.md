@@ -23,7 +23,7 @@ $ARGUMENTS
 | **보류 (충돌)** | 검증 의견이 기존 내용·에이전트의 기억·다른 검증과 충돌하고 근거가 불충분 | 수정하지 않고 사용자에게 충돌 내용과 확인할 1차 자료를 알림 |
 
 판정 기준:
-- 출처 등급(rules-authoring 6.1.1): 1차(NIST·IETF·3GPP) > 2차(ETSI·W3C·ISO) > 3차(OWASP·ENISA) > 제조사 > 블로그. 상위 등급이 이긴다.
+- 출처 등급(`.kiro/skills/kb-write-doc/references/style-sources.md` 6.1.1): 1차(NIST·IETF·3GPP) > 2차(ETSI·W3C·ISO) > 3차(OWASP·ENISA) > 제조사 > 블로그. 상위 등급이 이긴다.
 - 검증자도 틀릴 수 있다. 근거 문서 없이 단정하면 "반영"이 아니라 "보류"다 (`ai/LESSONS.md` 1절 사례).
 - 판이 명칭의 일부이거나 내용이 판에 따라 다르면 판 표기는 유지·반영 대상이다 (예: *SP 800-53 Rev. 5*, Top 10:2025 순번).
 - 검증자가 제시했지만 확인 수단이 없는 새 사실을 넣을 때는 PROGRESS에 "검토자 제시"로 표시한다.

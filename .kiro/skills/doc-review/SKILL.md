@@ -15,7 +15,9 @@ $ARGUMENTS
 
 1. **자동 점검 먼저**: `python .kiro/scripts/kb_check.py {대상}` (출력 한글이 깨지면 앞에 `$env:PYTHONIOENCODING='utf-8'; [Console]::OutputEncoding=[Text.Encoding]::UTF8;`).
    링크·앵커·SUMMARY·금지 패턴·Mermaid init·이탤릭 누락·자격증 맵 누락은 스크립트 결과를 그대로 옮긴다. 아래 항목에서 다시 보지 않는다.
-2. 대상 문서의 **타입**을 정한다(rules-authoring 1절 콘텐츠 타입): 5G 위협 / Fundamentals 공격 유형 / 개념(in-practice 포함) / 참조 / 점검 / 자격증 맵 / 일반 페이지(README).
+세부 규칙은 `.kiro/skills/kb-write-doc/references/`의 structure-templates.md·style-sources.md·diagrams.md에 있고, 점검 항목 원문은 `references/checklist.md`에 있다. 리뷰를 시작할 때 이 파일들을 읽는다.
+
+2. 대상 문서의 **타입**을 정한다(`.kiro/skills/kb-write-doc/references/structure-templates.md` 1절 콘텐츠 타입): 5G 위협 / Fundamentals 공격 유형 / 개념(in-practice 포함) / 참조 / 점검 / 자격증 맵 / 일반 페이지(README).
 3. 공통 항목과 해당 타입 항목을 사람이 점검한다.
 4. **파일을 수정하지 않고** 위반 사항만 보고한다. 사용자가 수정을 요청하면 그때 고친다.
 
@@ -49,7 +51,7 @@ $ARGUMENTS
 - [ ] 영향이 C-I-A + 프라이버시 관점으로 정리되었는가
 
 ### Fundamentals 공격 유형
-- [ ] rules-authoring 3.1 "Security Fundamentals 적용 예"의 절 구성을 따르는가
+- [ ] structure-templates.md 3.1 "Security Fundamentals 적용 예"의 절 구성을 따르는가
 - [ ] 대응 방안에 예방·탐지·시험이 모두 있는가, 심화에 분류 대응표가 있는가
 
 ### 개념 (in-practice 포함)
@@ -61,8 +63,8 @@ $ARGUMENTS
 - [ ] 번호·명칭·지위(Final/Draft)만, 코드가 해당 영역 정의와 일치
 
 ### 자격증 맵 (`certifications/`)
-- [ ] 도메인 페이지 구성(rules-authoring 3.5)을 따르는가
-- [ ] 설명이 직접 쓴 문장이고 교재·강의의 구성·표현, 시험 요령·문제가 없는가 (rules-authoring 6.6)
+- [ ] 도메인 페이지 구성(structure-templates.md 3.5)을 따르는가
+- [ ] 설명이 직접 쓴 문장이고 교재·강의의 구성·표현, 시험 요령·문제가 없는가 (style-sources.md 6.6)
 - [ ] 커버리지 표 수치가 본문 세부 목표 표와 맞는가
 
 ### 일반 페이지 (README)
