@@ -32,7 +32,7 @@ import kb_terms as K  # noqa: E402
 ROOT = K.ROOT
 PAIR = re.compile(
     r"([\uac00-\ud7a3]+(?: [\uac00-\ud7a3]+){0,3})"          # 한글 1~4어절
-    r"\(([A-Za-z][A-Za-z0-9\-' /&.]+?)(?:\([^)]*\))?[,)]"       # (English ...) 또는 (ABBR(English))
+    r"\((?:[A-Z][A-Za-z0-9]*:)?([A-Za-z][A-Za-z0-9\-' /&.]+?)(?:\([^)]*\))?[,)]"  # (English ...) 또는 (ABBR:English)
 )
 ABBR_ONLY = re.compile(r"[A-Z0-9\-&.]{1,8}")
 # 한 어절 일반어 — 앞말과 함께 잡혀 후보가 되기 쉬운 말

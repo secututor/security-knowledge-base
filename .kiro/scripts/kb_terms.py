@@ -12,7 +12,7 @@
   python .kiro/scripts/kb_terms.py security-fundamentals --apply    # 첫 등장에 병기 삽입
   python .kiro/scripts/kb_terms.py --readme-only --apply            # README.md만
 
-삽입 형식: 용어(English) / 약어가 있으면 용어(ABBR(English)), 약어가 문서 앞쪽에 이미 있으면 용어(ABBR).
+삽입 형식: 용어(English) / 약어가 있으면 용어(ABBR:English), 약어가 문서 앞쪽에 이미 있으면 용어(ABBR).
 용어 바로 뒤에 괄호가 있으면 괄호 안 앞쪽에 넣는다: 용어(English, 기존 내용).
 """
 from __future__ import annotations
@@ -142,7 +142,7 @@ def insertion(text_before: str, en: str, ab: str) -> str:
     if ab:
         if re.search(rf"(?<![A-Za-z]){re.escape(ab)}(?![A-Za-z])", text_before):
             return ab
-        return f"{ab}({en})"
+        return f"{ab}:{en}"
     return en
 
 
@@ -173,22 +173,25 @@ def apply(text: str, gloss) -> tuple[str, int]:
 
 
 def dedupe_expansion(text: str, ab: str, en: str) -> str:
-    """약어(풀네임)이 문서에 두 번 이상 있으면 첫 번째만 남기고 나머지는 약어만 둔다 (코드 펜스 밖)."""
-    full = f"{ab}({en})"
-    if text.count(full) < 2:
+    """약어 풀이(약어(풀네임) 또는 약어:풀네임)가 문서에 두 번 이상 있으면 첫 번째만 남기고 나머지는 약어만 둔다 (코드 펜스 밖)."""
+    full_re = re.compile(re.escape(f"{ab}({en})") + "|" + re.escape(f"{ab}:{en}"))
+    if len(full_re.findall(text)) < 2:
         return text
     lines = text.split("\n")
     body = {i for i, _ in body_lines(text)}
     first = True
     for i, line in enumerate(lines):
-        if full not in line or i not in body:
+        if not full_re.search(line) or i not in body:
             continue
-        parts = line.split(full)
-        rebuilt = parts[0]
-        for rest in parts[1:]:
-            rebuilt += (full if first else ab) + rest
-            first = False
-        lines[i] = rebuilt
+
+        def keep_first(m):
+            nonlocal first
+            if first:
+                first = False
+                return m.group(0)
+            return ab
+
+        lines[i] = full_re.sub(keep_first, line)
     return "\n".join(lines)
 
 

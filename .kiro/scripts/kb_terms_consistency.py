@@ -22,7 +22,7 @@ import kb_terms  # noqa: E402
 
 ROOT = kb_terms.ROOT
 VARIANTS = ROOT / "ai" / "term-variants.tsv"
-PAIR_RE = re.compile(r"((?:[\uac00-\ud7a3]+[ ·]?){1,4})\(\s*(?:[A-Z]{2,}[a-z]?\()?([A-Z][A-Za-z\- ]{2,40}?)\)?[,)]")
+PAIR_RE = re.compile(r"((?:[\uac00-\ud7a3]+[ ·]?){1,4})\(\s*(?:[A-Z]{2,}[a-z]?(?:\(|:))?([A-Z][A-Za-z\- ]{2,40}?)\)?[,)]")
 ACRONYM_RE = re.compile(r"^[A-Z]{2,}[a-z]?$")  # 괄호 안이 약어뿐이면 병기 쌍이 아니다 (예: 속성(ABAC))
 # 앞말(조사·어미로 끝나는 어절)을 떼어 낼 때 쓰는 끝 글자
 LEAD_END = set("은는이가을를의에로과와도만서고며면어여지다게해한된될된던든요")

@@ -22,7 +22,7 @@
 #   기본 거부(Default Deny) = 접근 정책·방화벽 규칙의 기본 동작 / 안전한 기본값(Fail-safe Defaults) = Saltzer·Schroeder 설계 원칙
 #     관계: 안전한 기본값 원칙을 기본 거부 정책으로 구현할 수 있다. 원칙을 말할 때 '기본 거부(Fail-safe Defaults)'로 쓰지 않는다
 #   기본 보안 설정 = Secure by Default·Secure defaults(제품·시스템 초기 설정이 안전한 상태) — '안전한 기본값'은 Fail-safe Defaults 전용
-#   교전 규칙(RoE(Rules of Engagement)) = 기준 용어(수행 규칙 → 교전 규칙으로 통일)
+#   교전 규칙(RoE:Rules of Engagement) = 기준 용어(수행 규칙 → 교전 규칙으로 통일)
 #   GDPR 역할 = 컨트롤러(Controller)·프로세서(Processor) / 한국 개인정보 보호법 = 개인정보처리자·수탁자(법령 용어, 개념이 같다고 보지 않음)
 #     '처리자'는 다른 뜻(경고 억제 처리자 등)이 있어 자동 치환하지 않는다. SDN·무선랜 컨트롤러 등 기술 용어는 그대로
 # --- 보안 속성
