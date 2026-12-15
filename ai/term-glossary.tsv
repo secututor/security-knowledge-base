@@ -343,3 +343,26 @@
 의도 기반 관리	Intent-based Management
 경보 피로	Alert Fatigue
 충돌 완화	Conflict Mitigation
+# --- 5G 상세화 마무리
+상호 인증	Mutual Authentication
+접근 토큰	Access Token
+가상 머신	Virtual Machine	VM
+# --- 억지 한글화 전수조사 (여러 문서에 반복, 뜻 하나)
+가짜 기지국	False Base Station
+홈망	Home Network
+서빙망	Serving Network
+방문망	Visited Network
+망 기능	Network Function	NF
+서비스 기반 인터페이스	Service-Based Interface	SBI
+키 계층	Key Hierarchy
+보안 모드 명령	Security Mode Command
+관리형 서비스	Managed Service
+근본 원인 분석	Root Cause Analysis
+보안 출입실	Access Control Vestibule
+뒤따라 들어오기	Tailgating
+피싱 저항 인증	Phishing-Resistant Authentication
+특권 컨테이너	Privileged Container
+기반 이미지	Base Image
+토큰 교환	Token Exchange
+이중 마루	Raised Floor
+피난 경로	Means of Egress

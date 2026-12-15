@@ -39,7 +39,7 @@
 최소 권한	최소권한|최소 특권	Least Privilege
 직무 분리	업무 분리|직무분리|의무 분리	Separation of Duties
 자격 증명	자격증명	Credential
-내부 이동	측면 이동|횡적 이동|수평 이동	Lateral Movement
+내부 이동	측면 이동|횡적 이동|수평 이동|횡 이동	Lateral Movement
 세션 탈취	세션 하이재킹|세션 가로채기	Session Hijacking
 경쟁 조건	경쟁 상태	Race Condition
 위험 허용 수준	위험 허용 범위	Risk Tolerance
@@ -77,7 +77,7 @@
 수명주기	수명 주기|생명주기|생명 주기|라이프사이클	Lifecycle
 가명 처리	가명처리|가명화	Pseudonymization
 익명 처리	익명처리|익명화	Anonymization	'익명화 네트워크'(Tor 등)는 유지	익명화 네트워크
-매체 삭제	매체 소거|미디어 삭제	Media Sanitization
+매체 삭제	매체 소거|미디어 삭제|매체 정화	Media Sanitization
 상당한 주의	정당한 주의|적절한 주의	Due Care
 법적 보존	소송 보류|법적 보류	Legal Hold
 # --- 업무 연속성
@@ -97,3 +97,26 @@
 비상 접근	긴급 접근	Break-glass	계정을 가리킬 때는 '비상 계정'
 관리 전용 기기	전용 관리 단말	Privileged Access Workstation	PAW
 컨트롤러	처리 결정자	Controller	GDPR 역할
+# --- 억지 한글화 전수조사에서 나온 이형 (같은 개념, 기준 용어로 통일)
+다중 인증	다요소 인증|다단계 인증	Multi-Factor Authentication
+차등 프라이버시	차분 프라이버시	Differential Privacy
+침투 시험	침투 테스트	Penetration Testing
+프롬프트 인젝션	프롬프트 주입	Prompt Injection
+간접 프롬프트 인젝션	간접 프롬프트 주입	Indirect Prompt Injection
+저장 시 암호화	저장 중 암호화|저장 데이터 암호화	Encryption at Rest
+전송 중 암호화	전송 구간 암호화	Encryption in Transit
+지속적 모니터링	지속 모니터링|지속 감시	Continuous Monitoring
+멀티 테넌시	다중 테넌시	Multi-tenancy
+변경 불가 저장	불변 저장	Immutable Storage
+상호 운용성	상호운용성	Interoperability
+권한 상승	특권 상승	Privilege Escalation
+제어 평면	클러스터 제어면	Control Plane
+키 교환	키교환	Key Exchange
+신뢰 관계	신뢰관계	Trust Relationship
+웹 애플리케이션 방화벽	웹 방화벽	Web Application Firewall
+하드웨어 보안 모듈	하드웨어 보호 모듈	Hardware Security Module
+양자내성 암호	양자 내성 암호	Post-Quantum Cryptography
+부채널	사이드채널	Side Channel
+교차 사이트 스크립팅	크로스 사이트 스크립팅	Cross-Site Scripting
+서비스 수준 계약	서비스 수준 협약	Service Level Agreement
+위험 등록부	위험 기록부	Risk Register

@@ -286,17 +286,17 @@
 | 2 ✅(검증 반영) | `01-12-NAS_Message_Tampering`(01-12·13), `02-02-EAP-AKA_prime_Attack`(02-02), `02-03-Authentication_DoS`(02-03·08·10) |
 | 3 ✅(검증 반영) | `02-04-Authentication_Relay`(02-04), `02-05-Authentication_Context_Exposure`(02-05·06), `02-07-NAS_Security_Downgrade`(02-07) |
 | 4 ✅(검증 반영) | `02-09-Deregistration_Abuse`(02-09), `03-05-PRACH_Attack`(03-05·06·15), `03-07-RRC_Manipulation`(03-07·08·09) |
-| 5 | `03-10-MAC_CE_Abuse`(03-10·11), `03-12-Timing_Attack`(03-12·13·14), `04-02-NGAP_Flooding`(04-02·05·10) |
-| 6 | `04-03-NGAP_Manipulation`(04-03·04), `04-06-F1-C_Attack`(04-06·07·08), `04-09-RAN_Configuration_Tampering`(04-09) |
-| 7 | `05-01-AMF_DoS`(05-01·02·03), `05-04-UDM_Data_Exposure`(05-04·05), `05-06-AUSF_Attack`(05-06) |
-| 8 | `05-07-PCF_Manipulation`(05-07), `06-01-NF_Impersonation`(06-01·10), `06-03-NRF_Compromise`(06-02·03·05-08) |
-| 9 | `06-04-SBA_API_Abuse`(06-04·05), `06-07-HTTP2_DoS`(06-07·08·09), `07-04-Cross-Slice_DoS`(07-04·09) |
-| 10 | `07-05-Slice_Configuration_Tampering`(07-05·06·07·10), `08-04-Container_Image_Tampering`(08-04·05), `08-06-Multi-Tenant_Isolation_Failure`(08-06·07) |
-| 11 | `08-08-Orchestrator_Compromise`(08-08·09), `08-10-Hardware_Platform_Integrity_Failure`(08-10), `09-03-E2_Interface_Attack`(09-03·04) |
-| 12 | `09-05-AI_ML_Model_Poisoning`(09-05), `10-01-V2X_Message_Spoofing`(10-01·02·03), `10-05-5G_Security_Misconfiguration`(10-05·01-15) |
+| 5 ✅(검증 반영) | `03-10-MAC_CE_Abuse`(03-10·11), `03-12-Timing_Attack`(03-12·13·14), `04-02-NGAP_Flooding`(04-02·05·10) |
+| 6 ✅(검증 반영) | `04-03-NGAP_Manipulation`(04-03·04), `04-06-F1-C_Attack`(04-06·07·08), `04-09-RAN_Configuration_Tampering`(04-09) |
+| 7 ✅(검증 반영) | `05-01-AMF_DoS`(05-01·02·03), `05-04-UDM_Data_Exposure`(05-04·05), `05-06-AUSF_Attack`(05-06) |
+| 8 ✅(검증 반영) | `05-07-PCF_Manipulation`(05-07), `06-01-NF_Impersonation`(06-01·10), `06-03-NRF_Compromise`(06-02·03·05-08) |
+| 9 ✅(검증 반영) | `06-04-SBA_API_Abuse`(06-04·05), `06-07-HTTP2_DoS`(06-07·08·09), `07-04-Cross-Slice_DoS`(07-04·09) |
+| 10 ✅(검증 반영) | `07-05-Slice_Configuration_Tampering`(07-05·06·07·10), `08-04-Container_Image_Tampering`(08-04·05), `08-06-Multi-Tenant_Isolation_Failure`(08-06·07) |
+| 11 ✅(검증 반영) | `08-08-Orchestrator_Compromise`(08-08·09), `08-10-Hardware_Platform_Integrity_Failure`(08-10), `09-03-E2_Interface_Attack`(09-03·04) |
+| 12 ✅(검증 반영) | `09-05-AI_ML_Model_Poisoning`(09-05), `10-01-V2X_Message_Spoofing`(10-01·02·03), `10-05-5G_Security_Misconfiguration`(10-05·01-15) |
 
 - 문서가 생기면 카테고리 README의 "상세 문서" 열 `—`를 링크로 바꾸고, SUMMARY에 추가하고, 그 이슈를 가리키는 외부 링크(현재 카테고리 README 지정분)를 문서로 재지정한다.
-- References 정리 ✅(US-N·EU-N·P-N 코드 방식 폐기, 카탈로그의 자료 약칭과 정합, 4개 하위 README 재작성, 검증 대기). 외부 영역 링크 정합은 남음.
+- References 정리 ✅(US-N·EU-N·P-N 코드 방식 폐기, 카탈로그의 자료 약칭과 정합, 4개 하위 README 재작성, 검증 대기). 외부 영역 링크 정합 ✅(5G References에 다른 정의집 표).
 - 순서: README 큰그림 검증 → Fundamentals 01~08 → 대표 상세 문서 11건(기존 3건 재작성 포함) → 나머지 이슈를 카탈로그 순서로 문서화.
 
 ## 3. Cloud Security (`cloud-security/`) — 🟡 (3단계, CCSP 범위)
