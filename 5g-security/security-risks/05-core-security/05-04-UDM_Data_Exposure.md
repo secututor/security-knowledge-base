@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-UDM Data Exposure(가입자 데이터 노출)는 홈망(Home Network)의 가입 데이터 관리 기능(UDM:Unified Data Management)과 그 데이터를 저장하는 저장소(UDR:Unified Data Repository)에 있는 **가입자 식별자, 가입 정보, 등록 위치, 인증 관련 정보가 허가되지 않은 주체에게 드러나거나 바뀌는** 위협이다. UDM은 영구 식별자(SUPI:Subscription Permanent Identifier)와 가입 정보를 다루고, 은폐된 식별자(SUCI:Subscription Concealed Identifier)를 복원하는 기능(SIDF:Subscription Identifier De-concealing Function)과 인증 자격 증명(Credential)을 다루는 기능(ARPF:Authentication credential Repository and Processing Function)이 UDM 쪽 구조에 포함된다. 두 기능의 책임은 다르다. SIDF는 SUCI에서 SUPI를 복원하고, ARPF는 장기 인증 키(Long-term Key)로 인증 벡터(AV:Authentication Vector)와 인증 관련 키를 만든다. 그래서 이곳의 노출은 개별 망 기능(NF:Network Function)의 장애가 아니라 **많은 가입자의 프라이버시와 인증 기반**에 영향을 준다.
+UDM Data Exposure(가입자 데이터 노출)는 홈망(Home Network)의 가입 데이터 관리 기능(UDM:Unified Data Management)과 그 데이터를 저장하는 저장소(UDR:Unified Data Repository)에 있는 **가입자 식별자, 가입 정보, 등록 위치, 인증 관련 정보가 허가되지 않은 주체에게 드러나거나 바뀌는** 위협이다. UDM은 영구 식별자(SUPI:Subscription Permanent Identifier)와 가입 정보를 다루고, 은폐된 식별자(SUCI:Subscription Concealed Identifier)를 복원하는 기능(SIDF:Subscription Identifier De-concealing Function)과 인증 자격 증명(Credential)을 다루는 기능(ARPF:Authentication credential Repository and Processing Function)이 UDM 쪽 구조에 포함된다. 두 기능의 책임은 다르다. SIDF는 SUCI에서 SUPI를 복원하고, ARPF는 장기 키(Long-term Key)로 인증 벡터(AV:Authentication Vector)와 인증 관련 키를 만든다. 그래서 이곳의 노출은 개별 망 기능(NF:Network Function)의 장애가 아니라 **많은 가입자의 프라이버시와 인증 기반**에 영향을 준다.
 
 - 노출 경로는 크게 셋이다. 정상 서비스 인터페이스를 통한 과다 조회, UDM·UDR 자체나 저장소의 침해, 운영 데이터(백업·로그·덤프)의 유출이다.
 - 이 문서는 05-04 UDM Data Exposure와 함께 05-05 UDR Data Exposure(가입자 데이터 저장소 공격)를 다룬다. 두 이슈는 **홈망의 가입자 데이터가 저장·제공되는 지점의 노출**이라는 점이 같다.
@@ -26,7 +26,7 @@ UDM Data Exposure(가입자 데이터 노출)는 홈망(Home Network)의 가입 
 | 가입 정보 조회 서비스(Nudm_SubscriberDataManagement (SDM) service) | 가입 정보(허용 슬라이스(Allowed NSSAI)·데이터망(DN:Data Network), 속도 한도(subscribed AMBR) 등) | 서빙망(Serving Network)의 AMF(Access and Mobility Management Function)·SMF(Session Management Function) 등이 가입 정보를 받아 간다 |
 | 등록 위치 관리 서비스(Nudm_UEContextManagement (UECM) service) | 단말을 서빙하는 AMF·SMF 정보 | 어느 망·기능이 단말을 맡고 있는지 알려 준다 |
 | 인증 정보 서비스(Nudm_UEAuthentication service) | 인증 벡터, SUCI 복원 결과 | 인증 서버 기능(AUSF:Authentication Server Function)이 인증 과정에서 요청한다 |
-| 장기 비밀 | 가입자별 장기 인증 키, SUCI 복원용 홈망 개인키(Home Network Private Key) | UDM 쪽 보안 환경(ARPF·SIDF)에서 다룬다. 장기 인증 키는 가입자 인증의, 홈망 개인키는 식별자 보호의 기반이다 |
+| 장기 비밀 | 가입자별 장기 키, SUCI 복원용 홈망 개인키(Home Network Private Key) | UDM 쪽 보안 환경(ARPF·SIDF)에서 다룬다. 장기 키는 가입자 인증의, 홈망 개인키는 식별자 보호의 기반이다 |
 | UDR | 가입 데이터, 정책 데이터(Policy Data), 외부 노출용 구조화 데이터(Structured Data for Exposure), 응용 데이터(Application Data) 등 | UDM·정책 기능(PCF:Policy Control Function)·망 노출 기능(NEF:Network Exposure Function) 등이 UDR 서비스로 조회·변경·변경 알림 구독(data change notification subscription)을 한다 |
 | 운영 데이터 | 백업, 로그, 덤프, 관리 화면 | 서비스 인터페이스 밖의 노출 경로 |
 
@@ -40,7 +40,7 @@ UDM Data Exposure(가입자 데이터 노출)는 홈망(Home Network)의 가입 
 | 인가 설정 | 접근 토큰의 허용 범위가 넓거나, 정적 인가 정책(static authorization policy)이 필요 이상의 호출자에게 조회를 허용한다 | 사업자 설정 | 넓은 인가 설정과 호출자 침해 → [06-06](../06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | 로밍 경계 | 방문망(Visited Network)의 망 기능도 홈망 UDM의 서비스를 쓴다. 사업자 사이 통신은 경계 보호 기능(SEPP:Security Edge Protection Proxy)의 메시지 보호·여과·정책을 거치지만, SEPP가 가입자별 접근 허용을 직접 판단하는 것은 아니며 실제 접근은 망 기능 인가와 UDM의 서비스별 확인에 따라 제한된다. 이 확인과 데이터 최소 제공 설정이 약하면 과다 조회가 가능하다 | 사업자 설정과 파트너 정책 | 로밍 파트너 쪽의 침해나 오남용 |
 | 저장소 직접 접근 | UDR이나 그 아래 데이터베이스에 서비스 인터페이스를 거치지 않고 접근할 수 있으면 인가 통제를 우회한다 | 구현·운영 | 저장소 관리 경로·네트워크 경로의 노출 |
-| 장기 비밀의 보관 | 규격은 장기 인증 키가 물리적 공격으로부터 보호되고 보호되지 않은 상태로 UDM·ARPF의 보안 환경을 벗어나지 않도록 요구한다. 다만 UDR에 저장되는 가입 자격 증명의 보호와 UDR–ARPF 사이 전달 보호의 구체적 방식은 구현에 맡겨져 있다. 보안 환경이나 관리 계정이 침해되면 이 요구로 막지 못한다 | 구현·운영 | 보관 환경·관리 계정·키 관리(Key Management) 체계의 침해 |
+| 장기 비밀의 보관 | 규격은 장기 키가 물리적 공격으로부터 보호되고 보호되지 않은 상태로 UDM·ARPF의 보안 환경을 벗어나지 않도록 요구한다. 다만 UDR에 저장되는 가입 자격 증명의 보호와 UDR–ARPF 사이 전달 보호의 구체적 방식은 구현에 맡겨져 있다. 보안 환경이나 관리 계정이 침해되면 이 요구로 막지 못한다 | 구현·운영 | 보관 환경·관리 계정·키 관리(Key Management) 체계의 침해 |
 | 운영 데이터의 노출 | 백업·로그·덤프에 가입자 식별자나 비밀이 남고 보호가 약하다 | 구현·운영 | 해당 데이터에 대한 접근 |
 | 처리 결함 | 비정상 요청 처리 오류로 다른 가입자의 데이터가 응답에 섞이거나 권한 확인이 건너뛰어진다 | 구현 결함 | 해당 결함과 호출 권한 |
 
@@ -57,7 +57,7 @@ UDM Data Exposure(가입자 데이터 노출)는 홈망(Home Network)의 가입 
 | B. 넓은 인가 설정의 악용 | 조회 권한이 필요 없는 망 기능의 침해 | 인가 설정이 그 기능에도 조회를 허용 | 가입 정보 조회 → [06-06](../06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | C. 로밍 경로의 과다 조회 | 로밍 파트너 쪽의 침해나 오남용 | 홈망 경계 정책·데이터 최소 제공이 약함 | 홈망 가입자의 가입 정보·등록 위치 |
 | D. 저장소 직접 접근 | 저장소 관리 경로·네트워크 경로 접근 | 저장소가 서비스 인터페이스 밖에서 접근 가능 | 대량 가입 데이터, 데이터 변경 가능성 |
-| E. 장기 비밀 유출 | 보관 환경·관리 계정·키 관리 체계의 침해 | 비밀이 보호된 환경 밖에서 접근 가능 | 장기 인증 키 유출 시 그 가입자의 인증 관련 값을 계산할 수 있어 인증 위장(Subscriber impersonation)과 파생 키 침해 위험. 홈망 개인키 유출 시 그 키에 대응하는 공개키로 만든 SUCI의 복원 위험 |
+| E. 장기 비밀 유출 | 보관 환경·관리 계정·키 관리 체계의 침해 | 비밀이 보호된 환경 밖에서 접근 가능 | 장기 키 유출 시 그 가입자의 인증 관련 값을 계산할 수 있어 인증 위장(Subscriber impersonation)과 파생 키 침해 위험. 홈망 개인키 유출 시 그 키에 대응하는 공개키로 만든 SUCI의 복원 위험 |
 | F. 운영 데이터 유출 | 백업·로그 저장소 접근 | 보호·최소화 미흡 | 식별자·가입 정보 |
 
 ```mermaid
@@ -86,7 +86,7 @@ sequenceDiagram
 | 관점 | 영향 | 조건 |
 |------|------|------|
 | 프라이버시(Privacy) | 영구 식별자, 가입 정보, 등록 위치(어느 망·기능이 서빙하는지)의 노출 | 조회나 저장소 접근이 성공한 범위 |
-| 기밀성(Confidentiality) | 장기 인증 키 노출 시 인증 위장·파생 키 침해 위험, 홈망 개인키 노출 시 SUCI 복원 위험 | 장기 비밀이 드러난 경우. 장기 인증 키는 그 가입자에, 홈망 개인키는 그 키(키 식별자(Home Network Public Key Identifier))로 보호한 SUCI에 영향이 미친다. 실제 인증 위장은 순서 번호 동기화(SQN (Sequence Number) synchronization) 같은 인증 절차 조건과 함께 분석해야 한다 |
+| 기밀성(Confidentiality) | 장기 키 노출 시 인증 위장·파생 키 침해 위험, 홈망 개인키 노출 시 SUCI 복원 위험 | 장기 비밀이 드러난 경우. 장기 키는 그 가입자에, 홈망 개인키는 그 키(키 식별자(Home Network Public Key Identifier))로 보호한 SUCI에 영향이 미친다. 실제 인증 위장은 순서 번호 동기화(SQN (Sequence Number) synchronization) 같은 인증 절차 조건과 함께 분석해야 한다 |
 | 무결성(Integrity) | 가입 정보 변경에 따른 서비스 범위 변경 | 쓰기 권한이나 저장소 직접 접근이 있는 경우 |
 | 영향 범위 | 개별 가입자부터 대량 가입자까지 | 노출 경로가 서비스 조회인지 저장소 접근인지에 따라 다르다 |
 

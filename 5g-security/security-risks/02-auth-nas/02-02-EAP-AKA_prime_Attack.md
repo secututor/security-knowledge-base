@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-EAP-AKA' Attack(EAP-AKA' 인증 절차 악용)은 5G의 1차 인증(Primary Authentication) 방식 가운데 하나인 EAP-AKA'(IETF EAP(Extensible Authentication Protocol) 틀 위의 AKA(Authentication and Key Agreement) 인증)를 쓰는 구성에서 **EAP 메시지 처리, 서빙망 이름 결합(Serving Network Name Binding), 인증자(Authenticator)·서버 역할 분담, 비3GPP 접속(Non-3GPP Access) 경로의 약한 곳을 이용해 인증을 방해하거나 잘못된 결과로 이끌려는** 위협이다. EAP-AKA'는 AKA의 암호 기반을 그대로 쓰므로 가입자 비밀키(Subscriber Long-term Key)를 모르면 정상 응답을 만들 수 없다. 이 위협이 현실적인 곳은 **구현의 EAP 상태 처리, 서빙망 이름 확인, 결과 전달 단계, 접속 경로별 구성**이다.
+EAP-AKA' Attack(EAP-AKA' 인증 절차 악용)은 5G의 1차 인증(Primary Authentication) 방식 가운데 하나인 EAP-AKA'(IETF EAP(Extensible Authentication Protocol) 틀 위의 AKA(Authentication and Key Agreement) 인증)를 쓰는 구성에서 **EAP 메시지 처리, 서빙망 이름 결합(Serving Network Name Binding), 인증자(Authenticator)·서버 역할 분담, 비3GPP 접속(Non-3GPP Access) 경로의 약한 곳을 이용해 인증을 방해하거나 잘못된 결과로 이끌려는** 위협이다. EAP-AKA'는 AKA의 암호 기반을 그대로 쓰므로 장기 키(Long-term Key)를 모르면 정상 응답을 만들 수 없다. 이 위협이 현실적인 곳은 **구현의 EAP 상태 처리, 서빙망 이름 확인, 결과 전달 단계, 접속 경로별 구성**이다.
 
 - 이 문서는 02-02를 다룬다. 5G-AKA의 공격 표면은 [02-01 5G-AKA Attack Surface](02-01-5G-AKA_Attack_Surface.md), 인증 메시지를 그대로 중계하는 공격은 [02-04 Authentication Relay](02-04-Authentication_Relay.md), 인증 요청 폭주는 [02-03 Authentication DoS](02-03-Authentication_DoS.md)에서 다룬다. 두 방식에 공통인 위협(순서 값 동기화(SQN Synchronisation), 가짜 기지국(False Base Station))은 02-01의 서술을 링크한다.
 - EAP-AKA'의 구조와 5G-AKA와의 차이는 [5G Authentication 3.4 EAP-AKA'](../../fundamentals/authentication.md#34-eap-aka)와 [3.5 두 방식의 비교](../../fundamentals/authentication.md#35-두-방식의-비교)에 있다. 이 문서는 그 구조가 **어디서 약해지는가**를 다룬다.
@@ -41,7 +41,7 @@ EAP-AKA' Attack(EAP-AKA' 인증 절차 악용)은 5G의 1차 인증(Primary Auth
 | 방식 협상·속성 처리 | EAP-AKA'는 키 파생 함수(KDF:Key Derivation Function) 선택 속성을 쓴다. 서버가 선호 순서로 하나 이상을 제시하면 피어는 첫 번째를 쓸 수 있으면 그대로 쓰고, 아니면 대체 함수 하나를 응답에 담으며, 쓸 수 있는 함수가 없으면 인증을 실패시킨다. 이 속성은 메시지 무결성 검증(AT_MAC) 대상이라 임의 변조는 검출된다. 처리 규칙(중복·미지원 값 처리 포함)을 지키지 않는 구현에서 문제가 생긴다 | 구현 결함 | 협상 메시지를 변조할 수 있는 위치와 구현 결함 |
 | 비3GPP 접속 경로 | N3IWF를 거치는 접속에서는 단말과 N3IWF 사이에 IKEv2(Internet Key Exchange version 2) 기반 IPsec 보안 연결(Security Association)을 맺고, 그 인증 절차 안에서 EAP-5G로 NAS 메시지를 전달한다. EAP-5G는 NAS 메시지 전달 수단이며 가입자 1차 인증은 NAS 인증 절차의 5G-AKA 또는 EAP-AKA'가 수행한다. 구간별 보호 구성과 N3IWF 구현이 약하면 인증 전 구간이 넓어진다 | 사업자 구성과 구현 | 비신뢰 비3GPP 접속 경로의 사용 |
 
-- 위 표는 위협의 경로를 나눈 것이며, 각 경로가 곧 표준 위반이라는 뜻은 아니다. 대부분은 구현이 EAP·AKA 규칙을 지키지 않을 때 생기며, 가입자 비밀키를 모르는 공격자가 올바른 응답을 계산할 수 있다는 뜻이 아니다.
+- 위 표는 위협의 경로를 나눈 것이며, 각 경로가 곧 표준 위반이라는 뜻은 아니다. 대부분은 구현이 EAP·AKA 규칙을 지키지 않을 때 생기며, 장기 키를 모르는 공격자가 올바른 응답을 계산할 수 있다는 뜻이 아니다.
 - 5G-AKA와 EAP-AKA' 가운데 무엇을 쓸지는 홈망이 정한다. 어느 쪽이 더 안전한가보다 선택한 방식의 구현이 규칙을 지키는가가 실무 질문이다.
 
 ## 4. 공격 시나리오 (Attack Scenario)
@@ -83,7 +83,7 @@ sequenceDiagram
 | 가용성(Availability) | 인증 실패·지연으로 등록이 막힐 수 있다 | 메시지 삽입 위치가 있고 상태 처리나 결과 처리가 약한 경우에 한한다 |
 | 인증 무결성(Integrity) | 홈망 통제를 벗어나 접속이 진행될 수 있다 | 서빙망 구현이 AUSF 결정 전에 확정하는 결함이 있는 경우 |
 | 키 결합 | 다른 서빙망 이름으로 결합된 키가 쓰일 여지가 생긴다 | AUSF의 서빙망 이름 권한 확인이 누락된 경우 |
-| 가입자 비밀 | 가입자 비밀키와 정상 응답은 이 위협으로 드러나지 않는다 | AKA의 암호 기반이 유지되는 한 |
+| 장기 키 | 장기 키와 정상 응답은 이 위협으로 드러나지 않는다 | AKA의 암호 기반이 유지되는 한 |
 
 - 영향의 크기는 **어느 단계의 처리가 규칙을 벗어났는가**에 달려 있다. 정상 구현에서는 대부분 서비스 방해 수준에 머문다.
 

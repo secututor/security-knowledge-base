@@ -158,7 +158,7 @@ flowchart LR
 | Cloud | 가상화·컨테이너 기반, 이미지, 오케스트레이션, 비밀 정보 | 기반 침해가 통신 서비스 중단과 가입자 데이터 노출로 직결된다 | [Cloud Security](../../cloud-security/README.md) |
 | 아키텍처 | 분리, 신뢰 경계, 제로 트러스트 | 3GPP는 주요 인터페이스별 보안 요구사항과 보호 메커니즘을 규정하며, 실제 적용은 인터페이스별 요구사항·지원 조건·사업자 선택에 따라 달라진다 | [Zero Trust](../../security-fundamentals/security-architecture/zero-trust.md), [Network Segmentation](../../security-fundamentals/security-architecture/network-segmentation.md), [Security Architecture in Practice](../../security-fundamentals/security-architecture/security-architecture-in-practice.md) |
 | 개발 | 공급망, 취약점 대응, 보안 시험 | 제품 유형별 보안 요구사항과 시험 기준인 SCAS, 제조사 절차 감사와 제품 평가를 포함하는 NESAS가 활용된다 | [Secure Development in Practice](../../security-fundamentals/secure-development/secure-development-in-practice.md) |
-| 암호 | 키 관리, TLS, 알고리즘 수명 | 표준화된 키 계층(Key Hierarchy)과 파생 절차를 쓰며, 장기 가입자 키(Long-term Subscriber Key) K는 USIM과 홈망의 ARPF(Authentication credential Repository and Processing Function)에 저장된다 | [Key Management](../../security-fundamentals/cryptography/key-management.md), [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md) |
+| 암호 | 키 관리, TLS, 알고리즘 수명 | 표준화된 키 계층(Key Hierarchy)과 파생 절차를 쓰며, 장기 키(Long-term Key) K는 USIM과 홈망의 ARPF(Authentication credential Repository and Processing Function)에 저장된다 | [Key Management](../../security-fundamentals/cryptography/key-management.md), [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md) |
 | AI | 모델·데이터 보안, 자동화의 오제어 | O-RAN의 Near-RT RIC 응용(xApp)과 Non-RT RIC 응용(rApp)은 각자의 제어·최적화 역할과 인터페이스를 통해 RAN 운영과 무선 자원 관리(Radio Resource Management)에 영향을 줄 수 있다 | [Telecom AI Security](../../ai-security/telecom-ai-security/README.md) |
 
 ## 5. 심화 (Advanced)

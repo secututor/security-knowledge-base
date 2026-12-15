@@ -88,7 +88,7 @@ sequenceDiagram
 | 무결성(Integrity) | 인증 결과의 조작, 단말이 받아들이는 홈망 정보의 위조 | AUSF 침해, 결과 처리 결함, 보호 서비스 오남용 |
 | 영향 범위 | 해당 AUSF가 처리하는 가입자 | AUSF 인스턴스 구성과 침해 범위에 따라 다르다 |
 
-- 영향의 크기는 **공격이 과부하인지, 키 노출인지, 결과·정보의 위조인지**에 따라 다르다. 장기 인증 키(Long-term Key)는 AUSF가 아니라 UDM 쪽(ARPF:Authentication credential Repository and Processing Function)의 보안 환경에서 처리되므로, AUSF 침해만으로 장기 키가 자동으로 드러나지는 않는다. 다만 K_AUSF가 드러나면 그 가입자의 홈망 보호 값과 AKMA 관련 보안에 영향이 있고, 이 영향은 새 인증으로 K_AUSF가 바뀔 때까지 이어질 수 있다.
+- 영향의 크기는 **공격이 과부하인지, 키 노출인지, 결과·정보의 위조인지**에 따라 다르다. 장기 키(Long-term Key)는 AUSF가 아니라 UDM 쪽(ARPF:Authentication credential Repository and Processing Function)의 보안 환경에서 처리되므로, AUSF 침해만으로 장기 키가 자동으로 드러나지는 않는다. 다만 K_AUSF가 드러나면 그 가입자의 홈망 보호 값과 AKMA 관련 보안에 영향이 있고, 이 영향은 새 인증으로 K_AUSF가 바뀔 때까지 이어질 수 있다.
 
 ## 6. 대응 방안 (Countermeasure)
 

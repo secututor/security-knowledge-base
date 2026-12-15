@@ -81,7 +81,7 @@ flowchart LR
 | 기밀성(Confidentiality) | 해당 컨텍스트로 보호된 NAS 메시지가 드러날 수 있다 | 키를 얻은 경우에 한하며 키의 유효 기간·범위에 한정된다 |
 | 무결성(Integrity) | 해당 컨텍스트로 메시지를 위조할 수 있다 | 무결성 키를 얻은 경우 |
 | 가용성(Availability) | 불일치로 재인증이 반복되거나 서비스가 지연된다 | 불일치가 생기고 복구가 반복되는 경우 |
-| 키 계층 전체 | 상위 키(K_SEAF, K_AUSF, 가입자 비밀키(Subscriber Long-term Key) K)는 이 위협으로 드러나지 않는다 | 키 계층은 상위에서 하위로 일방향 파생(One-way Derivation)되도록 설계되어, 하위 키(K_AMF, K_gNB, NAS 키)가 노출되어도 표준 키 파생 함수(KDF:Key Derivation Function)로부터 상위 키를 실질적으로 역산할 수 없다 |
+| 키 계층 전체 | 상위 키(K_SEAF, K_AUSF, 장기 키(Long-term Key) K)는 이 위협으로 드러나지 않는다 | 키 계층은 상위에서 하위로 일방향 파생(One-way Derivation)되도록 설계되어, 하위 키(K_AMF, K_gNB, NAS 키)가 노출되어도 표준 키 파생 함수(KDF:Key Derivation Function)로부터 상위 키를 실질적으로 역산할 수 없다 |
 
 - 영향의 크기는 **어느 수준의 키가, 얼마 동안, 어디에서** 드러났는지에 달려 있다. 키 분리(Key Separation)와 재인증은 노출의 영향 시간을 줄인다.
 

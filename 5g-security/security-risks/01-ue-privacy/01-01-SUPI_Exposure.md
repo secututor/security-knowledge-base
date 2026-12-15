@@ -6,7 +6,7 @@
 
 SUPI Exposure는 5G 가입자의 영구 식별자인 **SUPI(Subscription Permanent Identifier)** 가 무선 구간(Radio Interface)이나 망 안의 시스템에서 허가되지 않은 쪽에 알려지는 문제다. SUPI는 4G의 IMSI(International Mobile Subscriber Identity)에 대응하는 식별자이고 가입자에게 하나가 할당된다. 5G는 단말이 SUPI를 평문으로 보내지 않고, 공개키로 은폐한 **SUCI(Subscription Concealed Identifier)** 로 보내도록 설계했다. 보호 구조의 원리는 [Subscriber Identity & Privacy](../../fundamentals/subscriber-identity-privacy.md)에 있고, 이 문서는 그 구조가 **어디서 약해지는가**를 다룬다.
 
-- SUPI가 노출되어도 가입자 키(Subscriber Key)가 유출되는 것은 아니다. 인증의 신뢰 기반은 식별자가 아니라 USIM(Universal Subscriber Identity Module)과 홈망(Home Network)이 공유하는 가입자 키다.
+- SUPI가 노출되어도 장기 키(Long-term Key)가 유출되는 것은 아니다. 인증의 신뢰 기반은 식별자가 아니라 USIM(Universal Subscriber Identity Module)과 홈망(Home Network)이 공유하는 장기 키다.
 - 그러나 SUPI는 쉽게 바뀌지 않는 식별자라서, 한 번 알려지면 이후 위치·이동 추적과 표적을 정한 공격(Targeted Attack)의 입력으로 계속 쓰일 수 있다.
 - 노출은 크게 세 경로에서 생긴다: SUCI가 은폐되지 않는 설정(Null 방식(Null Scheme)), 5G가 아닌 접속(4G) 경로, 망 안에서 SUPI를 처리하는 시스템(로그·분석)이다.
 
@@ -84,7 +84,7 @@ sequenceDiagram
 | 프라이버시(Privacy) | 동일한 값이 노출되면 반복 관찰 결과를 연결할 수 있고, 관찰 시점·셀 정보와 결합하면 이동·체류 패턴을 추정할 수 있다 | Null 방식 SUCI나 4G의 평문 IMSI가 반복 관찰되는 경우. 실제 추적에는 반복 관찰과 위치·시간 정보의 확보가 필요하다. 비-Null 방식 SUCI는 계산마다 새 임시 키(Ephemeral Key)를 쓰므로 반복 관찰로 같은 SUPI를 직접 확인하기 어렵다(규격은 일정 조건에서 저장된 SUCI 재사용을 허용) |
 | 무결성(Integrity)·가용성(Availability) | 식별자를 알게 된 공격자가 특정 가입자를 겨냥한 후속 시도를 준비할 수 있음 | 후속 공격의 성립은 별도 조건에 달려 있다 |
 
-- SUPI 노출은 **가입자 키 유출이나 인증 우회와는 다른 문제**다. SUPI는 가입자를 식별하는 값이고 장기 비밀키(Long-term Key) K는 별도 정보로 변조 방지 보안 하드웨어(Tamper-resistant Secure Hardware)에서 보호된다. SUPI를 안다는 사실만으로 K가 드러나거나, 인증 응답(Authentication Response)을 위조하거나, 인증을 우회하거나, 계정·세션을 직접 탈취할 수 있는 것은 아니다. 다만 식별정보가 다른 데이터와 결합되면 추적과 표적형 공격(Targeted Attack)에 쓰일 수 있어 가볍게 볼 문제는 아니다.
+- SUPI 노출은 **장기 키 유출이나 인증 우회와는 다른 문제**다. SUPI는 가입자를 식별하는 값이고 장기 키 K는 별도 정보로 변조 방지 보안 하드웨어(Tamper-resistant Secure Hardware)에서 보호된다. SUPI를 안다는 사실만으로 K가 드러나거나, 인증 응답(Authentication Response)을 위조하거나, 인증을 우회하거나, 계정·세션을 직접 탈취할 수 있는 것은 아니다. 다만 식별정보가 다른 데이터와 결합되면 추적과 표적형 공격(Targeted Attack)에 쓰일 수 있어 가볍게 볼 문제는 아니다.
 - 영구 식별자는 임시 식별자와 달리 갱신으로 무효화되지 않는다. 그래서 노출의 영향이 오래 갈 수 있다.
 
 ## 6. 대응 방안 (Countermeasure)
