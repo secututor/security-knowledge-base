@@ -240,24 +240,24 @@
 - Access Control: access-control-fundamentals, dac-mac, rbac, abac-pbac, rebac, policy-engines, least-privilege, pam, authorization-attacks, access-control-in-practice
 - Threat Modeling: threat-modeling-fundamentals, stride, attack-trees, threat-modeling-methodologies, risk-assessment, risk-scoring, risk-treatment, threat-modeling-in-practice
 
-## 2. 5G Security (`5g-security/`) — 🟡 (5단계, 재편 확정)
+## 2. 5G Security (`5g-security/`) — ✅ (5단계 완료)
 
 - 방침(사용자 확정): ① 위협 이슈 **100건 전체를 유지**한다(원천 `subject/subject-list.md`의 규격·자료 매핑). 이슈마다 파일을 만들지 않고 카테고리 README의 **이슈 카탈로그 표**(번호·이슈·설명·규격·자료·상세 문서)로 보여 주며, 상세 문서는 대표 이슈부터 단계적으로 쓴다. 옛 스텁 98건은 삭제(원천 데이터는 subject에 보존), 외부 링크 100곳은 카테고리 README로 재지정했다. ② **Fundamentals 먼저**(8건), 그다음 카테고리당 대표 상세 문서 1건(01은 2건, 총 11건). ③ 기존 완성 3건(SUPI Exposure, False Base Station, 5G-AKA Attack Surface)은 새 템플릿으로 재작성. ④ PQC는 5G Fundamentals 완료 후.
 - 기준판: *3GPP TS 33.501 V19.7.0 (Release 19)*. 원천: `subject/subject-list.md`, `subject/5G_Security.md`(참조 코드 US-N·EU-N·P-N은 옛 방식 — 새 문서는 표준·자료·출처 등급 방식).
-- 상태: README 큰그림 ✅(영역·Fundamentals·Security Risks·카테고리 10개, 검증 대기).
+- 상태: 문서 작성·검증 완료 — Fundamentals 8/8, 위협 상세 문서 47편(대표 11 + 전체 상세화 36, 카탈로그 100건 모두 연결), References 정리. README 큰그림(영역·Fundamentals·Security Risks)과 카테고리 README 정비는 외부 검증 기록 없음(필요 시 검증 요청).
 
 ### Fundamentals 8건 (`5g-security/fundamentals/`, 파일명 kebab-case — `NN-MM-`은 위협 전용)
 
 | 순서 | 파일 | 범위 | 과정 | 상태 |
 |:---:|---|---|:---:|:---:|
-| 01 | `5g-security-architecture.md` | 시스템 구성, SBA·사용자 평면, 보안 영역 6구분, 신뢰 경계, 4G 대비 | 핵심 | ✅ (검증 대기) |
-| 02 | `subscriber-identity-privacy.md` | SUPI·SUCI·5G-GUTI, SUCI 보호 방식, 홈망 복원, 임시 식별자 갱신, 한계 | 핵심 | ✅ (검증 대기) |
-| 03 | `authentication.md` | 5G-AKA, EAP-AKA', 홈망 제어, 인증 결과 확인, 2차 인증 개요 | 핵심 | ✅ (검증 대기) |
-| 04 | `key-hierarchy.md` | 키 계층·파생·갱신, 이동 시 키 연쇄 (기존 `01-01-5G_Key_Hierarchy.md` 재작성·개명 완료, 인바운드 링크 재지정 완료) | 핵심 | ✅ (검증 대기) |
-| 05 | `nas-access-stratum-security.md` | NAS 보안 모드·알고리즘 협상, RRC·사용자 평면 보호, UP 무결성 지원/활성화 구분 | 핵심 | ✅ (검증 대기) |
-| 06 | `sba-network-domain-security.md` | SBI 전송 보호·인가, 토큰, NRF, SEPP·로밍, 코어 구간 보호 | 확장 | ✅ (검증 대기) |
-| 07 | `slicing-virtualization-oran-security.md` | 슬라이스 격리·2차 인증, 가상화 기반 신뢰, O-RAN 보안 구조 개요 | 확장 | ✅ (검증 대기) |
-| 08 | `5g-security-in-practice.md` | SCAS·NESAS, 점검 방법, 위협 문서 연결, Web·Cloud·AI 적용 | 확장 | ✅ (검증 대기) |
+| 01 | `5g-security-architecture.md` | 시스템 구성, SBA·사용자 평면, 보안 영역 6구분, 신뢰 경계, 4G 대비 | 핵심 | ✅ (검증 반영) |
+| 02 | `subscriber-identity-privacy.md` | SUPI·SUCI·5G-GUTI, SUCI 보호 방식, 홈망 복원, 임시 식별자 갱신, 한계 | 핵심 | ✅ (검증 반영) |
+| 03 | `authentication.md` | 5G-AKA, EAP-AKA', 홈망 제어, 인증 결과 확인, 2차 인증 개요 | 핵심 | ✅ (검증 반영) |
+| 04 | `key-hierarchy.md` | 키 계층·파생·갱신, 이동 시 키 연쇄 (기존 `01-01-5G_Key_Hierarchy.md` 재작성·개명 완료, 인바운드 링크 재지정 완료) | 핵심 | ✅ (검증 반영) |
+| 05 | `nas-access-stratum-security.md` | NAS 보안 모드·알고리즘 협상, RRC·사용자 평면 보호, UP 무결성 지원/활성화 구분 | 핵심 | ✅ (검증 반영) |
+| 06 | `sba-network-domain-security.md` | SBI 전송 보호·인가, 토큰, NRF, SEPP·로밍, 코어 구간 보호 | 확장 | ✅ (검증 반영) |
+| 07 | `slicing-virtualization-oran-security.md` | 슬라이스 격리·2차 인증, 가상화 기반 신뢰, O-RAN 보안 구조 개요 | 확장 | ✅ (검증 반영) |
+| 08 | `5g-security-in-practice.md` | SCAS·NESAS, 점검 방법, 위협 문서 연결, Web·Cloud·AI 적용 | 확장 | ✅ (검증 반영) |
 
 ### 위협 상세 문서 (`security-risks/NN-*/NN-MM-Issue_Name.md`, 카탈로그 100건 중 문서화 대상)
 
@@ -266,15 +266,15 @@
 | 카테고리 | 대표 문서 | 함께 다룰 수 있는 이슈 |
 |---|---|---|
 | 01 UE & Privacy | ★`01-01-SUPI_Exposure` ✅(재작성·검증 반영) | `01-05-False_Base_Station`(01-02 IMSI/SUPI Catching 함께; 01-06 Rogue gNB 중 망 연결형은 04-01과 함께) ✅(재작성·검증 반영) |
-| 02 Auth & NAS | ★`02-01-5G-AKA_Attack_Surface` ✅(재작성, 검증 대기) | |
-| 03 RAN | ★`03-01-RF_Jamming` ✅(작성, 검증 대기) | 03-02~03-04 채널별 재밍 |
-| 04 gNB Interfaces | ★`04-01-gNB_Impersonation` ✅(작성, 검증 대기) | 01-06 Rogue gNB 중 망 연결형 |
-| 05 Core | ★`05-09-GTP-U_Spoofing` ✅(작성, 검증 대기) | 05-10 PFCP Manipulation |
-| 06 SBA | ★`06-06-OAuth_Token_Abuse`(인바운드 링크 최다) ✅(작성, 검증 대기) | |
-| 07 Slicing | ★`07-03-Slice_Isolation_Failure` ✅(작성, 검증 대기) | 07-01·02·08 |
-| 08 NFV & Cloud | ★`08-01-VM_Escape` ✅(작성, 검증 대기) | 08-02 Container Escape, 08-03 Hypervisor |
-| 09 O-RAN | ★`09-01-Near-RT_RIC_Compromise` ✅(작성, 검증 대기) | 09-02 Malicious xApp |
-| 10 V2X & Supply Chain | ★`10-04-Supply_Chain_Compromise` ✅(작성, 검증 대기) | |
+| 02 Auth & NAS | ★`02-01-5G-AKA_Attack_Surface` ✅(재작성·검증 반영) | |
+| 03 RAN | ★`03-01-RF_Jamming` ✅(검증 반영) | 03-02~03-04 채널별 재밍 |
+| 04 gNB Interfaces | ★`04-01-gNB_Impersonation` ✅(검증 반영) | 01-06 Rogue gNB 중 망 연결형 |
+| 05 Core | ★`05-09-GTP-U_Spoofing` ✅(검증 반영) | 05-10 PFCP Manipulation |
+| 06 SBA | ★`06-06-OAuth_Token_Abuse`(인바운드 링크 최다) ✅(검증 반영) | |
+| 07 Slicing | ★`07-03-Slice_Isolation_Failure` ✅(검증 반영) | 07-01·02·08 |
+| 08 NFV & Cloud | ★`08-01-VM_Escape` ✅(검증 반영) | 08-02 Container Escape, 08-03 Hypervisor |
+| 09 O-RAN | ★`09-01-Near-RT_RIC_Compromise` ✅(검증 반영) | 09-02 Malicious xApp |
+| 10 V2X & Supply Chain | ★`10-04-Supply_Chain_Compromise` ✅(검증 반영) | |
 
 ### 전체 상세화 묶음 계획 (사용자 확정: 100건 전부 상세화, 3편씩 묶음 작성·검증)
 
@@ -296,7 +296,7 @@
 | 12 ✅(검증 반영) | `09-05-AI_ML_Model_Poisoning`(09-05), `10-01-V2X_Message_Spoofing`(10-01·02·03), `10-05-5G_Security_Misconfiguration`(10-05·01-15) |
 
 - 문서가 생기면 카테고리 README의 "상세 문서" 열 `—`를 링크로 바꾸고, SUMMARY에 추가하고, 그 이슈를 가리키는 외부 링크(현재 카테고리 README 지정분)를 문서로 재지정한다.
-- References 정리 ✅(US-N·EU-N·P-N 코드 방식 폐기, 카탈로그의 자료 약칭과 정합, 4개 하위 README 재작성, 검증 대기). 외부 영역 링크 정합 ✅(5G References에 다른 정의집 표).
+- References 정리 ✅(US-N·EU-N·P-N 코드 방식 폐기, 카탈로그의 자료 약칭과 정합, 4개 하위 README 재작성, 검증 반영). 외부 영역 링크 정합 ✅(5G References에 다른 정의집 표).
 - 순서: README 큰그림 검증 → Fundamentals 01~08 → 대표 상세 문서 11건(기존 3건 재작성 포함) → 나머지 이슈를 카탈로그 순서로 문서화.
 
 ## 3. Cloud Security (`cloud-security/`) — 🟡 (3단계, CCSP 범위)
