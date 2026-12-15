@@ -12,7 +12,8 @@
          GitBook 전용 #id- 앵커,
          Mermaid 간격·스타일 규칙, 표준 문서명 이탤릭 누락(--no-style 로 끔),
          한글 보안 용어 첫 등장의 영어 병기 누락(ai/term-glossary.tsv 기준, kb_terms.py --apply 로 삽입),
-         기준 용어가 아닌 이형 표기(ai/term-variants.tsv 기준, kb_terms_consistency.py apply 로 치환)
+         기준 용어가 아닌 이형 표기(ai/term-variants.tsv 기준, kb_terms_consistency.py apply 로 치환),
+         약어 병기 중첩 괄호 한글(ABBR(Full)) (→ 한글(ABBR:Full))
   INFO   --todo: "(작성 예정)" 위치 목록
 
 사용 예:
@@ -230,7 +231,12 @@ def check_style(p: Path, n: int, line: str, rep: Report) -> None:
         stars = flat[:m.start()].count("*")
         if stars % 2 == 0:
             rep.add("WARN", p, n, f"표준 문서명 이탤릭 누락 의심: {m.group(0)}")
+    # 한글(ABBR(Full)) 중첩 괄호 금지 → 한글(ABBR:Full)
+    for m in NESTED_ABBR_RE.finditer(work):
+        rep.add("WARN", p, n, f"약어 병기 중첩 괄호: {m.group(0)} → 한글(ABBR:Full) 형식")
 
+
+NESTED_ABBR_RE = re.compile(r"[가-힣]\((?=[a-z0-9\-]*[A-Z])[A-Za-z0-9][A-Za-z0-9/&\-.+']*\([^()\n]*[a-z][^()\n]*\)\)")
 
 def check_mermaid(p: Path, start: int, body: list[str], rep: Report) -> None:
     lines = [l for l in body if l.strip()]
