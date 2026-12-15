@@ -9,7 +9,7 @@
 | 도구 | 키 | 제공하는 것 |
 |------|----|-------------|
 | 해시 함수 (Hash function) | 없음 | 임의 길이 데이터 → 고정 길이 지문(digest). 우연·비의도적 변경 탐지 |
-| MAC(Message Authentication Code) | 공유 비밀키 | 무결성(Integrity) + 출처 인증 (키를 가진 쪽만 만들 수 있음) |
+| MAC(Message Authentication Code) | 공유 비밀키 | 무결성(Integrity) + 출처 인증(Data Origin Authentication) (키를 가진 쪽만 만들 수 있음) |
 | KDF(Key Derivation Function, 키 파생 함수) | 비밀 입력값 | 하나의 비밀에서 용도별 키를 안전하게 파생 |
 
 세 도구는 서로 다르다. **해시는 키가 없어 공격자도 다시 계산할 수 있으므로, 단독으로는 악의적 변조를 막지 못한다.**
@@ -25,14 +25,14 @@
 | 제2 역상 저항성 (Second-preimage resistance) | 주어진 입력과 같은 해시를 갖는 다른 입력을 찾기 어렵다 | 특정 파일을 같은 해시의 가짜로 바꿔치기 |
 | 충돌 저항성 (Collision resistance) | 같은 해시를 갖는 임의의 두 입력을 찾기 어렵다 | 서로 다른 두 문서에 같은 서명 적용 가능 |
 
-- 해시 출력이 n비트이면 충돌 탐색은 대략 2^(n/2) 수준의 작업량이 든다(생일 역설). 그래서 충돌 저항 강도는 출력 길이의 절반으로 본다.
-- 입력이 조금만 바뀌어도 출력이 크게 바뀐다(눈사태 효과).
+- 해시 출력이 n비트이면 충돌 탐색은 대략 2^(n/2) 수준의 작업량이 든다(생일 역설(Birthday Paradox)). 그래서 충돌 저항 강도는 출력 길이의 절반으로 본다.
+- 입력이 조금만 바뀌어도 출력이 크게 바뀐다(눈사태 효과(Avalanche Effect)).
 
 ### 2.2 대표 해시 계열
 
 | 계열 | 상태 (일반 인식) | 비고 |
 |------|------------------|------|
-| MD5(Message Digest 5) | 사용 금지 | 실용적 충돌 공격 공개 |
+| MD5(Message Digest 5) | 사용 금지 | 실용적 충돌 공격(Collision Attack) 공개 |
 | SHA(Secure Hash Algorithm)-1 | 사용 금지(서명 용도) | 실용적 충돌 사례 공개 |
 | SHA-2 (SHA-256, SHA-384, SHA-512 등) | 현행 | *FIPS 180-4* |
 | SHA-3 (SHA3-256 등, SHAKE) | 현행 | *FIPS 202*. SHA-2와 다른 스펀지(Sponge) 구조 |
@@ -99,18 +99,18 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 |------|------|
 | 평문 저장 | 금지 |
 | 가역 암호화 | 금지 (키 유출 시 전부 복원) |
-| 일반 해시 단독 (SHA-256 등) | 부적절. 너무 빨라 무차별 대입(Brute Force)·사전 공격에 취약 |
+| 일반 해시 단독 (SHA-256 등) | 부적절. 너무 빨라 무차별 대입(Brute Force)·사전 공격(Dictionary Attack)에 취약 |
 | 일반 해시 + Salt | 레인보우 테이블은 막지만 여전히 빠름 |
 | **느린 패스워드 해시 + 고유 Salt** (Argon2, scrypt, PBKDF2 등) | 권장 방향. work factor로 공격 비용을 높인다 |
 
 - Salt는 사용자마다 다른 랜덤 값이며 비밀이 아니다. 같은 패스워드라도 해시값을 다르게 만든다.
-- 구체 파라미터(반복 횟수, 메모리 크기 등)는 사용하는 표준·라이브러리의 현행 권고를 따른다.
+- 구체 파라미터(반복 횟수(Iteration Count), 메모리 크기 등)는 사용하는 표준·라이브러리의 현행 권고를 따른다.
 
 ### 3.4 다른 영역에서의 사용
 
 | 영역 | 사용처 |
 |------|--------|
-| 5G | 키 계층의 각 키는 상위 키에서 KDF로 파생된다. 범용 KDF는 HMAC-SHA-256 기반이며(*3GPP TS 33.220*), 5G 키별 입력 파라미터와 FC(Function Code) 값은 *TS 33.501*이 정의한다. 즉 모든 키가 "같은 연산"으로 나오는 것이 아니라 **키마다 입력 구성이 달라 서로 다른 키가 파생**된다. NAS(Non-Access Stratum)·RRC(Radio Resource Control) 메시지 무결성은 NIA(NR(New Radio) Integrity Algorithm) 알고리즘이 담당하며 128-NIA2는 AES-CMAC 기반이다(*TS 33.501*) → [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
+| 5G | 키 계층의 각 키는 상위 키에서 KDF로 파생된다. 범용 KDF는 HMAC-SHA-256 기반이며(*3GPP TS 33.220*), 5G 키별 입력 파라미터와 FC(Function Code) 값은 *TS 33.501*이 정의한다. 즉 모든 키가 "같은 연산"으로 나오는 것이 아니라 **키마다 입력 구성이 달라 서로 다른 키가 파생**된다. NAS(Non-Access Stratum)·RRC(Radio Resource Control) 메시지 무결성은 NIA(NR Integrity Algorithm, NR=New Radio) 알고리즘이 담당하며 128-NIA2는 AES-CMAC 기반이다(*TS 33.501*) → [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | Web | 세션 토큰·JWT(JSON Web Token)의 HMAC 서명(HS256 등), 패스워드 저장 → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 객체 무결성 검사(체크섬), API(Application Programming Interface) 요청 서명(HMAC 기반) → [Cloud Security](../../cloud-security/README.md) |
 | 공급망(Supply Chain) | 배포 파일 해시 게시 — 해시만으로는 게시처가 변조되면 무의미하므로 서명과 함께 쓴다 |
@@ -122,7 +122,7 @@ HMAC은 키를 두 번 섞는 구조로 이 문제를 피한다. **MAC이 필요
 | 무결성 검증에 해시만 사용 | 공격자가 데이터와 해시를 함께 바꿈 | MAC 또는 서명 사용 |
 | `Hash(Key \|\| Message)` 직접 구성 | 길이 확장 공격 | HMAC 사용 |
 | MD5/SHA-1로 서명·인증서 | 충돌 기반 위조 | SHA-2 이상 |
-| 태그 비교에 일반 문자열 비교 | 타이밍 공격으로 태그 추측 | constant-time 비교 함수 |
+| 태그 비교에 일반 문자열 비교 | 타이밍 공격(Timing Attack)으로 태그 추측 | constant-time 비교 함수 |
 | 태그 길이 과도 절단 | 위조 확률 증가 | 표준이 정한 태그 길이 사용 |
 | 빠른 해시로 패스워드 저장 | 유출 시 대량 크래킹 | 느린 패스워드 해시 + Salt |
 | 한 키를 여러 용도에 재사용 | 용도 간 공격 전이 | KDF로 용도별 키 분리 |

@@ -11,7 +11,7 @@
 
 이 문서는 세 가지를 다룬다.
 - 영역별 아키텍처 패턴 ([3.1 Web·API](#31-webapi)부터 [3.4 AI 시스템](#34-ai-시스템)까지)
-- 참조 아키텍처를 쓰는 방법 ([3.5 참조 아키텍처 활용](#35-참조-아키텍처-활용))
+- 참조 아키텍처(Reference Architecture)를 쓰는 방법 ([3.5 참조 아키텍처 활용](#35-참조-아키텍처-활용))
 - 아키텍처 리뷰 방법 ([3.6 아키텍처 리뷰 절차](#36-아키텍처-리뷰-절차), [3.7 리뷰 질문](#37-리뷰-질문))
 
 ## 2. 배경 / 원리 (Why & How)
@@ -27,8 +27,8 @@
 | 무엇을 근거로 접근을 허용하는가 | 위치가 아닌 신원(Identity)·기기·맥락, 자원·세션 단위 판단, PEP(Policy Enforcement Point)·PDP(Policy Decision Point) 배치 | [03](zero-trust.md) |
 | 침해가 어디까지 번지는가 | 영역 분리, DMZ(Demilitarized Zone), 마이크로 세그멘테이션, 관리망 분리 | [04](network-segmentation.md) |
 | 처음부터 안전하게 만들었는가 | 기본 보안 설정(Secure by Default), 공격 표면(Attack Surface) 축소, 취약점(Vulnerability) 유형 제거 | [05](secure-by-design.md) |
-| 신원 체계는 튼튼한가 | SSO(Single Sign-On), 조건부 접근, 지속적 접근 평가, 기기 신뢰, 신원 평면 보호 | [06](identity-centric-architecture.md) |
-| 막지 못하면 어떻게 되돌아오는가 | 이중화, 격리 백업, 신뢰 기반 우선 복구, 장애 시 동작 | [07](resilience-recovery.md) |
+| 신원 체계는 튼튼한가 | SSO(Single Sign-On), 조건부 접근, 지속적 접근 평가(Continuous Access Evaluation), 기기 신뢰(Device Trust), 신원 평면 보호 | [06](identity-centric-architecture.md) |
+| 막지 못하면 어떻게 되돌아오는가 | 이중화(Redundancy), 격리 백업, 신뢰 기반 우선 복구, 장애 시 동작 | [07](resilience-recovery.md) |
 
 ### 2.2 리뷰는 언제 하는가
 
@@ -36,8 +36,8 @@
 
 | 시점 | 리뷰의 초점 |
 |------|-------------|
-| 개념 설계 | 보안 요구사항, 영역 구분, 신원·데이터 흐름의 큰 그림 |
-| 상세 설계 | 경계별 통제, PEP 위치, 키·비밀 관리(Secrets Management), 장애 시 동작, 백업·복구 |
+| 개념 설계(Conceptual Design) | 보안 요구사항, 영역 구분, 신원·데이터 흐름의 큰 그림 |
+| 상세 설계(Detailed Design) | 경계별 통제, PEP 위치, 키·비밀 관리(Secrets Management), 장애 시 동작, 백업·복구 |
 | 출시 전 | 설계와 실제 구성의 일치, 기본값, 공격 표면, 로그 |
 | 큰 변경 시 | 새 외부 연결, 새 데이터 유형, 새 배포 환경, 신원 체계 변경 |
 | 사고 후 | 사고가 지나간 경로에 어떤 구조적 빈틈이 있었는가 |
@@ -59,17 +59,17 @@ flowchart LR
     B["백업<br>별도 영역"] --- D
 ```
 
-텍스트 설명: 사용자 요청은 공개 접점의 웹 방화벽(Firewall)과 게이트웨이를 지나며, 게이트웨이는 IdP가 발급한 토큰을 확인한다.
-각 서비스는 자기 자원에 대해 객체 단위 인가(Authorization)를 다시 판단하고, 데이터는 저장 시 암호화(Encryption at Rest)된다. 로그는 서비스와 분리된 영역으로 보내고, 백업도 별도 영역에 둔다.
+텍스트 설명: 사용자 요청은 공개 접점의 웹 애플리케이션 방화벽(WAF:Web Application Firewall)과 게이트웨이를 지나며, 게이트웨이는 IdP가 발급한 토큰을 확인한다.
+각 서비스는 자기 자원에 대해 객체 단위 인가(Object-Level Authorization)를 다시 판단하고, 데이터는 저장 시 암호화(Encryption at Rest)된다. 로그는 서비스와 분리된 영역으로 보내고, 백업도 별도 영역에 둔다.
 
 | 결정 | 패턴 | 흔한 빈틈 |
 |------|------|-----------|
 | 인증 | 외부 IdP와 SSO, 게이트웨이에서 토큰 검증 | 서비스가 게이트웨이의 검증만 믿고 토큰을 다시 보지 않음 |
-| 인가 | 게이트웨이는 거친 판단, 서비스는 객체 단위 판단 | 객체 소유 확인 누락(남의 주문 ID로 조회) |
+| 인가 | 게이트웨이는 거친 판단(Coarse-grained Authorization), 서비스는 객체 단위 판단 | 객체 소유 확인 누락(남의 주문 ID로 조회) |
 | 영역 | 공개 접점 → 서비스 → 데이터, 관리 API는 별도 경로 | 관리 API가 공개 API와 같은 엔드포인트·접근 경로를 쓰면서 별도의 인증·인가, 네트워크 접근 제한이 없음 |
 | 데이터 | 저장 시 암호화, 키는 키 관리(Key Management) 서비스, DB 계정 최소 권한(Least Privilege) | 애플리케이션 계정이 DB 관리자 권한 |
-| 기본값 | 디버그 기능 제거, 보안 헤더, 안전한 오류 메시지 | 오류 응답에 내부 정보 노출 |
-| 복원력 | 요청 제한, 이중화, 격리 백업 | 백업이 운영 계정으로 삭제 가능 |
+| 기본값 | 디버그 기능 제거, 보안 헤더(Security Headers), 안전한 오류 메시지 | 오류 응답에 내부 정보 노출 |
+| 복원력 | 요청 제한(Rate Limiting), 이중화, 격리 백업 | 백업이 운영 계정으로 삭제 가능 |
 
 - 게이트웨이가 검증한 사용자 정보를 헤더로 넘기는 구조라면, 서비스는 그 헤더를 무조건 믿지 않는다. 게이트웨이를 거치지 않는 경로를 막고, 서비스까지의 통신 경로와 전달된 인증 정보의 무결성(Integrity, 위변조 방지)을 확인한다.
 - 인가 구조의 세부는 [Access Control in Practice 3.1 Web·API](../access-control/access-control-in-practice.md#31-webapi)에 있다.
@@ -79,10 +79,10 @@ flowchart LR
 | 결정 | 패턴 | 흔한 빈틈 |
 |------|------|-----------|
 | 계정 구조 | 업무·환경(운영·개발)·보안 기능별 계정 분리, 조직 수준 제한 정책 | 하나의 계정에 모든 환경 |
-| 신원 | 사람의 콘솔 접근은 중앙 IdP 연합을 기본으로 하고 비상 접근(Break-glass Access) 계정은 별도 통제·감사, 워크로드는 플랫폼 발급 신원 | 장기 접근 키가 코드·CI에 저장 |
-| 네트워크 | 공개·비공개 서브넷, 관리형 서비스 비공개 연결, Egress 통제 | 관리 포트가 0.0.0.0/0에 공개 |
+| 신원 | 사람의 콘솔 접근은 중앙 IdP 연합을 기본으로 하고 비상 접근(Break-glass Access) 계정은 별도 통제·감사, 워크로드는 플랫폼 발급 신원 | 장기 접근 키(Long-lived Access Key)가 코드·CI에 저장 |
+| 네트워크 | 공개·비공개 서브넷(Public and Private Subnets), 관리형 서비스(Managed Service) 비공개 연결, Egress 통제 | 관리 포트가 0.0.0.0/0에 공개 |
 | 데이터 | 저장소 기본 비공개, 암호화 기본, 자원 정책으로 접근 주체 제한 | 공개 저장소, 넓은 자원 정책 |
-| 관리 평면(Management Plane) | 관리 API에 조건부 접근, 특권 역할의 JIT(Just-In-Time) 사용 | 상시 관리자 역할 |
+| 관리 평면(Management Plane) | 관리 API에 조건부 접근, 특권 역할(Privileged Role)의 JIT(Just-In-Time) 사용 | 상시 관리자 역할(Standing Admin Role) |
 | 관찰 | 관리 API 로그를 별도 보안 계정에 수집, 설정 변경 탐지 | 로그가 같은 계정에 있어 삭제 가능 |
 | 복원력 | 여러 가용 영역(Availability Zone), 별도 계정의 백업과 백업 삭제 권한 분리, 변경 불가 백업, 복구 권한 통제, IaC(Infrastructure as Code)로 재구축 | 백업이 같은 계정·같은 관리자 |
 
@@ -93,11 +93,11 @@ flowchart LR
 
 | 결정 | 패턴 | 관련 위험 |
 |------|------|-----------|
-| 무선 구간 | UE(User Equipment)–gNB(next generation Node B, 5G 기지국) 구간의 AS(Access Stratum) 보안, UE–AMF(Access and Mobility Management Function) 사이의 NAS(Non-Access Stratum) 보안 | [UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md), [Authentication & NAS Security](../../5g-security/security-risks/02-auth-nas/README.md) |
-| RAN–Core 연결 | 전송망과 RAN(Radio Access Network)–Core 인터페이스(N2 등) 보호, 기지국 신원 확인. 인터페이스마다 보호 방식(IPsec, DTLS(Datagram Transport Layer Security) 등)과 적용 조건이 다르다 | [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md) |
-| 코어 내부 | SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security)로 채널을 보호하고 상호 인증으로 상대 NF의 신원을 확인하며, OAuth 2.0 액세스 토큰으로 서비스 접근 권한을 판단. NF 등록·탐색을 맡는 NRF(Network Repository Function) 보호 | [SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
-| 사업자 간 연결 | 로밍 연결을 사업자 경계의 SEPP(Security Edge Protection Proxy)로 한정하고 메시지를 필터링·보호. SEPP 하나로 끝나지 않고 사업자 간 인터페이스(N32) 보호와 사업자 간 보안 정책(Security Policy)을 함께 둔다 | [Core Network Security](../../5g-security/security-risks/05-core-security/README.md) |
-| 영역 | RAN·전송·코어·운영관리(OAM:Operations, Administration and Maintenance)망 분리, 슬라이스 격리. 슬라이스는 논리적으로 분리된 서비스이며 물리 자원까지 항상 분리되지는 않으므로 격리 수준을 따로 확인한다 | [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
+| 무선 구간(Radio Interface) | UE(User Equipment)–gNB(next generation Node B, 5G 기지국) 구간의 AS(Access Stratum) 보안, UE–AMF(Access and Mobility Management Function) 사이의 NAS(Non-Access Stratum) 보안 | [UE & Privacy Security](../../5g-security/security-risks/01-ue-privacy/README.md), [Authentication & NAS Security](../../5g-security/security-risks/02-auth-nas/README.md) |
+| RAN–Core 연결 | 전송망(Transport Network)과 RAN(Radio Access Network)–Core 인터페이스(N2 등) 보호, 기지국 신원 확인. 인터페이스마다 보호 방식(IPsec, DTLS:Datagram Transport Layer Security 등)과 적용 조건이 다르다 | [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md) |
+| 코어 내부 | SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security)로 채널을 보호하고 상호 인증(Mutual Authentication)으로 상대 NF의 신원을 확인하며, OAuth 2.0 액세스 토큰으로 서비스 접근 권한을 판단. NF 등록·탐색(NF Registration/Discovery)을 맡는 NRF(Network Repository Function) 보호 | [SBA & Service Security](../../5g-security/security-risks/06-sba-security/README.md) |
+| 사업자 간 연결(Inter-PLMN Interconnection) | 로밍 연결을 사업자 경계의 SEPP(Security Edge Protection Proxy)로 한정하고 메시지를 필터링·보호. SEPP 하나로 끝나지 않고 사업자 간 인터페이스(N32) 보호와 사업자 간 보안 정책(Security Policy)을 함께 둔다 | [Core Network Security](../../5g-security/security-risks/05-core-security/README.md) |
+| 영역 | RAN·전송·코어·운영관리(OAM:Operations, Administration and Maintenance)망 분리, 슬라이스 격리(Network Slice Isolation). 슬라이스는 논리적으로 분리된 서비스이며 물리 자원까지 항상 분리되지는 않으므로 격리 수준을 따로 확인한다 | [Network Slicing Security](../../5g-security/security-risks/07-network-slicing/README.md) |
 | 클라우드 기반 | 가상화·컨테이너 플랫폼 위의 NF 격리, 플랫폼 관리 평면 보호 | [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | 복원력 | 코어 NF 지역 이중화, 장애 시 서비스 지속 | — |
 
@@ -108,12 +108,12 @@ flowchart LR
 
 | 결정 | 패턴 | 흔한 빈틈 |
 |------|------|-----------|
-| 신뢰 경계 | 사용자 입력, 시스템 지시, 검색 문서, 도구 응답을 서로 다른 신뢰 수준으로 구분 | 외부 문서를 시스템 지시처럼 처리 |
+| 신뢰 경계 | 사용자 입력, 시스템 지시(System Prompt), 검색 문서(Retrieved Documents), 도구 응답을 서로 다른 신뢰 수준으로 구분 | 외부 문서를 시스템 지시처럼 처리 |
 | 신원 | 에이전트 고유 신원, 위임 사용자 권한과 함께 판단, 위임 시 권한 축소 | 에이전트가 사용자보다 넓은 서비스 계정(Service Account) 권한 |
 | 도구 실행 | 도구 호출마다 모델 바깥의 PEP에서 사용자 권한으로 인가, 위험한 작업은 사람 승인 | 모델이 요청하면 그대로 실행 |
-| 데이터 | 검색 결과를 모델에 넘긴 뒤가 아니라 **검색 단계에서** 사용자 권한으로 문서 필터, 학습·검색 데이터의 출처 관리 | 권한 없는 문서가 답변에 섞임 |
+| 데이터 | 검색 결과를 모델에 넘긴 뒤가 아니라 **검색 단계(Retrieval Stage)에서** 사용자 권한으로 문서 필터, 학습·검색 데이터의 출처 관리(Provenance Tracking) | 권한 없는 문서가 답변에 섞임 |
 | 출력 | 모델 출력을 신뢰하지 않는 입력으로 다루고, 렌더링·실행 전에 검증 | 출력에 포함된 링크·스크립트로 정보 유출 |
-| 실행 환경 | 코드 실행·브라우징 도구를 격리 환경에서, 외부 출구 제한 | 도구 환경에서 내부 자원·메타데이터 엔드포인트 접근 |
+| 실행 환경 | 코드 실행·브라우징 도구를 격리 환경에서, 외부 출구 제한(Egress Restriction) | 도구 환경에서 내부 자원·메타데이터 엔드포인트 접근 |
 | 복원력 | 모델·설정·데이터 버전 관리, 이전 버전으로 되돌리기, 외부 모델 장애 시 기능 축소 | 오염된 모델을 되돌릴 방법이 없음 |
 
 - 모델의 안전 장치(가드레일(Guardrail))는 [Defense in Depth](defense-in-depth.md)의 한 겹일 뿐이다. 권한과 데이터 접근은 모델 바깥에서 판단한다.
@@ -128,9 +128,9 @@ flowchart LR
 | 출발점으로 쓴다 | 그대로 복사하지 않는다. 우리 시스템의 요구사항·위험과 다른 가정이 있을 수 있다 |
 | 빠진 구성요소를 찾는 체크리스트로 쓴다 | 구성요소가 있다는 것과 올바르게 설정되었다는 것은 다르다 |
 | 조직 표준으로 만든다 | 사내 참조 아키텍처와 안전한 템플릿을 함께 제공하면 팀마다 같은 결정을 반복하지 않는다([Secure by Design 3.5 조직 안의 Secure by Design](secure-by-design.md#35-조직-안의-secure-by-design)) |
-| 차이를 기록한다 | 참조 아키텍처와 다르게 설계한 부분은 이유와 보완 통제를 설계 결정 기록에 남긴다 |
+| 차이를 기록한다 | 참조 아키텍처와 다르게 설계한 부분은 이유와 보완 통제(Compensating Control)를 설계 결정 기록(Architecture Decision Record)에 남긴다 |
 
-- 제품 조합 구현 사례(예: *NIST SP 1800-35*)는 규제 의무를 정하는 표준이 아니라 실무 구현 가이드이며, 특정 제품의 추천이 아니라 **역할 분담과 통합 지점을 비교하는 참고**로 쓴다([Zero Trust 5.3 NIST SP 1800-35 — 구현 실증](zero-trust.md#53-nist-sp-1800-35--구현-실증)).
+- 제품 조합 구현 사례(예: *NIST SP 1800-35*)는 규제 의무를 정하는 표준이 아니라 실무 구현 가이드(Practice Guide)이며, 특정 제품의 추천이 아니라 **역할 분담과 통합 지점을 비교하는 참고**로 쓴다([Zero Trust 5.3 NIST SP 1800-35 — 구현 실증](zero-trust.md#53-nist-sp-1800-35--구현-실증)).
 
 ### 3.6 아키텍처 리뷰 절차
 
@@ -146,12 +146,12 @@ flowchart LR
 
 아래 6단계는 특정 표준이 정한 고정 절차가 아니라 실무 적용을 위한 리뷰 절차다.
 
-텍스트 설명: 리뷰는 범위와 자료를 준비하고, 설계자에게 구조를 설명받고, 질문과 공격 경로로 분석한 뒤, 실제 구성과 대조해 확인하고, 발견사항과 권고를 정리하고, 조치를 추적하는 여섯 단계로 진행한다.
+텍스트 설명: 리뷰는 범위와 자료를 준비하고, 설계자에게 구조를 설명받고, 질문과 공격 경로로 분석한 뒤, 실제 구성과 대조해 확인하고, 발견사항(Findings)과 권고를 정리하고, 조치를 추적하는 여섯 단계로 진행한다.
 
 | 단계 | 내용 | 산출물 |
 |------|------|--------|
 | 1 준비 | 범위, 보안 요구사항, 기존 위협 모델, 관련 규제를 확인하고 설계 자료를 받는다 | 리뷰 범위서, 자료 목록 |
-| 2 이해 | 설계자가 맥락도·영역 경계도·데이터 흐름·신원 흐름을 설명한다 | 리뷰어가 다시 그린 구조도 |
+| 2 이해 | 설계자가 맥락도(Context Diagram)·영역 경계도·데이터 흐름·신원 흐름을 설명한다 | 리뷰어가 다시 그린 구조도 |
 | 3 분석 | [3.7 리뷰 질문](#37-리뷰-질문)과 대표 공격 경로(외부 침투, 내부 이동(Lateral Movement), 관리 권한 탈취, 백업 제거)를 구조 위에서 따라간다 | 질문·답변 기록, 경로별 통과 겹 목록 |
 | 4 확인 | 설계 문서와 실제 구성(인프라 설정, 방화벽·정책, 신원 설정)을 대조한다 | 차이 목록 |
 | 5 정리 | 발견사항을 위험 수준과 함께 정리하고 권고를 낸다 | 리뷰 보고서 |
@@ -241,21 +241,21 @@ flowchart LR
 | 비즈니스 요구 | 보안 요구사항 | 통제 | 구성요소 | 확인한 설정 | 증거 |
 |---------------|---------------|------|----------|-------------|------|
 | 고객 정보 유출 방지 | 고객 데이터는 해당 고객과 권한 있는 상담원만 조회 | 객체 단위 인가 | 주문 서비스 인가 모듈 | 다른 고객 ID 요청 시 거부 | 시험 결과 기록 |
-| 관리 권한 탈취 방지 | 관리 작업은 피싱 저항 인증과 관리 전용 기기에서만 | 조건부 접근 | IdP 정책 | 정책 설정과 예외 목록 | 정책 내보내기, 인증 로그 |
+| 관리 권한 탈취 방지 | 관리 작업은 피싱 저항 인증(Phishing-Resistant Authentication)과 관리 전용 기기에서만 | 조건부 접근 | IdP 정책 | 정책 설정과 예외 목록 | 정책 내보내기, 인증 로그 |
 | 랜섬웨어 후 복구 | 주문 데이터 RPO 15분, RTO 4시간 | 격리 백업, 복원 절차 | 백업 시스템 | 보존 정책, 삭제 권한 | 최근 복원 시험 소요 시간 |
 
-- 이 추적은 SABSA의 계층 간 추적성, *ISO/IEC/IEEE 42010*의 관심사–뷰 대응과 같은 목적을 가진다([Security Architecture Fundamentals 5.2 아키텍처 기술 방법](security-architecture-fundamentals.md#52-아키텍처-기술-방법), [5.3 SABSA의 계층 구조](security-architecture-fundamentals.md#53-sabsa의-계층-구조)).
+- 이 추적은 SABSA의 계층 간 추적성(Traceability), *ISO/IEC/IEEE 42010*의 관심사–뷰 대응(Concern-View Correspondence)과 같은 목적을 가진다([Security Architecture Fundamentals 5.2 아키텍처 기술 방법](security-architecture-fundamentals.md#52-아키텍처-기술-방법), [5.3 SABSA의 계층 구조](security-architecture-fundamentals.md#53-sabsa의-계층-구조)).
 - 줄이 중간에 끊기는 곳이 발견사항이 되며, 끊기는 위치에 따라 유형이 다르다.
 
 | 끊기는 위치 | 유형 |
 |-------------|------|
 | 요구사항은 있는데 통제가 없음 | 설계 누락 |
 | 통제는 정했는데 담당 구성요소가 없음 | 구현 누락 |
-| 구성요소는 있는데 설정이 잘못됨 | 구성 오류 |
+| 구성요소는 있는데 설정이 잘못됨 | 구성 오류(Misconfiguration) |
 | 설정은 맞는데 운영되지 않음(경보를 아무도 보지 않음 등) | 운영 문제 |
 | 설정은 있는데 증거가 없음 | 검증·증적 부족 |
 
-- 발견사항에는 심각도, 영향 범위, 위험 수준, 담당, 완료 예정일, 재검증 결과까지 기록한다. 통제가 문서에만 있는지 실제로 구현·운영되는지를 증거로 확인하는 방식은 *NIST SP 800-53A Rev. 5*의 통제 평가 방법과 같은 방향이다.
+- 발견사항에는 심각도, 영향 범위, 위험 수준, 담당, 완료 예정일, 재검증 결과까지 기록한다. 통제가 문서에만 있는지 실제로 구현·운영되는지를 증거로 확인하는 방식은 *NIST SP 800-53A Rev. 5*의 통제 평가(Control Assessment) 방법과 같은 방향이다.
 
 ### 5.3 클라우드 사업자의 아키텍처 원칙
 
@@ -270,8 +270,8 @@ flowchart LR
 |--------|------|------|
 | 현황 구조도 | 실제 구성 기준으로 다시 그린 영역·경계·흐름 | 아키텍트, 운영 |
 | 리뷰 보고서 | [5.1 리뷰 보고서 구성](#51-리뷰-보고서-구성)의 형식 | 보안 책임자, 개발 책임자 |
-| 목표 아키텍처 | 권고를 반영한 목표 구조와 단계별 전환 순서 | 경영진, 아키텍트 |
-| 추적표 | [5.2 요구사항에서 구성요소까지의 추적](#52-요구사항에서-구성요소까지의-추적)의 표 | 감사, 점검자 |
+| 목표 아키텍처(Target Architecture) | 권고를 반영한 목표 구조와 단계별 전환 순서 | 경영진, 아키텍트 |
+| 추적표(Traceability Matrix) | [5.2 요구사항에서 구성요소까지의 추적](#52-요구사항에서-구성요소까지의-추적)의 표 | 감사, 점검자 |
 | 성숙도 판정 | 기둥별 현재·목표 단계([Zero Trust 3.5 성숙도 모델](zero-trust.md#35-성숙도-모델)) | 경영진 |
 
 ## 관련 문서

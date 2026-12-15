@@ -35,7 +35,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | **OWASP** | AI 시스템의 취약점(Vulnerability)·보안 검증 기준 | LLM Top 10 · ML Top 10 · AISVS |
 | **MITRE ATLAS** | 실제 공격자의 전술·기법(TTP)·사례 | AI Attack Matrix · Case Studies |
 | **NIST** | AI 위험관리·신뢰성 체계 | *AI RMF* · Generative AI Profile |
-| **ISO/IEC** | 기업 AI 관리체계 구축·운영 | *42001* · *23894* · *22989* |
+| **ISO/IEC** | 기업 AI 관리체계(Management System) 구축·운영 | *42001* · *23894* · *22989* |
 
 > 역할 요약: OWASP=검증 기준 / MITRE ATLAS=공격 TTP / NIST=위험관리 / ISO=관리체계.
 > 같은 위협을 네 관점에서 함께 살펴본다.
@@ -81,7 +81,7 @@ AI/ML 시스템의 보안을 다루는 **최상위 영역**입니다.
 | **1** | Fundamentals | AI/ML/LLM 구조, Lifecycle, Threat Model, Attack Surface, Security vs Safety |
 | **2** | LLM Security | OWASP LLM Top 10 (2026), Prompt Injection, RAG/Agent/MCP Security |
 | **3** | AI Security Assessment | OWASP AISVS (1.01), Threat Modeling, Red Teaming, 체크리스트, 보고서 양식 |
-| **4** | AI Governance & Risk | *NIST AI RMF*, *ISO/IEC 42001*, EU AI Act, 위험·영향 평가 |
+| **4** | AI Governance & Risk | *NIST AI RMF*, *ISO/IEC 42001*, EU AI Act, 위험·영향 평가(Impact Assessment) |
 | **5** | ML Security & AI Infrastructure | Adversarial ML, Poisoning, Model Extraction, 공급망, 클라우드·GPU·서빙 |
 | **6** | Telecom AI Security | RAN·O-RAN AI, 코어 분석·자동화, 망 운영 AI (5G 위협 문서와 교차 참조) |
 

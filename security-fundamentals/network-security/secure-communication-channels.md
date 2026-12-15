@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 보안 통신 경로(Secure Communication Channel)는 **조직 바깥에 있는 사람·장소·조직이 안쪽 자원과 이어지는 길을, 누가 쓰고, 무엇으로 보호하며, 어디까지 닿게 할지 정해 운영하는 일**이다.
-VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접속을 쓰는 근무자, 장비를 원격으로 관리하는 관리자, 지점과 기지국을 잇는 회선, 화상회의와 인터넷 전화, 통신사·유지보수 업체의 연결이 모두 여기에 든다.
+VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접속을 쓰는 근무자, 장비를 원격으로 관리하는 관리자, 지점과 기지국을 잇는 회선, 화상회의와 인터넷 전화(Voice over Internet Protocol), 통신사·유지보수 업체의 연결이 모두 여기에 든다.
 
 건물에 비유하면, 정문 말고도 직원 통용문, 특정 층만 가는 전용 엘리베이터, 관리자만 쓰는 통제실 출입구, 물류 전용 도로, 협력 업체 출입증이 있다. 출입구마다 확인 방식과 갈 수 있는 범위가 달라야 하고, 하나라도 허술하면 그 문으로 들어온다.
 
@@ -21,7 +21,7 @@ VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접�
 | 회선·백홀·위성은 믿어도 되는가? | [3.6 데이터 통신 회선](#36-데이터-통신-회선) |
 | 외부 업체의 연결은 어떻게 통제하는가? | [3.7 제3자 연결](#37-제3자-연결) |
 
-- 경로를 보호하는 프로토콜(IPsec(Internet Protocol Security)·TLS(Transport Layer Security)·SSH(Secure Shell))의 동작은 [Secure Network Protocols](secure-network-protocols.md)에, 신원(Identity)·기기·맥락으로 접근을 판단하는 설계는 [Zero Trust](../security-architecture/zero-trust.md)에, 특권 계정의 관리는 [PAM](../access-control/pam.md)에, 공급자 계약과 심사는 [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)에 있다.
+- 경로를 보호하는 프로토콜(IPsec:Internet Protocol Security·TLS:Transport Layer Security·SSH:Secure Shell)의 동작은 [Secure Network Protocols](secure-network-protocols.md)에, 신원(Identity)·기기·맥락으로 접근을 판단하는 설계는 [Zero Trust](../security-architecture/zero-trust.md)에, 특권 계정의 관리는 [PAM](../access-control/pam.md)에, 공급자 계약과 심사는 [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -33,9 +33,9 @@ VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접�
 |------|----------------|-----------|
 | 원격 접속 (Remote Access) | 직원, 계약직 | 탈취된 계정으로 접속, 인터넷에 노출된 원격 접속 장비의 취약점(Vulnerability), 관리되지 않는 개인 기기 |
 | 관리 원격 접근 | 시스템·네트워크 관리자 | 관리 기능이 일반 경로에 노출, 특권 자격 증명(Credential) 탈취, 기록 없는 변경 |
-| 음성·영상·협업 | 전 직원, 외부 참여자 | 통화·회의 엿듣기, 회의 무단 참여, 교환기 악용 과금 사기, 녹화·채팅 기록 유출 |
+| 음성·영상·협업 | 전 직원, 외부 참여자 | 통화·회의 엿듣기, 회의 무단 참여, 교환기(PBX) 악용 과금 사기(Toll Fraud), 녹화·채팅 기록 유출 |
 | 데이터 통신 회선 | 지점, 기지국, 데이터센터 사이 | 사업자 망을 그대로 믿고 평문 전송, 위성·무선 구간 엿듣기, 회선 장애 |
-| 제3자 연결 | 통신사, 유지보수 업체, 관리형 서비스 사업자 | 업체 계정·도구가 침해되어 우리 망으로 들어옴, 상시 열린 연결, 공유 계정 |
+| 제3자 연결 | 통신사, 유지보수 업체, 관리형 서비스 사업자(Managed Service Provider) | 업체 계정·도구가 침해되어 우리 망으로 들어옴, 상시 열린 연결, 공유 계정(Shared Account) |
 
 - 인터넷에 노출된 VPN·원격 접속 장비는 침입 경로로 자주 악용된다. 이 장비는 외부에서 바로 닿고, 뚫리면 내부망 접속 권한을 함께 주기 때문이다. 장비 강화와 패치는 [Network Components & Devices 3.7 장비 강화와 관리 평면 보호](network-components.md#37-장비-강화와-관리-평면-보호)에 있다.
 
@@ -45,7 +45,7 @@ VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access) 같은 원격 접�
 
 | 질문 | 확인할 것 | 예 |
 |------|-----------|----|
-| 누가 쓰는가 | 개인별 계정과 강한 인증 | 다중 인증(MFA:Multi-Factor Authentication), 공유 계정 금지 |
+| 누가 쓰는가 | 개인별 계정과 강한 인증(Strong authentication) | 다중 인증(MFA:Multi-Factor Authentication), 공유 계정 금지 |
 | 어떤 기기로 쓰는가 | 기기의 관리 여부와 상태 | 회사 관리 기기만 허용, 패치·보안 도구 상태 확인 |
 | 어디까지 닿는가 | 연결 뒤에 접근할 수 있는 범위 | 네트워크 전체가 아니라 필요한 서버·애플리케이션만 |
 | 무엇으로 보호하는가 | 암호화와 무결성(Integrity) 보호, 그리고 그 보호가 끝나는 지점 | IPsec·TLS 터널, 암호화가 풀리는 장비의 위치 |
@@ -88,7 +88,7 @@ VPN은 공용 망 위에 **암호화된 터널**을 만들어 떨어진 두 지�
 | 사이트 간 (Site-to-Site) | 망과 망. 양쪽 경계 장비가 터널을 맺음 | 본사–지점, 사내망–클라우드, 사내망–협력사 |
 | 원격 접속 (Remote Access) | 사용자 기기와 망. 기기의 클라이언트가 VPN 게이트웨이에 접속 | 재택 근무자의 사내망 접속 |
 
-**전체 터널과 분할 터널**
+**전체 터널(Full Tunnel)과 분할 터널(Split Tunneling)**
 
 | 구분 | 동작 | 보안 관점 |
 |------|------|-----------|
@@ -123,7 +123,7 @@ flowchart LR
 |---------------------------|---------|
 | 단말 에이전트 또는 브라우저 | 사용자 인증, 기기 상태 보고, 터널 수립 |
 | 정책 판단 (브로커·컨트롤러) | 사용자·기기·맥락을 평가해 어떤 애플리케이션에 연결할지 결정 |
-| 커넥터 (게이트웨이) | 애플리케이션 가까이에서 허용된 연결만 중계. 많은 구현에서 커넥터가 사업자 게이트웨이나 정책 판단 지점 쪽으로 바깥 방향 연결을 맺어, 애플리케이션 쪽에 인터넷에서 들어오는 포트를 열 필요를 줄인다. 흔한 구현 방식이지 모든 제품의 필수 구조는 아니며, 커넥터 자체의 권한과 내부 접근 범위도 좁혀야 한다 |
+| 커넥터 (게이트웨이) | 애플리케이션 가까이에서 허용된 연결만 중계. 많은 구현에서 커넥터가 사업자 게이트웨이나 정책 판단 지점 쪽으로 바깥 방향 연결(Outbound Connection)을 맺어, 애플리케이션 쪽에 인터넷에서 들어오는 포트를 열 필요를 줄인다. 흔한 구현 방식이지 모든 제품의 필수 구조는 아니며, 커넥터 자체의 권한과 내부 접근 범위도 좁혀야 한다 |
 
 - 장점은 **애플리케이션 단위 범위**와 **요청마다 판단**이다. 사용자는 허용되지 않은 서버의 존재조차 보지 못하는 구성이 가능하다.
 - 한계도 있다. 브로커·커넥터가 새로운 집중 지점이라 장애와 침해의 영향이 크고, 웹이 아닌 프로토콜 지원은 제품마다 다르며, 정책을 "부서 전체 → 모든 내부 앱"처럼 넓게 쓰면 VPN과 다르지 않다. 서비스형으로 쓰면 트래픽이 사업자 인프라를 지나므로 그 사업자도 신뢰 범위에 들어간다.
@@ -140,7 +140,7 @@ flowchart LR
 | 특권 접근 관리 | 관리 계정의 비밀번호 보관, 필요할 때만 권한 부여, 세션 기록(Session Recording) | → [PAM](../access-control/pam.md) |
 
 - 관리 접속에는 개인 계정, 다중 인증, 명령·세션 기록을 기본으로 한다. 장비 관리 로그인의 중앙 인증과 명령 단위 인가(Authorization)는 [Network Access Control & Endpoint Security 3.3 AAA 프로토콜](network-access-control.md#33-aaa-프로토콜)에 있다.
-- 관리망을 영역으로 나누는 설계는 [Network Segmentation](../security-architecture/network-segmentation.md)에, 대역 내·대역 외 관리의 물리·논리 분리 기술은 [Network Virtualization & Edge](network-virtualization-edge.md)에 있다.
+- 관리망을 영역으로 나누는 설계는 [Network Segmentation](../security-architecture/network-segmentation.md)에, 대역 내(In-band)·대역 외 관리의 물리·논리 분리 기술은 [Network Virtualization & Edge](network-virtualization-edge.md)에 있다.
 - 클라우드 관리 콘솔과 API도 관리 기능이다. 인터넷 어디서나 닿기 때문에 네트워크 경로보다 계정·인증·조건부 접근이 주 통제가 된다 → [Cloud Security](../../cloud-security/README.md).
 
 ### 3.5 음성·영상·협업
@@ -149,11 +149,11 @@ flowchart LR
 
 | 구분 | 대표 프로토콜 | 보호 수단 | 보호하지 않으면 |
 |------|---------------|-----------|----------------|
-| 신호 | SIP(Session Initiation Protocol) | SIP over TLS. 구간별(hop-by-hop) 보호라 중간 SIP 서버에서 TLS가 끝나고 메시지가 처리된다. 다음 구간의 TLS 적용 여부는 따로 확인해야 한다 | 통화 상대·시간 노출, 통화 가로채기·위조, 미디어 키 노출 |
+| 신호 | SIP(Session Initiation Protocol) | SIP over TLS. 구간별(hop-by-hop) 보호라 중간 SIP 서버에서 TLS가 끝나고 메시지가 처리된다. 다음 구간의 TLS 적용 여부는 따로 확인해야 한다 | 통화 상대·시간 노출, 통화 가로채기(Call Interception)·위조, 미디어 키(Media Key) 노출 |
 | 미디어 | RTP(Real-time Transport Protocol) | SRTP(Secure Real-time Transport Protocol). 키는 신호 메시지에 담아 전달하거나 미디어 경로에서 따로 합의. 기밀성(Confidentiality)·인증의 적용 여부는 설정에 따라 다르다 | 통화·회의 내용 엿듣기와 녹음 |
 
 - 미디어 키를 신호 메시지에 담는 방식은 **신호의 기밀성과 무결성이 보호될 때만** 의미가 있다. 신호를 평문으로 두고 미디어만 SRTP로 암호화하면, 신호를 엿본 공격자가 키를 얻거나 보안 설정을 바꿔 미디어 보호를 무력화할 수 있다. 신호가 중간 SIP 서버에서 풀리는 구조라면 그 서버들도 키를 본다. 키 전달 방식의 차이는 [5.2 음성·영상 보안 규격](#52-음성영상-보안-규격)에 있다.
-- 브라우저 기반 실시간 통신(WebRTC:Web Real-Time Communication)은 규격상 미디어 암호화를 선택이 아니라 필수로 두고, 키 설정에 DTLS-SRTP(DTLS(Datagram Transport Layer Security)로 SRTP 키를 합의하는 방식)를 쓰며 신호에 키를 담는 방식은 쓰지 않는다.
+- 브라우저 기반 실시간 통신(WebRTC:Web Real-Time Communication)은 규격상 미디어 암호화를 선택이 아니라 필수로 두고, 키 설정에 DTLS-SRTP(DTLS로 SRTP 키를 합의하는 방식, DTLS=Datagram Transport Layer Security)를 쓰며 신호에 키를 담는 방식은 쓰지 않는다.
 
 **음성 고유의 위협**
 
@@ -161,10 +161,10 @@ flowchart LR
 |------|------|------|
 | 과금 사기 (Toll Fraud) | 교환기·SIP 계정을 탈취해 국제·유료 번호로 대량 발신 | 내선 계정의 강한 비밀번호, 국제·유료 발신 제한, 발신량 이상 감시 |
 | 발신 번호 위조 (Caller ID Spoofing) | 다른 번호로 위장해 전화를 걸어 사람을 속임 | 발신자 신원 서명(STIR:Secure Telephone Identity Revisited) 같은 통신사 측 기술, 사용자 교육. STIR는 발신 번호의 진위를 보증할 뿐 통화 내용을 암호화하지 않는다 |
-| 신호 플러딩 | 대량의 통화 요청으로 교환기를 마비 | 경계의 SBC(Session Border Controller)에서 요청량 제한, 출발지 제한 |
+| 신호 플러딩(Signaling Flooding) | 대량의 통화 요청으로 교환기를 마비 | 경계의 SBC(Session Border Controller)에서 요청량 제한, 출발지 제한 |
 | 음성망과 데이터망의 혼재 | 전화기가 붙은 포트로 다른 기기가 들어옴 | 음성용 VLAN(Virtual Local Area Network) 분리, 포트 기반 접근 통제 |
 
-- SBC는 SIP 기반 음성·영상 통신의 경계에서 신호와 미디어 흐름을 제어하는 장비·소프트웨어 제품 범주다. 신호·미디어 중계, 내부 구조 감추기, 요청 제한, 메시지 정규화를 할 수 있으며, 미디어를 직접 중계하는지와 TLS를 어디서 끝내는지는 제품과 배치에 따라 다르다. 음성망의 방화벽과 비슷한 위치에 놓인다.
+- SBC는 SIP 기반 음성·영상 통신의 경계에서 신호와 미디어 흐름을 제어하는 장비·소프트웨어 제품 범주다. 신호·미디어 중계, 내부 구조 감추기(Topology Hiding), 요청 제한, 메시지 정규화를 할 수 있으며, 미디어를 직접 중계하는지와 TLS를 어디서 끝내는지는 제품과 배치에 따라 다르다. 음성망의 방화벽과 비슷한 위치에 놓인다.
 - 전화로 사람을 속이는 음성 피싱(Vishing)은 기술 통제만으로 막기 어렵다. 사람을 겨냥한 신원 공격은 [Identity Attacks](../pki-identity/identity-attacks.md)에 있다.
 
 **협업·화상회의**
@@ -185,16 +185,16 @@ flowchart LR
 
 | 회선 | 설명 | 보안 관점 |
 |------|------|-----------|
-| 전용 회선 | 통신사가 고객에게 물리적 또는 논리적으로 전용 경로를 제공하는 회선 | 경로를 전용으로 쓰는 것이지 그 자체로 종단 간 암호화나 무결성을 보장하지 않는다 |
-| 통신사 VPN | 다중 프로토콜 레이블 교환(MPLS:Multiprotocol Label Switching) 기반 L3VPN(Layer 3 VPN) 등 통신사 망 안에서 고객별 라우팅 영역을 나눠 제공하는 VPN | 고객별 라우팅 영역의 **논리적 분리**이며, 분리는 암호화나 변조 탐지가 아니다. IPsec 같은 암호화를 따로 얹지 않으면 통신사 망 안에서 평문으로 전달될 수 있다 |
+| 전용 회선(Leased Line) | 통신사가 고객에게 물리적 또는 논리적으로 전용 경로를 제공하는 회선 | 경로를 전용으로 쓰는 것이지 그 자체로 종단 간 암호화나 무결성을 보장하지 않는다 |
+| 통신사 VPN(Provider-provisioned VPN) | 다중 프로토콜 레이블 교환(MPLS:Multiprotocol Label Switching) 기반 L3VPN(Layer 3 VPN) 등 통신사 망 안에서 고객별 라우팅 영역을 나눠 제공하는 VPN | 고객별 라우팅 영역의 **논리적 분리**이며, 분리는 암호화나 변조 탐지가 아니다. IPsec 같은 암호화를 따로 얹지 않으면 통신사 망 안에서 평문으로 전달될 수 있다 |
 | 인터넷 기반 회선 | 일반 인터넷 회선 위에 IPsec 터널이나 SD-WAN(Software-Defined Wide Area Network)으로 연결 | 터널 암호화가 기본. 회선 품질은 보장되지 않음 |
-| 백홀 (Backhaul) | 기지국·무선 접속점·기업 지점 같은 말단 접속망의 트래픽을 상위 집선망이나 코어망으로 전달하는 중간 구간. 이동통신에서는 보통 기지국과 코어망(또는 상위 사업자 망) 사이 | 많은 사용자의 트래픽이 모여 지나가는 구간이라 엿듣기·장애의 영향이 큼 |
+| 백홀 (Backhaul) | 기지국·무선 접속점·기업 지점 같은 말단 접속망의 트래픽을 상위 집선망(Aggregation Network)이나 코어망(Core Network)으로 전달하는 중간 구간. 이동통신에서는 보통 기지국과 코어망(또는 상위 사업자 망) 사이 | 많은 사용자의 트래픽이 모여 지나가는 구간이라 엿듣기·장애의 영향이 큼 |
 | 마이크로파·위성 | 무선 전파로 지점이나 외딴 지역을 연결 | 전파가 넓게 퍼져 수신 장비만 있으면 엿들을 수 있음. 링크 암호화나 상위 계층 암호화가 필요 |
 
 - 원칙은 **사업자 망을 신뢰 영역으로 보지 않는 것**이다. 기밀성(Confidentiality)이 필요한 트래픽은 회선 종류와 관계없이 IPsec이나 링크 계층 암호화(MACsec:Media Access Control Security)를 위에 얹는다([Secure Network Protocols 2.1 보호를 두는 계층](secure-network-protocols.md#21-보호를-두는-계층)).
-- 일부 정지궤도(GEO:Geostationary Earth Orbit) 위성 링크에서 이동통신 백홀, 음성·문자, 기업 내부 통신 같은 트래픽이 암호화 없이 전송되어 수신 장비로 수동 관찰할 수 있었다는 연구(2025년 공개 등)가 보고되었다. 위성 사업자가 링크를 암호화한다고 가정하지 말고, 계약과 시험으로 확인하거나 직접 암호화한다.
-- 위성 서비스는 단말과 지상국, 그리고 사업자의 관리망으로 이루어진다. 지상국이나 관리·제어망이 침해되면 그 사업자 망에 연결된 많은 단말과 서비스로 영향이 번질 가능성이 있다(실제 범위는 관리망의 권한과 분리 구조에 따라 다르다). 그래서 위성 회선에 의존하는 업무는 대체 통신 경로를 함께 둔다([Recovery Strategies](../business-continuity/recovery-strategies.md)). 위성 통신의 무선 측면은 [Wireless & Mobile Network Security](wireless-security.md)에 있다.
-- 5G에서 기지국(gNB:next generation Node B)과 코어 사이의 제어 평면(Control Plane) 구간(N2)과 사용자 평면 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
+- 일부 정지궤도(GEO:Geostationary Earth Orbit) 위성 링크에서 이동통신 백홀, 음성·문자, 기업 내부 통신 같은 트래픽이 암호화 없이 전송되어 수신 장비로 수동 관찰(Passive Interception)할 수 있었다는 연구(2025년 공개 등)가 보고되었다. 위성 사업자가 링크를 암호화한다고 가정하지 말고, 계약과 시험으로 확인하거나 직접 암호화한다.
+- 위성 서비스는 단말과 지상국(Ground Station), 그리고 사업자의 관리망으로 이루어진다. 지상국이나 관리·제어망이 침해되면 그 사업자 망에 연결된 많은 단말과 서비스로 영향이 번질 가능성이 있다(실제 범위는 관리망의 권한과 분리 구조에 따라 다르다). 그래서 위성 회선에 의존하는 업무는 대체 통신 경로를 함께 둔다([Recovery Strategies](../business-continuity/recovery-strategies.md)). 위성 통신의 무선 측면은 [Wireless & Mobile Network Security](wireless-security.md)에 있다.
+- 5G에서 기지국(gNB:next generation Node B)과 코어 사이의 제어 평면(Control Plane) 구간(N2)과 사용자 평면(User Plane) 구간(N3)에 대해, *3GPP TS 33.501 V19.7.0 (Release 19)* 규격은 무결성·기밀성·재전송 방지(Anti-replay) 보호를 정하고 IPsec 기반 보호 기능의 **구현**을 요구한다. 그러나 암호 보호를 실제로 **적용할지**는 물리적·관리적 보안 환경을 고려해 사업자가 정할 수 있다. 그래서 "규격이 IPsec 구현을 요구한다"와 "모든 N2·N3 트래픽이 IPsec으로 암호화된다"는 다른 말이다([5.3 보호가 끝나는 지점](#53-보호가-끝나는-지점)). 이 구간의 위협은 [gNB Interfaces & Protocols](../../5g-security/security-risks/04-gnb-interfaces/README.md)에 있다.
 
 ### 3.7 제3자 연결
 
@@ -227,7 +227,7 @@ sequenceDiagram
 - **연결 목록**을 유지한다. 업체마다 연결 경로, 접근 범위, 사용하는 계정, 조직 쪽 담당자, 근거 계약, 종료 조건을 적는다. 장비가 제조사로 보내는 원격 지원·상태 정보 송신도 목록에 넣는다.
 - **필요할 때만 연다.** 상시 연결 대신 요청–승인–기한부 활성화로 운영하고, 업체 공용 계정 대신 기술자 개인 계정을 쓰게 한다.
 - **범위를 좁히고 기록한다.** 업체가 닿는 곳은 계약한 장비와 포트로 제한하고, 세션을 기록하며 이상 행위를 감시한다.
-- 계약에 보안 요구사항(Security Requirements), 사고 통지, 점검 권리, 종료 시 접근 회수를 넣는 일은 [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)에, 통신사와 단일 회선에 대한 의존 분석은 [Business Impact Analysis](../business-continuity/business-impact-analysis.md)에 있다.
+- 계약에 보안 요구사항(Security Requirements), 사고 통지(Incident Notification), 점검 권리(Right to Audit), 종료 시 접근 회수(Access Revocation)를 넣는 일은 [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)에, 통신사와 단일 회선에 대한 의존 분석은 [Business Impact Analysis](../business-continuity/business-impact-analysis.md)에 있다.
 
 ### 3.8 어디에 쓰이는가
 
@@ -279,7 +279,7 @@ sequenceDiagram
 |------|-----------|---------|
 | 규격 | IETF 표준(IPsec·IKEv2) | TLS는 표준이지만 TLS VPN이라는 단일 표준 프로토콜은 없음 |
 | 보호 계층 | 네트워크 계층 | TLS 위(애플리케이션 전달 또는 터널) |
-| 주소 변환 장비 통과 | IKE는 보통 UDP(User Datagram Protocol) 500으로 시작하고, 주소 변환이 감지되면 이후 IKE와 ESP(Encapsulating Security Payload)를 UDP 4500으로 캡슐화(NAT-T:Network Address Translation Traversal). 주소 변환이 없어도 처음부터 4500을 쓰는 구현도 있다 | 흔히 TCP(Transmission Control Protocol) 443을 써서 통과가 쉬움. 일부 제품은 DTLS나 별도 UDP 전송도 지원 |
+| 주소 변환 장비 통과(NAT Traversal) | IKE는 보통 UDP(User Datagram Protocol) 500으로 시작하고, 주소 변환이 감지되면 이후 IKE와 ESP(Encapsulating Security Payload)를 UDP 4500으로 캡슐화(NAT-T:Network Address Translation Traversal). 주소 변환이 없어도 처음부터 4500을 쓰는 구현도 있다 | 흔히 TCP(Transmission Control Protocol) 443을 써서 통과가 쉬움. 일부 제품은 DTLS나 별도 UDP 전송도 지원 |
 | 쓰임 | 사이트 간 연결, 관리형 기기의 원격 접속 | 원격 사용자 접속, 브라우저 포털 |
 
 - 위 비교는 경향이다. 같은 제품이 두 방식을 모두 지원하기도 하고, 상호 운용성(Interoperability)은 제조사 구현에 좌우된다.
@@ -289,7 +289,7 @@ sequenceDiagram
 | 규격 | 내용 |
 |------|------|
 | *RFC 3261* | SIP. 기본 포트는 5060(UDP·TCP), TLS는 5061. 요청 경로 전체에서 보안 전송을 유지하도록 요구하는 SIPS URI(Uniform Resource Identifier) 체계를 정의한다. SIPS는 단순히 5061 포트를 쓴다는 뜻이 아니다. TLS 보호는 구간별이다 |
-| *RFC 3711* | SRTP와 SRTCP(Secure RTCP). RTP·RTCP(RTP Control Protocol) 미디어에 기밀성, 메시지 인증, 재전송 방지를 제공할 수 있다. SRTP의 기밀성과 인증은 선택이고(인증은 권고), 재전송 방지는 무결성 보호와 함께 쓴다. SRTCP는 무결성 보호가 필수다. 실제 보호 수준은 협상된 암호 묶음과 설정에 따라 다르다 |
+| *RFC 3711* | SRTP와 SRTCP(Secure RTCP). RTP·RTCP(RTP Control Protocol) 미디어에 기밀성, 메시지 인증, 재전송 방지를 제공할 수 있다. SRTP의 기밀성과 인증은 선택이고(인증은 권고), 재전송 방지는 무결성 보호와 함께 쓴다. SRTCP는 무결성 보호가 필수다. 실제 보호 수준은 협상된 암호 묶음(Cipher Suite)과 설정에 따라 다르다 |
 | *RFC 4568* | SDES(Session Description Protocol Security Descriptions). SDP(Session Description Protocol)의 `a=crypto` 속성에 SRTP 키와 파라미터를 담아 신호로 전달. 키 교환 보안을 스스로 제공하지 않으며, 키가 든 SDP에 기밀성·무결성 보호가 필요하다 |
 | *RFC 5764* | DTLS-SRTP. 미디어 경로에서 DTLS로 키를 합의해 SRTP에 씀 |
 | *RFC 6189* (Informational) | ZRTP. 단말 사이에서 미디어 경로로 키를 합의하고, 짧은 확인 문자열(SAS:Short Authentication String)을 만든다. 양쪽 사용자가 실제로 비교해야 중간자 공격(MITM)을 찾아낼 수 있고, 비교하지 않으면 이 보호는 없다 |
@@ -312,10 +312,10 @@ sequenceDiagram
 | SRTP + DTLS-SRTP | 미디어 경로 끝점 사이 | 미디어 끝점 | 미디어를 섞거나 중계하는 회의 서버가 끝점이면 그 서버 |
 | 엄밀한 E2EE 회의 | 참여 단말 사이 | 참여 단말 | 없음(메타데이터는 보임) |
 | MPLS VPN | 암호화 없음(논리적 분리) | — | 통신사 망 전체 |
-| 5G N2·N3 IPsec | gNB와 코어 장비 사이 | gNB, 코어 측 보안 게이트웨이·장비 | 사업자가 암호 보호를 적용하지 않은 구간 |
+| 5G N2·N3 IPsec | gNB와 코어 장비 사이 | gNB, 코어 측 보안 게이트웨이(Security Gateway)·장비 | 사업자가 암호 보호를 적용하지 않은 구간 |
 
 - 이 표는 일반적인 구성을 기준으로 한 설명용 정리다. 같은 기술도 TLS를 끝내는 위치, 중계 장비의 배치, 사업자 구성에 따라 결과가 달라진다.
-- 5G N2·N3 규격의 보호 요구는 다음과 같다. N2는 AMF(Access and Mobility Management Function)와 접속망 사이의 제어 평면, N3는 접속망과 UPF(User Plane Function) 사이의 사용자 평면이다. 두 구간 모두 IPsec ESP와 IKEv2 인증 기반 보호의 구현이 요구되고, N2는 DTLS나 IKEv2로 상호 인증을 지원한다. 실제 암호 보호 적용은 사업자 결정이다.
+- 5G N2·N3 규격의 보호 요구는 다음과 같다. N2는 AMF(Access and Mobility Management Function)와 접속망 사이의 제어 평면, N3는 접속망과 UPF(User Plane Function) 사이의 사용자 평면이다. 두 구간 모두 IPsec ESP와 IKEv2 인증 기반 보호의 구현이 요구되고, N2는 DTLS나 IKEv2로 상호 인증(Mutual Authentication)을 지원한다. 실제 암호 보호 적용은 사업자 결정이다.
 
 ### 5.4 점검 증거
 

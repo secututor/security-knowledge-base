@@ -7,7 +7,7 @@
 업무 연속성(BC:Business Continuity)은 **중단 상황에서도 조직이 제품·서비스를 사전에 정한 수용 가능한 수준으로 계속 제공할 수 있는 능력**이다. 실무에서는 이 수준을 "얼마 안에, 어느 정도의 처리량으로"처럼 복구 목표 시간(RTO:Recovery Time Objective)과 제공 수준으로 구체화한다.
 업무 연속성 관리(BCM:Business Continuity Management)는 그 능력을 구현하고 유지하는 관리 과정이고, 이를 조직 차원의 관리 체계로 수립·운영하는 것이 업무 연속성 관리 체계(BCMS:Business Continuity Management System)다.
 
-건물에 화재 대피 계획만 있고 "대피한 다음 날 고객 주문은 어디서 누가 처리하는가"가 정해져 있지 않다면 업무 연속성은 없는 것이다. 반대로 데이터센터 이중화는 갖췄지만 그 시스템을 쓰는 직원이 출근할 수 없거나 핵심 공급자가 멈추면 업무는 여전히 멈춘다.
+건물에 화재 대피 계획만 있고 "대피한 다음 날 고객 주문은 어디서 누가 처리하는가"가 정해져 있지 않다면 업무 연속성은 없는 것이다. 반대로 데이터센터 이중화(Redundancy)는 갖췄지만 그 시스템을 쓰는 직원이 출근할 수 없거나 핵심 공급자가 멈추면 업무는 여전히 멈춘다.
 업무 연속성은 IT 복구만이 아니라 **사람·시설·정보·기술·공급자** 전체를 대상으로 한다.
 
 | 질문 | 이 문서에서 |
@@ -18,7 +18,7 @@
 | 재해 복구(DR:Disaster Recovery)·사고 대응(Incident Response)·위기 관리(Crisis Management)와는 어떻게 이어지는가? | [3.1 관련 활동 사이의 연계](#31-관련-활동-사이의-연계) |
 | 프로그램은 무엇으로 이루어지는가? | [3.2 업무 연속성 관리 프로그램](#32-업무-연속성-관리-프로그램), [3.3 경영진과 역할](#33-경영진과-역할), [3.4 범위 정하기](#34-범위-정하기) |
 | 어떤 계획을 두는가? | [3.5 계획 체계와 계획 유형](#35-계획-체계와-계획-유형) |
-| 프로그램은 어떻게 돌아가는가? | [3.6 업무 연속성 관리의 수명주기](#36-업무-연속성-관리의-수명주기) |
+| 프로그램은 어떻게 돌아가는가? | [3.6 업무 연속성 관리의 수명주기(Lifecycle)](#36-업무-연속성-관리의-수명주기) |
 | 법·규제·계약 요구는 어디에 반영하는가? | [3.7 법·규제·계약 요구의 위치](#37-법규제계약-요구의-위치) |
 
 - 네 활동(업무 연속성·재해 복구·사고 대응·위기 관리)의 구분은 [Business Continuity 1.2 업무 연속성, 재해 복구, 사고 대응, 위기 관리](README.md#12-업무-연속성-재해-복구-사고-대응-위기-관리)에 있다. 이 문서는 그 활동들이 실제로 어디서 넘겨받는지와, 이를 묶는 프로그램·계획 체계를 다룬다.
@@ -31,7 +31,7 @@
 | 표준 적용 지침 | *ISO 22313*, *ISO/TS 22317* | 관리 체계와 업무 영향 분석(BIA:Business Impact Analysis)을 실제로 적용하는 방법 |
 | 기술·운영 참고 모델 | *NIST SP 800-34 Rev. 1*, *NIST SP 800-53 Rev. 5*, NIST CSF(Cybersecurity Framework) 2.0 | 정보 시스템 비상 계획, 보안 통제(Security Control), 사이버 사고 복구의 구체적 방법 |
 
-그 밖의 시간 흐름·넘겨받는 지점·역할 구성은 조직이 설계하는 **실무 모델**이며, 해당 절에 그렇게 밝힌다.
+그 밖의 시간 흐름·넘겨받는 지점(Handoff Point)·역할 구성은 조직이 설계하는 **실무 모델**이며, 해당 절에 그렇게 밝힌다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -53,12 +53,12 @@
 ### 2.2 원인보다 영향으로 계획하기
 
 지진·화재·랜섬웨어마다 계획을 따로 세우면 계획이 끝없이 늘고, 예상하지 못한 원인에는 쓸 계획이 없다.
-그래서 실무에서는 개별 원인뿐 아니라 **그 결과로 잃는 것(사람·시설·정보·기술·공급자)과 업무 영향**을 기준으로 연속성 대책을 설계하기도 한다. 영향 중심 또는 다중 위험 대응 접근이라고 부른다.
+그래서 실무에서는 개별 원인뿐 아니라 **그 결과로 잃는 것(사람·시설·정보·기술·공급자)과 업무 영향**을 기준으로 연속성 대책을 설계하기도 한다. 영향 중심 또는 다중 위험 대응 접근(All-Hazards Approach)이라고 부른다.
 
 | 잃는 것 | 원인의 예 | 계획의 질문 |
 |---------|-----------|-------------|
-| 사람 | 감염병, 교통 마비, 핵심 인력 이탈 | 대체 인력·교차 훈련·원격 근무가 있는가 |
-| 시설 | 화재, 침수, 출입 통제 | 대체 근무 장소·대체 처리 시설이 있는가 |
+| 사람 | 감염병, 교통 마비, 핵심 인력 이탈 | 대체 인력·교차 훈련(Cross-training)·원격 근무가 있는가 |
+| 시설 | 화재, 침수, 출입 통제 | 대체 근무 장소·대체 처리 시설(Alternate Processing Site)이 있는가 |
 | 정보·기술 | 랜섬웨어, 데이터센터 장애, 클라우드 지역 장애 | 복구 목표 안에 시스템·데이터를 되살릴 수 있는가 |
 | 공급자·외부 서비스 | 공급자 파산·장애, 통신·전력 중단 | 대체 공급자·대체 경로·계약상 보장이 있는가 |
 
@@ -78,10 +78,10 @@ flowchart LR
     F --> G["사후 검토<br>개선"]
 ```
 
-텍스트 설명: 중단이 일어나면 먼저 사람의 안전을 확보한다. 이어서 피해와 영향을 평가하고, 미리 정한 기준에 따라 계획을 발동할지 결정한다. 발동하면 대체 인력·장소·시스템·절차로 핵심 업무를 허용 가능한 수준으로 이어 가고, 그동안 원래 자원을 복구한다. 복구가 끝나면 원래 환경으로 업무를 되돌리고, 사후 검토로 계획과 구조를 고친다.
+텍스트 설명: 중단이 일어나면 먼저 사람의 안전을 확보한다. 이어서 피해와 영향을 평가하고, 미리 정한 기준에 따라 계획을 발동할지 결정한다. 발동하면 대체 인력·장소·시스템·절차로 핵심 업무를 허용 가능한 수준으로 이어 가고, 그동안 원래 자원을 복구한다. 복구가 끝나면 원래 환경으로 업무를 되돌리고, 사후 검토(Post-Incident Review)로 계획과 구조를 고친다.
 이 그림은 설명용 개념 모델이며, 특정 표준이 정한 필수 순서가 아니다. 실제로는 활동이 순차적으로만 진행되지 않고 병렬·중첩되며, 작은 중단은 계획 발동 없이 일상 장애 처리로 끝나기도 한다.
 
-- **인명 안전을 최우선으로 둔다.** 안전을 희생하면서 업무 지속을 서두르지 않는다. 다만 상황 평가와 연속성 발동 준비는 안전 확보와 병행할 수 있다. 업무 연속성 계획은 비상 대응에서 업무 재개로 넘어가는 연결(직원 소재 확인, 대체 근무 장소 안내)을 포함한다.
+- **인명 안전(Life Safety)을 최우선으로 둔다.** 안전을 희생하면서 업무 지속을 서두르지 않는다. 다만 상황 평가와 연속성 발동 준비는 안전 확보와 병행할 수 있다. 업무 연속성 계획은 비상 대응(Emergency Response)에서 업무 재개로 넘어가는 연결(직원 소재 확인, 대체 근무 장소 안내)을 포함한다.
 - **연속성 운영과 복구는 함께 진행될 수 있다.** 대체 수단으로 버티는 시간에는 한계가 있으므로, 복구가 그 안에 끝나도록 업무 영향 분석에서 정한 목표 시간과 맞춘다.
 - **원래 환경으로의 복귀도 계획 대상이다.** 대체 환경에서 쌓인 데이터를 원래 환경에 옮기고, 복귀 중 서비스가 다시 끊기지 않게 하는 절차가 필요하다. 실무에서는 이를 Failback이라고 부르기도 한다.
 
@@ -109,16 +109,16 @@ flowchart LR
 
 | 구성 요소 | 내용 |
 |-----------|------|
-| 정책 | 목적, 범위, 경영진의 의지, 적용할 법·규제·계약 요구를 지킨다는 약속, 지속적 개선 |
+| 정책 | 목적, 범위, 경영진의 의지, 적용할 법·규제·계약 요구를 지킨다는 약속, 지속적 개선(Continual Improvement) |
 | 범위 | 대상 제품·서비스, 조직 단위, 장소, 제외 대상과 그 이유 |
 | 목표 | 측정할 수 있는 연속성 목표(예: 핵심 서비스 복구 목표 충족, 계획 시험 주기) |
-| 역할과 권한 | 책임자, 조정자, 계획 소유자, 대응 팀, 대체자, 계획 발동 권한 |
+| 역할과 권한 | 책임자, 조정자, 계획 소유자(Plan Owner), 대응 팀, 대체자, 계획 발동 권한 |
 | 분석 | 업무 영향 분석과 연속성 관점의 위험 평가 |
-| 전략과 해결책 | 대체 인력·시설·시스템·공급자, 백업과 복구 방식 |
+| 전략과 해결책(Strategies and Solutions) | 대체 인력·시설·시스템·공급자, 백업과 복구 방식 |
 | 계획과 절차 | 업무 연속성 계획, 재해 복구 계획, 위기 소통 계획 등 |
 | 역량 | 자원 확보, 교육과 인식, 연락 체계 |
 | 시험과 훈련 | 시험 계획, 결과 기록, 개선 사항 |
-| 평가와 개선 | 모니터링, 내부 감사(Internal Audit), 경영진 검토, 시정 조치 |
+| 평가와 개선 | 모니터링, 내부 감사(Internal Audit), 경영진 검토(Management Review), 시정 조치(Corrective Action) |
 
 - 정보보안 관리 체계와 같은 구조를 쓰는 경우가 많아, 두 체계를 함께 운영하는 조직도 있다. 정책 체계 일반은 [Security Policy Framework](../governance-risk-compliance/security-policy-framework.md)에 있다.
 
@@ -130,7 +130,7 @@ flowchart LR
 |------|--------|
 | 경영진 | 정책과 목표 수립·승인, 범위와 전략적 우선순위, 필요한 자원 확보, 관리 체계가 의도한 결과를 달성하도록 하는 리더십과 감독 |
 | 업무 연속성 책임자·조정자 | 프로그램 운영, 분석·계획·시험 조율, 경영진 보고 |
-| 운영 위원회 | 부서 간 우선순위 조정, 계획 승인, 시험 결과와 개선 사항 검토 |
+| 운영 위원회(Steering Committee) | 부서 간 우선순위 조정, 계획 승인, 시험 결과와 개선 사항 검토 |
 | 업무 부서(계획 소유자) | 자기 업무의 영향 분석, 대체 절차 작성, 대체 인력 지정 |
 | IT·보안 | 시스템 복구 전략(Recovery Strategy)과 재해 복구 계획, 중단 중 보안 유지 |
 | 시설·총무 | 대체 근무 장소, 시설 비상 대응 |
@@ -164,14 +164,14 @@ flowchart LR
 | 계획 | 목적 | 대상 |
 |------|------|------|
 | 업무 연속성 계획(BCP:Business Continuity Plan) | 중대한 중단 중에 업무 프로세스를 유지하면서 복구하는 절차. 운영 연속성 계획의 필수 기능보다 넓은 업무 프로세스를 다룰 수 있음 | 업무 프로세스 |
-| 운영 연속성 계획(COOP(Continuity of Operations) Plan) | 조직의 필수 기능(MEF:Mission Essential Functions)을 대체 장소에서 유지. 미국 연방 정부의 연속성 정책·지침과 연계된 개념 | 필수 기능 |
+| 운영 연속성 계획(COOP Plan:Continuity of Operations Plan) | 조직의 필수 기능(MEF:Mission Essential Functions)을 대체 장소에서 유지. 미국 연방 정부의 연속성 정책·지침과 연계된 개념 | 필수 기능 |
 | 위기 소통 계획(Crisis Communications Plan) | 직원과 대중 등에 대한 내부·대외 소통, 상황 정보 공유, 소문 통제 절차 | 소통 |
 | 사이버 사고 대응 계획(Cyber Incident Response Plan) | 정보 시스템에 대한 사이버 공격을 식별·완화하고 피해를 줄이는 절차 | 정보 시스템 |
 | 재해 복구 계획(DRP:Disaster Recovery Plan) | 정보 시스템 운영을 대체 장소로 옮기는 계획. 주 시설을 장기간 쓸 수 없는 중대한 물리적 중단을 주로 다룸 | 정보 시스템·시설 |
 | 정보 시스템 비상 계획(ISCP:Information System Contingency Plan) | 개별 정보 시스템의 중단을 평가하고 현재 장소나 대체 장소에서 복구하는 절차 | 개별 시스템 |
 | 시설 사용자 비상 계획(OEP:Occupant Emergency Plan) | 물리적 위협에 대응해 인명 피해를 줄이고 재산을 보호 | 시설과 사람 |
 
-- 이 밖에 핵심 기반시설 보호 계획(CIP(Critical Infrastructure Protection) Plan)도 함께 소개된다. 국가 핵심 기반시설 구성요소를 보호하는 정책·절차로, 일반 조직의 업무 연속성 계획과는 성격이 다르다.
+- 이 밖에 핵심 기반시설 보호 계획(CIP Plan:Critical Infrastructure Protection Plan)도 함께 소개된다. 국가 핵심 기반시설 구성요소를 보호하는 정책·절차로, 일반 조직의 업무 연속성 계획과는 성격이 다르다.
 - 재해 복구 계획과 시스템별 비상 계획은 범위가 다르다. 재해 복구 계획으로 운영을 대체 시설(Alternate Site)로 옮긴 뒤, 각 시스템의 비상 계획으로 그 시스템을 복구·시험해 운영 상태로 만든다.
 - 이 계획들은 필요에 따라 따로 또는 서로 연계해 운영한다.
 - 계획 이름과 경계는 조직과 표준마다 다르다. 위 구분은 *NIST SP 800-34 Rev. 1*의 설명을 요약한 것이며, 작은 조직은 여러 계획을 하나의 문서로 합치기도 한다.
@@ -199,13 +199,13 @@ flowchart TB
 
 | 단계 | 하는 일 | 문서 |
 |------|--------|:---:|
-| 조직 상황 이해 | 내외부 상황, 이해관계자 요구, 법·규제 요구, 범위 결정 | [01](business-continuity-fundamentals.md) |
+| 조직 상황 이해(Understanding the Organization and Its Context) | 내외부 상황, 이해관계자 요구, 법·규제 요구, 범위 결정 | [01](business-continuity-fundamentals.md) |
 | 리더십 | 경영진의 의지, 정책, 역할·책임·권한 | [01](business-continuity-fundamentals.md) |
-| 계획 수립 | 위험과 기회에 대한 조치, 연속성 목표 | [01](business-continuity-fundamentals.md) |
+| 계획 수립 | 위험과 기회에 대한 조치(Actions to Address Risks and Opportunities), 연속성 목표 | [01](business-continuity-fundamentals.md) |
 | 지원 | 자원, 역량, 인식, 소통, 문서 관리 | [01](business-continuity-fundamentals.md), [04](bc-dr-plans.md) |
-| 운영 | 운영 계획과 통제, 업무 영향 분석과 위험 평가, 전략과 해결책, 계획과 절차, 연습 프로그램, 업무 연속성 문서와 연속성 역량의 적절성 평가 | [02](business-impact-analysis.md)~[05](bc-dr-testing-exercises.md) |
-| 성과 평가 | 모니터링·측정, 내부 감사, 경영진 검토 | [05](bc-dr-testing-exercises.md) |
-| 개선 | 부적합과 시정 조치, 지속적 개선 | [05](bc-dr-testing-exercises.md) |
+| 운영 | 운영 계획과 통제, 업무 영향 분석과 위험 평가, 전략과 해결책, 계획과 절차, 연습 프로그램(Exercise Programme), 업무 연속성 문서와 연속성 역량의 적절성 평가 | [02](business-impact-analysis.md)~[05](bc-dr-testing-exercises.md) |
+| 성과 평가(Performance Evaluation) | 모니터링·측정, 내부 감사, 경영진 검토 | [05](bc-dr-testing-exercises.md) |
+| 개선 | 부적합(Nonconformity)과 시정 조치, 지속적 개선 | [05](bc-dr-testing-exercises.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -251,7 +251,7 @@ flowchart LR
 
 업무 연속성과 보안은 두 방향으로 연결된다. 하나는 **보안 사고가 업무 중단의 큰 원인**이라는 것이고, 다른 하나는 **중단 중에 보안이 약해진다**는 것이다.
 
-- **중단 중 보안 유지.** 대체 장소·대체 시스템·임시 절차는 평소와 다른 통제 수준으로 운영될 수 있어 인증·접근 통제(Access Control)·로깅·암호화·백업 검증이 약해질 위험이 있다. 대체 환경에도 접근 통제·암호화·로깅을 적용하고, 임시 권한은 만료를 정한다. *ISO/IEC 27002:2022*도 중단 중 정보보안을 적절한 수준으로 유지하는 통제를 두며, 평소 통제를 유지할 수 없으면 보완 통제를 고려하게 한다.
+- **중단 중 보안 유지.** 대체 장소·대체 시스템·임시 절차는 평소와 다른 통제 수준으로 운영될 수 있어 인증·접근 통제(Access Control)·로깅·암호화·백업 검증이 약해질 위험이 있다. 대체 환경에도 접근 통제·암호화·로깅을 적용하고, 임시 권한은 만료를 정한다. *ISO/IEC 27002:2022*도 중단 중 정보보안을 적절한 수준으로 유지하는 통제를 두며, 평소 통제를 유지할 수 없으면 보완 통제(Compensating Control)를 고려하게 한다.
 - **위기 상황의 사회공학(Social Engineering).** 공격자는 긴급 복구 상황을 악용해 IT 지원 담당자·공급자·클라우드 사업자 사칭, 가짜 복구 지원 제안, 관리자 계정 초기화 요청을 가장한 피싱, 비상 연락망을 노린 사회공학을 시도할 수 있다. 비상 연락 경로와 별도의 본인 확인 절차를 미리 정한다.
 - **비상 접근(Break-glass Access)의 남용.** 사고 중 쓰는 비상 계정(Break-glass)은 사용을 기록하고 사후에 검토한다 → [PAM(Privileged Access Management)](../access-control/pam.md)
 - **복구가 공격자를 되살리지 않게.** 보안 사고로 시작된 중단에서는 복원 전에 침해 범위와 백업의 무결성을 확인한다 → [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)
@@ -283,7 +283,7 @@ flowchart LR
 | 조직 상황 | 내외부 상황, 이해관계자 요구, 법·규제 요구 파악, BCMS 범위 결정 |
 | 리더십 | 최고 경영진의 리더십과 의지, 업무 연속성 정책, 역할·책임·권한 |
 | 계획 | 위험과 기회에 대한 조치, 업무 연속성 목표와 달성 계획, 변경 계획 |
-| 지원 | 자원, 역량, 인식, 소통, 문서화된 정보 |
+| 지원 | 자원, 역량, 인식, 소통, 문서화된 정보(Documented Information) |
 | 운영 | 운영 계획과 통제, 업무 영향 분석과 위험 평가, 업무 연속성 전략과 해결책, 업무 연속성 계획과 절차, 연습 프로그램, 업무 연속성 문서와 조직의 연속성 역량이 적절한지에 대한 평가 |
 | 성과 평가 | 모니터링·측정·분석·평가, 내부 감사, 경영진 검토 |
 | 개선 | 부적합과 시정 조치, 지속적 개선 |
@@ -298,7 +298,7 @@ flowchart LR
 
 - 비상 계획 수립 절차(정책 → 업무 영향 분석 → 예방 통제 → 복구 전략 → 계획 작성 → 시험·교육·훈련 → 유지 관리)는 [Resilience & Recovery 5.2 비상 계획 수립 절차](../security-architecture/resilience-recovery.md#52-비상-계획-수립-절차)에 정리되어 있다.
 - 시스템 비상 계획은 발동·통지(Activation and Notification: 상황 평가·발동 결정·통지), 복구(Recovery: 시스템 복구 절차 수행), 재구성(Reconstitution: 기능·데이터 검증, 정상 운영 전환, 계획 종료와 기록) 단계로 구성된다. 이는 개별 시스템의 모델이며 조직 전체의 업무 연속성 활동 순서를 정한 것은 아니다. 세부는 [BC & DR Plans](bc-dr-plans.md)에서 다룬다.
-- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선(Baseline)을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP:Contingency Planning) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
+- 미국 연방 정보 시스템에서는 *FIPS 199*에 따른 보안 범주화(Security Categorization)와 *FIPS 200*의 최소 보안 요구를 바탕으로 *NIST SP 800-53B*의 Low·Moderate·High 통제 기준선(Baseline)을 고른다. 이 기준선에 *NIST SP 800-53 Rev. 5*의 비상 계획(CP:Contingency Planning) 통제가 들어 있으며, 실제 적용 통제는 기준선을 출발점으로 조직의 조정 절차(Tailoring)를 거쳐 정한다. 범주화와 영향 수준은 [Data Classification & Handling](../asset-data-security/data-classification.md)에 있다.
 - 연방 기관을 대상으로 한 지침이므로, 민간 조직은 틀을 참고하되 COOP의 필수 기능 같은 연방 고유 개념을 그대로 옮기지 않고 자기 제품·서비스와 업무 프로세스에 맞게 적용한다.
 
 ### 5.3 정보보안 체계와의 연결
@@ -307,8 +307,8 @@ flowchart LR
 |------|---------------------------|
 | *ISO/IEC 27002:2022* | 중단 중 정보보안 유지("Information security during disruption"), 업무 연속성을 위한 ICT(Information and Communication Technology) 준비("ICT readiness for business continuity"), 가용성 요구를 충족하기 위한 정보 처리 시설의 이중화("Redundancy of information processing facilities"). 이중화 통제를 관리 체계 전체 요구와 동일시하지 않는다 |
 | *ISO/IEC 27031* | 업무 연속성 목표를 지원하는 ICT 준비 지침 |
-| *NIST SP 800-53 Rev. 5* | 비상 계획(CP) 통제군의 핵심 영역: 정책·절차, 비상 계획, 교육, 시험, 대체 저장·처리 장소, 통신 서비스, 백업, 복구·재구성. 이 밖에 대체 통신 프로토콜, 안전 모드(Safe Mode), 대체 보안 메커니즘 등도 있다 |
-| NIST CSF 2.0 | 업무 연속성 표준이 아니라 사이버보안 위험 관리 프레임워크로, 연속성의 기반이 되는 보안 위험 관리 요소를 제공한다. 복구(Recover) 기능의 사고 복구 계획 실행과 복구 소통, 거버넌스(Govern)의 사이버보안 공급망(Supply Chain) 위험 관리, 식별(Identify)의 자산 관리와 위험 평가 |
+| *NIST SP 800-53 Rev. 5* | 비상 계획(CP) 통제군의 핵심 영역: 정책·절차, 비상 계획, 교육, 시험, 대체 저장·처리 장소(Alternate Storage Site·Alternate Processing Site), 통신 서비스, 백업, 복구·재구성(System Recovery and Reconstitution). 이 밖에 대체 통신 프로토콜(Alternate Communications Protocols), 안전 모드(Safe Mode), 대체 보안 메커니즘(Alternative Security Mechanisms) 등도 있다 |
+| NIST CSF 2.0 | 업무 연속성 표준이 아니라 사이버보안 위험 관리 프레임워크로, 연속성의 기반이 되는 보안 위험 관리 요소를 제공한다. 복구(Recover) 기능의 사고 복구 계획 실행(Incident Recovery Plan Execution)과 복구 소통(Incident Recovery Communication), 거버넌스(Govern)의 사이버보안 공급망(Supply Chain) 위험 관리, 식별(Identify)의 자산 관리와 위험 평가 |
 
 - 정보보안 통제 프레임워크 전반은 [Control Frameworks](../governance-risk-compliance/control-frameworks.md)에 있다.
 

@@ -35,10 +35,10 @@
 | 구분 | Web·애플리케이션 | Cloud | 5G | AI |
 |------|-----------------|-------|----|----|
 | 책임 분담의 특징 | 개발·운영·사업 부서가 함께 책임, 외주 개발(맡겨도 발주 조직의 위험 관리 책임은 남음) | 사업자와 고객의 공동 책임(서비스 유형·구성에 따라 경계가 다름) | 통신 사업자, 장비 공급자, 유지보수 업체, 사업자 간 연결 상대 | 모델 개발·제공자, AI 서비스 제공자, 도입·이용 조직 등. 한 조직이 여러 역할을 겸할 수 있고 실제 책임은 제공 방식·데이터 처리·운영·적용 법령에 따라 정해짐 |
-| 대표 외부 의무 | 개인정보 보호법, 결제 카드 산업 표준(법률이 아니라 결제 생태계의 표준·검증 체계), 고객 계약 | 고객 계약, 개인정보 국외 이전, 공공기관 이용 시 해당 공공 부문 보안 인증(국내는 CSAP(Cloud Security Assurance Program) 등) | 통신 관련 법·규제, 망 보안 요구, 장비 보안 보증 | AI 관련 법(적용 대상과 조건을 구분), 개인정보 보호법, 저작권·라이선스 |
-| 대표 증거 | 보안 요구사항(Security Requirements)·시험 기록, 개인정보 처리 기록 | 사업자 인증서·보증 보고서(Assurance Report), 고객 책임 통제 기록 | 장비 보안 평가 결과, 운영 보안 기록 | 모델·데이터 출처와 버전, 평가·레드팀(Red Teaming) 결과, 배포 승인·변경 이력, 사람의 감독 기록, 운영 중 성능·오류 모니터링, 위험 평가(Risk Assessment), 관리체계 인증(개별 모델 시험 결과를 대체하지 않음) |
+| 대표 외부 의무 | 개인정보 보호법, 결제 카드 산업 표준(법률이 아니라 결제 생태계의 표준·검증 체계), 고객 계약 | 고객 계약, 개인정보 국외 이전, 공공기관 이용 시 해당 공공 부문 보안 인증(국내는 CSAP(Cloud Security Assurance Program) 등) | 통신 관련 법·규제, 망 보안 요구, 장비 보안 보증(Network Equipment Security Assurance) | AI 관련 법(적용 대상과 조건을 구분), 개인정보 보호법, 저작권·라이선스 |
+| 대표 증거 | 보안 요구사항(Security Requirements)·시험 기록, 개인정보 처리 기록(Records of Processing Activities) | 사업자 인증서·보증 보고서(Assurance Report), 고객 책임 통제 기록 | 장비 보안 평가 결과, 운영 보안 기록 | 모델·데이터 출처와 버전, 평가·레드팀(Red Teaming) 결과, 배포 승인·변경 이력, 사람의 감독 기록, 운영 중 성능·오류 모니터링, 위험 평가(Risk Assessment), 관리체계 인증(개별 모델 시험 결과를 대체하지 않음) |
 | 흔한 빈틈 | 개발 보안 예외가 위험 수용(Risk Acceptance) 없이 쌓임 | 사업자 인증을 고객 통제로 착각 | 장비 평가를 운영 보안으로 착각 | AI 도입이 기존 위험·개인정보 절차를 거치지 않음(승인되지 않은 AI 사용, 민감 데이터 입력) |
-| 공급망(Supply Chain)·집중 위험 | 오픈소스 라이브러리, CI/CD(Continuous Integration/Continuous Delivery) 도구, 패키지 저장소, 개발 외주 | 특정 사업자·지역·하위 서비스 조직·관리 도구 의존 | 특정 장비 제조사·핵심 부품·소프트웨어 공급자·유지보수 업체 집중 | 특정 모델·API 사업자, 모델 호스팅, 학습 데이터(Training Data), 추론(Inference) 인프라 의존 |
+| 공급망(Supply Chain)·집중 위험(Concentration Risk) | 오픈소스 라이브러리, CI/CD(Continuous Integration/Continuous Delivery) 도구, 패키지 저장소, 개발 외주 | 특정 사업자·지역·하위 서비스 조직·관리 도구 의존 | 특정 장비 제조사·핵심 부품·소프트웨어 공급자·유지보수 업체 집중 | 특정 모델·API 사업자, 모델 호스팅, 학습 데이터(Training Data), 추론(Inference) 인프라 의존 |
 
 - 위 표는 경향이다. 영역은 겹친다. AI 서비스는 Web API(Application Programming Interface)와 클라우드 위에서 돌고, 5G 코어는 가상화·클라우드 기반으로 배포되기도 한다. 실제 배포 구조에 따라 함께 볼 의무와 통제가 정해진다.
 - 공급자를 여러 곳 두어도 그들이 같은 클라우드·부품·소프트웨어·지역에 의존하면 집중 위험은 남는다 → [Personnel & Third-Party Security 3.8 지속 모니터링과 종료](personnel-third-party-security.md#38-지속-모니터링과-종료)
@@ -63,7 +63,7 @@ flowchart LR
 텍스트 설명: 법·규제, 고객 계약, 인증 기준이 각각 계정 관리를 요구하면, 조직은 퇴사자 계정 회수라는 내부 통제 하나에 세 의무를 연결한다. 통제를 운영하며 남긴 회수 기록과 인사 기록 대조 결과가 내부 감사(Internal Audit), 인증 심사, 고객 질문서에 함께 쓰인다. 이 그림은 설명용 모델이다.
 - 하나의 증거를 여러 평가에 낼 수 있다는 것과, 그 증거가 각 평가의 요구를 충족한다는 것은 다르다. 매핑은 대응 관계일 뿐 동등성이 아니며, 평가마다 범위·기간·표본·증거 형식과 상세도가 다를 수 있어 차이를 따로 관리한다 → [Control Frameworks 3.6 프레임워크 매핑과 선택](control-frameworks.md#36-프레임워크-매핑과-선택)
 
-- 신규 서비스·기술 도입, 조직·공급자 변경, 데이터 처리 방식 변경, 법률·계약 변경이 생기면 기존 위험 평가·통제 매핑·증거 요구의 영향을 검토하고 필요하면 다시 평가한다.
+- 신규 서비스·기술 도입, 조직·공급자 변경, 데이터 처리 방식 변경, 법률·계약 변경이 생기면 기존 위험 평가·통제 매핑(Control Mapping)·증거 요구의 영향을 검토하고 필요하면 다시 평가한다.
 
 ## 3. 상세 (Details)
 
@@ -72,7 +72,7 @@ flowchart LR
 | 활동 | 적용 |
 |------|------|
 | 거버넌스 | 서비스별 책임자(데이터·시스템 소유자) 지정, 개발 보안 예외의 승인권자 → [Security Governance Fundamentals 3.2 역할과 책임](security-governance-fundamentals.md#32-역할과-책임) |
-| 정책·기준 | 개발 보안 정책, 보안 요구사항 기준, 배포 전 보안 게이트 → [Security Requirements](../secure-development/security-requirements.md) |
+| 정책·기준 | 개발 보안 정책, 보안 요구사항 기준, 배포 전 보안 게이트(Security Gate) → [Security Requirements](../secure-development/security-requirements.md) |
 | 위험 | 신규 기능의 위협 모델링(Threat Modeling) 결과를 위험 등록부(Risk Register)로 연결, 미해결 취약점(Vulnerability)의 위험 수용 → [Risk Treatment](../threat-modeling/risk-treatment.md) |
 | 외부 의무 | 개인정보 처리(수집 최소화, 권리 요청 기능), 카드 결제 환경의 산업 표준, 고객 계약의 보안 요구 → [Privacy 3.4 정보 주체의 권리](privacy.md#34-정보-주체의-권리) |
 | 사람·제3자 | 외주 개발사의 저장소·배포 권한, 계약 종료 시 비밀 값 교체, 개발자 교육 → [Personnel & Third-Party Security 3.9 어디에 쓰이는가](personnel-third-party-security.md#39-어디에-쓰이는가) |
@@ -91,14 +91,14 @@ flowchart LR
 | 사람·제3자 | 사업자 실사(Due Diligence, 인증 범위, 보증 보고서의 예외와 고객 책임 통제), SaaS(Software as a Service) 도입 평가 |
 | 확인 | 사업자 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 설정의 지속적 점검 |
 
-- **사업자의 인증·보증 보고서는 고객의 실제 설정을 대신 보증하지 않는다.** 보고서는 그 범위와 전제조건에 따라 사업자 통제와, 고객이 갖춰야 할 보완 통제(CUEC:Complementary User Entity Controls)나 하위 서비스 조직의 통제 포함 여부를 설명한다. 고객이 맡은 계정·권한·데이터·서비스 설정 통제는 고객이 운영하고 증명한다. 공통 통제의 상속은 서비스 범위, 책임 분담, 고객 측 보완 통제의 이행을 확인한 뒤 인정한다 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](control-frameworks.md#33-nist-sp-800-53-rev-5)
+- **사업자의 인증·보증 보고서는 고객의 실제 설정을 대신 보증하지 않는다.** 보고서는 그 범위와 전제조건에 따라 사업자 통제와, 고객이 갖춰야 할 보완 통제(CUEC:Complementary User Entity Controls)나 하위 서비스 조직의 통제 포함 여부를 설명한다. 고객이 맡은 계정·권한·데이터·서비스 설정 통제는 고객이 운영하고 증명한다. 공통 통제의 상속(Common Control Inheritance)은 서비스 범위, 책임 분담, 고객 측 보완 통제의 이행을 확인한 뒤 인정한다 → [Control Frameworks 3.3 NIST SP 800-53 Rev. 5](control-frameworks.md#33-nist-sp-800-53-rev-5)
 - 클라우드 고유의 컴플라이언스(설정 점검, 국내 클라우드 보안 인증, 클라우드 보안 통제(Security Control) 표준) → [Cloud Security](../../cloud-security/README.md)
 
 ### 3.3 5G
 
 | 활동 | 적용 |
 |------|------|
-| 거버넌스 | 망 기능·관리망·사업자 간 연결의 책임자 지정, 공급자 다변화 같은 전략적 결정의 이사회·경영진 보고 |
+| 거버넌스 | 망 기능(NF:Network Function)·관리망·사업자 간 연결의 책임자 지정, 공급자 다변화 같은 전략적 결정의 이사회·경영진 보고 |
 | 정책·기준 | 망 보안 기준(관리 접근, 구성 변경, 사업자 간 연결 정책), 원격 유지보수 정책 |
 | 위험 | 가용성(Availability)·서비스 연속성의 높은 비중(기밀성(Confidentiality)·무결성(Integrity)·개인정보 위험도 함께), 장비 공급자 집중 위험, 사업자 간 연결 위험 |
 | 법 집행 협조 | 감청·통신자료 제공 같은 협조는 보안 통제가 아니라 법률이 정한 권한·요건·절차에 따른 법적 의무. 요청의 적법성 확인, 처리 권한자, 기록을 절차로 관리하며, 운영자의 임의 접근이나 상시 감청 권한을 뜻하지 않음 |
@@ -115,7 +115,7 @@ flowchart LR
 |------|------|
 | 거버넌스 | AI 도입·사용의 승인 체계(목적·데이터 민감도·영향·외부 의존에 따른 승인 수준), 모델·서비스·데이터별 책임자 지정, 고위험 용도는 위임 권한과 법적 요건에 따른 상위 의사결정 |
 | 정책·기준 | 생성형 AI(Generative AI) 사용 정책(입력 정보 제한, 출력 검증), AI 개발·조달 기준 → [Security Awareness & Training 3.6 주기적 내용 갱신](security-awareness-training.md#36-주기적-내용-갱신) |
-| 위험 | AI 위험은 시스템·모델·데이터·사용 맥락별로 식별·평가하고, 결과를 전사 위험 등록부와 경영 위험 관리(ERM:Enterprise Risk Management) 보고에 연결. AI 고유의 위험·통제·평가 증거는 따로 추적 → [Risk Management Program 3.4 경영 위험 관리(ERM)와의 연결](risk-management-program.md#34-경영-위험-관리erm와의-연결) |
+| 위험 | AI 위험은 시스템·모델·데이터·사용 맥락별로 식별·평가하고, 결과를 전사 위험 등록부(Enterprise Risk Register)와 경영 위험 관리(ERM:Enterprise Risk Management) 보고에 연결. AI 고유의 위험·통제·평가 증거는 따로 추적 → [Risk Management Program 3.4 경영 위험 관리(ERM)와의 연결](risk-management-program.md#34-경영-위험-관리erm와의-연결) |
 | 외부 의무 | AI 관련 법(예: 한국 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」은 AI 사업자, 고영향 AI, 생성형 AI 등 대상과 조건에 따라 의무가 다르며, AI 사업자의 의무와 AI를 도입해 쓰는 조직의 의무를 같다고 보지 않음), 개인정보 보호법(학습·입력·출력 데이터의 처리, 국외 이전, 자동화된 결정), 저작권·라이선스 → [Privacy 3.6 영향 평가](privacy.md#36-영향-평가) |
 | 사람·제3자 | 외부 모델·API 사업자의 데이터 조건(입력·출력 보관, 학습 사용, 재위탁, 국외 처리, 로그·지원 인력 접근, 삭제, 사고 통지), 데이터 라벨링 외주 통제 |
 | 확인 | AI 관리체계 인증, 모델·데이터 기록과 위험 평가를 증거로 관리 |
@@ -150,7 +150,7 @@ GRC 도구는 의무·통제·위험·증거·발견사항을 **한 곳에서 �
 
 - 둘은 완전히 나뉘지 않는다. 위험 수용은 사람이 결정하지만 도구가 수용 권한자 확인, 위험 수준별 승인 경로, 보완 통제 입력 요구, 만료 알림, 재평가 이력을 지원할 수 있다. 반대로 자동 점검 결과도 사람이 표본 확인하고 통제 목적과 맞는지 판단한다. 최종 감사 결론은 책임 있는 담당자가 검토·승인한다.
 
-- 정책을 기계가 평가할 수 있는 규칙으로 표현하는 방식(Policy as Code)은 정책과 실제의 차이를 줄인다. 효과를 내려면 배포 파이프라인, 클라우드 자원 생성, 운영 중 모니터링 같은 집행 지점에 연결해야 한다. 모든 위반을 차단할 필요는 없고, 위험도와 가용성 영향에 따라 차단·경고·승인 요청·사후 시정을 나눈다. 정책 코드 자체의 정확성·시험·변경·예외도 관리한다 → [Security Policy Framework 3.4 정책과 실제의 차이 줄이기](security-policy-framework.md#34-정책과-실제의-차이-줄이기)
+- 정책을 기계가 평가할 수 있는 규칙으로 표현하는 방식(Policy as Code)은 정책과 실제의 차이를 줄인다. 효과를 내려면 배포 파이프라인, 클라우드 자원 생성, 운영 중 모니터링 같은 집행 지점(Policy Enforcement Point)에 연결해야 한다. 모든 위반을 차단할 필요는 없고, 위험도와 가용성 영향에 따라 차단·경고·승인 요청·사후 시정을 나눈다. 정책 코드 자체의 정확성·시험·변경·예외도 관리한다 → [Security Policy Framework 3.4 정책과 실제의 차이 줄이기](security-policy-framework.md#34-정책과-실제의-차이-줄이기)
 - 자동 수집한 증거도 감사인은 수집 범위와 완전성을 확인한다. 도구가 보지 않는 자산과 통제를 목록으로 둔다 → [Compliance & Audit 3.5 지속적 모니터링](compliance-audit.md#35-지속적-모니터링)
 - GRC 도구에는 위험·취약점·발견사항·개인정보 처리 내역이 모인다. 그 자체가 공격자에게 가치 있는 지도이므로 다른 핵심 시스템과 같은 수준으로 보호한다. 예: 역할 기반 최소 권한(Least Privilege), 관리자 MFA(Multi-Factor Authentication), 조회·내보내기를 포함한 감사 로그, 증거 파일 무결성, 암호화와 복구 시험을 거친 백업, 연동 계정·API 토큰 보호. 외부 SaaS 도구라면 사업자를 제3자 위험(Third-Party Risk) 평가 대상으로 보고 테넌트 분리와 데이터 보관·삭제 조건을 확인한다.
 
@@ -162,7 +162,7 @@ GRC 도구는 의무·통제·위험·증거·발견사항을 **한 곳에서 �
 |------|------|--------|
 | NIST CSF(Cybersecurity Framework) 2.0 Tier | 사이버보안 위험 거버넌스·관리 관행의 엄격성을 설명하는 정성적 단계(Partial → Risk Informed → Repeatable → Adaptive). 특정 통제의 점수나 인증 등급이 아님 | 현재·목표 Profile과 함께 관행의 특성을 설명 → [Control Frameworks 3.2 NIST CSF 2.0](control-frameworks.md#32-nist-csf-20) |
 | CSF Profile | 현재 상태와 목표 상태를 CSF 결과로 표현 | 차이로 개선 계획 수립 |
-| COBIT 평가 모델 | COBIT 2019의 성과 관리(Performance Management)는 거버넌스·관리 목표에 연결된 프로세스의 역량 수준(Capability Level, 0~5)과 중점 영역(Focus Area)의 성숙도 수준(Maturity Level)을 평가. 목표 자체를 단일 점수로 매기는 방식이 아님 | IT 거버넌스 전반을 볼 때. COBIT 5는 *ISO/IEC 15504* 계열 프로세스 평가 모델, COBIT 2019는 CMMI(Capability Maturity Model Integration) 기반 체계를 써서 서로 다르므로 판을 구분 |
+| COBIT 평가 모델 | COBIT 2019의 성과 관리(Performance Management)는 거버넌스·관리 목표에 연결된 프로세스의 역량 수준(Capability Level, 0~5)과 중점 영역(Focus Area)의 성숙도 수준(Maturity Level)을 평가. 목표 자체를 단일 점수로 매기는 방식이 아님 | IT 거버넌스 전반을 볼 때. COBIT 5는 *ISO/IEC 15504* 계열 프로세스 평가 모델(Process Assessment Model), COBIT 2019는 CMMI(Capability Maturity Model Integration) 기반 체계를 써서 서로 다르므로 판을 구분 |
 | 위험 관리 프로그램 성숙도 | 공개 모델 또는 조직 자체 모델 | 단계 정의를 문서로 정하고 단계 상승 자체를 목표로 삼지 않음 → [Risk Management Program 3.6 성숙도와 개선](risk-management-program.md#36-성숙도와-개선) |
 | 개발 보안 성숙도 모델 | 개발 조직의 보안 활동 수준 | [SSDF & Maturity Models](../secure-development/ssdf-maturity-models.md) |
 
@@ -188,7 +188,7 @@ flowchart LR
 
 - **결정이 기록으로 남는지가 거버넌스 점검의 핵심이다.** 위험 수용, 예외 승인, 정책 승인, 공급자 등급 결정이 권한 있는 사람의 이름과 근거로 남아 있는지 본다. 위험 수용은 발견사항을 닫는 행정 절차가 아니라 거버넌스 결정이므로 위험 소유자(Risk Owner)와 승인 권한자, 근거와 유효기간, 보완 통제, 잔여 위험, 재평가 조건, 허용 수준 초과 시 상위 보고를 확인한다.
 - **같은 대상을 여러 방향에서 대조한다.** 문서, 담당자 설명, 운영 기록, 기술 설정이 서로 다르면 어느 하나를 자동으로 우선하지 않는다. 기록도 누락·사후 작성·형식적 승인일 수 있으므로, 증거의 출처·작성 시점·완전성·무결성을 확인하고 관찰·재수행·독립 기록 대사로 차이의 원인을 검증한다.
-- 표본은 모집단의 정의·완전성·정확성을 확인한 뒤 뽑는다. 피평가자가 준 목록을 검증 없이 쓰지 말고, 인사 시스템·계정 관리 시스템·서비스 계정(Service Account) 목록·운영 기록 같은 원천과 대사한다. 인사 시스템도 완전하다는 보장이 없어 계약직·파견·외주 인력의 종료 정보는 따로 확인한다 → [Compliance & Audit 3.4 감사 증거](compliance-audit.md#34-감사-증거)
+- 표본은 모집단(Population)의 정의·완전성·정확성을 확인한 뒤 뽑는다. 피평가자가 준 목록을 검증 없이 쓰지 말고, 인사 시스템·계정 관리 시스템·서비스 계정(Service Account) 목록·운영 기록 같은 원천과 대사한다. 인사 시스템도 완전하다는 보장이 없어 계약직·파견·외주 인력의 종료 정보는 따로 확인한다 → [Compliance & Audit 3.4 감사 증거](compliance-audit.md#34-감사-증거)
 
 **발견사항 정리 예**
 

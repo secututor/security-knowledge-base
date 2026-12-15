@@ -37,7 +37,7 @@ sequenceDiagram
     Note over C,E: 요청 내용은 보내는 쪽이 정함
 ```
 
-텍스트 설명: 브라우저가 보낸 HTTPS(Hypertext Transfer Protocol Secure) 요청은 CDN(Content Delivery Network)이나 WAF(Web Application Firewall) 같은 경계 장비, 리버스 프록시·부하 분산기(Load Balancer)를 지나 애플리케이션에 닿는다.
+텍스트 설명: 브라우저가 보낸 HTTPS(Hypertext Transfer Protocol Secure) 요청은 CDN(Content Delivery Network)이나 WAF(Web Application Firewall) 같은 경계 장비, 리버스 프록시(Reverse Proxy)·부하 분산기(Load Balancer)를 지나 애플리케이션에 닿는다.
 애플리케이션은 데이터베이스나 내부 API(Application Programming Interface)를 호출해 결과를 만들고, 응답은 같은 경로를 거꾸로 지나 브라우저로 돌아간다. 실제 구성은 조직마다 다르며 일부 구성 요소가 없거나 더 많을 수 있다.
 
 | 구성 요소 | 하는 일 | 보안상 주의 |
@@ -92,7 +92,7 @@ Content-Type: application/json
 | 헤더 | `Host`, `Cookie`, `Authorization`, `Content-Type`, `Origin`, `Referer` | 예 (브라우저 안의 스크립트는 Fetch 표준이 금지한 요청 헤더(`Host`, `Cookie`, `Origin`, `Content-Length` 등)를 직접 설정할 수 없다. 그러나 curl 같은 일반 HTTP 클라이언트는 대부분의 헤더를 마음대로 보낼 수 있으므로, 브라우저의 제한을 서버가 헤더를 믿을 근거로 삼지 않는다) |
 | 본문 | JSON(JavaScript Object Notation), 폼 데이터, 파일 | 예 |
 
-- **메서드의 의미를 지킨다.** `GET`은 조회용(안전한 메서드)이다. `GET` 요청으로 상태를 바꾸면(삭제·송금) 링크 하나, 이미지 태그 하나로 그 동작이 일어나고 캐시·로그·주소 기록에도 남는다 → 메서드 속성은 [5.2 메서드의 속성](#52-메서드의-속성)
+- **메서드의 의미를 지킨다.** `GET`은 조회용(안전한 메서드(Safe Method))이다. `GET` 요청으로 상태를 바꾸면(삭제·송금) 링크 하나, 이미지 태그 하나로 그 동작이 일어나고 캐시·로그·주소 기록에도 남는다 → 메서드 속성은 [5.2 메서드의 속성](#52-메서드의-속성)
 - **상태 코드는 정보를 흘린다.** "없는 사용자"와 "비밀번호 틀림"을 다른 응답으로 구분하면 계정 존재 여부를 알려 준다. 상세 오류 메시지·스택 추적은 내부 구조를 알려 준다.
 - **HTTP/1.1, HTTP/2, HTTP/3은 전송 방식이 다르지만 메서드·상태 코드·헤더 같은 의미는 공통이다.** 보안 판단은 대부분 이 공통 의미 위에서 한다 → [5.1 HTTP 규격 체계](#51-http-규격-체계)
 
@@ -208,7 +208,7 @@ flowchart LR
 | 영역 | 웹 보안 기초의 적용 |
 |------|-------------------|
 | Cloud | 클라우드 콘솔과 관리 API도 웹 애플리케이션이다. 서버가 대신 요청을 보내는 기능은 메타데이터 서비스로 이어질 수 있다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
-| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
+| 5G | 5G 코어 제어 평면(Control Plane)의 NF(Network Function) 서비스는 SBI(Service Based Interface)에서 HTTP/2 기반 API로 상호작용한다. 요청의 모든 부분을 검증하고 요청마다 인가하는 원칙이 그대로 적용된다 → [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md) |
 | AI | LLM(Large Language Model) 애플리케이션에서는 모델 출력과 검색해 온 문서도 신뢰 경계 밖에서 온 데이터로 다룬다 → [LLM Security](../../ai-security/llm-security/README.md) |
 | 보안 운영(Security Operations) | 요청 ID·인증 결과·인가 실패를 남겨 경로 전체를 추적한다 → [Security Logging](../security-operations/security-logging.md) |
 

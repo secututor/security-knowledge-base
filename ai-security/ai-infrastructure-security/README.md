@@ -32,14 +32,14 @@ flowchart LR
 
 | 질문 | 다루는 내용 | 문서 |
 |------|-----------|:---:|
-| AI 인프라는 무엇으로 이루어지고 어디가 공격 표면인가? | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형·자체 운영), 신뢰 경계(Trust Boundary), 구조적 절충 | [01](ai-infrastructure-fundamentals.md) |
-| 가속기와 클러스터는 어떻게 보호하는가? | 멀티테넌트 환경의 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 물리 환경 | [02](gpu-accelerator-security.md) |
-| 모델 서버와 추론 API는 어떻게 보호하는가? | 인증·권한·쿼터, 입력 한계, 워크로드 격리, 서빙 구성요소의 노출, 가용성(Availability) 통제 | [03](model-serving-inference-security.md) |
+| AI 인프라는 무엇으로 이루어지고 어디가 공격 표면인가? | 구성요소, 배포 형태(클라우드·온프렘·하이브리드, 호스팅형·자체 운영), 신뢰 경계(Trust Boundary), 구조적 절충(Architectural Trade-off) | [01](ai-infrastructure-fundamentals.md) |
+| 가속기와 클러스터는 어떻게 보호하는가? | 멀티테넌트 환경의 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어, 고속 상호 연결(High-speed Interconnect), 하드웨어 기반 보호, 물리 환경 | [02](gpu-accelerator-security.md) |
+| 모델 서버와 추론 API는 어떻게 보호하는가? | 인증·권한·쿼터, 입력 한계, 워크로드 격리(Workload Isolation), 서빙 구성요소의 노출, 가용성(Availability) 통제 | [03](model-serving-inference-security.md) |
 | 학습·배포 파이프라인은 어떻게 지키는가? | 데이터 수집·학습·평가·배포 흐름, 실험 환경, 승인·검증 게이트, 롤백, 계보 | [04](mlops-llmops-pipeline-security.md) |
 | 모델 가중치와 데이터는 어떻게 지키는가? | 기밀성(Confidentiality)·무결성(Integrity), 암호화·키 관리, 비밀 관리(Secrets Management), 저장소 접근, 삭제 | [05](model-data-asset-protection.md) |
-| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원(Non-Human Identity), 기계 간 인증, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | [06](ai-workload-identity-access.md) |
+| AI 워크로드와 에이전트의 신원·권한은? | 비인간 신원(Non-Human Identity), 기계 간 인증(Machine-to-Machine Authentication), 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 목록·검토 | [06](ai-workload-identity-access.md) |
 | 무엇을 기록하고 어떻게 탐지·관리하는가? | AI 텔레메트리, 런타임 탐지, 취약점(Vulnerability)·패치·구성 변경, 노출 목록 | [07](ai-telemetry-detection-posture.md) |
-| AI 사고에서는 무엇을 멈추고 어떻게 되돌리는가? | 사고 분류, 격리 조치, 증거 보존(Evidence Preservation), 포렌식, 근절, 복구, 폐기 | [08](ai-incident-response-recovery.md) |
+| AI 사고에서는 무엇을 멈추고 어떻게 되돌리는가? | 사고 분류, 격리 조치(Containment), 증거 보존(Evidence Preservation), 포렌식, 근절, 복구, 폐기 | [08](ai-incident-response-recovery.md) |
 | 실제 환경에는 어떻게 적용·점검하는가? | 환경별 적용, 아키텍처 검토, 점검 질문 | [09](ai-infrastructure-in-practice.md) |
 
 ### 1.2 통제 계층
@@ -48,7 +48,7 @@ flowchart LR
 |------|---------|----------------------|:---:|
 | 물리·기반 | 시설, 전원·냉각, 가속기 서버 | 가속기 서버는 고밀도·고전력·고가인 경우가 많으며, 클라우드·클러스터 환경에서는 자원 공유와 물리적 접근 통제(Access Control)가 중요해짐 | [02](gpu-accelerator-security.md) |
 | 가속기·클러스터 | GPU·가속기, 드라이버·펌웨어, 고속 상호 연결, 오케스트레이션 | 멀티테넌트 환경의 가속기 자원 격리, 메모리 초기화·잔존 데이터 관리, 드라이버·펌웨어 보안 갱신 | [02](gpu-accelerator-security.md) |
-| 워크로드 | 컨테이너·VM, 모델 서버, 노트북·실험 환경 | 모델 파일과 직렬화 형식의 안전한 로딩, 대규모 의존성 관리, 실험·개발 환경의 권한과 격리 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
+| 워크로드 | 컨테이너·VM, 모델 서버, 노트북·실험 환경 | 모델 파일과 직렬화 형식(Serialization Format)의 안전한 로딩, 대규모 의존성 관리, 실험·개발 환경의 권한과 격리 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
 | 파이프라인 | 데이터 수집, 학습, 평가, 배포 | 학습·평가 데이터의 무결성과 출처가 모델 동작에 직접 영향을 미치므로(데이터가 실행 코드라는 뜻이 아님) 데이터 검증·승인·검증 게이트가 중요 | [04](mlops-llmops-pipeline-security.md) |
 | 자산 | 모델 가중치, 데이터셋, 임베딩·벡터 저장소 | 모델 가중치는 복제·유출 시 지식재산과 보안상 손실을 낳을 수 있는 핵심 자산이며 접근·저장·배포 방식에 따라 위험이 달라 이를 통제해야 함 | [05](model-data-asset-protection.md) |
 | 신원·권한 | 워크로드·에이전트·도구·사람 | 서비스 계정(Service Account)·워크로드 신원(Workload Identity)·에이전트 같은 비인간 신원이 늘어날 수 있고, 에이전트·도구 연동에서는 위임 권한 사슬의 추적·제한이 중요 | [06](ai-workload-identity-access.md) |
@@ -95,7 +95,7 @@ flowchart LR
 | 04 | [MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) | 데이터 수집·학습·평가·배포 파이프라인, 실험·노트북 환경, 모델 저장소·승인, 검증 게이트, 롤백, 계보 | 핵심 |
 | 05 | [Model & Data Asset Protection](model-data-asset-protection.md) | 모델 가중치·데이터셋의 기밀성·무결성, 암호화·키 관리, 비밀 관리, 저장소 접근, 서명·버전, 삭제 | 핵심 |
 | 06 | [AI Workload Identity & Access](ai-workload-identity-access.md) | 비인간 신원(워크로드·에이전트·도구), 기계 간 인증·토큰, 최소 권한·한시 권한, 실행 경계, 신원 목록·검토·감사 | 핵심 |
-| 07 | [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) | AI 텔레메트리 수집·마스킹, 이벤트 상관, 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록(Asset Inventory) | 확장 |
+| 07 | [AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) | AI 텔레메트리 수집·마스킹, 이벤트 상관(Event Correlation), 런타임 탐지, 취약점·패치·구성 변경, 노출·자산 목록(Asset Inventory) | 확장 |
 | 08 | [AI Incident Response & Recovery](ai-incident-response-recovery.md) | AI 사고 분류, 에스컬레이션, 격리 조치(롤백·중지·킬 스위치(Kill Switch)), 증거 보존, 포렌식, 근절, 복구·연속성, 폐기 | 확장 |
 | 09 | [AI Infrastructure in Practice](ai-infrastructure-in-practice.md) | 환경별 적용(Web·Cloud·5G·AI), 아키텍처 검토 방법, 문서별 핵심 점검 질문 | 확장 |
 
@@ -109,7 +109,7 @@ flowchart LR
 |------|------------|
 | 모델·데이터셋 변조, 악성 모델 파일 | 공격과 기술 통제는 [LLM Supply Chain](../llm-security/llm-supply-chain.md), 저장소·서명·접근의 인프라 통제는 05 |
 | 외부 AI 공급자 | 실사·계약·책임 분담은 [AI Third-Party & Supply Chain Governance](../ai-governance/ai-third-party-supply-chain-governance.md), 서빙 구성은 03 |
-| 질의 폭주·모델 복제 | 위협은 [Unbounded Consumption](../llm-security/unbounded-consumption.md), 모델 추출 기술은 [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md), 서빙 쪽 쿼터·격리는 03 |
+| 질의 폭주·모델 복제(Model Replication) | 위협은 [Unbounded Consumption](../llm-security/unbounded-consumption.md), 모델 추출 기술은 [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md), 서빙 쪽 쿼터·격리는 03 |
 | 에이전트 권한 과다 | 위협 분석은 [Excessive Agency](../llm-security/excessive-agency.md), 신원·권한 기반은 06 |
 | 로그에 남는 민감 정보 | 노출 경로는 [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md), 수집·마스킹·보존 설계는 07 |
 | 학습 데이터 오염 | 공격은 [Data & Model Poisoning](../llm-security/data-model-poisoning.md)·[ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md), 수집·승인 파이프라인은 04 |
@@ -153,15 +153,15 @@ flowchart LR
 
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
-| AI 위험 관리(Risk Management) | 자발적 프레임워크 | *NIST AI RMF 1.0* — AI 위험 관리 틀. 인프라 통제의 위험 판단 근거로 참고 | [01](ai-infrastructure-fundamentals.md) |
+| AI 위험 관리(Risk Management) | 자발적 프레임워크(Voluntary Framework) | *NIST AI RMF 1.0* — AI 위험 관리 틀. 인프라 통제의 위험 판단 근거로 참고 | [01](ai-infrastructure-fundamentals.md) |
 | AI 공격 분류 | 분류·용어 자료 | *NIST AI 100-2 E2025* — 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어. 인프라 통제의 위협 근거로 참고 | [01](ai-infrastructure-fundamentals.md), [03](model-serving-inference-security.md), [05](model-data-asset-protection.md) |
 | 보안 검증 | 커뮤니티 기반 검증 표준 | OWASP AISVS 1.01(정식 발표판 기준, 개발 중인 판은 기준에서 제외) — AI 시스템의 기술적 보안 요구사항(Security Requirements) 카탈로그. 인프라 보안 요구를 포함하며 장 구성은 원문 확인. 법적 지위나 국제표준과 같은 지위를 갖지 않음 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md), [05](model-data-asset-protection.md), [09](ai-infrastructure-in-practice.md) |
-| 공격 기법 | 지식 베이스 | MITRE ATLAS — AI 시스템 대상 공격 전술·기법·사례 | [07](ai-telemetry-detection-posture.md), [08](ai-incident-response-recovery.md) |
-| 개발 실무 | 지침 | *NIST SP 800-218*(SSDF) — 안전한 소프트웨어 개발 실천. *NIST SP 800-218A* — 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 | [04](mlops-llmops-pipeline-security.md) |
-| 컨테이너 | 지침 | *NIST SP 800-190* — 애플리케이션 컨테이너 보안 지침 | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
+| 공격 기법 | 지식 베이스 | MITRE ATLAS — AI 시스템 대상 공격 전술·기법·사례(Tactics, Techniques, and Case Studies) | [07](ai-telemetry-detection-posture.md), [08](ai-incident-response-recovery.md) |
+| 개발 실무 | 지침 | *NIST SP 800-218*(SSDF) — 안전한 소프트웨어 개발 실천(Secure Software Development Practices). *NIST SP 800-218A* — 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Dual-Use Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 | [04](mlops-llmops-pipeline-security.md) |
+| 컨테이너 | 지침 | *NIST SP 800-190* — 애플리케이션 컨테이너 보안 지침(Application Container Security Guide) | [03](model-serving-inference-security.md), [04](mlops-llmops-pipeline-security.md) |
 | 아키텍처 | 지침 | *NIST SP 800-207* — 제로 트러스트(Zero Trust) 아키텍처 | [01](ai-infrastructure-fundamentals.md), [06](ai-workload-identity-access.md) |
-| AI 안전한 배포·데이터 보안 | 정부 기관 공동 지침 | NSA 인공지능보안센터가 CISA·FBI와 협력국 사이버보안 기관과 함께 낸 공동 정보 시트 *Deploying AI Systems Securely*, 그리고 NSA·CISA·FBI와 협력국 기관의 *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* — AI 시스템 배포·데이터 보안에 관한 권고·모범 사례. 법적 의무가 아니며 계약·규제·내부 정책이 준수를 요구하면 해당 조직에는 별도 의무가 생길 수 있음 | [03](model-serving-inference-security.md), [05](model-data-asset-protection.md) |
-| 정보보호 관리체계 | 국제표준(요구사항, 인증 가능) | *ISO/IEC 27001*·*27002* — 정보보호 관리체계와 통제. AI 인프라의 일반 통제 틀로 참고. 유료 표준이므로 명칭·역할만 인용 | [01](ai-infrastructure-fundamentals.md), [09](ai-infrastructure-in-practice.md) |
+| AI 안전한 배포·데이터 보안 | 정부 기관 공동 지침 | NSA 인공지능보안센터(Artificial Intelligence Security Center)가 CISA·FBI와 협력국 사이버보안 기관과 함께 낸 공동 정보 시트(Joint Cybersecurity Information Sheet) *Deploying AI Systems Securely*, 그리고 NSA·CISA·FBI와 협력국 기관의 *AI Data Security: Best Practices for Securing Data Used to Train & Operate AI Systems* — AI 시스템 배포·데이터 보안에 관한 권고·모범 사례. 법적 의무가 아니며 계약·규제·내부 정책이 준수를 요구하면 해당 조직에는 별도 의무가 생길 수 있음 | [03](model-serving-inference-security.md), [05](model-data-asset-protection.md) |
+| 정보보호 관리체계(Information Security Management System) | 국제표준(요구사항, 인증 가능) | *ISO/IEC 27001*·*27002* — 정보보호 관리체계와 통제. AI 인프라의 일반 통제 틀로 참고. 유료 표준이므로 명칭·역할만 인용 | [01](ai-infrastructure-fundamentals.md), [09](ai-infrastructure-in-practice.md) |
 
 - 성격 열의 구분은 [AI Governance & Risk 3. 기준 표준](../ai-governance/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
 - **표준 요구사항과 구현 예시를 구분한다.** 관리체계 표준은 요구사항을 정할 뿐 특정 가속기 격리 기술이나 모델 롤백 구현을 지정하지 않는다.
@@ -187,9 +187,9 @@ flowchart LR
 
 | 영역 | 연결되는 AI 인프라 개념 |
 |------|----------------------|
-| Cloud | 관리형 AI 서비스의 공동 책임, 가속기 인스턴스 격리, 클라우드 키 관리 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 관리형 AI 서비스의 공동 책임(Shared Responsibility), 가속기 인스턴스 격리, 클라우드 키 관리 → [Cloud Security](../../cloud-security/README.md) |
 | Security Operations | AI 텔레메트리의 수집·상관, AI 사고 대응 → [Security Operations](../../security-fundamentals/security-operations/README.md) |
-| Cryptography | 가중치·데이터 암호화, 키 수명주기 → [Cryptography](../../security-fundamentals/cryptography/README.md) |
+| Cryptography | 가중치·데이터 암호화, 키 수명주기(Key Lifecycle) → [Cryptography](../../security-fundamentals/cryptography/README.md) |
 | Physical Security | 고밀도 가속기 시설의 전원·냉각·화재 → [Physical Security](../../security-fundamentals/physical-security/README.md) |
 | PQC | 장기 보관 모델·데이터의 암호 전환 → [PQC Security](../../pqc-security/README.md) |
 | 5G | 통신망 AI 모델의 배포·무결성 → [O-RAN AI/ML 모델 포이즈닝](../../5g-security/security-risks/09-oran-security/README.md) |

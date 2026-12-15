@@ -14,9 +14,9 @@
 | 인증할 때 | 비밀번호·Passkey·MFA(Multi-Factor Authentication) | 사람이 없다. 화면도 지문도 없다 |
 | 수 | 직원·고객 수만큼 | 서비스·컨테이너·작업마다. 자동으로 생겼다 사라진다 |
 | 수명 | 수년 | 몇 초에서 몇 달 |
-| 대표 실수 | 비밀번호 재사용, 피싱 | 코드·설정·이미지에 박힌 **장기 비밀** |
+| 대표 실수 | 비밀번호 재사용, 피싱 | 코드·설정·이미지에 박힌 **장기 비밀(Long-lived Secret)** |
 
-그래서 워크로드 신원의 목표는 **"사람이 관리하는 장기 비밀 없이, 실행 환경이 증명한 사실을 근거로 짧은 수명의 자격 증명(Credential)을 자동 발급하는 것"** 이다.
+그래서 워크로드 신원의 목표는 **"사람이 관리하는 장기 비밀 없이, 실행 환경이 증명한 사실을 근거로 짧은 수명(Short-lived)의 자격 증명(Credential)을 자동 발급하는 것"** 이다.
 이 문서는 API Key의 한계에서 출발해 서비스 계정(Service Account), 클라우드 워크로드 신원, Workload Identity Federation, mTLS, SPIFFE/SPIRE까지 그 방향을 따라간다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -37,7 +37,7 @@ flowchart LR
     B -->|"환경 증명 기반"| C["증명 기반 신원<br>SPIFFE·페더레이션"]
 ```
 
-텍스트 설명: 워크로드 자격 증명은 사람이 만들어 심는 **정적 비밀**에서, 클라우드·Kubernetes 같은 플랫폼이 자동으로 발급하는 **플랫폼 신원**으로, 다시 실행 환경을 증명한 뒤 짧은 수명의 신원 문서를 받는 **증명 기반 신원**으로 발전해 왔다. 오른쪽으로 갈수록 장기 비밀이 줄고, 서로 다른 플랫폼 사이에서도 같은 방식으로 신원을 쓸 수 있다.
+텍스트 설명: 워크로드 자격 증명은 사람이 만들어 심는 **정적 비밀**에서, 클라우드·Kubernetes 같은 플랫폼이 자동으로 발급하는 **플랫폼 신원**으로, 다시 실행 환경을 증명한 뒤 짧은 수명의 신원 문서(Identity Document)를 받는 **증명 기반 신원**으로 발전해 왔다. 오른쪽으로 갈수록 장기 비밀이 줄고, 서로 다른 플랫폼 사이에서도 같은 방식으로 신원을 쓸 수 있다.
 
 | 단계 | 예 | 장점 | 약점 |
 |------|----|------|------|
@@ -64,8 +64,8 @@ API Key는 가장 흔한 워크로드 자격 증명이지만, 구조적으로 �
 | 넓은 권한 | 계정 단위로 발급되어 필요한 것보다 많은 권한을 갖는 경우가 많다 |
 | 폐기 어려움 | 어디서 쓰이는지 모르면 폐기 영향도 알 수 없다 |
 
-- API Key는 **사용자 인증 수단이 아니다.** API Client(애플리케이션)를 식별하고 사용량 측정·호출량 제한·과금을 하는 자격 증명이다. OWASP(Open Worldwide Application Security Project) API Security도 API Key를 사용자 인증이 아니라 API Client 인증에 쓰도록 권고한다. 사용자 단위 인증과 권한이 필요하면 OAuth 2.0 등 사용자 인증 체계와 결합한다.
-- 꼭 써야 한다면: 서비스별 별도 발급, 최소 권한(Least Privilege), 출처 IP(Internet Protocol)·도메인 제한, 만료와 정기 교체, 비밀 관리 서비스 보관, 저장소 비밀 스캔을 함께 적용한다 → [Key Management](../cryptography/key-management.md)
+- API Key는 **사용자 인증 수단이 아니다.** API Client(애플리케이션)를 식별하고 사용량 측정·호출량 제한(Rate Limiting)·과금을 하는 자격 증명이다. OWASP(Open Worldwide Application Security Project) API Security도 API Key를 사용자 인증이 아니라 API Client 인증에 쓰도록 권고한다. 사용자 단위 인증과 권한이 필요하면 OAuth 2.0 등 사용자 인증 체계와 결합한다.
+- 꼭 써야 한다면: 서비스별 별도 발급, 최소 권한(Least Privilege), 출처 IP(Internet Protocol)·도메인 제한, 만료와 정기 교체, 비밀 관리 서비스 보관, 저장소 비밀 스캔(Secret Scanning)을 함께 적용한다 → [Key Management](../cryptography/key-management.md)
 
 ### 3.2 Kubernetes Service Account
 
@@ -81,7 +81,7 @@ Kubernetes는 Pod마다 Service Account를 지정하고, 그 신원을 나타내
 - Kubernetes v1.24부터 Service Account를 만들 때 영구 Secret 토큰을 자동 생성하지 않는 동작이 기본 활성화됐고(Beta), v1.27에서 GA(General Availability)가 됐다. 장기 토큰은 필요하면 수동으로 만들 수 있지만 권장되지 않는다.
 
 - 기본 Service Account를 모든 Pod가 공유하면, 한 Pod가 뚫렸을 때 같은 권한이 모두 노출된다. 워크로드마다 별도 Service Account를 만들고 RBAC(Role-Based Access Control)로 최소 권한만 준다.
-- Kubernetes API를 호출할 필요가 없는 워크로드는 `automountServiceAccountToken: false`로 토큰 자동 마운트를 끈다. Pod 또는 Service Account 단위로 설정할 수 있다.
+- Kubernetes API를 호출할 필요가 없는 워크로드는 `automountServiceAccountToken: false`로 토큰 자동 마운트(Token Automount)를 끈다. Pod 또는 Service Account 단위로 설정할 수 있다.
 
 ```yaml
 apiVersion: v1
@@ -95,11 +95,11 @@ automountServiceAccountToken: false
 
 ### 3.3 클라우드 워크로드 신원과 메타데이터 서비스
 
-클라우드의 가상 머신·컨테이너·함수에는 역할(Role)이나 관리형 신원을 붙일 수 있다. 워크로드는 실행 환경 내부의 **메타데이터 서비스**(IMDS(Instance Metadata Service) 등)에서 짧은 수명의 자격 증명을 받아 쓴다. 코드에 액세스 키를 넣을 필요가 없다.
+클라우드의 가상 머신(VM:Virtual Machine)·컨테이너·함수에는 역할(Role)이나 관리형 신원을 붙일 수 있다. 워크로드는 실행 환경 내부의 **메타데이터 서비스**(IMDS(Instance Metadata Service) 등)에서 짧은 수명의 자격 증명을 받아 쓴다. 코드에 액세스 키를 넣을 필요가 없다.
 
 - **위험**: 애플리케이션에 SSRF(Server-Side Request Forgery) 취약점(Vulnerability)이 있으면, 공격자가 서버를 시켜 메타데이터 서비스를 호출하게 하고 **역할 자격 증명을 빼낼 수 있다.**
-- **사례**: 2019년 Capital One 침해 사건에서 공격자는 웹 애플리케이션 방화벽(Firewall)의 설정 오류를 이용한 SSRF로 메타데이터 서비스에서 역할 자격 증명을 얻고, 그 권한으로 클라우드 저장소의 대량 고객 정보에 접근했다. 세션 토큰이 필요 없는 예전 방식(IMDSv1)이 쓰이던 시기의 사고다.
-- **대응**: 세션 토큰을 먼저 받아야 메타데이터를 조회할 수 있는 방식(AWS(Amazon Web Services) IMDSv2)을 강제하고, 컨테이너에서 메타데이터 주소 접근을 막으며, 역할 권한을 최소화한다.
+- **사례**: 2019년 Capital One 침해 사건에서 공격자는 웹 애플리케이션 방화벽(WAF:Web Application Firewall)의 설정 오류(Misconfiguration)를 이용한 SSRF로 메타데이터 서비스에서 역할 자격 증명을 얻고, 그 권한으로 클라우드 저장소의 대량 고객 정보에 접근했다. 세션 토큰이 필요 없는 예전 방식(IMDSv1)이 쓰이던 시기의 사고다.
+- **대응**: 세션 토큰을 먼저 받아야 메타데이터를 조회할 수 있는 방식(AWS IMDSv2, AWS:Amazon Web Services)을 강제하고, 컨테이너에서 메타데이터 주소 접근을 막으며, 역할 권한을 최소화한다.
 
 | 항목 | IMDSv1 | IMDSv2 |
 |------|--------|--------|
@@ -133,11 +133,11 @@ sequenceDiagram
 
 | 제공자 | 연동 방식 | 주요 검증 대상 |
 |--------|-----------|----------------|
-| AWS | 외부 OIDC 토큰 → `AssumeRoleWithWebIdentity` | `iss`, `aud`, `sub`와 IAM 역할의 신뢰 정책 |
+| AWS | 외부 OIDC 토큰 → `AssumeRoleWithWebIdentity` | `iss`, `aud`, `sub`와 IAM 역할의 신뢰 정책(Trust Policy) |
 | Google Cloud | Workload Identity Federation (STS Token Exchange) | 발급자, 대상, 속성 매핑과 속성 조건 |
 | Microsoft Entra | Federated Identity Credential | 발급자, 주체, 대상 |
 
-- **신뢰 조건이 전부다.** GitHub Actions처럼 여러 조직이 **하나의 발급자 주소를 공유**하는 플랫폼에서 발급자만 신뢰하면, 같은 플랫폼을 쓰는 다른 조직의 저장소도 자격 증명을 받을 수 있다. `repo:*`는 물론 `repo:my-org/*`처럼 조직 전체를 여는 조건도 저장소별 권한 분리가 필요하다면 위험하다. 저장소·브랜치·환경 단위로 주체(`sub`)와 대상(`aud`) 조건을 좁힌다. Google Cloud도 공유 발급자 환경에서는 조직·테넌트를 제한하는 속성 조건을 반드시 두도록 권고한다.
+- **신뢰 조건이 전부다.** GitHub Actions처럼 여러 조직이 **하나의 발급자 주소(Issuer URL)를 공유**하는 플랫폼에서 발급자만 신뢰하면, 같은 플랫폼을 쓰는 다른 조직의 저장소도 자격 증명을 받을 수 있다. `repo:*`는 물론 `repo:my-org/*`처럼 조직 전체를 여는 조건도 저장소별 권한 분리가 필요하다면 위험하다. 저장소·브랜치·환경 단위로 주체(`sub`)와 대상(`aud`) 조건을 좁힌다. Google Cloud도 공유 발급자 환경에서는 조직·테넌트를 제한하는 속성 조건을 반드시 두도록 권고한다.
 - GitHub는 2026-07-15부터 새로 만든 저장소와 이후 이름 변경·이전된 저장소에 조직 ID·저장소 ID를 포함한 **변경 불가능한 주체 형식**을 적용했다(예: `repo:octo-org@123456/octo-repo@456789:ref:refs/heads/main`). 이름 변경 후 다른 저장소가 같은 이름을 쓰는 경우의 주체 재사용 위험을 줄인다. 기존 저장소는 예전 형식(`repo:octo-org/octo-repo:ref:refs/heads/main`)을 계속 쓸 수 있으므로, 신뢰 정책을 만들 때 **실제 토큰의 `sub` 형식을 확인**한다.
 - Kubernetes Service Account 토큰, 다른 클라우드의 워크로드 신원도 같은 방식으로 연결할 수 있다.
 - *RFC 8693*(Token Exchange)은 외부 토큰을 검증하고 새 토큰을 발급하는 표준 모델이다. 클라우드 페더레이션은 이와 비슷한 구조를 쓰지만 실제 API는 제공자마다 다르다. Google Cloud STS는 이 모델을 직접 활용하고, AWS와 Microsoft Entra는 각자의 API와 규칙으로 동작한다.
@@ -147,8 +147,8 @@ sequenceDiagram
 
 서비스 간 통신에서는 양쪽이 모두 인증서를 제시하는 mTLS(mutual Transport Layer Security)가 워크로드 인증의 기본 수단이다 → [TLS Overview 3.4 mTLS — 클라이언트도 인증서로 인증](../cryptography/tls-overview.md#34-mtls--클라이언트도-인증서로-인증)
 
-- **서비스 메시**는 각 워크로드 옆의 프록시(Sidecar 등)가 mTLS를 대신 처리하고, 인증서 발급·교체도 자동화한다. 애플리케이션 코드를 바꾸지 않고 서비스 간 암호화와 상호 인증을 적용할 수 있다.
-- mTLS의 핵심 운영 과제는 **인증서 수명 관리**다. 수동 발급한 1년짜리 인증서는 만료 장애와 유출 위험을 함께 만든다. 시간 단위의 짧은 수명 인증서를 자동 발급·교체하는 것이 바람직하다 → [PKI & Certificates](pki-certificates.md)
+- **서비스 메시**는 각 워크로드 옆의 프록시(Sidecar 등)가 mTLS를 대신 처리하고, 인증서 발급·교체도 자동화한다. 애플리케이션 코드를 바꾸지 않고 서비스 간 암호화와 상호 인증(Mutual Authentication)을 적용할 수 있다.
+- mTLS의 핵심 운영 과제는 **인증서 수명 관리**다. 수동 발급한 1년짜리 인증서는 만료 장애와 유출 위험을 함께 만든다. 시간 단위의 짧은 수명 인증서(Short-lived Certificate)를 자동 발급·교체하는 것이 바람직하다 → [PKI & Certificates](pki-certificates.md)
 - 인증서에 "무엇을" 신원으로 넣을지가 중요하다. 호스트 이름은 워크로드가 옮겨 다니면 의미가 약해진다. SPIFFE는 이를 표준 신원 형식으로 정한다(3.6).
 
 ### 3.6 SPIFFE와 SPIRE
@@ -158,7 +158,7 @@ SPIFFE는 이질적인 환경(여러 클라우드, Kubernetes, 가상 머신, �
 | 개념 | 뜻 | 예 |
 |------|----|----|
 | SPIFFE ID | 워크로드의 이름. URI(Uniform Resource Identifier) 형식 | `spiffe://example.org/ns/payments/sa/api` |
-| Trust Domain | 신뢰를 관리하는 보안 경계. DNS(Domain Name System) 도메인과 같을 필요는 없고 중앙 등록 기관도 없다 | `example.org` |
+| Trust Domain | 신뢰를 관리하는 보안 경계(Security Boundary). DNS(Domain Name System) 도메인과 같을 필요는 없고 중앙 등록 기관도 없다 | `example.org` |
 | SVID(SPIFFE Verifiable Identity Document) | SPIFFE ID를 담은 검증 가능한 신원 문서 | X.509-SVID(인증서), JWT-SVID(토큰) |
 | Trust Bundle | 다른 워크로드의 SVID를 검증하는 데 쓰는 신뢰 루트 공개키 묶음 | Trust Domain별 CA(Certificate Authority) 인증서 |
 | Workload API | 워크로드가 자기 SVID와 Trust Bundle을 받아 가는 API. SPIFFE 사양은 gRPC 기반 API로 정의 | SPIRE Agent가 보통 Unix Domain Socket으로 로컬 워크로드에 제공 |
@@ -179,7 +179,7 @@ sequenceDiagram
 
 텍스트 설명:
 1. **노드 증명(Node Attestation)**: 각 노드의 SPIRE Agent는 클라우드가 서명한 인스턴스 신원 문서나 TPM(Trusted Platform Module) 같은 근거로 "나는 이 노드다"를 SPIRE Server에 증명한다.
-2. **워크로드 증명(Workload Attestation)**: 워크로드가 로컬 Workload API를 호출하면, Agent는 호출한 프로세스의 정보(프로세스 UID(User ID)·GID(Group ID), 실행 경로, 컨테이너 이미지, Kubernetes 네임스페이스·Service Account 등)를 커널·플랫폼에서 직접 확인하고, 등록된 조건과 맞으면 SVID를 준다. 워크로드가 비밀번호를 내는 구조가 아니다.
+2. **워크로드 증명(Workload Attestation)**: 워크로드가 로컬 Workload API를 호출하면, Agent는 호출한 프로세스의 정보(프로세스 UID(User ID)·GID(Group ID), 실행 경로, 컨테이너 이미지, Kubernetes 네임스페이스·Service Account 등)를 커널·플랫폼에서 직접 확인하고, 등록된 조건(Registration Entry Selectors)과 맞으면 SVID를 준다. 워크로드가 비밀번호를 내는 구조가 아니다.
 3. 워크로드는 **비밀을 미리 가질 필요가 없다.** SVID는 짧은 수명이며 만료 전에 자동으로 갱신된다. Secret Zero 문제를 이렇게 푼다.
 
 - X.509-SVID는 mTLS에 바로 쓸 수 있다. JWT-SVID는 L7 프록시·부하 분산기(Load Balancer)가 중간에 있어 TLS를 끝까지 유지할 수 없는 경로에서 쓴다. JWT-SVID는 Bearer 토큰이라 탈취 시 **재전송 위험**이 있으므로, SPIFFE도 가능하면 X.509-SVID를 쓰고 JWT-SVID에는 짧은 만료와 좁은 대상(`aud`)을 적용하도록 권고한다.
@@ -190,7 +190,7 @@ sequenceDiagram
 
 | 영역 | 사용 예 |
 |------|---------|
-| 5G | 5G 코어의 NF(Network Function)는 각자 인증서를 갖고 mTLS로 서로를 인증하며, NRF(Network Repository Function)가 발급한 Access Token으로 서비스 단위 인가를 받는다. 직접 통신에서 서비스를 제공하는 NF는 Access Token의 `sub`에 든 NF Instance ID가 상대 TLS 클라이언트 인증서 SAN(Subject Alternative Name)의 NF Instance ID와 **일치하는지 확인해야 한다.** 인증서 기반 신원과 토큰 기반 권한이 같은 NF를 가리키는지 보는 절차다. 신원이 일치해도 발급자, 서명·MAC(Message Authentication Code), 대상, Scope, 만료, 슬라이스·NF Set 제한은 따로 확인한다. 간접 통신·로밍 시나리오는 절차가 달라 그대로 단순화하지 않는다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [NF Impersonation](../../5g-security/security-risks/06-sba-security/README.md) |
+| 5G | 5G 코어의 NF(Network Function)는 각자 인증서를 갖고 mTLS로 서로를 인증하며, NRF(Network Repository Function)가 발급한 Access Token으로 서비스 단위 인가를 받는다. 직접 통신(Direct Communication)에서 서비스를 제공하는 NF는 Access Token의 `sub`에 든 NF Instance ID가 상대 TLS 클라이언트 인증서 SAN(Subject Alternative Name)의 NF Instance ID와 **일치하는지 확인해야 한다.** 인증서 기반 신원과 토큰 기반 권한이 같은 NF를 가리키는지 보는 절차다. 신원이 일치해도 발급자, 서명·MAC(Message Authentication Code), 대상, Scope, 만료, 슬라이스·NF Set 제한은 따로 확인한다. 간접 통신(Indirect Communication)·로밍 시나리오는 절차가 달라 그대로 단순화하지 않는다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md) |
 | Cloud | 역할 기반 워크로드 신원, Workload Identity Federation, 서비스 메시 mTLS → [Cloud IAM](../../cloud-security/iam/README.md) |
 | CI/CD | 파이프라인의 OIDC 토큰으로 배포 권한 획득, 장기 배포 키 제거 |
 | AI | AI 에이전트를 **별도의 워크로드 신원**으로 다루고, 사용자 대신 행동할 때는 위임 토큰으로 권한을 좁힌다. 에이전트에 장기 API Key를 주지 않는다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
@@ -229,7 +229,7 @@ sequenceDiagram
 | SPIFFE ID 형식 | `spiffe://<trust-domain>/<path>`. 스킴은 `spiffe`, Trust Domain은 호스트 부분 |
 | SPIFFE ID 경로 | 스킴은 `spiffe`(MUST), 루트가 아닌 경로 포함(MUST) |
 | X.509-SVID | SPIFFE ID를 URI SAN에 넣는다(MUST). URI SAN은 **정확히 하나**이며, 여러 개면 거부한다(MUST) |
-| X.509-SVID 검증 | 말단 SVID는 Basic Constraints `cA=false`, Key Usage에 `keyCertSign`·`cRLSign`이 없어야 한다(MUST) |
+| X.509-SVID 검증 | 말단 SVID(Leaf SVID)는 Basic Constraints `cA=false`, Key Usage에 `keyCertSign`·`cRLSign`이 없어야 한다(MUST) |
 | JWT-SVID | `sub`=SPIFFE ID, `aud`, `exp` 모두 필수(MUST). `aud`는 여러 값이 가능하지만 대상 하나만 넣도록 강하게 권고. 만료는 가능한 짧게 |
 | 검증 | 받은 SVID의 Trust Domain에 맞는 Trust Bundle로 검증하고, SPIFFE ID를 인가 정책에 대조한다 |
 
@@ -286,7 +286,7 @@ AWS 신뢰 정책에서 특정 저장소의 `main` 브랜치만 허용하는 예
 }
 ```
 
-- 운영 배포 권한은 보호된 브랜치나 승인된 환경의 작업에만 준다. Pull Request를 통한 외부 기여자 코드가 같은 조건을 만족하지 않는지 확인한다.
+- 운영 배포 권한은 보호된 브랜치(Protected Branch)나 승인된 환경의 작업에만 준다. Pull Request를 통한 외부 기여자 코드가 같은 조건을 만족하지 않는지 확인한다.
 
 ### 5.4 표준 문서 체계
 

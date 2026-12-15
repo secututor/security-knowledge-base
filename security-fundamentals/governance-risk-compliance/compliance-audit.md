@@ -9,11 +9,11 @@
 
 | 활동 | 질문 | 누가 (예) | 결과물 (예) |
 |------|------|----------|------------|
-| 통제 평가 (Control Assessment) | 통제가 구현되어 올바르게 작동하고 의도대로 운영되며, 통제 목적과 기대 결과를 달성하는가? | 내부 평가자, 독립 평가자 | 평가 보고서, 발견사항 |
+| 통제 평가 (Control Assessment) | 통제가 구현되어 올바르게 작동하고 의도대로 운영되며, 통제 목적과 기대 결과를 달성하는가? | 내부 평가자, 독립 평가자 | 평가 보고서, 발견사항(Findings) |
 | 내부 감사 (Internal Audit) | 관리체계와 통제가 기준과 조직 규정을 따르고 효과적인가? | 감사 대상 업무에서 독립된 내부 감사인 | 감사 보고서, 시정 요구 |
-| 외부 감사(External Audit)·심사 | 외부 기준(표준·계약·규제)에 맞는가? | 고객, 인증기관, 독립 감사인, 규제기관 | 인증서, 보증 보고서(Assurance Report), 준수 보고서, 검사 결과 |
+| 외부 감사(External Audit)·심사 | 외부 기준(표준·계약·규제)에 맞는가? | 고객, 인증기관(Certification Body), 독립 감사인, 규제기관 | 인증서, 보증 보고서(Assurance Report), 준수 보고서(Report on Compliance), 검사 결과 |
 | 지속적 모니터링 (Continuous Monitoring) | 지금도 통제가 작동하는가? | 운영·보안·컴플라이언스 담당, 자동화 도구 | 대시보드, 경보, 정기 보고 |
-| 시정 (Remediation) | 찾은 문제를 고쳤는가? | 통제 소유자 | 조치 계획, 종료 증거 |
+| 시정 (Remediation) | 찾은 문제를 고쳤는가? | 통제 소유자(Control Owner) | 조치 계획(Plan of Action and Milestones), 종료 증거 |
 
 - 통제의 분류와 프레임워크는 [Control Frameworks](control-frameworks.md), 법·규제 의무의 출처는 [Legal, Regulatory & Investigations](legal-regulatory-investigations.md), 소프트웨어 결함을 찾는 기술적 시험은 [Security Testing](../secure-development/security-testing.md)에서 다룬다.
 
@@ -21,7 +21,7 @@
 
 ### 2.1 왜 확인이 필요한가
 
-- **문서와 현실은 어긋난다.** 퇴사자 계정 회수 절차가 있어도 연동 밖의 계정은 남고, 변경 승인 절차가 있어도 긴급 변경은 우회된다. 확인하지 않으면 어긋남을 모른다.
+- **문서와 현실은 어긋난다.** 퇴사자 계정 회수 절차가 있어도 연동 밖의 계정은 남고, 변경 승인 절차가 있어도 긴급 변경(Emergency Change)은 우회된다. 확인하지 않으면 어긋남을 모른다.
 - **스스로 한 확인은 한계가 있다.** 통제를 운영하는 사람은 자기 업무의 빈틈을 놓치기 쉽다. 그래서 운영자와 분리된 평가자가 필요하다.
 - **외부는 증거를 요구한다.** 고객은 인증서·보증 보고서를, 규제기관은 법정 인증·검사 결과를, 경영진은 위험 상태 보고를 요구한다. "잘 하고 있다"는 말은 증거가 아니다.
 - **확인은 개선으로 이어져야 한다.** 발견사항을 고치지 않으면 감사는 매년 같은 지적을 반복하는 행사가 된다.
@@ -65,7 +65,7 @@ flowchart LR
 |------|-----------|-----|-----------|
 | 1자 감사 (First-party) | 조직이 자기 자신을 | 내부 감사, 관리체계 내부 심사 | 경영진 보고, 개선, 외부 심사 준비 |
 | 2자 감사 (Second-party) | 이해관계자(고객 등)가 조직을 | 고객의 공급자 감사, 계약상 감사 권리 행사 | 거래·계약 판단 → [Personnel & Third-Party Security 3.7 계약상 보안 조항](personnel-third-party-security.md#37-계약상-보안-조항) |
-| 3자 감사 (Third-party) | 독립된 외부 조직이 조직을 | 인증 심사, 보증 업무, 산업 표준 평가, 정부기관의 감사 | 인증서, 보증 보고서, 준수 보고서 |
+| 3자 감사 (Third-party) | 독립된 외부 조직이 조직을 | 인증 심사(Certification Audit), 보증 업무(Assurance Engagement), 산업 표준 평가, 정부기관의 감사 | 인증서, 보증 보고서, 준수 보고서 |
 | 규제 검사·조사 (실무 구분) | 법적 권한을 가진 기관이 조직을 | 감독 기관의 검사, 법정 점검 | 시정 명령, 제재 → [Legal, Regulatory & Investigations 3.6 조사의 유형](legal-regulatory-investigations.md#36-조사의-유형) |
 
 - "외부 감사"는 2자와 3자 감사를 모두 가리키는 말로 쓰이기도 하고, 회계 감사를 뜻하기도 한다. 문맥으로 구분한다.
@@ -82,9 +82,9 @@ flowchart LR
 | 시험 (Test) | 실제로 동작시켜 결과를 비교 | 퇴사 처리한 시험 계정으로 로그인 시도, 백업 복구 시험 |
 
 - 평가자는 통제의 성격·평가 목적·위험에 따라 세 방법을 선택하거나 조합한다. 문서만 보면 운영을, 면담만 하면 사실을, 시험만 하면 절차의 일관성을 놓치기 쉽다.
-- 평가 결과는 통제가 요구를 충족했는지와, 충족을 입증하지 못한 부분을 위험과 함께 보고한다. 평가 깊이와 범위를 정하는 방식은 → [5.1 NIST SP 800-53A의 평가 구조](#51-nist-sp-800-53a의-평가-구조)
+- 평가 결과는 통제가 요구를 충족했는지와, 충족을 입증하지 못한 부분을 위험과 함께 보고한다. 평가 깊이와 범위(Depth and Coverage)를 정하는 방식은 → [5.1 NIST SP 800-53A의 평가 구조](#51-nist-sp-800-53a의-평가-구조)
 - 설계 효과와 운영 효과의 구분은 [Control Frameworks 5.3 통제 평가의 두 질문](control-frameworks.md#53-통제-평가의-두-질문)에 있다.
-- 목표 기준(표준·규제·계약·내부 기준선(Baseline))을 항목별로 현재 통제와 대조해 차이를 찾는 갭 분석(Gap Analysis)과, 업무 부서가 자기 위험과 통제의 설계·운영 상태를 스스로 평가하는 위험 통제 자가 평가(RCSA:Risk and Control Self-Assessment)도 통제 평가에 쓰인다. 자가 평가는 보통 1선의 위험 소유와 관리를 바탕으로 하고, 조직의 방법론에 따라 2선이 평가 방법·모니터링·검토·이의 제기를 지원하거나 함께 수행한다. 2선이 관여해도 1선의 위험 관리 책임은 남고, 어느 방식이든 3선인 내부 감사의 독립적 확신을 대신하지 않는다 → [2.3 독립성과 세 개의 선](#23-독립성과-세-개의-선). 클라우드 적용은 [Cloud Audit 3.3 갭 분석과 위험 통제 자가 평가](../../cloud-security/posture-compliance/cloud-audit.md#33-갭-분석과-위험-통제-자가-평가)에 있다.
+- 목표 기준(표준·규제·계약·내부 기준선(Baseline))을 항목별로 현재 통제와 대조해 차이를 찾는 갭 분석(Gap Analysis)과, 업무 부서가 자기 위험과 통제의 설계·운영 상태를 스스로 평가하는 위험 통제 자가 평가(RCSA:Risk and Control Self-Assessment)도 통제 평가에 쓰인다. 자가 평가는 보통 1선의 위험 소유와 관리를 바탕으로 하고, 조직의 방법론에 따라 2선이 평가 방법·모니터링·검토·이의 제기를 지원하거나 함께 수행한다. 2선이 관여해도 1선의 위험 관리 책임은 남고, 어느 방식이든 3선인 내부 감사의 독립적 확신(Independent Assurance)을 대신하지 않는다 → [2.3 독립성과 세 개의 선](#23-독립성과-세-개의-선). 클라우드 적용은 [Cloud Audit 3.3 갭 분석과 위험 통제 자가 평가](../../cloud-security/posture-compliance/cloud-audit.md#33-갭-분석과-위험-통제-자가-평가)에 있다.
 
 ### 3.3 인증과 보증 — 무엇이 다른가
 
@@ -92,9 +92,9 @@ flowchart LR
 |------|------|------|------|------|
 | 성격 | 관리체계 인증 (국제 표준) | 관리체계 인증 (한국 법정 제도) | 보증 업무의 보고서 (인증 아님) | 산업 표준 준수 평가 |
 | 기준 | *ISO/IEC 27001* 요구사항 | ISMS-P(정보보호 및 개인정보보호 관리체계) 인증 기준 | AICPA Trust Services Criteria | *PCI DSS* 요구사항 |
-| 수행자 | 해당 범위로 인정받은 인증기관 | 법령·고시에 따라 지정된 인증기관·심사기관 | 독립 회계사(CPA:Certified Public Accountant) | QSA(Qualified Security Assessor) 평가, 또는 허용되는 경우 자체 평가 |
-| 결과물 | 범위가 적힌 인증서 | 범위가 적힌 인증서 | 감사인 의견이 담긴 보고서(Type 1·Type 2) | ROC(Report on Compliance) 또는 SAQ(Self-Assessment Questionnaire), AOC(Attestation of Compliance) |
-| 유지 | 3년 주기, 사후 심사, 만료 전 재인증 심사 | 유효기간 3년, 매년 사후 심사, 만료 전 갱신 심사 | 유효기간 개념 없음. 보고서가 다룬 시점·기간이 지나면 계약·이용자 요구에 따라 새 보고서 | 카드 브랜드·매입사 검증 프로그램에 따른 정기 검증 |
+| 수행자 | 해당 범위로 인정받은 인증기관 | 법령·고시에 따라 지정된 인증기관·심사기관 | 독립 회계사(CPA:Certified Public Accountant) | QSA(Qualified Security Assessor) 평가, 또는 허용되는 경우 자체 평가(Self-Assessment) |
+| 결과물 | 범위가 적힌 인증서 | 범위가 적힌 인증서 | 감사인 의견(Auditor's Opinion)이 담긴 보고서(Type 1·Type 2) | ROC(Report on Compliance) 또는 SAQ(Self-Assessment Questionnaire), AOC(Attestation of Compliance) |
+| 유지 | 3년 주기, 사후 심사(Surveillance Audit), 만료 전 재인증 심사(Recertification Audit) | 유효기간 3년, 매년 사후 심사, 만료 전 갱신 심사 | 유효기간 개념 없음. 보고서가 다룬 시점·기간이 지나면 계약·이용자 요구에 따라 새 보고서 | 카드 브랜드·매입사 검증 프로그램(Compliance Validation Program)에 따른 정기 검증 |
 | 받는 쪽이 볼 것 | 인증 범위, 적용성 보고서(SoA:Statement of Applicability) | 인증 범위 | 범위, 기간, 예외 사항, 고객 책임 통제 | 평가 범위, 준수 상태 |
 
 - **인증**은 인증기관이 기준에 대한 적합성을 확인해 인증서를 발행하는 것이고, **보증 보고서**는 독립 전문가가 정해진 기준에 대해 의견을 표명한 보고서다. 인증서에는 조직·범위·기준과 인증 상태가 담기고 심사 세부는 인증기관의 심사 보고서에 남는 반면, SOC(System and Organization Controls) 2 Type 2 보고서는 통제와 시험 내용, 예외까지 담는다.
@@ -110,23 +110,23 @@ flowchart LR
 | 문서 | 정책, 절차, 계획 | 의도와 설계를 보여 줌 | 실제 운영을 보여 주지 않음 |
 | 기록·로그 | 승인 기록, 권한 검토 결과, 시스템 로그 | 운영 사실을 보여 줌 | 위조·누락 가능, 완전성 확인 필요 |
 | 설정 | 시스템 설정 화면·내보내기, 코드화된 정책 | 현재 상태를 직접 보여 줌 | 확인 시점의 상태일 뿐 |
-| 면담 | 담당자 답변 | 맥락·절차와 이해도 파악 | 단독으로는 운영 사실의 증거로 부족, 관찰·검토·재수행으로 보완 |
+| 면담 | 담당자 답변 | 맥락·절차와 이해도 파악 | 단독으로는 운영 사실의 증거로 부족, 관찰·검토·재수행(Re-performance)으로 보완 |
 | 관찰 | 담당자가 절차를 수행하는 모습 | 실제 수행 확인 | 관찰 중에만 잘할 수 있음 |
 | 재수행 | 평가자가 직접 절차를 다시 해 봄 | 통제가 기대한 결과를 내는지 직접 확인 | 비용·시간이 큼, 재수행 조건이 실제와 다를 수 있음 |
 
 - 어느 유형이 가장 강한지는 정해져 있지 않다. 증거의 힘은 평가 목적, 통제 유형, 증거의 출처와 성격에 따라 다르다. 예를 들어 물리 출입 통제는 현장 관찰과 출입 기록이, 접근 권한 검토는 승인 기록·로그·재수행이 유용하다.
 
-증거 품질(충분성·신뢰성·관련성)과, 표본 평가에서 함께 확인할 것:
+증거 품질(충분성·신뢰성·관련성(Sufficiency·Reliability·Relevance))과, 표본 평가에서 함께 확인할 것:
 
 | 조건 | 질문 |
 |------|------|
 | 관련성 | 이 증거가 확인하려는 통제와 기간에 해당하는가? |
 | 신뢰성 | 누가 만들었는가? 시스템이 자동 생성했는가, 사람이 나중에 작성했는가? |
 | 충분성 | 표본 크기와 범위가 결론을 뒷받침하는가? |
-| 모집단 완전성 (표본 평가) | 표본을 뽑은 모집단(예: 전체 퇴사자 목록)이 빠짐없고 정확한가? |
+| 모집단 완전성(Population Completeness) (표본 평가) | 표본을 뽑은 모집단(예: 전체 퇴사자 목록)이 빠짐없고 정확한가? |
 | 시점 (적용 기간) | 평가 기간 안의 것인가, 평가 직전에 급히 만든 것인가? |
 
-- **표본 추출은 모집단의 정의와 완전성·정확성 확인에서 시작한다.** 피평가자가 준 퇴사자 목록을 검증 없이 쓰면, 목록에서 빠진 사람은 처음부터 확인되지 않는다. 평가 기간·기준 시점·건수를 확인하고, 인사 시스템·IAM(Identity and Access Management)·로그 같은 원천 시스템이나 독립된 기록과 대사한 뒤 표본을 뽑는다. 독립 원천과의 대사는 유용한 방법이지만 유일한 방법은 아니다.
+- **표본 추출(Sampling)은 모집단의 정의와 완전성·정확성 확인에서 시작한다.** 피평가자가 준 퇴사자 목록을 검증 없이 쓰면, 목록에서 빠진 사람은 처음부터 확인되지 않는다. 평가 기간·기준 시점·건수를 확인하고, 인사 시스템·IAM(Identity and Access Management)·로그 같은 원천 시스템(Source System)이나 독립된 기록과 대사한 뒤 표본을 뽑는다. 독립 원천과의 대사는 유용한 방법이지만 유일한 방법은 아니다.
 - 증거에는 민감 정보가 섞인다. 감사인의 접근 범위, 전달 경로, 보관 기간, 폐기를 정한다.
 - 법적 절차에 쓸 증거의 요건과 보존은 [Legal, Regulatory & Investigations 3.7 증거와 법적 보존](legal-regulatory-investigations.md#37-증거와-법적-보존)에 있다. 감사 증거는 목적이 다르지만, 나중에 법적 증거로 쓰일 수 있으므로 무결성(Integrity)을 함께 지킨다.
 
@@ -150,10 +150,10 @@ flowchart LR
 | 단계 | 내용 |
 |------|------|
 | 기록 | 기준(무엇이 요구되는가), 사실(무엇이 확인되었는가), 차이, 영향을 적는다 |
-| 등급 | 위험·영향으로 등급을 매긴다(예: 높음·중간·낮음, 관리체계 심사의 중대·경미 부적합) |
-| 원인 분석 | 왜 생겼는지 찾는다. 사람의 실수로 끝내지 말고 절차·도구·책임의 문제를 본다 |
-| 즉시 조치 | 드러난 문제를 바로 고친다(예: 남은 계정 비활성화) |
-| 재발 방지 조치 | 원인 제거 조치가 필요한지 평가하고, 필요하면 실행한다(예: 인사 시스템 연동) |
+| 등급 | 위험·영향으로 등급을 매긴다(예: 높음·중간·낮음, 관리체계 심사의 중대·경미 부적합(Nonconformity)) |
+| 원인 분석(Root Cause Analysis) | 왜 생겼는지 찾는다. 사람의 실수로 끝내지 말고 절차·도구·책임의 문제를 본다 |
+| 즉시 조치(Correction) | 드러난 문제를 바로 고친다(예: 남은 계정 비활성화) |
+| 재발 방지 조치(Corrective Action) | 원인 제거 조치가 필요한지 평가하고, 필요하면 실행한다(예: 인사 시스템 연동) |
 | 계획·추적 | 담당자, 기한, 진행 상태를 관리한다 |
 | 종료·재확인 | 조치 증거를 확인하고, 효과가 있는지 다시 본다 |
 
@@ -166,7 +166,7 @@ flowchart LR
 
 | 받는 쪽 | 필요한 것 |
 |--------|----------|
-| 이사회·감사위원회 | 중대한 발견사항, 반복 지적, 시정 지연, 전체 경향 |
+| 이사회·감사위원회(Audit Committee) | 중대한 발견사항, 반복 지적, 시정 지연, 전체 경향 |
 | 경영진 | 위험 상태, 자원이 필요한 시정, 위험 수용 결정 대상 |
 | 통제 소유자 | 구체적 발견사항, 기한, 기대 증거 |
 | 외부 (고객·규제기관) | 인증서, 보증 보고서, 법정 보고 |
@@ -180,7 +180,7 @@ flowchart LR
 | Web·개발 | 카드 결제 환경의 *PCI DSS* 평가, 검증 요구사항 기준의 애플리케이션 점검, 개발 보안 활동의 증거(리뷰·시험 기록) → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 사업자의 인증서·보증 보고서로 물려받는 통제 확인, 고객 책임 통제의 자체 평가, 클라우드 설정의 지속적 점검 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 통신 사업자의 관리체계 인증, 장비 보안 보증 결과 확인. GSMA(GSM Association) NESAS(Network Equipment Security Assurance Scheme)는 제조사의 개발·생산 프로세스 평가와, 3GPP SCAS(Security Assurance Specification) 기반 시험을 쓰는 제품 평가로 구성된 보증 체계이며 제조사나 장비를 인증하는 제도가 아니다 → [5G Security](../../5g-security/README.md) |
-| AI | 독립 인증기관의 AI 관리체계 인증(*ISO/IEC 42001* — 조직의 관리체계 인증이며 특정 AI 제품의 안전성·공정성(Fairness)·보안성 전체를 보증하지 않음), 법이 요구하는 적합성 평가, 모델 평가 기록을 증거로 관리 → [AI Security](../../ai-security/README.md) |
+| AI | 독립 인증기관의 AI 관리체계 인증(*ISO/IEC 42001* — 조직의 관리체계 인증이며 특정 AI 제품의 안전성·공정성(Fairness)·보안성 전체를 보증하지 않음), 법이 요구하는 적합성 평가(Conformity Assessment), 모델 평가 기록을 증거로 관리 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -213,18 +213,18 @@ flowchart LR
 | 속성 | 깊이(Depth — 얼마나 자세히), 범위(Coverage — 얼마나 넓게). 각각 Basic, Focused, Comprehensive |
 | 판정 문장 (Determination Statement) | 통제를 평가 목표(Assessment Objective)로 나누고, 목표를 확인 가능한 판정 문장으로 구체화한 것. 문장마다 충족(Satisfied) 또는 충족 아님(Other than Satisfied)으로 기록. Other than Satisfied는 결함이 발견된 경우뿐 아니라 충분한 증거를 얻지 못해 충족을 판정할 수 없는 경우도 포함 |
 
-- 평가 결과는 평가 보고서로 정리한다. 조직은 발견사항의 위험과 중요도를 평가해 시정·완화·수용을 정하고, 필요한 조치를 조치 계획(POA&M:Plan of Action and Milestones)에 기록·갱신한다. Other than Satisfied가 모두 자동으로 같은 방식의 시정 대상이 되는 것은 아니다. 평가 보고서와 POA&M은 운영 승인 패키지에 포함되어 승인권자의 위험 판단(RMF(Risk Management Framework)의 Authorize 단계)에 쓰인다 → [Risk Management Program 5.4 RMF와 프로그램의 관계](risk-management-program.md#54-rmf와-프로그램의-관계)
-- 깊이와 범위는 조직이 정한 보증 요구사항, 평가 대상 시스템의 특성, 평가 목적, 잠재적 손실 영향을 함께 고려해 고른다. 보증 요구가 높을수록 깊이와 범위를 넓히는 것이 일반적이며, 영향 수준만으로 자동 결정되거나 모든 통제를 가장 깊고 넓게 평가하라는 뜻은 아니다.
+- 평가 결과는 평가 보고서로 정리한다. 조직은 발견사항의 위험과 중요도를 평가해 시정·완화·수용을 정하고, 필요한 조치를 조치 계획(POA&M:Plan of Action and Milestones)에 기록·갱신한다. Other than Satisfied가 모두 자동으로 같은 방식의 시정 대상이 되는 것은 아니다. 평가 보고서와 POA&M은 운영 승인 패키지(Authorization Package)에 포함되어 승인권자의 위험 판단(RMF:Risk Management Framework의 Authorize 단계)에 쓰인다 → [Risk Management Program 5.4 RMF와 프로그램의 관계](risk-management-program.md#54-rmf와-프로그램의-관계)
+- 깊이와 범위는 조직이 정한 보증 요구사항(Assurance Requirements), 평가 대상 시스템의 특성, 평가 목적, 잠재적 손실 영향을 함께 고려해 고른다. 보증 요구가 높을수록 깊이와 범위를 넓히는 것이 일반적이며, 영향 수준만으로 자동 결정되거나 모든 통제를 가장 깊고 넓게 평가하라는 뜻은 아니다.
 
 ### 5.2 ISO/IEC 27001 인증의 구조
 
 | 요소 | 내용 |
 |------|------|
-| 인정·인증 체계 | 인정기구(Accreditation Body)가 인증기관을 인정하고, 인증기관이 조직을 심사해 인증한다. 인증기관의 요구사항은 *ISO/IEC 17021-1*과 ISMS(Information Security Management System) 인증기관용 *ISO/IEC 27006-1*이 정한다. 인정기구 사이의 국제 상호인정은 IAF와 ILAC의 활동을 통합한 Global ACI(Global Accreditation Cooperation Incorporated)의 상호인정 체계에서 운영된다. 개별 인정 범위와 유효성은 해당 인정기구의 공식 정보로 확인한다 |
-| 최초 심사 | 1단계(관리체계가 범위에 맞게 설계되었는지와 2단계 심사 준비 상태 확인 — 문서만 보는 단계가 아님) → 2단계(실제 운영·구현과 효과 확인) |
+| 인정·인증 체계 | 인정기구(Accreditation Body)가 인증기관을 인정하고, 인증기관이 조직을 심사해 인증한다. 인증기관의 요구사항은 *ISO/IEC 17021-1*과 ISMS(Information Security Management System) 인증기관용 *ISO/IEC 27006-1*이 정한다. 인정기구 사이의 국제 상호인정(Mutual Recognition)은 IAF와 ILAC의 활동을 통합한 Global ACI(Global Accreditation Cooperation Incorporated)의 상호인정 체계에서 운영된다. 개별 인정 범위와 유효성은 해당 인정기구의 공식 정보로 확인한다 |
+| 최초 심사(Initial Certification Audit) | 1단계(관리체계가 범위에 맞게 설계되었는지와 2단계(Stage 2 Audit) 심사 준비 상태 확인 — 문서만 보는 단계가 아님) → 2단계(실제 운영·구현과 효과 확인) |
 | 인증 주기 | 3년 주기. 최초 인증 결정 후 12개월 안에 첫 사후 심사(Surveillance Audit), 이후 재인증 연도를 뺀 매년 사후 심사, 주기 만료 전 재인증 심사 |
 | 부적합 | 중대 부적합(Major Nonconformity)과 경미 부적합(Minor Nonconformity)으로 구분. 최초 인증·재인증에서 중대 부적합이 나오면 인증기관이 시정과 시정 조치의 실행을 확인한 뒤 인증을 결정하며, 정해진 기간 안에 확인하지 못하면 결정을 보류하거나 2단계 심사를 다시 요구할 수 있다. 개선 계획 제출만으로 해소되지 않음 |
-| 조직 쪽 요구 | 계획된 주기의 내부 감사(감사 프로그램, 감사 기준·범위, 객관성·공정성, 결과 보고, 기록), 경영진 검토, 부적합 시 통제·시정과 결과 처리, 원인 제거 조치의 필요성 평가와 필요한 조치 실행, 효과 검토, 기록 |
+| 조직 쪽 요구 | 계획된 주기의 내부 감사(감사 프로그램(Audit Programme), 감사 기준·범위(Audit Criteria and Scope), 객관성·공정성, 결과 보고, 기록), 경영진 검토, 부적합 시 통제·시정과 결과 처리, 원인 제거 조치의 필요성 평가와 필요한 조치 실행, 효과 검토, 기록 |
 
 - 관리체계 감사의 일반 지침은 *ISO 19011*, ISMS 감사 지침은 *ISO/IEC 27007*, 정보보안 통제가 조직의 요구에 비추어 구현·운영되는지 검토하는 통제 평가 지침은 *ISO/IEC TS 27008*이 다룬다.
 - 유료 표준이라 원문을 옮기지 않는다.
@@ -245,8 +245,8 @@ flowchart LR
 
 | 보고서 | 대상 | 배포 |
 |--------|------|------|
-| SOC 1 | 서비스 조직의 통제 중 이용 기관의 재무 보고 관련 내부 통제(ICFR:Internal Control over Financial Reporting)에 영향을 주는 것 | 이용 기관의 경영진과 재무제표 감사인 |
-| SOC 2 | Trust Services Criteria(보안·가용성(Availability)·처리 무결성·기밀성(Confidentiality)·개인정보) 관련 통제 | 보고서를 이해할 지식이 있는 지정된 이용자 (제한 배포) |
+| SOC 1 | 서비스 조직(Service Organization)의 통제 중 이용 기관(User Entity)의 재무 보고 관련 내부 통제(ICFR:Internal Control over Financial Reporting)에 영향을 주는 것 | 이용 기관의 경영진과 재무제표 감사인(User Auditor) |
+| SOC 2 | Trust Services Criteria(보안·가용성(Availability)·처리 무결성·기밀성(Confidentiality)·개인정보) 관련 통제 | 보고서를 이해할 지식이 있는 지정된 이용자 (제한 배포(Restricted Use)) |
 | SOC 3 | SOC 2와 같은 기준에 대한 일반용 보고. 통제·시험의 상세는 담지 않음 | 일반 공개 가능 |
 
 | 감사인 의견 | 뜻 |
@@ -256,7 +256,7 @@ flowchart LR
 | 부적정 (Adverse) | 중요하고 광범위한 문제로 적정하지 않음 |
 | 의견 거절 (Disclaimer) | 충분한 증거를 얻지 못해 의견을 내지 않음 |
 
-- SOC 보고서는 AICPA의 증명(Attestation) 업무 기준인 SSAE(Statement on Standards for Attestation Engagements)에 따른다. 국제적으로는 IAASB의 보증(Assurance) 업무 기준인 ISAE(International Standard on Assurance Engagements)에 따른 보고서가 쓰이며, *ISAE 3402*는 이용 기관의 재무 보고 관련 내부 통제와 연관된 서비스 조직 통제의 설명·설계·운영 효과를 다뤄 SOC 1과 목적이 비슷하지만 같은 보고 체계는 아니다. *ISAE 3000 (Revised)*는 역사적 재무 정보의 감사·검토를 제외한 보증 업무의 일반 기준으로, SOC 2와 자동으로 같은 기준이나 보고서가 되지 않는다. 보고서마다 적용 기준, 목적, 이용자, 대상 서비스, 기간, 하위 서비스 조직, 보완 통제를 확인해 필요한 보증 범위가 들어 있는지 본다.
+- SOC 보고서는 AICPA의 증명(Attestation) 업무 기준인 SSAE(Statement on Standards for Attestation Engagements)에 따른다. 국제적으로는 IAASB의 보증(Assurance) 업무 기준인 ISAE(International Standard on Assurance Engagements)에 따른 보고서가 쓰이며, *ISAE 3402*는 이용 기관의 재무 보고 관련 내부 통제와 연관된 서비스 조직 통제의 설명·설계·운영 효과를 다뤄 SOC 1과 목적이 비슷하지만 같은 보고 체계는 아니다. *ISAE 3000 (Revised)*는 역사적 재무 정보(Historical Financial Information)의 감사·검토를 제외한 보증 업무의 일반 기준으로, SOC 2와 자동으로 같은 기준이나 보고서가 되지 않는다. 보고서마다 적용 기준, 목적, 이용자, 대상 서비스, 기간, 하위 서비스 조직, 보완 통제를 확인해 필요한 보증 범위가 들어 있는지 본다.
 - SOC 1·SOC 2 모두 Type 1(특정 시점의 시스템 설명과 통제 설계·구현)과 Type 2(일정 기간의 설계와 운영 효과)가 있다.
 - 적정 의견이어도 개별 통제 시험의 예외가 있을 수 있다. 예외의 성격·빈도·영향과 보완 통제를 고려해 전체로 기준을 충족하면 적정 의견이 나올 수 있고, 예외가 중대하고 광범위하면 한정·부적정 의견이 된다. 의견만 보지 말고 개별 시험 결과, 예외 사항, 경영진 답변, 보완 통제를 함께 읽는다.
 

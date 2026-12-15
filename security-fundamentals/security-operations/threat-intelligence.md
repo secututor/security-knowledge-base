@@ -23,7 +23,7 @@
 ### 2.1 왜 필요한가
 
 - **모든 것을 막을 수 없다.** 인력과 예산은 한정되어 있다. 지금 우리를 노리는 위협이 무엇인지 알아야 우선순위를 정할 수 있다.
-- **탐지에는 "무엇을 찾을지"가 필요하다.** 공격자가 실제로 쓰는 기법과 지표를 알아야 탐지 규칙과 헌팅 가설을 만들 수 있다.
+- **탐지에는 "무엇을 찾을지"가 필요하다.** 공격자가 실제로 쓰는 기법과 지표를 알아야 탐지 규칙과 헌팅 가설(Hunting Hypothesis)을 만들 수 있다.
 - **남이 먼저 당한 공격에서 배울 수 있다.** 같은 업종·지역의 조직이 겪은 공격 정보는 우리에게 오기 전에 대비할 시간을 준다.
 - **사고 대응의 속도를 높인다.** 발견한 지표가 알려진 공격 그룹·도구와 연결되면, 그들이 다음에 무엇을 하는지 미리 알고 찾을 수 있다.
 
@@ -42,9 +42,9 @@ flowchart LR
 ```
 
 텍스트 설명: 먼저 조직이 무엇을 알아야 하는지(요구)를 정하고, 그에 맞는 정보를 수집한다. 수집한 정보를 정리·정규화하고, 분석해 조직에 맞는 맥락과 판단을 붙인 뒤, 경영진·SOC(Security Operations Center)·시스템 담당자 등 독자별 형태로 배포한다.
-배포한 인텔리전스가 실제로 쓸모 있었는지 피드백을 받아 다음 요구 정의에 반영한다.
+배포한 인텔리전스가 실제로 쓸모 있었는지 피드백을 받아 다음 요구 정의(Requirements)에 반영한다.
 
-- 이 순환은 정보기관의 인텔리전스 순환(Intelligence Cycle)에서 온 개념 모델로, 자료와 기관에 따라 단계 이름과 수가 다르다. 예를 들어 미국 정보공동체는 Planning, Collection, Processing, Analysis, Dissemination, Evaluation의 6단계로 설명하며, 위 그림의 "피드백"은 Evaluation을 실무적으로 풀어 쓴 것이다.
+- 이 순환은 정보기관의 인텔리전스 순환(Intelligence Cycle)에서 온 개념 모델로, 자료와 기관에 따라 단계 이름과 수가 다르다. 예를 들어 미국 정보공동체(Intelligence Community)는 Planning, Collection, Processing, Analysis, Dissemination, Evaluation의 6단계로 설명하며, 위 그림의 "피드백"은 Evaluation을 실무적으로 풀어 쓴 것이다.
 - 가장 자주 빠지는 단계는 **요구 정의**다. 요구 없이 수집하면 피드(Feed)만 쌓이고 쓰이지 않는다. 조직이 꼭 답을 얻어야 하는 질문을 우선 정보 요구(PIR:Priority Intelligence Requirements)로 정해 두는 방식이 쓰인다. PIR은 원래 군사·정보 분야에서 지휘관의 의사결정에 필요한 우선순위 정보 요구를 뜻하는 용어이며, 사이버 위협 인텔리전스에서는 조직의 핵심 의사결정에 필요한 위협 질문을 정의하는 데 응용한다.
 
 ## 3. 상세 (Details)
@@ -55,7 +55,7 @@ flowchart LR
 |------|------|--------|---------|----------|
 | 전략(Strategic) | 어떤 위협이 우리 사업에 중요한가 | 업종을 노리는 위협 동향, 지정학적 요인, 규제 변화 | 경영진, 위험 관리(Risk Management) | 수개월~수년 |
 | 운영(Operational) | 어떤 공격이 진행되거나 다가오는가 | 특정 캠페인, 공격 그룹의 목표와 일정, 대상 | 보안 책임자, 사고 대응 | 수일~수개월 |
-| 전술(Tactical) | 공격자는 어떻게 하는가 | TTP(Tactics, Techniques, and Procedures), 공격 도구 사용 방식 | 탐지 엔지니어, 헌터, 설계자 | 수주~수개월 |
+| 전술(Tactical) | 공격자는 어떻게 하는가 | TTP(Tactics, Techniques, and Procedures), 공격 도구 사용 방식 | 탐지 엔지니어(Detection Engineer), 헌터, 설계자 | 수주~수개월 |
 | 기술(Technical) | 무엇을 차단·검색하나 | IoC(Indicator of Compromise): 해시, 주소, 도메인 | SOC, 보안 장비 | 수시간~수주 |
 
 - 네 수준은 활용 목적과 독자에 따른 실무적 분류이며 국제 표준의 분류 체계가 아니다. 이름, 시간 범위, 경계는 **자료마다 다르다.** 전술과 기술을 하나로 묶기도 하고, 운영과 전술의 경계를 다르게 긋기도 한다. 실제 인텔리전스 산출물은 여러 수준을 함께 담는 경우가 많다. 조직 안에서 정의를 정해 일관되게 쓴다.
@@ -66,13 +66,13 @@ flowchart LR
 | 구분 | IoC | TTP |
 |------|-----|-----|
 | 무엇 | 침해를 나타내는 관찰 가능한 흔적 | 공격자가 목표를 이루는 행동 방식 |
-| 예 | 악성 파일 해시, 명령·제어 서버 주소·도메인, 악성 URL(Uniform Resource Locator) | 피싱 → 매크로 실행 → 자격 증명(Credential) 덤프 → 원격 실행으로 내부 이동(Lateral Movement) |
+| 예 | 악성 파일 해시, 명령·제어(Command and Control) 서버 주소·도메인, 악성 URL(Uniform Resource Locator) | 피싱 → 매크로 실행 → 자격 증명(Credential) 덤프 → 원격 실행으로 내부 이동(Lateral Movement) |
 | 활용 | 차단 목록(Denylist), 과거 로그 검색, 경보 보강 | 행위 탐지 규칙, 헌팅 가설, 통제 설계 |
 | 수명 | 짧음(공격자가 쉽게 바꿈) | 긺(바꾸는 데 비용이 큼) |
 | 표현 | 개별 값 | MITRE ATT&CK 기법 등 |
 
 - IoC는 빠르고 확실하지만 빨리 낡는다. TTP는 오래가지만 탐지로 바꾸는 데 분석과 조정이 필요하다. 지표 수준별 공격자 부담은 [Threat Detection 2.1 탐지가 어려운 이유](threat-detection.md#21-탐지가-어려운-이유)의 Pyramid of Pain에 있다.
-- *RFC 9424* (*Indicators of Compromise (IoCs) and Their Role in Attack Defence*, Informational)는 IoC의 종류와 Pyramid of Pain, 발견·평가·공유·배포·탐지·대응·수명 종료, 신뢰도·최신성·정밀도(Precision)·취약성(Fragility), 공유할 때 필요한 맥락과 오탐(False Positive)·미탐(False Negative)의 한계를 정리한다. IoC를 단순한 차단 목록이 아니라 분석·탐지·대응에 쓰는 관찰 지표로 본다.
+- *RFC 9424* (*Indicators of Compromise (IoCs) and Their Role in Attack Defence*, Informational)는 IoC의 종류와 Pyramid of Pain, 발견·평가·공유·배포·탐지·대응·수명 종료(End of Life), 신뢰도·최신성(Freshness)·정밀도(Precision)·취약성(Fragility), 공유할 때 필요한 맥락과 오탐(False Positive)·미탐(False Negative)의 한계를 정리한다. IoC를 단순한 차단 목록이 아니라 분석·탐지·대응에 쓰는 관찰 지표로 본다.
 - 같은 관찰 값이라도 맥락이 없으면 쓸모가 줄어든다. 지표에는 **무엇과 관련된 지표인지(공격 그룹·도구·캠페인), 언제 관찰되었는지, 어떤 단계에서 쓰였는지**를 함께 붙인다.
 
 ### 3.3 출처
@@ -86,20 +86,20 @@ flowchart LR
 | 정부·공공 | 국가 CERT(Computer Emergency Response Team), CISA 등의 경보와 지표 | 신뢰도가 높은 편, 공개 범위 제한이 있을 수 있음 |
 | 제품 내장 | 보안 제품이 제공하는 평판·지표 정보 | 편리하지만 내용과 근거를 확인하기 어려움 |
 
-- ISAC은 미국에서 중요 기반시설 분야별 정보 공유 조직으로 도입된 개념으로, 주로 특정 산업(금융, 에너지, 통신 등) 단위로 운영된다. ISAO는 특정 산업에 직접 묶이지 않고 지역·관심사 등 다양한 단위로 구성할 수 있는 정보 공유 조직 모델이다. 다만 ISAC도 다른 산업·정부와 공유하고, ISAO도 특정 산업 중심으로 운영될 수 있어 엄격히 배타적인 유형은 아니며, 설립 배경과 주된 참여 범위의 차이로 이해한다. 이름과 운영 방식은 국가와 조직마다 다르다.
+- ISAC은 미국에서 중요 기반시설(Critical Infrastructure) 분야별 정보 공유 조직으로 도입된 개념으로, 주로 특정 산업(금융, 에너지, 통신 등) 단위로 운영된다. ISAO는 특정 산업에 직접 묶이지 않고 지역·관심사 등 다양한 단위로 구성할 수 있는 정보 공유 조직 모델이다. 다만 ISAC도 다른 산업·정부와 공유하고, ISAO도 특정 산업 중심으로 운영될 수 있어 엄격히 배타적인 유형은 아니며, 설립 배경과 주된 참여 범위의 차이로 이해한다. 이름과 운영 방식은 국가와 조직마다 다르다.
 - **피드를 많이 붙인다고 좋아지지 않는다.** 출처끼리 중복되고, 품질이 낮은 피드는 오탐만 늘린다. 출처별로 실제 정탐에 기여한 비율을 보고 유지 여부를 판단한다.
 
 ### 3.4 검증 신뢰도 유효기간
 
 | 확인할 것 | 내용 | 예 |
 |----------|------|----|
-| 출처 신뢰도 | 출처가 과거에 얼마나 정확했나 | 정탐 기여가 높은 공유 조직 vs 검증 안 된 공개 목록 |
-| 정보 신뢰도 | 이 정보 자체가 다른 근거로 확인되는가 | 여러 출처에서 독립적으로 확인됨 |
+| 출처 신뢰도(Source Reliability) | 출처가 과거에 얼마나 정확했나 | 정탐 기여가 높은 공유 조직 vs 검증 안 된 공개 목록 |
+| 정보 신뢰도(Information Credibility) | 이 정보 자체가 다른 근거로 확인되는가 | 여러 출처에서 독립적으로 확인됨 |
 | 맥락 | 무엇·언제·어떤 단계의 지표인가 | 특정 캠페인의 2단계 명령·제어 서버 |
 | 유효기간 | 아직 공격자가 쓰고 있는가 | 수주 전 보고된 주소, 지금은 다른 용도 |
 | 오탐 가능성 | 정상 서비스와 겹치지 않는가 | 공용 클라우드·CDN(Content Delivery Network) 주소, 널리 쓰이는 정상 도메인 |
 
-- **공유 인프라 주소는 특히 조심한다.** IP 주소는 클라우드, 프록시, VPN(Virtual Private Network), 통신사 공유 주소 변환 등으로 여러 시스템·사용자가 함께 쓸 수 있고, 공격자가 침해한 정상 서버를 쓰기도 한다. 그 주소와 통신했다는 사실만으로 악성이라고 단정할 수 없고, 차단하면 정상 서비스까지 막힐 수 있다.
+- **공유 인프라(Shared Infrastructure) 주소는 특히 조심한다.** IP 주소는 클라우드, 프록시, VPN(Virtual Private Network), 통신사 공유 주소 변환(Carrier-Grade NAT) 등으로 여러 시스템·사용자가 함께 쓸 수 있고, 공격자가 침해한 정상 서버를 쓰기도 한다. 그 주소와 통신했다는 사실만으로 악성이라고 단정할 수 없고, 차단하면 정상 서비스까지 막힐 수 있다.
   - IP 단독보다 관련 도메인·URL·TLS(Transport Layer Security) 인증서·통신 패턴과 함께 분석한다.
   - 신뢰도가 낮거나 공유 인프라에 해당하는 지표는 먼저 경보·모니터링·검색에 쓰고, 악성 연관성이 충분히 확인되면 차단을 검토한다.
   - 공유 인프라라고 절대 차단하지 말라는 뜻은 아니다. 근거가 충분하고 피해 확산 위험이 높으면 서비스 영향을 평가한 뒤 차단할 수 있다.
@@ -133,7 +133,7 @@ flowchart LR
 | TAXII(Trusted Automated eXchange of Intelligence Information) | 위협 정보를 HTTPS(Hypertext Transfer Protocol Secure) 기반 RESTful API(Application Programming Interface)로 주고받는 응용 계층 프로토콜 |
 
 - STIX와 TAXII는 OASIS CTI(Cyber Threat Intelligence) TC(Technical Committee)가 관리한다. STIX는 "무엇을", TAXII는 "어떻게 주고받는가"를 정한다. 두 표준은 서로 보완하지만 독립적이어서, TAXII는 STIX 이외의 데이터도 나를 수 있고 STIX도 특정 전송 방식에 묶이지 않는다.
-- MISP는 Malware Information Sharing Platform이라는 이름으로 시작했지만, 지금은 악성코드에 한정되지 않고 위협 정보의 수집·저장·분석·상관관계 분석·공유를 지원하는 오픈소스 위협 인텔리전스 플랫폼으로 발전했다. TIP(Threat Intelligence Platform)는 이런 기능을 하는 플랫폼의 일반 명칭이다. 많은 조직이 MISP나 상용 TIP로 지표를 모으고, 중복을 없애고, 점수를 매기고, SIEM(Security Information and Event Management)·차단 장비로 배포한다.
+- MISP는 Malware Information Sharing Platform이라는 이름으로 시작했지만, 지금은 악성코드에 한정되지 않고 위협 정보의 수집·저장·분석·상관관계 분석(Correlation)·공유를 지원하는 오픈소스 위협 인텔리전스 플랫폼으로 발전했다. TIP(Threat Intelligence Platform)는 이런 기능을 하는 플랫폼의 일반 명칭이다. 많은 조직이 MISP나 상용 TIP로 지표를 모으고, 중복을 없애고, 점수를 매기고, SIEM(Security Information and Event Management)·차단 장비로 배포한다.
 
 ### 3.6 활용
 
@@ -158,7 +158,7 @@ flowchart LR
 | Web·API | 자격 증명 대입에 쓰이는 주소·도구 정보, 유출 계정 정보로 선제 비밀번호 재설정 → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | Cloud | 클라우드 계정을 노리는 기법과 악용되는 서비스 정보 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 이동통신 사업자 간 시그널링 공격 정보, 통신 분야 정보 공유 조직 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | AI 시스템 대상 공격 기법(MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)), 악성 모델·데이터셋 정보 → [AI Security](../../ai-security/README.md) |
+| AI | AI 시스템 대상 공격 기법(MITRE ATLAS:Adversarial Threat Landscape for Artificial-Intelligence Systems), 악성 모델·데이터셋 정보 → [AI Security](../../ai-security/README.md) |
 | 공급망 | 침해된 패키지·업데이트 서버 정보 → [Software Supply Chain Security](../secure-development/software-supply-chain.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -192,8 +192,8 @@ STIX는 위협 정보를 객체와 관계로 표현한다.
 | STIX Cyber-observable Object(SCO) | 관찰된 사실(별도 목록으로 정의) | 파일, IP 주소, 도메인 이름, URL, 프로세스, 네트워크 트래픽 등 |
 | STIX Relationship Object(SRO) | SDO·SCO 사이의 관계 | Relationship(예: Malware *uses* Attack Pattern), Sighting(어디서 관찰되었나) |
 
-- Indicator 객체는 탐지 조건을 STIX 패턴 언어로 표현한다. 유효 시작 시점 `valid_from`은 필수이고, 종료 시점 `valid_until`은 선택이다. 만료 관리를 형식 안에서 표현할 수 있다.
-- 공통 속성 `confidence`(0~100)는 작성자가 판단한 신뢰도이며, 대상이 실제로 악성일 확률을 객관적으로 보증하는 값이 아니다.
+- Indicator 객체는 탐지 조건을 STIX 패턴 언어(Patterning Language)로 표현한다. 유효 시작 시점 `valid_from`은 필수이고, 종료 시점 `valid_until`은 선택이다. 만료 관리를 형식 안에서 표현할 수 있다.
+- 공통 속성(Common Properties) `confidence`(0~100)는 작성자가 판단한 신뢰도이며, 대상이 실제로 악성일 확률을 객관적으로 보증하는 값이 아니다.
 - 배포 표기(TLP 등)는 Marking Definition을 두고, 객체 전체에는 `object_marking_refs`, 특정 속성에는 `granular_markings`로 붙인다.
 
 ### 5.2 TAXII의 구성
@@ -201,7 +201,7 @@ STIX는 위협 정보를 객체와 관계로 표현한다.
 | 요소 | 내용 |
 |------|------|
 | Discovery | 서버가 제공하는 API(Application Programming Interface) Root 목록을 알려 줌 |
-| API Root | Collection과 관련 기능을 묶는 논리적 단위. 고유 URL을 가지며 신뢰 그룹·접근 경계를 나눌 수 있음(예: 커뮤니티별) |
+| API Root | Collection과 관련 기능을 묶는 논리적 단위. 고유 URL을 가지며 신뢰 그룹(Trust Group)·접근 경계를 나눌 수 있음(예: 커뮤니티별) |
 | Collection | 위협 정보 객체를 논리적으로 묶어 요청·응답 방식으로 주고받는 단위. 클라이언트가 가져오거나 올리며, 읽기·쓰기 권한을 따로 둘 수 있음 |
 
 - 계층은 Discovery → API Root → Collection이다. 한 서버가 여러 API Root를, 한 API Root가 여러 Collection을 가질 수 있어, 신뢰 그룹·접근 권한을 API Root나 Collection 단위로 나눈다.
@@ -213,12 +213,12 @@ Admiralty 계열 체계는 출처 신뢰도(Source Reliability)를 A~F, 정보 �
 
 | 코드 | 출처 신뢰도 | 코드 | 정보 신뢰도 |
 |:---:|------|:---:|------|
-| A | 완전히 신뢰할 수 있음 | 1 | 다른 출처로 확인됨 |
-| B | 대체로 신뢰할 수 있음 | 2 | 아마도 사실 |
-| C | 상당히 신뢰할 수 있음 | 3 | 사실일 가능성 있음 |
-| D | 대체로 신뢰하기 어려움 | 4 | 의심스러움 |
-| E | 신뢰할 수 없음 | 5 | 사실일 가능성이 낮음 |
-| F | 평가할 수 없음 | 6 | 진위를 평가할 수 없음 |
+| A | 완전히 신뢰할 수 있음(Completely reliable) | 1 | 다른 출처로 확인됨(Confirmed by other sources) |
+| B | 대체로 신뢰할 수 있음(Usually reliable) | 2 | 아마도 사실(Probably true) |
+| C | 상당히 신뢰할 수 있음(Fairly reliable) | 3 | 사실일 가능성 있음(Possibly true) |
+| D | 대체로 신뢰하기 어려움(Not usually reliable) | 4 | 의심스러움(Doubtful) |
+| E | 신뢰할 수 없음(Unreliable) | 5 | 사실일 가능성이 낮음(Improbable) |
+| F | 평가할 수 없음(Reliability cannot be judged) | 6 | 진위를 평가할 수 없음(Truth cannot be judged) |
 
 - 예를 들어 `B2`는 대체로 신뢰할 수 있는 출처가 아마도 사실인 정보를 제공했다는 뜻이다. 두 축을 나누면 "믿을 만한 출처의 미확인 정보"와 "모르는 출처의 확인된 정보"를 구별할 수 있다.
 
@@ -227,7 +227,7 @@ Admiralty 계열 체계는 출처 신뢰도(Source Reliability)를 A~F, 정보 �
 | 모델 | 내용 | 쓰임 |
 |------|------|------|
 | Diamond Model | 침입 사건을 공격자(Adversary)·능력(Capability)·인프라(Infrastructure)·피해자(Victim)의 네 요소와 그 관계로 분석 | 하나의 요소에서 다른 요소로 확장(Pivot)해 연관 활동을 찾음(예: 공격 도메인 → 같은 인프라의 다른 도메인·악성코드·캠페인) |
-| Cyber Kill Chain | Lockheed Martin이 제시한 침입 단계 모델(정찰 → 무기화 → 전달 → 악용 → 설치 → 명령·제어 → 목표 행동) | 어느 단계에서 끊을 수 있는지 방어 지점 분석. 모든 공격이 이 순서로 진행된다는 보편 모델은 아님 |
+| Cyber Kill Chain | Lockheed Martin이 제시한 침입 단계 모델(정찰 → 무기화(Weaponization) → 전달 → 악용 → 설치 → 명령·제어 → 목표 행동(Actions on Objectives)) | 어느 단계에서 끊을 수 있는지 방어 지점 분석. 모든 공격이 이 순서로 진행된다는 보편 모델은 아님 |
 | MITRE ATT&CK | 관찰된 공격자 행동의 전술·기법 지식베이스 | TTP를 공통 언어로 기록·비교, 탐지 커버리지와 연결 |
 
 - 모델들은 서로 대체 관계가 아니다. Kill Chain은 큰 단계를, ATT&CK은 단계 안의 구체적 기법을, Diamond Model은 한 사건의 요소 간 연결을 본다.

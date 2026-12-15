@@ -5,13 +5,13 @@
 ## 1. 개요 (What)
 
 인증 방식(Authentication Method)은 **"지금 요청하는 주체가 등록된 그 주체인가"** 를 확인하는 구체적인 수단이다.
-비밀번호, SMS(Short Message Service) OTP(One-Time Password), 인증 앱의 6자리 코드, 휴대폰 Push 승인, 보안 키, 클라이언트 인증서가 모두 여기에 속한다.
+비밀번호, SMS(Short Message Service) OTP(One-Time Password), 인증 앱(Authenticator App)의 6자리 코드, 휴대폰 Push 승인, 보안 키(Security Key), 클라이언트 인증서가 모두 여기에 속한다.
 
 인증 방식은 흔히 "강한 것"과 "약한 것"으로 나누지만, 실무에서는 그보다 **"어떤 공격에 버티고 어떤 공격에 무너지는가"** 로 비교하는 편이 정확하다.
-같은 MFA(Multi-Factor Authentication)라도 SMS OTP는 실시간 피싱 중계에 뚫리고, FIDO2 보안 키는 버틴다.
+같은 MFA(Multi-Factor Authentication)라도 SMS OTP는 실시간 피싱 중계(Real-time Phishing Relay)에 뚫리고, FIDO2 보안 키는 버틴다.
 이 문서는 대표 인증 방식의 동작 원리를 설명한 뒤 공격 저항성 기준으로 비교한다.
 
-인증 요소(지식·소유·생체)와 신원 증명·인증·연합의 구분은 [Identity Fundamentals](identity-fundamentals.md)를 바탕으로 한다.
+인증 요소(지식·소유·생체(Knowledge·Possession·Inherence))와 신원 증명(Identity Proofing)·인증·연합의 구분은 [Identity Fundamentals](identity-fundamentals.md)를 바탕으로 한다.
 공개키 기반 인증의 상세는 [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md), 인증 공격 유형 전체는 [Identity Attacks](identity-attacks.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -22,9 +22,9 @@
 
 | 방식 | 등록 시 서버가 저장하는 것 | 인증 시 사용자가 내는 것 | 서버 저장소가 유출되면 |
 |------|---------------------------|--------------------------|--------------------|
-| 비밀번호 | 패스워드 해시 (Salt 포함) | 비밀번호 자체 | 오프라인 추측 공격의 재료가 된다 |
+| 비밀번호 | 패스워드 해시 (Salt 포함) | 비밀번호 자체 | 오프라인 추측 공격(Offline Guessing Attack)의 재료가 된다 |
 | SMS·이메일 OTP | 전화번호·이메일 주소 | 받은 일회용 코드 | 코드 생성에는 영향 없음 (전달 경로가 약점) |
-| TOTP(Time-based OTP) | 사용자와 **공유하는 비밀키** | 비밀키로 계산한 코드 | 공격자가 코드를 직접 만들 수 있다 |
+| TOTP(Time-based OTP) | 사용자와 **공유하는 비밀키(Shared Secret)** | 비밀키로 계산한 코드 | 공격자가 코드를 직접 만들 수 있다 |
 | Push 승인 | 등록된 기기 정보·기기 공개키 | 기기에서 "승인" 응답 | 기기 키가 없으면 응답을 위조할 수 없다 |
 | FIDO2·Passkey | 사용자 **공개키** | 개인키로 만든 서명 | 공개키만으로는 서명을 만들 수 없다 |
 | 클라이언트 인증서 | 신뢰하는 CA(Certificate Authority) 또는 인증서 | 개인키로 만든 서명 + 인증서 | 공개 정보뿐이라 직접 피해는 없다 |
@@ -41,7 +41,7 @@
 | 추측·재사용 | 비밀을 맞히거나 다른 곳에서 유출된 값을 그대로 쓴다 | Brute Force, Password Spraying, Credential Stuffing |
 | 전달 경로 가로채기 | 코드가 사용자에게 가는 길목을 가로챈다 | SIM(Subscriber Identity Module) 바꿔치기(SIM Swap), 통신망 가로채기, 이메일 계정 탈취(Account Takeover) |
 | 실시간 중계 (피싱) | 가짜 사이트가 사용자 입력을 받아 진짜 사이트에 즉시 넘긴다 | AiTM(Adversary-in-the-Middle) 피싱 |
-| 사용자 속이기·지치게 하기 | 사용자가 스스로 승인하게 만든다 | MFA Fatigue(Push 폭탄), 상담원 사칭 |
+| 사용자 속이기·지치게 하기 | 사용자가 스스로 승인하게 만든다 | MFA Fatigue(Push 폭탄(Push Bombing)), 상담원 사칭(Help Desk Impersonation) |
 
 ### 2.3 피싱 저항성 (Phishing Resistance)
 
@@ -71,7 +71,7 @@ OTP는 "어느 사이트에 입력하는지"를 모르는 값이라 이 공격�
 - **클라이언트 인증서(mTLS:mutual TLS)**: 서명이 그 TLS(Transport Layer Security) 연결의 핸드셰이크 내용에 묶인다. 공격자가 중간에서 연결을 끊고 새로 맺으면 서명을 재사용할 수 없다.
 - 비밀번호·SMS OTP·TOTP·단순 Push 승인은 피싱 저항성이 없다.
 
-→ 정의의 두 방식(채널 바인딩, 검증자 이름 바인딩)은 아래 5.4 참조.
+→ 정의의 두 방식(채널 바인딩(Channel Binding), 검증자 이름 바인딩(Verifier Name Binding))은 아래 5.4 참조.
 
 ## 3. 상세 (Details)
 
@@ -81,12 +81,12 @@ OTP는 "어느 사이트에 입력하는지"를 모르는 값이라 이 공격�
 
 | 예전 관행 | 현재 권고 방향 | 이유 |
 |-----------|----------------|------|
-| 대문자·숫자·특수문자 조합 강제 | 조합 규칙 대신 **충분한 길이** | 조합 규칙은 `Password1!` 같은 예측 가능한 패턴을 낳는다 |
+| 대문자·숫자·특수문자 조합 강제 | 조합 규칙(Composition Rules) 대신 **충분한 길이** | 조합 규칙은 `Password1!` 같은 예측 가능한 패턴을 낳는다 |
 | 90일마다 강제 변경 | **유출 증거가 있을 때만** 변경 | 잦은 변경은 끝자리 숫자만 바꾸는 습관을 만든다 |
-| 비밀번호 힌트·보안 질문 | 사용하지 않음 | 답이 소셜 미디어 등에서 쉽게 알려진다 |
-| 붙여넣기 금지 | 붙여넣기·비밀번호 관리자 허용 | 관리자를 쓰면 길고 고유한 비밀번호를 쓰기 쉽다 |
-| — | **유출·흔한 비밀번호 목록과 대조** | Credential Stuffing과 Password Spraying 대응 |
-| — | 로그인 시도 횟수 제한 | 온라인 무차별 대입 대응 |
+| 비밀번호 힌트(Password Hint)·보안 질문(Security Question) | 사용하지 않음 | 답이 소셜 미디어 등에서 쉽게 알려진다 |
+| 붙여넣기 금지 | 붙여넣기·비밀번호 관리자(Password Manager) 허용 | 관리자를 쓰면 길고 고유한 비밀번호를 쓰기 쉽다 |
+| — | **유출·흔한 비밀번호 목록(Breached and Commonly-used Password List, Blocklist)과 대조** | Credential Stuffing과 Password Spraying 대응 |
+| — | 로그인 시도 횟수 제한(Login Attempt Rate Limiting) | 온라인 무차별 대입 대응 |
 
 - 서버는 비밀번호를 **느린 패스워드 해시 + 고유 Salt**로 저장한다 → [Hashing & MAC 3.3 패스워드 저장](../cryptography/hashing-mac.md#33-패스워드-저장)
 - 비밀번호는 **사이트마다 다르게** 쓰는 것이 핵심이다. 한 사이트 유출이 다른 사이트 탈취로 이어지는 것이 Credential Stuffing이다.
@@ -102,7 +102,7 @@ OTP는 "어느 사이트에 입력하는지"를 모르는 값이라 이 공격�
   - **번호 재할당**: 해지된 번호가 다른 사람에게 넘어가면 그 사람이 코드를 받는다.
   - **이메일 OTP**는 이메일 계정 보안에 그대로 의존한다. 이메일이 털리면 함께 털린다.
   - 실시간 중계 피싱에 무력하다(2.3).
-- *NIST SP 800-63B-4*는 SMS·음성 같은 공중 전화망 기반 전달을 **제한적(Restricted) 인증 수단**으로 분류한다. 쓸 수는 있지만 조직이 그 위험을 평가해 수용해야 하고, 제한되지 않은 대체 인증 수단을 하나 이상 제공해야 하며, 사용자에게 위험과 대안이 있다는 사실을 알려야 한다.
+- *NIST SP 800-63B-4*는 SMS·음성 같은 공중 전화망(PSTN) 기반 전달을 **제한적(Restricted) 인증 수단**으로 분류한다. 쓸 수는 있지만 조직이 그 위험을 평가해 수용해야 하고, 제한되지 않은 대체 인증 수단(Alternative Authenticator)을 하나 이상 제공해야 하며, 사용자에게 위험과 대안이 있다는 사실을 알려야 한다.
 
 ### 3.3 TOTP / HOTP — 인증 앱의 6자리 코드
 
@@ -119,7 +119,7 @@ Google Authenticator 같은 인증 앱이 쓰는 방식이다. 등록할 때 QR(
   - 실시간 중계 피싱에 무력하다(2.3).
   - 서버가 공유 키를 갖고 있으므로 **서버 DB(Database) 유출 시 공격자가 코드를 만들 수 있다.** 공유 키는 패스워드처럼 해시할 수 없고(원래 값이 있어야 계산 가능), 암호화해 저장해야 한다.
   - 등록 QR 코드가 노출되면 키가 그대로 복제된다.
-- 서버는 같은 코드의 재사용을 막고, 시계 오차를 고려해 앞뒤 한 구간 정도만 허용한다.
+- 서버는 같은 코드의 재사용을 막고, 시계 오차(Clock Drift)를 고려해 앞뒤 한 구간 정도만 허용한다.
 
 ### 3.4 Push 승인
 
@@ -139,7 +139,7 @@ Google Authenticator 같은 인증 앱이 쓰는 방식이다. 등록할 때 QR(
 
 ### 3.5 인증서 기반 인증
 
-사용자나 기기가 **개인키와 인증서**를 갖고, 서버가 인증서 체인과 서명을 검증한다.
+사용자나 기기가 **개인키와 인증서**를 갖고, 서버가 인증서 체인(Certificate Chain)과 서명을 검증한다.
 
 | 형태 | 쓰는 곳 |
 |------|---------|
@@ -148,7 +148,7 @@ Google Authenticator 같은 인증 앱이 쓰는 방식이다. 등록할 때 QR(
 | 기기 인증서 | 회사 관리 기기만 사내 시스템에 접속 허용 |
 
 - **장점**: 피싱 저항성이 있고(2.3), 서버는 공개 정보만 갖는다.
-- **약점**: 인증서 발급·갱신·폐기 운영 부담이 크다. 개인키가 파일로 저장되어 복사 가능하면 탈취 위험이 있으므로, 스마트카드·TPM(Trusted Platform Module) 같은 하드웨어에 **추출 불가능하게** 두는 것이 바람직하다.
+- **약점**: 인증서 발급·갱신·폐기 운영 부담이 크다. 개인키가 파일로 저장되어 복사 가능하면 탈취 위험이 있으므로, 스마트카드·TPM(Trusted Platform Module) 같은 하드웨어에 **추출 불가능(Non-exportable)하게** 두는 것이 바람직하다.
 - 인증서 검증 원리는 [PKI & Certificates](pki-certificates.md), mTLS 동작은 [TLS Overview 3.4 mTLS — 클라이언트도 인증서로 인증](../cryptography/tls-overview.md#34-mtls--클라이언트도-인증서로-인증)에서 다룬다.
 
 ### 3.6 FIDO2 · Passkey
@@ -158,14 +158,14 @@ Passkey는 이 자격 증명을 비밀번호 대신 쓰는 형태로, 클라우�
 
 - 피싱 저항성(2.3), 서버 유출 안전(2.1), 사이트별 키로 인한 재사용 불가를 동시에 갖춘다.
 - 생체 인증은 서버로 가지 않고 **기기 안에서 개인키 사용을 허락하는 용도**로만 쓰인다.
-- 등록·인증 흐름, 동기화 Passkey와 기기 고정 Passkey의 차이는 [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md)에서 다룬다.
+- 등록·인증 흐름(Registration and Authentication Ceremonies), 동기화 Passkey(Synced Passkey)와 기기 고정 Passkey(Device-bound Passkey)의 차이는 [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md)에서 다룬다.
 
 ### 3.7 MFA 조합과 Risk-based 인증
 
 **MFA는 요소의 개수보다 조합의 질이 중요하다.** 비밀번호 + SMS OTP는 MFA지만, 둘 다 실시간 피싱에 뚫린다.
 피싱 저항성이 있는 수단을 하나라도 포함해야 피싱에 버티는 MFA가 된다.
 
-**Risk-based 인증(Adaptive Authentication)** 은 매번 같은 강도로 묻지 않고, 로그인 상황의 위험도에 따라 추가 인증을 요구한다.
+**Risk-based 인증(Adaptive Authentication)** 은 매번 같은 강도로 묻지 않고, 로그인 상황의 위험도에 따라 추가 인증(Step-up Authentication)을 요구한다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -188,15 +188,15 @@ flowchart LR
 
 - Risk-based 인증은 **MFA를 대체하지 않는다.** 위험이 "낮음"으로 잘못 판정되면 그대로 통과되므로, 기본 인증 수단 자체도 충분히 강해야 한다.
 - 민감한 작업 직전에 다시 인증을 요구하는 Step-up은 세션이 탈취된 경우의 피해를 줄인다.
-- 위험 신호를 조합하는 조건부 접근과 지속적 접근 평가의 설계는 [Identity-Centric Architecture](../security-architecture/identity-centric-architecture.md)에서, Zero Trust 접근 결정 구조는 [Zero Trust](../security-architecture/zero-trust.md)에서 다룬다.
+- 위험 신호를 조합하는 조건부 접근과 지속적 접근 평가(Continuous Access Evaluation)의 설계는 [Identity-Centric Architecture](../security-architecture/identity-centric-architecture.md)에서, Zero Trust 접근 결정 구조는 [Zero Trust](../security-architecture/zero-trust.md)에서 다룬다.
 
 ### 3.8 계정 복구 — 가장 약한 고리
 
-[Identity Fundamentals](identity-fundamentals.md)에서 본 것처럼 계정 복구는 신원 증명을 다시 하는 절차다. **복구 수단이 로그인 수단보다 약하면, 전체 강도는 복구 수단 수준으로 떨어진다.**
+[Identity Fundamentals](identity-fundamentals.md)에서 본 것처럼 계정 복구(Account Recovery)는 신원 증명을 다시 하는 절차다. **복구 수단이 로그인 수단보다 약하면, 전체 강도는 복구 수단 수준으로 떨어진다.**
 
 - Passkey를 도입해도 "SMS로 비밀번호 재설정"이 남아 있으면 공격자는 SMS 경로를 노린다.
 - 복구 코드(Recovery Code)는 한 번만 쓰게 하고, 해시해 저장한다.
-- 인증 수단 추가·삭제, 전화번호·이메일 변경은 **기존 강한 수단으로 재인증**한 뒤에만 허용하고, 기존 연락처로 알림을 보낸다.
+- 인증 수단 추가·삭제, 전화번호·이메일 변경은 **기존 강한 수단으로 재인증(Reauthentication)**한 뒤에만 허용하고, 기존 연락처로 알림을 보낸다.
 
 ### 3.9 공격 저항성 비교
 
@@ -220,7 +220,7 @@ flowchart LR
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | 비밀번호 조합 규칙·주기 변경 강제 | 예측 가능한 패턴, 재사용 증가 | 길이 기준 + 유출 목록 대조, 유출 시에만 변경 |
-| 유출 비밀번호 대조·시도 제한 없음 | Credential Stuffing, Password Spraying 성공 | 유출 목록 대조, 계정·IP별 시도 제한, 이상 탐지 |
+| 유출 비밀번호 대조·시도 제한 없음 | Credential Stuffing, Password Spraying 성공 | 유출 목록 대조, 계정·IP별 시도 제한, 이상 탐지(Anomaly Detection) |
 | 패스워드를 빠른 해시나 평문으로 저장 | 유출 시 대량 복원 | 느린 패스워드 해시 + 고유 Salt |
 | SMS OTP를 고위험 계정의 유일한 2차 수단으로 사용 | SIM 바꿔치기로 계정 탈취 | 관리자·고위험 계정은 FIDO2·인증서 |
 | "MFA 적용했으니 피싱 안전" 판단 | AiTM 피싱으로 OTP·세션 탈취(Session Hijacking) | 피싱 저항성 수단 도입, 세션 탈취 탐지 |
@@ -238,17 +238,17 @@ flowchart LR
 
 ### 5.1 *NIST SP 800-63B-4*의 비밀번호 요구사항
 
-*NIST SP 800-63B-4*는 이전 판의 Memorized Secret 대신 Password라는 용어를 쓰며, 비밀번호에 대해 다음을 요구한다. 규범 수준은 SHALL(반드시), SHALL NOT(금지), SHOULD(권고)로 구분한다.
+*NIST SP 800-63B-4*는 이전 판의 Memorized Secret 대신 Password라는 용어를 쓰며, 비밀번호에 대해 다음을 요구한다. 규범 수준(Requirement Level)은 SHALL(반드시), SHALL NOT(금지), SHOULD(권고)로 구분한다.
 
 | 항목 | 요구 | 수준 |
 |------|------|:---:|
-| 최소 길이 (단일 요소) | 15자 이상 | SHALL |
+| 최소 길이 (단일 요소(Single-Factor)) | 15자 이상 | SHALL |
 | 최소 길이 (MFA의 한 요소) | 8자 이상 | SHALL |
 | 최대 길이 | 64자 이상 허용 | SHOULD |
 | 문자 종류 | 출력 가능한 ASCII(American Standard Code for Information Interchange) 문자·공백·Unicode 허용 | SHOULD |
 | 조합 규칙 | 대·소문자·숫자·특수문자 조합 강제 금지 | SHALL NOT |
 | 주기적 변경 | 정기 변경 강제 금지 | SHALL NOT |
-| 침해 증거가 있을 때 | 변경 요구 | SHALL |
+| 침해 증거(Evidence of Compromise)가 있을 때 | 변경 요구 | SHALL |
 | 차단 목록(Denylist) | 흔하거나 예상 가능하거나 유출된 비밀번호 차단 | SHALL |
 | 힌트·지식 기반 질문(KBA:Knowledge-Based Authentication) | 사용 금지 | SHALL NOT |
 | 비밀번호 관리자·자동 입력 | 허용 | SHALL |
@@ -269,7 +269,7 @@ flowchart LR
 
 - 차이에 주의한다. AAL2는 피싱 저항 수단을 **선택지로 제공**해야 하는 수준이고, AAL3는 실제 인증이 **피싱 저항성을 충족**해야 하는 수준이다.
 
-- 생체 정보는 단독 인증 수단으로 인정되지 않고, 보안 키·스마트카드의 지문 확인처럼 물리적 인증 수단을 활성화하는 요소로만 쓰인다.
+- 생체 정보는 단독 인증 수단으로 인정되지 않고, 보안 키·스마트카드의 지문 확인처럼 물리적 인증 수단(Physical Authenticator)을 활성화하는 요소로만 쓰인다.
 - 이메일은 별도 채널(Out-of-Band) 인증 수단으로 쓸 수 없다. 이메일 주소 확인 코드나 계정 복구 코드는 로그인 인증과 별개의 절차로 구분한다.
 - IAL·AAL·FAL 체계 전체는 [Identity Fundamentals](identity-fundamentals.md)의 심화 절에 정리되어 있다.
 
@@ -284,7 +284,7 @@ flowchart LR
 | 잘라내기 | 마지막 바이트로 위치를 정해 31비트 추출 (Dynamic Truncation) | HOTP와 동일 |
 | 출력 | 추출값 mod 10^자리수 (6자리가 대표적, *RFC 4226*은 6~8자리 권고) | HOTP와 동일 |
 
-- TOTP는 HOTP의 카운터 자리에 시간 구간 번호를 넣은 것이다. 30초는 기본값이며, 구현에 따라 다른 간격을 쓸 수 있다.
+- TOTP는 HOTP의 카운터 자리에 시간 구간 번호(Time Step)를 넣은 것이다. 30초는 기본값이며, 구현에 따라 다른 간격을 쓸 수 있다.
 - HMAC-SHA-1의 사용은 HMAC 구조상 SHA-1 충돌 문제와 직접 관련되지 않는다 → [Hashing & MAC](../cryptography/hashing-mac.md)
 - 두 RFC는 Informational 문서다.
 

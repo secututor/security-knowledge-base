@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, IT=Information Technology, NIST=미국 국립표준기술연구소, ISO=국제표준화기구, IEC=국제전기기술위원회, LLM=Large Language Model, SSO=Single Sign-On, CASB=Cloud Access Security Broker, RACI=Responsible·Accountable·Consulted·Informed
 
-조직이 AI를 **어디에 쓰고, 누가 승인하고, 누가 책임지며, 문제가 생기면 어떻게 멈추는지**를 정하는 체계의 기초를 다루는 문서다. 법·표준의 세부(02~04), 위험 평가(Risk Assessment, 05), 감독·감사(07)는 뒤 문서에서 다루고, 이 문서는 그 모두가 올라서는 **기본 구조**(정책, 사용 사례 목록, 역할, 그림자 AI)를 설명한다. 개요 지도는 [AI Governance & Risk](README.md)에 있다.
+조직이 AI를 **어디에 쓰고, 누가 승인하고, 누가 책임지며, 문제가 생기면 어떻게 멈추는지**를 정하는 체계의 기초를 다루는 문서다. 법·표준의 세부(02~04), 위험 평가(Risk Assessment, 05), 감독·감사(07)는 뒤 문서에서 다루고, 이 문서는 그 모두가 올라서는 **기본 구조**(정책, 사용 사례 목록(Use Case Inventory), 역할, 그림자 AI(Shadow AI))를 설명한다. 개요 지도는 [AI Governance & Risk](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -34,7 +34,7 @@ AI 거버넌스가 새로운 체계는 아니다. 다만 전통적인 IT 시스�
 | 개인·사회에 미치는 영향 | 편향·차별·허위 정보처럼 기술 결함이 아닌 영향도 위험 | 영향 평가, 이해관계자 고려 → [AI Risk & Impact Assessment](ai-risk-impact-assessment.md) |
 | 외부 의존과 공급망 | AI의 본질적 특성이라기보다, 구성·배포 방식에 따라 외부 모델·데이터·API·클라우드 서비스에 의존하면서 생기는 공급망·서비스 연속성·정보보호 위험 | 제3자 실사(Due Diligence), 계약, 변경 통지 → [AI Third-Party & Supply Chain Governance](ai-third-party-supply-chain-governance.md) |
 
-- *NIST AI RMF 1.0*은 AI 위험을 기술 요소만이 아니라 사회적 맥락과 인간 행동이 결합된 **사회기술적(socio-technical)** 위험으로 보고, AI 위험 관리를 조직의 전사적 위험 관리에 통합하도록 권한다 → [NIST AI Risk Management Framework](nist-ai-rmf.md).
+- *NIST AI RMF 1.0*은 AI 위험을 기술 요소만이 아니라 사회적 맥락과 인간 행동이 결합된 **사회기술적(socio-technical)** 위험으로 보고, AI 위험 관리를 조직의 전사적 위험 관리(Enterprise Risk Management)에 통합하도록 권한다 → [NIST AI Risk Management Framework](nist-ai-rmf.md).
 - 그래서 AI 거버넌스는 기존 [Security Governance Fundamentals](../../security-fundamentals/governance-risk-compliance/security-governance-fundamentals.md)의 정책·역할·위험·감사 구조를 **그대로 쓰고** 위 특성을 반영해 확장한다.
 
 ### 2.2 거버넌스의 계층
@@ -51,7 +51,7 @@ flowchart TB
     E --> A
 ```
 
-텍스트 설명: 통치기구와 경영진이 AI 활용의 방향과 위험 수용(Risk Acceptance) 범위를 정한다. 이를 AI 거버넌스 체계(정책·역할·승인)가 구체화하고, 사용 사례 소유자가 위험을 평가하며 운영한다. 개발·보안·운영 팀이 통제를 구현하고, 독립 감사가 증거를 확인해 결과를 다시 경영진에 보고한다.
+텍스트 설명: 통치기구(Governing Body)와 경영진이 AI 활용의 방향과 위험 수용(Risk Acceptance) 범위를 정한다. 이를 AI 거버넌스 체계(정책·역할·승인)가 구체화하고, 사용 사례 소유자가 위험을 평가하며 운영한다. 개발·보안·운영 팀이 통제를 구현하고, 독립 감사가 증거를 확인해 결과를 다시 경영진에 보고한다.
 
 | 계층 | 핵심 질문 |
 |------|---------|
@@ -221,7 +221,7 @@ RACI(Responsible·Accountable·Consulted·Informed) 방식으로 주요 결정�
 | *ISO/IEC 38507* | 통치기구의 AI 활용 감독 지침(명칭·역할만 인용) |
 | *ISO/IEC 42001* | AI 관리체계의 정책·역할·운영 요구(명칭·역할만 인용) → [*ISO/IEC 42001* AI Management System](iso-iec-42001-ai-management-system.md) |
 | *ISO/IEC 22989* | AI 개념·용어의 공통 언어 |
-| *ISO/IEC 5338* | AI 시스템 수명주기 프로세스. 통치기구 감독(*ISO/IEC 38507*)과 관리체계(*ISO/IEC 42001*)를 실제 개발·획득·운영 프로세스로 연결하는 관점(명칭·역할만 인용) |
+| *ISO/IEC 5338* | AI 시스템 수명주기 프로세스(Life Cycle Processes). 통치기구 감독(*ISO/IEC 38507*)과 관리체계(*ISO/IEC 42001*)를 실제 개발·획득·운영 프로세스로 연결하는 관점(명칭·역할만 인용) |
 
 ## 관련 문서
 

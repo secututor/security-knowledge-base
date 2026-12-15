@@ -6,7 +6,7 @@
 기술 구조가 아무리 견고해도 건물 출입 불가, 핵심 공급자 중단, 대규모 랜섬웨어처럼 업무 전체가 흔들리는 상황은 생긴다. 이때 필요한 것은 사고 중에 처음 내리는 판단이 아니라 미리 합의하고 연습한 우선순위·전략·절차다.
 중심 질문은 **업무가 감당할 수 있는 중단 한계를 알고, 그 안에 복구할 수 있는 전략과 계획을 갖추었으며, 그것이 실제로 동작함을 시험으로 확인했는가**다.
 
-> **구분 주의**: 장애에도 버티고 공격자가 지울 수 없는 백업·격리 복구 환경을 만드는 **기술 설계**는 [Resilience & Recovery](../security-architecture/resilience-recovery.md)에, 보안 사고(Security Incident)의 탐지·격리·근절은 [Incident Response](../security-operations/incident-response.md)에 있다.
+> **구분 주의**: 장애에도 버티고 공격자가 지울 수 없는 백업·격리 복구 환경(Isolated Recovery Environment)을 만드는 **기술 설계**는 [Resilience & Recovery](../security-architecture/resilience-recovery.md)에, 보안 사고(Security Incident)의 탐지·격리·근절은 [Incident Response](../security-operations/incident-response.md)에 있다.
 > 이 영역은 그 위에서 **어떤 업무를 얼마 안에 되살려야 하는지 정하고, 그에 맞는 복구 전략(Recovery Strategy)·계획·조직·시험을 갖추는 일**을 다룬다.
 
 ---
@@ -17,10 +17,10 @@
 
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 프로그램 (Program) | 누가 책임지고, 어디까지 다루는가? | 경영진 후원, 정책·범위, 역할과 조직, 계획 체계(업무 연속성·재해 복구(DR:Disaster Recovery)·위기 소통 등) | [01](business-continuity-fundamentals.md) |
+| 프로그램 (Program) | 누가 책임지고, 어디까지 다루는가? | 경영진 후원(Executive Sponsorship), 정책·범위, 역할과 조직, 계획 체계(업무 연속성·재해 복구(DR:Disaster Recovery)·위기 소통(Crisis Communications) 등) | [01](business-continuity-fundamentals.md) |
 | 분석 (Analysis) | 무엇이 멈추면 안 되고, 얼마나 버틸 수 있는가? | 업무 영향 분석(BIA:Business Impact Analysis), 중단 한계와 복구 목표, 중요 자원, 외부 의존성, 연속성 관점의 위험 평가(Risk Assessment) | [02](business-impact-analysis.md) |
-| 전략 (Strategy) | 어디서, 무엇으로 이어 가는가? | 백업 저장 전략, 대체 시설(Alternate Site, 복구 사이트)과 상호 지원 협약(Reciprocal Agreement), 다중 처리 사이트, 고가용성(HA:High Availability)·내결함성(Fault Tolerance)의 선택, 비용과 복구 목표의 균형 | [03](recovery-strategies.md) |
-| 계획 (Plan) | 사고가 나면 누가 무엇을 하는가? | 계획 발동, 비상 대응과의 연계, 대응 조직과 인원, 소통 방법, 피해 평가, 복구와 원래 환경으로의 복귀, 교육과 인식, 교훈 | [04](bc-dr-plans.md) |
+| 전략 (Strategy) | 어디서, 무엇으로 이어 가는가? | 백업 저장 전략, 대체 시설(Alternate Site, 복구 사이트)과 상호 지원 협약(Reciprocal Agreement), 다중 처리 사이트(Multiple Processing Sites), 고가용성(HA:High Availability)·내결함성(Fault Tolerance)의 선택, 비용과 복구 목표의 균형 | [03](recovery-strategies.md) |
+| 계획 (Plan) | 사고가 나면 누가 무엇을 하는가? | 계획 발동(Plan Activation), 비상 대응(Emergency Response)과의 연계, 대응 조직과 인원, 소통 방법, 피해 평가(Damage Assessment), 복구와 원래 환경으로의 복귀, 교육과 인식, 교훈 | [04](bc-dr-plans.md) |
 | 시험 (Testing·Exercise) | 계획이 실제로 동작하는가? | 계획 문서 검토, 토론형 훈련(Tabletop·Walk-through), 모의 훈련(Simulation), 실제 전환 시험(Parallel·Full Interruption), 시험 결과 소통 | [05](bc-dr-testing-exercises.md) |
 | 개선 (Improvement) | 바뀐 환경에 계획이 맞는가? | 시험·실제 사고의 교훈 반영, 변경 시 재검토, 계획 유지 관리 | [04](bc-dr-plans.md), [05](bc-dr-testing-exercises.md) |
 
@@ -72,11 +72,11 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Business Continuity Fundamentals](business-continuity-fundamentals.md) | 업무 연속성·재해 복구·사고 대응·위기 관리의 관계, 업무 연속성 관리 프로그램(정책·범위·경영진 후원·역할), 계획 체계와 계획 유형, 업무 연속성 수명주기, 법·규제·계약상 요구의 위치 | 핵심 |
-| 02 | [Business Impact Analysis](business-impact-analysis.md) | 업무 영향 분석의 절차, 중요 업무와 지원 자원 식별, 영향 기준(재무·법·평판·안전), 중단 한계와 복구 목표의 도출(MTD(Maximum Tolerable Downtime)·RTO(Recovery Time Objective)·RPO(Recovery Point Objective) 관계), 복구 우선순위, 외부 의존성(공급자·클라우드·통신·전력)과 집중 위험, 위험 평가와의 차이 | 핵심 |
+| 02 | [Business Impact Analysis](business-impact-analysis.md) | 업무 영향 분석의 절차, 중요 업무와 지원 자원 식별, 영향 기준(재무·법·평판·안전), 중단 한계와 복구 목표의 도출(MTD:Maximum Tolerable Downtime·RTO:Recovery Time Objective·RPO:Recovery Point Objective 관계), 복구 우선순위(Recovery Priorities), 외부 의존성(공급자·클라우드·통신·전력)과 집중 위험(Concentration Risk), 위험 평가와의 차이 | 핵심 |
 | 03 | [Recovery Strategies](recovery-strategies.md) | 백업 저장 전략(온사이트·오프사이트·클라우드, 백업 방식과 주기), 대체 시설(Cold·Warm·Hot·Mobile Site 등)과 상호 지원 협약(Reciprocal Agreement)·자원과 처리 용량 확보 협약, 다중 처리 사이트, 고가용성·QoS(Quality of Service)·내결함성의 선택, 인력·시설·공급자 대체 전략, 비용과 복구 목표의 균형 | 핵심 |
-| 04 | [BC & DR Plans](bc-dr-plans.md) | 업무 연속성 계획과 재해 복구 계획의 구성, 계획 발동과 선언 기준, 비상 대응·인명 안전 계획과의 연계, 대응 조직·인원·대체자, 소통 방법과 연락 체계, 피해 평가, 복구·복원과 원래 환경으로의 복귀(실무 용어 Failback), 교육과 인식, 교훈과 계획 유지 관리 | 핵심 |
+| 04 | [BC & DR Plans](bc-dr-plans.md) | 업무 연속성 계획과 재해 복구 계획의 구성, 계획 발동과 선언 기준, 비상 대응·인명 안전(Life Safety) 계획과의 연계, 대응 조직·인원·대체자, 소통 방법과 연락 체계, 피해 평가, 복구·복원과 원래 환경으로의 복귀(실무 용어 Failback), 교육과 인식, 교훈과 계획 유지 관리 | 핵심 |
 | 05 | [BC & DR Testing & Exercises](bc-dr-testing-exercises.md) | 시험·훈련·연습의 구분, 시험 방법의 분류(계획 문서 검토(Read-through·Checklist), 토론형 Tabletop·Walk-through, Simulation, 실제 전환을 수반하는 Parallel·Full Interruption)와 운영 영향·위험·비용, 자료마다 다른 분류 수준, 시험 계획(목표·범위·안전장치·성공 기준), 결과 기록과 이해관계자·규제 기관 소통, 개선 반영 | 핵심 |
-| 06 | [Business Continuity in Practice](business-continuity-in-practice.md) | Web·Cloud·5G·AI의 연속성 적용, 클라우드 사업자 장애와 공동 책임, 점검 방법 | 확장 |
+| 06 | [Business Continuity in Practice](business-continuity-in-practice.md) | Web·Cloud·5G·AI의 연속성 적용, 클라우드 사업자 장애와 공동 책임(Shared Responsibility), 점검 방법 | 확장 |
 
 - **핵심 과정(01~05)**: 프로그램을 세우고, 업무 영향과 복구 목표를 정하고, 목표를 충족할 전략을 고르고, 계획으로 문서화하고, 시험으로 확인하는 흐름을 다룬다.
 - **확장 과정(06)**: 영역별 적용과 점검으로 잇는다.
@@ -88,11 +88,11 @@ flowchart LR
 |------|------------|
 | 복구 목표(MTD·RTO·RPO) | [Resilience & Recovery 2.3 목표 시간과 목표 시점](../security-architecture/resilience-recovery.md#23-목표-시간과-목표-시점)은 용어와 설계 입력으로서의 의미, 02는 업무 영향 분석에서 값을 도출·합의하는 방법과 시스템 간 의존 관계 반영 |
 | 백업 | [Resilience & Recovery 3.2 백업과 격리](../security-architecture/resilience-recovery.md#32-백업과-격리)는 공격자가 지울 수 없게 하는 격리·변경 불가·자격 증명(Credential) 분리, 03은 복구 목표에 맞는 저장 위치·방식·주기의 선택, [Data Retention & Disposal](../asset-data-security/data-retention-disposal.md)은 백업의 보존 기간(Retention Period)과 삭제 |
-| 가용성 설계 | [Resilience & Recovery 3.1 가용성 설계](../security-architecture/resilience-recovery.md#31-가용성-설계)는 이중화·기능 축소·차단기 같은 설계 패턴, 03은 복구 전략으로서 어느 수준의 가용성을 고를지와 비용 |
+| 가용성 설계 | [Resilience & Recovery 3.1 가용성 설계](../security-architecture/resilience-recovery.md#31-가용성-설계)는 이중화(Redundancy)·기능 축소(Graceful Degradation)·차단기(Circuit Breaker) 같은 설계 패턴, 03은 복구 전략으로서 어느 수준의 가용성을 고를지와 비용 |
 | 복구 절차 | [Resilience & Recovery 3.3 복구 설계](../security-architecture/resilience-recovery.md#33-복구-설계)는 침해 후 신뢰할 수 있는 상태로 재구축하는 기술 순서, 04는 계획 발동·조직·소통·정상 복귀를 포함한 조직의 절차 |
 | 사고 대응 | [Incident Response](../security-operations/incident-response.md)는 보안 사고의 분석·격리·근절과 증거 보존(Evidence Preservation), 04는 사고가 업무 중단으로 커질 때의 계획 발동과 재해 복구로의 전환 |
-| 시험 | [Resilience & Recovery 3.6 복원력 시험](../security-architecture/resilience-recovery.md#36-복원력-시험)은 복원·전환·장애 주입 같은 기술 시험, 05는 계획 전체와 조직을 대상으로 하는 시험·훈련 프로그램 |
-| 공급자 | [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)는 공급자 위험 평가·계약·지속 모니터링, 02는 업무가 의존하는 공급자의 식별과 집중 위험, 03은 대체 공급자 전략 |
+| 시험 | [Resilience & Recovery 3.6 복원력 시험](../security-architecture/resilience-recovery.md#36-복원력-시험)은 복원·전환·장애 주입(Fault Injection) 같은 기술 시험, 05는 계획 전체와 조직을 대상으로 하는 시험·훈련 프로그램 |
+| 공급자 | [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)는 공급자 위험 평가·계약·지속적 모니터링(Continuous Monitoring), 02는 업무가 의존하는 공급자의 식별과 집중 위험, 03은 대체 공급자 전략 |
 | 교육 | [Security Awareness & Training](../governance-risk-compliance/security-awareness-training.md)은 교육 프로그램 일반, 04는 계획 역할자에 대한 연속성 교육과 인식 |
 | 비상 대응과 인명 안전 | 대피·시설 비상 관리·근무자 안전의 구체적 절차는 [Physical Security](../physical-security/README.md). 이 영역도 인명 안전을 최우선 전제로 두며, 안전 확보 이후의 업무 지속·복구와 함께 비상 대응에서 업무 재개로 넘어가는 연계(직원 연락, 대체 근무 장소)를 다룬다 |
 
@@ -132,7 +132,7 @@ flowchart LR
 | 정보보안 통제 | *ISO/IEC 27002:2022* — 통제 "Information security during disruption"(중단 중에도 적절한 정보보안 수준 유지)과 "ICT readiness for business continuity"(업무 연속성 목표에 따른 ICT 준비의 계획·구현·유지·시험) 등의 통제 지침. 유료 표준 | [01](business-continuity-fundamentals.md), [03](recovery-strategies.md) |
 | 정보 시스템 비상 계획 | *NIST SP 800-34 Rev. 1* — 미국 연방 정보 시스템의 비상 계획(Contingency Planning) 지침. 계획 유형, 업무 영향 분석, 예방 통제, 복구 전략, 계획 작성, 시험·훈련·유지 관리의 틀. 오래된 정식판 | [01](business-continuity-fundamentals.md)~[05](bc-dr-testing-exercises.md) |
 | 시험·교육·훈련 | *NIST SP 800-84* — IT 계획과 역량을 위한 시험·교육·훈련(TT&E:Test, Training, and Exercise) 프로그램의 설계·개발·수행·평가 지침. 오래된 정식판 | [05](bc-dr-testing-exercises.md) |
-| 사이버 사고 복구 | *NIST SP 800-184* — 사이버 사고 이후 복구 계획, 플레이북 개발, 시험, 개선 | [04](bc-dr-plans.md) |
+| 사이버 사고 복구(Cybersecurity Event Recovery) | *NIST SP 800-184* — 사이버 사고 이후 복구 계획, 플레이북 개발, 시험, 개선 | [04](bc-dr-plans.md) |
 | 사이버보안 프레임워크 | NIST CSF(Cybersecurity Framework) 2.0 — 사고로 영향을 받은 자산과 운영을 복원하는 복구(Recover) 기능. 사고 복구 계획 실행(복원 전 백업 무결성 확인 포함)과 복구 소통 | [04](bc-dr-plans.md) |
 
 - 표준마다 성격이 다르다. *ISO 22301*은 인증 가능한 관리 체계 요구사항이고, *ISO 22313*·*ISO/TS 22317*·*ISO/IEC 27031*은 지침이다. *NIST SP 800-34 Rev. 1*·*SP 800-84*는 미국 연방 기관과 정보 시스템을 대상으로 한 지침이다. 민간 조직도 계획·시험의 틀로 참고할 수 있지만, 연방 기관에 대한 적용 맥락과는 구분한다.
@@ -148,7 +148,7 @@ flowchart LR
 - **가용성 설계 패턴, 백업 격리·변경 불가 저장(Immutable Storage), 침해 후 재구축 순서, 랜섬웨어 대비 구조, 장애 시 안전한 동작** → [Resilience & Recovery](../security-architecture/resilience-recovery.md)
 - **보안 사고의 탐지·분석·격리·근절, 디지털 포렌식(Digital Forensics)과 증거 보존** → [Incident Response](../security-operations/incident-response.md)
 - **개별 위험의 식별·평가·점수·처리** → [Risk Assessment](../threat-modeling/risk-assessment.md), [Risk Treatment](../threat-modeling/risk-treatment.md)
-- **공급자 위험 평가, 계약 조항, 지속 모니터링** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
+- **공급자 위험 평가, 계약 조항, 지속적 모니터링** → [Personnel & Third-Party Security](../governance-risk-compliance/personnel-third-party-security.md)
 - **백업·복제본의 보존 기간과 삭제** → [Data Retention & Disposal](../asset-data-security/data-retention-disposal.md)
 - **키 백업과 복구** → [Key Management](../cryptography/key-management.md)
 - **시설 설계, 전원·공조·화재 대비, 대피·시설 비상 관리의 구체적 절차** → [Physical Security](../physical-security/README.md). 인명 안전을 최우선 전제로 두는 것과 비상 대응에서 업무 재개로의 연계는 이 영역에서도 다룬다
@@ -159,7 +159,7 @@ flowchart LR
 
 | 영역 | 연결되는 업무 연속성 개념 |
 |------|--------------------------|
-| Cloud | 고객은 일반적으로 업무별 복구 목표(RTO·RPO), 데이터 백업·복구 정책과 시험, 사업자 장애 시 대체 경로를 정한다. 데이터와 신원(Identity) 관리 책임은 서비스 유형과 관계없이 고객에게 남고, 그 밖의 책임 범위는 IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)와 서비스마다 다르다. 가용 영역·다중 지역 배포·백업은 사업자가 기능을 제공해도 고객이 요구에 맞게 선택·구성해야 하며, 구성 오류, 데이터 손상, 계정 침해, 사업자 공통 장애와 지역 단위 장애까지 해결하지는 않는다. 사업자의 연속성 역량은 계약·SLA(Service Level Agreement)·공개 보증 보고서(Assurance Report)로 확인하되, 계약상 복구 약정과 실제 기술적 복구 능력은 구분한다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 고객은 일반적으로 업무별 복구 목표(RTO·RPO), 데이터 백업·복구 정책과 시험, 사업자 장애 시 대체 경로를 정한다. 데이터와 신원(Identity) 관리 책임은 서비스 유형과 관계없이 고객에게 남고, 그 밖의 책임 범위는 IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)와 서비스마다 다르다. 가용 영역·다중 지역 배포(Multi-Region Deployment)·백업은 사업자가 기능을 제공해도 고객이 요구에 맞게 선택·구성해야 하며, 구성 오류, 데이터 손상, 계정 침해, 사업자 공통 장애와 지역 단위 장애까지 해결하지는 않는다. 사업자의 연속성 역량은 계약·SLA(Service Level Agreement)·공개 보증 보고서(Assurance Report)로 확인하되, 계약상 복구 약정과 실제 기술적 복구 능력은 구분한다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 망 장애·재난 시 통신 서비스의 지속, 코어 NF(Network Function)의 지역 이중화, 운영관리망과 공급자 지원 체계의 연속성 → [5G Security](../../5g-security/README.md) |
 | AI | 외부 모델 서비스 의존과 대체 경로, 모델·학습 데이터(Training Data)·설정의 복구, 오염된 모델을 되돌리는 절차 → [AI Security](../../ai-security/README.md) |
 | Web·개발 | 배포 파이프라인과 코드 저장소의 복구, 외부 API 의존의 장애 대비 → [Secure Development](../secure-development/README.md) |

@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, ML=Machine Learning, LLM=Large Language Model, RAN=Radio Access Network, O-RAN=Open RAN, RIC=RAN Intelligent Controller, NWDAF=Network Data Analytics Function, MDA=Management Data Analytics, NF=Network Function, KPI=Key Performance Indicator, 3GPP=3rd Generation Partnership Project, NSA=미국 국가안보국, CISA=미국 사이버보안·인프라보안국
 
-Telecom AI Security 하위 영역의 앞선 네 문서를 **실제 통신망 점검에 어떻게 쓰는가**로 잇는 문서다. 새로운 표준 사실을 더하지 않고, 위치·경계([Telecom AI Fundamentals](telecom-ai-fundamentals.md)), RAN([RAN AI/ML Security](ran-ai-ml-security.md)), 코어 분석·자동화([Network Analytics & Automation Security](network-analytics-automation-security.md)), 운영·관제([AI in Network Operations & Security](ai-network-operations-security.md))의 내용을 역할별 점검과 발견사항 정리로 묶는다. 점검 방법론 일반은 [AI Security Assessment](../ai-security-assessment/README.md)에, AI 인프라 쪽 점검은 [AI Infrastructure in Practice](../ai-infrastructure-security/ai-infrastructure-in-practice.md)에 있다.
+Telecom AI Security 하위 영역의 앞선 네 문서를 **실제 통신망 점검에 어떻게 쓰는가**로 잇는 문서다. 새로운 표준 사실을 더하지 않고, 위치·경계([Telecom AI Fundamentals](telecom-ai-fundamentals.md)), RAN([RAN AI/ML Security](ran-ai-ml-security.md)), 코어 분석·자동화([Network Analytics & Automation Security](network-analytics-automation-security.md)), 운영·관제([AI in Network Operations & Security](ai-network-operations-security.md))의 내용을 역할별 점검과 발견사항(Finding) 정리로 묶는다. 점검 방법론 일반은 [AI Security Assessment](../ai-security-assessment/README.md)에, AI 인프라 쪽 점검은 [AI Infrastructure in Practice](../ai-infrastructure-security/ai-infrastructure-in-practice.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -28,18 +28,18 @@ Telecom AI Security 하위 영역의 앞선 네 문서를 **실제 통신망 점
 | 원칙 | 의미 | 근거 문서 |
 |------|------|---------|
 | 표준 정의와 배치를 구분한다 | 규격이 기능을 정의한다는 것과 그 망에 배치·활성화되어 있다는 것은 다르다. 연구 보고서의 사용 사례는 배치된 기능이 아니다 | [01](telecom-ai-fundamentals.md) |
-| 입력을 원천별로 평가한다 | 단말 보고에서 유래한 데이터·망 기능 데이터·관리 데이터·외부 데이터의 신뢰도를 생성 주체, 전송 경로의 인증·무결성(Integrity), 수집 시점·신선도, 교차 확인으로 본다. 교차 확인하는 두 데이터가 같은 침해 노드에서 나왔으면 효과가 없으므로 원천 간 독립성도 본다 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md), [03](network-analytics-automation-security.md) |
-| 결과와 실행을 분리해 본다 | 모델·분석의 결과를 만드는 것과 그 결과로 설정을 바꾸는 것을 나눠, 실행 쪽의 권한·한계값·승인·되돌림을 따로 점검한다 | [01](telecom-ai-fundamentals.md), [03](network-analytics-automation-security.md), [04](ai-network-operations-security.md) |
+| 입력을 원천별로 평가한다 | 단말 보고에서 유래한 데이터·망 기능(NF:Network Function) 데이터·관리 데이터·외부 데이터의 신뢰도를 생성 주체, 전송 경로의 인증·무결성(Integrity), 수집 시점·신선도, 교차 확인으로 본다. 교차 확인하는 두 데이터가 같은 침해 노드에서 나왔으면 효과가 없으므로 원천 간 독립성도 본다 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md), [03](network-analytics-automation-security.md) |
+| 결과와 실행을 분리해 본다 | 모델·분석의 결과를 만드는 것과 그 결과로 설정을 바꾸는 것을 나눠, 실행 쪽의 권한·한계값·승인·되돌림(Rollback)을 따로 점검한다 | [01](telecom-ai-fundamentals.md), [03](network-analytics-automation-security.md), [04](ai-network-operations-security.md) |
 | 권한은 앱·에이전트 단위로 본다 | 플랫폼·운영 계정의 권한이 아니라 개별 앱·에이전트가 실제로 쓰는 권한을 본다. 서비스 계정(Service Account)·토큰의 소유 주체, 권한 위임·상속, 실행 시점 검증, 권한 회수, 다른 앱·에이전트와의 자격 증명(Credential) 공유 여부를 함께 본다 | [02](ran-ai-ml-security.md), [04](ai-network-operations-security.md) |
-| 멈출 수 있어야 한다 | AI 기능을 중지하거나 이전 버전으로 되돌렸을 때 기본 망 기능이 안전한 대체 동작으로 유지되는지, 성능 저하·기능 제한이 예상 범위 안인지, 전환·복구 절차가 시험되었는지 본다(같은 성능 유지를 요구하는 것은 아님) | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
+| 멈출 수 있어야 한다 | AI 기능을 중지하거나 이전 버전으로 되돌렸을 때 기본 망 기능이 안전한 대체 동작(Fallback)으로 유지되는지, 성능 저하·기능 제한이 예상 범위 안인지, 전환·복구 절차가 시험되었는지 본다(같은 성능 유지를 요구하는 것은 아님) | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
 
 ### 2.2 역할별 점검의 관점
 
-통신망 AI에는 여러 조직이 관여하므로 같은 통제라도 확인하는 주체와 증거가 다르다. 역할 구분은 [Telecom AI Fundamentals 3.4 신뢰 경계와 다중 공급자](telecom-ai-fundamentals.md#34-신뢰-경계와-다중-공급자)를 따른다. 책임 분담은 계약에 따라 다르며, 아래 표는 확인할 질문을 나눈 것이지 책임을 고정하는 것이 아니다.
+통신망 AI에는 여러 조직이 관여하므로 같은 통제라도 확인하는 주체와 증거가 다르다. 역할 구분은 [Telecom AI Fundamentals 3.4 신뢰 경계와 다중 공급자(Multi-vendor)](telecom-ai-fundamentals.md#34-신뢰-경계와-다중-공급자)를 따른다. 책임 분담은 계약에 따라 다르며, 아래 표는 확인할 질문을 나눈 것이지 책임을 고정하는 것이 아니다.
 
 | 역할 | 주로 확인하는 것 | 확인 증거의 예 |
 |------|-------------|-----------|
-| 통신사업자(망 운영자) | AI 기능 목록, 기능별 조치 수준, 앱·에이전트 권한, 대체 동작, 분석 결과 소비자 인가(Authorization) | 기능 목록, 권한 설정, 승인 기록, 중지·되돌림 시험 기록 |
+| 통신사업자(망 운영자) | AI 기능 목록, 기능별 조치 수준, 앱·에이전트 권한, 대체 동작, 분석 결과 소비자(Analytics Consumer) 인가(Authorization) | 기능 목록, 권한 설정, 승인 기록, 중지·되돌림 시험 기록 |
 | 장비·플랫폼 공급자 | 내장 모델의 갱신 경로, 끄는 방법, 데이터 사용 범위, 모델 서명·무결성 확인, 갱신 실패 시 복구, 구성요소 추적 정보, 플랫폼의 앱 격리·충돌 완화(Conflict Mitigation) 지원 | 공급자 기술 문서, 보안 시험 결과, 갱신 절차 |
 | 앱·모델 개발자 | 요구 권한의 최소화, 학습 데이터(Training Data)의 수집·사용 권한과 학습·검증·시험 데이터 분리, 오염 여부, 모델 버전과 학습 이력의 연결, 입력 검증(Input Validation), 출력 한계값, 모델 서명 | 앱 권한 선언, 학습 데이터 기록, 시험 결과 |
 | 운영·보안 관제 조직 | 운영 AI 도구의 권한·승인, 탐지 모델의 회피 시험, 자동 대응 제한 | 도구 권한 설정, 회피 시험 결과, 자동 대응 기록 |
@@ -79,9 +79,9 @@ flowchart LR
 
 | 영역 | 우선 점검 대상 | 흔히 빠지는 것 | 문서 |
 |------|------------|------------|:---:|
-| RAN·O-RAN | 앱 반입·권한, 인터페이스 보호의 실제 활성화, 단말 측정 보고에서 유래한 데이터와 E2 측정 정보의 출처·무결성·구독 범위·지표 간 일관성. 앱 간 E2 구독·제어 충돌 조정은 망 안정성 기능으로 따로 확인(보안 통제(Security Control)를 대신하지 않음) | 장비 내장 AI 기능이 목록에 없음, 앱의 실제 구독 범위 미확인 | [02](ran-ai-ml-security.md) |
-| 무선 접속 구간 모델 | 단말 쪽·양측 모델의 식별·갱신·호환, 이전 동작으로 돌아가는 조건 | 모델 갱신 경로를 공급자 영역으로만 둠 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
-| 코어 분석 | 분석 결과 소비자별 인가(분석 유형·대상 단말·그룹 포함), 외부 노출 범위, 원천 데이터 교차 확인, 단말 관련 분석·모델 학습에 대한 사용자 동의 적용 여부와 철회 처리(관할·사업자 정책·분석 유형별) | 분석 결과를 민감하지 않은 통계로 취급 | [03](network-analytics-automation-security.md) |
+| RAN·O-RAN | 앱 반입·권한, 인터페이스 보호의 실제 활성화, 단말 측정 보고(Measurement Report)에서 유래한 데이터와 E2 측정 정보의 출처·무결성·구독 범위·지표 간 일관성. 앱 간 E2 구독·제어 충돌 조정은 망 안정성 기능으로 따로 확인(보안 통제(Security Control)를 대신하지 않음) | 장비 내장 AI 기능이 목록에 없음, 앱의 실제 구독 범위 미확인 | [02](ran-ai-ml-security.md) |
+| 무선 접속 구간(Air Interface) 모델 | 단말 쪽(UE-side)·양측 모델의 식별·갱신·호환, 이전 동작으로 돌아가는 조건 | 모델 갱신 경로를 공급자 영역으로만 둠 | [01](telecom-ai-fundamentals.md), [02](ran-ai-ml-security.md) |
+| 코어 분석 | 분석 결과 소비자별 인가(분석 유형·대상 단말·그룹 포함), 외부 노출 범위, 원천 데이터 교차 확인, 단말 관련 분석·모델 학습에 대한 사용자 동의(User Consent) 적용 여부와 철회 처리(관할·사업자 정책·분석 유형별) | 분석 결과를 민감하지 않은 통계로 취급 | [03](network-analytics-automation-security.md) |
 | 관리 분석·자동화 | 자동 실행 대상과 범위 제한, 자동화 규칙·의도 변경의 승인, 되돌림 | 권고용으로 도입한 기능이 자동 실행으로 바뀐 것을 모름. 폐루프(Closed Loop) 활성화·자동 실행 범위·승인 정책의 변경 이력 미확인 | [03](network-analytics-automation-security.md) |
 | 슬라이스 관리 | 슬라이스·테넌트별 분석 결과 접근 통제(Access Control), 슬라이스 간 데이터 격리, 자원 변경 자동화의 권한·영향 범위 제한(사업자 보안 정책(Security Policy)·구현 영역) | 슬라이스 단위 결과의 테넌트 분리(조회 권한, 저장·처리 영역 분리, 자원 변경 권한 분리를 함께 확인) | [03](network-analytics-automation-security.md) |
 | 운영·보안 관제 | LLM 보조와 에이전트의 권한 분리, 고위험 작업 승인, 탐지 회피 시험, 자동 대응 제한 | 읽기 전용이어야 할 보조에 변경 권한, 운영자 계정 권한 상속, 외부 AI 서비스로의 데이터 전송 범위, 프롬프트·도구 호출(Tool Calling) 기록 보존, 운영자 승인과 에이전트 실행의 연결 기록 | [04](ai-network-operations-security.md) |
@@ -89,7 +89,7 @@ flowchart LR
 
 ### 3.3 규제 확인 질문
 
-통신망 AI에는 AI 관련 규제와 개인정보 규제에 더해 통신·사이버보안·핵심 기반시설 관련 의무가 적용될 수 있다. 어떤 의무가 적용되는지는 관할, 지정 여부, 사업자 지위, 기능에 따라 다르므로 이 문서는 법적 판단을 하지 않고 확인할 질문만 정리한다. 법적 판단은 법무와 해당 관할의 규제 해석에 따른다.
+통신망 AI에는 AI 관련 규제와 개인정보 규제에 더해 통신·사이버보안·핵심 기반시설(Critical Infrastructure) 관련 의무가 적용될 수 있다. 어떤 의무가 적용되는지는 관할, 지정 여부, 사업자 지위, 기능에 따라 다르므로 이 문서는 법적 판단을 하지 않고 확인할 질문만 정리한다. 법적 판단은 법무와 해당 관할의 규제 해석에 따른다.
 
 | 질문 | 왜 묻는가 | 관련 문서 |
 |------|---------|---------|
@@ -106,7 +106,7 @@ flowchart LR
 
 아래는 발견사항을 정리하는 형식을 보이려고 만든 가상의 예다. 실제 점검 결과가 아니다.
 
-**예 1. 부하 분산 앱의 입력 교차 확인 부재**
+**예 1. 부하 분산(Load Balancing) 앱의 입력 교차 확인 부재**
 
 | 항목 | 내용 |
 |------|------|
@@ -144,7 +144,7 @@ flowchart LR
 
 다른 영역과의 연결:
 
-- 5G: 망 요소 위협은 [5G Security Risks](../../5g-security/security-risks/README.md)에 있다.
+- 5G: 망 요소(Network Element) 위협은 [5G Security Risks](../../5g-security/security-risks/README.md)에 있다.
 - AI 공통: 점검 방법·보고는 [AI Security Assessment](../ai-security-assessment/README.md), 체크리스트는 [AI Security Checklist](../ai-security-assessment/ai-security-checklist.md)에 있다.
 - AI 인프라: 실행 기반·모델 파일·사고 대응의 점검은 [AI Infrastructure in Practice](../ai-infrastructure-security/ai-infrastructure-in-practice.md)에 있다.
 

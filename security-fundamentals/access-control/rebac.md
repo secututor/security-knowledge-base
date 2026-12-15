@@ -4,7 +4,7 @@
 
 ReBAC(Relationship-Based Access Control, 관계 기반 접근 통제)는 **주체와 자원 사이의 관계**로 접근을 판단하는 모델이다.
 
-> 예: "alice는 이 문서의 **소유자**다", "bob은 eng 팀의 **멤버**이고, eng 팀은 이 폴더의 **열람자**이며, 이 문서는 그 폴더 **안에 있다**."
+> 예: "alice는 이 문서의 **소유자**다", "bob은 eng 팀의 **멤버**이고, eng 팀은 이 폴더의 **열람자(Viewer)**이며, 이 문서는 그 폴더 **안에 있다**."
 > 그러면 alice는 문서를 고칠 수 있고, bob은 문서를 읽을 수 있다. 권한은 관계를 따라가서 계산된다.
 
 문서 공유 서비스, 협업 도구, 멀티테넌트 SaaS(Software as a Service)처럼 **누가 무엇을 누구와 공유했는가**가 권한의 핵심인 시스템에 맞는다.
@@ -73,7 +73,7 @@ alice는 문서의 소유자이므로 "편집자 = 소유자 포함" 규칙에 �
 
 ### 3.1 권한 모델 예
 
-OpenFGA의 모델 언어로 위 예를 쓰면 다음과 같다.
+OpenFGA의 모델 언어(DSL:Modeling Language)로 위 예를 쓰면 다음과 같다.
 
 ```text
 model
@@ -97,7 +97,7 @@ type document
     define viewer: [user, team#member] or editor or viewer from parent
 ```
 
-- `[user, team#member]`: 이 관계에 **직접 저장할 수 있는 주체 유형의 제한**이다. 개별 사용자나 "어떤 팀의 멤버 전체"만 넣을 수 있고, 관계 튜플을 쓸 때도 이 유형 제한을 지켜야 한다.
+- `[user, team#member]`: 이 관계에 **직접 저장할 수 있는 주체 유형의 제한(Type Restriction)**이다. 개별 사용자나 "어떤 팀의 멤버 전체"만 넣을 수 있고, 관계 튜플(Relationship Tuple)을 쓸 때도 이 유형 제한을 지켜야 한다.
 - `or owner`: 소유자이면 편집자이기도 하다 (관계 간 포함).
 - `viewer from parent`: 문서의 `parent` 관계를 따라가 연결된 폴더의 `viewer`를 계산한다. 부모 폴더의 열람자는 이 문서의 열람자다 (관계를 따라가는 상속).
 - 이 밖에 교집합은 `and`, 제외는 `but not`으로 쓴다.
@@ -197,11 +197,11 @@ Zanzibar는 zookie라는 시점 토큰으로 이 문제를 막는다.
 | 개념 | 내용 |
 |------|------|
 | 관계 튜플 | `object#relation@user` 형태. 주체 자리에 개별 사용자 또는 **userset**(`group:eng#member`처럼 "어떤 객체의 어떤 관계를 가진 주체 전체")이 올 수 있다 |
-| 네임스페이스 설정 | 객체 유형별로 관계와 관계 간 규칙을 정의 |
+| 네임스페이스 설정(Namespace Configuration) | 객체 유형별로 관계와 관계 간 규칙을 정의 |
 | userset rewrite 규칙 | 관계를 다른 관계로부터 계산. 직접 저장된 튜플(`_this`), 같은 객체의 다른 관계(`computed_userset`), 튜플로 연결된 다른 객체의 관계(`tuple_to_userset`)를 합집합·교집합·차집합으로 조합. 논문 표기는 `_this`이며 제품 DSL의 키워드와는 별개다 |
-| zookie | 권한 데이터의 시점을 담은 불투명 토큰. 콘텐츠 변경과 함께 저장했다가 확인 시 "이 시점 이후로 판단"을 요구 |
+| zookie | 권한 데이터의 시점을 담은 불투명 토큰(Opaque Token). 콘텐츠 변경과 함께 저장했다가 확인 시 "이 시점 이후로 판단"을 요구 |
 | 스냅샷 읽기 | 하나의 판단은 하나의 일관된 시점 데이터로 계산 |
-| Leopard 인덱스 | 깊고 넓은 그룹 중첩을 빠르게 판단하기 위한 별도 인덱스 |
+| Leopard 인덱스 | 깊고 넓은 그룹 중첩(Nested Groups)을 빠르게 판단하기 위한 별도 인덱스 |
 
 - 차집합(exclusion)은 "열람자이지만 차단 목록(Denylist)에 없는" 같은 표현을 가능하게 하지만, 부정 조건처럼 **데이터 누락에 민감**하다. 차단 관계가 동기화에 실패하면 차단이 사라진다.
 
@@ -209,8 +209,8 @@ Zanzibar는 zookie라는 시점 토큰으로 이 문제를 막는다.
 
 | 구현 | 스키마 표현 | 일관성 제어 | 조건 표현 |
 |------|-------------|-------------|-----------|
-| OpenFGA | 모델 언어(DSL) 또는 JSON. `define` 하나로 직접 관계와 계산 관계를 함께 표현 | 요청별 옵션으로 캐시 사용 여부 제어 (`MINIMIZE_LATENCY`, `HIGHER_CONSISTENCY`) | 조건부 관계 튜플: 모델에 정의한 CEL(Common Expression Language) 조건을 튜플에 연결하고, 확인 요청 때 조건에 필요한 컨텍스트를 넘긴다 |
-| SpiceDB | 스키마 언어. `relation`(저장하는 관계)과 `permission`(계산 결과, 튜플로 저장하지 않음)을 분리. 연산자 `+`(합집합), `&`(교집합), `-`(제외), `->`(연결된 객체로 이동) | ZedToken과 일관성 옵션(`minimize_latency`, `at_least_as_fresh`, `at_exact_snapshot`, `fully_consistent`) | Caveat: CEL 조건을 `with`로 관계에 붙인다 |
+| OpenFGA | 모델 언어(DSL) 또는 JSON. `define` 하나로 직접 관계와 계산 관계(Direct and Computed Relationships)를 함께 표현 | 요청별 옵션으로 캐시 사용 여부 제어 (`MINIMIZE_LATENCY`, `HIGHER_CONSISTENCY`) | 조건부 관계 튜플(Conditional Relationship Tuple): 모델에 정의한 CEL(Common Expression Language) 조건을 튜플에 연결하고, 확인 요청 때 조건에 필요한 컨텍스트를 넘긴다 |
+| SpiceDB | 스키마 언어(Schema Language). `relation`(저장하는 관계)과 `permission`(계산 결과, 튜플로 저장하지 않음)을 분리. 연산자 `+`(합집합), `&`(교집합), `-`(제외), `->`(연결된 객체로 이동) | ZedToken과 일관성 옵션(`minimize_latency`, `at_least_as_fresh`, `at_exact_snapshot`, `fully_consistent`) | Caveat: CEL 조건을 `with`로 관계에 붙인다 |
 
 SpiceDB 스키마 예:
 

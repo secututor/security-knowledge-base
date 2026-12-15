@@ -14,7 +14,7 @@
 | 운영 | 실제로 무엇을 하는가? | 권한 검토, 패치, 로그 감시 |
 
 - 거버넌스와 관리의 구분은 COBIT이 쓰는 구분에 기댄 것이다. 운영을 세 번째 층으로 둔 것은 이해를 돕기 위한 이 지식베이스의 설명 모델이다 → [Governance, Risk & Compliance 1.2 거버넌스, 관리, 운영의 구분](README.md#12-거버넌스-관리-운영의-구분)
-- 이 문서는 거버넌스의 구성요소, 사업 목표와의 정렬, 역할과 책임, 보안 위원회, 조직 변화, Due Care·Due Diligence를 다룬다. 정책 문서 체계는 [Security Policy Framework](security-policy-framework.md), 위험 관리 체계는 [Risk Management Program](risk-management-program.md)에서 다룬다.
+- 이 문서는 거버넌스의 구성요소, 사업 목표와의 정렬, 역할과 책임, 보안 위원회(Security Steering Committee), 조직 변화, Due Care·Due Diligence를 다룬다. 정책 문서 체계는 [Security Policy Framework](security-policy-framework.md), 위험 관리 체계는 [Risk Management Program](risk-management-program.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -69,7 +69,7 @@ flowchart LR
 | 목표: "24시간 서비스" | 가용성(Availability)·복구 목표, 서비스 거부(DoS:Denial of Service) 대응 |
 
 - 정렬이 되어 있으면 보안 투자를 "사업 목표 달성에 필요한 비용"으로 설명할 수 있다. 정렬이 없으면 보안은 사업을 막는 비용으로만 보인다.
-- 보안 전략은 사업 전략이 바뀔 때 함께 검토한다. 인수·합병, 신규 시장, 새 기술 도입이 대표적인 계기다.
+- 보안 전략은 사업 전략이 바뀔 때 함께 검토한다. 인수·합병(M&A:Mergers and Acquisitions), 신규 시장, 새 기술 도입이 대표적인 계기다.
 
 ### 3.2 역할과 책임
 
@@ -86,7 +86,7 @@ flowchart TD
 ```
 
 텍스트 설명: 이사회와 최고경영진이 방향과 위험 성향을 정하고 결과를 감독한다. 보안 위원회가 부서 간 조정과 주요 승인을 맡고, CISO와 보안 조직이 정책과 보안 프로그램을 만든다.
-위험 소유자(Risk Owner)·업무 책임자가 위험에 대해 결정하고, 데이터·시스템 소유자가 분류와 접근 승인을 맡으며, 관리 담당자(관리자·운영자)가 통제를 수행하고 사용자는 정책을 지킨다. 감사는 이 구조와 독립적으로 결과를 확인해 이사회·경영진에 보고한다. 실제 조직의 보고선과 명칭은 규모·업종·규제에 따라 다르다.
+위험 소유자(Risk Owner)·업무 책임자가 위험에 대해 결정하고, 데이터·시스템 소유자(System Owner)가 분류와 접근 승인을 맡으며, 관리 담당자(관리자·운영자)가 통제를 수행하고 사용자는 정책을 지킨다. 감사는 이 구조와 독립적으로 결과를 확인해 이사회·경영진에 보고한다. 실제 조직의 보고선과 명칭은 규모·업종·규제에 따라 다르다.
 
 | 역할 | 주로 하는 일 | 흔한 혼동 |
 |------|-------------|-----------|
@@ -99,8 +99,8 @@ flowchart TD
 | 사용자 | 정책 준수, 이상 징후 보고 | 보안은 사용자와 무관하다고 생각 |
 | 감사 (내부·외부) | 통제가 설계·운영되는지 독립적으로 확인 | 감사인이 통제를 운영하거나 설계 결정을 대신 |
 
-- 같은 사람이 여러 역할을 맡을 수 있지만, **통제를 수행하는 사람과 그 통제를 확인하는 사람**은 분리한다. 직무 분리와 독립성의 원칙이다. 인력이 적은 조직은 모든 통제에 별도 인력을 두기 어려우므로 기록 검토·외부 점검 같은 보완 통제를 쓴다 → [Least Privilege](../access-control/least-privilege.md)
-- 미국 연방 시스템의 RMF(Risk Management Framework)처럼 표준이 역할을 따로 정하기도 한다. *NIST SP 800-37 Rev. 2*의 Authorizing Official은 시스템 운영이나 공통 통제 사용에 따른 보안·개인정보 위험을 **공식적으로 수용할 권한**을 가진 고위 책임자이고, System Owner·Information Owner or Steward·Control Assessor 같은 역할도 정의된다. 이런 표준 역할은 일반 기업의 위험 소유자·데이터 소유자 같은 직책과 비슷한 기능을 하더라도 같은 역할로 보지 않는다.
+- 같은 사람이 여러 역할을 맡을 수 있지만, **통제를 수행하는 사람과 그 통제를 확인하는 사람**은 분리한다. 직무 분리와 독립성의 원칙이다. 인력이 적은 조직은 모든 통제에 별도 인력을 두기 어려우므로 기록 검토·외부 점검 같은 보완 통제(Compensating Control)를 쓴다 → [Least Privilege](../access-control/least-privilege.md)
+- 미국 연방 시스템의 RMF(Risk Management Framework)처럼 표준이 역할을 따로 정하기도 한다. *NIST SP 800-37 Rev. 2*의 Authorizing Official은 시스템 운영이나 공통 통제(Common Control) 사용에 따른 보안·개인정보 위험을 **공식적으로 수용할 권한**을 가진 고위 책임자이고, System Owner·Information Owner or Steward·Control Assessor 같은 역할도 정의된다. 이런 표준 역할은 일반 기업의 위험 소유자·데이터 소유자 같은 직책과 비슷한 기능을 하더라도 같은 역할로 보지 않는다.
 
 ### 3.3 보안 위원회와 의사결정
 
@@ -189,11 +189,11 @@ NIST CSF(Cybersecurity Framework) 2.0의 Govern 기능은 아래 여섯 범주�
 
 ### 5.2 COBIT의 거버넌스·관리 목적 구조
 
-COBIT 2019는 거버넌스 영역 1개와 관리 영역 4개, 모두 다섯 영역에 40개의 거버넌스·관리 목표를 배치한다. 영역 이름은 원문을 그대로 쓴다.
+COBIT 2019는 거버넌스 영역 1개와 관리 영역 4개, 모두 다섯 영역에 40개의 거버넌스·관리 목표(Governance and Management Objectives)를 배치한다. 영역 이름은 원문을 그대로 쓴다.
 
 | 구분 | 영역 | 다루는 것 (요약) |
 |------|------|-----------------|
-| 거버넌스 | EDM — Evaluate, Direct and Monitor | 거버넌스 체계, 가치 전달, 위험 최적화, 자원 최적화, 이해관계자 참여 |
+| 거버넌스 | EDM — Evaluate, Direct and Monitor | 거버넌스 체계, 가치 전달(Benefits Delivery), 위험 최적화(Risk Optimization), 자원 최적화(Resource Optimization), 이해관계자 참여(Stakeholder Engagement) |
 | 관리 | APO — Align, Plan and Organize | 전략, 조직, 위험·보안 관리 등 계획과 조직화 |
 | 관리 | BAI — Build, Acquire and Implement | 솔루션 구축·도입, 변경 관리(Change Management) |
 | 관리 | DSS — Deliver, Service and Support | 운영, 서비스 요청·사고, 보안 서비스, 업무 연속성(BC:Business Continuity) |

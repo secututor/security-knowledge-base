@@ -32,7 +32,7 @@
 | 묶음 | 핵심 질문 | 문서 |
 |------|-----------|:---:|
 | 흐름 | 무엇이 어디서 어디로 흐르고, 어떤 흐름만 허용되는가 | [01](network-security-fundamentals.md), [07](network-virtualization-edge.md) |
-| 보호 | 각 구간은 암호화·무결성(Integrity)·상대 인증으로 보호되고, 보호가 끝나는 지점은 어디인가 | [02](secure-network-protocols.md), [05](secure-communication-channels.md), [06](wireless-security.md) |
+| 보호 | 각 구간은 암호화·무결성(Integrity)·상대 인증(Peer Authentication)으로 보호되고, 보호가 끝나는 지점은 어디인가 | [02](secure-network-protocols.md), [05](secure-communication-channels.md), [06](wireless-security.md) |
 | 통제 지점 | 흐름을 판단하는 장비·정책은 어디에 있고, 우회 경로는 없는가 | [03](network-components.md), [04](network-access-control.md), [07](network-virtualization-edge.md) |
 | 위협 | 어떤 공격이 가능하고, 그 조건을 없앴는가 | [08](network-attacks.md) |
 | 관찰·유지 | 흐름과 구성 변화가 보이고, 의도한 상태가 유지되는가 | [09](network-monitoring-operations.md) |
@@ -52,11 +52,11 @@
 
 | 볼 곳 | 확인할 것 | 문서 |
 |-------|-----------|------|
-| 공개 접점 | CDN(Content Delivery Network)·WAF(Web Application Firewall) 뒤의 원본 서버가 직접 노출되지 않는가 | [07 3.9 CDN](network-virtualization-edge.md#39-cdn) |
+| 공개 접점 | CDN(Content Delivery Network)·WAF(Web Application Firewall) 뒤의 원본 서버(Origin Server)가 직접 노출되지 않는가 | [07 3.9 CDN](network-virtualization-edge.md#39-cdn) |
 | 부하 분산기(Load Balancer)·프록시 | TLS(Transport Layer Security)가 끝나는 지점 뒤의 구간은 누가 보호하는가, 출발지 정보 헤더를 믿는 범위는 맞는가 | [03 3.2 프록시와 부하 분산기](network-components.md#32-프록시와-부하-분산기), [02 3.3 TLS의 위치와 한계](secure-network-protocols.md#33-tls의-위치와-한계) |
 | 서비스 사이 | 서버·서비스 사이의 East-West 흐름이 필요한 것만 허용되는가 | [07 3.4 분산 방화벽](network-virtualization-edge.md#34-분산-방화벽) |
 | 관리 | 관리 화면과 배포 경로가 일반 경로와 분리되었는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
-| 가용성(Availability) | 서비스 거부(DoS:Denial of Service) 대비가 있는가, 외부 방어 서비스로 전환하는 방식(이름 해석 변경·경로 우회 등)과 전환 권한·연락 체계가 정해져 있는가 | [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭), [09 3.6 외부 보안 서비스](network-monitoring-operations.md#36-외부-보안-서비스) |
+| 가용성(Availability) | 서비스 거부(DoS:Denial of Service) 대비가 있는가, 외부 방어 서비스로 전환하는 방식(이름 해석(Name Resolution) 변경·경로 우회 등)과 전환 권한·연락 체계가 정해져 있는가 | [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭), [09 3.6 외부 보안 서비스](network-monitoring-operations.md#36-외부-보안-서비스) |
 
 - HTTP·API 수준의 공격과 WAF 규칙은 [Web & Application Security](../web-app-security/README.md)에 있다.
 
@@ -64,8 +64,8 @@
 
 | 볼 곳 | 확인할 것 | 문서 |
 |-------|-----------|------|
-| 가상 네트워크 | 비공개 서브넷이라는 이름과 달리 인터넷 경로(주소 변환·게이트웨이·프록시, IPv6(Internet Protocol version 6) 경로 포함)가 없는가, 접근 규칙에 전체 대역·과도한 포트 허용이 없는가 | [07 3.8 VPC](network-virtualization-edge.md#38-vpc) |
-| 연결 | 사내망·다른 VPC(Virtual Private Cloud)·다른 클라우드와의 연결 목록, 연결 방식에 맞는 터널 보호·경로 필터링, 연결된 영역의 범위 | [05 3.2 VPN](secure-communication-channels.md#32-vpn), [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
+| 가상 네트워크 | 비공개 서브넷(Private Subnet)이라는 이름과 달리 인터넷 경로(주소 변환(Address Translation)·게이트웨이·프록시, IPv6(Internet Protocol version 6) 경로 포함)가 없는가, 접근 규칙에 전체 대역·과도한 포트 허용이 없는가 | [07 3.8 VPC](network-virtualization-edge.md#38-vpc) |
+| 연결 | 사내망·다른 VPC(Virtual Private Cloud)·다른 클라우드와의 연결 목록, 연결 방식에 맞는 터널 보호·경로 필터링(Route Filtering), 연결된 영역의 범위 | [05 3.2 VPN](secure-communication-channels.md#32-vpn), [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
 | 관리 | 관리 콘솔·API는 계정·인증·권한·다중 인증(MFA:Multi-Factor Authentication)이 주 통제임을 반영했는가. 관리 경로를 전용 경로·VPN(Virtual Private Network)·ZTNA(Zero Trust Network Access)로 제한하는 네트워크 통제는 보조로 유효하지만, 네트워크 위치만으로 관리 권한을 주지 않는가 | [05 3.4 관리 기능의 원격 접근](secure-communication-channels.md#34-관리-기능의-원격-접근) |
 | 출구 | 서버의 외부 목적지가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크) |
 | 가시성 | 흐름 기록(Flow Log)이 켜져 있고 중앙에 모이는가 | [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
@@ -79,8 +79,8 @@
 | 무선 구간 | 셀룰러 세대별 보호와 그 한계를 이해하고, 업무 단말의 망 설정을 관리하는가 | [06 3.8 셀룰러 네트워크](wireless-security.md#38-셀룰러-네트워크) |
 | 기지국–코어 구간 | 규격의 보호 구현 요구와 실제 적용 설정을 구분해 확인했는가 | [05 3.6 데이터 통신 회선](secure-communication-channels.md#36-데이터-통신-회선), [05 5.3 보호가 끝나는 지점](secure-communication-channels.md#53-보호가-끝나는-지점) |
 | 가상화 코어 | NFV(Network Functions Virtualization) 관리·오케스트레이션과 가상화 계층의 보호, 기능 배치 기준 | [07 3.7 NFV](network-virtualization-edge.md#37-nfv) |
-| 운영관리망 | 장비 관리 경로의 분리, 대역 외 관리, 제조사 원격 유지보수 경로 | [07 3.1 물리 분리](network-virtualization-edge.md#31-물리-분리), [05 3.7 제3자 연결](secure-communication-channels.md#37-제3자-연결) |
-| 사업자 간 연결 | 경로 필터링, RPKI(Resource Public Key Infrastructure) 출발지 검증, 위조 출발지 주소 검증(비대칭 경로에서 엄격한 검증이 정상 트래픽을 버리지 않는지 포함) | [08 3.7 라우팅 공격](network-attacks.md#37-라우팅-공격) |
+| 운영관리망 | 장비 관리 경로의 분리, 대역 외 관리(Out-of-band Management), 제조사 원격 유지보수 경로 | [07 3.1 물리 분리](network-virtualization-edge.md#31-물리-분리), [05 3.7 제3자 연결](secure-communication-channels.md#37-제3자-연결) |
+| 사업자 간 연결 | 경로 필터링, RPKI(Resource Public Key Infrastructure) 출발지 검증(Route Origin Validation), 위조 출발지 주소 검증(비대칭 경로(Asymmetric Routing)에서 엄격한 검증(Strict uRPF)이 정상 트래픽을 버리지 않는지 포함) | [08 3.7 라우팅 공격](network-attacks.md#37-라우팅-공격) |
 
 - 5G 고유의 위협과 3GPP 보안 기능은 [5G Security](../../5g-security/README.md)에 있다. 기준 규격은 *3GPP TS 33.501 V19.7.0 (Release 19)* 이다.
 
@@ -88,8 +88,8 @@
 
 | 볼 곳 | 확인할 것 | 문서 |
 |-------|-----------|------|
-| 학습·추론(Inference) 클러스터 | 고속 연결망(RDMA(Remote Direct Memory Access) 등)이 업무망과 분리되었는가 | [07 3.11 융합 프로토콜](network-virtualization-edge.md#311-융합-프로토콜) |
-| 추론 엔드포인트 | 공개 범위, 인증·요청량 제한, 대량 요청 대비, CDN·게이트웨이 뒤 추론 서버의 직접 노출 방지 | [07 3.9 CDN](network-virtualization-edge.md#39-cdn), [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭) |
+| 학습·추론(Inference) 클러스터 | 고속 연결망(RDMA:Remote Direct Memory Access 등)이 업무망과 분리되었는가 | [07 3.11 융합 프로토콜](network-virtualization-edge.md#311-융합-프로토콜) |
+| 추론 엔드포인트(Inference Endpoint) | 공개 범위, 인증·요청량 제한, 대량 요청 대비, CDN·게이트웨이 뒤 추론 서버의 직접 노출 방지 | [07 3.9 CDN](network-virtualization-edge.md#39-cdn), [08 3.6 서비스 거부와 증폭](network-attacks.md#36-서비스-거부와-증폭) |
 | 모델·데이터 저장소 | 모델 가중치(Weight)·체크포인트·학습 데이터(Training Data) 저장소에 닿는 네트워크 경로와 외부 반출 경로가 제한되는가 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크), [AI Security](../../ai-security/README.md) |
 | 외부 모델 API | 나가는 흐름의 목적지 제한과 기록 | [07 3.10 엣지 네트워크](network-virtualization-edge.md#310-엣지-네트워크), [09 3.1 가시성 데이터 원천](network-monitoring-operations.md#31-가시성-데이터-원천) |
 | 데이터·모델 공급자 | 데이터·모델 공급자의 연결 경로와 범위 | [05 3.7 제3자 연결](secure-communication-channels.md#37-제3자-연결) |
@@ -109,17 +109,17 @@ flowchart LR
     F --> R["7 조치 확인<br>재점검"]
 ```
 
-텍스트 설명: 점검은 범위를 정하고 서면 승인을 받는 데서 시작한다. 구성도·장비 목록·외부 연결 목록 같은 자료를 모으고, 외부와 내부에서 실제로 노출된 서비스와 경로를 확인한 뒤, 문서별 질문으로 통제를 하나씩 점검한다. 필요한 부분은 승인된 범위에서 시험하고, 발견사항을 근거·위험·권고와 함께 정리하며, 조치 뒤 재점검으로 닫는다. 이 그림은 설명용 절차이며, 조직과 점검 목적에 따라 단계를 줄이거나 나눈다.
+텍스트 설명: 점검은 범위를 정하고 서면 승인을 받는 데서 시작한다. 구성도·장비 목록·외부 연결 목록 같은 자료를 모으고, 외부와 내부에서 실제로 노출된 서비스와 경로를 확인한 뒤, 문서별 질문으로 통제를 하나씩 점검한다. 필요한 부분은 승인된 범위에서 시험하고, 발견사항(Findings)을 근거·위험·권고와 함께 정리하며, 조치 뒤 재점검(Retest)으로 닫는다. 이 그림은 설명용 절차이며, 조직과 점검 목적에 따라 단계를 줄이거나 나눈다.
 
 | 단계 | 할 일 | 산출물 |
 |------|-------|--------|
-| 1 범위·승인 | 대상 주소 대역·도메인·장비·클라우드 계정, 제외 대상, 허용·금지 시험 기법, 시험 시간과 중단 조건, 운영 영향 시 연락 절차, 사업자·클라우드 같은 제3자 자산의 별도 승인 | 서면 승인서, 범위 문서 |
+| 1 범위·승인 | 대상 주소 대역·도메인·장비·클라우드 계정, 제외 대상, 허용·금지 시험 기법, 시험 시간과 중단 조건, 운영 영향 시 연락 절차, 사업자·클라우드 같은 제3자 자산의 별도 승인 | 서면 승인서(Written Authorization), 범위 문서 |
 | 2 자료 수집 | 네트워크 구성도, 장비·회선 목록, 외부·제3자 연결 목록, 방화벽 정책, 무선망 목록 | 자료 목록과 누락 표시 |
-| 3 노출 확인 | 외부 스캔, 내부 영역 간 도달 가능성 확인, 문서에 없는 경로 찾기 | 실제 노출 목록, 문서와의 차이 |
+| 3 노출 확인 | 외부 스캔, 내부 영역 간 도달 가능성(Reachability) 확인, 문서에 없는 경로 찾기 | 실제 노출 목록, 문서와의 차이 |
 | 4 통제별 점검 | [5.1 문서별 핵심 점검 질문](#51-문서별-핵심-점검-질문)을 기준으로 구성과 증거 확인 | 점검표 |
 | 5 시험 | 2계층 공격 방지, 영역 간 차단, 원격 접속 범위, 탐지 경보 발생 여부를 시험 | 시험 기록 |
 | 6 발견사항 정리 | 근거·영향·가능성·권고·관련 통제 | 발견사항 목록 |
-| 7 조치 확인 | 권고 조치 뒤 같은 방법으로 다시 확인 | 재점검 결과 |
+| 7 조치 확인(Remediation Verification) | 권고 조치 뒤 같은 방법으로 다시 확인 | 재점검 결과 |
 
 - 시험의 승인과 범위는 [Network Attacks 5.3 시험](network-attacks.md#53-시험)의 원칙을 따른다. 위험 등급을 매기는 방법은 [Threat Modeling](../threat-modeling/README.md)의 위험 평가(Risk Assessment)를 쓴다.
 - 구성도와 실제가 다르다는 사실 자체가 중요한 발견이다. 문서에 없는 경로가 공격 경로가 되는 경우가 많다.
@@ -133,12 +133,12 @@ flowchart LR
 | N-01 | 사용자망에서 서버망 관리 포트(원격 관리)로 직접 접속 가능 | 영역 간 도달성 시험 결과, 방화벽 규칙 번호 | 사용자 단말이 침해되면 관리 서비스의 취약점(Vulnerability) 악용이나 관리 계정 탈취(Account Takeover)를 거쳐 서버 관리 권한으로 번질 가능성 | 관리 접근을 승인된 점프 서버(Jump Server)나 전용 관리망 경유로 제한하고, 사용자망에서 관리 포트로 가는 불필요한 규칙 제거. 관리 계정에 다중 인증과 접근 기록 적용 | [05 3.4](secure-communication-channels.md#34-관리-기능의-원격-접근), [Network Segmentation](../security-architecture/network-segmentation.md) |
 | N-02 | 회의실 유선 포트가 인증 없이 사용자망에 연결 | 포트 접속 시험, 스위치 설정 | 포트가 연결된 영역의 통제 수준에 따라 외부인 기기가 내부 자원에 접근할 위험 | 업무용 유선 포트에 *IEEE 802.1X* 기반 사용자·기기 인증 적용, 인증이 어려운 예외 기기는 별도 제한 영역과 접근 정책으로 격리, 미사용 포트 비활성화 | [04 3.1](network-access-control.md#31-포트-기반-접근-통제) |
 | N-03 | 유지보수 업체 VPN 계정이 쓰지 않는 기간에도 활성, 업체 공용 계정 사용, 접속 출발지 제한 없음 | VPN 계정 목록, 접속 기록 | 업체 계정이 탈취되면 지속적인 무단 접근 경로가 될 수 있고, 공용 계정이라 행위자 추적이 어려움 | 작업 승인·유지보수 일정에 연동한 기한부 활성화, 기술자 개인 계정·다중 인증, 접속 출발지·대상 시스템·허용 시간 제한, 세션·작업 기록 보관 | [05 3.7](secure-communication-channels.md#37-제3자-연결) |
-| N-04 | 서버망에서 인터넷으로 나가는 흐름 전체 허용 | 출구 방화벽 규칙, 흐름 기록 | 서버가 침해되면 명령 서버 통신·데이터 유출·외부 스캔에 악용될 수 있음 | 서버의 업무 목적에 필요한 외부 목적지·포트·프로토콜만 허용, 가능한 웹 통신은 승인된 프록시·보안 게이트웨이 경유, 직접 인터넷 접속과 우회 경로 점검, 예외 규칙은 승인·기록 | [07 3.10](network-virtualization-edge.md#310-엣지-네트워크) |
+| N-04 | 서버망에서 인터넷으로 나가는 흐름 전체 허용 | 출구 방화벽 규칙, 흐름 기록 | 서버가 침해되면 명령 서버(Command and Control Server) 통신·데이터 유출·외부 스캔에 악용될 수 있음 | 서버의 업무 목적에 필요한 외부 목적지·포트·프로토콜만 허용, 가능한 웹 통신은 승인된 프록시·보안 게이트웨이 경유, 직접 인터넷 접속과 우회 경로 점검, 예외 규칙은 승인·기록 | [07 3.10](network-virtualization-edge.md#310-엣지-네트워크) |
 | N-05 | 핵심 스위치 경보가 장비에만 남고 수집되지 않음 | 수집 대상 목록, 장비 설정 | 비정상 주소 이동·인증 실패·스패닝 트리 변화 같은 신호의 탐지와 사후 분석이 늦어짐 | 필요한 장비 기록·알림·인증 이벤트를 중앙 수집하고 시간 동기화, 경보 규칙과 담당자 지정 | [09 3.1](network-monitoring-operations.md#31-가시성-데이터-원천), [08 3.8](network-attacks.md#38-2계층-공격) |
 
 - 발견사항은 **관찰한 사실(근거)과 판단(영향·권고)을 나눠** 쓴다. 근거에는 재현할 수 있는 정보(시험 방법, 설정 위치, 기록)를 남긴다.
 - 권고는 "보안 강화" 같은 일반론 대신 바꿀 설정과 확인 방법을 적는다.
-- 점검 질문의 "적용되는가"는 기능의 지원 여부, 활성화 상태, 적용 범위, 예외 설정, 실제 동작을 모두 확인한다는 뜻이다. "모든 포트"처럼 일률적인 요구 대신, 예외가 있으면 승인·범위 제한·보완 통제·정기 검토가 있는지 본다.
+- 점검 질문의 "적용되는가"는 기능의 지원 여부, 활성화 상태, 적용 범위, 예외 설정, 실제 동작을 모두 확인한다는 뜻이다. "모든 포트"처럼 일률적인 요구 대신, 예외가 있으면 승인·범위 제한·보완 통제(Compensating Control)·정기 검토가 있는지 본다.
 - 영향은 점검에서 확인한 가능성으로 쓴다. "침해 발생", "내부망 장악"처럼 실제로 일어난 일처럼 단정하지 않고, 상시 연결이나 포트 변화 같은 사실 하나만으로 결함이라 판단하지 않는다(그 상태가 업무상 승인되었는지, 다른 통제가 있는지 함께 본다).
 
 ## 4. 보안 관점 (Security Relevance)
@@ -171,8 +171,8 @@ flowchart LR
 | [05 Secure Communication Channels](secure-communication-channels.md) | 원격 접속은 개인 계정·다중 인증과 좁은 범위로 제한되는가? 관리 접근은 전용 경로로만 되는가? 제3자 연결 목록과 기한부 활성화가 있는가? |
 | [06 Wireless & Mobile Network Security](wireless-security.md) | 업무용 무선망이 기업용 인증(802.1X·EAP)을 쓰고, 단말이 EAP 인증에서 인증 서버 인증서(신뢰할 인증 기관·서버 이름)를 올바르게 검증하는가? 적용 대상 무선망에서 관리 프레임 보호가 정책대로 켜져 실제로 협상되는가? 손님·IoT(Internet of Things) 망이 업무망과 분리되었는가? 불법·가짜 접속점을 탐지하고 대응하는가? |
 | [07 Network Virtualization & Edge](network-virtualization-edge.md) | VLAN(Virtual Local Area Network) 사이 흐름이 최소 허용으로 통제되는가? 오버레이·언더레이와 가상화 관리 도구가 보호되는가? 비공개 서브넷과 CDN 뒤 원본 서버에 인터넷에서 직접 닿지 않고 승인된 경로로만 접근되는가? Egress가 업무 목적에 따라 제한되는가? |
-| [08 Network Attacks](network-attacks.md) | 스푸핑·2계층 공격 방지 기능(DHCP 응답 제한, ARP 검사, 포트당 주소 제한 등)이 네트워크 구조·포트 역할·위험에 맞게 적용되고, 신뢰 포트 같은 예외 설정이 맞는가? 조직의 공개 서비스가 반사·증폭 공격에 쓰일 수 있는 설정(외부에 불필요하게 열린 DNS 재귀 질의 등)을 갖고 있지 않은가? 나가는 트래픽에 출발지 주소 검증을 적용하는가? 경로 정보를 받고 보내는 범위의 필터링과 RPKI 출발지 검증이 구성되어 있는가? |
-| [09 Network Monitoring & Operations](network-monitoring-operations.md) | 보안상 중요한 내부 구간까지 흐름 기록이 위험에 맞는 범위로 수집·보존되는가? 주요 경보가 중앙에 모여 담당자에게 전달·처리되는가? 구성 백업·변경 승인·기준 구성과의 차이 탐지가 운영되는가? |
+| [08 Network Attacks](network-attacks.md) | 스푸핑·2계층 공격 방지 기능(DHCP 응답 제한, ARP 검사, 포트당 주소 제한 등)이 네트워크 구조·포트 역할·위험에 맞게 적용되고, 신뢰 포트(Trusted Port) 같은 예외 설정이 맞는가? 조직의 공개 서비스가 반사·증폭 공격에 쓰일 수 있는 설정(외부에 불필요하게 열린 DNS 재귀 질의(Recursive DNS Query) 등)을 갖고 있지 않은가? 나가는 트래픽에 출발지 주소 검증을 적용하는가? 경로 정보를 받고 보내는 범위의 필터링과 RPKI 출발지 검증이 구성되어 있는가? |
+| [09 Network Monitoring & Operations](network-monitoring-operations.md) | 보안상 중요한 내부 구간까지 흐름 기록이 위험에 맞는 범위로 수집·보존되는가? 주요 경보가 중앙에 모여 담당자에게 전달·처리되는가? 구성 백업·변경 승인·기준 구성(Baseline Configuration)과의 차이 탐지가 운영되는가? |
 
 ### 5.2 점검 자료 요청 목록
 

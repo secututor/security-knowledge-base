@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, GPU=Graphics Processing Unit, NPU=Neural Processing Unit, CPU=Central Processing Unit, VM=Virtual Machine, RDMA=Remote Direct Memory Access, TEE=Trusted Execution Environment, BMC=Baseboard Management Controller, NIST=미국 국립표준기술연구소, SP=Special Publication, ISO=국제표준화기구, IEC=국제전기기술위원회
 
-AI 학습·추론(Inference)을 가속하는 **GPU와 전용 가속기, 그리고 그것을 묶는 클러스터와 시설**의 보안을 설명하는 문서다. 가속기의 종류와 역할은 [AI System Architecture & Lifecycle 3.9 AI 하드웨어 인프라](../fundamentals/ai-system-architecture-lifecycle.md#39-ai-하드웨어-인프라)에, 가상화의 일반 격리는 [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)에, 클러스터 오케스트레이션은 [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md)에, 시설의 전원·냉각·화재는 [Physical Security in Practice 3.4 AI 연산 시설](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)에 있다. 이 문서는 그 위에서 **가속기 공유와 격리, 메모리 잔존 데이터, 드라이버·펌웨어, 고속 상호 연결, 하드웨어 기반 보호, 스케줄링·자원 쿼터, 물리 환경**을 정리한다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
+AI 학습·추론(Inference)을 가속하는 **GPU와 전용 가속기, 그리고 그것을 묶는 클러스터와 시설**의 보안을 설명하는 문서다. 가속기의 종류와 역할은 [AI System Architecture & Lifecycle 3.9 AI 하드웨어 인프라](../fundamentals/ai-system-architecture-lifecycle.md#39-ai-하드웨어-인프라)에, 가상화의 일반 격리는 [Virtualization Security](../../cloud-security/fundamentals/virtualization-security.md)에, 클러스터 오케스트레이션은 [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md)에, 시설의 전원·냉각·화재는 [Physical Security in Practice 3.4 AI 연산 시설](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)에 있다. 이 문서는 그 위에서 **가속기 공유와 격리, 메모리 잔존 데이터, 드라이버·펌웨어, 고속 상호 연결(High-speed Interconnect), 하드웨어 기반 보호, 스케줄링·자원 쿼터, 물리 환경**을 정리한다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
 
 > 사업자·제품 중립으로 쓴다. 가속기의 분할·공유·보호 기능은 제조사·세대·드라이버·펌웨어·설정마다 이름과 보장이 다르므로, 이 문서의 설명은 기능의 **목적과 확인할 질문**이며 특정 제품의 동작이 아니다.
 
@@ -32,11 +32,11 @@ AI 학습·추론(Inference)을 가속하는 **GPU와 전용 가속기, 그리�
 
 | 달라지는 점 | 설명 | 보안에서의 의미 |
 |------------|------|---------------|
-| 고가·희소 | 수가 적어 공유·시분할이 흔함 | 격리 방식이 곧 보안 경계 |
+| 고가·희소 | 수가 적어 공유·시분할(Time-slicing)이 흔함 | 격리 방식이 곧 보안 경계 |
 | 별도의 메모리 | 가속기 메모리에 가중치·입력·중간값이 올라감 | 작업 사이 잔존 데이터, 메모리 보호 범위 |
 | 복잡한 소프트웨어 층 | 드라이버, 런타임, 연산 라이브러리, 펌웨어 | 패치 대상이 많고 호환성 제약이 큼 |
 | 고속 상호 연결 | 가속기 사이·서버 사이 전용 고속 연결 | 일반 네트워크 감시·통제가 같게 적용되지 않을 수 있음 |
-| 높은 권한 요구 | 장치 접근에 특권 컨테이너·호스트 장치 연결이 쓰이기도 함 | 컨테이너 격리 약화 가능성 |
+| 높은 권한 요구 | 장치 접근에 특권 컨테이너(Privileged Container)·호스트 장치 연결이 쓰이기도 함 | 컨테이너 격리 약화 가능성 |
 | 고밀도 전력·발열 | 랙당 전력·냉각 요구가 큼 | 물리 환경이 가용성(Availability)을 좌우 |
 
 ### 2.2 공유 방식과 격리 수준
@@ -49,17 +49,17 @@ flowchart LR
     C --> D["시분할·동시 공유<br>같은 장치"]
 ```
 
-텍스트 설명: 왼쪽에서 오른쪽으로 갈수록 같은 물리 자원을 나눠 쓰는 정도가 커진다. 전용 서버는 장치와 호스트를 한 사용자만 쓰고, 장치 단위 할당은 가속기 한 장을 하나의 VM(Virtual Machine)이나 컨테이너에 붙이며, 하드웨어 분할은 한 장치를 여러 파티션으로 나누고, 시분할·동시 공유는 같은 장치의 연산 자원을 여러 작업이 번갈아 또는 동시에 쓴다. 이 그림은 이 지식베이스의 **개념 모델**이며 격리 강도의 절대 순위가 아니다. 실제 격리는 각 방식에서 메모리·캐시·연산 장치·오류 처리·성능 자원 중 무엇이 나뉘는지에 달려 있다.
+텍스트 설명: 왼쪽에서 오른쪽으로 갈수록 같은 물리 자원을 나눠 쓰는 정도가 커진다. 전용 서버는 장치와 호스트를 한 사용자만 쓰고, 장치 단위 할당은 가속기 한 장을 하나의 VM(Virtual Machine)이나 컨테이너에 붙이며, 하드웨어 분할(Hardware Partitioning)은 한 장치를 여러 파티션으로 나누고, 시분할·동시 공유는 같은 장치의 연산 자원을 여러 작업이 번갈아 또는 동시에 쓴다. 이 그림은 이 지식베이스의 **개념 모델**이며 격리 강도의 절대 순위가 아니다. 실제 격리는 각 방식에서 메모리·캐시·연산 장치·오류 처리·성능 자원 중 무엇이 나뉘는지에 달려 있다.
 
 | 방식 | 나뉘는 것(일반적인 경향) | 함께 쓰일 수 있는 것 | 확인할 질문 |
 |------|---------------------|------------------|-----------|
 | 전용 서버 | 장치·호스트 전체 | 시설·관리 경로 | 이전 사용자 이후 초기화·재구성 절차가 있는가 |
 | 장치 단위 할당 | 가속기 장치 | 호스트, 상호 연결, 드라이버 일부 | 장치 반환 시 메모리 초기화, 호스트와의 경계 |
 | 하드웨어 분할 | 제품에 따라 메모리·연산 장치·캐시 일부 | 제품에 따라 일부 공유 자원 | 어떤 자원이 분할되고 어떤 자원이 공유되는가, 오류가 다른 파티션에 번지는가 |
-| 시분할·동시 공유 | 시간 또는 논리적 구분 | 메모리·캐시·연산 자원 대부분 | 작업 사이 메모리 격리·초기화, 성능 간섭 |
+| 시분할·동시 공유 | 시간 또는 논리적 구분 | 메모리·캐시·연산 자원 대부분 | 작업 사이 메모리 격리·초기화, 성능 간섭(Performance Interference) |
 
-- **같은 이름의 분할·공유 기능도 보장 범위가 다르다.** 메모리 주소 공간 분리, 오류 격리, 성능 격리는 서로 다른 성질이며 한 기능이 셋을 모두 주지 않을 수 있다. 제조사 문서에서 각각을 따로 확인한다.
-- 격리 방식은 데이터 민감도와 테넌트 신뢰 수준으로 고른다. 서로 신뢰하지 않는 고객의 민감 작업은 공유를 줄이는 방향으로, 같은 팀의 실험 작업은 공유를 늘리는 방향으로 정하는 경우가 많다 → [AI Infrastructure Fundamentals 3.5 구조적 절충](ai-infrastructure-fundamentals.md#35-구조적-절충).
+- **같은 이름의 분할·공유 기능도 보장 범위가 다르다.** 메모리 주소 공간 분리, 오류 격리(Fault Isolation), 성능 격리(Performance Isolation)는 서로 다른 성질이며 한 기능이 셋을 모두 주지 않을 수 있다. 제조사 문서에서 각각을 따로 확인한다.
+- 격리 방식은 데이터 민감도와 테넌트 신뢰 수준으로 고른다. 서로 신뢰하지 않는 고객의 민감 작업은 공유를 줄이는 방향으로, 같은 팀의 실험 작업은 공유를 늘리는 방향으로 정하는 경우가 많다 → [AI Infrastructure Fundamentals 3.5 구조적 절충(Architectural Trade-off)](ai-infrastructure-fundamentals.md#35-구조적-절충).
 
 ## 3. 상세 (Details)
 
@@ -85,9 +85,9 @@ flowchart LR
 | 경계 | 확인할 것 |
 |------|---------|
 | 장치 할당 | 작업이 자신에게 할당된 장치·파티션만 볼 수 있는가 |
-| 컨테이너 권한 | 가속기 접근을 위해 특권 컨테이너나 넓은 호스트 장치 연결을 주지 않는가(특권 컨테이너는 가속기 사용의 필수 조건이 아님). 장치 플러그인은 필요한 장치를 골라 할당하는 수단이며 컨테이너와 호스트 사이의 완전한 격리를 보장하지 않음 → [Container Security](../../cloud-security/cloud-native/container-security.md) |
+| 컨테이너 권한 | 가속기 접근을 위해 특권 컨테이너나 넓은 호스트 장치 연결을 주지 않는가(특권 컨테이너는 가속기 사용의 필수 조건이 아님). 장치 플러그인(Device Plugin)은 필요한 장치를 골라 할당하는 수단이며 컨테이너와 호스트 사이의 완전한 격리를 보장하지 않음 → [Container Security](../../cloud-security/cloud-native/container-security.md) |
 | 장치 플러그인·관리 구성요소 | 클러스터에 가속기를 노출하는 구성요소의 권한과 갱신 |
-| 노드 분리 | 신뢰 수준이 다른 테넌트를 다른 노드·노드 묶음에 배치 → [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md) |
+| 노드 분리 | 신뢰 수준이 다른 테넌트를 다른 노드·노드 묶음(Node Pool)에 배치 → [Kubernetes Security](../../cloud-security/cloud-native/kubernetes-security.md) |
 | 저장소 | 공유 고속 저장소의 테넌트별 접근 통제(Access Control) |
 | 네트워크 | 테넌트 간 통신 차단, 고속 연결 구간 포함 → [3.4](#34-고속-상호-연결과-클러스터-네트워크) |
 | 성능 간섭 | 한 테넌트의 부하가 다른 테넌트의 지연·가용성에 미치는 영향 |
@@ -100,17 +100,17 @@ flowchart LR
 | 구성요소 | 위험 | 통제 |
 |---------|------|------|
 | 커널 드라이버 | 높은 시스템 권한으로 동작할 수 있어 취약점(Vulnerability)이 악용되면 호스트 침해나 장치 접근 통제 우회로 이어질 수 있음 | 지원 버전 유지, 보안 공지 추적, 패치 |
-| 가속기 펌웨어 | 장치 동작 전체에 영향, 변조 시 탐지 어려움 | 제조사가 지원하는 서명 검증과 인증된 갱신 경로 사용, 변경의 승인·무결성(Integrity)·복구 가능성 관리, 버전 목록 |
-| 사용자 공간 런타임·연산 라이브러리 | 컨테이너 이미지에 포함되어 버전이 흩어짐 | 이미지 목록과 스캔, 승인된 기반 이미지 |
+| 가속기 펌웨어 | 장치 동작 전체에 영향, 변조 시 탐지 어려움 | 제조사가 지원하는 서명 검증과 인증된 갱신 경로(Authenticated Update Mechanism) 사용, 변경의 승인·무결성(Integrity)·복구 가능성 관리, 버전 목록 |
+| 사용자 공간 런타임(User-space Runtime)·연산 라이브러리 | 컨테이너 이미지에 포함되어 버전이 흩어짐 | 이미지 목록과 스캔, 승인된 기반 이미지(Base Image) |
 | 관리 도구 | 장치 상태 조회·설정 변경 권한 | 관리 도구 접근 제한, 사용 기록 |
 
-- 드라이버·펌웨어 갱신은 하드웨어·운영체제·버전에 따라 재부팅이나 장치 재설정이 필요할 수 있고, 드라이버·런타임·프레임워크·모델 서버의 **호환성 조합**을 검증해야 한다. 그래서 갱신이 늦어지기 쉽다. 정기 정비 창과 긴급 갱신 절차를 나눠 둔다 → [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md).
+- 드라이버·펌웨어 갱신은 하드웨어·운영체제·버전에 따라 재부팅이나 장치 재설정이 필요할 수 있고, 드라이버·런타임·프레임워크·모델 서버의 **호환성 조합**을 검증해야 한다. 그래서 갱신이 늦어지기 쉽다. 정기 정비 창(Maintenance Window)과 긴급 갱신 절차를 나눠 둔다 → [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md).
 - 노드마다 드라이버·펌웨어 버전이 다르면 일부 노드만 취약하게 남는다. 노드별 버전을 목록으로 관리하고 기준과 다른 노드를 찾는다 → [AI Telemetry, Detection & Posture 3.8 취약점과 패치 관리](ai-telemetry-detection-posture.md#38-취약점과-패치-관리).
 - 컨테이너 안의 가속기 런타임·라이브러리와 호스트 드라이버는 제조사가 지원하는 호환성 범위를 따라야 한다. 범위를 벗어나면 실행 오류나 예측하지 못한 동작이 생길 수 있으므로 호스트를 갱신할 때 이미지도 함께 확인한다.
 
 ### 3.4 고속 상호 연결과 클러스터 네트워크
 
-대규모 학습은 가속기 사이(같은 서버 안)와 서버 사이를 전용 고속 연결로 묶는다. RDMA(Remote Direct Memory Access)는 CPU와 운영체제의 일반 네트워크 처리 부담을 줄이고, 네트워크 장치가 원격 시스템에 **등록된 메모리 영역**에 직접 데이터를 읽거나 쓰게 하는 통신 기술이다. 실제 접근 범위는 메모리 등록·접근 키·권한·연결 설정으로 제한되며 임의의 원격 메모리에 접근하는 것이 아니다.
+대규모 학습은 가속기 사이(같은 서버 안)와 서버 사이를 전용 고속 연결로 묶는다. RDMA(Remote Direct Memory Access)는 CPU와 운영체제의 일반 네트워크 처리 부담을 줄이고, 네트워크 장치가 원격 시스템에 **등록된 메모리 영역(Registered Memory Region)**에 직접 데이터를 읽거나 쓰게 하는 통신 기술이다. 실제 접근 범위는 메모리 등록·접근 키·권한·연결 설정으로 제한되며 임의의 원격 메모리에 접근하는 것이 아니다.
 
 | 확인할 것 | 이유 |
 |----------|------|
@@ -119,22 +119,22 @@ flowchart LR
 | 메모리 접근 권한 | 원격 메모리 접근을 허용하는 등록·권한의 범위 |
 | 감시 가능성 | 일반 네트워크 감시 도구가 고속 연결 구간을 보지 못할 수 있어 별도 지표·기록 확인 |
 | 암호화 범위 | 성능 때문에 고속 구간이 암호화되지 않는 경우가 있어, 그 구간이 물리적·논리적으로 보호되는지 확인 |
-| 관리망 | 스위치·패브릭 관리 인터페이스의 분리와 인증 |
+| 관리망(Management Network) | 스위치·패브릭 관리 인터페이스의 분리와 인증 |
 
 - 데이터 경로가 일반 운영체제 네트워크 스택을 지나지 않는다고 네트워크 통제가 자동으로 사라지는 것은 아니지만, 기존 감시·통제가 같게 적용되지 않을 수 있다. 고속 구간의 보호 방식을 따로 정하고 검증한다 → [Network Virtualization & Edge](../../security-fundamentals/network-security/network-virtualization-edge.md).
-- 분산 학습·추론 트래픽에는 병렬화 방식에 따라 기울기, 가중치·파라미터 조각, 활성값, 부분 연산 결과, 최적화기 상태 등이 담길 수 있다. 가속기 간 연결의 암호화와 서버 간 네트워크의 암호화는 서로 다른 구간이므로, 한 구간이 암호화된다고 다른 경로까지 보호된다고 보지 않는다. 이 트래픽을 볼 수 있는 위치는 모델 정보에 접근할 수 있는 위치이기도 하다.
+- 분산 학습·추론 트래픽에는 병렬화 방식에 따라 기울기(Gradient), 가중치·파라미터 조각, 활성값(Activation), 부분 연산 결과, 최적화기 상태 등이 담길 수 있다. 가속기 간 연결의 암호화와 서버 간 네트워크의 암호화는 서로 다른 구간이므로, 한 구간이 암호화된다고 다른 경로까지 보호된다고 보지 않는다. 이 트래픽을 볼 수 있는 위치는 모델 정보에 접근할 수 있는 위치이기도 하다.
 
 ### 3.5 하드웨어 기반 보호
 
 | 수단 | 목적 | 한계·확인할 것 |
 |------|------|-------------|
-| 보안 부팅·측정 부팅 | 서명된 펌웨어·부트 구성만 실행, 부팅 상태를 측정 | 측정값을 검증하는 정책과 검증자가 있어야 의미가 있음 → [Virtualization Security 3.4 하드웨어 기반 보호](../../cloud-security/fundamentals/virtualization-security.md#34-하드웨어-기반-보호) |
-| 기밀 컴퓨팅(Confidential Computing) | 하드웨어 기반 격리·암호화로 실행 중 데이터와 코드를 보호해 호스트 관리자·하이퍼바이저로부터의 접근을 줄임 | CPU 메모리, 가속기 메모리, CPU-가속기 전송, 가속기 간 통신, 원격 메모리 접근 통신의 보호 범위가 제품·세대·드라이버·펌웨어·설정마다 다름. **CPU 쪽 기밀 VM 지원이 가속기 메모리·통신 보호를 뜻하지 않음** → [Data Lifecycle & States 5.3 기밀 컴퓨팅](../../security-fundamentals/asset-data-security/data-lifecycle-states.md#53-기밀-컴퓨팅) |
+| 보안 부팅(Secure Boot)·측정 부팅(Measured Boot) | 서명된 펌웨어·부트 구성만 실행, 부팅 상태를 측정 | 측정값을 검증하는 정책과 검증자(Verifier)가 있어야 의미가 있음 → [Virtualization Security 3.4 하드웨어 기반 보호](../../cloud-security/fundamentals/virtualization-security.md#34-하드웨어-기반-보호) |
+| 기밀 컴퓨팅(Confidential Computing) | 하드웨어 기반 격리·암호화로 실행 중 데이터와 코드를 보호해 호스트 관리자·하이퍼바이저로부터의 접근을 줄임 | CPU 메모리, 가속기 메모리, CPU-가속기 전송, 가속기 간 통신, 원격 메모리 접근 통신의 보호 범위가 제품·세대·드라이버·펌웨어·설정마다 다름. **CPU 쪽 기밀 VM(Confidential VM) 지원이 가속기 메모리·통신 보호를 뜻하지 않음** → [Data Lifecycle & States 5.3 기밀 컴퓨팅](../../security-fundamentals/asset-data-security/data-lifecycle-states.md#53-기밀-컴퓨팅) |
 | 원격 증명(Remote Attestation) | 장치·실행 환경이 기대한 상태임을 검증한 뒤 키·데이터를 넘김 | 증명 결과를 누가 검증하고 어떤 측정값을 받아들이는지 정책 필요 |
 | 장치 신원(Identity) | 장치 고유 인증서로 장치를 식별 | 인증서 발급·폐기 체계와 공급망(Supply Chain) 신뢰 |
 
 - **하드웨어 기반 보호는 공격 난도를 높이지만 모든 공격을 막지 않는다.** 물리 공격, 부채널, 펌웨어 결함, 증명 검증의 설정 오류는 별도로 고려한다. "기밀 컴퓨팅을 켰다"보다 **무엇을 누구로부터 보호하는지, 증명을 누가 검증하는지**를 문서로 남긴다.
-- 키를 증명 결과에 연동해 해제하는 구성(증명이 통과해야 모델 가중치 복호화 키를 받는 구성)은 키 관리(Key Management)와 함께 설계한다. 증명 자료의 최신성과 재전송 방지, 검증 정책의 무결성, 키 전달 경로 보호, 키 수명·폐기를 함께 정하고, 증명 통과가 모델 소프트웨어 자체의 안전성까지 보증하지는 않는다는 점을 적어 둔다 → [Model & Data Asset Protection 3.3 암호화와 키 관리](model-data-asset-protection.md#33-암호화와-키-관리).
+- 키를 증명 결과에 연동해 해제하는 구성(증명이 통과해야 모델 가중치 복호화 키를 받는 구성)은 키 관리(Key Management)와 함께 설계한다. 증명 자료(Attestation Evidence)의 최신성(Freshness)과 재전송 방지(Replay Protection), 검증 정책(Appraisal Policy)의 무결성, 키 전달 경로 보호, 키 수명·폐기를 함께 정하고, 증명 통과가 모델 소프트웨어 자체의 안전성까지 보증하지는 않는다는 점을 적어 둔다 → [Model & Data Asset Protection 3.3 암호화와 키 관리](model-data-asset-protection.md#33-암호화와-키-관리).
 - 외부 공급자의 기밀 컴퓨팅 서비스를 쓸 때의 신뢰 조건 확인은 [AI Third-Party & Supply Chain Governance 3.5 인프라와 실행 환경](../ai-governance/ai-third-party-supply-chain-governance.md#35-인프라와-실행-환경)에 있다.
 
 ### 3.6 스케줄링과 격리된 가속기 용량
@@ -146,7 +146,7 @@ flowchart LR
 | 운영 용량 분리 | 운영 서빙용 가속기를 실험·학습과 분리해, 학습 폭주가 서빙 가용성을 해치지 않게 함 |
 | 비상 용량 | 사고·장애 때 복구·재배포에 쓸 용량 확보(예약·대체 지역) |
 | 사용 기록 | 누가 어떤 장치를 언제 썼는지, 사고 조사에 쓸 수 있게 |
-| 남용 탐지 | 승인 없는 장시간 작업, 평소와 다른 사용 패턴(자원 탈취·비인가 학습) |
+| 남용 탐지 | 승인 없는 장시간 작업, 평소와 다른 사용 패턴(자원 탈취(Resource Hijacking)·비인가 학습) |
 
 - 가속기 자원은 비싸서 **탈취 대상**이 된다. 탈취된 자격 증명(Credential)으로 가속기 인스턴스를 띄워 다른 목적에 쓰는 경우가 있으므로 생성 권한과 비용 알림을 함께 둔다 → [Cloud IAM Attacks](../../cloud-security/iam/cloud-iam-attacks.md).
 - 격리된 용량은 보안과 가용성 양쪽의 통제다. 사고 때 문제 모델을 내리고 깨끗한 버전을 올릴 용량이 없으면 복구가 늦어진다 → [AI Incident Response & Recovery 3.7 복구와 업무 연속성](ai-incident-response-recovery.md#37-복구와-업무-연속성).
@@ -157,7 +157,7 @@ flowchart LR
 
 | 경로 | 통제 |
 |------|------|
-| 서버 원격 관리 장치(BMC(Baseboard Management Controller) 등) | 전용 관리망, 강한 인증, 기본 자격 증명 변경, 펌웨어 갱신 |
+| 서버 원격 관리 장치(BMC:Baseboard Management Controller 등) | 전용 관리망, 강한 인증, 기본 자격 증명 변경, 펌웨어 갱신 |
 | 패브릭·스위치 관리 | 관리망 분리, 접근 기록 |
 | 클러스터 관리 도구 | 특권 접근 관리(PAM:Privileged Access Management), 사용 기록 → [PAM](../../security-fundamentals/access-control/pam.md) |
 
@@ -166,14 +166,14 @@ flowchart LR
 | 항목 | 확인할 것 |
 |------|---------|
 | 전력 | 고밀도 랙의 전력 여유, 이중 급전 |
-| 냉각 | 공랭·액체 냉각 용량, 누수 감지와 차단 |
+| 냉각 | 공랭·액체 냉각(Liquid Cooling) 용량, 누수 감지와 차단 |
 | 화재 | 고밀도 장비·대용량 배터리의 화재 위험과 감지 |
 | 출입 | 연산 구역 출입 제한과 기록, 랙 잠금 |
 | 장비 반출·폐기 | 장치·서버·저장 매체의 반출 기록, 반납·폐기 시 저장 매체 삭제 → [Media Sanitization](../../security-fundamentals/asset-data-security/media-sanitization.md) |
 | 유지보수 | 외부 수리 시 장치·매체 처리, 수리 인력 동행 |
 
 - 물리 환경의 상세 점검 항목은 [Physical Security in Practice 3.4 AI 연산 시설](../../security-fundamentals/physical-security/physical-security-in-practice.md#34-ai-연산-시설)에 있다. 연산 장비가 클라우드에 있으면 물리 통제는 사업자 책임 범위이며, 조직은 인증·보고서로 확인한다.
-- 가속기 제품별로 비휘발성 저장 영역, 펌웨어 저장소, 설정·오류 기록 보존 기능이 있는지 확인한다(모든 가속기가 사용자 데이터를 저장하는 비휘발성 저장 장치를 가진다는 뜻은 아니다). 반납·수리·재배치 때 남을 수 있는 데이터와 제조사가 제공하는 초기화·삭제 절차를 확인한다. *NIST SP 800-88 Rev. 2*는 매체 삭제 프로그램의 기준이지만 특정 가속기의 초기화 방법을 정하지는 않는다.
+- 가속기 제품별로 비휘발성 저장 영역(Non-volatile Storage), 펌웨어 저장소, 설정·오류 기록 보존 기능이 있는지 확인한다(모든 가속기가 사용자 데이터를 저장하는 비휘발성 저장 장치를 가진다는 뜻은 아니다). 반납·수리·재배치 때 남을 수 있는 데이터와 제조사가 제공하는 초기화·삭제 절차를 확인한다. *NIST SP 800-88 Rev. 2*는 매체 삭제 프로그램의 기준이지만 특정 가속기의 초기화 방법을 정하지는 않는다.
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -196,7 +196,7 @@ flowchart LR
 
 - 자체 가속기 클러스터 운영 조직: 공유 방식 선택, 드라이버·펌웨어 관리, 패브릭 분리, 물리 환경.
 - 클라우드 가속기 사용 조직: 사업자 책임 범위 확인(초기화·물리), 고객 쪽 컨테이너 권한·쿼터·비용 통제 → [Cloud Security](../../cloud-security/README.md).
-- 기밀 데이터로 학습·추론: 하드웨어 기반 보호와 증명·키 해제 설계.
+- 기밀 데이터로 학습·추론: 하드웨어 기반 보호와 증명·키 해제(Key Release) 설계.
 - 5G·엣지: 기지국·엣지 장비의 AI 가속기는 물리 접근 위험이 커서 모델 보호와 함께 판단 → [Model & Data Asset Protection 3.8 엣지와 조직 밖 배포](model-data-asset-protection.md#38-엣지와-조직-밖-배포).
 
 ## 5. 심화 (Advanced)
@@ -231,11 +231,11 @@ flowchart LR
 
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
-| *NIST SP 800-125* 계열 | 가상화 보안 지침. 장치 할당과 하이퍼바이저 경계 |
-| *NIST SP 800-190* | 애플리케이션 컨테이너 보안 지침. 특권 컨테이너·호스트 장치 연결 위험 |
-| *NIST SP 800-193* | 플랫폼 펌웨어 복원력 지침. 펌웨어 보호·탐지·복구 |
+| *NIST SP 800-125* 계열 | 가상화 보안 지침(Guide to Security for Full Virtualization Technologies). 장치 할당과 하이퍼바이저 경계 |
+| *NIST SP 800-190* | 애플리케이션 컨테이너 보안 지침(Application Container Security Guide). 특권 컨테이너·호스트 장치 연결 위험 |
+| *NIST SP 800-193* | 플랫폼 펌웨어 복원력 지침(Platform Firmware Resiliency Guidelines). 펌웨어 보호·탐지·복구 |
 | *NIST SP 800-88 Rev. 2* | 매체 삭제. 장비 반납·폐기 |
-| *ISO/IEC 27001*·*27002* | 정보보호 관리체계와 통제의 일반 틀(명칭·역할만 인용) |
+| *ISO/IEC 27001*·*27002* | 정보보호 관리체계(Information Security Management System)와 통제의 일반 틀(명칭·역할만 인용) |
 
 ## 관련 문서
 

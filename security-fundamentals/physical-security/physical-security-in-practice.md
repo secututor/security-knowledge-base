@@ -53,10 +53,10 @@
 
 | 점검 대상 | 확인할 것 | 문서 |
 |------|------|------|
-| 출입 | 직원·방문자 구분, 방문자 동행, 뒤따라 들어오기 방지, 퇴사자 카드 회수 | [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지), [03 3.4](perimeter-internal-controls.md#34-방문자-관리), [07 3.3](physical-security-operations.md#33-출입-수단의-발급변경회수) |
+| 출입 | 직원·방문자 구분, 방문자 동행, 뒤따라 들어오기(Tailgating) 방지, 퇴사자 카드 회수 | [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지), [03 3.4](perimeter-internal-controls.md#34-방문자-관리), [07 3.3](physical-security-operations.md#33-출입-수단의-발급변경회수) |
 | 근무 구역 | 클린 데스크·화면 잠금, 출력물 회수, 화면 노출 | [03 3.8](perimeter-internal-controls.md#38-근무-구역-보안) |
 | 서버실·배선실 | 전용 공간, 잠금과 출입 기록, 창·천장 위·물 배관 | [02 3.4](site-facility-design.md#34-배선실과-중간-분배-시설), [02 3.5](site-facility-design.md#35-서버실과-데이터센터) |
-| 설비 | 서버실 전용 공조, 무정전 전원 장치의 배터리 상태, 정전 시 안전 종료 | [04 3.2](power-environmental-controls.md#32-무정전-전원-장치와-발전기), [04 3.5](power-environmental-controls.md#35-공조와-온습도) |
+| 설비 | 서버실 전용 공조, 무정전 전원 장치(UPS:Uninterruptible Power Supply)의 배터리 상태, 정전 시 안전 종료 | [04 3.2](power-environmental-controls.md#32-무정전-전원-장치와-발전기), [04 3.5](power-environmental-controls.md#35-공조와-온습도) |
 | 비상 | 대피 계획과 훈련, 방문자 포함 인원 확인 | [06 3.1](personnel-safety-emergency.md#31-비상-계획과-역할), [06 3.3](personnel-safety-emergency.md#33-인원-확인과-비상-연락) |
 | 공용 건물 | 건물 관리 주체와의 책임 분담, 공용 설비실 출입 | [07 3.7](physical-security-operations.md#37-공동-사용-시설과-시설-공급자) |
 
@@ -68,13 +68,13 @@
 | 점검 대상 | 확인할 것 | 문서 |
 |------|------|------|
 | 입지·구조 | 재해 위험, 전원·통신 인입 경로, 보안 구역의 벽 구조 | [02 3.1](site-facility-design.md#31-입지-선정), [02 3.3](site-facility-design.md#33-건물-구조의-약점) |
-| 출입 | 보안 출입실, 다중 인증(MFA:Multi-Factor Authentication), 모든 출입 기록, 케이지·랙 잠금 | [03 3.2](perimeter-internal-controls.md#32-출입-통제-시스템과-출입-자격-증명), [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지) |
-| 전원 | A/B 경로의 단일 경로 감당 능력, 공통 원인 고장, 발전기 부하 시험 | [04 2.2](power-environmental-controls.md#22-이중화와-단일-실패-지점), [04 3.3](power-environmental-controls.md#33-이중-급전과-전력-분배) |
+| 출입 | 보안 출입실(Access Control Vestibule, Mantrap), 다중 인증(MFA:Multi-Factor Authentication), 모든 출입 기록, 케이지·랙 잠금 | [03 3.2](perimeter-internal-controls.md#32-출입-통제-시스템과-출입-자격-증명), [03 3.3](perimeter-internal-controls.md#33-보안-출입실과-뒤따라-들어오기-방지) |
+| 전원 | A/B 경로의 단일 경로 감당 능력, 공통 원인 고장(Common Cause Failure), 발전기 부하 시험 | [04 2.2](power-environmental-controls.md#22-이중화와-단일-실패-지점), [04 3.3](power-environmental-controls.md#33-이중-급전과-전력-분배) |
 | 냉각 | 랙 흡입구 온도, 정전 시 냉각 공백, 누수 감지 | [04 3.5](power-environmental-controls.md#35-공조와-온습도), [04 3.6](power-environmental-controls.md#36-누수와-수해) |
 | 화재 | 공기 흐름을 고려한 감지기 배치, 준비작동식·가스계 설비, 공간 기밀 | [05 3.2](fire-protection.md#32-감지기와-경보), [05 3.5](fire-protection.md#35-가스계-소화-설비와-사람의-안전) |
-| 운영 | 통합 시험, 장비 반입·반출 기록, 유지보수 작업 승인 | [07 3.4](physical-security-operations.md#34-설비-점검유지보수시험) |
+| 운영 | 통합 시험(Integrated Systems Test), 장비 반입·반출 기록, 유지보수 작업 승인 | [07 3.4](physical-security-operations.md#34-설비-점검유지보수시험) |
 
-- **퍼블릭 클라우드 고객은 일반적으로 사업자 시설에 직접 들어가지 않는다.** 사업자의 물리 통제는 감사 보고서·인증 같은 보증 자료로 확인하며, 보고서의 평가 범위·기간·제외 항목·하위 서비스 제공자·고객 측 보완 통제를 함께 읽는다. 시설·지역 단위 장애에는 가용 영역(Availability Zone)과 지역을 활용한 이중화·백업·복구를 설계하고, 실제로 복구되는지 시험한다. 영역을 나누는 것만으로 장애가 자동으로 막히지는 않는다 → [Compliance & Audit](../governance-risk-compliance/compliance-audit.md), [Cloud Security](../../cloud-security/README.md)
+- **퍼블릭 클라우드 고객은 일반적으로 사업자 시설에 직접 들어가지 않는다.** 사업자의 물리 통제는 감사 보고서·인증 같은 보증 자료로 확인하며, 보고서의 평가 범위·기간·제외 항목·하위 서비스 제공자(Subservice Organization)·고객 측 보완 통제를 함께 읽는다. 시설·지역 단위 장애에는 가용 영역(Availability Zone)과 지역을 활용한 이중화·백업·복구를 설계하고, 실제로 복구되는지 시험한다. 영역을 나누는 것만으로 장애가 자동으로 막히지는 않는다 → [Compliance & Audit](../governance-risk-compliance/compliance-audit.md), [Cloud Security](../../cloud-security/README.md)
 - **코로케이션은 책임을 나눈다.** 케이지 출입 승인·회수, 출입 기록과 영상의 보존·제공 범위, 사고 통지, 고객 장비의 반입·반출, 계약 종료 시 장비 반환·데이터 삭제·폐기 책임, 사고 시 고객의 조사 참여와 증거 확보, 하위 서비스 제공자·외주 인력의 출입 통제 책임을 계약으로 정한다 → [07 3.7](physical-security-operations.md#37-공동-사용-시설과-시설-공급자)
 - 설계 등급이나 인증은 실제 운영 상태를 보장하지 않는다 → [02 5.1](site-facility-design.md#51-데이터센터-기준과-등급-체계)
 
@@ -98,7 +98,7 @@
 |------|------|------|
 | 전력·냉각 용량 | 고밀도 연산 장비의 전력·냉각 여유, 확장 계획 | [04 3.3](power-environmental-controls.md#33-이중-급전과-전력-분배), [04 3.5](power-environmental-controls.md#35-공조와-온습도) |
 | 액체 냉각 | 냉각수 누수 감지와 차단, 냉각수 공급 이중화 | [04 3.6](power-environmental-controls.md#36-누수와-수해) |
-| 화재 | 대용량 배터리·고밀도 장비의 화재 위험, 통로 밀폐 안쪽 감지 | [05 3.1](fire-protection.md#31-화재-예방), [05 3.2](fire-protection.md#32-감지기와-경보) |
+| 화재 | 대용량 배터리·고밀도 장비의 화재 위험, 통로 밀폐(Aisle Containment) 안쪽 감지 | [05 3.1](fire-protection.md#31-화재-예방), [05 3.2](fire-protection.md#32-감지기와-경보) |
 | 고가치 자산 | 모델 가중치(Weight)·학습 데이터(Training Data) 매체의 반출 기록과 폐기 | [02 3.6](site-facility-design.md#36-매체-보관-시설), [07 3.4](physical-security-operations.md#34-설비-점검유지보수시험) |
 | 출입 | 연산 구역의 출입 제한과 기록 | [03 3.2](perimeter-internal-controls.md#32-출입-통제-시스템과-출입-자격-증명) |
 
@@ -123,8 +123,8 @@ flowchart LR
 | 단계 | 하는 일 | 문서 |
 |------|------|------|
 | 1 범위·승인 | 대상 시설·구역, 공용 건물·제3자 자산 포함 여부, 현장 출입 승인, 안전 제한 | [07 3.5](physical-security-operations.md#35-승인된-물리-침투-시험) |
-| 2 자료 검토 | 위험 평가(Risk Assessment), 구역 도면, 전원 단선도, 비상 계획, 계약·보증 보고서(Assurance Report) | [01](physical-security-fundamentals.md), [02](site-facility-design.md), [04](power-environmental-controls.md), [06](personnel-safety-emergency.md), [07](physical-security-operations.md) |
-| 3 현장 확인 | 진입 경로(천장 위·이중 마루·적재장·비상구), 잠금·센서·카메라, 설비 상태 | [02](site-facility-design.md), [03](perimeter-internal-controls.md), [04](power-environmental-controls.md), [05](fire-protection.md) |
+| 2 자료 검토 | 위험 평가(Risk Assessment), 구역 도면, 전원 단선도(Single-line Diagram), 비상 계획, 계약·보증 보고서(Assurance Report) | [01](physical-security-fundamentals.md), [02](site-facility-design.md), [04](power-environmental-controls.md), [06](personnel-safety-emergency.md), [07](physical-security-operations.md) |
+| 3 현장 확인 | 진입 경로(천장 위·이중 마루(Raised Floor)·적재장(Loading Dock)·비상구), 잠금·센서·카메라, 설비 상태 | [02](site-facility-design.md), [03](perimeter-internal-controls.md), [04](power-environmental-controls.md), [05](fire-protection.md) |
 | 4 기록 대조 | 권한 목록과 인사 기록, 출입 기록과 영상, 경보 처리 기록, 점검·시험 기록 | [07](physical-security-operations.md) |
 | 5 시험 | 설비 시험·통합 시험, 승인된 물리 침투 시험 | [04](power-environmental-controls.md), [07](physical-security-operations.md) |
 | 6 발견사항 | 근거(본 것·기록)와 판단(위험·영향 가능성)을 나눠 기록, 권고 | — |
@@ -139,10 +139,10 @@ flowchart LR
 
 | 번호 | 근거 | 판단 | 권고 |
 |------|------|------|------|
-| P-01 | 서버실 칸막이벽이 천장판까지만 있고 천장 위 공간이 옆 회의실과 이어져 있음(현장 확인) | 천장 위 공간을 통해 보안 경계를 우회하고 출입 기록 없이 서버실 장비에 접근할 가능성 | 벽을 구조 바닥판(위층 바닥판·지붕 구조체)까지 올리거나, 천장 위 공간에 물리적 차단과 접근 감지를 둔다(감지가 차단을 대신하지 않음) → 02 3.3 |
+| P-01 | 서버실 칸막이벽이 천장판까지만 있고 천장 위 공간이 옆 회의실과 이어져 있음(현장 확인) | 천장 위 공간을 통해 보안 경계(Security Perimeter)를 우회하고 출입 기록 없이 서버실 장비에 접근할 가능성 | 벽을 구조 바닥판(위층 바닥판·지붕 구조체)까지 올리거나, 천장 위 공간에 물리적 차단과 접근 감지를 둔다(감지가 차단을 대신하지 않음) → 02 3.3 |
 | P-02 | 퇴사자 3명의 출입 카드가 퇴사 후에도 유효(권한 목록과 인사 기록 대조) | 해당 카드가 쓰이면 퇴사자가 건물·보안 구역에 무단으로 들어올 수 있는 상태(실제 사용 여부는 출입 기록으로 따로 확인) | 인사 퇴사 절차와 출입 권한 회수 연동, 퇴사 시점부터 비활성화까지의 시간을 지표로 관리 → 07 3.3 |
 | P-03 | 무정전 전원 장치 배터리의 교체·상태 점검·용량 시험 기록을 확인할 수 없음(점검 기록 검토) | 정전 시 실제 버티는 시간이 설계·표시 시간에 못 미치는지 확인할 수 없음(기록 부재가 성능 저하를 뜻하지는 않음) | 배터리 상태 점검(전압·내부 저항·온도 등)과 용량 시험, 결과에 근거한 교체 계획 → 04 3.2 |
-| P-04 | 가스계 소화 구역의 케이블·배관 관통부가 공사 후 막히지 않음(현장 확인) | 약제가 새어 설계 농도나 유지 시간을 확보하지 못할 가능성(실제 결과는 누출 면적·공간 체적·약제량에 따라 다름) | 관통부를 적절히 막고, 공간 변경을 반영해 필요하면 공간 기밀 시험 → 05 3.5 |
+| P-04 | 가스계 소화 구역의 케이블·배관 관통부가 공사 후 막히지 않음(현장 확인) | 약제가 새어 설계 농도(Design Concentration)나 유지 시간(Hold Time)을 확보하지 못할 가능성(실제 결과는 누출 면적·공간 체적·약제량에 따라 다름) | 관통부를 적절히 막고, 공간 변경을 반영해 필요하면 공간 기밀 시험(Enclosure Integrity Test) → 05 3.5 |
 | P-05 | 대피 훈련에서 방문자 1명이 인원 확인 명단에 없었음(훈련 기록) | 실제 비상 때 그 방문자의 대피 여부를 확인하지 못할 가능성. 원인(명단 작성 누락·등록 방식·확인 누락)은 따로 확인 | 방문자 등록이 인원 확인 명단에 반영되게 하고, 안내 직원의 대피 확인 책임 지정 → 06 3.3 |
 
 - 근거에는 본 것과 확인한 기록만 쓰고, 판단에는 그로 인해 생길 수 있는 일을 쓴다. 근거 없이 "침입 가능", "전체 정지"처럼 단정하지 않는다.
@@ -170,11 +170,11 @@ flowchart LR
 |------|------|
 | [01 Fundamentals](physical-security-fundamentals.md) | 인명 안전을 다른 보안 통제(Security Control)보다 우선하는가? 침입 탐지 후 보호 대상까지 남은 유효 지연 시간이 예상 대응 시간(경보 전달·확인·출동·조치)과 안전 여유를 확보하는가? 보안 경계가 층·천장·바닥·관통부까지 이어지고 우회 경로가 통제되는가? 물리 보안 시스템도 정보 시스템으로서 접근 통제(Access Control)·망 분리·로그·취약점 관리(Vulnerability Management)를 받는가? |
 | [02 Site & Facility Design](site-facility-design.md) | 입지 위험을 검토했는가? 보안 구역의 모든 진입·우회 경로가 식별되고 자산 중요도에 맞는 수준으로 통제되는가? 배선실·서버실·매체·증거 보관 시설이 용도와 위험에 맞는 요구를 갖췄는가? |
-| [03 Perimeter & Internal Controls](perimeter-internal-controls.md) | 피난 경로의 안쪽 개방이 보장되면서 바깥에서의 무단 진입이 통제되는가? 카드 인증 방식이 복제·위조에 적절히 대응하고, 판독기·컨트롤러에서도 그 기능이 실제로 설정되어 있는가(구형 호환 모드 포함)? 뒤따라 들어오기·방문자·열쇠·출입 권한 회수가 관리되는가? |
+| [03 Perimeter & Internal Controls](perimeter-internal-controls.md) | 피난 경로(Means of Egress)의 안쪽 개방이 보장되면서 바깥에서의 무단 진입이 통제되는가? 카드 인증 방식이 복제·위조에 적절히 대응하고, 판독기·컨트롤러에서도 그 기능이 실제로 설정되어 있는가(구형 호환 모드 포함)? 뒤따라 들어오기·방문자·열쇠·출입 권한 회수가 관리되는가? |
 | [04 Power & Environmental Controls](power-environmental-controls.md) | 한 전원 경로 장애 시 남은 경로가 최대·순간 부하를 포함한 중요 부하 전체를 감당하는가? 이중화 경로에 공통 원인 고장이 없는가? 정전 시 무정전 전원 장치·발전기·냉각 설비 전환 사이의 열적 공백을 분석했는가? 랙 흡입구 온도와 누수가 적절한 위치에서 감시되는가? |
 | [05 Fire Protection](fire-protection.md) | 감지기가 공조·환기 흐름, 천장 높이, 공간 구조를 고려해 배치되었는가? 소화 방식과 약제 농도·방출 절차가 공간의 화재 위험과 재실자 안전에 맞는가? 가스계 소화 구역의 관통부·개구부가 관리되고 설계 농도와 유지 시간을 확보할 공간 기밀이 확인되었는가? |
-| [06 Personnel Safety & Emergency Management](personnel-safety-emergency.md) | 화재·외부 위험·폭력 위협 등 상황별 행동(대피·현장 대기·봉쇄)이 구분되는가? 방문자와 이동 지원이 필요한 사람의 대피·인원 확인 절차가 있는가? 강도·폭력·협박 등 위협 유형별 대응과, 출장 중 기기 분실·국경 검사·숙소 보안 절차가 있는가? |
-| [07 Physical Security Operations](physical-security-operations.md) | 출입 기록이 정기적으로 검토되고, 필요한 범위에서(목적·접근 권한·보존 기간(Retention Period)·개인정보 처리 근거를 정해) 시스템 로그와 상관분석되는가? 경보 발생부터 확인·대응·종료까지 기록되는가? 출입 권한 회수와 카드·열쇠 재고 대조가 되는가? 개별 설비 시험과 함께 설비 통합 시험, 출입 통제·감지·영상·관제·현장 대응이 이어지는 시나리오 시험이 있는가? |
+| [06 Personnel Safety & Emergency Management](personnel-safety-emergency.md) | 화재·외부 위험·폭력 위협 등 상황별 행동(대피·현장 대기(Shelter-in-Place)·봉쇄)이 구분되는가? 방문자와 이동 지원이 필요한 사람의 대피·인원 확인 절차가 있는가? 강도·폭력·협박 등 위협 유형별 대응과, 출장 중 기기 분실·국경 검사·숙소 보안 절차가 있는가? |
+| [07 Physical Security Operations](physical-security-operations.md) | 출입 기록이 정기적으로 검토되고, 필요한 범위에서(목적·접근 권한·보존 기간(Retention Period)·개인정보 처리 근거를 정해) 시스템 로그와 상관분석(Correlation)되는가? 경보 발생부터 확인·대응·종료까지 기록되는가? 출입 권한 회수와 카드·열쇠 재고 대조가 되는가? 개별 설비 시험과 함께 설비 통합 시험, 출입 통제·감지·영상·관제·현장 대응이 이어지는 시나리오 시험이 있는가? |
 
 ### 5.2 점검 자료 요청 목록
 

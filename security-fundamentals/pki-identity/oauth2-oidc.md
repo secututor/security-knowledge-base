@@ -11,15 +11,15 @@ OAuth 2.0과 OIDC(OpenID Connect)는 함께 쓰이는 경우가 많지만 **푸�
 | 성격 | **권한 위임(Delegated Authorization)** 프레임워크 | OAuth 2.0 위에 얹은 **인증(Authentication)** 계층 |
 | 답하는 질문 | "이 앱이 사용자 대신 이 API를 호출해도 되는가" | "지금 로그인한 사용자가 누구인가" |
 | 핵심 결과물 | Access Token (API 호출 권한) | ID Token (로그인 사실과 사용자 정보) |
-| 받는 쪽 | 자원 서버 (API) | 클라이언트 (로그인을 처리하는 앱) |
+| 받는 쪽 | 자원 서버(Resource Server) (API) | 클라이언트 (로그인을 처리하는 앱) |
 
 비유하면 OAuth 2.0 Access Token은 **발레파킹 키**다. 주차 요원은 차를 움직일 수 있지만 트렁크는 열 수 없고, 그 키가 "차 주인이 누구인가"를 증명하지도 않는다.
 OIDC의 ID Token은 **신분 확인서**다. 누가 언제 어떻게 로그인했는지를 그 앱에게 알려준다.
 
 **Access Token은 로그인 증거가 아니다.** Access Token을 받았다는 사실만으로 로그인을 처리하면, 다른 앱을 위해 발급된 토큰을 가져와도 로그인되는 문제가 생긴다(2.4).
 
-이 문서는 OAuth 2.0의 역할과 흐름, 현재 권장되는 Authorization Code + PKCE(Proof Key for Code Exchange), OIDC의 ID Token, 그리고 *RFC 9700*(OAuth 2.0 보안 모범 사례)이 정리한 주요 보안 요구를 다룬다.
-토큰 형식(JWT(JSON Web Token), JSON은 JavaScript Object Notation)과 토큰 보호는 [Token Security](token-security.md)에서 이어서 다룬다.
+이 문서는 OAuth 2.0의 역할과 흐름, 현재 권장되는 Authorization Code + PKCE(Proof Key for Code Exchange), OIDC의 ID Token, 그리고 *RFC 9700*(OAuth 2.0 보안 모범 사례(Best Current Practice for OAuth 2.0 Security))이 정리한 주요 보안 요구를 다룬다.
+토큰 형식(JWT:JSON Web Token, JSON은 JavaScript Object Notation)과 토큰 보호는 [Token Security](token-security.md)에서 이어서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -40,7 +40,7 @@ flowchart LR
     C -->|"토큰 제시"| RS["자원 서버<br>API"]
 ```
 
-텍스트 설명: 사용자(자원 소유자)가 인가 서버에서 동의하면, 인가 서버는 클라이언트(앱)에게 Access Token을 발급한다. 클라이언트는 그 토큰을 자원 서버(API)에 제시해 사용자의 자원에 접근한다.
+텍스트 설명: 사용자(자원 소유자(Resource Owner))가 인가 서버(Authorization Server)에서 동의하면, 인가 서버는 클라이언트(앱)에게 Access Token을 발급한다. 클라이언트는 그 토큰을 자원 서버(API)에 제시해 사용자의 자원에 접근한다.
 
 | 역할 | 뜻 | 예 |
 |------|----|----|
@@ -80,7 +80,7 @@ sequenceDiagram
 5. 인가 서버는 `code_verifier`의 해시가 처음 받은 `code_challenge`와 같은지 확인한 뒤 토큰을 발급한다.
 
 - 토큰은 브라우저 주소창을 거치지 않고 Back-channel로만 전달된다. 주소창·브라우저 기록·Referer 헤더를 통한 토큰 유출을 막는다.
-- **PKCE의 효과**: 공격자가 중간에서 인가 코드를 가로채도 `code_verifier`를 모르면 토큰으로 바꿀 수 없다. 클라이언트 비밀을 보관할 수 없는 모바일 앱·브라우저 앱에서 특히 중요하다.
+- **PKCE의 효과**: 공격자가 중간에서 인가 코드를 가로채도 `code_verifier`를 모르면 토큰으로 바꿀 수 없다. 클라이언트 비밀(Client Secret)을 보관할 수 없는 모바일 앱·브라우저 앱(Browser-based App)에서 특히 중요하다.
 
 ### 2.4 OIDC — 로그인 결과를 전달하는 방법
 
@@ -90,7 +90,7 @@ OIDC는 위 흐름에 `scope=openid`를 추가해, 토큰 응답에 **ID Token**
 |------|----------|--------------|
 | 누구를 위한 것인가 | 클라이언트 (`aud` = 클라이언트 ID) | 자원 서버 (API) |
 | 담는 내용 | 누가(`sub`), 어느 OP가(`iss`), 언제·어떻게 로그인했는가 | 어떤 권한(`scope`)으로 어떤 자원에 접근하는가 |
-| 형식 | JWS(JSON Web Signature)로 서명된 JWT. 암호화는 선택이며, 할 때는 서명한 뒤 암호화한다 | 규격상 형식 자유 (JWT 또는 불투명한 문자열) |
+| 형식 | JWS(JSON Web Signature)로 서명된 JWT. 암호화는 선택이며, 할 때는 서명한 뒤 암호화한다 | 규격상 형식 자유 (JWT 또는 불투명한 문자열(Opaque String)) |
 | 어디로 보내는가 | 클라이언트가 검증하고 사용. **API에 보내지 않는다** | API 호출 시 `Authorization` 헤더로 전송 |
 
 **왜 Access Token으로 로그인하면 안 되는가**: Access Token은 "이 토큰을 가진 자에게 API를 허락한다"는 뜻일 뿐, **어느 클라이언트를 위해** 발급됐는지 클라이언트가 확인할 방법이 규격상 없다.
@@ -116,14 +116,14 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 | Grant | 쓰는 곳 | 현재 상태 |
 |-------|---------|-----------|
 | Authorization Code + PKCE | 사용자가 있는 웹·모바일·브라우저 앱 | **기본 권장** |
-| Client Credentials | 사용자 없이 서비스가 자기 자신으로 API 호출 (서버 간) | 권장 (기계 간 통신) |
+| Client Credentials | 사용자 없이 서비스가 자기 자신으로 API 호출 (서버 간) | 권장 (기계 간 통신(M2M:Machine-to-Machine)) |
 | Device Authorization | 키보드가 없는 기기(TV, 콘솔): 다른 기기에서 코드 입력 후 승인 | 사용 (*RFC 8628*) |
 | Refresh Token | Access Token 갱신 | 사용 (보호 조건 있음, 아래 5.1) |
 | Implicit | 브라우저 앱에서 토큰을 인가 응답(주소창)으로 바로 받던 방식 | **사용하지 않아야 함** (토큰이 주소창·기록으로 노출, 송신자 제한 불가) |
 | Resource Owner Password Credentials | 앱이 사용자 비밀번호를 직접 받아 토큰으로 교환 | **사용 금지** (OAuth의 목적 자체를 무너뜨림) |
 
-- *RFC 9700*은 Implicit Grant(`response_type=token`)뿐 아니라 **인가 응답으로 Access Token을 내주는 모든 응답 유형**을 쓰지 않도록 권고하고(SHOULD NOT), Password Grant는 금지한다(MUST NOT). OAuth 2.1 초안에서는 둘 다 빠졌다(3.7).
-- **Device Code 원격 피싱**: Device Authorization은 사용자가 다른 기기에서 코드를 입력하는 구조라 원격 피싱에 악용될 수 있다(*RFC 8628*도 이 위험을 다룬다).
+- *RFC 9700*은 Implicit Grant(`response_type=token`)뿐 아니라 **인가 응답으로 Access Token을 내주는 모든 응답 유형(Response Type)**을 쓰지 않도록 권고하고(SHOULD NOT), Password Grant는 금지한다(MUST NOT). OAuth 2.1 초안에서는 둘 다 빠졌다(3.7).
+- **Device Code 원격 피싱(Device Code Phishing)**: Device Authorization은 사용자가 다른 기기에서 코드를 입력하는 구조라 원격 피싱에 악용될 수 있다(*RFC 8628*도 이 위험을 다룬다).
   1. 공격자가 자기 기기에서 Device Authorization을 시작해 사용자 코드(User Code)를 받는다.
   2. 피해자에게 "이 주소에서 코드를 입력하라"는 메시지를 보낸다.
   3. 피해자는 **진짜 인가 서버**에서 자기 계정으로 로그인하고 코드를 승인한다.
@@ -136,10 +136,10 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 | 유형 | 뜻 | 예 | 인가 서버가 클라이언트를 확인하는 방법 |
 |------|----|----|---------------------------------------|
 | Confidential Client | 비밀을 안전하게 보관할 수 있다 | 서버에서 동작하는 웹 앱, 백엔드 서비스 | 클라이언트 비밀, 서명된 JWT(`private_key_jwt`), mTLS(mutual Transport Layer Security) |
-| Public Client | 비밀을 숨길 수 없다 (코드를 사용자가 가져갈 수 있음) | 모바일 앱, SPA(Single Page Application) | 클라이언트 인증 없음 → **PKCE와 정확한 redirect URI가 보호의 핵심** |
+| Public Client | 비밀을 숨길 수 없다 (코드를 사용자가 가져갈 수 있음) | 모바일 앱, SPA(Single Page Application) | 클라이언트 인증(Client Authentication) 없음 → **PKCE와 정확한 redirect URI가 보호의 핵심** |
 
 - 모바일 앱이나 SPA에 클라이언트 비밀을 넣어 배포하면, 그것은 이미 비밀이 아니다.
-- Confidential Client는 공유 비밀보다 **비대칭 키 기반 인증**(`private_key_jwt`, mTLS)이 더 강하다. 인가 서버가 비밀을 저장하지 않아도 되기 때문이다.
+- Confidential Client는 공유 비밀(Shared Secret)보다 **비대칭 키 기반 인증(Asymmetric-key Client Authentication)**(`private_key_jwt`, mTLS)이 더 강하다. 인가 서버가 비밀을 저장하지 않아도 되기 때문이다.
 
 ### 3.4 Scope와 Audience — 권한의 범위
 
@@ -149,10 +149,10 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 | 원칙 | 설명 |
 |------|------|
 | 최소 Scope | 필요한 권한만 요청한다. `*`나 관리자 Scope를 기본으로 요청하지 않는다 |
-| 대상 제한 | Access Token은 특정 자원 서버용으로만 발급하고, 자원 서버는 자기가 대상인지 확인한다 |
+| 대상 제한(Audience Restriction) | Access Token은 특정 자원 서버용으로만 발급하고, 자원 서버는 자기가 대상인지 확인한다 |
 | Scope ≠ 인가 정책 | Scope는 "앱에 위임된 범위"일 뿐이다. 자원 서버는 **그 사용자가 그 자원에 접근할 수 있는지**도 따로 확인해야 한다 |
 
-> 해설: 세 가지를 따로 확인해야 한다. Scope는 **어떤 종류의 작업**인가, Audience는 **어느 자원 서버**에서 쓸 수 있는가, 객체 단위 인가는 **이 객체에 접근할 수 있는가**다.
+> 해설: 세 가지를 따로 확인해야 한다. Scope는 **어떤 종류의 작업**인가, Audience는 **어느 자원 서버**에서 쓸 수 있는가, 객체 단위 인가(Object-Level Authorization)는 **이 객체에 접근할 수 있는가**다.
 > Scope `users.read`가 있다고 모든 사용자의 정보를 읽을 수 있는 것은 아니다. `GET /users/1001`에 접근할 수 있다고 `GET /users/1002`에도 접근할 수 있는 것도 아니다. 이를 혼동하면 [OWASP API Security Top 10](../web-app-security/README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)의 BOLA(Broken Object Level Authorization) 취약점(Vulnerability)이 된다.
 
 ### 3.5 redirect URI, state, nonce
@@ -161,13 +161,13 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 
 | 요소 | 막는 공격 | 규칙 |
 |------|-----------|------|
-| redirect URI(Uniform Resource Identifier) 정확 일치 | 공격자 사이트로 코드·토큰 유출 | 등록된 URI와 **문자열 그대로 정확히 비교**한다. 와일드카드·접두사 일치 금지 |
+| redirect URI(Uniform Resource Identifier) 정확 일치(Exact (String) Match) | 공격자 사이트로 코드·토큰 유출 | 등록된 URI와 **문자열 그대로 정확히 비교**한다. 와일드카드·접두사 일치(Prefix Matching) 금지 |
 | `state` | CSRF(공격자의 인가 응답을 피해자 브라우저에 주입) | 요청마다 예측 불가능한 값, 사용자 세션에 묶어 확인 |
-| PKCE | 인가 코드 가로채기·주입 | 모든 클라이언트에 적용, `S256` 방식 사용 |
+| PKCE | 인가 코드 가로채기(Authorization Code Interception)·주입 | 모든 클라이언트에 적용, `S256` 방식 사용 |
 | `nonce` (OIDC) | ID Token 재전송·주입 | 요청에 넣고 ID Token 안의 값과 일치 확인 |
 
 - redirect URI를 느슨하게 비교하면(예: `https://app.example.com`으로 시작하면 허용), `https://app.example.com.attacker.net`이나 열린 리다이렉터(Open Redirector)를 통해 코드가 공격자에게 간다.
-- redirect URI 정확 일치의 유일한 예외는 **네이티브 앱의 루프백 주소**(`127.0.0.1` 등)에서 포트 번호가 바뀌는 것이다. 일반 웹 앱으로 이 예외를 넓히지 않는다.
+- redirect URI 정확 일치의 유일한 예외는 **네이티브 앱(Native App)의 루프백 주소(Loopback Address)**(`127.0.0.1` 등)에서 포트 번호가 바뀌는 것이다. 일반 웹 앱으로 이 예외를 넓히지 않는다.
 - CSRF 방어: *RFC 9700*은 인가 서버가 PKCE를 지원함을 **확인한 클라이언트에 한해** PKCE를 CSRF 방어로 쓸 수 있다고 본다. OIDC에서는 `nonce`도 이 역할을 한다. 그 조건이 확인되지 않으면 `state`를 쓴다. 실무에서는 함께 쓰는 경우가 많다.
 
 ### 3.6 앱 형태별 구현 방향
@@ -176,7 +176,7 @@ ID Token은 `aud`(대상)에 클라이언트 ID가 들어 있으므로, 클라�
 |---------|-----------|
 | 서버 웹 앱 | Confidential Client + Authorization Code + PKCE. 토큰은 서버에 두고 브라우저에는 세션 쿠키만 |
 | 브라우저 앱 (SPA) | 아래 표의 세 구조 중 BFF(Backend for Frontend)를 우선 고려한다 (*RFC 10017*) |
-| 모바일·데스크톱 앱 | 앱 내장 웹뷰(Embedded WebView)가 아니라 **시스템 브라우저** 같은 외부 User-Agent로 로그인하고, Authorization Code + PKCE를 쓴다 (*RFC 8252*). 앱이 사용자 비밀번호를 볼 수 없고, 브라우저의 기존 로그인·Passkey를 쓸 수 있다 |
+| 모바일·데스크톱 앱 | 앱 내장 웹뷰(Embedded WebView)가 아니라 **시스템 브라우저(System Browser)** 같은 외부 User-Agent로 로그인하고, Authorization Code + PKCE를 쓴다 (*RFC 8252*). 앱이 사용자 비밀번호를 볼 수 없고, 브라우저의 기존 로그인·Passkey를 쓸 수 있다 |
 | 서버 간 통신 | Client Credentials. 가능하면 비대칭 키 클라이언트 인증 |
 
 *RFC 10017*(OAuth 2.0 for Browser-Based Applications)은 브라우저 앱 구조를 보안 수준이 높은 순서로 세 가지로 정리한다.
@@ -226,7 +226,7 @@ OAuth 2.1은 *RFC 6749* 이후 쌓인 보안 권고를 하나로 정리하는 �
 
 | OAuth 역할 | 5G SBA 구성 요소 |
 |------------|------------------|
-| 인가 서버 | NRF(Network Repository Function) — 정적 인가를 쓰지 않는 구성에서 (*3GPP TS 29.510*) |
+| 인가 서버 | NRF(Network Repository Function) — 정적 인가(Static Authorization)를 쓰지 않는 구성에서 (*3GPP TS 29.510*) |
 | 클라이언트 | NF Service Consumer (서비스를 이용하는 NF) |
 | 자원 서버 | NF Service Producer (서비스를 제공하는 NF) |
 
@@ -250,7 +250,7 @@ sequenceDiagram
 - Access Token은 JWT이며, JWS 서명 또는 MAC(Message Authentication Code)으로 보호된다.
 - 일반 웹 OAuth와 달리 **NF Instance ID, NF Type, 서비스 이름(Scope), 대상 NF(Audience)** 같은 네트워크 기능별 정보가 권한 판단의 핵심이다.
 - NF 간 통신은 mTLS로 보호되며, 토큰은 그 위에서 서비스 단위의 인가를 담당한다 → [TLS Overview](../cryptography/tls-overview.md)
-- 토큰 탈취·대상 검증 누락 같은 위협은 [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md)에서 다룬다.
+- 토큰 탈취(Token Theft)·대상 검증(Audience Validation) 누락 같은 위협은 [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -262,15 +262,15 @@ sequenceDiagram
 | PKCE 미적용 또는 `plain` 방식 | 인가 코드 가로채기·주입 | 모든 클라이언트에 PKCE `S256` |
 | `state` 누락 또는 세션과 무관한 값 | 로그인 CSRF, 피해자를 공격자 계정에 연결 | 세션에 묶인 예측 불가 `state` (또는 PKCE 확인) |
 | Implicit·Password Grant 사용 | 토큰 노출, 앱이 비밀번호 수집 | Authorization Code + PKCE로 전환 |
-| Public Client에 클라이언트 비밀 내장 | 비밀 추출 후 클라이언트 사칭 | Public Client로 등록, PKCE에 의존 |
-| 과도한 Scope 요청·승인 | 토큰 유출 시 피해 확대 | 최소 Scope, 동의 화면에 권한 명확히 표시 |
+| Public Client에 클라이언트 비밀 내장 | 비밀 추출 후 클라이언트 사칭(Client Impersonation) | Public Client로 등록, PKCE에 의존 |
+| 과도한 Scope 요청·승인 | 토큰 유출 시 피해 확대 | 최소 Scope, 동의 화면(Consent Screen)에 권한 명확히 표시 |
 | 자원 서버가 토큰 대상·Scope 미검증 | 다른 API용 토큰 재사용 | `aud`·Scope·만료 검증, 객체 단위 인가 병행 |
 | Refresh Token을 Public Client에 장기 보관 | 탈취 시 장기간 토큰 재발급 | Refresh Token Rotation 또는 송신자 제한, 이상 재사용 시 전체 폐기 |
 | 토큰을 URL·로그에 기록 | 기록 열람자에게 토큰 노출 | 헤더·본문으로만 전송, 로그 마스킹 |
 | 여러 인가 서버를 쓰면서 응답 출처 미확인 | Mix-up 공격(다른 인가 서버의 응답으로 혼동) | 요청 시 선택한 Issuer를 세션에 저장하고 인가 응답의 `iss`와 비교 (*RFC 9207*), 또는 인가 서버별 redirect URI 분리 |
 | Device Authorization 승인 화면이 불명확 | Device Code 원격 피싱으로 공격자 기기에 권한 부여 | 요청 기기 표시, 짧은 코드 유효기간, 불필요하면 비활성화 |
 
-점검 시 확인할 것: 로그인 처리에 ID Token을 쓰는지와 그 검증 항목, redirect URI 등록·비교 방식, PKCE 적용과 방식, `state`·`nonce` 처리, 사용 중인 Grant 유형, 클라이언트 유형과 인증 방식, Scope 범위와 동의 화면, 자원 서버의 토큰 검증, Refresh Token 보호, 토큰의 로그·URL 노출 여부.
+점검 시 확인할 것: 로그인 처리에 ID Token을 쓰는지와 그 검증 항목, redirect URI 등록·비교 방식, PKCE 적용과 방식, `state`·`nonce` 처리, 사용 중인 Grant 유형, 클라이언트 유형(Client Type)과 인증 방식, Scope 범위와 동의 화면, 자원 서버의 토큰 검증, Refresh Token 보호, 토큰의 로그·URL 노출 여부.
 
 ## 5. 심화 (Advanced)
 
@@ -278,7 +278,7 @@ sequenceDiagram
 
 ### 5.1 *RFC 9700* 핵심 권고
 
-*RFC 9700*(Best Current Practice for OAuth 2.0 Security, BCP(Best Current Practice) 240)은 *RFC 6749* 이후 알려진 공격을 반영한 현행 보안 기준이다. 규범 수준은 MUST(반드시), MUST NOT(금지), SHOULD(권고), SHOULD NOT(지양), RECOMMENDED(권장)로 구분한다.
+*RFC 9700*(Best Current Practice for OAuth 2.0 Security, BCP(Best Current Practice) 240)은 *RFC 6749* 이후 알려진 공격을 반영한 현행 보안 기준이다. 규범 수준(Requirement Level)은 MUST(반드시), MUST NOT(금지), SHOULD(권고), SHOULD NOT(지양), RECOMMENDED(권장)로 구분한다.
 
 | 주제 | 권고 | 수준 |
 |------|------|:---:|
@@ -302,7 +302,7 @@ sequenceDiagram
 
 | 단계 | 항목 | 확인 내용 |
 |:---:|------|-----------|
-| 1 | 서명 | OP의 공개키(JWKS(JSON Web Key Set)에서 조회)로 JWS 서명 검증. 허용하지 않은 알고리즘은 거부 |
+| 1 | 서명 | OP의 공개키(JWKS:JSON Web Key Set에서 조회)로 JWS 서명 검증. 허용하지 않은 알고리즘은 거부 |
 | 2 | `iss` | 미리 신뢰한 OP의 식별자와 정확히 일치 |
 | 3 | `aud` | 자신의 클라이언트 ID 포함 |
 | 4 | `azp`(Authorized Party) | `aud`가 여러 개면 `azp` 확인 권고(SHOULD). `azp`가 있으면 그 값이 자신의 클라이언트 ID인지 확인 |
@@ -311,7 +311,7 @@ sequenceDiagram
 
 - `auth_time`(인증 시각)은 `max_age`를 요청한 경우 반드시 확인한다.
 - `acr`(Authentication Context Class Reference), `amr`(Authentication Methods References)은 인증 수준·수단에 대한 정책이 있을 때 확인한다. 모든 ID Token에서 필수는 아니다.
-- **`alg=none`**: 원칙적으로 금지된다. 인가 엔드포인트에서 ID Token을 받지 않는 응답 유형을 쓰고, 클라이언트가 등록 시 `none`을 명시적으로 요청한 경우에만 예외적으로 허용된다. 일반 로그인 구현에서는 허용하지 않는 것이 안전하다.
+- **`alg=none`**: 원칙적으로 금지된다. 인가 엔드포인트(Authorization Endpoint)에서 ID Token을 받지 않는 응답 유형을 쓰고, 클라이언트가 등록 시 `none`을 명시적으로 요청한 경우에만 예외적으로 허용된다. 일반 로그인 구현에서는 허용하지 않는 것이 안전하다.
 
 - 로그인 사용자를 식별할 때는 **`iss` + `sub` 조합**을 쓴다. 서로 다른 OP에서 같은 `sub` 값이 나올 수 있기 때문이다. 이메일은 바뀌거나 재사용될 수 있어 식별자로 부적합하다 → [Identity Fundamentals 2.1 신원을 이루는 요소](identity-fundamentals.md#21-신원을-이루는-요소)
 - 서명 알고리즘과 JWT 검증의 세부는 [Token Security](token-security.md)에서 다룬다.
@@ -334,13 +334,13 @@ sequenceDiagram
 | *RFC 7636* PKCE | 인가 코드 가로채기 |
 | *RFC 8252* OAuth 2.0 for Native Apps | 모바일·데스크톱 앱의 시스템 브라우저 사용 |
 | *RFC 10017* OAuth 2.0 for Browser-Based Applications | 브라우저 앱의 구조 선택 (BFF 우선) |
-| *RFC 8628* Device Authorization Grant | 입력 장치가 없는 기기 |
+| *RFC 8628* Device Authorization Grant | 입력 장치가 없는 기기(Input-constrained Device) |
 | *RFC 8414* Authorization Server Metadata | 인가 서버 설정 자동 조회 |
 | *RFC 8707* Resource Indicators | 토큰을 받을 자원 서버 지정 (대상 제한) |
-| *RFC 8693* Token Exchange | 토큰을 다른 대상·권한의 토큰으로 교환 (위임·대리 호출) |
+| *RFC 8693* Token Exchange | 토큰을 다른 대상·권한의 토큰으로 교환 (위임·대리 호출(Impersonation)) |
 | *RFC 9126* Pushed Authorization Requests (PAR) | 인가 요청 파라미터를 브라우저가 아닌 직접 통신으로 먼저 전달해 변조 방지 |
 | *RFC 9207* Authorization Server Issuer Identification | 인가 응답에 `iss`를 넣어 Mix-up 방어 |
-| *RFC 9396* Rich Authorization Requests (RAR) | Scope보다 세밀한 권한 표현 (예: 특정 금액의 송금 1건) |
+| *RFC 9396* Rich Authorization Requests (RAR) | Scope보다 세밀한 권한 표현(Fine-grained Authorization) (예: 특정 금액의 송금 1건) |
 | *RFC 7523* JWT Profile for Client Authentication | 서명된 JWT로 클라이언트 인증 (`private_key_jwt`) |
 | *RFC 8705* / *RFC 9449* | mTLS / DPoP 기반 송신자 제한 토큰 |
 
@@ -365,9 +365,9 @@ sequenceDiagram
 
 - 이전: [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md), [Identity Fundamentals](identity-fundamentals.md)
 - 다음: [Token Security](token-security.md)
-- 연합 인증: [Federation & SSO](federation-sso.md)
+- 연합 인증(Federated Authentication): [Federation & SSO](federation-sso.md)
 - API 취약점: [API Security](../web-app-security/api-security.md)
-- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md)
+- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)
 - 로드맵: [PKI & Identity](README.md)
 
 ## 출처

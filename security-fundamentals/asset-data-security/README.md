@@ -18,12 +18,12 @@
 | 단계 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
 | 식별 (Identification) | 무엇을 가지고 있고, 어디에 있으며, 누가 책임지는가? | 정보와 관련 자산(시스템·기기·서비스·무형 자산)의 목록, 데이터 발견(Data Discovery), 소유자 지정, 자산 수명주기 | [01](asset-data-fundamentals.md) |
-| 분류 (Classification) | 얼마나 중요한가? | 가치와 위험(기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability) 영향)에 따른 등급, 표시, 집적(Aggregation)·재분류 | [02](data-classification.md) |
+| 분류 (Classification) | 얼마나 중요한가? | 가치와 위험(기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability) 영향)에 따른 등급, 표시, 집적(Aggregation)·재분류(Reclassification) | [02](data-classification.md) |
 | 처리 (Handling) | 등급마다 어떻게 다루는가? | 등급별 접근·저장·전송·공유·출력 규칙 | [02](data-classification.md) |
-| 보호 (Protection) | 수명주기와 상태마다 무엇을 지키는가? | 수집 최소화, 데이터 흐름, 무결성, 저장·전송·사용 중 보호, 기준 선택과 조정 | [03](data-lifecycle-states.md) |
+| 보호 (Protection) | 수명주기와 상태마다 무엇을 지키는가? | 수집 최소화, 데이터 흐름(Data Flow), 무결성, 저장·전송·사용 중 보호, 기준 선택(Baseline Selection)과 조정 | [03](data-lifecycle-states.md) |
 | 보호 기술 (Protection Technologies) | 어떤 기술로 노출과 유출을 줄이는가? | 데이터 유출 방지(DLP:Data Loss Prevention), 문서 권한 관리(DRM:Digital Rights Management), 클라우드 접근 보안 중개(CASB:Cloud Access Security Broker), 마스킹·토큰화(Tokenization) | [04](data-protection-technologies.md) |
 | 보존·폐기 (Retention·Disposal) | 언제까지 두고, 언제 없애는가? | 보존 기간(Retention Period)과 삭제 일정, 법적 보존(Legal Hold)과의 충돌, 백업·복제본, 위탁 삭제 확인 | [05](data-retention-disposal.md) |
-| 매체 삭제(Media Sanitization) | 어떻게 확실히 없앴다고 보증하는가? | 데이터 잔존(Data Remanence), 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase), 검증과 타당성 확인 | [06](media-sanitization.md) |
+| 매체 삭제(Media Sanitization) | 어떻게 확실히 없앴다고 보증하는가? | 데이터 잔존(Data Remanence), 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase), 검증과 타당성 확인(Validation) | [06](media-sanitization.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -43,7 +43,7 @@ flowchart LR
 
 ### 1.2 같은 데이터, 다른 역할
 
-데이터에는 여러 주체가 서로 다른 책임으로 관여한다. 소유자·관리 담당자는 **정보보안·정보 자산 거버넌스에서 흔히 쓰는 역할 구분**이고, Controller·Processor·정보 주체(Data Subject)는 **개인정보 법(GDPR(General Data Protection Regulation) 등)의 역할 체계**다. 두 체계는 별개다.
+데이터에는 여러 주체가 서로 다른 책임으로 관여한다. 소유자·관리 담당자(Custodian)는 **정보보안·정보 자산 거버넌스에서 흔히 쓰는 역할 구분**이고, Controller·Processor·정보 주체(Data Subject)는 **개인정보 법(GDPR:General Data Protection Regulation 등)의 역할 체계**다. 두 체계는 별개다.
 
 | 역할 | 체계 | 뜻 (요약) |
 |------|------|----------|
@@ -74,12 +74,12 @@ flowchart LR
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | [Asset & Data Security Fundamentals](asset-data-fundamentals.md) | 자산의 범위(정보와 관련 자산, 유형·무형), 자산 목록과 관리, 데이터 발견(Data Discovery), 소유권과 데이터 역할(거버넌스·개인정보 법 두 체계), 자산 수명주기와 지원 종료(EOL(End of Life)·EOS(End of Support)) 자산의 보존·대체 | 핵심 |
-| 02 | [Data Classification & Handling](data-classification.md) | 분류의 목적과 기준(가치와 기밀성·무결성·가용성 영향, *FIPS 199*의 보안 범주화), 정부·민간 분류 체계의 예, 등급 수 정하기, 표시·라벨링, 자산 분류, 등급별 처리 요구, 집적(Aggregation)과 재분류 | 핵심 |
-| 03 | [Data Lifecycle & States](data-lifecycle-states.md) | 수명주기 단계(생성·수집·저장·사용·전송·보관), 수집 최소화, 데이터 위치, 데이터 흐름과 계보(Lineage), 무결성 유지, 저장 중·전송 중·사용 중 데이터와 상태별 통제, 기준 선택과 범위 지정·조정(Scoping·Tailoring), 접근 통제·암호화와의 연결 | 핵심 |
+| 01 | [Asset & Data Security Fundamentals](asset-data-fundamentals.md) | 자산의 범위(정보와 관련 자산, 유형·무형), 자산 목록과 관리, 데이터 발견(Data Discovery), 소유권과 데이터 역할(거버넌스·개인정보 법 두 체계), 자산 수명주기와 지원 종료(EOL:End of Life·EOS:End of Support) 자산의 보존·대체 | 핵심 |
+| 02 | [Data Classification & Handling](data-classification.md) | 분류의 목적과 기준(가치와 기밀성·무결성·가용성 영향, *FIPS 199*의 보안 범주화(Security Categorization)), 정부·민간 분류 체계의 예, 등급 수 정하기, 표시·라벨링(Marking·Labeling), 자산 분류, 등급별 처리 요구, 집적(Aggregation)과 재분류 | 핵심 |
+| 03 | [Data Lifecycle & States](data-lifecycle-states.md) | 수명주기 단계(생성·수집·저장·사용·전송·보관), 수집 최소화, 데이터 위치, 데이터 흐름과 계보(Lineage), 무결성 유지, 저장 중·전송 중·사용 중 데이터(Data at Rest·Data in Transit·Data in Use)와 상태별 통제, 기준 선택과 범위 지정·조정(Scoping·Tailoring), 접근 통제·암호화와의 연결 | 핵심 |
 | 04 | [Data Protection Technologies](data-protection-technologies.md) | 성격이 다른 보호 기술의 구분과 배치: DLP(Data Loss Prevention, 유출 탐지·차단), DRM·문서 권한 관리(사용·재배포 통제), CASB(Cloud Access Security Broker, 클라우드 이용 가시성·정책 집행), 마스킹·토큰화(노출·식별 가능성 축소 — 가명·익명 처리(Anonymization)와 구분), 데이터 발견·추적 도구 | 핵심 |
 | 05 | [Data Retention & Disposal](data-retention-disposal.md) | 보존 기간과 삭제 일정(무기한 보관 방지), 보존 정책과 법적 보존의 충돌(삭제 보류·접근 제한·해제 후 삭제 재개), 운영 데이터와 백업·복제본·스냅숏의 삭제 차이, 공급자·클라우드 사업자의 삭제 수행과 증적 확인 | 핵심 |
-| 06 | [Media Sanitization](media-sanitization.md) | 데이터 잔존(Data Remanence), 파일 삭제·포맷·초기화와 매체 삭제의 차이, 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase)의 조건, 매체 유형별 차이(HDD(Hard Disk Drive)·SSD(Solid State Drive)·모바일·클라우드), 검증(Verification)과 타당성 확인(Validation), 매체 관리(표시·보관·운반·추적)와 기록 | 핵심 |
+| 06 | [Media Sanitization](media-sanitization.md) | 데이터 잔존(Data Remanence), 파일 삭제·포맷·초기화와 매체 삭제의 차이, 삭제 방법(Clear·Purge·Destroy), 암호 삭제(Cryptographic Erase)의 조건, 매체 유형별 차이(HDD:Hard Disk Drive·SSD:Solid State Drive·모바일·클라우드), 검증(Verification)과 타당성 확인(Validation), 매체 관리(표시·보관·운반·추적)와 기록 | 핵심 |
 | 07 | [Asset & Data Security in Practice](asset-data-in-practice.md) | Web·Cloud·5G·AI의 데이터 분류·보호 적용, 데이터 발견·분류 도구의 한계, 점검 방법 | 확장 |
 
 - **핵심 과정(01~06)**: 무엇이 있는지 알고, 얼마나 중요한지 정하고, 수명주기와 상태에 맞게 보호하고, 보존 기간이 끝나면 확실히 없애는 흐름을 다룬다.
@@ -128,12 +128,12 @@ flowchart LR
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
 | 보안 범주화 | *FIPS 199* — 미국 연방 정보와 정보 시스템을 기밀성·무결성·가용성 손실의 잠재적 영향(Low·Moderate·High)으로 범주화하는 표준 | [02](data-classification.md) |
-| 정보 유형 매핑 | *NIST SP 800-60* — 정보 유형을 *FIPS 199*의 보안 범주와 영향 수준에 대응시키는 지침. 정식판은 Rev. 1이고 Rev. 2는 Initial Working Draft(최종판 아님) | [02](data-classification.md) |
+| 정보 유형 매핑 | *NIST SP 800-60* — 정보 유형을 *FIPS 199*의 보안 범주와 영향 수준(Impact Level)에 대응시키는 지침. 정식판은 Rev. 1이고 Rev. 2는 Initial Working Draft(최종판 아님) | [02](data-classification.md) |
 | 데이터 분류 개념 | *NIST IR 8496* — 데이터 분류의 기본 개념·용어·고려사항을 설명한 Initial Public Draft. 추가 개발이 중단된 초안이라 최종 지침으로 취급하지 않음 | [02](data-classification.md) |
-| 정보보안 통제 | *ISO/IEC 27002:2022* — 정보와 관련 자산의 목록, 정보 분류, 정보 표시, 정보 전송, 정보 삭제, 데이터 마스킹, 데이터 유출 방지 등의 통제 지침. 유료 표준 | [01](asset-data-fundamentals.md)~[06](media-sanitization.md) |
+| 정보보안 통제 | *ISO/IEC 27002:2022* — 정보와 관련 자산의 목록, 정보 분류, 정보 표시(Labelling of Information), 정보 전송(Information Transfer), 정보 삭제(Information Deletion), 데이터 마스킹, 데이터 유출 방지 등의 통제 지침. 유료 표준 | [01](asset-data-fundamentals.md)~[06](media-sanitization.md) |
 | 매체 삭제 | *NIST SP 800-88 Rev. 2* — 조직 차원의 매체 삭제 프로그램과 삭제 방법(Clear·Purge·Destroy), 검증·타당성 확인. 암호 삭제를 뺀 기술별 세부 기법은 *IEEE 2883* 등 관련 표준을 참조 | [06](media-sanitization.md) |
-| 저장 장치 삭제 | *IEEE 2883* — 저장 장치의 논리적·물리적 데이터 삭제 방법과 기술별 요구사항 | [06](media-sanitization.md) |
-| 저장 보안 | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호와 수명 종료까지 다루는 저장 보안 표준. 유료 표준 | [03](data-lifecycle-states.md), [06](media-sanitization.md) |
+| 저장 장치 삭제(Storage Sanitization) | *IEEE 2883* — 저장 장치의 논리적·물리적 데이터 삭제 방법과 기술별 요구사항 | [06](media-sanitization.md) |
+| 저장 보안(Storage Security) | *ISO/IEC 27040* — 저장 환경의 계획·설계·운영·보호와 수명 종료까지 다루는 저장 보안 표준. 유료 표준 | [03](data-lifecycle-states.md), [06](media-sanitization.md) |
 | 개인정보 | GDPR, 한국 개인정보 보호법 — 수집 최소화, 보존 기간, 파기 의무 (상세는 [Privacy](../governance-risk-compliance/privacy.md)) | [03](data-lifecycle-states.md), [05](data-retention-disposal.md) |
 
 - 표준마다 범위와 강제력이 다르다. *FIPS 199*·*NIST SP 800-60*은 미국 연방 정보와 정보 시스템의 보안 범주화 기준이다. 다른 조직도 영향 평가와 정보 유형 매핑 방법을 참고할 수 있지만, 연방 기관의 적용 의무와 민간 조직의 자발적 참고는 구분하며, 조직은 자체 분류 목적·등급·처리 요구를 따로 정의한다. *ISO/IEC 27002*는 통제 지침이다.
@@ -160,7 +160,7 @@ flowchart LR
 
 | 영역 | 연결되는 자산·데이터 보안 개념 |
 |------|------------------------------|
-| Cloud | 공동 책임 모델(Shared Responsibility Model)에서 고객은 일반적으로 데이터의 업무적 소유권, 분류, 보호 요구, 접근 정책, 보존·삭제 정책을 정한다. 암호화와 키 관리의 실제 운영 책임은 서비스 모델(IaaS(Infrastructure as a Service)·PaaS(Platform as a Service)·SaaS(Software as a Service)), 관리형 서비스, 고객 관리 키(Customer-Managed Key) 선택, 계약 조건에 따라 나뉘고, 삭제도 고객의 정책·요청과 사업자의 저장 매체·백업 관리를 함께 본다 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 공동 책임 모델(Shared Responsibility Model)에서 고객은 일반적으로 데이터의 업무적 소유권, 분류, 보호 요구, 접근 정책, 보존·삭제 정책을 정한다. 암호화와 키 관리의 실제 운영 책임은 서비스 모델(IaaS:Infrastructure as a Service·PaaS:Platform as a Service·SaaS:Software as a Service), 관리형 서비스(Managed Service), 고객 관리 키(Customer-Managed Key) 선택, 계약 조건에 따라 나뉘고, 삭제도 고객의 정책·요청과 사업자의 저장 매체·백업 관리를 함께 본다 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 가입자 식별자·위치·통신 기록 같은 민감 데이터의 분류와 보존, 망 장비 폐기 시 설정·키 삭제 → [5G Security](../../5g-security/README.md) |
 | AI | 학습·평가 데이터의 분류와 출처, 프롬프트·응답 기록의 보존, 모델 자체를 자산으로 관리 → [AI Security](../../ai-security/README.md) |
 | Web·개발 | 로그·캐시·백업에 남는 민감 데이터, 개발·시험 환경의 운영 데이터 사용(마스킹) → [Secure Development](../secure-development/README.md) |

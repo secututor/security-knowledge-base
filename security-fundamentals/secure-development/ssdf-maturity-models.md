@@ -10,7 +10,7 @@
 운동에 비유하면 SSDF는 "건강하려면 해야 할 운동 목록", SAMM은 "내 체력을 스스로 측정하고 다음 목표를 정하는 기록표", BSIMM은 "다른 사람들이 실제로 어떤 운동을 얼마나 하는지 조사한 통계"에 가깝다.
 
 이 문서는 세 가지를 다룬다.
-- SSDF의 네 가지 실천 그룹이 무엇을 요구하는가 ([3.1 SSDF의 네 가지 실천 그룹](#31-ssdf의-네-가지-실천-그룹))
+- SSDF의 네 가지 실천 그룹(Practice Groups)이 무엇을 요구하는가 ([3.1 SSDF의 네 가지 실천 그룹](#31-ssdf의-네-가지-실천-그룹))
 - SAMM과 BSIMM은 어떻게 다르고 어떻게 평가하는가 ([3.2 OWASP SAMM](#32-owasp-samm), [3.3 BSIMM](#33-bsimm))
 - 여러 프레임워크를 어떻게 고르고 조합하는가 ([3.5 선택과 조합](#35-선택과-조합))
 
@@ -22,7 +22,7 @@ SSDLC(Secure Software Development Life Cycle)의 단계별 활동과 SSDF의 목
 
 - **공통 언어**: 팀마다 "보안 리뷰"라는 말의 뜻이 다르면 비교도 개선도 어렵다. 프레임워크는 활동의 이름과 범위를 맞춘다.
 - **빈틈 찾기**: 도구 도입이나 진단처럼 눈에 띄는 활동만 하고, 교육·보안 요구사항(Security Requirements)·출시 후 대응 같은 활동을 빠뜨리기 쉽다. 목록과 대조하면 빈 곳이 보인다.
-- **외부 설명**: 고객·감사·조달 담당자에게 "어떻게 개발하는가"를 설명할 기준이 된다. 미국 연방 조달의 자가 증명은 SSDF를 기준으로 한다([Secure Development Fundamentals 5.1 SSDF의 성격](secure-development-fundamentals.md#51-ssdf의-성격)).
+- **외부 설명**: 고객·감사·조달 담당자에게 "어떻게 개발하는가"를 설명할 기준이 된다. 미국 연방 조달의 자가 증명(Self-Attestation)은 SSDF를 기준으로 한다([Secure Development Fundamentals 5.1 SSDF의 성격](secure-development-fundamentals.md#51-ssdf의-성격)).
 - **우선순위**: 모든 활동을 한 번에 할 수는 없다. 성숙도 모델은 현재 수준과 목표 수준의 차이로 다음에 할 일을 정하게 한다.
 
 ### 2.2 실천 목록, 처방형 모델, 기술형 모델
@@ -30,11 +30,11 @@ SSDLC(Secure Software Development Life Cycle)의 단계별 활동과 SSDF의 목
 | 구분 | 질문 | 대표 | 성격 |
 |------|------|------|------|
 | 실천 목록 | 무엇을 해야 하는가? | *NIST SP 800-218* SSDF | 달성할 실천과 작업을 정한다. 구현 방법과 수준은 조직이 정한다 |
-| 처방형(Prescriptive) 성숙도 모델 | 어떤 순서로 무엇을 갖추면 좋은가? | OWASP SAMM | 실천별 성숙도 단계를 정의하고, 자체 평가로 현재 수준과 목표를 정한다 |
+| 처방형(Prescriptive) 성숙도 모델 | 어떤 순서로 무엇을 갖추면 좋은가? | OWASP SAMM | 실천별 성숙도 단계(Maturity Level)를 정의하고, 자체 평가로 현재 수준과 목표를 정한다 |
 | 기술형(Descriptive) 성숙도 모델 | 다른 조직은 실제로 무엇을 하는가? | BSIMM | 여러 조직의 실제 활동을 관찰해 정리한다. "해야 한다"가 아니라 "하고 있다"를 보여 준다 |
 
 - SAMM은 스스로를 처방형 모델로, BSIMM은 기술형 모델로 설명한다. 처방형이라고 해서 모든 조직에 같은 구현을 강제하는 것은 아니며, SAMM도 조직의 규모와 위험에 맞춰 적용한다. 두 모델 모두 평가와 개선에 쓸 수 있다.
-- 제품 하나가 보안 요구사항을 만족하는지 검증하는 기준(OWASP ASVS(Application Security Verification Standard))은 조직의 성숙도 모델과 다르다. ASVS는 [Security Requirements](security-requirements.md)에서 다룬다.
+- 제품 하나가 보안 요구사항을 만족하는지 검증하는 기준(OWASP ASVS:Application Security Verification Standard)은 조직의 성숙도 모델과 다르다. ASVS는 [Security Requirements](security-requirements.md)에서 다룬다.
 
 ## 3. 상세 (Details)
 
@@ -44,10 +44,10 @@ SSDF는 개발 보안 실천을 네 그룹으로 나눈다. 각 그룹은 여러
 
 | 그룹 | 무엇을 하는가 | 실천 예 |
 |------|---------------|---------|
-| PO(Prepare the Organization) | 조직이 개발 보안을 할 준비를 한다 | 개발 보안 요구사항 정의, 역할과 책임, 지원 도구 체계, 보안 점검 기준, 안전한 개발 환경 |
+| PO(Prepare the Organization) | 조직이 개발 보안을 할 준비를 한다 | 개발 보안 요구사항 정의, 역할과 책임, 지원 도구 체계(Supporting Toolchains), 보안 점검 기준(Criteria for Software Security Checks), 안전한 개발 환경(Secure Environments for Software Development) |
 | PS(Protect the Software) | 코드와 산출물을 변조·무단 접근에서 보호한다 | 모든 형태의 코드 보호, 릴리스 무결성(Integrity) 검증 수단 제공, 릴리스 보관과 보호 |
-| PW(Produce Well-Secured Software) | 취약점(Vulnerability)이 적은 소프트웨어를 만든다 | 보안 요구사항을 반영한 설계와 설계 리뷰, 검증된 구성요소 재사용, Secure Coding, 빌드 설정 강화, 코드 리뷰·분석, 실행 코드 테스트, 안전한 기본 설정 |
-| RV(Respond to Vulnerabilities) | 출시 후 취약점에 대응한다 | 지속적인 취약점 식별·확인, 평가·우선순위·수정, 근본 원인 분석 |
+| PW(Produce Well-Secured Software) | 취약점(Vulnerability)이 적은 소프트웨어를 만든다 | 보안 요구사항을 반영한 설계와 설계 리뷰, 검증된 구성요소 재사용, Secure Coding, 빌드 설정 강화, 코드 리뷰·분석, 실행 코드 테스트(Test Executable Code), 안전한 기본 설정 |
+| RV(Respond to Vulnerabilities) | 출시 후 취약점에 대응한다 | 지속적인 취약점 식별·확인, 평가·우선순위·수정, 근본 원인 분석(Root Cause Analysis) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -64,7 +64,7 @@ flowchart LR
 텍스트 설명: 조직 준비(PO)가 역할·도구·기준을 마련하면, 그 위에서 소프트웨어를 안전하게 만들고(PW) 코드와 산출물을 보호한다(PS).
 출시 후 취약점 대응(RV)에서 찾은 근본 원인은 다시 조직의 기준·교육·도구(PO)로 돌아간다. 네 그룹은 순서가 아니라 동시에 운영되는 묶음이다.
 
-- 실천과 작업은 "무엇을 달성할지"를 적고, 구현 예시는 참고용이다. 같은 작업이라도 조직 규모와 위험에 따라 구현이 달라진다.
+- 실천과 작업은 "무엇을 달성할지"를 적고, 구현 예시(Notional Implementation Examples)는 참고용이다. 같은 작업이라도 조직 규모와 위험에 따라 구현이 달라진다.
 - SSDF는 실천과 작업을 정의하지만, 조직의 개발 보안 역량을 평가할 성숙도 단계나 점수 체계는 자체적으로 정의하지 않는다. "얼마나 잘하는가"를 단계로 보려면 SAMM 같은 성숙도 모델과 함께 쓴다.
 
 ### 3.2 OWASP SAMM
@@ -85,7 +85,7 @@ SAMM은 조직이 개발 보안 활동의 성숙도를 **자체 평가하고, �
 
 ### 3.3 BSIMM
 
-BSIMM은 여러 조직의 소프트웨어 보안 프로그램을 **관찰해, 실제로 수행되는 활동을 정리한** 모델이다. 참여 조직의 관찰 데이터를 반영해 판별로 갱신된다. 다만 판마다 실천 구조가 반드시 바뀌는 것은 아니다.
+BSIMM은 여러 조직의 소프트웨어 보안 프로그램(Software Security Initiative)을 **관찰해, 실제로 수행되는 활동을 정리한** 모델이다. 참여 조직의 관찰 데이터를 반영해 판별로 갱신된다. 다만 판마다 실천 구조가 반드시 바뀌는 것은 아니다.
 
 | 구성 | 내용 |
 |------|------|
@@ -104,7 +104,7 @@ BSIMM은 여러 조직의 소프트웨어 보안 프로그램을 **관찰해, �
 |-----------|------|-------------|
 | Microsoft SDL(Security Development Lifecycle) | 한 제조사의 개발 보안 절차를 공개한 것 | 절차 설계의 참고 |
 | *ISO/IEC 27034* | 애플리케이션 보안을 조직·프로젝트 수준에서 관리하는 국제 표준 | 정보보호 관리체계와 연계 |
-| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS:Industrial Automation and Control Systems) 제품의 보안 개발 수명주기 요구사항 | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
+| *IEC 62443-4-1* | 산업 자동화·제어 시스템(IACS:Industrial Automation and Control Systems) 제품의 보안 개발 수명주기 요구사항(Secure Product Development Lifecycle Requirements) | 산업 제어 제품의 개발자·유지보수자 (통합자·사용자에게 직접 적용되는 요구사항은 아님) |
 | OWASP DSOMM(DevSecOps Maturity Model) | DevSecOps 파이프라인 활동의 성숙도 | 자동화 중심 조직 |
 | OWASP ASVS | 애플리케이션 단위의 보안 요구사항 검증 기준 | 제품 검증·조달 요구사항 |
 
@@ -154,7 +154,7 @@ flowchart LR
 | Web·SaaS(Software as a Service) | 제품 팀별 SAMM 평가, 고객 보안 질의에 SSDF 기준으로 답변 |
 | Cloud | 플랫폼 팀의 안전한 템플릿·파이프라인을 SSDF의 조직 준비·코드 보호 실천으로 설명 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 장비 제조사의 개발·수명주기 절차가 보증 체계의 감사 대상 → [Secure Development Fundamentals 3.6 어디에 쓰이는가](secure-development-fundamentals.md#36-어디에-쓰이는가) |
-| AI | 생성형 AI(Generative AI)·기반 모델 개발에는 SSDF를 확장한 *NIST SP 800-218A* Community Profile → [Secure Development in Practice](secure-development-in-practice.md) |
+| AI | 생성형 AI(Generative AI)·기반 모델(Foundation Model) 개발에는 SSDF를 확장한 *NIST SP 800-218A* Community Profile → [Secure Development in Practice](secure-development-in-practice.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 

@@ -9,11 +9,11 @@
 
 | 대상 | 대표 위험 | 대표 통제 |
 |------|----------|----------|
-| 지원자·신규 입사자 | 신원(Identity)·경력 허위, 부적격자의 민감 직무 배치 | 채용 심사, 고용 계약, 정책 동의 |
-| 재직자 | 권한 누적, 부정 행위, 내부자 유출 | 직무 분리(SoD:Separation of Duties), 권한 검토, 의무 휴가·직무 순환, 징계 절차 |
+| 지원자·신규 입사자 | 신원(Identity)·경력 허위, 부적격자의 민감 직무 배치 | 채용 심사(Pre-employment Screening), 고용 계약, 정책 동의 |
+| 재직자 | 권한 누적(Privilege Creep), 부정 행위, 내부자 유출 | 직무 분리(SoD:Separation of Duties), 권한 검토, 의무 휴가(Mandatory Vacation)·직무 순환(Job Rotation), 징계 절차(Disciplinary Process) |
 | 이동·퇴사자 | 남은 계정·권한, 자료 반출 | 이동·퇴사 절차, 계정 회수, 자산 반납, 퇴직 후 의무 고지 |
-| 외주·컨설턴트 | 과도한 접근, 관리 밖 단말 | 계약상 보안 의무, 최소 권한(Least Privilege), 접근 기간 제한 |
-| 공급자·서비스 사업자 | 공급자 침해가 우리 침해로 번짐, 서비스 중단 | 평가, 계약 조항, 지속 모니터링, 종료 절차 |
+| 외주·컨설턴트 | 과도한 접근, 관리 밖 단말(Unmanaged Device) | 계약상 보안 의무, 최소 권한(Least Privilege), 접근 기간 제한 |
+| 공급자·서비스 사업자 | 공급자 침해가 우리 침해로 번짐, 서비스 중단 | 평가, 계약 조항, 지속적 모니터링(Continuous Monitoring), 종료 절차 |
 
 - 계정 부여·회수와 권한 검토의 기술적 절차는 [Least Privilege 3.1 계정 수명주기 — 입사·이동·퇴사](../access-control/least-privilege.md#31-계정-수명주기--입사이동퇴사)와 [Enterprise Identity](../pki-identity/enterprise-identity.md), 소프트웨어 의존성·빌드·서명의 공급망 보안은 [Software Supply Chain Security](../secure-development/software-supply-chain.md), 인식 교육은 [Security Awareness & Training](security-awareness-training.md)에서 다룬다.
 
@@ -53,8 +53,8 @@ flowchart LR
 | 시스템 관리자, 보안 담당, 결제 권한 | 높음 | 위 항목 + 법이 허용하는 범위의 추가 확인 |
 
 - 채용 심사는 **법이 허용하는 범위**에서만 한다. 범죄 경력·신용 정보 조회처럼 민감한 확인은 국가마다 허용 여부, 본인 동의, 차별 금지 요구가 다르고, 개인정보 보호법의 적용도 받는다 → [Privacy](privacy.md)
-- 직무 위험 지정, 그에 맞는 심사 기준, 조직이 정한 조건·주기의 재심사는 *NIST SP 800-53 Rev. 5*의 인적 보안(Personnel Security) 통제군이 다룬다. *ISO/IEC 27002*도 인적 통제에 심사(Screening)를 두지만, 직무 위험 지정·재심사 체계를 같은 수준으로 구체화하지는 않는다.
-- 조회할 수 있는지와 조회 결과를 채용·승진 결정에 어떻게 쓰는지는 별개 문제다. 예를 들어 미국은 배경 조회를 일률 금지하지 않지만, 결과를 인사 결정에 쓸 때 차별 금지법과 신용 정보 관련 법을 지키도록 한다.
+- 직무 위험 지정(Position Risk Designation), 그에 맞는 심사 기준, 조직이 정한 조건·주기의 재심사(Rescreening)는 *NIST SP 800-53 Rev. 5*의 인적 보안(Personnel Security) 통제군이 다룬다. *ISO/IEC 27002*도 인적 통제에 심사(Screening)를 두지만, 직무 위험 지정·재심사 체계를 같은 수준으로 구체화하지는 않는다.
+- 조회할 수 있는지와 조회 결과를 채용·승진 결정에 어떻게 쓰는지는 별개 문제다. 예를 들어 미국은 배경 조회(Background Check)를 일률 금지하지 않지만, 결과를 인사 결정에 쓸 때 차별 금지법과 신용 정보 관련 법을 지키도록 한다.
 - 높은 위험 직무로 옮기면 조직이 정한 재심사 조건에 따라 그 수준에 맞는 심사를 한다. 이동 때마다 모든 심사를 처음부터 반복하라는 뜻은 아니지만, 오래 재직했다는 사실만으로 새 직무에 필요한 심사를 생략하지 않는다.
 
 ### 3.2 고용 계약과 정책 동의
@@ -95,9 +95,9 @@ flowchart LR
 | 비자발적 퇴사 (해고 등) | 위험이 높은 경우 통보 시점에 맞춰 접근 차단(실무 관행), 인사·보안·관리자 사전 조율, 필요하면 자료 보존 |
 | 장기 휴직 | 위험에 따라 휴직 기간 계정 정지 또는 권한 제한 |
 
-- 퇴사 처리의 출발점은 **인사 시스템**이다. 인사 기록이 바뀌면 계정 회수가 자동으로 시작되게 연동하면 누락되는 계정이 줄어든다. 다만 인사 시스템이 모든 계정을 아는 것은 아니므로, 연동 밖의 예외 계정(클라우드 콘솔, SaaS, 공유 계정, API 키)은 따로 점검한다 → [Enterprise Identity 2.5 SCIM — 계정 수명주기 자동화](../pki-identity/enterprise-identity.md#25-scim--계정-수명주기-자동화)
+- 퇴사 처리의 출발점은 **인사 시스템**이다. 인사 기록이 바뀌면 계정 회수가 자동으로 시작되게 연동하면 누락되는 계정이 줄어든다. 다만 인사 시스템이 모든 계정을 아는 것은 아니므로, 연동 밖의 예외 계정(클라우드 콘솔, SaaS, 공유 계정(Shared Account), API 키)은 따로 점검한다 → [Enterprise Identity 2.5 SCIM — 계정 수명주기 자동화](../pki-identity/enterprise-identity.md#25-scim--계정-수명주기-자동화)
 - 퇴사자가 알던 공유 계정 비밀번호는 바꾼다. 서비스 계정(Service Account)의 비밀은 바꾸면 서비스가 멈출 수 있으므로 영향을 평가하고, 의존 서비스를 함께 갱신하며 교체한다.
-- 퇴직 면담에서 비밀 유지 의무와 지식재산 귀속을 다시 알리고, 자료 반납을 확인한다.
+- 퇴직 면담(Exit Interview)에서 비밀 유지 의무와 지식재산 귀속을 다시 알리고, 자료 반납을 확인한다.
 
 ### 3.5 외주 인력과 컨설턴트
 
@@ -108,7 +108,7 @@ flowchart LR
 | 계약상 의무 | 보안 정책(Security Policy) 준수, 비밀 유지, 인력 교체 시 통보, 위반 시 책임 |
 | 심사 | 직무 위험에 맞는 심사를 공급 회사가 했는지 확인하거나 직접 수행 |
 | 접근 | 계약 기간·업무 범위로 제한된 개인별 계정, 만료일 설정(갱신 시 연장 절차 포함). 공유 계정은 원칙적으로 쓰지 않고, 불가피하면 개인별 인증·사용 승인·세션 기록(Session Recording)·비밀 보관과 교체를 붙인다 |
-| 단말 | 위험에 맞는 통제 수준의 조직 관리 단말 또는 통제된 원격 접속(가상 데스크톱 등) |
+| 단말 | 위험에 맞는 통제 수준의 조직 관리 단말 또는 통제된 원격 접속(가상 데스크톱(Virtual Desktop) 등) |
 | 종료 | 계약 종료·인력 교체 시 즉시 계정 회수 |
 
 - 외주 인력의 퇴사는 공급 회사가 알려 주지 않으면 모른다. 계약에 **인력 변동 통보 의무**를 넣고, 계정에 만료일을 둔다.
@@ -144,13 +144,13 @@ flowchart LR
 
 | 방법 | 장점 | 한계 |
 |------|------|------|
-| 보안 질문서 | 범위가 넓고 비교가 쉬움 | 자기 신고라 증빙·면담·표본 확인으로 검증 필요 |
+| 보안 질문서(Security Questionnaire) | 범위가 넓고 비교가 쉬움 | 자기 신고라 증빙·면담·표본 확인으로 검증 필요 |
 | 인증·보증 보고서(Assurance Report) (*ISO/IEC 27001* 인증서, SOC(System and Organization Controls) 2 보고서 등) | 독립된 제3자의 확인. SOC 2는 인증서가 아니라 독립 회계사의 보증 보고서 | 범위(대상 서비스·사업장)·유효성·제외 범위·기간이 우리 사용 범위와 맞는지 확인해야 함 |
-| 침투 테스트·진단 결과 요약 | 실제 취약점(Vulnerability) 수준 확인 | 요약만으로 범위 전체를 알기 어려움. 범위·시점·방식·주요 발견·조치 상태 확인 |
+| 침투 시험(Penetration Testing)·진단 결과 요약 | 실제 취약점(Vulnerability) 수준 확인 | 요약만으로 범위 전체를 알기 어려움. 범위·시점·방식·주요 발견·조치 상태 확인 |
 | 현장·원격 점검 | 가장 직접적 | 비용이 큼, 계약상 감사 권리가 필요. 독립 보고서·인증서 같은 대체 증거를 계약에 정할 수도 있음 |
-| 외부 보안 평점 서비스 | 지속적·외부 관찰 | 외부 공격 표면(Attack Surface)과 공개 정보만 반영해 내부 통제를 보지 못함, 오탐(False Positive)·미탐(False Negative) 가능 |
+| 외부 보안 평점 서비스(Security Ratings Service) | 지속적·외부 관찰 | 외부 공격 표면(Attack Surface)과 공개 정보만 반영해 내부 통제를 보지 못함, 오탐(False Positive)·미탐(False Negative) 가능 |
 
-- 인증서가 있다는 사실만으로 충분하지 않다. **인증 범위에 우리가 쓰는 서비스가 들어가는지**, SOC 2 보고서의 예외 사항과 **고객이 갖춰야 할 통제(Complementary User Entity Controls)** 가 무엇인지 읽는다.
+- 인증서가 있다는 사실만으로 충분하지 않다. **인증 범위에 우리가 쓰는 서비스가 들어가는지**, SOC 2 보고서의 예외 사항(Exceptions)과 **고객이 갖춰야 할 통제(Complementary User Entity Controls)** 가 무엇인지 읽는다.
 
 ### 3.7 계약상 보안 조항
 
@@ -163,7 +163,7 @@ flowchart LR
 | 데이터 위치·이전 | 저장 국가, 국외 이전 조건 → [Privacy 3.5 국외 이전](privacy.md#35-국외-이전) |
 | 서비스 수준 | 가용성(Availability), 복구 시간, 위반 시 조치 |
 | 종료 | 데이터 반환·파기와 파기 확인, 전환 지원 |
-| 책임·보험 | 손해배상 범위, 책임 한도, 보험 가입 |
+| 책임·보험 | 손해배상 범위, 책임 한도(Limitation of Liability), 보험 가입 |
 
 - 모든 계약에 모든 조항을 같은 수준으로 넣는 것은 아니다. 공급자 위험, 업무 중요도, 협상 가능성에 따라 조정한다.
 - 계약 조항은 **협상력**에 따라 달라진다. 대형 클라우드 사업자처럼 표준 약관을 쓰는 경우 조항을 바꾸기 어렵다. 이때는 사업자가 공개하는 보고서·인증 범위·책임 분담 문서로 확인하고, 고객이 통제할 수 있는 암호화·접근·로그·백업·키 관리(Key Management)를 적용하며, 남는 위험은 기록해 수용·대안을 결정한다. 공개 자료가 계약상 보안 의무와 감사 권리를 완전히 대체하지는 않으므로 대체 증거로 받아들일 수 있는지 따로 평가한다.
@@ -187,7 +187,7 @@ flowchart LR
 |------|-------------------|
 | Web·개발 | 외주 개발사의 저장소·배포 권한 제한, 계약 종료 시 비밀 값 교체, 보안 요구사항의 계약 반영 → [Security Requirements](../secure-development/security-requirements.md) |
 | Cloud | 사업자 인증·보증 보고서 검토, 고객 책임 통제 확인, SaaS 도입 시 위탁 평가 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | 장비 공급자의 원격 유지보수 접근(개인별 계정, 승인 기반·시간 제한 접속, 점프 서버(Jump Server), 세션 기록, 작업 후 회수), 장비 보안 보증 결과의 범위·버전·구성 확인, 소프트웨어·펌웨어의 출처와 무결성(Integrity), 공급자 다양성과 집중 위험 → [5G Security](../../5g-security/README.md) |
+| 5G | 장비 공급자의 원격 유지보수 접근(개인별 계정, 승인 기반·시간 제한 접속, 점프 서버(Jump Server), 세션 기록, 작업 후 회수), 장비 보안 보증(Network Equipment Security Assurance) 결과의 범위·버전·구성 확인, 소프트웨어·펌웨어의 출처와 무결성(Integrity), 공급자 다양성과 집중 위험 → [5G Security](../../5g-security/README.md) |
 | AI | 외부 모델·API 사업자의 데이터 조건(입력·출력 보관, 학습 사용, 재위탁, 국외 처리, 삭제, 로그 보존), 데이터 라벨링 외주 인력의 비밀 유지·최소 권한·작업 환경·반출 통제 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -217,8 +217,8 @@ flowchart LR
 
 | 표준 | 다루는 것 (요약) |
 |------|-----------------|
-| *ISO/IEC 27002:2022* 인적 통제(People controls) | 심사, 고용 계약 조건, 인식·교육·훈련, 징계 절차, 고용 종료·변경 후의 책임, 비밀유지계약, 원격 근무, 정보보안 사건 보고 (8개) |
-| *NIST SP 800-53 Rev. 5* 인적 보안(Personnel Security) 통제군 | 정책·절차, 직무 위험 지정, 인원 심사, 고용 종료(자동화 조치 강화 포함), 인원 이동(접근 권한 재검토), 접근 동의, 외부 인력 보안, 인적 제재, 직무 기술서(보안 역할·책임 반영) |
+| *ISO/IEC 27002:2022* 인적 통제(People controls) | 심사, 고용 계약 조건, 인식·교육·훈련, 징계 절차, 고용 종료(Personnel Termination)·변경 후의 책임(Responsibilities after Termination or Change of Employment), 비밀유지계약, 원격 근무, 정보보안 사건 보고(Information Security Event Reporting) (8개) |
+| *NIST SP 800-53 Rev. 5* 인적 보안(Personnel Security) 통제군 | 정책·절차, 직무 위험 지정, 인원 심사(Personnel Screening), 고용 종료(자동화 조치 강화 포함), 인원 이동(접근 권한 재검토), 접근 동의, 외부 인력 보안(External Personnel Security), 인적 제재(Personnel Sanctions), 직무 기술서(보안 역할·책임 반영) |
 | *ISO/IEC 27002:2022* 공급자 관련 조직 통제 | 공급자 관계의 보안, 공급자 계약의 보안 요구, ICT 공급망 보안, 공급자 서비스 모니터링·변경 관리(Change Management), 클라우드 서비스의 선택·사용·관리·종료 과정의 보안 |
 
 - 두 표준의 항목 이름과 묶음, 구체성은 다르지만, 수명주기 전체(들어오기 전·재직·떠난 후)를 다룬다는 방향은 같다.
@@ -228,9 +228,9 @@ flowchart LR
 
 | 표준·자료 | 역할 (요약) |
 |-----------|------------|
-| *ISO/IEC 27036* 시리즈 | 공급자 관계의 정보보안. Part 1 개요·개념, Part 2 공급자·취득자 관계의 요구사항, Part 3 하드웨어·소프트웨어·서비스 공급망 보안 지침, Part 4 클라우드 서비스 취득·이용의 보안 지침. Part 4는 클라우드 사업자의 통제 구현 표준이 아니다(사업자 쪽은 *ISO/IEC 27002*·*ISO/IEC 27017*) |
+| *ISO/IEC 27036* 시리즈 | 공급자 관계의 정보보안. Part 1 개요·개념, Part 2 공급자·취득자(Acquirer) 관계의 요구사항, Part 3 하드웨어·소프트웨어·서비스 공급망 보안 지침, Part 4 클라우드 서비스 취득·이용의 보안 지침. Part 4는 클라우드 사업자의 통제 구현 표준이 아니다(사업자 쪽은 *ISO/IEC 27002*·*ISO/IEC 27017*) |
 | *NIST SP 800-161 Rev. 1* | 조직·업무·시스템 계층에서의 사이버보안 공급망 위험 관리 실천과 통제 |
-| *NIST SP 800-53 Rev. 5* 공급망 위험 관리(Supply Chain Risk Management) 통제군 | 정책·절차, 공급망 위험 관리 계획, 공급망 통제·프로세스, 출처 추적(Provenance — 출처·소유·위치·변경 이력), 조달 전략·도구·방법, 공급자 평가·검토, 공급망 운영 보안, 통지 합의, 변조 방지·탐지, 시스템·구성요소 검사, 구성요소 진위 확인(Component Authenticity, 위조품 방지), 구성요소 폐기 |
+| *NIST SP 800-53 Rev. 5* 공급망 위험 관리(Supply Chain Risk Management) 통제군 | 정책·절차, 공급망 위험 관리 계획(Supply Chain Risk Management Plan), 공급망 통제·프로세스, 출처 추적(Provenance — 출처·소유·위치·변경 이력), 조달 전략·도구·방법(Acquisition Strategies, Tools, and Methods), 공급자 평가·검토(Supplier Assessments and Reviews), 공급망 운영 보안(Supply Chain Operations Security), 통지 합의(Notification Agreements), 변조 방지·탐지(Tamper Resistance and Detection), 시스템·구성요소 검사(Inspection of Systems or Components), 구성요소 진위 확인(Component Authenticity, 위조품 방지), 구성요소 폐기(Component Disposal) |
 | NIST CSF 2.0 Govern 기능 | 사이버보안 공급망 위험 관리를 거버넌스 범주로 다룸 |
 
 - 이 표준들은 소프트웨어 공급망(의존성·빌드)만이 아니라 공급자 조직 전체의 관계를 다룬다. 소프트웨어 구성요소 쪽은 [Software Supply Chain Security](../secure-development/software-supply-chain.md)에 있다.
@@ -239,7 +239,7 @@ flowchart LR
 
 | 볼 곳 | 확인할 것 |
 |------|----------|
-| 보고서 종류 | Type 1(특정 시점의 설계·구현)인가(Authorization) Type 2(일정 기간의 운영 효과까지)인가 |
+| 보고서 종류 | Type 1(특정 시점의 설계·구현)과 Type 2(일정 기간의 운영 효과까지) 중 어느 것인가 |
 | 대상 시스템·기간 | 우리가 쓰는 서비스·지역이 범위에 있는가, 기간이 최근인가 |
 | 포함된 기준 | Security 외에 Availability·Confidentiality 등 필요한 범주가 포함되었는가 |
 | 예외 사항 | 통제 시험에서 발견된 예외와 경영진 답변(원인·영향·시정 조치·잔여 위험(Residual Risk)) |

@@ -14,7 +14,7 @@
 | 개인정보 | LINDDUN | STRIDE의 프라이버시 버전. 연결·식별·추적 위협을 찾는다 |
 | 조직 자산 | OCTAVE 계열 | 조직의 핵심 정보 자산과 운영 위험을 평가한다 |
 | 공격자 행동 | Cyber Kill Chain, MITRE ATT&CK | 실제 공격자가 밟는 단계와 기법으로 위협을 본다 |
-| 공격 패턴 | MITRE CAPEC | 설계·구현 약점을 노리는 공격 패턴 사전 |
+| 공격 패턴(Attack Pattern) | MITRE CAPEC | 설계·구현 약점을 노리는 공격 패턴 사전 |
 | 특정 영역 | MITRE ATLAS, MITRE FiGHT | AI 시스템, 5G 네트워크에 특화된 공격 기법 지식 베이스 |
 
 어느 하나가 정답인 것은 아니다. 방법론을 고르는 일은 "이번 분석에서 가장 놓치면 안 되는 것이 무엇인가"를 정하는 일이다.
@@ -28,7 +28,7 @@
 | 관점 | 묻는 질문 | 강한 방법론 | 놓치기 쉬운 것 |
 |------|-----------|-------------|----------------|
 | 소프트웨어 설계 | 이 구성요소에 어떤 위협 유형이 있나? | STRIDE | 사업 영향, 공격자 동기 |
-| 공격자 | 공격자는 어떤 목표를 어떤 단계로 이루나? | Attack Tree, Kill Chain, ATT&CK | 설계 결함의 근본 원인 |
+| 공격자 | 공격자는 어떤 목표를 어떤 단계로 이루나? | Attack Tree, Kill Chain, ATT&CK | 설계 결함의 근본 원인(Root Cause) |
 | 자산·사업 | 무엇을 잃으면 가장 아픈가? | PASTA, OCTAVE | 구성요소 단위 세부 위협 |
 | 개인정보 | 개인이 식별·추적·노출되는가? | LINDDUN | 일반 보안 위협 |
 
@@ -107,7 +107,7 @@ OCTAVE(Operationally Critical Threat, Asset, and Vulnerability Evaluation)는 Ca
 
 ### 3.4 Cyber Kill Chain
 
-Lockheed Martin의 Cyber Kill Chain은 표적 공격이 거치는 단계를 7개로 나눈 모델이다.
+Lockheed Martin의 Cyber Kill Chain은 표적 공격(Targeted Attack)이 거치는 단계를 7개로 나눈 모델이다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -120,7 +120,7 @@ flowchart LR
     F --> G["7 목표 달성<br>Actions on<br>Objectives"]
 ```
 
-텍스트 설명: 공격자는 대상을 조사하고(정찰), 공격 도구를 만들고(무기화), 이메일·웹 등으로 보내고(전달), 취약점을 이용해 실행시키고(악용), 지속 접근 수단을 심고(설치), 외부에서 원격 조종 채널을 열고(명령·제어, C2(Command and Control)), 정보 탈취·파괴·조작·시스템 교란 같은 최종 목적을 이룬다(목표 달성).
+텍스트 설명: 공격자는 대상을 조사하고(정찰), 공격 도구를 만들고(무기화(Weaponization)), 이메일·웹 등으로 보내고(전달), 취약점을 이용해 실행시키고(악용), 지속 접근 수단을 심고(설치), 외부에서 원격 조종 채널을 열고(명령·제어, C2(Command and Control)), 정보 탈취·파괴·조작·시스템 교란 같은 최종 목적을 이룬다(목표 달성(Actions on Objectives)).
 
 - 핵심 아이디어는 **어느 한 단계만 끊어도 공격이 실패한다**는 것이다. 방어자는 단계마다 탐지·차단 통제를 배치한다.
 - 위협 모델링에서는 "우리 시스템에서 각 단계가 어디서 일어나고, 어디서 끊을 수 있는가"를 묻는 데 쓴다.
@@ -132,13 +132,13 @@ MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)은 **실제 
 
 | 구성 | 의미 | 예 |
 |------|------|----|
-| 전술(Tactic) | 공격자의 단계별 목적("왜") | 초기 접근, 권한 상승, 방어 회피, 유출 |
+| 전술(Tactic) | 공격자의 단계별 목적("왜") | 초기 접근(Initial Access), 권한 상승, 방어 회피(Defense Evasion), 유출 |
 | 기법(Technique) | 목적을 이루는 방법("어떻게") | T1078 Valid Accounts |
 | 하위 기법(Sub-technique) | 기법의 구체적 변형 | T1110.004 Credential Stuffing |
 | 절차(Procedure) | 특정 공격 그룹·도구가 기법을 실제로 쓴 사례 | 기법 페이지의 사례 설명 |
 
-- 절차는 전술·기법처럼 별도의 분류 계층이라기보다, 기법·하위 기법의 실제 사용 사례다.
-- 하나의 기법이 여러 전술에 걸칠 수 있다. 예: T1078 Valid Accounts는 초기 접근·지속성·권한 상승·방어 회피에 모두 쓰인다.
+- 절차는 전술·기법처럼 별도의 분류 계층이라기보다, 기법·하위 기법의 실제 사용 사례(Use Case)다.
+- 하나의 기법이 여러 전술에 걸칠 수 있다. 예: T1078 Valid Accounts는 초기 접근·지속성(Persistence)·권한 상승·방어 회피에 모두 쓰인다.
 - Enterprise(Windows·Linux·macOS·클라우드·컨테이너 등), Mobile, ICS(Industrial Control System) 영역별 매트릭스가 있다.
 - 기법마다 **탐지 방법과 완화 방법**이 연결되어 있어, 위협 모델의 위협을 운영 단계의 탐지 규칙(Detection Rule)으로 이어 준다.
 - 위협 모델링에서의 쓰임:
@@ -155,19 +155,19 @@ MITRE CAPEC(Common Attack Pattern Enumeration and Classification)은 공격자�
 |------|--------|-------|
 | 초점 | 실제 관찰된 공격자의 전술과 행동 | 공격 패턴과 그 수행 방법 |
 | 분석 관점 | 공격자가 시스템에서 무엇을 하는가 | 특정 약점·조건을 어떻게 공격하는가 |
-| 주요 정보 | 전술, 기법, 절차, 공격 그룹, 소프트웨어, 탐지·완화 | 전제 조건, 실행 흐름, 관련 CWE(Common Weakness Enumeration), 완화, 관련 패턴 |
-| 특히 유용한 곳 | 위협 인텔리전스(Threat Intelligence), 탐지·대응, 공격 에뮬레이션 | 설계·구현 단계의 공격 시나리오 분석, 보안 테스트 |
+| 주요 정보 | 전술, 기법, 절차, 공격 그룹, 소프트웨어, 탐지·완화 | 전제 조건(Prerequisites), 실행 흐름(Execution Flow), 관련 CWE(Common Weakness Enumeration), 완화, 관련 패턴(Related Attack Patterns) |
+| 특히 유용한 곳 | 위협 인텔리전스(Threat Intelligence), 탐지·대응, 공격 에뮬레이션(Adversary Emulation) | 설계·구현 단계의 공격 시나리오 분석, 보안 테스트 |
 
 - 두 체계는 배타적이지 않고 서로 보완한다. ATT&CK도 설계 단계 위협 모델링에 쓸 수 있고, CAPEC 패턴도 실제 공격 사례와 연결된다.
 
-- 예: "파라미터 조작", "세션 고정", "XML 외부 엔터티 주입" 같은 패턴에는 전제 조건, 실행 흐름, 관련 CWE, 완화 방법이 정리되어 있다. 항목마다 정보의 상세 수준은 다르다.
+- 예: "파라미터 조작(Parameter Manipulation)", "세션 고정(Session Fixation)", "XML 외부 엔터티 주입(XML External Entity (XXE) Injection)" 같은 패턴에는 전제 조건, 실행 흐름, 관련 CWE, 완화 방법이 정리되어 있다. 항목마다 정보의 상세 수준은 다르다.
 - STRIDE로 찾은 위협을 **테스트 항목**으로 바꿀 때 특히 유용하다.
 
 ### 3.7 영역 특화 지식 베이스
 
 | 영역 | 자료 | 쓰임 |
 |------|------|------|
-| AI | MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems) | 모델 회피, 데이터 오염, 모델 탈취, 프롬프트 주입 등 AI 시스템 공격 기법을 ATT&CK과 비슷한 구조로 정리 |
+| AI | MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems) | 모델 회피(Model Evasion), 데이터 오염(Data Poisoning), 모델 탈취(Model Theft), 프롬프트 인젝션(Prompt Injection) 등 AI 시스템 공격 기법을 ATT&CK과 비슷한 구조로 정리 |
 | AI | OWASP(Open Worldwide Application Security Project) Top 10 for LLM Applications | LLM(Large Language Model) 애플리케이션의 주요 위험 범주 |
 | 5G | MITRE FiGHT(5G Hierarchy of Threats) | 5G 시스템 대상 공격 전술·기법을 ATT&CK을 본떠 정리. 기법마다 이론적(Theoretical)·개념 증명(Proof of Concept)·실제 관찰(Observed) 수준을 구분한다 |
 | 5G | ENISA, "Threat Landscape for 5G Networks" | 5G 위협 지형과 자산 분류 → [ENISA Framework](../../5g-security/references/enisa-framework/README.md) |
@@ -232,9 +232,9 @@ ATASM은 구조(Architecture) → 위협(Threats) → 공격 표면(Attack Surfa
 |:---:|-------------|
 | 1 | 사업 목표, 규제 요건, 위험 허용 수준, 영향 기준 |
 | 2 | 기술 구성요소·인프라·외부 의존성 목록 |
-| 3 | DFD, 신뢰 경계, 사용 사례와 오용 사례, 자산 목록(Asset Inventory) |
+| 3 | DFD, 신뢰 경계, 사용 사례와 오용 사례(Misuse Case), 자산 목록(Asset Inventory) |
 | 4 | 대상에 맞는 위협 시나리오, 위협 정보 근거 |
-| 5 | 위협과 연결된 약점·취약점 목록(CWE·CVE(Common Vulnerabilities and Exposures)·진단 결과) |
+| 5 | 위협과 연결된 약점·취약점 목록(CWE·CVE:Common Vulnerabilities and Exposures·진단 결과) |
 | 6 | 공격 트리, 공격 시나리오, 시뮬레이션·테스트 결과 |
 | 7 | 위험 등급, 사업 영향, 대응 계획과 잔여 위험 |
 
@@ -254,7 +254,7 @@ ATASM은 구조(Architecture) → 위협(Threats) → 공격 표면(Attack Surfa
 
 ### 5.3 ATT&CK을 위협 모델에 연결하는 방법
 
-1. DFD의 각 신뢰 경계와 자산에 대해, ATT&CK 전술 순서(초기 접근 → 실행 → 지속성 → 권한 상승 → 방어 회피 → 자격 증명 접근 → 탐색 → 내부 확산 → 수집 → 유출 등)를 따라 "이 시스템에서 이 전술은 어떻게 가능한가"를 묻는다.
+1. DFD의 각 신뢰 경계와 자산에 대해, ATT&CK 전술 순서(초기 접근 → 실행 → 지속성 → 권한 상승 → 방어 회피 → 자격 증명 접근(Credential Access) → 탐색 → 내부 확산 → 수집 → 유출 등)를 따라 "이 시스템에서 이 전술은 어떻게 가능한가"를 묻는다.
 2. 해당하는 기법을 위협 목록에 붙인다. 예: 관리 콘솔 → T1078 Valid Accounts, 공개 API → T1190 Exploit Public-Facing Application.
 3. 기법마다 연결된 완화를 현재 통제와 비교하고, 탐지에 필요한 데이터 원천(로그 종류)이 수집되는지 확인한다.
 4. 탐지가 불가능한 기법은 위험 평가에서 가능성을 높게 보거나, 설계 통제로 막는다.

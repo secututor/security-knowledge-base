@@ -58,7 +58,7 @@ flowchart LR
 | 실행 파일의 인자 해석 | Argument Injection | 프로그램 옵션 조작 (파일 쓰기, 다른 명령 실행) |
 | 디렉터리 서버 | LDAP(Lightweight Directory Access Protocol) Injection | 인증 우회, 사용자·조직 정보 조회 |
 | 서버 쪽 템플릿 엔진 | SSTI(Server-Side Template Injection) | 템플릿 언어로 서버 객체 접근, 흔히 원격 코드 실행 |
-| 그 밖의 해석기 | XPath, 표현식 언어(Expression Language), HTTP 헤더(CRLF:Carriage Return Line Feed), 로그 형식 | 질의 조작, 코드 실행, 응답 분할, 가짜 로그 줄 |
+| 그 밖의 해석기 | XPath, 표현식 언어(Expression Language), HTTP 헤더(CRLF:Carriage Return Line Feed), 로그 형식 | 질의 조작, 코드 실행, 응답 분할(HTTP Response Splitting), 가짜 로그 줄 |
 
 ### 2.3 왜 계속 생기는가
 
@@ -66,7 +66,7 @@ flowchart LR
 |------|------|
 | 문자열 결합이 가장 쉬운 코드다 | `"... WHERE id = " + id`는 짧고 바로 동작한다. 안전한 방식이 한 줄 더 길 뿐인데도 시간 압박 속에서 결합을 쓴다 |
 | 매개변수화할 수 없는 자리 | 테이블·열 이름, 정렬 방향(`ASC`·`DESC`), `IN` 목록 길이는 바인딩 변수로 넣을 수 없어 결합하게 된다 |
-| 안전한 도구의 위험한 기능 | ORM(Object-Relational Mapping)의 원문 질의 기능, 저장 프로시저 안의 동적 SQL, 템플릿 엔진에 사용자 문자열을 템플릿으로 넘기는 기능 |
+| 안전한 도구의 위험한 기능 | ORM(Object-Relational Mapping)의 원문 질의 기능, 저장 프로시저(Stored Procedure) 안의 동적 SQL, 템플릿 엔진에 사용자 문자열을 템플릿으로 넘기는 기능 |
 | "내부 데이터는 안전하다"는 가정 | 데이터베이스에 저장된 값, 다른 서비스의 응답도 처음에는 외부에서 왔다 |
 | 블랙리스트 필터 | 특정 문자·단어만 막는 필터는 인코딩·대소문자·주석·다른 문법으로 우회된다 |
 
@@ -181,13 +181,13 @@ LDAP 필터는 괄호와 논리 연산자로 이루어진 문자열이다.
 | 유형 | 원리 | 방어 |
 |------|------|------|
 | CRLF·헤더 주입 | 응답 헤더 값에 줄바꿈 문자(CR·LF)가 들어가 새 헤더나 본문을 만든다(HTTP Response Splitting) | 헤더 값의 줄바꿈 거부. 현대 프레임워크·HTTP 라이브러리는 일반적으로 이를 제한하지만, 사용자 정의 헤더 처리·오래된 구성 요소·직접 만든 HTTP 처리에는 남을 수 있다 |
-| 로그 주입 | 로그에 줄바꿈을 넣어 가짜 로그 줄을 만든다 | 구조화 로그, 줄바꿈 정제 → [Secure Coding 3.4 오류 처리와 로깅](../secure-development/secure-coding.md#34-오류-처리와-로깅) |
+| 로그 주입(Log Injection) | 로그에 줄바꿈을 넣어 가짜 로그 줄을 만든다 | 구조화 로그, 줄바꿈 정제 → [Secure Coding 3.4 오류 처리와 로깅](../secure-development/secure-coding.md#34-오류-처리와-로깅) |
 | XPath 주입 | XML(Extensible Markup Language) 문서 질의 문자열 조작 | 매개변수화된 XPath 질의 API |
 | 표현식 언어 주입 | 프레임워크의 표현식 평가 기능에 입력이 들어가 코드 실행 | 사용자 입력을 표현식으로 평가하지 않음 |
 | 이메일 헤더 주입 | 메일 헤더에 줄바꿈을 넣어 수신자 추가 | 메일 라이브러리의 헤더 API 사용 |
 | 스프레드시트 수식 주입 (CSV Injection) | 내보낸 CSV(Comma-Separated Values)를 스프레드시트 프로그램에서 열 때 셀이 수식으로 해석된다. 대표 시작 문자는 `=`·`+`·`-`·`@` | 시작 문자 외에 탭·CR·LF, 셀 구분자·따옴표 처리까지 고려해 셀 값을 처리. 첫 글자만 보면 구분자로 새 셀을 만들어 우회된다 |
 
-- LLM(Large Language Model)의 프롬프트 주입(OWASP LLM Top 10 2026 기준 LLM01:2026 Prompt Injection)도 "데이터가 지시로 해석된다"는 점에서 구조가 비슷하다. 다만 LLM은 지시와 데이터를 같은 토큰 흐름으로 처리해, 매개변수화처럼 둘을 구조적으로 확실히 분리하는 방법이 없다. 방어 수단이 없다는 뜻은 아니며 신뢰 경계(Trust Boundary) 설계, 도구 권한 최소화, 민감 작업의 사용자 승인, 출력 검증을 겹쳐 쓴다 → [Prompt Injection](../../ai-security/llm-security/prompt-injection.md)
+- LLM(Large Language Model)의 프롬프트 인젝션(OWASP LLM Top 10 2026 기준 LLM01:2026 Prompt Injection)도 "데이터가 지시로 해석된다"는 점에서 구조가 비슷하다. 다만 LLM은 지시와 데이터를 같은 토큰 흐름으로 처리해, 매개변수화처럼 둘을 구조적으로 확실히 분리하는 방법이 없다. 방어 수단이 없다는 뜻은 아니며 신뢰 경계(Trust Boundary) 설계, 도구 권한 최소화, 민감 작업의 사용자 승인, 출력 검증을 겹쳐 쓴다 → [Prompt Injection](../../ai-security/llm-security/prompt-injection.md)
 
 ## 4. 영향 (Impact)
 

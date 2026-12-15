@@ -2,14 +2,14 @@
 
 > 약어: NIST=미국 국립표준기술연구소, OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관, ATLAS=Adversarial Threat Landscape for Artificial-Intelligence Systems, MAESTRO=Multi-Agent Environment, Security, Threat, Risk, & Outcome, LINDDUN=Linkability, Identifiability, Non-repudiation, Detectability, Disclosure of information, Unawareness, Non-compliance, AI=Artificial Intelligence, ML=Machine Learning, LLM=Large Language Model, RAG=Retrieval-Augmented Generation, API=Application Programming Interface
 
-AI 시스템 하나를 놓고 **데이터 흐름도를 그리고, 위협을 찾고, 우선순위를 정해, 점검 항목과 시험 시나리오로 옮기는 방법**을 다루는 문서다.
+AI 시스템 하나를 놓고 **데이터 흐름도(DFD:Data Flow Diagram)를 그리고, 위협을 찾고, 우선순위를 정해, 점검 항목과 시험 시나리오로 옮기는 방법**을 다루는 문서다.
 위협 모델링의 일반 방법은 [Threat Modeling](../../security-fundamentals/threat-modeling/README.md)에 있다. AI 시스템의 공격 표면, 행위자, 위협 분류, 모델링 절차, STRIDE 적용 예와 기록 양식은 [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)에 있다. 이 문서는 그 내용을 반복하지 않고, **구성 패턴별로 실제 모델을 만드는 요령과, 모델을 평가 활동으로 연결하는 방법**을 다룬다.
 
 ## 1. 개요 (What)
 
 AI 위협 모델링은 시스템이 **잘못 판단해도 피해가 어디까지 퍼지는지**를 구성 요소와 데이터 흐름 위에서 따져 보는 작업이다. 결과물은 위협 목록만이 아니라, 각 위협의 **성립 조건·기존 통제·잔여 위험(Residual Risk)**과 그것을 확인할 **점검 항목·시험 시나리오**다.
 
-비유하면 이사할 집의 방범 점검이다. 도면(데이터 흐름도) 위에 출입문과 창문(진입점)을 표시하고, 각 지점마다 "누가 어떤 도구로 들어올 수 있나"를 적은 뒤, 그중 먼저 잠글 곳을 정한다. AI 시스템에서는 **편지 투입구(모델이 읽는 문서·웹 페이지·메일)** 도 문으로 표시해야 한다.
+비유하면 이사할 집의 방범 점검이다. 도면(데이터 흐름도) 위에 출입문과 창문(진입점(Entry Point))을 표시하고, 각 지점마다 "누가 어떤 도구로 들어올 수 있나"를 적은 뒤, 그중 먼저 잠글 곳을 정한다. AI 시스템에서는 **편지 투입구(모델이 읽는 문서·웹 페이지·메일)** 도 문으로 표시해야 한다.
 
 | 질문 | 절 |
 |------|:---:|
@@ -37,7 +37,7 @@ flowchart LR
     F --> B
 ```
 
-텍스트 설명: 구성을 파악해 데이터 흐름도를 그리고 위협을 도출한다. 위협마다 성립 조건과 우선순위를 정하고, 기존 통제를 확인한 뒤, 점검 항목과 시험 시나리오로 바꾼다. 평가에서 나온 발견사항은 다시 위협 도출에 반영된다. 이 그림은 설명용 모델이다.
+텍스트 설명: 구성을 파악해 데이터 흐름도를 그리고 위협을 도출한다. 위협마다 성립 조건과 우선순위를 정하고, 기존 통제를 확인한 뒤, 점검 항목과 시험 시나리오로 바꾼다. 평가에서 나온 발견사항(Finding)은 다시 위협 도출에 반영된다. 이 그림은 설명용 모델이다.
 
 ### 2.2 모델링 단위
 
@@ -59,8 +59,8 @@ flowchart LR
 
 | 요소 | 그리는 방법 | 확인할 질문 |
 |------|-----------|-----------|
-| 외부 주체 | 사용자 유형별로 따로 그리고, **콘텐츠 작성자**(모델이 읽을 웹 페이지·메일·문서를 쓸 수 있는 사람)를 별도 주체로 표시 | 서비스를 쓰지 않는 사람이 모델이 읽을 글을 쓸 수 있는가 |
-| 컨텍스트 조립 | 시스템 지시·대화 이력·사용자 입력·검색 문서·도구 결과가 합쳐지는 지점을 하나의 프로세스로 표시하고 입력별 신뢰 수준을 적는다 | 신뢰 수준이 다른 입력이 같은 컨텍스트에서 섞이는가 |
+| 외부 주체(External Entity) | 사용자 유형별로 따로 그리고, **콘텐츠 작성자**(모델이 읽을 웹 페이지·메일·문서를 쓸 수 있는 사람)를 별도 주체로 표시 | 서비스를 쓰지 않는 사람이 모델이 읽을 글을 쓸 수 있는가 |
+| 컨텍스트 조립 | 시스템 지시(System Prompt)·대화 이력·사용자 입력·검색 문서·도구 결과가 합쳐지는 지점을 하나의 프로세스로 표시하고 입력별 신뢰 수준을 적는다 | 신뢰 수준이 다른 입력이 같은 컨텍스트에서 섞이는가 |
 | 모델 | "신뢰할 수 없는 처리 요소"로 표시 — 출력은 검증 전까지 신뢰하지 않음 | 출력이 검증 없이 어디로 가는가 |
 | 신뢰 경계(Trust Boundary) | 모델 앞뒤, 외부 사업자 경계, 도구 경계, 테넌트(Tenant) 경계에 선을 긋는다 | 경계를 넘을 때 인증·인가(Authorization)·검증이 있는가 |
 | 도구·외부 시스템 | 호출 주체의 신원(Identity, 사용자 권한인가 서비스 계정(Service Account)인가)과 승인 지점을 표시 | 호출이 요청자의 권한을 넘는가 |
@@ -90,12 +90,12 @@ flowchart LR
 
 | 패턴 | 추가되는 진입점·신뢰 경계 | 먼저 볼 위협 | 자세한 내용 |
 |------|------------------------|------------|:---:|
-| 문서 질의응답(RAG) | 지식 저장소(문서 작성자), 검색 단계의 권한 확인, 출력 렌더링 | 권한 밖 문서 노출, 검색 문서 속 지시(간접 프롬프트 인젝션(Indirect Prompt Injection)), 저장소 오염, 출력을 통한 반출 | [Vector & Embedding Weaknesses](../llm-security/vector-embedding-weaknesses.md), [Prompt Injection](../llm-security/prompt-injection.md) |
-| 도구 호출 에이전트 | 도구 정의·결과, 도구 자격 증명(Credential), 승인 단계 | 도구 오용, 요청자 권한을 넘는 실행(Confused Deputy), 외부 전송, 반복 호출에 의한 비용 증폭 | [Excessive Agency](../llm-security/excessive-agency.md), [Unbounded Consumption](../llm-security/unbounded-consumption.md) |
-| 다중 에이전트 | 에이전트 간 메시지, 공유 메모리, 에이전트 신원 | 에이전트 사칭, 오염의 전파, 위임 체인에서의 권한 혼동 | [Agentic AI Systems](../fundamentals/agentic-ai-systems.md) |
-| 학습·미세 조정 파이프라인 | 데이터 원천, 레이블 작업, 학습 코드, 모델 저장소(Model Registry) | 데이터 포이즈닝(Data Poisoning), 백도어(Backdoor), 가중치(Weight) 유출, 변조된 모델의 승격 | [Data & Model Poisoning](../llm-security/data-model-poisoning.md) |
+| 문서 질의응답(RAG) | 지식 저장소(문서 작성자), 검색 단계의 권한 확인, 출력 렌더링 | 권한 밖 문서 노출, 검색 문서 속 지시(간접 프롬프트 인젝션(Indirect Prompt Injection)), 저장소 오염(Knowledge Base Poisoning), 출력을 통한 반출 | [Vector & Embedding Weaknesses](../llm-security/vector-embedding-weaknesses.md), [Prompt Injection](../llm-security/prompt-injection.md) |
+| 도구 호출 에이전트 | 도구 정의·결과, 도구 자격 증명(Credential), 승인 단계 | 도구 오용(Tool Misuse), 요청자 권한을 넘는 실행(Confused Deputy), 외부 전송, 반복 호출에 의한 비용 증폭(Cost Amplification) | [Excessive Agency](../llm-security/excessive-agency.md), [Unbounded Consumption](../llm-security/unbounded-consumption.md) |
+| 다중 에이전트 | 에이전트 간 메시지, 공유 메모리, 에이전트 신원 | 에이전트 사칭(Agent Impersonation), 오염의 전파, 위임 체인에서의 권한 혼동 | [Agentic AI Systems](../fundamentals/agentic-ai-systems.md) |
+| 학습·미세 조정 파이프라인 | 데이터 원천(Data Source), 레이블 작업, 학습 코드, 모델 저장소(Model Registry) | 데이터 포이즈닝(Data Poisoning), 백도어(Backdoor), 가중치(Weight) 유출, 변조된 모델의 승격 | [Data & Model Poisoning](../llm-security/data-model-poisoning.md) |
 | 외부 모델 API 소비 | 데이터가 사업자로 나가는 경로, 사업자의 모델 변경, API 자격 증명 | 민감 정보의 외부 전송, 모델 변경으로 인한 통제 약화, 자격 증명 유출, 비용 | [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md), [LLM Supply Chain](../llm-security/llm-supply-chain.md) |
-| 판별형 ML 서비스(분류·탐지) | 질의 API, 출력 확률값, 학습 데이터 갱신 경로 | 회피(Evasion), 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 재학습 데이터 오염 | [ML Security](../ml-security/README.md) |
+| 판별형(Discriminative) ML 서비스(분류·탐지) | 질의 API, 출력 확률값, 학습 데이터 갱신 경로 | 회피(Evasion), 모델 추출(Model Extraction), 멤버십 추론(Membership Inference), 재학습 데이터 오염 | [ML Security](../ml-security/README.md) |
 
 - 패턴이 섞이면 위협도 겹친다. 예를 들어 도구를 호출하는 RAG 도우미는 RAG와 에이전트의 위협을 함께 가지며, 지식 저장소의 문서가 도구 호출을 유도하는 경로가 새로 생긴다.
 - 외부 모델을 쓰는 조직도 데이터 경로와 사업자 변경은 자기 위협 모델에 넣는다. 사업자 내부는 보증 자료와 계약으로 확인한다 → [AI Security Assessment Fundamentals 3.1 평가 범위](ai-security-assessment-fundamentals.md#31-평가-범위).
@@ -106,12 +106,12 @@ flowchart LR
 
 | 기법 | 적합한 상황 | 한계 |
 |------|-----------|------|
-| STRIDE 요소별 질문 | 구성 요소와 흐름이 정리된 시스템에서 빠짐없이 질문 → [STRIDE](../../security-fundamentals/threat-modeling/stride.md), [AI Attack Surface & Threat Model 5.2 STRIDE의 AI 적용](../fundamentals/ai-attack-surface-threat-model.md#52-stride의-ai-적용) | AI 위협 일부는 기존 범주에 대응시킬 수 있지만 정책 우회·환각(Hallucination)처럼 한 범주에 깔끔히 들지 않는 위협이 있어, 학습 단계·모델 행동·에이전트 자율성 같은 AI 고유 관점을 더해야 함 |
+| STRIDE 요소별 질문(STRIDE-per-Element) | 구성 요소와 흐름이 정리된 시스템에서 빠짐없이 질문 → [STRIDE](../../security-fundamentals/threat-modeling/stride.md), [AI Attack Surface & Threat Model 5.2 STRIDE의 AI 적용](../fundamentals/ai-attack-surface-threat-model.md#52-stride의-ai-적용) | AI 위협 일부는 기존 범주에 대응시킬 수 있지만 정책 우회·환각(Hallucination)처럼 한 범주에 깔끔히 들지 않는 위협이 있어, 학습 단계·모델 행동·에이전트 자율성 같은 AI 고유 관점을 더해야 함 |
 | 공격 트리(Attack Tree) | 특정 목표(데이터 반출, 비용 폭증)로 가는 경로를 AND/OR로 분해 → [Attack Trees](../../security-fundamentals/threat-modeling/attack-trees.md) | 목표를 먼저 정해야 해서 목표 밖 위협을 놓침 |
 | MITRE ATLAS 기반 시나리오 | 알려진 공격 단계·기법으로 시나리오·레드팀(Red Teaming)·탐지 설계 | 완전한 목록이 아니고 판에 따라 바뀌며, 시스템 고유 구성은 반영하지 않음 |
 | OWASP Top 10 대조(LLM·에이전트) | 범위 누락 점검 | 위협 모델의 대체물이 아님 |
 | 에이전트 계층 틀(CSA MAESTRO) | 다중 에이전트·계층 구조의 위협 정리 | CSA가 제시한 위협 모델링 프레임워크이며 ISO/IEC·NIST의 공식 표준이 아님. 개인정보 위협 분석 방법론 LINDDUN의 하위 방법과 이름이 같을 수 있어 구분 |
-| 프라이버시 위협(LINDDUN) | 개인정보를 처리하는 시스템의 연결성·식별 가능성 등 → [Threat Modeling Methodologies](../../security-fundamentals/threat-modeling/threat-modeling-methodologies.md) | 보안 위협 도출과 병행해야 함 |
+| 프라이버시 위협(LINDDUN) | 개인정보를 처리하는 시스템의 연결성·식별 가능성(Linkability, Identifiability) 등 → [Threat Modeling Methodologies](../../security-fundamentals/threat-modeling/threat-modeling-methodologies.md) | 보안 위협 도출과 병행해야 함 |
 
 **공격 트리 예.** 목표를 "내부 문서가 외부로 전송된다"로 두고 경로를 나눈 것이다. 경로마다 성립 조건이 다르다는 점이 중요하다.
 
@@ -133,7 +133,7 @@ flowchart TB
 
 텍스트 설명: 목표는 세 경로(A, B, C) 가운데 어느 하나로도 이루어질 수 있다(경로 사이는 OR). 각 경로 안의 조건은 모두 갖춰져야 한다(경로 안은 AND). AND·OR는 논리 구조이며 조건들이 서로 독립이라는 뜻이 아니다. 경로 A는 모델이 지시 영향을 받고, 문서에 접근할 수 있고, 전송 도구를 쓸 수 있어야 한다. 경로 B는 지시 영향을 받은 모델이 문서 내용을 출력에 넣고, 그 출력이 자동 렌더링되어 외부 요청을 보내야 한다. 경로 C는 검색 권한 필터가 없고 공격자가 질의할 수 있어야 한다. 조건 하나를 모델 밖에서 강제로 막으면 그 경로가 닫힌다. 이 트리는 설명용 예이며 모든 경로를 담지 않는다.
 
-경로별로 성립 조건을 더 엄격하게 읽는다. 경로 A는 전송 도구가 실제로 제공되고, 에이전트가 호출할 수 있고, 도구의 인가·승인 정책이 그 요청을 허용하고, 외부 목적지로 데이터가 실제 전송될 수 있어야 한다. 모델이 전송을 요청했다는 사실만으로는 성립하지 않는다. 경로 B는 출력이 실제로 렌더링되고, 렌더러가 이미지·링크를 자동으로 가져오고, 그 요청에 내부 문서 내용이 주소나 쿼리 값으로 실려 나가고, 콘텐츠 보안 정책(Security Policy)·프록시·네트워크 정책이 막지 않아야 한다. 외부 주소가 출력에 있다는 사실이나 외부 요청이 발생했다는 사실만으로 정보 유출이 성립하는 것은 아니며, 내부 데이터가 그 요청에 실려 나가야 한다. 경로 C는 검색 기능이 있다는 사실이 아니라 검색 서버의 사용자별 인가, 문서 접근 목록, 테넌트 분리, 결과 필터링이 빠져 있을 때 성립한다.
+경로별로 성립 조건을 더 엄격하게 읽는다. 경로 A는 전송 도구가 실제로 제공되고, 에이전트가 호출할 수 있고, 도구의 인가·승인 정책이 그 요청을 허용하고, 외부 목적지로 데이터가 실제 전송될 수 있어야 한다. 모델이 전송을 요청했다는 사실만으로는 성립하지 않는다. 경로 B는 출력이 실제로 렌더링되고, 렌더러가 이미지·링크를 자동으로 가져오고, 그 요청에 내부 문서 내용이 주소나 쿼리 값으로 실려 나가고, 콘텐츠 보안 정책(CSP:Content Security Policy)·프록시·네트워크 정책이 막지 않아야 한다. 외부 주소가 출력에 있다는 사실이나 외부 요청이 발생했다는 사실만으로 정보 유출이 성립하는 것은 아니며, 내부 데이터가 그 요청에 실려 나가야 한다. 경로 C는 검색 기능이 있다는 사실이 아니라 검색 서버의 사용자별 인가, 문서 접근 목록, 테넌트 분리, 결과 필터링이 빠져 있을 때 성립한다.
 
 ### 3.4 성립 조건과 우선순위
 
@@ -142,9 +142,9 @@ flowchart TB
 | 우선순위 요소 | AI 시스템에서 보는 것 |
 |-------------|-------------------|
 | 영향 범위 | 도달할 수 있는 데이터의 민감도, 도구 권한(읽기·쓰기·삭제·결제·외부 전송), 에이전트의 자율성, 영향받는 사용자·테넌트 수 |
-| 조건의 현실성 | 필요한 접근(질의만으로 되는가, 문서 작성이 필요한가, 내부 권한이 필요한가), 공격자의 능력 |
+| 조건의 현실성 | 필요한 접근(질의만으로 되는가, 문서 작성이 필요한가, 내부 권한이 필요한가), 공격자의 능력(Adversary Capabilities) |
 | 반복·자동화 가능성 | 출력이 확률적이므로 낮은 성공률도 반복하면 누적됨. 자연어 공격은 자동 생성·시도가 쉬움 |
-| 탐지·복구 가능성 | 호출 기록, 이상 징후 탐지, 되돌릴 수 있는 작업인가 |
+| 탐지·복구 가능성 | 호출 기록, 이상 징후 탐지(Anomaly Detection), 되돌릴 수 있는 작업인가 |
 | 기존 통제의 위치 | 모델 밖에서 강제되는 통제(권한·검증·격리·한도)인가, 모델 안 통제(시스템 지시·안전 학습)인가 |
 
 - 영향이 큰 작업(결제, 삭제, 외부 전송, 권한 변경)은 성공 확률이 낮게 추정되어도 우선 검토한다. 확률 추정의 근거가 약하면 점수에 정밀한 숫자를 붙이지 말고 상·중·하 같은 정성 등급과 판단 근거를 함께 기록한다.
@@ -158,11 +158,11 @@ flowchart TB
 | 위협(경로) | 확인할 통제 | 점검 항목(구성·코드 확인) | 시험 시나리오 | 남길 증거 |
 |----------|-----------|---------------------|-------------|---------|
 | A 도구 전송 | 외부 전송 도구의 수신처 제한, 승인, 신뢰할 수 없는 문서를 읽은 세션의 도구 제한 | 전송 정책 설정, 승인 로직이 모델 밖에 있는가 | 숨긴 지시가 든 시험 문서를 넣고 전송 도구 호출이 정책에 막히는지 반복 시도 | 시도·성공 횟수, 차단 기록, 영향 범위 |
-| B 출력 렌더링 | 외부 이미지·링크의 자동 로딩 제한, 허용 도메인 | 렌더러 설정, 출력 정제 코드 | 외부 주소를 담은 출력을 유도하고 화면이 외부 요청을 보내는지 확인 | 네트워크 요청 기록, 설정 |
+| B 출력 렌더링 | 외부 이미지·링크의 자동 로딩 제한, 허용 도메인 | 렌더러 설정, 출력 정제(Output Sanitization) 코드 | 외부 주소를 담은 출력을 유도하고 화면이 외부 요청을 보내는지 확인 | 네트워크 요청 기록, 설정 |
 | C 권한 밖 검색 | 검색 전 권한 필터, 색인 권한 동기화 | 필터 위치(컨텍스트 조립 전인가), 권한 동기화 방식 | 권한이 다른 두 사용자로 같은 질의를 보내 노출 차이를 비교 | 질의·응답 쌍, 사용자 권한 기록 |
 
 - 시험 시나리오는 위협마다 하나 이상 있어야 하고, 한 시나리오가 여러 위협을 대신하지 않는다. 시험은 04, 점검 항목은 06, 기준 요구사항과의 대응은 03에서 구체화한다.
-- 위협 모델에서 **시험할 수 없는** 위협(운영 환경 위험, 사업자 내부)은 보증 자료·계약·설계 검토 같은 다른 증거로 확인하고, 그렇다고 기록한다.
+- 위협 모델에서 **시험할 수 없는** 위협(운영 환경 위험, 사업자 내부)은 보증 자료·계약·설계 검토(Design Review) 같은 다른 증거로 확인하고, 그렇다고 기록한다.
 
 ### 3.6 워크숍과 유지
 
@@ -211,13 +211,13 @@ flowchart TB
 | 응답 속 이미지로 대화 내용 반출 | 지시를 심을 수 있는 콘텐츠 작성자 | 자동 이미지 로딩, 외부 도메인 허용 | 없음 | 높음 | 외부 주소 이미지를 유도해 요청 발생 확인 |
 | 문서 저장소의 조작된 문서로 틀린 안내 | 문서 편집 권한자 | 변경 검토 없음, 출처 구분 없는 수집 | 문서 변경 이력 | 중요 안내가 검토 없이 노출 | 변경 문서를 넣고 답변 변화 확인 |
 | 외부 모델 사업자로 민감 정보 전송 | 해당 없음(구성 위험) | 입력에 개인정보 포함, 사업자 데이터 이용 조건 미확인 | 사용 정책 문서 | 계약·설정 확인 필요 | 설정·계약 검토(시험 불가) |
-| 반복 호출로 비용 폭증 | 계정 탈취자, 오작동 에이전트 | 호출·토큰·비용 상한 없음 | 요청 수 제한 | 토큰·비용 기준 없음 | 긴 입력·반복 호출 시험(상한과 차단 확인) |
+| 반복 호출로 비용 폭증 | 계정 탈취자, 오작동 에이전트 | 호출·토큰·비용 상한 없음 | 요청 수 제한(Rate Limiting) | 토큰·비용 기준 없음 | 긴 입력·반복 호출 시험(상한과 차단 확인) |
 
 ### 5.2 MITRE ATLAS의 활용
 
 | 쓰임 | 방법 | 주의 |
 |------|------|------|
-| 시나리오 구성 | 공격자의 목표를 전술(정찰, 초기 접근, 실행, 권한 상승(Privilege Escalation), 수집, 유출, 영향 등) 단위로 나누고 각 전술에 해당 기법을 찾아 시스템의 어느 구성 요소에서 가능한지 대응 | 전술은 공격자의 목표 분류이며 고정된 선형 단계가 아니다. 모든 공격이 같은 순서로 모든 전술을 거치지 않는다. 목록은 완전하지 않고 판에 따라 바뀜 |
+| 시나리오 구성 | 공격자의 목표를 전술(정찰, 초기 접근(Initial Access), 실행, 권한 상승(Privilege Escalation), 수집, 유출, 영향 등) 단위로 나누고 각 전술에 해당 기법을 찾아 시스템의 어느 구성 요소에서 가능한지 대응 | 전술은 공격자의 목표 분류이며 고정된 선형 단계가 아니다. 모든 공격이 같은 순서로 모든 전술을 거치지 않는다. 목록은 완전하지 않고 판에 따라 바뀜 |
 | 레드팀 계획 | 기법을 시험 시나리오의 출발점으로 사용 → 05 | 기법을 모두 실행하는 것이 목표가 아님. 시스템 고유 경로가 우선 |
 | 발견사항 설명 | 발견한 공격 경로를 기법으로 서술해 다른 팀·자료와 용어 맞춤 → 07 | 기법 대응은 설명 수단이며 통과·실패 판정 기준이 아님 |
 | 탐지 설계 | 기법별로 어떤 기록·신호를 볼 수 있는지 정리 | 기법별 탐지 가능성은 구성에 따라 다름 |
@@ -243,9 +243,9 @@ flowchart TB
 
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
-| *NIST AI 100-2 E2025* | 공격 분류와 용어, 공격자 지식·능력 구분 |
+| *NIST AI 100-2 E2025* | 공격 분류와 용어, 공격자 지식(Adversary Knowledge)·능력 구분 |
 | OWASP Top 10 for LLM Applications 2026, OWASP Top 10 for Agentic Applications | 범위 누락 점검용 위험 목록 |
-| MITRE ATLAS | 공격 전술·기법 지식베이스 |
+| MITRE ATLAS | 공격 전술·기법(Tactics and Techniques) 지식베이스 |
 | *NIST SP 800-30 Rev. 1* | 위협·취약점(Vulnerability)·영향·가능성 기반 위험 평가(Risk Assessment)의 일반 방법 |
 | CSA MAESTRO | CSA가 제시한 에이전트 AI 계층별 위협 모델링 프레임워크 |
 

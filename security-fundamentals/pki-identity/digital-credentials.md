@@ -12,16 +12,16 @@
 | 소지자 (Holder) | 신분증을 가진 사람 | 지갑에 보관하고, 필요한 항목만 골라 제시 |
 | 검증자 (Verifier) | 신분증을 확인하는 가게·기관 | 서명과 발급자를 확인하고 내용을 믿을지 결정 |
 
-연합 인증과 가장 큰 차이는 **확인할 때 발급자에게 묻지 않는다**는 점이다.
+연합 인증(Federated Authentication)과 가장 큰 차이는 **확인할 때 발급자에게 묻지 않는다**는 점이다.
 
 | 구분 | 연합 인증 (SAML(Security Assertion Markup Language)·OIDC(OpenID Connect)) | 디지털 자격 증명 |
 |------|---------------------------|------------------|
 | 로그인할 때 | 서비스가 사용자를 IdP(Identity Provider)로 보내고, IdP가 그때그때 결과를 발급 | 사용자가 미리 받아 둔 자격 증명을 지갑에서 직접 제시 |
-| 발급자가 아는 것 | 사용자가 **언제 어느 서비스에** 로그인했는지 | 원칙적으로 제시 사실을 모른다 (상태 확인 방식에 따라 달라진다, 3.5) |
-| 공개 범위 | IdP가 정한 속성을 전달 | 사용자가 필요한 항목만 골라 공개 가능 (선택적 공개) |
+| 발급자가 아는 것 | 사용자가 **언제 어느 서비스에** 로그인했는지 | 원칙적으로 제시 사실을 모른다 (상태 확인(Status Check) 방식에 따라 달라진다, 3.5) |
+| 공개 범위 | IdP가 정한 속성을 전달 | 사용자가 필요한 항목만 골라 공개 가능 (선택적 공개(Selective Disclosure)) |
 | 오프라인 | 어렵다 | 가능 (현장 신분 확인 등) |
 
-이 문서는 W3C의 DID(Decentralized Identifier)와 VC(Verifiable Credentials), IETF의 SD-JWT(Selective Disclosure for JWT) 계열, 모바일 신분증 규격을 중심으로 **자격 증명이 어떻게 신뢰를 얻고, 어디서 깨지는지**를 다룬다. 연합 인증은 [Federation & SSO](federation-sso.md)를, 서명의 원리는 [Digital Signature](../cryptography/digital-signature.md)를 바탕으로 한다.
+이 문서는 W3C의 DID(Decentralized Identifier)와 VC(Verifiable Credentials), IETF의 SD-JWT(Selective Disclosure for JWT) 계열, 모바일 신분증(mDL:Mobile ID) 규격을 중심으로 **자격 증명이 어떻게 신뢰를 얻고, 어디서 깨지는지**를 다룬다. 연합 인증은 [Federation & SSO](federation-sso.md)를, 서명의 원리는 [Digital Signature](../cryptography/digital-signature.md)를 바탕으로 한다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -49,7 +49,7 @@ sequenceDiagram
     V->>V: 발급자 서명·기기 서명·상태·신뢰 목록 확인
 ```
 
-텍스트 설명: 지갑은 먼저 기기 안에 키 쌍을 만든다. 발급자는 본인 확인을 거친 뒤 사용자 정보와 **기기 공개키**를 함께 넣은 자격 증명에 서명해 지갑에 준다. 검증자가 필요한 항목과 일회용 값(Nonce)을 보내 제시를 요청하면, 사용자는 공개할 항목을 고르고 지갑은 그 항목과 함께 Nonce에 대한 기기 키 서명을 보낸다. 검증자는 발급자 서명, 기기 서명, 폐기 상태, 발급자가 신뢰 목록에 있는지를 확인한다. 이 과정에서 발급자에게는 연락하지 않는다.
+텍스트 설명: 지갑은 먼저 기기 안에 키 쌍을 만든다. 발급자는 본인 확인을 거친 뒤 사용자 정보와 **기기 공개키(Device Public Key)**를 함께 넣은 자격 증명에 서명해 지갑에 준다. 검증자가 필요한 항목과 일회용 값(Nonce)을 보내 제시를 요청하면, 사용자는 공개할 항목을 고르고 지갑은 그 항목과 함께 Nonce에 대한 기기 키(Device Key) 서명(Device Signature)을 보낸다. 검증자는 발급자 서명, 기기 서명, 폐기 상태(Revocation Status), 발급자가 신뢰 목록(Trust List)에 있는지를 확인한다. 이 과정에서 발급자에게는 연락하지 않는다.
 
 ### 2.3 신뢰는 어디서 오는가
 
@@ -58,7 +58,7 @@ sequenceDiagram
 | 질문 | 확인 수단 | 빠뜨리면 |
 |------|-----------|----------|
 | 이 내용이 변조되지 않았나 | 발급자 서명 검증 | 위조 자격 증명 수용 |
-| 이 발급자를 믿어도 되나 | 신뢰 목록(Trust List)·신뢰 프레임워크, 발급자 인증서 체인 | **아무나 만든 "발급자"의 서명을 받아들인다** |
+| 이 발급자를 믿어도 되나 | 신뢰 목록(Trust List)·신뢰 프레임워크(Trust Framework), 발급자 인증서 체인(Certificate Chain) | **아무나 만든 "발급자"의 서명을 받아들인다** |
 | 제시한 사람이 진짜 소지자인가 | 소지자 결합(Holder Binding): 기기 키 서명, Nonce·Audience | 복사된 자격 증명의 재사용 |
 
 - 서명은 누구나 만들 수 있다. "정부가 발급한 운전면허"라는 의미는 **그 서명 키가 정부의 것이라는 신뢰 체계**에서 나온다. 인증서 체인의 원리는 [PKI & Certificates](pki-certificates.md)와 같다.
@@ -69,18 +69,18 @@ sequenceDiagram
 
 ### 3.1 DID — 발급자·소지자의 식별자
 
-DID는 `did:{방식}:{식별자}` 형태의 식별자다. DID를 해석(Resolve)하면 **DID Document**가 나오고, 그 안에 공개키와 서비스 주소가 들어 있다.
+DID는 `did:{방식}:{식별자}` 형태의 식별자다. DID를 해석(Resolve)하면 **DID Document**가 나오고, 그 안에 공개키와 서비스 주소(Service Endpoint)가 들어 있다.
 
 ```text
 did:web:issuer.example.com
 did:key:z6Mk...(공개키 자체를 인코딩)
 ```
 
-| DID 방식 (예) | 공개키를 찾는 곳 | 특징 |
+| DID 방식(DID Method) (예) | 공개키를 찾는 곳 | 특징 |
 |--------------|-----------------|------|
 | `did:web` | DNS(Domain Name System)로 찾은 도메인에서 HTTPS(Hypertext Transfer Protocol Secure)로 받은 DID Document | 운영이 쉽다. 신뢰는 DNS, 도메인 소유권, TLS(Transport Layer Security) 인증서(웹 PKI), 웹 서버 보안에 의존 |
 | `did:key` | 식별자 자체 | 문서 갱신·키 교체(Key Rotation)가 없다. 일회성·단기 식별에 적합 |
-| 블록체인·원장 기반 방식 | 분산 원장 | 중앙 운영자 없이 갱신 이력 공유. 방식마다 보안 성질이 다르다 |
+| 블록체인·원장 기반 방식 | 분산 원장(Distributed Ledger) | 중앙 운영자 없이 갱신 이력 공유. 방식마다 보안 성질이 다르다 |
 
 - "탈중앙"은 **식별자 발급에 중앙 등록 기관이 필요 없다**는 뜻이지, 신뢰 문제를 없앤다는 뜻이 아니다. `did:web`이라면 도메인이나 웹 서버를 장악한 사람이 키를 바꿀 수 있다.
 - DID 방식은 수백 가지가 등록되어 있고 보안 수준이 제각각이다. 검증자는 **받아들일 DID 방식을 명시적으로 제한**해야 한다.
@@ -97,12 +97,12 @@ W3C VC 데이터 모델은 자격 증명에 들어갈 내용을 정한다.
 | 주체 (`credentialSubject`) | 누구에 대한 주장인가, 주장의 내용 | 필수 |
 | 유효 기간 (`validFrom`·`validUntil`) | 정보가 언제부터 언제까지 유효한가 | 선택 |
 | 상태 (`credentialStatus`) | 폐기·정지 여부를 어디서 확인하는가 | 선택 |
-| 보안 수단 | 서명 방식 (아래) | 데이터 모델과 별도로 정한다 |
+| 보안 수단(Securing Mechanism) | 서명 방식 (아래) | 데이터 모델과 별도로 정한다 |
 
 - 유효 기간 속성이 하나도 없으면 자격 증명은 만들어진 때부터 기한 없이 유효한 것으로 본다. 신분·자격 용도라면 유효 기간을 명시하고 상태 확인을 함께 둔다.
-- 같은 데이터 모델을 **여러 방식으로 서명**할 수 있다. JSON(JavaScript Object Notation) 문서 안에 증명(Proof)을 넣는 Data Integrity 방식, JOSE(JSON Object Signing and Encryption)·COSE(CBOR(Concise Binary Object Representation) Object Signing and Encryption)로 감싸는 방식, SD-JWT 방식이 있다.
-- 소지자가 하나 이상의 자격 증명을 묶어 검증자에게 내는 것이 VP(Verifiable Presentation)다. 소지자가 "지금 이 검증자에게, 이 Nonce로" 제시했다는 증명은 **선택한 보안 방식이 담당**한다. SD-JWT는 Key Binding JWT, Data Integrity는 소지자 증명의 `challenge`·`domain`, mdoc은 기기 인증으로 처리한다. 데이터 모델 자체가 모든 VP에 소지자 서명을 강제하지는 않는다.
-- 형식이 여러 개라는 것은 **상호운용성 문제**이기도 하다. 국가·산업별 신뢰 프레임워크가 쓸 형식을 지정한다.
+- 같은 데이터 모델을 **여러 방식으로 서명**할 수 있다. JSON(JavaScript Object Notation) 문서 안에 증명(Proof)을 넣는 Data Integrity 방식, JOSE(JSON Object Signing and Encryption)·COSE(CBOR Object Signing and Encryption, CBOR=Concise Binary Object Representation)로 감싸는 방식, SD-JWT 방식이 있다.
+- 소지자가 하나 이상의 자격 증명을 묶어 검증자에게 내는 것이 VP(Verifiable Presentation)다. 소지자가 "지금 이 검증자에게, 이 Nonce로" 제시했다는 증명은 **선택한 보안 방식이 담당**한다. SD-JWT는 Key Binding JWT, Data Integrity는 소지자 증명의 `challenge`·`domain`, mdoc은 기기 인증(DeviceAuth:Device Authentication)으로 처리한다. 데이터 모델 자체가 모든 VP에 소지자 서명을 강제하지는 않는다.
+- 형식이 여러 개라는 것은 **상호 운용성(Interoperability) 문제**이기도 하다. 국가·산업별 신뢰 프레임워크가 쓸 형식을 지정한다.
 
 ### 3.3 선택적 공개 (Selective Disclosure)
 
@@ -124,7 +124,7 @@ SD-JWT의 원리는 단순하다.
 
 - Salt가 없으면 "성인 여부: true/false"처럼 값이 적은 항목은 해시를 대입해 알아낼 수 있다. **항목마다 따로 만든 암호학적 난수 Salt**가 필수이고, 권장 최소 길이는 128비트다 → 아래 5.1
 - "19세 이상"을 증명하려면 발급자가 처음부터 그런 파생 항목을 넣어 주어야 한다. 생년월일만 있으면 생년월일을 공개해야 한다.
-- 모바일 운전면허 규격의 mdoc(mobile document) 형식도 항목별 무작위 값과 해시에 발급자가 서명하는 같은 구조다 → 아래 5.2
+- 모바일 운전면허(mDL:Mobile Driving Licence) 규격의 mdoc(mobile document) 형식도 항목별 무작위 값과 해시에 발급자가 서명하는 같은 구조다 → 아래 5.2
 
 ### 3.4 연결 불가능성 (Unlinkability)
 
@@ -147,7 +147,7 @@ SD-JWT의 원리는 단순하다.
 |------|-------------|------------------------|------|
 | SD-JWT | 지원 | 기본으로 보장하지 않음 (Batch Issuance로 완화) | 항목별 Salt 해시 + 발급자 서명 |
 | mdoc | 지원 | 기본으로 보장하지 않음 (Batch Issuance로 완화) | MSO의 항목별 해시 + 발급자 서명 |
-| BBS | 지원 | 제시마다 연결되지 않는 파생 증명 | Pairing 기반 서명 |
+| BBS | 지원 | 제시마다 연결되지 않는 파생 증명(Derived Proof) | Pairing 기반 서명 |
 
 ### 3.5 상태 확인과 폐기
 
@@ -156,7 +156,7 @@ SD-JWT의 원리는 단순하다.
 | 방식 | 동작 | 프라이버시 |
 |------|------|-----------|
 | 짧은 유효 기간 | 자주 다시 발급 | 좋음. 발급 부담이 크다 |
-| 상태 목록 (Status List) | 발급자가 많은 자격 증명의 상태를 비트 목록 하나로 공개하고, 각 자격 증명은 자기 위치만 안다 | 검증자는 목록 전체를 받으므로 **어떤 자격 증명을 확인하는지 발급자가 알기 어렵다** (Herd Privacy) |
+| 상태 목록 (Status List) | 발급자가 많은 자격 증명의 상태를 비트 목록(Bitstring) 하나로 공개하고, 각 자격 증명은 자기 위치만 안다 | 검증자는 목록 전체를 받으므로 **어떤 자격 증명을 확인하는지 발급자가 알기 어렵다** (Herd Privacy) |
 | 실시간 개별 조회 | 검증자가 발급자에게 개별 자격 증명 상태를 묻는다 | 나쁨. 어떤 자격 증명이 언제, 어느 검증자에게 확인됐는지 발급자가 알게 된다 |
 
 - 많은 자격 증명 사이에 섞여 개별 확인이 드러나지 않는 효과를 W3C 상태 목록 규격은 group privacy, IETF 상태 목록 규격은 herd anonymity라고 부른다.
@@ -167,11 +167,11 @@ SD-JWT의 원리는 단순하다.
 
 | 요소 | 역할 | 보안 포인트 |
 |------|------|-------------|
-| 기기 키 | 자격 증명을 이 기기에 묶는다 | 보안 하드웨어(Secure Element·TEE(Trusted Execution Environment)) 안에서 생성, 추출 불가 |
-| 사용자 확인 | 지갑을 열 때 생체·PIN(Personal Identification Number) 확인 | 기기를 주운 사람이 쓰지 못하게 |
+| 기기 키 | 자격 증명을 이 기기에 묶는다 | 보안 하드웨어(Secure Element·TEE:Trusted Execution Environment) 안에서 생성, 추출 불가 |
+| 사용자 확인(User Verification) | 지갑을 열 때 생체·PIN(Personal Identification Number) 확인 | 기기를 주운 사람이 쓰지 못하게 |
 | 키 증명 (Key Attestation) | 자격 증명에 묶을 **키**가 안전한 저장소에 있다는 것을 발급자에게 증명 | 일반 저장소 키로의 발급 차단 |
-| 지갑 증명 (Wallet Attestation) | **지갑 앱**이 지갑 제공자가 보증한 정상 앱임을 인가(Authorization) 서버에 증명 (클라이언트 인증) | 가짜 지갑 앱으로의 발급 차단 |
-| 동의 화면 | 누가 무엇을 요청하는지 보여 준다 | 검증자 신원 표시, 등록 범위를 넘는 요청 경고 |
+| 지갑 증명 (Wallet Attestation) | **지갑 앱**이 지갑 제공자(Wallet Provider)가 보증한 정상 앱임을 인가(Authorization) 서버에 증명 (클라이언트 인증) | 가짜 지갑 앱으로의 발급 차단 |
+| 동의 화면(Consent Screen) | 누가 무엇을 요청하는지 보여 준다 | 검증자 신원 표시, 등록 범위를 넘는 요청 경고 |
 | 분실·교체 | 새 기기로 옮기거나 다시 발급 | 기기 키는 옮기지 않고 재발급이 원칙. 복구 절차가 가장 약한 고리 |
 
 - 키 증명과 지갑 증명은 대상이 다르다. OpenID4VCI는 둘을 따로 정의하고, EU 지갑 체계는 지갑 단위의 진위를 확인하는 Wallet Unit Attestation과 지갑 인스턴스 무결성을 확인하는 Wallet Instance Attestation을 또 따로 둔다. 이름이 비슷해도 같은 것으로 묶어 쓰지 않는다.
@@ -184,15 +184,15 @@ SD-JWT의 원리는 단순하다.
 | 구간 | 규격 | 방식 |
 |------|------|------|
 | 발급 | OpenID4VCI(OpenID for Verifiable Credential Issuance) | OAuth 2.0으로 보호되는 발급 API. 지갑이 인가 서버에서 Access Token을 받아 Credential Endpoint를 호출 |
-| 온라인 제시 | OpenID4VP(OpenID for Verifiable Presentations) | OAuth 2.0 기반. 검증자가 요청하고 지갑이 VP를 응답 |
-| 대면 제시 | *ISO/IEC 18013-5* | QR 코드나 NFC(Near Field Communication)로 연결을 시작하고, BLE(Bluetooth Low Energy)·NFC·Wi-Fi Aware로 데이터 교환 |
-| 원격 제시 (모바일 신분증) | *ISO/IEC TS 18013-7* | mdoc 제시를 인터넷을 통한 원격 환경으로 확장 |
+| 온라인 제시(Online Presentation) | OpenID4VP(OpenID for Verifiable Presentations) | OAuth 2.0 기반. 검증자가 요청하고 지갑이 VP를 응답 |
+| 대면 제시(Proximity (In-person) Presentation) | *ISO/IEC 18013-5* | QR 코드나 NFC(Near Field Communication)로 연결을 시작하고, BLE(Bluetooth Low Energy)·NFC·Wi-Fi Aware로 데이터 교환 |
+| 원격 제시(Remote Presentation) (모바일 신분증) | *ISO/IEC TS 18013-7* | mdoc 제시를 인터넷을 통한 원격 환경으로 확장 |
 | 브라우저 연동 | W3C Digital Credentials API | 웹 페이지가 브라우저를 통해 기기의 지갑에 발급·제시를 요청 |
 
 - OpenID4VCI는 사용자 로그인과 동의를 거치는 Authorization Code 흐름 외에, 발급자가 미리 본인 확인을 마치고 코드를 주는 Pre-Authorized Code 흐름도 있다. 후자는 코드가 새면 남이 발급받을 수 있으므로 코드 전달 경로와 추가 PIN을 함께 설계한다.
-- Digital Credentials API는 브라우저와 지갑을 **중개하는 인터페이스**일 뿐 자격 증명 형식을 정하지 않는다. 실제 형식과 프로토콜은 OpenID4VCI·OpenID4VP·mdoc 규격이 맡는다. 브라우저마다 지원 플랫폼, 발급·제시 기능, 지원 프로토콜이 달라 상호운용성을 따로 확인해야 한다(아래 5.4).
+- Digital Credentials API는 브라우저와 지갑을 **중개하는 인터페이스**일 뿐 자격 증명 형식을 정하지 않는다. 실제 형식과 프로토콜은 OpenID4VCI·OpenID4VP·mdoc 규격이 맡는다. 브라우저마다 지원 플랫폼, 발급·제시 기능, 지원 프로토콜이 달라 상호 운용성을 따로 확인해야 한다(아래 5.4).
 - 발급·제시 프로토콜은 OAuth·OIDC의 보안 문제를 그대로 물려받는다. redirect URI 검증, `state`·Nonce, 요청자 인증이 여기서도 중요하다 → [OAuth 2.0 · OpenID Connect](oauth2-oidc.md)
-- **검증자 인증**이 빠지면 가짜 검증자가 "은행"이라고 표시하며 신분 정보를 요청할 수 있다. EU 지갑 체계에서는 지갑을 쓰는 서비스(RP:Relying Party)가 회원국 등록 기관에 등록해야 하고, 두 종류의 인증서를 받는다.
+- **검증자 인증(Verifier Authentication)**이 빠지면 가짜 검증자가 "은행"이라고 표시하며 신분 정보를 요청할 수 있다. EU 지갑 체계에서는 지갑을 쓰는 서비스(RP:Relying Party)가 회원국 등록 기관(Member State Registrar)에 등록해야 하고, 두 종류의 인증서를 받는다.
   - 접근 인증서(Access Certificate): RP가 지갑에 자기 신원을 인증
   - 등록 인증서(Registration Certificate): RP가 등록한 목적과 요청할 수 있는 자격 증명·항목의 범위를 증명. 지갑은 요청이 이 범위를 넘으면 사용자에게 경고한다.
 
@@ -203,8 +203,8 @@ SD-JWT의 원리는 단순하다.
 | 정부 신원 | 모바일 운전면허 mDL(mobile Driving Licence), 국가 신원 지갑. EU(European Union)는 eIDAS(electronic IDentification, Authentication and trust Services) 개정 규정으로 회원국마다 최소 하나의 EUDI(European Digital Identity) Wallet을 제공하도록 정했다 (아래 5.4) |
 | Web | 나이 확인, 본인 확인 대체, 계정 가입 시 신원 확인. 브라우저 Digital Credentials API |
 | 기업 | 직원 자격·교육 이수 증명, 협력사 직원 출입 확인 |
-| 금융 | 고객 확인 절차에서 신분 정보 재사용 |
-| AI | AI 에이전트가 사용자를 대신해 자격 증명을 제시할 때의 위임·동의 범위, 생성 콘텐츠 출처 증명 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
+| 금융 | 고객 확인 절차(KYC:Know Your Customer)에서 신분 정보 재사용 |
+| AI | AI 에이전트가 사용자를 대신해 자격 증명을 제시할 때의 위임·동의 범위, 생성 콘텐츠 출처 증명 → [AI Security](../../ai-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -225,7 +225,7 @@ SD-JWT의 원리는 단순하다.
 | 기기 키를 일반 저장소에 보관 | 악성 앱이 키를 빼내 다른 기기에서 제시 | 보안 하드웨어, 키 증명 |
 | 가짜 지갑 앱에 발급 | 통제되지 않은 앱이 자격 증명 보관 | 지갑 증명으로 클라이언트 인증 |
 | Pre-Authorized Code를 평문 채널로 전달 | 제3자가 대신 발급받음 | 추가 PIN, 짧은 유효 시간, 안전한 전달 경로 |
-| 발급 전 본인 확인이 약함 | 처음부터 남의 이름으로 발급 | 발급 단계의 신원 증명 수준을 용도에 맞게 → [Identity Fundamentals](identity-fundamentals.md) |
+| 발급 전 본인 확인이 약함 | 처음부터 남의 이름으로 발급 | 발급 단계의 신원 증명(Identity Proofing) 수준을 용도에 맞게 → [Identity Fundamentals](identity-fundamentals.md) |
 | 발급자 서명 키 관리(Key Management) 부실 | 대량 위조 | HSM(Hardware Security Module), 키 교체·폐기 절차 |
 | 분실 후 재발급 절차가 약함 | 사회공학(Social Engineering)으로 남의 자격 증명 재발급 | 재발급 시 강한 신원 확인, 이전 자격 증명 폐기 |
 
@@ -271,7 +271,7 @@ Key Binding 있음:  <발급자 서명 JWT>~<Disclosure 1>~<Disclosure 2>~<Key B
 |------|------|
 | 발급자 서명 항목 (IssuerSignedItem) | `digestID`, `random`(항목별 독립 난수, 최소 16바이트), `elementIdentifier`, `elementValue`. 항목을 CBOR로 인코딩해 해시 |
 | 발급자 인증 (issuerAuth) | MSO(Mobile Security Object)를 COSE_Sign1로 서명. MSO에는 항목별 해시(ValueDigests)와 유효 정보(ValidityInfo)가 있다 |
-| 기기 인증 (DeviceAuth) | 제시 세션 데이터에 대해 기기 개인키 서명(DeviceSignature, COSE_Sign1) 또는 공유 키 MAC(Message Authentication Code)(DeviceMac, COSE_Mac0) |
+| 기기 인증 (DeviceAuth) | 제시 세션 데이터(Session Transcript)에 대해 기기 개인키 서명(DeviceSignature, COSE_Sign1) 또는 공유 키 MAC(Message Authentication Code)(DeviceMac, COSE_Mac0) |
 | 발급자 인증서 | 발급 기관의 인증서 체인. 검증자는 신뢰하는 발급 기관 루트 목록과 대조 |
 
 - 발급자 인증은 **발급된 데이터의 무결성**을, 기기 인증은 **제시 시점에 그 기기가 세션에 결합된 데이터를 냈다는 것**을 확인한다. 둘 다 확인해야 복사본 제시를 막는다.
@@ -303,7 +303,7 @@ Key Binding 있음:  <발급자 서명 JWT>~<Disclosure 1>~<Disclosure 2>~<Key B
 | *W3C DID 1.0* | DID 문법, DID Document | W3C Recommendation |
 | *W3C DID 1.1* | DID 개정판 | Candidate Recommendation Snapshot, 이후 정식판 미발행 |
 | *W3C VC Data Model 2.0* | VC 데이터 모델 | W3C Recommendation. 2.1은 Working Draft |
-| *W3C VC Data Integrity 1.0* | 문서 내장 증명 | W3C Recommendation |
+| *W3C VC Data Integrity 1.0* | 문서 내장 증명(Embedded Proof) | W3C Recommendation |
 | *W3C Data Integrity ECDSA Cryptosuites v1.0*, *EdDSA Cryptosuites v1.0* | Data Integrity 서명 방식 | W3C Recommendation |
 | *W3C Data Integrity BBS Cryptosuites v1.0* | 연결되지 않는 파생 증명 | Candidate Recommendation Draft, 정식판 아님 |
 | *W3C Securing Verifiable Credentials using JOSE and COSE* | VC의 JOSE·COSE 보호 | W3C Recommendation |
@@ -318,7 +318,7 @@ Key Binding 있음:  <발급자 서명 JWT>~<Disclosure 1>~<Disclosure 2>~<Key B
 | *W3C Digital Credentials API* | 브라우저와 지갑 연동 | Working Draft |
 | 규정 (EU) 2024/1183 | eIDAS 개정, EUDI Wallet, RP 등록 | 현행 |
 
-- **eIDAS 지갑 제공 기한**: 회원국은 2026-12-24까지 최소 하나의 EUDI Wallet을 제공해야 한다. 이는 법적 의무 기한이며, 각국이 그날까지 인증을 마친 지갑을 실제로 배포한다는 뜻은 아니다. 지갑 단위 증명은 시행 규정 (EU) 2024/2979와 그 개정 규정 (EU) 2026/1731이 다룬다.
+- **eIDAS 지갑 제공 기한**: 회원국은 2026-12-24까지 최소 하나의 EUDI Wallet을 제공해야 한다. 이는 법적 의무 기한이며, 각국이 그날까지 인증을 마친 지갑을 실제로 배포한다는 뜻은 아니다. 지갑 단위 증명은 시행 규정(Implementing Regulation) (EU) 2024/2979와 그 개정 규정 (EU) 2026/1731이 다룬다.
 - **Digital Credentials API 브라우저 지원**: Chrome은 141부터 제시, 155부터 발급을 기본 지원한다. Edge는 제시를 지원하고 발급은 플랫폼·기능 플래그 조건이 있다. Safari 26은 제시를 지원하며 *ISO/IEC TS 18013-7* 기반 mdoc 중심이다. Firefox는 개발 중이다.
 - PKI & Identity 전체의 규격 상태는 [PKI & Identity 3. 기준 표준](README.md#3-기준-표준)에 정리되어 있다.
 

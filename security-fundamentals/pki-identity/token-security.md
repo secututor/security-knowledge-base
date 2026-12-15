@@ -11,7 +11,7 @@
 
 | 질문 | 다루는 내용 |
 |------|-------------|
-| 이 토큰은 진짜인가 | 서명·MAC(Message Authentication Code) 검증, 발급자·대상·만료 확인 |
+| 이 토큰은 진짜인가 | 서명·MAC(Message Authentication Code) 검증, 발급자(Issuer)·대상·만료 확인 |
 | 이 토큰을 제시한 자가 정당한 소유자인가 | Bearer Token의 한계, 송신자 제한 토큰(DPoP·mTLS 바인딩) |
 | 이 토큰은 아직 유효한가 | 수명, 폐기(Revocation), 상태 조회(Introspection) |
 
@@ -70,7 +70,7 @@ flowchart LR
 | 구분 | JWS | JWE |
 |------|-----|-----|
 | 목적 | 무결성(Integrity)·발급자 확인 | 기밀성(Confidentiality) |
-| 구성 | 3부분 (헤더.페이로드.서명) | 5부분 (헤더.암호화된 키.IV.암호문.인증 태그) |
+| 구성 | 3부분 (헤더.페이로드.서명) | 5부분 (헤더.암호화된 키.IV.암호문.인증 태그(Authentication Tag)) |
 | 일반적인 사용 | 대부분의 Access Token, 모든 ID Token | 토큰에 민감한 속성을 담아야 할 때 |
 
 - "JWT"라고 하면 실무에서는 대부분 **JWS 형식의 JWT**를 가리킨다.
@@ -121,7 +121,7 @@ JWS의 `alg`에는 두 종류가 섞여 있다. 이름은 비슷하지만 **누�
 | `exp` (Expiration) | 만료 시각 | 지났으면 거부 (작은 시계 오차만 허용) |
 | `nbf` (Not Before) | 이 시각 이전에는 무효 | 아직 이르면 거부 |
 | `iat` (Issued At) | 발급 시각 | 너무 오래되었거나 미래면 의심 |
-| `jti` (JWT ID) | 토큰 고유 ID | 재사용 탐지, 폐기 목록 관리 |
+| `jti` (JWT ID) | 토큰 고유 ID | 재사용 탐지(Reuse Detection), 폐기 목록 관리 |
 | `scope` | 위임된 권한 | 요청한 작업에 필요한 권한이 있는지 |
 | `client_id` | 토큰을 요청한 클라이언트 | 클라이언트별 정책 적용 |
 | `cnf` (Confirmation) | 토큰을 쓸 수 있는 키의 정보 | 송신자 제한 토큰의 키와 일치하는지 (3.4) |
@@ -137,7 +137,7 @@ JWS의 `alg`에는 두 종류가 섞여 있다. 이름은 비슷하지만 **누�
 | ID Token | 짧게 | 클라이언트만 사용, API 호출에 쓰지 않음 |
 
 **Refresh Token Rotation**: Refresh Token을 쓸 때마다 새 Refresh Token을 주고 이전 것은 무효로 한다.
-이미 쓴 Refresh Token이 다시 들어오면, 둘 중 하나는 탈취된 것이므로 **그 계열의 토큰 전체를 폐기**한다. 정상 사용자와 공격자 중 누가 먼저 썼는지 모르기 때문이다.
+이미 쓴 Refresh Token이 다시 들어오면, 둘 중 하나는 탈취된 것이므로 **그 계열의 토큰(Token Family) 전체를 폐기**한다. 정상 사용자와 공격자 중 누가 먼저 썼는지 모르기 때문이다.
 
 ### 3.3 자원 서버의 토큰 검증 순서
 
@@ -146,12 +146,12 @@ JWT Access Token을 받은 자원 서버는 다음을 확인한다.
 1. **알고리즘 고정**: 헤더의 `alg`를 믿지 말고, 이 발급자에게 허용한 알고리즘 목록과 비교한다. `none`은 거부한다.
 2. **키 선택**: 신뢰하는 발급자의 JWKS에서 `kid`로 키를 고른다. 토큰 헤더가 알려주는 외부 주소(`jku`, `x5u`)에서 키를 받아 오지 않는다.
 3. **서명 검증**
-4. **유형 확인**: `typ`이 `at+jwt`(또는 `application/at+jwt`)인지 확인한다. ID Token 등 다른 용도의 JWT를 Access Token으로 받아들이지 않는다. 토큰이 암호화되어 있으면 먼저 복호화한다.
+4. **유형 확인(Explicit Typing Check)**: `typ`이 `at+jwt`(또는 `application/at+jwt`)인지 확인한다. ID Token 등 다른 용도의 JWT를 Access Token으로 받아들이지 않는다. 토큰이 암호화되어 있으면 먼저 복호화한다.
 5. **Claim 검증**: `iss` 일치, `aud`에 자신 포함, `exp`·`nbf` 시간 확인.
 6. **송신자 확인**: `cnf`가 있으면 요청자가 그 키를 가졌는지 확인한다 (3.4).
 7. **인가**: `scope`와 함께 **요청한 객체에 대한 권한**을 따로 확인한다 → [OAuth 2.0 · OpenID Connect 3.4 Scope와 Audience — 권한의 범위](oauth2-oidc.md#34-scope와-audience--권한의-범위)
 
-- 검증은 검증된 JOSE(JSON Object Signing and Encryption) 라이브러리에 맡기고, **허용 알고리즘·발급자·대상을 명시적으로 설정**한다. 기본값에 의존하면 위 1~5 중 일부가 빠지는 경우가 많다.
+- 검증은 검증된 JOSE(JSON Object Signing and Encryption) 라이브러리에 맡기고, **허용 알고리즘(Allowed Algorithms)·발급자·대상을 명시적으로 설정**한다. 기본값에 의존하면 위 1~5 중 일부가 빠지는 경우가 많다.
 - ID Token의 검증 절차는 [OAuth 2.0 · OpenID Connect 5.2 ID Token 검증 절차 (요약)](oauth2-oidc.md#52-id-token-검증-절차-요약) 참조.
 
 ### 3.4 송신자 제한 토큰 (Sender-constrained Token)
@@ -167,11 +167,11 @@ JWT Access Token을 받은 자원 서버는 다음을 확인한다.
 | 구분 | DPoP | mTLS 바인딩 |
 |------|------|-------------|
 | 동작 계층 | 애플리케이션 계층 (HTTP 헤더) | TLS 계층 |
-| 소유 증명 | 요청마다 서명한 JWT | 클라이언트 인증서로 맺은 TLS 연결 |
-| 토큰에 기록되는 값 | `cnf.jkt` (공개키 지문) | `cnf.x5t#S256` (인증서 지문) |
+| 소유 증명(Proof of Possession) | 요청마다 서명한 JWT | 클라이언트 인증서로 맺은 TLS 연결 |
+| 토큰에 기록되는 값 | `cnf.jkt` (공개키 지문(JWK Thumbprint)) | `cnf.x5t#S256` (인증서 지문(Certificate Thumbprint)) |
 | 브라우저 앱 | 적용하기 쉽다 | 일반 브라우저에서는 제약이 크다 |
 
-- *RFC 8705*의 **mTLS 클라이언트 인증**(인가 서버가 클라이언트를 인증)과 **인증서 바인딩 Access Token**(토큰을 인증서에 묶음)은 서로 다른 기능이다. 함께 쓸 수 있지만 반드시 함께 써야 하는 것은 아니다.
+- *RFC 8705*의 **mTLS 클라이언트 인증(mTLS Client Authentication)**(인가 서버가 클라이언트를 인증)과 **인증서 바인딩 Access Token(Certificate-Bound Access Token)**(토큰을 인증서에 묶음)은 서로 다른 기능이다. 함께 쓸 수 있지만 반드시 함께 써야 하는 것은 아니다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -223,8 +223,8 @@ API를 호출할 때마다 클라이언트는 요청 주소·메서드·토큰 �
 
 | 영역 | 사용 예 |
 |------|---------|
-| 5G | 아래 표 참조 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
-| Cloud | 클라우드 STS(Security Token Service)가 발급하는 짧은 수명의 임시 자격 증명, 워크로드 신원(Identity) 토큰 → [Cloud IAM](../../cloud-security/iam/README.md) |
+| 5G | 아래 표 참조 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](oauth2-oidc.md#39-5g-sba의-oauth-20), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
+| Cloud | 클라우드 STS(Security Token Service)가 발급하는 짧은 수명의 임시 자격 증명(Temporary Credentials), 워크로드 신원(Identity) 토큰 → [Cloud IAM](../../cloud-security/iam/README.md) |
 | Web·API | JWT Access Token, API Gateway의 토큰 검증 → [API Security](../web-app-security/api-security.md) |
 | AI | AI 에이전트가 사용자 대신 도구·API를 호출할 때 범위와 대상이 제한된 짧은 수명 토큰 사용, 토큰을 프롬프트·로그에 남기지 않기 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
@@ -239,19 +239,19 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | `aud` | 서비스를 제공하는 NF의 NF Type 또는 NF Instance ID |
 | `scope` | 허용된 NF 서비스 |
 | `exp` / `iat` | 만료 시각 / 발급 시각(선택) |
-| 추가 Scope | 허용된 자원과 작업 |
+| 추가 Scope(Additional Scope) | 허용된 자원과 작업 |
 
 - S-NSSAI(Single Network Slice Selection Assistance Information), NF Set ID 같은 슬라이스·NF 집합 정보가 더 들어갈 수 있다.
 - 토큰은 JWS의 **디지털 서명 또는 MAC**으로 보호된다. MAC 방식이면 NRF와 NF Service Producer가 비밀키를 공유하므로, 검증하는 Producer도 같은 키로 토큰을 만들 수 있다(2.4의 HS256 문제와 같다).
 - Producer는 발급자, 서명·MAC, `sub`가 실제 요청한 NF인지, `aud`가 자신인지, Scope와 추가 Scope, 만료를 확인한다. 직접 통신에서는 `sub`의 NF Instance ID를 Consumer TLS 클라이언트 인증서의 subjectAltName과 대조한다.
-- 이 서비스 접근 토큰은 **폐기(Revocation)를 지원하지 않는다.** 만료 시간과 운영자 정책으로 유효기간을 관리하는 것이 중요하다.
+- 이 서비스 접근 토큰(Service Access Token)은 **폐기(Revocation)를 지원하지 않는다.** 만료 시간과 운영자 정책(Operator Policy)으로 유효기간을 관리하는 것이 중요하다.
 
 ## 4. 보안 관점 (Security Relevance)
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | `alg=none` 허용 | 서명 없는 위조 토큰 통과 | 허용 알고리즘 목록 고정, `none` 거부 |
-| 알고리즘 혼동 (RS256 공개키를 HS256 비밀키로 사용) | 공개키를 아는 누구나 토큰 위조 | 키마다 알고리즘을 고정, 헤더의 `alg`로 검증 방식을 고르지 않음 |
+| 알고리즘 혼동(Algorithm Confusion) (RS256 공개키를 HS256 비밀키로 사용) | 공개키를 아는 누구나 토큰 위조 | 키마다 알고리즘을 고정, 헤더의 `alg`로 검증 방식을 고르지 않음 |
 | 약한 HS256 비밀키, 사람이 고른 비밀번호를 키로 사용 | 오프라인 무차별 대입(Brute Force)으로 키 복원 후 위조 | 충분한 엔트로피의 무작위 키, 가능하면 비대칭 서명 |
 | 여러 서비스가 HS256 키 공유 | 한 서비스 침해로 전체 토큰 위조 | 비대칭 서명, 검증자에게는 공개키만 배포 |
 | 헤더의 `jku`·`x5u`·`kid`를 그대로 신뢰 | 공격자 키로 검증, SSRF(Server-Side Request Forgery), `kid`를 통한 경로·SQL(Structured Query Language)·LDAP(Lightweight Directory Access Protocol) 주입 | 발급자에 귀속된 JWKS 주소만 사용(허용 목록(Allowlist)), `kid`는 조회용 값으로만 취급하고 쿼리에 직접 넣지 않음 |
@@ -300,7 +300,7 @@ NRF(Network Repository Function)가 발급하는 JWT를 서비스를 제공하�
 | 키 하나에 알고리즘 하나 | MUST | 알고리즘 혼동 (같은 RSA 키를 RS256과 HS256 검증에 함께 쓰는 경우 등) |
 | 암호학적으로 안전한 알고리즘만 허용 | MUST | 약한 알고리즘 |
 | 애플리케이션 정책에 맞지 않는 알고리즘의 JWT 거부 | SHOULD | 약한 알고리즘 |
-| 모든 암호 연산 검증 (중첩된 JWT 포함), 암호학적 입력 검증(Input Validation) | MUST | 검증 누락, 잘못된 곡선 점 공격 |
+| 모든 암호 연산 검증 (중첩된 JWT 포함), 암호학적 입력 검증(Input Validation) | MUST | 검증 누락, 잘못된 곡선 점 공격(Invalid Curve Attack) |
 | 충분한 키 엔트로피, 사람이 고른 비밀번호를 HMAC 키로 직접 사용 금지 | MUST / MUST NOT | 키 무차별 대입 |
 | 발급자와 키의 소유 관계, `sub` 유효성 검증 | MUST | 다른 발급자의 키로 서명된 토큰 수용 |
 | 필요한 경우 `aud` 존재와 일치 검증 | MUST | 다른 대상의 토큰 재사용 |
@@ -350,7 +350,7 @@ DPoP: <서명된 DPoP 증명 JWT>
 
 | 규격 | 다루는 내용 |
 |------|-------------|
-| *RFC 7519* | JWT 형식과 등록 Claim |
+| *RFC 7519* | JWT 형식과 등록 Claim(Registered Claims) |
 | *RFC 7515* / *RFC 7516* / *RFC 7517* / *RFC 7518* | JWS / JWE / JWK / JWA |
 | *RFC 8725* | JWT 보안 모범 사례 (BCP 225) |
 | *RFC 9864* | JOSE·COSE의 Fully-Specified 알고리즘 식별자 (Ed25519·Ed448) |
@@ -367,7 +367,7 @@ DPoP: <서명된 DPoP 증명 JWT>
 - 다음(확장 과정): [Federation & SSO](federation-sso.md), [Session & Token Lifecycle](session-token-lifecycle.md), [Identity Attacks](identity-attacks.md)
 - 암호 기반: [Hashing & MAC](../cryptography/hashing-mac.md), [Digital Signature](../cryptography/digital-signature.md), [Key Management](../cryptography/key-management.md)
 - API 취약점: [API Security](../web-app-security/api-security.md)
-- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md)
+- 5G 연결: [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md)
 - 로드맵: [PKI & Identity](README.md)
 
 ## 출처

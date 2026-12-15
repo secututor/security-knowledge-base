@@ -23,7 +23,7 @@ STRIDE의 여섯 유형은 각각 지키려는 보안 속성 하나를 깨뜨리
 | **T**ampering (변조) | 무결성(Integrity) | 데이터·코드·설정을 몰래 바꿀 수 있는가? | 무결성 보호, 접근 통제(Access Control) |
 | **R**epudiation (부인) | 부인방지(Non-repudiation), 책임추적성(Accountability) | 한 일을 안 했다고 잡아뗄 수 있는가? | 감사 로그, 서명 |
 | **I**nformation disclosure (정보 노출) | 기밀성(Confidentiality) | 볼 권한 없는 정보를 볼 수 있는가? | 암호화, 접근 통제, 최소 노출 |
-| **D**enial of service (서비스 거부) | 가용성(Availability) | 정상 사용자가 서비스를 못 쓰게 만들 수 있는가? | 용량·속도 제한, 이중화 |
+| **D**enial of service (서비스 거부) | 가용성(Availability) | 정상 사용자가 서비스를 못 쓰게 만들 수 있는가? | 용량·속도 제한(Rate Limiting), 이중화(Redundancy) |
 | **E**levation of privilege (권한 상승) | 인가(Authorization) | 허락되지 않은 일을 할 수 있는가? | 인가 검사, 최소 권한(Least Privilege) |
 
 - 첫 세 속성(기밀성·무결성·가용성)은 CIA(Confidentiality, Integrity, Availability)이고, STRIDE는 여기에 인증·부인방지·인가를 더해 여섯 개를 다룬다.
@@ -58,20 +58,20 @@ flowchart LR
 ```
 
 텍스트 설명: DFD의 각 요소에 대해 유형을 확인하고, 표에서 해당하는 STRIDE 질문을 던진다.
-"그렇다"는 답이 나오면 누가 어떻게 무엇을 하는지 구체적인 위협 문장으로 쓰고, 각 위협에 대응 통제와 처리 결정을 붙인다.
+"그렇다"는 답이 나오면 누가 어떻게 무엇을 하는지 구체적인 위협 문장(Threat Statement)으로 쓰고, 각 위협에 대응 통제와 처리 결정을 붙인다.
 
 ## 3. 상세 (Details)
 
 ### 3.1 여섯 유형 자세히
 
 **Spoofing (위장)** — 다른 사용자·시스템·구성요소인 척한다.
-- 예: 탈취한 비밀번호로 로그인, 위조한 이메일 발신자, 가짜 기지국, 서명 검증 없이 받은 토큰을 다른 사용자의 것으로 사용, 같은 이름의 악성 패키지
-- 대응: 강한 인증(MFA(Multi-Factor Authentication), FIDO2), 상호 TLS(Transport Layer Security), 토큰 서명 검증, 패키지 출처 검증
+- 예: 탈취한 비밀번호로 로그인, 위조한 이메일 발신자, 가짜 기지국(False Base Station), 서명 검증 없이 받은 토큰을 다른 사용자의 것으로 사용, 같은 이름의 악성 패키지
+- 대응: 강한 인증(MFA:Multi-Factor Authentication, FIDO2), 상호 TLS(Transport Layer Security), 토큰 서명 검증, 패키지 출처 검증
 - 관련: [Identity Attacks](../pki-identity/identity-attacks.md)
 
 **Tampering (변조)** — 저장된 데이터, 전송 중 데이터, 코드, 설정을 허락 없이 바꾼다.
 - 예: 요청의 가격 필드 수정, DB 레코드 직접 수정, 전송 중 메시지 변조, 배포 파일 바꿔치기, 설정 파일 변경
-- 대응: 서버 측 재계산·검증, MAC(Message Authentication Code)·서명, TLS, 쓰기 권한 최소화, 코드 서명, 변경 감시
+- 대응: 서버 측 재계산·검증, MAC(Message Authentication Code)·서명, TLS, 쓰기 권한 최소화, 코드 서명(Code Signing), 변경 감시
 - 관련: [Hashing & MAC](../cryptography/hashing-mac.md), [Digital Signature](../cryptography/digital-signature.md)
 
 **Repudiation (부인)** — 한 행위를 했다는 증거가 없어서 "안 했다"고 주장할 수 있다.
@@ -81,13 +81,13 @@ flowchart LR
 
 **Information disclosure (정보 노출)** — 볼 권한이 없는 사람에게 정보가 보인다.
 - 예: 평문 통신 도청, 다른 고객의 데이터 조회, 상세한 오류 메시지·스택 트레이스, 로그에 남은 비밀번호·토큰, 공개된 스토리지 버킷
-- 대응: 전송·저장 암호화, 객체 단위 인가, 최소한의 응답 필드, 오류 메시지 일반화, 로그 마스킹
+- 대응: 전송·저장 암호화, 객체 단위 인가(Object-Level Authorization), 최소한의 응답 필드, 오류 메시지 일반화, 로그 마스킹
 - 관련: [Symmetric Encryption](../cryptography/symmetric-encryption.md), [TLS Overview](../cryptography/tls-overview.md)
 
 **Denial of service (서비스 거부)** — 정상 사용자가 서비스를 쓰지 못하게 한다.
-- 예: 대량 요청, 비싼 연산을 유발하는 요청(정규식·압축 폭탄·복잡한 쿼리), 계정 잠금 악용, 디스크·연결 고갈, 무선 재밍
+- 예: 대량 요청, 비싼 연산을 유발하는 요청(정규식·압축 폭탄(Decompression Bomb)·복잡한 쿼리), 계정 잠금(Account Lockout) 악용, 디스크·연결 고갈, 무선 재밍
 - 대응: 속도 제한, 요청 크기·시간 제한, 자원 할당량(Quota), 이중화·자동 확장(Auto Scaling), 계정 잠금 대신 점진적 지연
-- 기능 장애뿐 아니라 **비용 폭증**(클라우드 자동 확장, LLM(Large Language Model) 토큰 과금)도 이 유형으로 본다.
+- 기능 장애뿐 아니라 **비용 폭증(Denial of Wallet)**(클라우드 자동 확장, LLM(Large Language Model) 토큰 과금)도 이 유형으로 본다.
 
 **Elevation of privilege (권한 상승)** — 받은 권한보다 많은 일을 한다.
 - 예: 일반 사용자가 관리자 API 호출, 다른 사용자의 객체 수정, 입력 값으로 코드 실행, 컨테이너 탈출(Container Escape), 과도한 권한의 서비스 계정(Service Account) 악용
@@ -115,7 +115,7 @@ flowchart LR
 | 주문 API → 결제사(흐름) | T | 결제 결과 응답을 위조해 미결제 주문을 완료 처리한다 | 결제사 응답 서명 검증, 결제사에 상태 재조회 |
 
 - 같은 요소에도 여러 위협이 나오고, 같은 위협이 여러 요소에 걸칠 수 있다. 중복은 나중에 합친다.
-- "결제 금액 변조"는 흐름의 T이면서, 서버가 그 값을 믿는 프로세스의 설계 결함이다. 대응은 흐름 보호(TLS)가 아니라 **서버가 값을 믿지 않는 것**이다. TLS는 통신 경로에서 제3자가 도청·변조하는 것을 막지만, 요청을 만드는 클라이언트 자체의 조작(개발자 도구·프록시 도구로 값 변경, 인증된 사용자가 남의 객체 ID 요청)은 막지 못한다. 이런 요청도 TLS로 안전하게 전달될 뿐이므로, 서버가 입력 검증과 객체·기능 단위 인가를 해야 한다.
+- "결제 금액 변조"는 흐름의 T이면서, 서버가 그 값을 믿는 프로세스의 설계 결함이다. 대응은 흐름 보호(TLS)가 아니라 **서버가 값을 믿지 않는 것**이다. TLS는 통신 경로에서 제3자가 도청·변조하는 것을 막지만, 요청을 만드는 클라이언트 자체의 조작(개발자 도구·프록시 도구로 값 변경, 인증된 사용자가 남의 객체 ID 요청)은 막지 못한다. 이런 요청도 TLS로 안전하게 전달될 뿐이므로, 서버가 입력 검증과 객체·기능 단위 인가(Function-level Authorization)를 해야 한다.
 
 ### 3.3 위협 문장 쓰기
 
@@ -161,13 +161,13 @@ flowchart LR
 
 | 영역 | STRIDE로 본 대표 위협 |
 |------|------------------------|
-| Web·API | S: 세션 탈취(Session Hijacking) / T: 파라미터 변조 / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
+| Web·API | S: 세션 탈취(Session Hijacking) / T: 파라미터 변조(Parameter Tampering) / I: 다른 사용자 데이터 조회 / E: 관리자 기능 직접 호출 |
 | Cloud | S: 유출된 액세스 키 사용 / T: 관리 평면(Management Plane)에서 보안 그룹(Security Group) 변경 / R: 감사 로그 비활성화 / I: 공개 버킷 / E: 과도한 IAM(Identity and Access Management) 역할 위임 |
-| 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조](../../5g-security/security-risks/01-ue-privacy/README.md) / I: [SUPI 노출](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주](../../5g-security/security-risks/02-auth-nas/README.md) / E: [OAuth 토큰 오용](../../5g-security/security-risks/06-sba-security/README.md) |
+| 5G | S: [가짜 기지국](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md) / T: [NAS 메시지 변조(NAS Message Tampering)](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md) / I: [SUPI 노출(SUPI Exposure)](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) / D: [Registration 요청 폭주(Registration Request Flooding)](../../5g-security/security-risks/02-auth-nas/02-03-Authentication_DoS.md) / E: [OAuth 토큰 오용(OAuth Token Abuse)](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | AI | S: 다른 사용자·시스템 지시로 위장한 프롬프트 / T: 학습·검색 데이터 오염 / I: 시스템 프롬프트·다른 사용자 대화 노출 / D: 토큰 과소비 유발 / E: 에이전트가 사용자 권한을 넘는 도구 호출(Tool Calling) |
 
 - 5G 예시의 NAS(Non-Access Stratum)는 단말과 코어망 사이의 제어 신호 계층, SUPI(Subscription Permanent Identifier)는 가입자 영구 식별자다.
-- AI 시스템은 같은 입력이 데이터이면서 지시가 될 수 있어서, 하나의 프롬프트 주입이 S·T·E에 동시에 걸치는 경우가 많다.
+- AI 시스템은 같은 입력이 데이터이면서 지시가 될 수 있어서, 하나의 프롬프트 인젝션(Prompt Injection)이 S·T·E에 동시에 걸치는 경우가 많다.
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -214,11 +214,11 @@ STRIDE-per-interaction은 DFD 요소 간 상호작용, 특히 데이터 흐름�
 
 | 칸 | 예 |
 |----|----|
-| 위협 출처 | 로그인한 고객 |
-| 전제 조건 | 주문 API가 요청 본문의 금액을 그대로 사용할 때 |
-| 위협 행위 | 금액 필드를 낮은 값으로 바꿔 요청 |
-| 위협 영향 | 실제보다 낮은 금액으로 결제 완료 |
-| 영향받는 목표·자산 | 주문 데이터의 무결성, 매출 |
+| 위협 출처(Threat Source) | 로그인한 고객 |
+| 전제 조건(Prerequisites) | 주문 API가 요청 본문의 금액을 그대로 사용할 때 |
+| 위협 행위(Threat Action) | 금액 필드를 낮은 값으로 바꿔 요청 |
+| 위협 영향(Threat Impact) | 실제보다 낮은 금액으로 결제 완료 |
+| 영향받는 목표(Impacted Goal)·자산 | 주문 데이터의 무결성, 매출 |
 
 - 전제 조건 칸은 대응과 바로 연결된다. 전제 조건을 깨는 통제(서버 측 재계산)가 가장 효과적인 완화다.
 
@@ -233,7 +233,7 @@ STRIDE는 설계 단계의 **분류**이고, 공격 기법 지식 베이스와 �
 | MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge) | 침투 이후 행위와 탐지 | Repudiation → T1070 Indicator Removal |
 | OWASP(Open Worldwide Application Security Project) Top 10 | 웹 위험 범주와의 대응 | Elevation of privilege → A01:2025 Broken Access Control |
 
-- OWASP Top 10 항목은 여러 약점을 묶은 위험 범주다. 예를 들어 CWE-862는 A01:2025에 포함되는 구체적 약점 중 하나이고, T1070도 로그 삭제만이 아니라 흔적 제거 전반을 다루는 기법이다.
+- OWASP Top 10 항목은 여러 약점을 묶은 위험 범주다. 예를 들어 CWE-862는 A01:2025에 포함되는 구체적 약점 중 하나이고, T1070도 로그 삭제만이 아니라 흔적 제거(Indicator Removal) 전반을 다루는 기법이다.
 - 한 STRIDE 유형은 여러 CAPEC·CWE·ATT&CK 항목에 대응한다. 1:1 매핑표로 고정하지 말고, 위협 문장마다 관련 항목을 붙인다.
 
 ### 5.4 변형과 보조 도구

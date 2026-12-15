@@ -5,7 +5,7 @@
 ## 1. 개요 (What)
 
 SSDLC(Secure Software Development Life Cycle)는 **소프트웨어를 만드는 각 단계에 보안 활동을 넣어, 결함을 덜 만들고, 만든 결함은 일찍 찾고, 출시 후 발견된 결함에는 체계적으로 대응하는 개발 방식**이다.
-별도의 개발 방법론이라기보다, 이미 쓰고 있는 SDLC(Software Development Life Cycle)의 단계와 활동에 보안 실천사항을 통합하는 접근이다.
+별도의 개발 방법론이라기보다, 이미 쓰고 있는 SDLC(Software Development Life Cycle)의 단계와 활동에 보안 실천사항(Security Practices)을 통합하는 접근이다.
 
 건물에 비유하면, 완공 뒤에 안전 점검만 하는 것이 아니라 설계 도면 검토, 시공 중 감리, 준공 검사, 입주 후 하자 보수까지 이어지는 체계다.
 완공 뒤 점검에서 구조 결함이 나오면 벽을 허물어야 하지만, 도면 단계에서 찾으면 선 몇 개를 고치면 된다.
@@ -38,8 +38,8 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 
 | 구분 | 의미 | 예 | 주로 찾는 방법 |
 |------|------|----|----------------|
-| 설계 결함(Flaw) | 구조나 요구사항 자체가 잘못됨 | 인가(Authorization) 검사를 클라이언트에만 둠, 관리 기능을 일반 API(Application Programming Interface)와 같은 경로에 노출, 비밀번호 재설정 절차가 본인 확인을 생략 | 위협 모델링(Threat Modeling), 설계 리뷰, 수동 침투 테스트 |
-| 구현 결함(Bug) | 설계는 맞으나 코드가 잘못됨 | 문자열을 이어 붙여 만든 SQL(Structured Query Language) 질의, 경계 검사 누락, 출력 인코딩(Output Encoding) 누락 | 코드 리뷰, SAST(Static Application Security Testing), Fuzzing, DAST(Dynamic Application Security Testing) |
+| 설계 결함(Flaw) | 구조나 요구사항 자체가 잘못됨 | 인가(Authorization) 검사를 클라이언트에만 둠, 관리 기능을 일반 API(Application Programming Interface)와 같은 경로에 노출, 비밀번호 재설정 절차가 본인 확인을 생략 | 위협 모델링(Threat Modeling), 설계 리뷰, 수동 침투 시험(Penetration Testing) |
+| 구현 결함(Bug) | 설계는 맞으나 코드가 잘못됨 | 문자열을 이어 붙여 만든 SQL(Structured Query Language) 질의, 경계 검사(Bounds Checking) 누락, 출력 인코딩(Output Encoding) 누락 | 코드 리뷰, SAST(Static Application Security Testing), Fuzzing, DAST(Dynamic Application Security Testing) |
 
 - 자동화 분석 도구는 코드 수준의 구현 결함 탐지에 상대적으로 강하다. 시스템 구조·신뢰 관계(Trust Relationship)·업무 권한 모델과 관련된 설계 결함은 위협 모델링과 아키텍처 리뷰 같은 사람의 맥락 분석이 중요하다. 도구가 설계 관련 문제를 전혀 찾지 못하는 것은 아니지만, 도구만으로는 부족하다. 그래서 SSDLC는 도구와 함께 설계 단계의 활동을 둔다.
 - *NIST SP 800-218*도 취약점의 원인으로 코드 오류만이 아니라 잘못된 신뢰 가정, 보안 설정, 갱신되지 않은 위험 분석 등을 함께 본다.
@@ -62,15 +62,15 @@ SSDF와 성숙도 모델의 구조는 [SSDF & Maturity Models](ssdf-maturity-mod
 
 | 단계 | 보안 활동 | 산출물 | 주 담당 |
 |------|-----------|--------|---------|
-| 요구사항 | 데이터 분류(Data Classification), 규제·계약 요구 확인, 보안 요구사항(Security Requirements)과 오용 사례 작성, 검증 수준 선택 | 보안 요구사항 목록 | 제품 책임자, 보안 담당 |
+| 요구사항 | 데이터 분류(Data Classification), 규제·계약 요구 확인, 보안 요구사항(Security Requirements)과 오용 사례 작성, 검증 수준(Verification Level) 선택 | 보안 요구사항 목록 | 제품 책임자, 보안 담당 |
 | 설계 | 위협 모델링, 신뢰 경계(Trust Boundary) 확인, 보안 설계 리뷰, 사용할 보안 구성요소(인증·암호 라이브러리) 결정 | 위협 모델, 설계 리뷰 기록 | 설계자, 보안 담당 |
-| 구현 | Secure Coding 기준 적용, 동료 코드 리뷰, IDE(Integrated Development Environment)·커밋 단계 검사, 비밀 정보 하드코딩 방지 | 리뷰 기록, 정적 분석(Static Analysis) 결과 | 개발자 |
-| 빌드·통합 | 의존성 분석(SCA:Software Composition Analysis), SBOM(Software Bill of Materials) 생성, 빌드 환경 보호, 산출물 서명 | SBOM, 빌드 기록, 서명 | 플랫폼·DevOps |
-| 검증 | 동적 분석(Dynamic Analysis), Fuzzing, 보안 요구사항 기반 테스트, 침투 테스트 | 테스트 결과, 발견사항 목록 | QA(Quality Assurance), 보안 담당 |
+| 구현 | Secure Coding 기준 적용, 동료 코드 리뷰(Peer Code Review), IDE(Integrated Development Environment)·커밋 단계 검사, 비밀 정보 하드코딩 방지 | 리뷰 기록, 정적 분석(Static Analysis) 결과 | 개발자 |
+| 빌드·통합 | 의존성 분석(SCA:Software Composition Analysis), SBOM(Software Bill of Materials) 생성, 빌드 환경 보호, 산출물 서명(Artifact Signing) | SBOM, 빌드 기록, 서명 | 플랫폼·DevOps |
+| 검증 | 동적 분석(Dynamic Analysis), Fuzzing, 보안 요구사항 기반 테스트, 침투 시험 | 테스트 결과, 발견사항(Finding) 목록 | QA(Quality Assurance), 보안 담당 |
 | 릴리스 | 남은 발견사항 판단, 잔여 위험(Residual Risk) 승인, 출고 설정 점검(디버그 기능·기본 계정 제거) | 릴리스 승인 기록 | 제품 책임자 |
-| 운영·대응 | 취약점 접수, 분석·수정·공지, 근본 원인 분석, 결과를 요구사항·기준에 반영 | 보안 권고, 원인 분석 기록 | 제품 보안 조직, 개발자 |
+| 운영·대응 | 취약점 접수, 분석·수정·공지, 근본 원인 분석(Root Cause Analysis), 결과를 요구사항·기준에 반영 | 보안 권고(Security Advisory), 원인 분석 기록 | 제품 보안 조직, 개발자 |
 
-- 모든 활동을 모든 변경에 똑같이 적용하지 않는다. 새 기능·인증 흐름 변경·외부 노출 API처럼 위험이 큰 변경에 무거운 활동(위협 모델링·침투 테스트)을 집중하고, 일상 변경은 자동 검사와 코드 리뷰로 다룬다.
+- 모든 활동을 모든 변경에 똑같이 적용하지 않는다. 새 기능·인증 흐름 변경·외부 노출 API처럼 위험이 큰 변경에 무거운 활동(위협 모델링·침투 시험)을 집중하고, 일상 변경은 자동 검사와 코드 리뷰로 다룬다.
 - 각 활동의 상세는 [Security Requirements](security-requirements.md), [Secure Coding](secure-coding.md), [Security Testing](security-testing.md), [Software Supply Chain Security](software-supply-chain.md), [Vulnerability Response](vulnerability-response.md)에서 다룬다. 설계 단계의 위협 모델링은 [Threat Modeling](../threat-modeling/README.md)에 있다.
 
 ### 3.2 Shift Left의 실천과 함정
@@ -107,7 +107,7 @@ SSDLC의 활동은 같지만, 개발 방식에 따라 **언제·어떤 단위로
 | 개발 방식 | 적용 방법 |
 |-----------|-----------|
 | 폭포수 | 단계가 끝날 때 보안 검토를 거치는 단계 게이트. 요구사항·설계 산출물에 보안 항목을 포함 |
-| 애자일 | 보안 요구사항을 사용자 스토리·수용 기준으로 작성, 완료 정의(Definition of Done)에 보안 기준 포함, 보안 부채를 백로그로 관리, 큰 기능은 스프린트 계획 때 위협 모델링 |
+| 애자일 | 보안 요구사항을 사용자 스토리(User Story)·수용 기준(Acceptance Criteria)으로 작성, 완료 정의(Definition of Done)에 보안 기준 포함, 보안 부채(Security Debt)를 백로그로 관리, 큰 기능은 스프린트 계획 때 위협 모델링 |
 | DevOps·DevSecOps | 검사를 파이프라인에 자동화하고 결과를 빠르게 되돌려 줌, 운영 지표·사고를 개발로 피드백, 사람의 검토는 위험이 큰 변경에 집중 |
 
 ```mermaid
@@ -128,7 +128,7 @@ flowchart LR
 운영 중 드러난 사고와 취약점은 다음 계획의 보안 스토리와 기준으로 돌아간다. 파이프라인 자체의 보안은 [CI/CD Pipeline Security](cicd-pipeline-security.md)에서 다룬다.
 
 - DevSecOps는 개발·보안·운영을 통합하는, 업계에 널리 정착한 접근 방식이다. 다만 특정 표준이 하나의 고정된 구현 절차로 규정한 것은 아니다.
-- 자동화가 늘어도 사람의 판단이 필요한 활동(위협 모델링, 업무 논리 검토, 잔여 위험 승인)은 남는다.
+- 자동화가 늘어도 사람의 판단이 필요한 활동(위협 모델링, 업무 논리(Business Logic) 검토, 잔여 위험 승인)은 남는다.
 
 ### 3.4 역할과 책임
 
@@ -148,7 +148,7 @@ flowchart LR
 
 ### 3.5 보안 게이트와 예외
 
-보안 게이트는 **정해진 기준을 넘는 발견사항이 있으면 다음 단계로 넘어가지 못하게 하는 지점**이다.
+보안 게이트(Security Gate)는 **정해진 기준을 넘는 발견사항이 있으면 다음 단계로 넘어가지 못하게 하는 지점**이다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -162,7 +162,7 @@ flowchart TD
 ```
 
 텍스트 설명: 발견사항이 차단 기준에 해당하지 않으면 백로그에 올려 정해진 기한 안에 고친다.
-차단 기준에 해당하면 수정 후 다시 검사한다. 기한 안에 고칠 수 없으면 보완 통제·만료 기한·책임자를 적은 예외를 요청하고, 위험 소유자 등 지정된 승인 권한자가 승인한다.
+차단 기준에 해당하면 수정 후 다시 검사한다. 기한 안에 고칠 수 없으면 보완 통제(Compensating Control)·만료 기한·책임자를 적은 예외를 요청하고, 위험 소유자 등 지정된 승인 권한자가 승인한다.
 
 - **차단 기준**은 심각도 점수 하나보다 악용 가능성(Exploitability)·노출 여부·데이터 민감도를 함께 본다. 점수와 우선순위의 결합은 [Risk Scoring](../threat-modeling/risk-scoring.md)에 있다.
 - 예외에는 **만료 기한**을 둔다. 기한 없는 예외는 사실상 영구 허용이다.
@@ -188,7 +188,7 @@ flowchart TD
 | 위험 승인을 보안팀이 떠안음 | 보안팀 병목, 사업 책임 회피 | 정책으로 지정한 위험 소유자·승인 권한자가 승인, 보안팀은 분석과 대책 제시 |
 | 팀마다 인증·암호를 직접 구현 | 같은 결함이 팀마다 반복 | 검증된 공통 구성요소와 안전한 템플릿 |
 | 개별 취약점만 고치고 원인을 보지 않음 | 같은 유형이 다음 릴리스에 재발 | 근본 원인 분석 결과를 코딩 기준·테스트에 반영 |
-| 출시 후 취약점 접수 창구가 없음 | 외부 제보가 공개 폭로로 이어짐 | 취약점 공개 정책과 접수 창구, PSIRT |
+| 출시 후 취약점 접수 창구가 없음 | 외부 제보가 공개 폭로로 이어짐 | 취약점 공개 정책(Vulnerability Disclosure Policy)과 접수 창구, PSIRT |
 | 보안 활동의 기록이 없음 | 고객·감사에 개발 보안을 증명할 수 없음 | 활동별 산출물 보관 |
 
 점검 시 확인할 것: 단계별 보안 활동의 정의와 실제 수행 기록, 위협 모델링 적용 기준, 코딩 기준과 리뷰 절차, 자동 검사의 종류와 배치 위치, 차단 기준과 예외 절차(만료 기한 포함), 잔여 위험 승인 주체, 보안 교육과 보안 챔피언 운영, 취약점 접수 창구와 처리 기한, 근본 원인 분석 기록.
@@ -206,7 +206,7 @@ flowchart TD
   - 제외 예: 연방기관이 직접 개발한 소프트웨어, 무료로 공개되어 누구나 얻을 수 있는 소프트웨어.
   - 증명을 받지 못한 경우: 기관은 제조사의 POA&M(Plan of Action and Milestones)과 위험 완화 조치를 근거로 OMB에 연장·면제를 요청할 수 있고, 제3자 평가 자료를 대신 쓰는 방식도 있다.
   - 개발 보안 활동이 **조달 요건**이 된 사례다. 세부 적용 범위는 원문 지침으로 확인한다.
-- 네 실천 그룹의 구조와 성숙도 모델과의 비교는 [SSDF & Maturity Models](ssdf-maturity-models.md)에서 다룬다.
+- 네 실천 그룹(Practice Groups)의 구조와 성숙도 모델과의 비교는 [SSDF & Maturity Models](ssdf-maturity-models.md)에서 다룬다.
 
 ### 5.2 단계별 점검 증거
 
@@ -218,7 +218,7 @@ flowchart TD
 | 설계 | 위협 모델, 설계 리뷰 기록과 조치 결과 | 위협 모델이 있으나 조치 추적이 없음 |
 | 구현 | 코딩 기준 문서, 리뷰 승인 기록, 정적 분석 결과와 처리 내역 | 리뷰 없이 병합된 변경, 같은 경고의 장기 방치 |
 | 빌드 | SBOM, 의존성 검사 결과, 빌드 기록, 서명 검증 기록 | 빌드 환경에 사람이 직접 접근해 수정 |
-| 검증 | 테스트 계획과 결과, 침투 테스트 보고서와 재검사 | 발견사항의 재검사 기록 없음 |
+| 검증 | 테스트 계획과 결과, 침투 시험 보고서와 재검사 | 발견사항의 재검사 기록 없음 |
 | 릴리스 | 잔여 위험 승인 기록, 예외 목록(만료 기한 포함) | 만료된 예외가 계속 유효 |
 | 운영·대응 | 취약점 접수·처리 기록, 보안 권고, 근본 원인 분석 | 같은 CWE(Common Weakness Enumeration) 유형의 반복 |
 

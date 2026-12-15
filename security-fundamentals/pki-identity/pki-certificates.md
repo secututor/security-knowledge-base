@@ -13,12 +13,12 @@ PKI는 **신뢰할 수 있는 제3자(CA)가 "이 공개키는 이 이름의 주
 
 | 구성 요소 | 하는 일 |
 |-----------|---------|
-| 인증서 | 주체 이름과 공개키를 묶고, CA가 서명한 데이터 |
+| 인증서 | 주체 이름(Subject Name)과 공개키를 묶고, CA가 서명한 데이터 |
 | CA | 주체를 확인하고 인증서에 서명해 발급 |
 | 신뢰 앵커 (Trust Anchor) | 검증하는 쪽이 처음부터 믿기로 한 루트 CA 인증서 목록 |
-| 폐기 정보 | 만료 전에 무효가 된 인증서 목록 또는 상태 응답 (CRL(Certificate Revocation List), OCSP(Online Certificate Status Protocol)) |
+| 폐기 정보(Revocation Information) | 만료 전에 무효가 된 인증서 목록 또는 상태 응답 (CRL(Certificate Revocation List), OCSP(Online Certificate Status Protocol)) |
 
-PKI는 웹 HTTPS(Hypertext Transfer Protocol Secure), 서비스 간 mTLS(mutual TLS), 코드 서명, 이메일 서명, 기기 인증, 5G 코어 NF(Network Function) 간 인증의 공통 기반이다.
+PKI는 웹 HTTPS(Hypertext Transfer Protocol Secure), 서비스 간 mTLS(mutual TLS), 코드 서명(Code Signing), 이메일 서명, 기기 인증, 5G 코어 NF(Network Function) 간 인증의 공통 기반이다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -32,8 +32,8 @@ flowchart LR
     TS["신뢰 저장소<br>OS·브라우저"] -.->|"루트를 미리 보유"| R
 ```
 
-텍스트 설명: 루트 CA는 자기 자신에게 서명한 인증서를 가진다. 루트 CA는 중간 CA 인증서에 서명하고, 중간 CA는 서버·사용자의 말단 인증서에 서명한다.
-검증하는 쪽(브라우저, OS(Operating System), 애플리케이션)은 루트 CA 인증서를 신뢰 저장소에 미리 갖고 있다. 말단 인증서에서 시작해 서명을 거슬러 올라가 신뢰 저장소의 루트에 닿으면 그 인증서를 믿는다.
+텍스트 설명: 루트 CA는 자기 자신에게 서명한 인증서를 가진다. 루트 CA는 중간 CA(Intermediate CA) 인증서에 서명하고, 중간 CA는 서버·사용자의 말단 인증서(End-entity (Leaf) Certificate)에 서명한다.
+검증하는 쪽(브라우저, OS(Operating System), 애플리케이션)은 루트 CA 인증서를 신뢰 저장소(Trust Store)에 미리 갖고 있다. 말단 인증서에서 시작해 서명을 거슬러 올라가 신뢰 저장소의 루트에 닿으면 그 인증서를 믿는다.
 
 - **루트는 거의 쓰지 않는다.** 루트 개인키는 오프라인 HSM(Hardware Security Module)에 보관하고, 일상적인 발급은 중간 CA가 한다. 중간 CA 키가 유출되면 그 중간 CA만 폐기하면 되기 때문이다.
 - **신뢰의 출발점은 결국 "미리 믿기로 한 목록"이다.** 신뢰 저장소에 공격자의 루트가 들어가면 PKI 전체가 무력화된다. 사내 프록시나 악성 프로그램이 루트를 몰래 설치하는 경우가 실제로 있다.
@@ -43,11 +43,11 @@ flowchart LR
 | 구분 | 확인하는 것 | 이것만 하면 |
 |------|------------|-------------|
 | 서명 검증 | 이 인증서의 서명이 발급자 공개키로 검증되는가 (암호 연산) | 공격자가 스스로 만든 CA로 서명한 인증서도 "서명은 유효" |
-| 인증서 유효성 검증 | 체인이 신뢰 앵커까지 이어지는가, 기간·이름·용도·제약·폐기 상태가 맞는가 | — (이것까지 해야 신뢰할 수 있음) |
+| 인증서 유효성 검증(Certificate Path Validation) | 체인이 신뢰 앵커까지 이어지는가, 기간·이름·용도·제약·폐기 상태(Revocation Status)가 맞는가 | — (이것까지 해야 신뢰할 수 있음) |
 
 서명 검증은 인증서 검증의 **일부**일 뿐이다. "서명이 맞다"와 "믿어도 된다"는 다른 말이다.
 
-한 걸음 더 나아가, **인증서가 유효하다는 것과 지금 통신하는 상대를 신뢰할 수 있다는 것도 다르다.** 서명이 정상이고 유효 기간이 남은 인증서라도, 발급 CA가 내 신뢰 앵커에 없거나 인증서의 이름이 내가 접속하려던 대상과 다르면 그 연결은 신뢰하지 않는다. 인증서 검증의 목적은 "이 인증서가 멀쩡한가"가 아니라 **"지금 통신하는 상대가 내가 의도한 그 주체인가"** 를 확인하는 것이다.
+한 걸음 더 나아가, **인증서가 유효하다는 것과 지금 통신하는 상대를 신뢰할 수 있다는 것도 다르다.** 서명이 정상이고 유효 기간(Validity Period)이 남은 인증서라도, 발급 CA(Issuing CA)가 내 신뢰 앵커에 없거나 인증서의 이름이 내가 접속하려던 대상과 다르면 그 연결은 신뢰하지 않는다. 인증서 검증의 목적은 "이 인증서가 멀쩡한가"가 아니라 **"지금 통신하는 상대가 내가 의도한 그 주체인가"** 를 확인하는 것이다.
 
 ### 2.3 인증서 유효성 검증의 원리
 
@@ -61,7 +61,7 @@ flowchart LR
     E --> F["폐기 확인"]
 ```
 
-텍스트 설명: 먼저 받은 인증서들로 말단에서 신뢰 앵커까지 이어지는 경로를 만든다(체인 구축). 경로의 각 인증서 서명을 위 단계 공개키로 검증하고, 모든 인증서가 유효 기간 안에 있는지 본다.
+텍스트 설명: 먼저 받은 인증서들로 말단에서 신뢰 앵커까지 이어지는 경로를 만든다(체인 구축(Path Building)). 경로의 각 인증서 서명을 위 단계 공개키로 검증하고, 모든 인증서가 유효 기간 안에 있는지 본다.
 중간 인증서가 정말 CA 권한을 가졌는지와 말단 인증서의 용도가 맞는지 확인한 뒤, 접속한 이름이 인증서의 SAN(Subject Alternative Name)과 일치하는지, 폐기되지 않았는지 확인한다.
 
 | 단계 | 핵심 | 흔한 실패 |
@@ -69,13 +69,13 @@ flowchart LR
 | 체인 구축 | 서버가 보낸 중간 인증서 + 신뢰 저장소의 루트로 경로를 만든다 | 서버가 중간 인증서를 빠뜨려 일부 클라이언트에서만 실패 |
 | 서명 검증 | 각 인증서가 바로 위 CA의 키로 서명되었는가 | 검증 생략 코드 |
 | 기간 | 모든 인증서가 유효 기간 안인가 | 시스템 시계 오류, 만료 방치 |
-| CA 제약 | 중간 인증서가 CA로 표시되었는가, 경로 길이·이름 제약을 지키는가 | 일반 인증서로 다른 인증서를 서명하는 공격을 못 막음 |
-| 용도 | 말단 인증서가 이 용도(서버 인증, 클라이언트 인증, 코드 서명 등)로 발급되었는가 | 다른 용도 인증서의 오용 |
+| CA 제약 | 중간 인증서가 CA로 표시되었는가, 경로 길이(Path Length Constraint)·이름 제약(Name Constraints)을 지키는가 | 일반 인증서로 다른 인증서를 서명하는 공격을 못 막음 |
+| 용도 | 말단 인증서가 이 용도(서버 인증(Server Authentication), 클라이언트 인증, 코드 서명 등)로 발급되었는가 | 다른 용도 인증서의 오용 |
 | 이름 | 접속한 호스트 이름이 SAN에 있는가 | 정상 인증서로 다른 도메인 위장 |
 | 폐기 | CRL·OCSP로 폐기 여부 확인 | 폐기된 인증서 수용 |
 
 - TLS 연결에서 이 검증이 어떤 순서로 쓰이는지는 [TLS Overview 3.3 인증서 검증](../cryptography/tls-overview.md#33-인증서-검증--tls-보안의-절반)을 참고한다. 이 문서는 각 단계의 원리를 다룬다.
-- **이름 확인은 SAN으로 한다.** *RFC 9525*는 서비스 이름 확인에 주체 이름의 CN(Common Name)을 쓰지 말고 SAN 확장을 쓰도록 권고한다.
+- **이름 확인(Name Matching)은 SAN으로 한다.** *RFC 9525*는 서비스 이름 확인에 주체 이름의 CN(Common Name)을 쓰지 말고 SAN 확장을 쓰도록 권고한다.
 
 | 항목 | 용도 |
 |------|------|
@@ -96,7 +96,7 @@ flowchart LR
 | Serial Number | CA가 부여한 일련번호 | 폐기 목록에서 인증서를 가리킬 때 사용 |
 | Validity (notBefore / notAfter) | 유효 기간 | 만료 관리 |
 | Subject Public Key Info | 주체의 공개키와 알고리즘 | 키 종류·길이 (→ [Asymmetric Encryption](../cryptography/asymmetric-encryption.md)) |
-| Signature Algorithm / Signature | CA의 서명 알고리즘과 서명 값 | 폐기된 해시(SHA(Secure Hash Algorithm)-1 등) 사용 여부 |
+| Signature Algorithm / Signature | CA의 서명 알고리즘과 서명 값 | 폐기된 해시(SHA-1:Secure Hash Algorithm 1 등) 사용 여부 |
 
 **확장 필드 (Extensions)**
 
@@ -105,8 +105,8 @@ flowchart LR
 | Subject Alternative Name (SAN) | 인증서가 유효한 도메인·IP·이메일 목록 | 이름 확인의 기준. 와일드카드 범위 |
 | Basic Constraints | 이 인증서가 CA인지, 아래로 몇 단계까지 발급할 수 있는지 | 말단 인증서가 CA로 표시되면 안 됨 |
 | Key Usage / Extended Key Usage | 키를 쓸 수 있는 용도 (서명, 키 교환(Key Exchange), 서버 인증, 클라이언트 인증, 코드 서명 등) | 용도 외 사용 차단 |
-| CRL Distribution Points | CRL을 받을 위치 | 폐기 확인 가능 여부 |
-| Authority Information Access | OCSP 응답 서버, 상위 CA 인증서 위치 | 폐기 확인, 체인 구축 |
+| CRL Distribution Points | CRL을 받을 위치 | 폐기 확인(Revocation Checking) 가능 여부 |
+| Authority Information Access | OCSP 응답 서버(OCSP Responder), 상위 CA 인증서 위치 | 폐기 확인, 체인 구축 |
 | Subject / Authority Key Identifier | 주체·발급자 키의 식별자 | 같은 이름의 CA가 여러 개일 때 체인 구축 |
 
 ### 3.2 발급 절차
@@ -122,8 +122,8 @@ sequenceDiagram
     CA->>S: 인증서 발급 (CA가 서명)
 ```
 
-텍스트 설명: 신청자는 먼저 자기 키 쌍을 만들고, 공개키와 원하는 이름을 담은 CSR(Certificate Signing Request)을 개인키로 서명해 CA에 보낸다. CSR의 서명은 "이 공개키의 개인키를 실제로 갖고 있다"는 증명이다.
-CA는 신청자가 그 이름의 정당한 주인인지(웹 인증서라면 도메인 소유) 확인한 뒤 인증서에 서명해 돌려준다. **개인키는 신청자 밖으로 나가지 않는다.**
+텍스트 설명: 신청자(Applicant)는 먼저 자기 키 쌍을 만들고, 공개키와 원하는 이름을 담은 CSR(Certificate Signing Request)을 개인키로 서명해 CA에 보낸다. CSR의 서명은 "이 공개키의 개인키를 실제로 갖고 있다"는 증명이다.
+CA는 신청자가 그 이름의 정당한 주인인지(웹 인증서라면 도메인 소유(Domain Control)) 확인한 뒤 인증서에 서명해 돌려준다. **개인키는 신청자 밖으로 나가지 않는다.**
 
 | 확인 수준 | 확인하는 것 | 비고 |
 |-----------|------------|------|
@@ -139,7 +139,7 @@ CA는 신청자가 그 이름의 정당한 주인인지(웹 인증서라면 도�
 | 구분 | 만료 (Expiration) | 폐기 (Revocation) |
 |------|-------------------|-------------------|
 | 언제 | 정해진 유효 기간이 끝났을 때 | 유효 기간 중이라도 더 이상 믿으면 안 될 때 |
-| 이유 | 계획된 수명 종료 | 개인키 유출, 잘못된 발급, 주체 정보 변경, 사용 중지 |
+| 이유 | 계획된 수명 종료 | 개인키 유출, 잘못된 발급(Mis-issuance), 주체 정보 변경, 사용 중지 |
 | 확인 방법 | 인증서 안의 notAfter만 보면 됨 | CA에 물어봐야 함 (CRL·OCSP) |
 | 실패하면 | 서비스 중단 (가용성(Availability) 문제) | 유출된 키로 위장 가능 (보안 문제) |
 
@@ -167,7 +167,7 @@ CA는 신청자가 그 이름의 정당한 주인인지(웹 인증서라면 도�
 
 ### 3.5 인증서 투명성 (Certificate Transparency)
 
-CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 볼 수 있는 공개 로그에 기록**하게 하는 체계다.
+CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 볼 수 있는 공개 로그(Public (Append-only) Log)에 기록**하게 하는 체계다.
 
 - 도메인 소유자는 CT 로그를 모니터링해 **자기 도메인으로 몰래 발급된 인증서**를 발견할 수 있다.
 - Chrome은 공개적으로 신뢰되는 TLS 인증서가 CT 정책을 지키도록 요구한다. 인증서에 담긴 SCT(Signed Certificate Timestamp, CT 로그 기록 증명)가 정책 조건을 만족하지 않으면 검증에 실패할 수 있다. Mozilla도 Root CA Program에 속한 CA의 인증서에 CT 요구사항을 적용한다.
@@ -189,12 +189,12 @@ CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증서 검증 비활성화·자체 서명 인증서 무조건 신뢰 | 중간자 공격(MITM:Man-in-the-Middle) | 검증 강제, 테스트는 사설 CA 루트를 명시적으로 신뢰 |
+| 인증서 검증 비활성화·자체 서명(Self-signed) 인증서 무조건 신뢰 | 중간자 공격(MITM:Man-in-the-Middle) | 검증 강제, 테스트는 사설 CA 루트를 명시적으로 신뢰 |
 | 서명만 검증하고 체인·이름·용도는 미확인 | 아무 CA나 만든 인증서로 위장 | 검증된 라이브러리의 전체 검증 사용 |
 | 중간 인증서 누락 | 일부 클라이언트 연결 실패 | 전체 체인 구성, 외부 도구로 확인 |
 | 인증서 만료 방치 | 서비스 중단 | ACME 등 자동 갱신, 만료 모니터링 |
 | 서버 개인키를 여러 서버·팀이 공유, 평문 보관 | 유출 시 위장·폐기 범위 확대 | 서버별 키, HSM·KMS(Key Management Service) 보관 |
-| 개인키 유출 후 폐기 지연 | 유출된 키로 위장 지속 | 폐기 절차 수립, 짧은 수명 인증서 |
+| 개인키 유출 후 폐기 지연 | 유출된 키로 위장 지속 | 폐기 절차 수립, 짧은 수명 인증서(Short-lived Certificate) |
 | 와일드카드 인증서 남용 | 한 서버 유출이 모든 서브도메인 위장으로 확대 | 서비스별 인증서, 와일드카드 범위 최소화 |
 | 사설 CA 루트를 온라인·평문 보관 | 조직 전체 인증서 위조 | 오프라인 루트, 중간 CA로 발급 |
 | 신뢰 저장소 관리 부재 | 불필요하거나 악성 루트를 신뢰 | 허용 루트 목록 관리, 변경 감시 |
@@ -210,7 +210,7 @@ CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 
 
 | 문서 | 내용 | 지위 |
 |------|------|------|
-| *RFC 5280* | X.509 v3 인증서와 CRL 프로파일, 인증 경로 검증 절차 | Standards Track |
+| *RFC 5280* | X.509 v3 인증서와 CRL 프로파일, 인증 경로 검증 절차(Certification Path Validation) | Standards Track |
 | *RFC 6960* | OCSP | Standards Track |
 | *RFC 9525* | Service Identity in TLS — 서비스 이름 확인 (CN 대신 SAN) | — |
 | *RFC 2986* | PKCS(Public-Key Cryptography Standards) #10: Certification Request Syntax Specification Version 1.7 — CSR 형식 | Informational |
@@ -218,11 +218,11 @@ CT(Certificate Transparency)는 공개 CA가 발급한 인증서를 **누구나 
 | *RFC 6962* | Certificate Transparency (1.0) | Experimental, *RFC 9162*에 의해 Obsoleted |
 | *RFC 9162* | Certificate Transparency Version 2.0 | Experimental (Internet Standard 아님) |
 | *CA/Browser Forum Baseline Requirements* | 공개적으로 신뢰되는 TLS 서버 인증서의 발급 기준 (확인 수준, 수명, 키 요건 등) | 현행판 |
-| *3GPP TS 33.310* | 3GPP 네트워크 도메인 보안 인증 체계, 인증서 공통 규칙과 프로파일 | — |
+| *3GPP TS 33.310* | 3GPP 네트워크 도메인 보안 인증 체계(AF:Network Domain Security (NDS); Authentication Framework), 인증서 공통 규칙과 프로파일 | — |
 
 ### 5.2 인증서 수명 단축 추세
 
-공개 TLS 인증서의 최대 유효 기간은 *CA/Browser Forum Baseline Requirements*에 따라 단계적으로 단축되고 있다. 일정은 이후 판에서 바뀔 수 있으므로 점검할 때는 현행판을 다시 확인한다.
+공개 TLS 인증서의 최대 유효 기간(Maximum Validity Period)은 *CA/Browser Forum Baseline Requirements*에 따라 단계적으로 단축되고 있다. 일정은 이후 판에서 바뀔 수 있으므로 점검할 때는 현행판을 다시 확인한다.
 
 | 인증서 발급일 | 최대 유효 기간 | 상태 |
 |---------------|---------------|-------------------|

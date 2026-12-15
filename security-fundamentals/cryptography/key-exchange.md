@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-키 교환(Key Exchange, Key Agreement)은 **처음 만난 두 당사자가 도청되는 통신로 위에서 공개 값만 주고받아, 둘만 아는 같은 비밀(공유 비밀)을 만드는 방법**이다.
+키 교환(Key Exchange, Key Agreement)은 **처음 만난 두 당사자가 도청되는 통신로 위에서 공개 값(Public Value)만 주고받아, 둘만 아는 같은 비밀(공유 비밀(Shared Secret))을 만드는 방법**이다.
 이렇게 만든 공유 비밀에서 대칭키를 파생해 실제 데이터를 보호한다.
 
 **왜 필요한가.** 대칭키 암호(→ [Symmetric Encryption](symmetric-encryption.md))는 빠르지만, 양쪽이 같은 키를 미리 갖고 있어야 한다.
@@ -40,8 +40,8 @@ sequenceDiagram
     Note over A,B: 양쪽 결과가 같은 색 = 공유 비밀
 ```
 
-텍스트 설명: 둘 다 아는 기준값에 각자 비밀 값을 섞어 공개 값을 만들고 교환한다. 상대 공개 값에 자기 비밀 값을 다시 섞으면 양쪽이 같은 결과를 얻는다.
-도청자는 공개 값 두 개를 봐도, 섞인 색에서 원래 비밀 색을 분리할 수 없어(이산로그 문제) 공유 비밀을 만들지 못한다.
+텍스트 설명: 둘 다 아는 기준값(Generator)에 각자 비밀 값을 섞어 공개 값을 만들고 교환한다. 상대 공개 값에 자기 비밀 값을 다시 섞으면 양쪽이 같은 결과를 얻는다.
+도청자는 공개 값 두 개를 봐도, 섞인 색에서 원래 비밀 색을 분리할 수 없어(이산로그 문제(Discrete Logarithm Problem)) 공유 비밀을 만들지 못한다.
 
 - DH는 정수 거듭제곱, ECDH는 타원곡선 위 점의 정수배로 같은 일을 한다. ECDH가 훨씬 짧은 값으로 같은 강도를 얻는다(→ [Asymmetric Encryption 3.2 ECC](asymmetric-encryption.md#32-ecc)).
 - 공유 비밀은 **한 번도 통신로에 실리지 않는다.** 이것이 키 교환의 핵심이다.
@@ -74,7 +74,7 @@ sequenceDiagram
 DH·KEM으로 얻은 공유 비밀은 그 자체로 균일한 랜덤 키가 아니고, 한 값으로 여러 용도를 쓰면 위험하다(→ [Hashing & MAC 3.2 KDF](hashing-mac.md#32-kdf--키-파생)).
 HKDF는 두 단계로 공유 비밀을 다듬는다.
 
-1. **Extract**: 공유 비밀을 고르게 퍼진 의사난수 키로 압축한다.
+1. **Extract**: 공유 비밀을 고르게 퍼진 의사난수 키(PRK:Pseudorandom Key)로 압축한다.
 2. **Expand**: 용도 라벨(예: "client handshake", "server application")을 넣어 용도별 키를 여러 개 뽑는다.
 
 TLS 1.3의 키 스케줄 전체가 HKDF로 구성되어 있다.
@@ -100,13 +100,13 @@ sequenceDiagram
 그래서 실제 프로토콜은 키 교환에 **인증**을 결합한다.
 - TLS: 서버가 인증서의 개인키로 핸드셰이크 내용에 **디지털 서명**한다(→ [Digital Signature](digital-signature.md)).
 - 사전 공유 키(PSK, Pre-Shared Key)로 양쪽을 확인하는 방식도 있다.
-- 5G SUCI: 단말이 미리 저장된 **홈 네트워크 공개키**를 사용해, 처음부터 정해진 상대와만 키를 합의한다.
+- 5G SUCI: 단말이 미리 저장된 **홈 네트워크 공개키(Home Network Public Key)**를 사용해, 처음부터 정해진 상대와만 키를 합의한다.
 
 ## 3. 상세 (Details)
 
 ### 3.1 PFS (Perfect Forward Secrecy)
 
-PFS(Perfect Forward Secrecy)는 **장기 개인키가 나중에 유출되더라도, 과거 세션의 키를 복원할 수 없는 성질**이다.
+PFS(Perfect Forward Secrecy)는 **장기 개인키(Long-term Private Key)가 나중에 유출되더라도, 과거 세션의 키를 복원할 수 없는 성질**이다.
 
 - 세션마다 새로 만든 **임시(ephemeral) 키**로 키 교환을 하고, 세션이 끝나면 임시 개인키를 버린다.
 - 장기 키(서버 인증서 키)는 "누구인지 증명(서명)"에만 쓰고, 세션 키 생성에는 쓰지 않는다.
@@ -116,12 +116,12 @@ PFS(Perfect Forward Secrecy)는 **장기 개인키가 나중에 유출되더라�
 
 | 구분 | TLS 1.2 | TLS 1.3 |
 |------|---------|---------|
-| 정적 RSA(Rivest-Shamir-Adleman) 키 전송 | 허용 (클라이언트가 세션 비밀을 서버 RSA 공개키로 암호화해 전송) | **제거** |
-| 정적 DH | 허용 | 제거 |
+| 정적 RSA(Rivest-Shamir-Adleman) 키 전송 | 허용 (클라이언트가 세션 비밀(Pre-Master Secret)을 서버 RSA 공개키로 암호화해 전송) | **제거** |
+| 정적 DH(Static DH) | 허용 | 제거 |
 | (EC)DHE((Elliptic Curve) Diffie-Hellman Ephemeral) | 선택 사항 | **기본** (PSK와 결합 가능) |
 | PFS | 설정에 따라 없을 수 있음 | (EC)DHE 사용 시 항상 보장 |
 | 키 파생 | PRF(Pseudo-Random Function) | HKDF 기반 키 스케줄 |
-| 양자내성 하이브리드 | — | 하이브리드 그룹 정의됨 ([3.4](key-exchange.md#34-양자내성-하이브리드-키-교환)) |
+| 양자내성 하이브리드 | — | 하이브리드 그룹(Hybrid Group) 정의됨 ([3.4](key-exchange.md#34-양자내성-하이브리드-키-교환)) |
 
 - 정적 RSA 키 전송에서는 서버 RSA 개인키가 유출되면 **그 키로 저장해 둔 과거 트래픽을 모두 복호화**할 수 있었다. TLS 1.3이 이를 제거한 핵심 이유가 PFS다.
 - **RSA 자체가 TLS 1.3에서 사라진 것은 아니다.** RSA는 인증서 서명·핸드셰이크 서명으로 계속 쓰인다. 제거된 것은 "RSA로 키를 전송하는 방식"이다.
@@ -177,7 +177,7 @@ flowchart LR
 ### 3.5 5G SUCI의 ECIES — 실제 적용 사례
 
 5G 단말은 영구 식별자 SUPI(Subscription Permanent Identifier)를 평문으로 보내지 않고, **홈 네트워크 공개키로 은닉한 SUCI**로 보낸다.
-이때 쓰는 ECIES(Elliptic Curve Integrated Encryption Scheme)는 ECDH 키 합의 + KDF + 대칭 암호(Symmetric Cryptography) + MAC을 묶은 방식이다.
+이때 쓰는 ECIES(Elliptic Curve Integrated Encryption Scheme)는 ECDH 키 합의(Key Agreement) + KDF + 대칭 암호(Symmetric Cryptography) + MAC을 묶은 방식이다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -215,11 +215,11 @@ sequenceDiagram
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증 없는 키 교환 | 중간자 공격 | 서명·인증서·PSK로 키 교환 인증 |
+| 인증 없는 키 교환(Unauthenticated Key Exchange) | 중간자 공격 | 서명·인증서·PSK로 키 교환 인증 |
 | 정적 RSA 키 전송·정적 DH 사용 | 장기 키 유출 시 과거 트래픽 전부 복호화 | TLS 1.3, (EC)DHE 사용 |
 | 임시 키 재사용 | PFS 상실 | 세션마다 새 임시 키 생성, 사용 후 폐기 |
 | 공유 비밀을 그대로 키로 사용 | 키 품질·용도 분리 실패 | HKDF 등 KDF로 용도별 키 파생 |
-| 상대 공개 값 검증 생략 | 잘못된 곡선 점을 이용한 개인키 유출(Invalid curve attack) | 공개 값 유효성 검증, 검증된 라이브러리 |
+| 상대 공개 값 검증 생략 | 잘못된 곡선 점을 이용한 개인키 유출(Invalid curve attack) | 공개 값 유효성 검증(Public Key Validation), 검증된 라이브러리 |
 | 약한 DH 그룹·짧은 파라미터 | 공유 비밀 계산 가능 | 표준 그룹·곡선 사용 |
 | 장기 보호 트래픽에 ECDH만 사용 | Harvest Now, Decrypt Later | 하이브리드 키 교환(X25519MLKEM768 등) 도입 검토 |
 | 5G 홈 네트워크 개인키 관리 소홀 | 과거·미래 SUCI 복호화로 가입자 추적 | HSM(Hardware Security Module) 보관, 키 교체(Key Rotation) 절차 |

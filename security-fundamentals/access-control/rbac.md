@@ -7,10 +7,10 @@
 RBAC(Role-Based Access Control, 역할 기반 접근 통제)는 권한을 사람에게 직접 주지 않고 **역할(Role)에 묶어 두고, 사람에게는 역할을 배정**하는 모델이다.
 
 > 예: "회계 담당자" 역할에 "전표 조회·전표 작성" 권한을 묶고, 회계팀에 새로 온 직원에게는 이 역할만 배정한다.
-> 직원이 다른 팀으로 옮기면 역할 배정만 바꾸면 되고, 권한 하나하나를 찾아 지울 필요가 없다.
+> 직원이 다른 팀으로 옮기면 역할 배정(Role Assignment)만 바꾸면 되고, 권한 하나하나를 찾아 지울 필요가 없다.
 
 기업 업무 시스템, 데이터베이스, Kubernetes, 클라우드 IAM(Identity and Access Management) 등 대부분의 시스템이 RBAC를 기본 인가(Authorization) 모델로 쓴다.
-NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층·직무 분리(SoD:Separation of Duties) 제약을 정의한다.
+NIST가 연구 모델로 정리한 것이 *ANSI INCITS 359*로 표준화되었으며, 기본 구조·역할 계층(Role Hierarchy)·직무 분리(SoD:Separation of Duties) 제약을 정의한다.
 
 DAC(Discretionary Access Control)가 "소유자가 정한다", MAC(Mandatory Access Control)가 "등급 레이블로 강제한다"였다면, RBAC는 **"조직 안에서 맡은 일로 정한다"** 이다 → [DAC & MAC](dac-mac.md)
 
@@ -52,7 +52,7 @@ flowchart LR
 | 세션 (Session) | 사용자가 역할을 활성화해 작업하는 단위 | 로그인 한 번, 관리자 권한 상승(Privilege Escalation) 한 번 |
 
 - **세션에서 필요한 역할만 켠다**는 생각이 최소 권한(Least Privilege)과 이어진다. 평소에는 일반 역할로 일하고, 관리 작업을 할 때만 관리자 역할을 활성화한다.
-- 인가 판단 자체는 "활성 역할 중 하나라도 이 권한을 가졌는가"다. 역할끼리는 허용이 누적되며, 거부 규칙은 기본 모델에 없다.
+- 인가 판단 자체는 "활성 역할(Active Role) 중 하나라도 이 권한을 가졌는가"다. 역할끼리는 허용이 누적되며, 거부 규칙은 기본 모델에 없다.
 
 ### 2.3 역할 계층 — 상위 역할은 하위 역할의 권한을 물려받는다
 
@@ -89,7 +89,7 @@ RBAC는 역할 배정에 **제약(Constraint)** 을 걸어 직무 분리(Separat
 | 방식 | 방법 | 장점 | 주의 |
 |------|------|------|------|
 | 하향식 (Top-down) | 조직도·직무 기술서를 분석해 역할 정의 | 업무 의미가 분명하다 | 실제 시스템 사용과 어긋날 수 있다 |
-| 상향식 (Bottom-up, Role Mining) | 현재 사용자별 권한을 분석해 공통 묶음을 역할로 추출 | 현실을 반영한다 | 지금의 과잉 권한까지 역할로 굳어진다 |
+| 상향식 (Bottom-up, Role Mining) | 현재 사용자별 권한을 분석해 공통 묶음을 역할로 추출 | 현실을 반영한다 | 지금의 과잉 권한(Excessive Privilege)까지 역할로 굳어진다 |
 | 혼합 | 하향식으로 뼈대를 만들고 상향식으로 검증 | 실무에서 가장 흔하다 | 지속적인 검토가 필요하다 |
 
 좋은 역할의 기준:
@@ -117,9 +117,9 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 질문 | RBAC만으로는 | 필요한 것 |
 |------|--------------|-----------|
 | "이 주문이 이 고객의 것인가" | 역할은 "주문 조회 가능"까지만 말한다 | 객체 소유 확인 (ReBAC, 애플리케이션 로직) |
-| "업무 시간에 사내망에서만" | 역할에 조건이 없다 | 환경 속성 조건 (ABAC) |
+| "업무 시간에 사내망에서만" | 역할에 조건이 없다 | 환경 속성(Environment Attribute) 조건 (ABAC) |
 | "자기가 만든 요청은 자기가 승인 불가" | 역할 제약은 역할 단위 | 거래 단위 규칙 |
-| "기밀 등급 데이터는 인가 등급 이상만" | 역할로 등급을 흉내 내면 역할 폭증 | 레이블·속성 (MAC, ABAC) |
+| "기밀 등급(Classification Level) 데이터는 인가 등급(Clearance Level) 이상만" | 역할로 등급을 흉내 내면 역할 폭증 | 레이블·속성 (MAC, ABAC) |
 
 - 특히 첫 번째 질문을 놓치면 IDOR(Insecure Direct Object Reference)·BOLA(Broken Object Level Authorization)가 된다. "고객" 역할이 "주문 조회" 권한을 가졌다고 해서 **모든 주문**을 조회할 수 있어서는 안 된다.
 
@@ -128,14 +128,14 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 영역 | 역할 | 권한 | 배정 |
 |------|------|------|------|
 | Kubernetes | Role(네임스페이스 범위), ClusterRole(클러스터 범위) | API 그룹·자원·동사(get, list, create 등) | RoleBinding, ClusterRoleBinding으로 사용자·그룹·Service Account에 연결 |
-| Microsoft Azure | 역할 정의(기본 제공·사용자 정의) | 허용 작업(Actions) 목록 | 역할 할당 = 보안 주체 + 역할 + **범위**(관리 그룹·구독·리소스 그룹·리소스). 하위 범위로 상속 |
-| Google Cloud | 기본·사전 정의·커스텀 역할 | 권한 목록 | 리소스 계층(조직·폴더·프로젝트·리소스)의 IAM 정책에 바인딩, 하위로 상속 |
+| Microsoft Azure | 역할 정의(기본 제공·사용자 정의) | 허용 작업(Actions) 목록 | 역할 할당(Role Assignment) = 보안 주체(Security Principal) + 역할 + **범위**(관리 그룹(Management Group)·구독·리소스 그룹·리소스). 하위 범위로 상속 |
+| Google Cloud | 기본·사전 정의(Predefined)·커스텀 역할 | 권한 목록 | 리소스 계층(조직·폴더·프로젝트·리소스)의 IAM 정책에 바인딩, 하위로 상속 |
 | 데이터베이스 | DB 역할 (예: PostgreSQL role. 사용자와 그룹을 모두 role로 다루며, 로그인 가능한 role이 사용자 역할을 한다) | `GRANT`로 테이블·스키마 권한 | 역할을 다른 role에 `GRANT`해 멤버로 만든다. PostgreSQL 16부터는 멤버십마다 권한 자동 상속(INHERIT), 역할 전환(SET), 재부여(ADMIN) 여부를 따로 지정할 수 있어, 멤버라고 해서 항상 권한이 자동 상속되는 것은 아니다 |
 | 기업 디렉터리 | AD(Active Directory) 그룹 | 그룹에 부여한 파일·시스템 권한 | 그룹 멤버십 |
-| 애플리케이션 | 앱 역할 | 앱 기능 | IdP(Identity Provider)가 토큰의 역할 claim으로 전달. 예: Microsoft Entra ID는 앱에 정의한 역할을 사용자 로그인 시 ID Token의 `roles`, API 호출 시 그 API를 대상(`aud`)으로 한 Access Token의 `roles`에 담는다. API는 자기 앞으로 발급된 토큰의 역할만 신뢰한다 |
+| 애플리케이션 | 앱 역할(App Roles) | 앱 기능 | IdP(Identity Provider)가 토큰의 역할 claim으로 전달. 예: Microsoft Entra ID는 앱에 정의한 역할을 사용자 로그인 시 ID Token의 `roles`, API 호출 시 그 API를 대상(`aud`)으로 한 Access Token의 `roles`에 담는다. API는 자기 앞으로 발급된 토큰의 역할만 신뢰한다 |
 | 5G SBA(Service Based Architecture) | NF(Network Function) 유형 | 접근 가능한 NF 서비스(scope) | NRF(Network Repository Function)가 Access Token 발급 시 확인 |
 
-- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명(Credential)이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md)
+- **AWS IAM의 "Role"은 RBAC의 역할과 뜻이 다르다.** AWS IAM Role은 권한 정책이 붙은 **신원**이다. 신뢰 정책(Trust Policy)이 허용한 주체가 이 Role을 Assume하면 임시 자격 증명(Temporary Credential)이 발급되고, 그 자격 증명으로 Role의 권한을 쓴다. Role 자체가 임시 자격 증명인 것은 아니며, 권한 판단은 정책 문서 평가로 이루어진다 → [Cloud IAM](../../cloud-security/iam/README.md)
 - 5G SBA는 엄밀한 RBAC는 아니지만, "어떤 NF 유형이 어떤 서비스를 쓸 수 있는가"를 NRF가 정책으로 판단하는 구조라 역할 기반 판단과 닮았다 → [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20)
 - **그룹과 역할의 차이**: 그룹은 "사용자의 모음", 역할은 "권한의 모음"이다. 실무에서는 그룹에 역할을 배정하고 사람을 그룹에 넣는 방식으로 함께 쓴다.
 
@@ -165,12 +165,12 @@ RBAC의 가장 큰 운영 문제는 역할이 계속 늘어나는 것이다.
 | 구성 요소 | 내용 |
 |-----------|------|
 | Core RBAC | 사용자, 역할, 권한(행위 + 객체), 세션, 사용자 배정(UA:User Assignment), 권한 배정(PA:Permission Assignment). 세션은 한 사용자에 속하고 배정된 역할 중 일부를 활성화한다 |
-| Hierarchical RBAC | 역할 간 상속. 상위 역할(Senior)이 하위 역할(Junior)의 권한을 물려받는다. **General**은 역할 간 부분 순서를 허용해 다중 상속이 가능한 일반 계층이고, **Limited**는 다중 상속을 제한해 단순한 트리 구조로 만든 계층이다. 각 역할은 직접 상위 역할(immediate ascendant)을 여러 개 가질 수 있지만, 직접 하위 역할(immediate descendant)은 하나로 제한된다 |
-| Static SoD | 사용자 배정에 대한 제약. 역할 집합 RS와 정수 n(2 이상)으로 정의하며, 한 사용자의 역할 중 RS에 속하는 것이 n개 미만이어야 한다(최대 n-1개). 예: RS = {회계 담당자, 감사자}, n = 2면 둘을 함께 배정할 수 없다 |
+| Hierarchical RBAC | 역할 간 상속. 상위 역할(Senior)이 하위 역할(Junior)의 권한을 물려받는다. **General**은 역할 간 부분 순서(Partial Order)를 허용해 다중 상속(Multiple Inheritance)이 가능한 일반 계층이고, **Limited**는 다중 상속을 제한해 단순한 트리 구조로 만든 계층이다. 각 역할은 직접 상위 역할(immediate ascendant)을 여러 개 가질 수 있지만, 직접 하위 역할(immediate descendant)은 하나로 제한된다 |
+| Static SoD | 사용자 배정에 대한 제약. 역할 집합(Role Set) RS와 정수 n(2 이상)으로 정의하며, 한 사용자의 역할 중 RS에 속하는 것이 n개 미만이어야 한다(최대 n-1개). 예: RS = {회계 담당자, 감사자}, n = 2면 둘을 함께 배정할 수 없다 |
 | Dynamic SoD | 세션 활성화에 대한 제약. "이 역할 집합에서 n개 이상을 한 세션에서 동시에 활성화할 수 없다" |
 
-- 역할 계층과 SSD를 함께 쓸 때는 직접 배정한 역할 이름만이 아니라 **상속으로 유효해지는 역할까지 포함한 집합**으로 제약을 검사해야 한다. 예를 들어 "관리자"가 "회계 담당자"를 물려받는다면, 관리자 배정은 회계 담당자 배정과 같은 효과를 낸다. 이를 빠뜨리면 상위 역할 배정으로 SSD를 우회할 수 있다.
-- 표준은 기능 명세(관리 함수, 검토 함수, 시스템 함수)까지 정의한다. 예를 들어 "이 사용자에게 배정된 역할", "이 역할을 가진 사용자"를 조회하는 검토 함수는 감사의 기반이다.
+- 역할 계층과 SSD를 함께 쓸 때는 직접 배정한 역할 이름만이 아니라 **상속으로 유효해지는 역할(Authorized Roles)까지 포함한 집합**으로 제약을 검사해야 한다. 예를 들어 "관리자"가 "회계 담당자"를 물려받는다면, 관리자 배정은 회계 담당자 배정과 같은 효과를 낸다. 이를 빠뜨리면 상위 역할 배정으로 SSD를 우회할 수 있다.
+- 표준은 기능 명세(관리 함수(Administrative Functions), 검토 함수(Review Functions), 시스템 함수(System Functions))까지 정의한다. 예를 들어 "이 사용자에게 배정된 역할", "이 역할을 가진 사용자"를 조회하는 검토 함수는 감사의 기반이다.
 
 ### 5.2 Kubernetes RBAC의 권한 상승 방지
 
@@ -186,7 +186,7 @@ Kubernetes RBAC API는 사용자가 RBAC 객체를 만들어 자기 권한을 �
 - `escalate`·`bind`는 역할 객체를 만드는 권한을 대신하지 않는다. "자기 권한을 넘는 내용을 담거나 연결해도 된다"는 별도의 허가다.
 - **Pod 생성 권한은 간접적인 상승 경로다.** 네임스페이스에 Pod(또는 Deployment 같은 워크로드)를 만들 수 있으면, 별도 제한이 없는 한 Pod의 `spec.serviceAccountName`에 그 네임스페이스의 **다른 Service Account**를 지정할 수 있다. 높은 권한의 Service Account 토큰이 Pod에 마운트되면 그 권한을 그대로 얻는다. Admission 정책(Validating Admission Policy, Admission Webhook 등)으로 지정 가능한 Service Account를 제한할 수 있다.
 - Secret 읽기 권한은 Service Account 토큰 등 다른 자격 증명 노출로 이어질 수 있다.
-- 기본 사용자용 ClusterRole은 다음과 같다. `admin`·`edit`·`view`는 ClusterRole이지만 RoleBinding으로 특정 네임스페이스에만 적용할 수 있다.
+- 기본 사용자용 ClusterRole(User-facing Roles)은 다음과 같다. `admin`·`edit`·`view`는 ClusterRole이지만 RoleBinding으로 특정 네임스페이스에만 적용할 수 있다.
 
 | ClusterRole | 범위 | 주의할 점 |
 |-------------|------|-----------|
@@ -194,7 +194,7 @@ Kubernetes RBAC API는 사용자가 RBAC 객체를 만들어 자기 권한을 �
 | `admin` | 네임스페이스 | 네임스페이스 안에서 Role·RoleBinding까지 만들 수 있다 |
 | `edit` | 네임스페이스 | Secret을 읽을 수 있고, 네임스페이스의 어떤 Service Account로든 Pod를 실행할 수 있어 그 Service Account들의 권한을 얻을 수 있다 |
 | `view` | 네임스페이스 | 대부분 읽기 전용. Secret은 볼 수 없고 Role·RoleBinding을 바꿀 수 없다 |
-- `system:masters` 그룹은 RBAC 검사를 거치지 않는 최고 권한이다. RoleBinding·ClusterRoleBinding을 지워도 이 그룹의 권한은 줄지 않는다. 회수하려면 **인증 단계**에서 그 신원이 더 이상 이 그룹으로 인증되지 않게 해야 한다. 이 그룹이 담긴 클라이언트 인증서라면 인증서 교체·클러스터 CA(Certificate Authority) 신뢰 관리의 문제이므로, 이런 인증서는 비상용으로만 두고 발급·보관을 엄격히 관리한다.
+- `system:masters` 그룹은 RBAC 검사를 거치지 않는 최고 권한이다. RoleBinding·ClusterRoleBinding을 지워도 이 그룹의 권한은 줄지 않는다. 회수하려면 **인증 단계**에서 그 신원이 더 이상 이 그룹으로 인증되지 않게 해야 한다. 이 그룹이 담긴 클라이언트 인증서라면 인증서 교체(Certificate Rotation)·클러스터 CA(Certificate Authority) 신뢰 관리의 문제이므로, 이런 인증서는 비상용으로만 두고 발급·보관을 엄격히 관리한다.
 
 ### 5.3 범위와 상속 — 클라우드 RBAC
 
@@ -203,7 +203,7 @@ Azure와 Google Cloud의 역할 배정은 "누구에게 + 어떤 역할을 + **�
 - 상위 범위(구독, 조직·폴더)에 배정한 역할은 그 아래 모든 리소스에 상속된다. 상위 범위의 넓은 배정은 생각보다 훨씬 많은 자원에 영향을 준다.
 - 하위 범위에서 상위 배정을 빼는 방법은 기본 RBAC에 없다. 플랫폼별 거부 기능은 성격이 다르다.
   - Azure 거부 할당(Deny Assignment)은 허용 역할 할당이 있어도 특정 작업을 막는다. 다만 주로 Azure가 관리하는 시스템 보호용이며, 고객이 일반 기능처럼 자유롭게 만드는 것은 아니다.
-  - Google Cloud IAM 거부 정책(Deny Policy)은 허용 정책과 따로 관리되고 조직·폴더·프로젝트에 붙여 하위로 상속되며, 허용보다 우선한다. 거부 정책을 지원하는 권한에만 적용된다.
+  - Google Cloud IAM 거부 정책(Deny Policy)은 허용 정책(Allow Policy)과 따로 관리되고 조직·폴더·프로젝트에 붙여 하위로 상속되며, 허용보다 우선한다. 거부 정책을 지원하는 권한에만 적용된다.
 - Google Cloud의 기본 역할(Owner·Editor·Viewer)은 범위가 매우 넓어, 운영 환경에서는 서비스별 사전 정의 역할이나 커스텀 역할로 좁히는 것이 권장된다.
 
 ### 5.4 RBAC와 ABAC의 결합 방식

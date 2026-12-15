@@ -31,7 +31,7 @@
 | 객체 단위 확인 누락 | "로그인했는가"만 보고 "이 객체가 이 사용자의 것인가"를 보지 않는다 |
 | 클라이언트를 믿음 | 숨긴 버튼, 클라이언트가 보낸 역할·테넌트 ID·가격을 그대로 쓴다 |
 | 인가가 흩어짐 | 기능마다 개발자가 직접 `if` 문을 쓰다가 일부를 빠뜨린다 |
-| 기본 허용 | 새 엔드포인트가 인가 규칙 없이 열린다 |
+| 기본 허용(Default Allow) | 새 엔드포인트가 인가 규칙 없이 열린다 |
 | 계층 간 불일치 | 게이트웨이와 백엔드가 경로·파라미터를 다르게 해석한다 |
 | 간접 경로 | 내보내기·검색·보고서·일괄 처리 API에는 같은 확인을 하지 않는다 |
 
@@ -66,7 +66,7 @@ sequenceDiagram
 
 - ID가 추측하기 어려운 UUID(Universally Unique Identifier)여도 **해결이 아니다.** ID는 URL 공유, 로그, 다른 API 응답, 브라우저 기록으로 새어 나간다. 예측 불가능한 ID는 대량 수집을 어렵게 하는 보조 수단일 뿐이다.
 - 읽기만이 아니라 수정·삭제(`PUT /orders/1002`, `DELETE /orders/1002`)에서도 같은 확인이 필요하다. 조회는 막고 수정은 열어 두는 경우가 흔하다.
-- 객체 ID는 경로뿐 아니라 쿼리 문자열, 요청 본문, 헤더, 쿠키, 파일 이름에도 들어 있다.
+- 객체 ID는 경로뿐 아니라 쿼리 문자열, 요청 본문(Request Body), 헤더, 쿠키, 파일 이름에도 들어 있다.
 
 ### 3.2 기능 수준 인가 결함 — BFLA
 
@@ -75,10 +75,10 @@ sequenceDiagram
 | 수법 | 예 |
 |------|----|
 | 숨긴 관리 기능 직접 호출 | 화면에 없는 `POST /api/admin/users`를 호출 |
-| 경로 추측 | `/api/v1/users/me`가 있으면 `/api/v1/admin/users`, `/api/internal/...` 시도 |
+| 경로 추측(Forced Browsing) | `/api/v1/users/me`가 있으면 `/api/v1/admin/users`, `/api/internal/...` 시도 |
 | HTTP 메서드 변경 | `GET /users/42`는 허용, 같은 경로의 `DELETE`·`PUT`은 확인 없음 |
 | 이전 버전 API | 새 버전은 막았지만 `/api/v1/`은 확인 없이 남아 있음 |
-| 기능 플래그·파라미터 | `?admin=true`, `debug=1`로 관리 동작 활성화 |
+| 기능 플래그(Feature Flag)·파라미터 | `?admin=true`, `debug=1`로 관리 동작 활성화 |
 
 ### 3.3 속성 수준 인가 결함 — BOPLA
 
@@ -87,15 +87,15 @@ sequenceDiagram
 | 형태 | 예 | 대응 |
 |------|----|------|
 | 대량 할당 (Mass Assignment) | 프로필 수정 요청에 `"role": "admin"`, `"balance": 100000`, `"is_verified": true`를 끼워 넣으면 그대로 저장 | 바꿀 수 있는 필드를 허용 목록(Allowlist)으로 지정, 요청 모델과 저장 모델 분리 |
-| 과도한 데이터 노출 | 응답에 비밀번호 해시, 내부 메모, 다른 사용자 이메일이 포함되고 화면에서만 숨김 | 응답 필드를 서버에서 역할별로 선택, 응답 스키마 고정 |
-| 가격·수량 조작 | 주문 요청의 `price` 필드를 클라이언트가 보낸 값으로 결제 | 가격은 서버의 기준 데이터에서 계산 |
+| 과도한 데이터 노출(Excessive Data Exposure) | 응답에 비밀번호 해시, 내부 메모, 다른 사용자 이메일이 포함되고 화면에서만 숨김 | 응답 필드를 서버에서 역할별로 선택, 응답 스키마 고정 |
+| 가격·수량 조작(Price and Quantity Manipulation) | 주문 요청의 `price` 필드를 클라이언트가 보낸 값으로 결제 | 가격은 서버의 기준 데이터에서 계산 |
 
 ### 3.4 클라이언트 측 집행
 
 | 클라이언트에서만 한 일 | 우회 |
 |------------------------|------|
 | 관리 버튼을 숨김 | API 직접 호출 |
-| 역할을 쿠키·로컬 저장소에 저장 | 값 수정 |
+| 역할을 쿠키·로컬 저장소(Local Storage)에 저장 | 값 수정 |
 | 모바일 앱에서 권한 확인 | 앱 수정, API 직접 호출 |
 | 서명 검증 없이 토큰 claim 읽기 | 토큰 내용 조작 → [Token Security](../pki-identity/token-security.md) |
 
@@ -106,7 +106,7 @@ sequenceDiagram
 여러 고객사(테넌트)가 같은 시스템을 쓰는 SaaS(Software as a Service)에서, 다른 테넌트의 데이터에 접근하는 결함이다.
 
 - 테넌트 ID를 요청 헤더·파라미터로 받아 그대로 쓰면, 공격자는 값을 바꿔 다른 회사 데이터에 접근한다. 테넌트는 **인증된 신원에서** 결정해야 한다.
-- 데이터베이스 질의마다 테넌트 조건을 직접 붙이면 하나라도 빠질 수 있다. 데이터 접근 계층에서 테넌트 조건을 자동으로 붙이거나, 데이터베이스의 행 수준 보안을 쓴다.
+- 데이터베이스 질의마다 테넌트 조건을 직접 붙이면 하나라도 빠질 수 있다. 데이터 접근 계층에서 테넌트 조건을 자동으로 붙이거나, 데이터베이스의 행 수준 보안(Row-Level Security)을 쓴다.
 - 캐시 키, 검색 인덱스, 파일 저장 경로, 백그라운드 작업에도 테넌트 구분이 들어가야 한다. 캐시 키에 테넌트가 없으면 다른 회사 사용자에게 같은 응답이 돌아간다.
 
 ### 3.6 경로·입력 해석 차이를 이용한 우회
@@ -116,8 +116,8 @@ sequenceDiagram
 | 변형 | 예 | 차이가 생기는 곳 |
 |------|----|------------------|
 | 대소문자 | `/ADMIN` | 대소문자를 구분하는 규칙과 구분하지 않는 서버 |
-| 끝 슬래시 | `/admin/` | 라우팅과 접근 규칙의 일치 방식 |
-| 점 세그먼트·반복 슬래시 | `/admin/./`, `/admin//users` | 정규화를 하는 구성 요소와 하지 않는 구성 요소 |
+| 끝 슬래시(Trailing Slash) | `/admin/` | 라우팅과 접근 규칙의 일치 방식 |
+| 점 세그먼트(Dot Segment)·반복 슬래시 | `/admin/./`, `/admin//users` | 정규화(Normalization)를 하는 구성 요소와 하지 않는 구성 요소 |
 | 퍼센트 인코딩 | `/%61dmin`, `/admin%2Fusers` | 인코딩을 푸는 시점과 횟수 |
 | 세미콜론 경로 매개변수 | `/admin;x=1` | 일부 서버·프레임워크는 `;` 뒤를 경로 매개변수로 떼어 낸다 |
 
@@ -144,7 +144,7 @@ sequenceDiagram
 
 - 권한을 확인한 뒤 긴 작업을 시작했는데, 그 사이 권한이 회수되어도 작업이 끝까지 진행된다.
 - 쿠폰·한도 확인 후 사용 처리 전에 같은 요청을 동시에 여러 번 보내 한도를 넘긴다(경쟁 조건(Race Condition)).
-- 대응: 확인과 변경을 하나의 트랜잭션·원자적 연산으로 묶고, 긴 작업은 단계마다 다시 확인한다. 권한 데이터의 최신성 문제는 [ReBAC 3.3 일관성 — "새로운 적" 문제](rebac.md#33-일관성--새로운-적-문제)에서 다룬다.
+- 대응: 확인과 변경을 하나의 트랜잭션·원자적 연산(Atomic Operation)으로 묶고, 긴 작업은 단계마다 다시 확인한다. 권한 데이터의 최신성 문제는 [ReBAC 3.3 일관성 — "새로운 적" 문제](rebac.md#33-일관성--새로운-적-문제)에서 다룬다.
 
 ### 3.9 위임 경로 악용 — Confused Deputy
 
@@ -152,7 +152,7 @@ sequenceDiagram
 
 | 형태 | 예 |
 |------|----|
-| 서버 측 요청 위조(SSRF:Server-Side Request Forgery) | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스(Metadata Service)에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
+| 서버 측 요청 위조(SSRF:Server-Side Request Forgery) | 서버가 사용자가 준 URL을 대신 호출해, 내부 관리 API나 클라우드 메타데이터 서비스(Cloud Metadata Service)에 접근 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 교차 계정(Cross-account) 위임 | 외부 서비스에 역할을 위임했는데, 다른 고객이 내 계정 자원을 지정해 그 서비스를 움직임 |
 | AI 에이전트 | 문서·웹페이지에 숨긴 지시(프롬프트 인젝션(Prompt Injection))가 에이전트를 움직여, 사용자가 시키지 않은 도구 호출(Tool Calling) 실행 |
 
@@ -172,10 +172,10 @@ sequenceDiagram
 | 기밀성(Confidentiality) | 다른 고객의 개인정보·주문·의료·금융 정보 대량 유출 |
 | 무결성(Integrity) | 다른 사용자 데이터 수정·삭제, 가격·잔액 조작, 권한 자가 부여 |
 | 가용성(Availability) | 다른 사용자 계정·자원 삭제, 관리 기능 악용으로 서비스 중단 |
-| 프라이버시 | 순차 ID 열거로 전체 사용자 데이터 수집, 테넌트 간 데이터 혼재 |
+| 프라이버시 | 순차 ID 열거(Sequential ID Enumeration)로 전체 사용자 데이터 수집, 테넌트 간 데이터 혼재 |
 | 법·규제 | 개인정보 유출 신고 의무, 계약상 테넌트 격리(Tenant Isolation) 위반 |
 
-- 인가 결함은 대부분 **정상 요청 형태**를 띤다. 특수 문자나 악성 코드가 없어 일반적인 웹 방화벽 규칙으로는 잡기 어렵다.
+- 인가 결함은 대부분 **정상 요청 형태**를 띤다. 특수 문자나 악성 코드가 없어 일반적인 웹 애플리케이션 방화벽 규칙으로는 잡기 어렵다.
 
 ## 5. 대응 방안 (Countermeasure)
 
@@ -205,7 +205,7 @@ sequenceDiagram
 | 권한 변경 직후의 특권 작업 | 권한 자가 부여 |
 
 - 인가 거부 로그를 남겨야 이런 신호를 볼 수 있다 → [Access Control Fundamentals 3.5 결정 기록](access-control-fundamentals.md#35-결정-기록)
-- MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)에서는 외부에 공개된 애플리케이션의 결함을 악용해 들어오는 것이 Exploit Public-Facing Application(T1190, Initial Access 전술)이고, 들어온 뒤 권한을 높이는 행위는 Privilege Escalation(TA0004) 전술이다. 클라우드 역할을 스스로 추가하는 행위는 Account Manipulation의 하위 기법 Additional Cloud Roles(T1098.003)로, 권한 상승과 지속성 확보에 함께 쓰인다.
+- MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)에서는 외부에 공개된 애플리케이션의 결함을 악용해 들어오는 것이 Exploit Public-Facing Application(T1190, Initial Access 전술)이고, 들어온 뒤 권한을 높이는 행위는 Privilege Escalation(TA0004) 전술이다. 클라우드 역할을 스스로 추가하는 행위는 Account Manipulation의 하위 기법(Sub-technique) Additional Cloud Roles(T1098.003)로, 권한 상승과 지속성 확보에 함께 쓰인다.
 
 ### 5.3 시험
 
@@ -216,12 +216,12 @@ sequenceDiagram
 | 두 계정 시험 | 사용자 A로 만든 객체를 사용자 B로 조회·수정·삭제 시도 |
 | 역할 매트릭스 시험 | 역할 × 엔드포인트 × 메서드 표를 만들고, 기대 결과(허용·거부)와 실제 결과 비교 |
 | 비인증 시험 | 인증 정보 없이 같은 요청 반복 |
-| 파라미터 변조 | 객체 ID, 테넌트 ID, 숨은 필드, 메서드, 경로 표현 바꾸기 |
-| 간접 경로 점검 | 내보내기·검색·일괄 처리·첨부·GraphQL 중첩 질의 |
+| 파라미터 변조(Parameter Tampering) | 객체 ID, 테넌트 ID, 숨은 필드, 메서드, 경로 표현 바꾸기 |
+| 간접 경로 점검 | 내보내기·검색·일괄 처리·첨부·GraphQL 중첩 질의(Nested Query) |
 | 자동 회귀 | 역할 매트릭스를 CI(Continuous Integration) 테스트로 만들어 배포마다 실행 |
 
 - 웹 프록시 도구의 확장 기능 중에는 한 계정의 요청을 다른 계정의 세션으로 자동 재전송해 응답을 비교하는 것이 있어, 두 계정 시험을 효율적으로 할 수 있다.
-- OWASP WSTG(Web Security Testing Guide)는 인가 시험 범주에서 경로 탐색·파일 포함, 인가 체계 우회, 권한 상승, IDOR를 다루고, 경로 혼동과 파라미터 중복은 각각 설정·배포 관리와 주입 범주의 시험 항목으로 다룬다.
+- OWASP WSTG(Web Security Testing Guide)는 인가 시험(Authorization Testing) 범주에서 경로 탐색·파일 포함(Directory Traversal File Include), 인가 체계 우회(Bypassing Authorization Schema), 권한 상승, IDOR를 다루고, 경로 혼동과 파라미터 중복은 각각 설정·배포 관리(Configuration and Deployment Management Testing)와 주입 범주의 시험 항목으로 다룬다.
 
 ## 6. 심화 (Advanced)
 
@@ -232,12 +232,12 @@ sequenceDiagram
 | 이 문서의 유형 | OWASP API Security Top 10 2023 | CWE |
 |----------------|-------------------------------|-----|
 | 객체 수준 (IDOR·BOLA) | API1:2023 | CWE-639, CWE-862 |
-| 속성 수준 — 대량 할당 | API3:2023 | CWE-915(동적으로 결정되는 객체 속성의 부적절한 수정 통제) |
+| 속성 수준 — 대량 할당 | API3:2023 | CWE-915(동적으로 결정되는 객체 속성의 부적절한 수정 통제(Improperly Controlled Modification of Dynamically-Determined Object Attributes)) |
 | 속성 수준 — 과도한 데이터 노출 | API3:2023 | 원인에 따라 CWE-862·CWE-863 등 |
 | 기능 수준 (BFLA) | API5:2023 | CWE-862(인가 누락), CWE-863(잘못된 인가) |
 | 잘못된 인가 판단 | — | CWE-863 |
-| 경로 혼동 | — | CWE-41(경로 동등성 해석 오류) |
-| 파일 경로 탐색 | — | CWE-22(제한 디렉터리 밖 경로 접근) |
+| 경로 혼동 | — | CWE-41(경로 동등성 해석 오류(Improper Resolution of Path Equivalence)) |
+| 파일 경로 탐색 | — | CWE-22(제한 디렉터리 밖 경로 접근(Improper Limitation of a Pathname to a Restricted Directory)) |
 | 서버 측 요청 위조 | API7:2023 | CWE-918 |
 | 확인-사용 시점 문제 | — | CWE-367 |
 
@@ -250,7 +250,7 @@ sequenceDiagram
 - GraphQL은 하나의 엔드포인트로 여러 객체와 관계를 한 번에 질의하므로, **엔드포인트 단위 인가가 의미가 없다.** 객체와 필드마다 인가가 필요하다.
 - 인가 로직은 리졸버(필드·객체를 가져오는 함수)마다 따로 구현하기보다 **중앙의 업무 로직 계층**에 두고 리졸버가 그것을 호출하게 한다. GraphQL 공식 문서의 권고 방향이며, 같은 객체가 여러 경로로 노출돼도 같은 규칙이 적용된다.
 - 중첩 질의(`user { orders { customer { email } } }`)를 따라가면 처음 객체에는 권한이 있어도 연관 객체에는 권한이 없을 수 있다. 연관(edge)과 객체(node) 양쪽에서 확인한다.
-- ID로 아무 객체나 가져오는 범용 질의(`node(id: ...)`, `nodes`)는 객체 수준 인가 결함의 대표 지점이다. ID가 Base64로 인코딩되어 있어도 보호 수단이 아니며, **ID를 안다는 사실만으로 접근을 허용하지 않는다.**
+- ID로 아무 객체나 가져오는 범용 질의(`node(id: ...)`, `nodes`)는 객체 수준 인가 결함(BOLA)의 대표 지점이다. ID가 Base64로 인코딩되어 있어도 보호 수단이 아니며, **ID를 안다는 사실만으로 접근을 허용하지 않는다.**
 - 운영 환경에서 스키마 조회(Introspection)를 열어 두면 숨은 관리 필드가 드러난다. 다만 스키마를 숨기는 것은 인가를 대신하지 않는다.
 
 ### 6.3 데이터 접근 계층에서 막기
@@ -281,7 +281,7 @@ AWS에서는 신뢰 관계(Trust Relationship)의 종류에 따라 쓰는 조건
 
 | 상황 | 조건 | 내용 |
 |------|------|------|
-| 제3자 사업자의 계정이 여러 고객의 역할을 넘겨받음(AssumeRole) | `sts:ExternalId` | 역할 신뢰 정책에 사업자가 고객마다 고유하게 관리하는 외부 ID를 조건으로 건다. 다른 고객이 내 역할 ARN을 사업자에게 넣어도 외부 ID가 달라 넘겨받지 못한다. 외부 ID는 비밀번호가 아니라 고객 구분용 식별자다 |
+| 제3자 사업자의 계정이 여러 고객의 역할을 넘겨받음(AssumeRole) | `sts:ExternalId` | 역할 신뢰 정책(Role Trust Policy)에 사업자가 고객마다 고유하게 관리하는 외부 ID를 조건으로 건다. 다른 고객이 내 역할 ARN을 사업자에게 넣어도 외부 ID가 달라 넘겨받지 못한다. 외부 ID는 비밀번호가 아니라 고객 구분용 식별자다 |
 | AWS 서비스가 고객을 대신해 다른 자원에 접근 | `aws:SourceArn`, `aws:SourceAccount` (조직 단위는 `aws:SourceOrgID`, `aws:SourceOrgPaths`) | 자원 정책이나 신뢰 정책에서 어느 원본 자원·계정을 위한 요청인지 제한한다. 가능하면 구체적인 `aws:SourceArn`을 쓰고, ARN에 계정 ID가 없으면 `aws:SourceAccount`를 함께 건다 |
 
 ## 관련 문서

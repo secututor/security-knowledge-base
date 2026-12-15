@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, LLM=Large Language Model, ML=Machine Learning, MLOps=Machine Learning Operations, API=Application Programming Interface, RAG=Retrieval-Augmented Generation, RTO=Recovery Time Objective, RPO=Recovery Point Objective, TTP=Tactics, Techniques, and Procedures, NIST=미국 국립표준기술연구소, SP=Special Publication, CSF=Cybersecurity Framework, OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관, ATLAS=Adversarial Threat Landscape for Artificial-Intelligence Systems, ISO=국제표준화기구, IEC=국제전기기술위원회
 
-AI 시스템에서 사고가 났을 때 **무엇을 사고로 보고, 누구를 부르고, 무엇을 멈추고, 무엇을 보존하고, 어떻게 원인을 찾아 없애고, 어떤 상태로 되돌리는지** 설명하는 문서다. 사고 대응의 일반 원리는 [Incident Response](../../security-fundamentals/security-operations/incident-response.md)에, 클라우드의 격리·증거 수집은 [Cloud Incident Response](../../cloud-security/cloud-security-operations/cloud-incident-response.md)와 [Cloud Forensics](../../cloud-security/cloud-security-operations/cloud-forensics.md)에, 업무 연속성은 [Business Continuity](../../security-fundamentals/business-continuity/README.md)에 있다. 위협별 대응 방안은 [LLM Security](../llm-security/README.md)와 [ML Security](../ml-security/README.md)의 각 문서에 있다. 이 문서는 그 위에서 **AI 사고의 분류, 에스컬레이션, AI 고유의 격리 조치, 모델·데이터 상태의 보존, 근절과 재도입 시험, 복구·연속성, 사후 검토, 폐기**를 이어 준다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
+AI 시스템에서 사고가 났을 때 **무엇을 사고로 보고, 누구를 부르고, 무엇을 멈추고, 무엇을 보존하고, 어떻게 원인을 찾아 없애고, 어떤 상태로 되돌리는지** 설명하는 문서다. 사고 대응의 일반 원리는 [Incident Response](../../security-fundamentals/security-operations/incident-response.md)에, 클라우드의 격리·증거 수집은 [Cloud Incident Response](../../cloud-security/cloud-security-operations/cloud-incident-response.md)와 [Cloud Forensics](../../cloud-security/cloud-security-operations/cloud-forensics.md)에, 업무 연속성은 [Business Continuity](../../security-fundamentals/business-continuity/README.md)에 있다. 위협별 대응 방안은 [LLM Security](../llm-security/README.md)와 [ML Security](../ml-security/README.md)의 각 문서에 있다. 이 문서는 그 위에서 **AI 사고의 분류, 에스컬레이션, AI 고유의 격리 조치(Containment), 모델·데이터 상태의 보존, 근절과 재도입 시험, 복구·연속성, 사후 검토(Post-Incident Review), 폐기**를 이어 준다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -57,7 +57,7 @@ flowchart LR
 텍스트 설명: 준비 단계에서 역할과 절차서를 정해 두고, 탐지된 사건을 AI 사고 유형으로 분류한다. 피해 확산을 막기 위해 롤백·중지 같은 격리 조치를 하고, 모델·데이터·구성의 상태를 보존한다. 조사로 원인을 찾아 제거한 뒤 재도입 전 시험을 통과하면 단계적으로 복구하고, 사후 검토 결과를 다시 준비 단계에 반영한다. 이 그림은 이 지식베이스의 **개념 모델**이며 표준의 고정 단계가 아니다. 실제로는 격리와 보존을 동시에 하거나, 조사 중 새 영향 범위가 발견되면 격리로 되돌아간다.
 
 - *NIST SP 800-61 Rev. 3*는 사고 대응을 CSF 2.0 기능에 맞춘 조직 위험 관리(Risk Management) 활동으로 정리한다. 위 흐름은 그 안에서 AI 대응 활동을 이해하기 위한 순서다 → [Incident Response 2.2 사고 대응의 흐름](../../security-fundamentals/security-operations/incident-response.md#22-사고-대응의-흐름).
-- **격리와 증거 보존은 충돌할 수 있다.** 피해가 진행 중이면 추가 피해를 막는 격리를 우선하되, 가능하면 격리 전에 휘발성 증거를 빠르게 확보하거나 격리와 병행한다. 모델 교체 전 현재 모델·구성·버전 보존, 세션 종료 전 실행 기록 확보처럼 조치 순서와 책임을 절차서에 정해 둔다. 표준이 모든 사고에 하나의 순서를 정하지는 않는다 → [Cloud Incident Response 3.3 격리와 증거 보존의 병행](../../cloud-security/cloud-security-operations/cloud-incident-response.md#33-격리와-증거-보존의-병행).
+- **격리와 증거 보존은 충돌할 수 있다.** 피해가 진행 중이면 추가 피해를 막는 격리를 우선하되, 가능하면 격리 전에 휘발성 증거(Volatile Evidence)를 빠르게 확보하거나 격리와 병행한다. 모델 교체 전 현재 모델·구성·버전 보존, 세션 종료 전 실행 기록 확보처럼 조치 순서와 책임을 절차서에 정해 둔다. 표준이 모든 사고에 하나의 순서를 정하지는 않는다 → [Cloud Incident Response 3.3 격리와 증거 보존의 병행](../../cloud-security/cloud-security-operations/cloud-incident-response.md#33-격리와-증거-보존의-병행).
 
 ## 3. 상세 (Details)
 
@@ -67,7 +67,7 @@ flowchart LR
 
 | 역할 | 사고 때 하는 일 |
 |------|---------------|
-| 사고 지휘자 | 선언·우선순위·의사결정 조정 |
+| 사고 지휘자(Incident Commander) | 선언·우선순위·의사결정 조정 |
 | 모델 소유자 | 모델의 용도·한계·버전 이력을 알고 롤백·중지 결정에 참여 |
 | 데이터 소유자(Data Owner) | 데이터셋 출처·계보·이용 조건을 알고 오염·유출 범위 판단 |
 | MLOps·플랫폼 운영자 | 롤백·파이프라인 중지·배포 차단 실행 |
@@ -84,7 +84,7 @@ flowchart LR
 | 기준 | 내용 |
 |------|------|
 | 사람 개입(HITL:Human-in-the-Loop) 기준 | 사람이 출력을 무시·번복·중지할 수 있는 지점과 그 기준을 출시 전에 정함 |
-| 거부율·오류율 한계 | 정상 범위를 정하고, 벗어나면 경보·자동 축소·사람 검토로 넘김 |
+| 거부율(Refusal Rate)·오류율 한계 | 정상 범위를 정하고, 벗어나면 경보·자동 축소·사람 검토로 넘김 |
 | 롤백 조건 | 어떤 지표·사건이면 이전 버전으로 되돌리는지 |
 | 중지 조건 | 어떤 상황이면 기능·서비스를 멈추는지(예: 민감 정보 노출 확인, 고위험 도구의 승인 없는 실행) |
 
@@ -96,7 +96,7 @@ flowchart LR
 |-----------|----------------|
 | 학습 데이터(Training Data) 오염 의심 | 영향 데이터셋·모델 식별, 재학습 파이프라인 중지, 이전 버전 평가 |
 | 모델 파일 변조 의심 | 해시·서명 확인, 서빙 차단, 저장소 접근 기록 조사 |
-| 검색 저장소 오염 | 원천 차단, 색인 버전 되돌리기, 오염 문서 식별 |
+| 검색 저장소 오염(Retrieval Store Poisoning) | 원천 차단, 색인 버전 되돌리기, 오염 문서 식별 |
 | 프롬프트 인젝션(Prompt Injection)으로 도구 오용 | 해당 도구 연결 해제, 위임 토큰 폐기, 실행된 행위 확인 |
 | 민감 정보 노출 | 노출 경로 차단, 로그·응답 범위 파악, 통지 판단 |
 | 외부 모델 API 키 유출 | 키 폐기·재발급, 사용 기록 확인, 비용 확인 |
@@ -114,8 +114,8 @@ flowchart LR
 | 데이터·모델 오염 | 무결성(Integrity), 모델 행동 | [Data & Model Poisoning](../llm-security/data-model-poisoning.md), [ML Data Poisoning & Backdoor](../ml-security/ml-data-poisoning-backdoor.md) |
 | 검색 저장소 오염·권한 우회 | 응답 근거, 데이터 경계 | [Vector & Embedding Weaknesses](../llm-security/vector-embedding-weaknesses.md) |
 | 공급망 변조 | 모델·패키지·도구 | [LLM Supply Chain](../llm-security/llm-supply-chain.md) |
-| 모델 탈취·추출 | 지식재산, 가중치 | [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md) |
-| 자원 소진·비용 폭증 | 가용성(Availability), 비용 | [Unbounded Consumption](../llm-security/unbounded-consumption.md) |
+| 모델 탈취(Model Theft)·추출 | 지식재산, 가중치 | [Model Extraction & Privacy Attacks](../ml-security/model-extraction-privacy-attacks.md) |
+| 자원 소진(Resource Exhaustion)·비용 폭증 | 가용성(Availability), 비용 | [Unbounded Consumption](../llm-security/unbounded-consumption.md) |
 | 인프라 침해 | 서버·클러스터·자격 증명 | [Incident Response](../../security-fundamentals/security-operations/incident-response.md) |
 | 모델 오작동·성능 저하(공격 아님) | 신뢰성 | [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
 
@@ -180,7 +180,7 @@ flowchart LR
 |------|------|
 | 공격 경로 재구성 | 입력·검색 문서·도구 결과·데이터 원천 중 어디서 들어와 무엇까지 이어졌는지 시간순으로 재구성 |
 | 영향 범위 | 계보로 오염 데이터가 쓰인 데이터셋 버전과 모델, 그 모델을 쓰는 서비스·사용자를 찾음 → [MLOps & LLMOps Pipeline Security 3.2](mlops-llmops-pipeline-security.md#32-데이터-수집변환의-무결성과-계보) |
-| 근본 원인 분석 | 공격 기법에 그치지 않고, 그것을 가능하게 한 기술적·조직적 원인과 통제 공백(승인 없는 원천, 넓은 권한, 검증 누락)을 함께 찾음 |
+| 근본 원인 분석(Root Cause Analysis) | 공격 기법에 그치지 않고, 그것을 가능하게 한 기술적·조직적 원인과 통제 공백(승인 없는 원천, 넓은 권한, 검증 누락)을 함께 찾음 |
 | 타임라인 | 확인된 사실, 분석상 추정, 미확인 사항을 구분해 기록 |
 | 행위자 판단 | 내부 오류·내부자·외부 공격자 가능성을 증거로 좁힘 |
 
@@ -198,7 +198,7 @@ flowchart LR
 | 소프트웨어 취약점(Vulnerability) | 패치·구성 변경 → [AI Telemetry, Detection & Posture 3.8 취약점과 패치 관리](ai-telemetry-detection-posture.md#38-취약점과-패치-관리) |
 | 과도한 권한 | 도구 권한 축소, 위임 범위 재설계 |
 | 탈취된 자격 증명 | 폐기·재발급, 공격자가 만든 다른 자격 증명·신뢰 관계(Trust Relationship) 확인 |
-| 공격자의 지속성 장치 | 추가된 신원·키·예약 작업·변경된 구성 제거 |
+| 공격자의 지속성 장치(Persistence Mechanism) | 추가된 신원·키·예약 작업(Scheduled Task)·변경된 구성 제거 |
 
 - 근절 전에 찾은 지표·기법으로 **다른 모델·데이터셋·환경도 다시 검색**한다. 같은 원천에서 받은 다른 데이터셋이나 같은 반입 경로로 들어온 다른 모델이 영향받았을 수 있다 → [Incident Response 3.5 근절](../../security-fundamentals/security-operations/incident-response.md#35-근절).
 - 재학습·정제 후에도 오염의 모든 영향이 제거되었다고 단정하기 어렵다(확산 범위를 모르거나, 중복·파생 데이터가 있거나, 백도어가 시험에 드러나지 않을 수 있다). 제거 효과는 확인 가능한 데이터 범위와 시험 시나리오에 한정해 판단하고 잔여 위험(Residual Risk)을 기록한다 → [Data & Model Poisoning 5.3 시험과 대응](../llm-security/data-model-poisoning.md#53-시험과-대응).
@@ -207,7 +207,7 @@ flowchart LR
 
 | 시험 | 확인할 것 |
 |------|---------|
-| 회귀 평가 | 기준 평가 세트에서 성능·안전 지표가 출시 기준을 만족하는가 |
+| 회귀 평가(Regression Evaluation) | 기준 평가 세트에서 성능·안전 지표가 출시 기준을 만족하는가 |
 | 사고 재현 시험 | 사고를 일으킨 입력·경로가 더 이상 같은 결과를 내지 않는가 |
 | 보안 시험 | 같은 계열의 변형 공격에 견디는가 → [AI Security Testing](../ai-security-assessment/ai-security-testing.md) |
 | 구성 확인 | 모델·프롬프트·도구·가드레일 버전이 승인된 구성과 같은가 |
@@ -338,10 +338,10 @@ flowchart LR
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
 | *NIST SP 800-61 Rev. 3* | 사고 대응을 CSF 2.0 기반 위험 관리에 통합한 권고 |
-| *NIST SP 800-34 Rev. 1* | 정보시스템 비상 계획 지침(업무 영향 분석, 복구 전략, 대체 운영, 계획 시험) |
+| *NIST SP 800-34 Rev. 1* | 정보시스템 비상 계획(Contingency Planning) 지침(업무 영향 분석, 복구 전략, 대체 운영, 계획 시험) |
 | *NIST AI 100-2 E2025* | 적대적 머신러닝(Adversarial Machine Learning) 공격 분류와 용어 |
-| MITRE ATLAS | AI 시스템 대상 공격 전술·기법·사례. 조사와 사후 검토의 기법 정리 |
-| *ISO/IEC 27035* 시리즈 | 정보보안 사고 관리 국제표준. 유료 표준이므로 명칭·역할만 인용 |
+| MITRE ATLAS | AI 시스템 대상 공격 전술·기법·사례(Tactics, Techniques, and Case Studies). 조사와 사후 검토의 기법 정리 |
+| *ISO/IEC 27035* 시리즈 | 정보보안 사고 관리(Information Security Incident Management) 국제표준. 유료 표준이므로 명칭·역할만 인용 |
 | OWASP LLM Top 10 2026 | 사고 분류의 위협 출발점 |
 
 ## 관련 문서

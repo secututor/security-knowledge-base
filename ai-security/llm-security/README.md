@@ -26,16 +26,16 @@ flowchart LR
     O --> P["사용자·후속 시스템"]
 ```
 
-텍스트 설명: 사용자 입력과 지식 저장소에서 검색한 문서가 시스템 지시·대화 이력과 함께 컨텍스트로 조립되어 모델에 들어간다. 모델은 외부에서 받은 모델·어댑터와 학습·미세 조정(Fine-tuning) 데이터로 만들어진다. 모델의 출력은 화면 표시·데이터베이스 질의·명령 실행 같은 처리를 거쳐 사용자와 후속 시스템으로 가거나, 도구 호출(Tool Calling)로 외부 시스템을 움직이고 그 결과가 다시 컨텍스트로 들어온다. 각 지점마다 다른 위험이 생긴다. 이 그림은 설명용 모델이며 애플리케이션마다 구성 요소가 다르다.
+텍스트 설명: 사용자 입력과 지식 저장소(Knowledge base)에서 검색한 문서가 시스템 지시(System Prompt)·대화 이력과 함께 컨텍스트로 조립되어 모델에 들어간다. 모델은 외부에서 받은 모델·어댑터와 학습·미세 조정(Fine-tuning) 데이터로 만들어진다. 모델의 출력은 화면 표시·데이터베이스 질의·명령 실행 같은 처리를 거쳐 사용자와 후속 시스템으로 가거나, 도구 호출(Tool Calling)로 외부 시스템을 움직이고 그 결과가 다시 컨텍스트로 들어온다. 각 지점마다 다른 위험이 생긴다. 이 그림은 설명용 모델이며 애플리케이션마다 구성 요소가 다르다.
 
 | 지점 | 무엇이 잘못되는가 | 대표 위험 | 문서 |
 |------|------------------|-----------|:---:|
 | 사용자 입력 | 입력 속 지시가 개발자의 의도를 바꿈, 안전 정책 우회 | 프롬프트 인젝션(Prompt Injection), 정책 우회(Jailbreak) | [01](prompt-injection.md) |
-| 지식 저장소 | 검색 문서에 숨긴 지시, 권한 밖 문서 검색·테넌트 간 추론, 임베딩 공간을 이용한 검색 조작, 저장소의 장기 오염 | 간접 프롬프트 인젝션(Indirect Prompt Injection), 벡터·임베딩 약점, 데이터 포이즈닝(Data Poisoning) | [01](prompt-injection.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
-| 컨텍스트 | 숨겨 둔 시스템 제어 정보(시스템 지시·도구 스키마·내부 정책)나 보호해야 할 데이터가 출력·로그·관찰 가능한 특성으로 새어 나감 | 숨은 컨텍스트 노출, 민감 정보 노출 | [03](sensitive-information-disclosure.md), [06](hidden-context-exposure.md) |
-| 모델 | 외부 모델·어댑터·데이터셋의 변조, 학습·미세 조정 데이터 오염 | 공급망, 데이터·모델 포이즈닝 | [07](llm-supply-chain.md), [08](data-model-poisoning.md) |
-| 출력 처리 | 모델 출력이 검증 없이 HTML·질의·명령·경로로 들어감, 틀린 내용이 사실처럼 쓰임 | 부적절한 출력 처리, 오정보 | [02](improper-output-handling.md), [10](misinformation.md) |
-| 도구·에이전트 | 모델에 필요 이상의 기능·권한·자율성을 줌 | 과도한 권한 위임(Excessive Agency) | [04](excessive-agency.md) |
+| 지식 저장소 | 검색 문서에 숨긴 지시, 권한 밖 문서 검색·테넌트 간 추론, 임베딩 공간을 이용한 검색 조작, 저장소의 장기 오염 | 간접 프롬프트 인젝션(Indirect Prompt Injection), 벡터·임베딩 약점(Vector and Embedding Weaknesses), 데이터 포이즈닝(Data Poisoning) | [01](prompt-injection.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
+| 컨텍스트 | 숨겨 둔 시스템 제어 정보(시스템 지시·도구 스키마(Tool schema)·내부 정책)나 보호해야 할 데이터가 출력·로그·관찰 가능한 특성으로 새어 나감 | 숨은 컨텍스트 노출(Hidden Context Exposure), 민감 정보 노출(Sensitive Information Disclosure) | [03](sensitive-information-disclosure.md), [06](hidden-context-exposure.md) |
+| 모델 | 외부 모델·어댑터·데이터셋의 변조, 학습·미세 조정 데이터 오염 | 공급망, 데이터·모델 포이즈닝(Data and Model Poisoning) | [07](llm-supply-chain.md), [08](data-model-poisoning.md) |
+| 출력 처리 | 모델 출력이 검증 없이 HTML·질의·명령·경로로 들어감, 틀린 내용이 사실처럼 쓰임 | 부적절한 출력 처리(Improper Output Handling), 오정보(Misinformation) | [02](improper-output-handling.md), [10](misinformation.md) |
+| 도구·에이전트 | 모델에 필요 이상의 기능·권한·자율성을 줌 | 과도한 권한(Excessive Permissions) 위임(Excessive Agency) | [04](excessive-agency.md) |
 | 전체 | 요청·토큰·도구 호출을 제한 없이 쓰게 둠 | 제한 없는 자원 소비(Unbounded Consumption) | [09](unbounded-consumption.md) |
 
 ### 1.2 LLM 위험을 묶는 네 가지 질문
@@ -68,13 +68,13 @@ flowchart LR
 
 - 2026판은 2025판과 순번·명칭·범위가 다르다. 번호를 쓸 때는 항상 `:2026`까지 붙인다. 숨은 컨텍스트 노출(LLM08:2026)은 2025판의 System Prompt Leakage와 이어지지만 시스템 지시에 한정하지 않고 범위를 넓혔다.
 - 서로 가까워 보이는 항목을 합치지 않는다. 기준은 **노출되거나 오염된 것이 무엇인가**다.
-  - LLM02:2026은 보호해야 할 데이터(개인정보, 자격 증명(Credential), 학습 데이터(Training Data), 다른 세션의 데이터)의 노출을 학습 시점·추론 시점·파이프라인·관찰 가능한 특성(응답 시간·토큰 길이·로그 확률 등)에 걸쳐 다룬다. LLM08:2026은 사용자에게 공개하지 않는 시스템 제어 컨텍스트(시스템 지시, 개발자 지시, 도구 스키마, 내부 정책·필터링 기준·역할 정의·워크플로 규칙)의 무단 추출·추론·재구성을 다룬다. 시스템 지시에 넣은 API 키가 새면 두 항목에 모두 걸린다.
+  - LLM02:2026은 보호해야 할 데이터(개인정보, 자격 증명(Credential), 학습 데이터(Training Data), 다른 세션의 데이터)의 노출을 학습 시점·추론 시점·파이프라인·관찰 가능한 특성(응답 시간·토큰 길이·로그 확률(Log probabilities) 등)에 걸쳐 다룬다. LLM08:2026은 사용자에게 공개하지 않는 시스템 제어 컨텍스트(시스템 지시, 개발자 지시, 도구 스키마, 내부 정책·필터링 기준·역할 정의·워크플로 규칙)의 무단 추출·추론·재구성을 다룬다. 시스템 지시에 넣은 API 키가 새면 두 항목에 모두 걸린다.
   - LLM04:2026은 제3자 모델·데이터셋·어댑터·아티팩트·변환·병합 파이프라인 같은 공급망 구성 요소의 신뢰성과 무결성(Integrity)을, LLM05:2026은 학습·미세 조정·임베딩 생성·RAG 같은 데이터 처리 과정에서 생기는 지속적인 데이터·모델 오염과 백도어(Backdoor)를 다룬다. 학습 데이터에 한정하지 않으며, RAG 지식 저장소의 지속적 오염과 저장된 벡터의 오염도 포함한다. 공급망을 통해 백도어 모델이 들어오면 두 항목에 모두 해당한다(LLM04는 유입 경로, LLM05는 지속적 오염). 공급망 침해 경로, 데이터·모델의 오염, 검색 메커니즘 악용, 틀린 답의 생성은 서로 다른 분석 관점이므로 하나의 항목으로 억지로 합치지 않는다.
-  - LLM09:2026은 임베딩 공간과 유사도 검색 메커니즘을 악용하는 공격(검색 권한 누락에 따른 테넌트 간 추론, 임베딩 역추적, 색인 멤버십 추론(Membership Inference), 검색 방해, 특정 질의에 높은 유사도로 걸리게 만든 검색 시점 오염, 의미 캐시 오염)을 다룬다. 검색된 문서 속 악성 지시가 추론 시점에 모델 동작을 바꾸는 것은 LLM01:2026, 임베딩 모델의 학습 단계 오염과 RAG 지식 저장소·저장된 벡터의 지속적 오염은 LLM05:2026이다.
+  - LLM09:2026은 임베딩 공간과 유사도 검색(Similarity search) 메커니즘을 악용하는 공격(검색 권한 누락에 따른 테넌트 간 추론, 임베딩 역추적(Embedding Inversion), 색인 멤버십 추론(Membership Inference), 검색 방해, 특정 질의에 높은 유사도로 걸리게 만든 검색 시점 오염, 의미 캐시 오염)을 다룬다. 검색된 문서 속 악성 지시가 추론 시점에 모델 동작을 바꾸는 것은 LLM01:2026, 임베딩 모델의 학습 단계 오염과 RAG 지식 저장소·저장된 벡터의 지속적 오염은 LLM05:2026이다.
   - LLM05:2026과 LLM09:2026은 배타적이지 않다. 판단 기준은 "저장소에 문서를 넣었는가"가 아니라 **공격이 지속적인 데이터 오염을 일으키는가(LLM05), 임베딩 공간과 검색 메커니즘을 직접 악용하는가(LLM09)** 다. 특정 질의에 맞춰 최적화한 문서를 저장소에 계속 넣는 공격은 두 항목에 모두 해당한다.
-- LLM01:2026은 직접 입력뿐 아니라 검색 콘텐츠, 도구 출력, 이미지·음성·영상, 중간 추론 내용, 대화 이력과 영구 메모리, 도구 서버 출력 같은 경로를 포함하며, 정책 우회를 모델의 안전 정책을 위반하게 만드는 직접 프롬프트 인젝션의 하위 유형으로 다룬다.
-- LLM10:2026은 출력이 HTML·SQL·셸·파일 경로·요청 주소·터미널에 쓰일 때의 위험과 Markdown 이미지·링크 미리보기의 자동 외부 요청을 통한 반출을 다룬다. 외부 문서 속 지시가 모델에게 민감 정보를 이미지 주소에 넣게 하는 부분은 LLM01:2026, 그 출력을 클라이언트가 자동으로 렌더링해 요청을 보내는 부분은 LLM10:2026이다.
-- LLM03:2026은 과도한 기능·권한·자율성이 원인이 되어 예상하지 못했거나 조작된 출력이 위험한 도구 실행·외부 시스템 동작으로 이어지는 문제를 다룬다. 제3자 도구 서버·도구 레지스트리 같은 에이전트 공급망, 에이전트 간 통신, 에이전트 영구 메모리 오염(Memory Poisoning) 같은 에이전트 고유 위험은 OWASP Top 10 for Agentic Applications와 함께 본다. 두 목록은 일대일로 대응하지 않으며, 한 사건이 여러 항목에 동시에 걸칠 수 있다.
+- LLM01:2026은 직접 입력뿐 아니라 검색 콘텐츠, 도구 출력, 이미지·음성·영상, 중간 추론 내용, 대화 이력과 영구 메모리, 도구 서버 출력 같은 경로를 포함하며, 정책 우회를 모델의 안전 정책을 위반하게 만드는 직접 프롬프트 인젝션(Direct Prompt Injection)의 하위 유형으로 다룬다.
+- LLM10:2026은 출력이 HTML·SQL·셸·파일 경로·요청 주소·터미널에 쓰일 때의 위험과 Markdown 이미지·링크 미리보기(Link preview)의 자동 외부 요청을 통한 반출을 다룬다. 외부 문서 속 지시가 모델에게 민감 정보를 이미지 주소에 넣게 하는 부분은 LLM01:2026, 그 출력을 클라이언트가 자동으로 렌더링해 요청을 보내는 부분은 LLM10:2026이다.
+- LLM03:2026은 과도한 기능(Excessive Functionality)·권한·자율성이 원인이 되어 예상하지 못했거나 조작된 출력이 위험한 도구 실행·외부 시스템 동작으로 이어지는 문제를 다룬다. 제3자 도구 서버·도구 레지스트리 같은 에이전트 공급망(Agentic Supply Chain), 에이전트 간 통신(Inter-Agent Communication), 에이전트 영구 메모리 오염(Memory Poisoning) 같은 에이전트 고유 위험은 OWASP Top 10 for Agentic Applications와 함께 본다. 두 목록은 일대일로 대응하지 않으며, 한 사건이 여러 항목에 동시에 걸칠 수 있다.
 
 | 이 하위 영역의 주제 | OWASP Top 10 for Agentic Applications의 관련 항목 |
 |------------------|----------------------------------------------|
@@ -93,7 +93,7 @@ flowchart LR
 | LLM08 → LLM02 | 내부 정책·도구 스키마 노출 | 그 컨텍스트 속 API 키·개인정보 유출 |
 | LLM04 → LLM05 | 변조된 제3자 모델이 공급망으로 들어옴 | 모델 속 백도어의 지속적인 악성 동작 |
 | LLM09 ↔ LLM05 | 특정 질의에 맞춰 최적화한 문서로 검색 결과 조작(임베딩 공간 악용) | 그 문서가 지식 저장소에 남아 지속적 오염(두 항목 함께 적용) |
-| LLM03 → LLM06 | 과도한 도구 권한과 자율성 | 반복 호출·도구 연쇄로 자원·비용 폭증 |
+| LLM03 → LLM06 | 과도한 도구 권한과 자율성 | 반복 호출·도구 연쇄(Tool chaining)로 자원·비용 폭증 |
 | LLM07 → LLM04 | 존재하지 않는 패키지 추천 | 공격자가 그 이름을 선점해 악성 패키지 배포 |
 | LLM05·LLM09 → LLM07 | 지식 저장소 오염·검색 조작으로 틀린 근거가 검색됨 | 틀린 답이 신뢰되어 결정·행동으로 이어짐 |
 
@@ -113,14 +113,14 @@ flowchart LR
 
 | 순서 | 문서 | 핵심 내용 | OWASP 2026 | 과정 |
 |:---:|------|-----------|:---:|:---:|
-| 01 | [Prompt Injection](prompt-injection.md) | 지시와 데이터가 섞이는 구조, 직접·간접(검색 콘텐츠·도구 출력·메모리)·멀티모달 인젝션, 직접 인젝션의 하위 유형인 정책 우회, 입력 출처 표시·권한 분리·출력 검증 같은 여러 층의 방어, 시험 방법 | LLM01 | 핵심 |
-| 02 | [Improper Output Handling](improper-output-handling.md) | 모델 출력이 HTML·SQL(Structured Query Language)·셸 명령·파일 경로·요청 주소·터미널에 쓰일 때의 XSS(Cross-Site Scripting)·주입·코드 실행·경로 조작(Path Traversal)·SSRF(Server-Side Request Forgery)·제어 문자 악용, Markdown 이미지·링크 미리보기를 통한 데이터 반출, 출력 문맥별 검증·인코딩 | LLM10 | 핵심 |
-| 03 | [Sensitive Information Disclosure](sensitive-information-disclosure.md) | 개인정보·자격 증명·업무 데이터·학습 데이터의 노출을 네 시점으로 정리(학습 시점의 암기·추출, 추론 시점의 컨텍스트·다른 세션 데이터, 파이프라인의 파생 데이터·로그·관측 도구, 관찰 가능한 특성을 통한 추론), 단계별 보호 | LLM02 | 핵심 |
-| 04 | [Excessive Agency](excessive-agency.md) | 과도한 기능·권한·자율성, 도구 연결(MCP(Model Context Protocol) 등)의 과도한 권한과 사용자 권한 위임 문제(Confused Deputy 구조로 설명), 도구별 최소 권한(Least Privilege)·승인·격리. 도구 오용(ASI02)·신원과 권한 남용(ASI03)과 교차, 도구 서버 공급망(ASI04)·에이전트 간 통신(ASI07)·에이전트 메모리(ASI06)는 연결만 | LLM03 | 핵심 |
-| 05 | [Vector & Embedding Weaknesses](vector-embedding-weaknesses.md) | 검색 권한 누락과 테넌트 간 추론, 임베딩 역추적, 색인 멤버십 추론, 검색 방해, 임베딩 공간을 이용한 검색 시점 오염, 의미 캐시 오염, 다중 테넌트 색인 분리. 검색 문서 속 지시는 01, 지식 저장소·벡터의 지속적 오염은 08(두 측면이 함께 있으면 둘 다) | LLM09 | 핵심 |
+| 01 | [Prompt Injection](prompt-injection.md) | 지시와 데이터가 섞이는 구조, 직접·간접(검색 콘텐츠·도구 출력·메모리)·멀티모달 인젝션, 직접 인젝션(Direct injection)의 하위 유형인 정책 우회, 입력 출처 표시·권한 분리·출력 검증 같은 여러 층의 방어, 시험 방법 | LLM01 | 핵심 |
+| 02 | [Improper Output Handling](improper-output-handling.md) | 모델 출력이 HTML·SQL(Structured Query Language)·셸 명령·파일 경로·요청 주소·터미널에 쓰일 때의 XSS(Cross-Site Scripting)·주입·코드 실행·경로 조작(Path Traversal)·SSRF(Server-Side Request Forgery)·제어 문자(Control characters) 악용, Markdown 이미지·링크 미리보기를 통한 데이터 반출, 출력 문맥별 검증·인코딩 | LLM10 | 핵심 |
+| 03 | [Sensitive Information Disclosure](sensitive-information-disclosure.md) | 개인정보·자격 증명·업무 데이터·학습 데이터의 노출을 네 시점으로 정리(학습 시점의 암기·추출, 추론 시점의 컨텍스트·다른 세션 데이터, 파이프라인의 파생 데이터·로그·관측 도구(Observability tools), 관찰 가능한 특성을 통한 추론), 단계별 보호 | LLM02 | 핵심 |
+| 04 | [Excessive Agency](excessive-agency.md) | 과도한 기능·권한·자율성, 도구 연결(MCP:Model Context Protocol 등)의 과도한 권한과 사용자 권한 위임 문제(Confused Deputy 구조로 설명), 도구별 최소 권한(Least Privilege)·승인·격리. 도구 오용(ASI02)·신원과 권한 남용(ASI03)과 교차, 도구 서버 공급망(ASI04)·에이전트 간 통신(ASI07)·에이전트 메모리(ASI06)는 연결만 | LLM03 | 핵심 |
+| 05 | [Vector & Embedding Weaknesses](vector-embedding-weaknesses.md) | 검색 권한 누락과 테넌트 간 추론, 임베딩 역추적, 색인 멤버십 추론, 검색 방해, 임베딩 공간을 이용한 검색 시점 오염, 의미 캐시 오염, 다중 테넌트(Multi-tenant) 색인 분리. 검색 문서 속 지시는 01, 지식 저장소·벡터의 지속적 오염은 08(두 측면이 함께 있으면 둘 다) | LLM09 | 핵심 |
 | 06 | [Hidden Context Exposure](hidden-context-exposure.md) | 사용자에게 공개하지 않는 시스템 제어 컨텍스트(시스템 지시·개발자 지시·도구 스키마·내부 정책·필터링 기준·워크플로 규칙)의 추출·추론·재구성, 노출을 전제로 한 설계. 데이터 자체의 유출은 03 | LLM08 | 확장 |
-| 07 | [LLM Supply Chain](llm-supply-chain.md) | 사전 학습 모델·어댑터·데이터셋·직렬화 파일·변환·병합 파이프라인·배포 플랫폼의 공급망, 출처·무결성 확인, 구성 요소 목록, 존재하지 않는 패키지 이름 선점. 동적으로 연결하는 도구 서버·에이전트 공급망은 ASI04 Agentic Supply Chain Vulnerabilities와 교차 | LLM04 | 확장 |
-| 08 | [Data & Model Poisoning](data-model-poisoning.md) | 사전 학습·미세 조정·선호 학습·임베딩 모델·RAG 지식 저장소·저장된 벡터의 지속적 오염, 트리거 기반 백도어, LLM 맥락의 탐지와 대응 | LLM05 | 확장 |
+| 07 | [LLM Supply Chain](llm-supply-chain.md) | 사전 학습(Pre-training) 모델·어댑터·데이터셋·직렬화 파일·변환·병합 파이프라인·배포 플랫폼의 공급망, 출처·무결성 확인, 구성 요소 목록, 존재하지 않는 패키지 이름 선점(Package hallucination squatting). 동적으로 연결하는 도구 서버·에이전트 공급망은 ASI04 Agentic Supply Chain Vulnerabilities와 교차 | LLM04 | 확장 |
+| 08 | [Data & Model Poisoning](data-model-poisoning.md) | 사전 학습·미세 조정·선호 학습·임베딩 모델·RAG 지식 저장소·저장된 벡터의 지속적 오염, 트리거 기반 백도어(Trigger-based backdoor), LLM 맥락의 탐지와 대응 | LLM05 | 확장 |
 | 09 | [Unbounded Consumption](unbounded-consumption.md) | 가용성 저하, 지속하기 어려운 비용, 반복 호출·긴 입력·에이전트 반복·도구 연쇄에 의한 증폭, 질의 기반 모델 복제, 요청·토큰·비용 한도 | LLM06 | 확장 |
 | 10 | [Misinformation](misinformation.md) | 틀리거나 근거가 부족한 정보가 결정·자동화·에이전트 행동에 미치는 피해, 과신, 존재하지 않는 패키지·인용, 에이전트 간 오정보 전파, 근거 확인과 사람 검토 | LLM07 | 확장 |
 | 11 | [LLM Security in Practice](llm-security-in-practice.md) | 가드레일(Guardrail) 층 구성과 한계, LLM 애플리케이션 점검 방법, Web·Cloud·5G·업무 시스템 적용, 문서별 점검 질문 | — | 확장 |
@@ -186,8 +186,8 @@ flowchart LR
 | LLM 위험 목록 | OWASP Top 10 for LLM Applications 2026 | 1.3, [01](prompt-injection.md)~[10](misinformation.md) |
 | 검증 요구사항 | OWASP AISVS 1.01 | [11](llm-security-in-practice.md) |
 | 적대적 머신러닝 분류 | *NIST AI 100-2 E2025* — 생성형 AI 공격(직접·간접 프롬프트 인젝션 등)의 분류와 용어 | [01](prompt-injection.md), [05](vector-embedding-weaknesses.md), [08](data-model-poisoning.md) |
-| 생성형 AI 위험 | *NIST AI 600-1* — 생성형 AI 프로파일 | [03](sensitive-information-disclosure.md), [10](misinformation.md) |
-| 공격 기법 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례 지식베이스. 완전한 목록이 아님 | [01](prompt-injection.md)~[11](llm-security-in-practice.md) |
+| 생성형 AI 위험 | *NIST AI 600-1* — 생성형 AI 프로파일(Generative Artificial Intelligence Profile) | [03](sensitive-information-disclosure.md), [10](misinformation.md) |
+| 공격 기법 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례(Tactics, Techniques, and Case Studies) 지식베이스. 완전한 목록이 아님 | [01](prompt-injection.md)~[11](llm-security-in-practice.md) |
 | 방어 구현 지침 | OWASP Cheat Sheet Series(주제별 방어 지침 모음) | [01](prompt-injection.md)~[05](vector-embedding-weaknesses.md) |
 | 웹 출력 처리 | OWASP Top 10:2025, OWASP ASVS 5.0 | [02](improper-output-handling.md) |
 | 에이전트 위험 목록 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험(도구 오용, 신원(Identity)·권한 남용, 에이전트 공급망, 메모리·컨텍스트 오염, 에이전트 간 통신 등) | [04](excessive-agency.md), [07](llm-supply-chain.md) |
@@ -217,5 +217,5 @@ flowchart LR
 | Web | 모델 출력을 HTML·질의·명령에 쓸 때의 XSS·주입, 도구 호출의 API 인가(Authorization), 웹 페이지를 통한 간접 인젝션 → [Web & Application Security](../../security-fundamentals/web-app-security/README.md) |
 | Access Control | 사용자를 대신하는 에이전트의 위임 범위, RAG 검색의 문서 권한 → [Access Control in Practice 3.5 AI 에이전트와 RAG](../../security-fundamentals/access-control/access-control-in-practice.md#35-ai-에이전트와-rag) |
 | Security Operations | 프롬프트·응답·도구 호출 기록, 오남용과 이상 사용량 탐지 → [Security Logging](../../security-fundamentals/security-operations/security-logging.md) |
-| Cloud | 관리형 모델 서비스의 공동 책임, 모델 API 자격 증명, 사용량 한도와 비용 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | 관리형 모델 서비스의 공동 책임(Shared Responsibility), 모델 API 자격 증명, 사용량 한도와 비용 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 망 운영 자동화에 쓰이는 LLM·에이전트의 권한과 입력 경로 → [Telecom AI Security](../telecom-ai-security/README.md) |

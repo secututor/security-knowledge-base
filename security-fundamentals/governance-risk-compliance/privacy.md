@@ -29,7 +29,7 @@
 | 배송용 주소로 마케팅 분석 | 알리지 않은 목적의 이용 |
 | 여러 서비스의 이용 기록 결합 | 개인의 행동·성향을 추정하는 프로파일 생성 |
 | 탈퇴 후에도 데이터 보관 | 보관 필요가 없는 정보가 계속 위험에 노출 |
-| 자동화된 결정으로 대출 거절 | 이유를 알 수 없고 이의를 제기하기 어려움 |
+| 자동화된 결정(Automated Decision-making)으로 대출 거절 | 이유를 알 수 없고 이의를 제기하기 어려움 |
 
 - NIST는 개인에게 부정적 영향을 줄 수 있는 처리를 **문제 있는 데이터 처리(Problematic Data Action)** 로 설명한다(*NIST IR 8062*에서 출발해 NIST Privacy Framework에 반영). Privacy Framework는 개인정보 위험(Privacy Risk)을 "데이터 처리로 인해 개인이 문제를 겪을 가능성과 그 문제가 생겼을 때의 영향"으로 다룬다. 조직의 자산 손실이 아니라 개인에게 생기는 문제를 중심으로 보므로, 보안 위험 평가(Risk Assessment)만으로는 이 위험이 잡히지 않는다.
 
@@ -58,7 +58,7 @@ flowchart LR
 |-----------|----------|---------------------------|
 | 수집 제한 (Collection Limitation) | 적법·공정한 수단으로, 필요하면 본인이 알거나 동의한 상태에서 수집 | 적법성·공정성(Fairness)·투명성, 데이터 최소화(Data Minimization) |
 | 정보 정확성 (Data Quality) | 목적에 맞고 정확·완전·최신일 것 | 정확성 |
-| 목적 명확화 (Purpose Specification) | 수집 때 목적을 밝힘 | 목적 제한 |
+| 목적 명확화 (Purpose Specification) | 수집 때 목적을 밝힘 | 목적 제한(Purpose Limitation) |
 | 이용 제한 (Use Limitation) | 밝힌 목적 밖 이용·공개 금지(동의·법적 근거 예외) | 목적 제한 |
 | 안전성 확보 (Security Safeguards) | 분실·무단 접근·파괴·변경·공개에 대한 보호 | 무결성(Integrity)·기밀성(Confidentiality) |
 | 공개 (Openness) | 처리 방침과 관행을 공개 | 투명성 |
@@ -67,7 +67,7 @@ flowchart LR
 
 - GDPR은 여기에 **보관 기간 제한(Storage Limitation)** 을 별도 원칙으로 둔다.
 - 대응 관계는 이해를 돕는 정리이며, 두 체계의 원칙이 일대일로 같지는 않다.
-- 원칙을 개인정보 관리 프로그램의 점검 틀로 정리한 업계 자료로 GAPP(Generally Accepted Privacy Principles)가 있다. AICPA와 당시 캐나다 공인회계사회(CICA(Canadian Institute of Chartered Accountants), 현재 CPA Canada)가 만든 10개 원칙의 관리·평가 프레임워크로, 조직의 개인정보 정책·절차와 관리 수준을 점검하는 데 쓸 수 있으며 법적 의무나 강제 인증 기준이 아니다. AICPA는 GAPP를 갱신한 Privacy Management Framework를 냈으므로, 현재 AICPA의 프레임워크를 말할 때는 이를 기준으로 하고 GAPP는 이전 프레임워크로 구분한다. 클라우드 적용은 [Cloud Legal & Privacy 5.4 GAPP 원칙](../../cloud-security/posture-compliance/cloud-legal-privacy.md#54-gapp-원칙)에 있다.
+- 원칙을 개인정보 관리 프로그램의 점검 틀로 정리한 업계 자료로 GAPP(Generally Accepted Privacy Principles)가 있다. AICPA와 당시 캐나다 공인회계사회(CICA:Canadian Institute of Chartered Accountants, 현재 CPA Canada)가 만든 10개 원칙의 관리·평가 프레임워크로, 조직의 개인정보 정책·절차와 관리 수준을 점검하는 데 쓸 수 있으며 법적 의무나 강제 인증 기준이 아니다. AICPA는 GAPP를 갱신한 Privacy Management Framework를 냈으므로, 현재 AICPA의 프레임워크를 말할 때는 이를 기준으로 하고 GAPP는 이전 프레임워크로 구분한다. 클라우드 적용은 [Cloud Legal & Privacy 5.4 GAPP 원칙](../../cloud-security/posture-compliance/cloud-legal-privacy.md#54-gapp-원칙)에 있다.
 
 ### 3.2 처리 주체의 역할
 
@@ -78,7 +78,7 @@ flowchart LR
 | 공동 컨트롤러 (Joint Controller) | 둘 이상이 목적·수단을 함께 결정 | GDPR과 같은 독립된 공동 처리 역할·책임 배분 제도는 없다. 공동 처리 상황은 생길 수 있으며, 각자가 개인정보처리자인지, 제3자 제공인지 위탁인지를 실제 관계로 판단 |
 | 프로세서 (Processor) | 컨트롤러를 대신해 처리 | 수탁자 (업무 위탁을 받은 자) |
 | 하위 프로세서 (Sub-processor) | 프로세서가 다시 맡긴 프로세서 | 재수탁자 |
-| 개인정보 보호책임자 | 처리의 감독·자문 | GDPR의 DPO(Data Protection Officer)는 공공기관, 대규모 정기적·체계적 감시, 대규모 특수 범주 정보 처리 같은 조건에서 지정 의무. 한국은 개인정보처리자에게 개인정보 보호책임자 지정 의무. 두 역할의 요건과 업무는 같지 않다 |
+| 개인정보 보호책임자 | 처리의 감독·자문 | GDPR의 DPO(Data Protection Officer)는 공공기관, 대규모 정기적·체계적 감시(Regular and Systematic Monitoring), 대규모 특수 범주 정보(Special Categories of Personal Data) 처리 같은 조건에서 지정 의무. 한국은 개인정보처리자에게 개인정보 보호책임자 지정 의무. 두 역할의 요건과 업무는 같지 않다 |
 
 - 역할은 계약서의 이름이 아니라 **실제로 누가 목적과 수단을 정하는가**로 판단한다. 클라우드 사업자는 고객 지시에 따라 저장·백업·전송하면 보통 프로세서지만, 자기의 독립된 목적(광고, 자체 분석 등)으로 데이터를 쓰면 그 처리는 컨트롤러 역할이 문제될 수 있다. "서비스 개선" 같은 이름이 아니라 실제 목적·수단과 독립적 결정 권한으로 판단한다.
 - 위탁해도 컨트롤러의 책임은 남는다. 수탁자 선정·계약·관리·감독 의무가 생긴다 → [Risk Treatment 3.8 공유·전가의 함정](../threat-modeling/risk-treatment.md#38-공유전가의-함정)
@@ -89,11 +89,11 @@ flowchart LR
 | 법 | 적용 범위 (요약) | 특징 (요약) |
 |----|----------------|------------|
 | EU GDPR(General Data Protection Regulation) | EU 안 사업장의 활동과 관련된 처리(실제 처리가 EU 밖이어도), EU 밖 사업자가 EU에 있는 정보 주체에게 재화·서비스를 제공하거나 EU 안의 행동을 감시하는 처리. EU에서 접근할 수 있다는 사실만으로는 부족하고 EU를 대상으로 제공하려는 의도가 중요하다 | 처리에 법적 근거 필요, 강한 정보 주체 권리, 고위험 처리의 DPIA, 국외 이전 제한, 위반 유형별로 다른 과징금(일부 위반은 2천만 유로 또는 전 세계 연 매출 4% 중 높은 금액까지) |
-| 미국 캘리포니아주 CCPA(California Consumer Privacy Act) — CPRA(California Privacy Rights Act)로 개정 | 캘리포니아 소비자의 개인정보를 처리하는 영리 사업자 중 세 기준(물가 연동되는 연 매출 기준, 연간 10만 명 이상 소비자·가구 정보의 구매·판매·공유, 매출의 50% 이상을 개인정보 판매·공유에서 얻음) 중 하나 이상을 충족하는 사업자 | CPRA는 별도 법이 아니라 CCPA를 개정해 권리·의무를 넓히고 감독기관을 세운 법. 알 권리·삭제·정정, 판매·공유 거부(Opt-out), 민감 정보 이용 제한, 권리 행사에 따른 차별 금지, 감독기관 CPPA(California Privacy Protection Agency) |
-| 중국 PIPL(Personal Information Protection Law of the People's Republic of China) | 중국 안의 처리, 중국 밖에서 중국 안의 개인에게 상품·서비스를 제공하거나 행동을 분석·평가하는 처리 등 | 민감 정보 처리의 별도 동의와 엄격한 보호 조치, 개인정보 보호 영향 평가, 국외 이전 시 보안 평가·인증·표준 계약 같은 경로와 별도 동의·고지(별개 요건). 하위 규정에 일정 유형의 면제·간소화 기준이 있어 모든 이전이 세 절차를 거치는 것은 아니다 |
-| 남아공 POPIA(Protection of Personal Information Act) | 남아공에 주소를 둔 Responsible Party의 처리, 남아공 밖의 Responsible Party라도 남아공 안의 처리 수단을 쓰는 처리(단순 통과는 예외) | 적법 처리의 8개 조건, 살아 있는 자연인과 기존 법인의 정보 모두 보호, 감독기관 Information Regulator |
-| 캐나다 PIPEDA(Personal Information Protection and Electronic Documents Act) | 상업 활동에서 처리되는 개인정보에 적용되는 연방 민간 부문 법. 실질적으로 유사하다고 인정된 주 법이 있으면 그 주 안의 민간 활동에는 주 법이 적용될 수 있지만, 연방 규제 사업과 주·국경을 넘는 상업 활동에는 PIPEDA가 계속 적용된다 | 캐나다 표준협회 모델 코드에서 온 10개 공정 정보 원칙(책임성, 목적 식별, 동의, 수집 제한, 이용·공개·보유 제한, 정확성, 보호 조치, 개방성, 개인 접근, 준수 이의 제기), 의미 있는 동의(수집·이용·공개의 성격·목적·결과를 이해할 수 있어야 함), 준수 감독과 민원 조사는 캐나다 개인정보보호위원회(Office of the Privacy Commissioner of Canada) |
-| 인도 DPDP Act(Digital Personal Data Protection Act, 2023) | 인도 안에서 디지털 형태로 수집되거나 비디지털로 수집된 뒤 디지털화된 개인정보의 처리, 인도 밖의 처리라도 인도 안의 정보 주체(Data Principal)에게 재화·서비스를 제공하는 활동과 관련된 처리. 개인적·가정적 목적의 처리 등 적용 제외가 있다 | 동의와 법이 정한 특정 정당한 이용(Certain Legitimate Uses — GDPR의 정당한 이익과 같은 근거가 아님)을 처리 근거로 둠, Data Fiduciary(단독 또는 공동으로 목적·수단 결정)·Data Processor(Data Fiduciary를 대신해 처리) 용어, 감독기관 Data Protection Board of India. 2025년 11월 시행 통지에 따라 조항별로 단계 시행되며 처리 의무의 상당 부분은 2027년 5월 시행 예정 |
+| 미국 캘리포니아주 CCPA(California Consumer Privacy Act) — CPRA(California Privacy Rights Act)로 개정 | 캘리포니아 소비자의 개인정보를 처리하는 영리 사업자 중 세 기준(물가 연동되는 연 매출 기준, 연간 10만 명 이상 소비자·가구 정보의 구매·판매·공유, 매출의 50% 이상을 개인정보 판매·공유에서 얻음) 중 하나 이상을 충족하는 사업자 | CPRA는 별도 법이 아니라 CCPA를 개정해 권리·의무를 넓히고 감독기관을 세운 법. 알 권리(Right to Know)·삭제·정정, 판매·공유 거부(Opt-out), 민감 정보 이용 제한(Right to Limit Use of Sensitive Personal Information), 권리 행사에 따른 차별 금지(Non-discrimination), 감독기관 CPPA(California Privacy Protection Agency) |
+| 중국 PIPL(Personal Information Protection Law of the People's Republic of China) | 중국 안의 처리, 중국 밖에서 중국 안의 개인에게 상품·서비스를 제공하거나 행동을 분석·평가하는 처리 등 | 민감 정보 처리의 별도 동의(Separate Consent)와 엄격한 보호 조치, 개인정보 보호 영향 평가(Personal Information Protection Impact Assessment), 국외 이전 시 보안 평가(Security Assessment)·인증·표준 계약 같은 경로와 별도 동의·고지(별개 요건). 하위 규정에 일정 유형의 면제·간소화 기준이 있어 모든 이전이 세 절차를 거치는 것은 아니다 |
+| 남아공 POPIA(Protection of Personal Information Act) | 남아공에 주소를 둔 Responsible Party의 처리, 남아공 밖의 Responsible Party라도 남아공 안의 처리 수단을 쓰는 처리(단순 통과는 예외) | 적법 처리의 8개 조건(Conditions for Lawful Processing), 살아 있는 자연인과 기존 법인의 정보 모두 보호, 감독기관 Information Regulator |
+| 캐나다 PIPEDA(Personal Information Protection and Electronic Documents Act) | 상업 활동에서 처리되는 개인정보에 적용되는 연방 민간 부문 법. 실질적으로 유사하다고 인정된 주 법이 있으면 그 주 안의 민간 활동에는 주 법이 적용될 수 있지만, 연방 규제 사업과 주·국경을 넘는 상업 활동에는 PIPEDA가 계속 적용된다 | 캐나다 표준협회 모델 코드(CSA Model Code for the Protection of Personal Information)에서 온 10개 공정 정보 원칙(책임성, 목적 식별(Identifying Purposes), 동의, 수집 제한, 이용·공개·보유 제한, 정확성, 보호 조치, 개방성, 개인 접근, 준수 이의 제기(Challenging Compliance)), 의미 있는 동의(수집·이용·공개의 성격·목적·결과를 이해할 수 있어야 함), 준수 감독과 민원 조사는 캐나다 개인정보보호위원회(Office of the Privacy Commissioner of Canada) |
+| 인도 DPDP Act(Digital Personal Data Protection Act, 2023) | 인도 안에서 디지털 형태로 수집되거나 비디지털로 수집된 뒤 디지털화된 개인정보의 처리, 인도 밖의 처리라도 인도 안의 정보 주체(Data Principal)에게 재화·서비스를 제공하는 활동과 관련된 처리. 개인적·가정적 목적의 처리 등 적용 제외가 있다 | 동의와 법이 정한 특정 정당한 이용(Certain Legitimate Uses — GDPR의 정당한 이익(Legitimate Interests)과 같은 근거가 아님)을 처리 근거로 둠, Data Fiduciary(단독 또는 공동으로 목적·수단 결정)·Data Processor(Data Fiduciary를 대신해 처리) 용어, 감독기관 Data Protection Board of India. 2025년 11월 시행 통지에 따라 조항별로 단계 시행되며 처리 의무의 상당 부분은 2027년 5월 시행 예정 |
 | 한국 개인정보 보호법(PIPA:Personal Information Protection Act) | 업무를 목적으로 개인정보파일을 운용하기 위해 개인정보를 처리하는 공공기관·법인·단체·개인 | 수집·이용·제공의 법적 근거(동의 외 근거 포함), 위탁 관리·감독, 가명정보, 개인정보 보호책임자, 국외 이전 요건, 유출 통지·신고, 감독기관 개인정보보호위원회 |
 
 - 미국에는 민간 부문의 개인정보 처리를 전반적으로 규율하는 단일 연방 포괄법이 없고, HIPAA(Health Insurance Portability and Accountability Act, 의료)·GLBA(Gramm-Leach-Bliley Act, 금융)·COPPA(Children's Online Privacy Protection Act, 아동)·FERPA(Family Educational Rights and Privacy Act, 교육 — 미국 연방 교육부가 운영하는 프로그램의 자금을 받는 교육기관이 보유한, 법이 정의한 교육 기록과 학생·보호자의 권리) 같은 분야별 연방법과 여러 주의 개인정보 보호법이 함께 적용된다. 캘리포니아주 법은 대표적인 주법이다.
@@ -105,7 +105,7 @@ flowchart LR
 
 | 권리 | 내용 (요약) | 시스템에 필요한 것 |
 |------|-----------|------------------|
-| 열람 (Access) | 내 정보를 보고 사본을 받음 | 개인별 데이터 위치 파악, 본인 확인 |
+| 열람 (Access) | 내 정보를 보고 사본을 받음 | 개인별 데이터 위치 파악, 본인 확인(Identity Verification) |
 | 정정 (Rectification) | 틀린 정보 수정 | 원본과 사본(분석 DB 등) 동기화 |
 | 삭제 (Erasure) | 정보 삭제 요구 (법적 보존(Legal Hold) 의무 등 예외) | 백업·로그·위탁사 포함한 삭제 범위, 예외 판단 |
 | 처리 제한·정지 (Restriction) | 처리를 멈추게 함 | 데이터에 처리 정지 표시 |
@@ -114,7 +114,7 @@ flowchart LR
 | 자동화된 결정 관련 | 완전히 자동화된 결정이 권리·의무에 중대한 영향을 줄 때 거부·설명·사람의 검토 요구(GDPR, 한국 법 모두 이런 조건과 예외를 둠) | 결정 근거 기록, 사람 검토 경로 |
 
 - 권리의 이름·범위·예외·응답 기한은 법마다 다르다. 위 표는 여러 법에서 보이는 권리의 묶음이며, 이동권·자동화된 결정 관련 권리·판매·공유 거부권은 모든 법에 같은 형태로 있지 않다.
-- 처리 주체는 요청자가 본인이나 적법한 대리인인지 적절히 확인한다. 확인이 약하면 권리 요청이 남의 정보를 빼내는 공격 경로가 된다. 반대로 확인 절차가 권리 행사를 과도하게 막거나, 확인을 이유로 불필요한 정보를 더 모으면 안 된다. GDPR도 신원(Identity)에 합리적 의심이 있을 때 추가 정보를 요청할 수 있게 한다.
+- 처리 주체는 요청자가 본인이나 적법한 대리인(Authorized Agent)인지 적절히 확인한다. 확인이 약하면 권리 요청이 남의 정보를 빼내는 공격 경로가 된다. 반대로 확인 절차가 권리 행사를 과도하게 막거나, 확인을 이유로 불필요한 정보를 더 모으면 안 된다. GDPR도 신원(Identity)에 합리적 의심이 있을 때 추가 정보를 요청할 수 있게 한다.
 
 ### 3.5 국외 이전
 
@@ -130,8 +130,8 @@ flowchart LR
 | 정보 주체 동의·예외 | 본인 동의나 법이 정한 예외 |
 
 - 어떤 경로를 인정하는지, 적용 대상과 추가 보호 조치는 법마다 다르다. 동의만으로 모든 이전 요건이 충족되는 것도 아니다. 중국 PIPL은 이전 경로와 별도 동의를 각각 요구하는 구조이고, 한국 개인정보 보호법은 별도 동의, 법률·조약상 근거, 계약 이행을 위한 일정한 처리 위탁·보관, 인증, 보호 수준이 실질적으로 동등하다는 개인정보보호위원회의 인정 같은 자체 허용 요건을 둔다.
-- 무엇이 이전인지도 법마다 기준이 있다. GDPR에 대해 EDPB(European Data Protection Board) 지침은 GDPR이 적용되는 컨트롤러·프로세서가 제3국의 다른 컨트롤러·프로세서에게 개인정보를 공개하거나 이용 가능하게 하는 경우를 이전으로 보며, 같은 컨트롤러 직원이 해외 출장 중 내부 시스템에 접근하는 경우는 이전으로 보지 않는 예를 든다.
-- 이전 경로를 갖춰도 수령 국가의 정부 접근 같은 위험은 남을 수 있어, 암호화·키 관리(Key Management) 같은 보완 조치를 함께 검토한다 → [Legal, Regulatory & Investigations 3.4 국경 간 데이터 이전](legal-regulatory-investigations.md#34-국경-간-데이터-이전)
+- 무엇이 이전인지도 법마다 기준이 있다. GDPR에 대해 EDPB(European Data Protection Board) 지침은 GDPR이 적용되는 컨트롤러·프로세서가 제3국(Third Country)의 다른 컨트롤러·프로세서에게 개인정보를 공개하거나 이용 가능하게 하는 경우를 이전으로 보며, 같은 컨트롤러 직원이 해외 출장 중 내부 시스템에 접근하는 경우는 이전으로 보지 않는 예를 든다.
+- 이전 경로를 갖춰도 수령 국가의 정부 접근 같은 위험은 남을 수 있어, 암호화·키 관리(Key Management) 같은 보완 조치(Supplementary Measures)를 함께 검토한다 → [Legal, Regulatory & Investigations 3.4 국경 간 데이터 이전](legal-regulatory-investigations.md#34-국경-간-데이터-이전)
 
 ### 3.6 영향 평가
 
@@ -140,7 +140,7 @@ flowchart LR
 | 이름 | 성격 (요약) |
 |------|-----------|
 | PIA(Privacy Impact Assessment) | 개인정보 처리의 영향과 위험을 평가하는 일반 개념. 모든 PIA가 같은 표준 절차를 따르지 않으며 조직·국가마다 범위와 절차가 다름 |
-| DPIA(Data Protection Impact Assessment) | GDPR이 정한 평가. 처리가 개인의 권리·자유에 높은 위험을 초래할 가능성이 있을 때 처리 전에 수행. 위험을 충분히 줄이지 못하면 감독기관과 사전 협의 |
+| DPIA(Data Protection Impact Assessment) | GDPR이 정한 평가. 처리가 개인의 권리·자유에 높은 위험을 초래할 가능성이 있을 때 처리 전에 수행. 위험을 충분히 줄이지 못하면 감독기관과 사전 협의(Prior Consultation) |
 | 개인정보 영향평가 (한국) | 개인정보 보호법에 따른 평가. 일정 기준(정보 주체 수, 민감·고유식별정보 여부, 다른 파일과의 연계 등)에 해당하는 개인정보파일을 운용하는 공공기관에 법정 의무. 민간에는 같은 법정 의무가 일반적으로 없고 자율 PIA로 수행 |
 | 개인정보 보호 영향 평가 (중국 PIPL) | 민감 정보 처리, 자동화된 의사결정, 처리 위탁·제공·공개, 국외 제공, 개인의 권리·이익에 중대한 영향을 주는 처리 등 법이 정한 경우에 사전 수행 |
 
@@ -149,7 +149,7 @@ flowchart LR
 | 항목 | 질문 |
 |------|------|
 | 처리 설명 | 무엇을, 왜, 어떻게, 누구와, 얼마나 오래 처리하는가? |
-| 필요성·비례성 | 목적에 꼭 필요한 정보와 처리인가? 덜 침해적인 방법은 없는가? |
+| 필요성·비례성(Necessity and Proportionality) | 목적에 꼭 필요한 정보와 처리인가? 덜 침해적인 방법은 없는가? |
 | 위험 식별 | 정보 주체에게 어떤 문제가 생길 수 있는가? (유출뿐 아니라 목적 외 이용, 추적, 차별) |
 | 대응 조치 | 최소화, 가명 처리(Pseudonymization), 접근 통제, 보관 기간 단축, 투명성 강화 |
 | 잔여 위험(Residual Risk)과 승인 | 남은 위험은 무엇이고 누가 승인하는가? |
@@ -178,9 +178,9 @@ flowchart LR
 | 기법 | 내용 | 법적 지위 (일반적) |
 |------|------|-------------------|
 | 가명 처리 (Pseudonymization) | 추가 정보(대응표·키) 없이는 특정 개인을 알아볼 수 없게 처리하고, 추가 정보는 분리해 보호 | 추가 정보로 다시 식별할 수 있어 **여전히 개인정보**로 본다 (GDPR, 한국 가명정보). 다만 한국 법처럼 가명정보에 일부 권리·통지 규정의 적용을 배제하는 법도 있어, 개인정보라는 것과 모든 규정이 똑같이 적용된다는 것은 다르다 |
-| 익명 처리 (Anonymization) | 합리적으로 쓰일 가능성이 있는 수단(시간·비용·기술 고려)으로도 다시 식별할 수 없게 처리 | 해당 법의 익명 처리 기준(GDPR, 한국 개인정보 보호법 등)을 충족하면 적용 대상에서 벗어날 수 있다. 재식별 가능성이 남으면 익명이 아니다 |
+| 익명 처리 (Anonymization) | 합리적으로 쓰일 가능성이 있는 수단(시간·비용·기술 고려)으로도 다시 식별할 수 없게 처리 | 해당 법의 익명 처리 기준(GDPR, 한국 개인정보 보호법 등)을 충족하면 적용 대상에서 벗어날 수 있다. 재식별(Re-identification) 가능성이 남으면 익명이 아니다 |
 | 토큰화 (Tokenization) | 원래 값을 의미 없는 대체값으로 바꾸고 원래 값은 별도 보관 | 대응 관계가 남아 있으면 가명 처리에 가깝다 |
-| 차분 프라이버시 (Differential Privacy) | 개인의 데이터 포함 여부가 분석 결과에 미치는 영향을 수학적으로 제한. 잡음 추가가 대표 방식이지만 잡음만으로 보장되지는 않고, 알고리즘과 파라미터(Privacy Budget ε·δ)가 정의된 조건을 충족해야 한다 | 기법이며 그 자체가 법적 지위를 정하지 않음 |
+| 차등 프라이버시 (Differential Privacy) | 개인의 데이터 포함 여부가 분석 결과에 미치는 영향을 수학적으로 제한. 잡음 추가가 대표 방식이지만 잡음만으로 보장되지는 않고, 알고리즘과 파라미터(Privacy Budget ε·δ)가 정의된 조건을 충족해야 한다 | 기법이며 그 자체가 법적 지위를 정하지 않음 |
 
 - 이름만 지운 데이터도 나이·우편번호·성별 같은 준식별자(Quasi-identifier)를 결합하면 다시 식별될 수 있다. 익명 처리 여부는 결합 가능한 다른 데이터까지 고려해 판단한다.
 - 가명 처리에 쓴 키·대응표는 별도로 분리해 보호한다 → [Key Management](../cryptography/key-management.md)
@@ -217,7 +217,7 @@ flowchart LR
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | "혹시 쓸지 몰라" 필요 없는 항목까지 수집 | 유출 시 피해 확대, 목적 외 수집 위반 | 항목별 목적·근거 확인, 최소 수집 |
-| 개인정보가 디버그 로그·분석 도구로 흘러감 | 통제 밖 사본 증가, 보관 기간 위반 | 로그 마스킹, 수집 단계 필터, 데이터 흐름도 |
+| 개인정보가 디버그 로그·분석 도구로 흘러감 | 통제 밖 사본 증가, 보관 기간 위반 | 로그 마스킹, 수집 단계 필터, 데이터 흐름도(DFD:Data Flow Diagram) |
 | 보관 기간을 정하지 않음 | 탈퇴·목적 종료 후에도 보관 | 항목별 보관 기간, 자동 파기 |
 | 삭제 요청을 운영 DB에만 반영 | 백업·복제본·위탁사에 남음 | 삭제 범위 정의, 백업 만료 정책, 위탁사 전파 |
 | 권리 요청의 본인 확인이 약함 | 남의 정보를 열람 요청으로 빼냄 | 기존 인증 수단 기반 확인, 고위험 요청 추가 확인 |
@@ -244,10 +244,10 @@ GDPR에서 개인정보 처리는 아래 근거 중 하나 이상이 있어야 �
 | 법적 의무 (Legal Obligation) | 세법에 따른 거래 기록 보관 |
 | 생명에 관한 이익 (Vital Interests) | 응급 상황의 의료 정보 처리 |
 | 공익 업무·공적 권한 (Public Task) | 공공기관의 법정 업무 |
-| 정당한 이익 (Legitimate Interests) | 부정 거래 탐지. 정보 주체의 이익·권리와 비교 형량이 필요 |
+| 정당한 이익 (Legitimate Interests) | 부정 거래 탐지. 정보 주체의 이익·권리와 비교 형량(Balancing Test)이 필요 |
 
 - 동의는 여러 근거 중 하나일 뿐이다. 계약 이행에 필요한 처리를 "동의"로 받으면 철회 시 서비스를 할 수 없는 모순이 생긴다.
-- 특수 범주 정보(인종·민족, 정치적 견해, 종교·신념, 노동조합 가입, 유전 정보, 개인을 고유하게 식별하기 위해 처리하는 생체 정보, 건강, 성생활·성적 지향)는 위 근거와 함께 별도의 추가 조건을 충족해야 한다. 동의를 근거로 하면 명시적 동의가 필요할 수 있다.
+- 특수 범주 정보(인종·민족, 정치적 견해, 종교·신념, 노동조합 가입, 유전 정보, 개인을 고유하게 식별하기 위해 처리하는 생체 정보, 건강, 성생활·성적 지향)는 위 근거와 함께 별도의 추가 조건을 충족해야 한다. 동의를 근거로 하면 명시적 동의(Explicit Consent)가 필요할 수 있다.
 - 한국 개인정보 보호법도 동의 외에 법률상 근거, 계약 이행, 정당한 이익 등 수집·이용·제공의 근거를 따로 정한다. 항목·문언·요건이 GDPR과 같지 않아 그대로 대입하지 않는다.
 
 ### 5.2 Privacy by Design의 7원칙
@@ -274,7 +274,7 @@ NIST Privacy Framework는 개인정보 위험을 관리하는 자발적 프레�
 |----------------|-----------------|
 | Identify-P | 처리 목록·데이터 흐름, 사업 환경, 개인정보 위험 평가 |
 | Govern-P | 개인정보 위험 관리(Risk Management)의 정책·역할·책임·감독·위험 관리 전략 |
-| Control-P | 개인과 조직이 데이터를 관리할 수 있게 하는 처리 관리(처리 정책, 데이터 관리, 비식별·분리 처리 등) |
+| Control-P | 개인과 조직이 데이터를 관리할 수 있게 하는 처리 관리(처리 정책, 데이터 관리, 비식별(De-identification)·분리 처리 등) |
 | Communicate-P | 처리 방식에 대한 투명성과 소통 |
 | Protect-P | 데이터 처리 보호 조치(접근 통제, 인증, 데이터 보안, 보호 기술 등) |
 
@@ -284,7 +284,7 @@ NIST Privacy Framework는 개인정보 위험을 관리하는 자발적 프레�
 
 ### 5.4 NIST 개인정보 공학 목표
 
-*NIST IR 8062*는 개인정보 공학의 설계 목표를 셋으로 제시한다. 보안의 기밀성·무결성·가용성(Availability)과 일대일로 대응하는 개념이 아니라, 정보보안과 보완적으로 적용하는 별도의 목표다.
+*NIST IR 8062*는 개인정보 공학(Privacy Engineering)의 설계 목표를 셋으로 제시한다. 보안의 기밀성·무결성·가용성(Availability)과 일대일로 대응하는 개념이 아니라, 정보보안과 보완적으로 적용하는 별도의 목표다.
 
 | 목표 | 뜻 (요약) | 설계 예 |
 |------|----------|--------|

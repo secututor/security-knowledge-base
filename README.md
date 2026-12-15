@@ -15,7 +15,7 @@ NIST·IETF·ISO/IEC·3GPP 같은 표준과 OWASP·CSA·ENISA 등의 지침, 연�
 - **[AI Security](ai-security/README.md)** — AI 보안 (LLM 보안, ML 보안, AI 거버넌스)
 - **[PQC Security](pqc-security/README.md)** — 양자 전환 보안 (양자 위협과 시점 판단, 표준·정책, 프로토콜·PKI 적용, 전환 실무, 영역별 적용, 준비도 점검)
 - **[5G Security](5g-security/README.md)** — 5G 이동통신망 보안 (3GPP 표준·ENISA·NIST·CISA·논문 교차 정리)
-  - **[Fundamentals](5g-security/fundamentals/README.md)** — 5G 보안 개념/원리 (키 계층, SUCI, NAS/RRC 등)
+  - **[Fundamentals](5g-security/fundamentals/README.md)** — 5G 보안 개념/원리 (키 계층(Key Hierarchy), SUCI, NAS/RRC 등)
   - **[Security Risks](5g-security/security-risks/README.md)** — 위협/취약점(Vulnerability) 카탈로그 (UE·인증·RAN·코어·SBA·슬라이싱·NFV·O-RAN·V2X 등)
   - **[References](5g-security/references/README.md)** — 표준·기관 가이드라인·논문 정의 (3GPP/O-RAN, ENISA, NIST·CISA, Papers)
 

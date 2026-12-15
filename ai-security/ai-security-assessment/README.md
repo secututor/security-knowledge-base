@@ -6,7 +6,7 @@ AI 시스템을 **정해진 범위와 기준으로 평가하고, 통제가 실�
 앞선 하위 영역이 AI 시스템의 구조와 위협, 방어를 설명했다면, 이 하위 영역은 그 방어가 **실제 시스템에서 작동하는지 확인하는 방법**을 다룬다. AI 시스템의 평가는 일반 소프트웨어와 달리 출력이 확률적이고, 동작이 코드뿐 아니라 데이터와 모델 가중치(Weight)로 정해지며, 사업자의 모델을 호출하는 경우 모델이 평가자 모르게 바뀔 수 있다. 그래서 "한 번 시험해서 통과했다"가 "안전하다"를 뜻하지 않는다.
 중심 질문은 **무엇을 평가하는가, 어떤 기준으로 확인하는가, 실제로 뚫리는가, 그 결과를 누가 어떻게 결정하는가**다.
 
-> 위험 평가(Risk Assessment)·위협 모델링(Threat Modeling)·보안 시험의 일반 개념은 [Threat Modeling](../../security-fundamentals/threat-modeling/README.md)과 [Secure Development](../../security-fundamentals/secure-development/README.md)에 있다. 이 하위 영역은 그 개념이 **AI 시스템에서 어떻게 달라지는가**를 다룬다.
+> 위험 평가(Risk Assessment)·위협 모델링(Threat Modeling)·보안 시험(Security Testing)의 일반 개념은 [Threat Modeling](../../security-fundamentals/threat-modeling/README.md)과 [Secure Development](../../security-fundamentals/secure-development/README.md)에 있다. 이 하위 영역은 그 개념이 **AI 시스템에서 어떻게 달라지는가**를 다룬다.
 > 모델 성능과 신뢰성의 평가(정확도·환각(Hallucination)·드리프트(Drift) 측정)는 [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md)에, LLM 애플리케이션의 위험별 시험은 [LLM Security](../llm-security/README.md)의 각 문서에 있다. 이 하위 영역은 그것들을 **하나의 평가 활동으로 묶는 방법**을 다룬다.
 
 ---
@@ -17,13 +17,13 @@ AI 시스템을 **정해진 범위와 기준으로 평가하고, 통제가 실�
 
 | 활동 | 질문 | 대표 활동 | 문서 |
 |------|------|-----------|:---:|
-| 평가 기초 (Assessment Fundamentals) | 무엇을, 어느 범위에서, 어떤 증거로 평가하는가? | 평가 활동의 구분, 범위와 책임 경계, 접근 수준, 증거와 비결정적 결과의 기록, 재평가 트리거, 안전한 수행 | [01](ai-security-assessment-fundamentals.md) |
-| 위협 모델링 (Threat Modeling) | 어디로 들어와 무엇이 위험한가? | 구성 패턴별 데이터 흐름도, 위협 도출 기법의 선택, 성립 조건과 우선순위, 위협을 점검 항목과 시험 시나리오로 옮기기 | [02](ai-threat-modeling.md) |
-| 요구사항 검증 (Verification) | 통제가 기준 요구사항을 충족하는가? | AISVS의 구조·검증 수준, 시스템 위험에 맞는 수준 선택, 요구사항을 점검 항목으로 쓰는 방법 | [03](ai-security-verification-standard.md) |
-| 보안 시험 (Security Testing) | 통제가 실제 입력에서 작동하는가? | 기능·성능·부하·스트레스 시험, 가드레일(Guardrail) 시험, 적대적 시험, 반복·회귀 시험 | [04](ai-security-testing.md) |
+| 평가 기초 (Assessment Fundamentals) | 무엇을, 어느 범위에서, 어떤 증거로 평가하는가? | 평가 활동의 구분, 범위와 책임 경계, 접근 수준, 증거와 비결정적(Non-deterministic) 결과의 기록, 재평가 트리거, 안전한 수행 | [01](ai-security-assessment-fundamentals.md) |
+| 위협 모델링 (Threat Modeling) | 어디로 들어와 무엇이 위험한가? | 구성 패턴별 데이터 흐름도(DFD:Data Flow Diagram), 위협 도출 기법의 선택, 성립 조건과 우선순위, 위협을 점검 항목과 시험 시나리오로 옮기기 | [02](ai-threat-modeling.md) |
+| 요구사항 검증 (Verification) | 통제가 기준 요구사항을 충족하는가? | AISVS의 구조·검증 수준(Verification Level), 시스템 위험에 맞는 수준 선택, 요구사항을 점검 항목으로 쓰는 방법 | [03](ai-security-verification-standard.md) |
+| 보안 시험 (Security Testing) | 통제가 실제 입력에서 작동하는가? | 기능·성능·부하·스트레스 시험(Functional, Performance, Load, and Stress Testing), 가드레일(Guardrail) 시험, 적대적 시험(Adversarial Testing), 반복·회귀 시험(Regression Testing) | [04](ai-security-testing.md) |
 | 레드팀 (Red Teaming) | 공격자가 목표를 이룰 수 있는가? | 범위·목표·교전 규칙(Rules of Engagement), 모델 수준과 시스템 수준, 시나리오 설계, AI 보조 도구 | [05](ai-red-teaming.md) |
 | 점검 (Checklist Review) | 영역별로 무엇을 확인해야 하는가? | 영역별 점검 항목과 통과 기준, 기준 자료 연결, 증거 유형, 자동·수동 구분 | [06](ai-security-checklist.md) |
-| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 발견사항 분류, 보안 취약점(Vulnerability)과 모델 한계의 구분, 프레임워크 대응, 증거와 재현 단계, 완화 검증, 보고 대상별 소통 | [07](ai-assessment-report.md) |
+| 보고 (Reporting) | 결과를 어떻게 결정으로 잇는가? | 발견사항(Finding) 분류, 보안 취약점(Vulnerability)과 모델 한계의 구분, 프레임워크 대응, 증거와 재현 단계, 완화 검증, 보고 대상별 소통 | [07](ai-assessment-report.md) |
 
 - 일곱 활동은 이 지식베이스가 문서 배치를 위해 나눈 관점이며, 특정 표준의 공식 단계가 아니다. 실제 평가에서는 시험 결과가 위협 모델을 고치고, 보고 뒤의 완화 결과가 다음 평가의 범위가 된다.
 
@@ -48,9 +48,9 @@ flowchart TB
 |--------------|------------|------------------|
 | 같은 입력에 같은 출력 | 출력이 확률적이라 같은 입력에도 결과가 다를 수 있음 | 시험을 한 번이 아니라 반복해 비율로 기록하고, 모델·설정·도구가 바뀌면 다시 한다 |
 | 코드가 동작을 정함 | 데이터와 가중치가 동작을 정함 | 코드 변경이 없어도 모델·데이터·검색 문서가 바뀌면 재평가 대상이 된다 |
-| 입력은 정해진 형식 | 자연어·이미지 같은 자유 형식 입력이 지시를 담을 수 있음 | 입력 공간이 넓어 시험 입력의 변형과 간접 경로(검색 문서·도구 결과)를 함께 다룬다 |
+| 입력은 정해진 형식 | 자연어·이미지 같은 자유 형식 입력이 지시를 담을 수 있음 | 입력 공간(Input Space)이 넓어 시험 입력의 변형과 간접 경로(검색 문서·도구 결과)를 함께 다룬다 |
 | 평가자가 전체 구성을 통제 | 외부 모델 API를 쓰면 모델 계층은 사업자가 운영하고 평가자 모르게 바뀔 수 있음 | 평가 시점의 모델 버전을 기록하고, 사업자 계층은 사업자 자료와 계약으로 확인하며, 시험은 이용 조건 안에서 한다 |
-| 평균 성능이 곧 품질 | 평균 입력에서 좋아도 공격자가 고른 입력에서는 실패할 수 있음 | 성능 평가와 보안 평가를 구분하고, 공격 성공률·영향 범위를 따로 본다 |
+| 평균 성능이 곧 품질 | 평균 입력에서 좋아도 공격자가 고른 입력에서는 실패할 수 있음 | 성능 평가와 보안 평가를 구분하고, 공격 성공률(ASR:Attack Success Rate)·영향 범위를 따로 본다 |
 | 오류는 예외로 드러남 | 틀린 출력도 정상 응답처럼 나옴 | 보안 취약점과 모델 한계를 구분해 분류한다 |
 | 시험 부작용은 시험 환경 안 | 에이전트는 도구를 실행해 외부 시스템에 부작용을 냄 | 시험 환경과 도구를 격리하고 비용·호출 상한을 둔다 |
 
@@ -66,8 +66,8 @@ flowchart TB
 | 보안 시험 | 통제가 정해진 시나리오에서 작동하는가? | 시험 기록(조건·성공 비율·영향) | [04](ai-security-testing.md) |
 | 레드팀 | 목표 지향 공격으로 시스템이 뚫리는가? | 공격 경로, 영향, 탐지·대응 여부 | [05](ai-red-teaming.md) |
 | 성능·신뢰성 평가 | 정상 입력에서 정확하고 믿을 만한가? | 지표·벤치마크 결과 | [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
-| 안전성 평가 | 해로운 출력을 막는가? | 거절률·과잉 거절률 | [AI Security vs Safety](../fundamentals/ai-security-vs-safety.md) |
-| 감사·인증 | 기준 충족을 독립적으로 말할 수 있는가? | 감사 의견·인증 | [AI Governance & Risk](../ai-governance/README.md) |
+| 안전성 평가 | 해로운 출력을 막는가? | 거절률(Refusal Rate)·과잉 거절률(Over-refusal Rate) | [AI Security vs Safety](../fundamentals/ai-security-vs-safety.md) |
+| 감사·인증 | 기준 충족을 독립적으로 말할 수 있는가? | 감사 의견(Audit Opinion)·인증 | [AI Governance & Risk](../ai-governance/README.md) |
 
 ### 1.4 Security Fundamentals와의 관계
 
@@ -77,7 +77,7 @@ flowchart TB
 | 위험 평가·점수화·처리 | [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md), [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md), [Risk Treatment](../../security-fundamentals/threat-modeling/risk-treatment.md) | AI 발견사항의 등급 기준과 보안 취약점·모델 한계의 구분 |
 | 보안 시험 | [Security Testing](../../security-fundamentals/secure-development/security-testing.md) | 확률적 출력에 맞춘 반복 시험과 적대적 시험 |
 | 공격자 모방 | [Threat Hunting & Adversary Emulation](../../security-fundamentals/security-operations/threat-hunting-emulation.md) | AI 시스템 레드팀의 범위와 방법 |
-| 통제 평가 | [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) | AI 통제의 점검 항목과 증거 |
+| 통제 평가(Control Assessment) | [Compliance & Audit](../../security-fundamentals/governance-risk-compliance/compliance-audit.md) | AI 통제의 점검 항목과 증거 |
 
 - 일반 개념은 다시 설명하지 않고 링크한다.
 
@@ -103,7 +103,7 @@ flowchart TB
 | 04 | [AI Security Testing](ai-security-testing.md) | 기능·성능·부하·스트레스·예외 처리 시험, 가드레일 시험, 입력·출력·도구 경로의 적대적 시험, 반복 시험과 회귀 시험, 자동화 도구의 쓰임과 한계 | 확장 |
 | 05 | [AI Red Teaming](ai-red-teaming.md) | 범위·목표·교전 규칙, 모델 수준과 시스템 수준 레드팀, 시나리오 설계(ATLAS 활용), 팀 구성, AI 보조 도구, 사업자 이용 정책 | 확장 |
 | 06 | [AI Security Checklist](ai-security-checklist.md) | 영역별 점검 항목과 통과 기준, AISVS·OWASP·ATLAS 연결, 증거 유형, 자동 점검과 수동 확인의 구분 | 핵심 |
-| 07 | [AI Assessment Report](ai-assessment-report.md) | 보고서 구성, 발견사항 기록 양식, 심각도·악용 가능성(Exploitability)·재현성·업무 영향에 따른 분류, 보안 취약점과 모델 한계의 구분, 완화 검증과 재시험, 보고 대상별 소통 | 핵심 |
+| 07 | [AI Assessment Report](ai-assessment-report.md) | 보고서 구성, 발견사항 기록 양식, 심각도(Severity)·악용 가능성(Exploitability)·재현성(Reproducibility)·업무 영향에 따른 분류, 보안 취약점과 모델 한계의 구분, 완화 검증과 재시험(Retest), 보고 대상별 소통 | 핵심 |
 
 - **핵심 과정(01·02·03·06·07)**: 평가 범위와 방법을 정하고(01), 위협을 모델링하고(02), 기준 요구사항으로 검증하고(03·06), 결과를 보고해 결정으로 잇는다(07).
 - **확장 과정(04·05)**: 시험과 공격자 관점의 검증이 필요한 조직은 04·05를 읽는다. 시험은 사업자 정책과 내부 승인 안에서만 한다.
@@ -154,14 +154,14 @@ flowchart LR
 | 영역 | 성격 | 표준·자료 | 문서 |
 |------|:---:|-----------|:---:|
 | 검증 요구사항 | 업계 표준 | OWASP AISVS 1.01 — AI 시스템 보안 검증 요구사항 | [03](ai-security-verification-standard.md), [06](ai-security-checklist.md) |
-| LLM 위험 목록 | 업계 지침 | OWASP Top 10 for LLM Applications 2026 — 대표 위험의 인식 문서. 완전한 요구사항 목록이나 인증 기준이 아님 | [02](ai-threat-modeling.md), [06](ai-security-checklist.md), [07](ai-assessment-report.md) |
+| LLM 위험 목록 | 업계 지침 | OWASP Top 10 for LLM Applications 2026 — 대표 위험의 인식 문서(Awareness Document). 완전한 요구사항 목록이나 인증 기준이 아님 | [02](ai-threat-modeling.md), [06](ai-security-checklist.md), [07](ai-assessment-report.md) |
 | 에이전트 위험 목록 | 업계 지침 | OWASP Top 10 for Agentic Applications — 에이전트 고유 위험 | [02](ai-threat-modeling.md), [05](ai-red-teaming.md) |
-| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법·사례. 통과·실패 판정 기준이 아니며 완전한 목록도 아님 | [02](ai-threat-modeling.md), [05](ai-red-teaming.md), [07](ai-assessment-report.md) |
+| 공격 기법 | 업계 지식베이스 | MITRE ATLAS — AI 시스템 공격 전술·기법(Tactics and Techniques)·사례. 통과·실패 판정 기준이 아니며 완전한 목록도 아님 | [02](ai-threat-modeling.md), [05](ai-red-teaming.md), [07](ai-assessment-report.md) |
 | 적대적 머신러닝(Adversarial Machine Learning) 분류 | 지침 | *NIST AI 100-2 E2025* — 공격·완화의 분류와 용어 | [02](ai-threat-modeling.md), [04](ai-security-testing.md) |
-| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀(측정 기능 포함), *NIST AI 600-1* — 생성형 AI(Generative AI) 프로파일 | [01](ai-security-assessment-fundamentals.md), [07](ai-assessment-report.md) |
-| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침 | [01](ai-security-assessment-fundamentals.md), [02](ai-threat-modeling.md) |
+| AI 위험 관리 | 지침 | *NIST AI RMF 1.0* — 위험 관리 틀(측정 기능(Measure Function) 포함), *NIST AI 600-1* — 생성형 AI(Generative AI) 프로파일 | [01](ai-security-assessment-fundamentals.md), [07](ai-assessment-report.md) |
+| 위험 평가 | 지침 | *NIST SP 800-30 Rev. 1* — 위험 평가 수행 지침(Guide for Conducting Risk Assessments) | [01](ai-security-assessment-fundamentals.md), [02](ai-threat-modeling.md) |
 | 보안 시험 | 지침 | *NIST SP 800-115* — 정보보안 시험·평가의 기술 지침(계획·수행·분석·보고). AI 고유 방법은 위 자료로 보완 | [04](ai-security-testing.md), [05](ai-red-teaming.md) |
-| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차 | [01](ai-security-assessment-fundamentals.md), [06](ai-security-checklist.md) |
+| 통제 평가 | 지침 | *NIST SP 800-53A Rev. 5* — 보안·개인정보 통제의 평가 절차(Assessing Security and Privacy Controls in Information Systems and Organizations) | [01](ai-security-assessment-fundamentals.md), [06](ai-security-checklist.md) |
 | 에이전트 위협 모델링 | 업계 프레임워크 | CSA MAESTRO(Cloud Security Alliance) — 에이전트 AI 시스템의 계층별 위협 모델링 프레임워크. ISO/IEC·NIST의 공식 표준이 아님. 개인정보 위협 분석 방법론 LINDDUN의 하위 방법과 이름이 같을 수 있어 CSA MAESTRO로 구분해 쓴다 | [02](ai-threat-modeling.md) |
 
 - 성격 열의 구분은 [Cloud Assessment 3. 기준 표준](../../cloud-security/assessment/README.md#3-기준-표준)과 같다. 지침의 권고를 법적 의무처럼 쓰지 않는다.
@@ -186,7 +186,7 @@ flowchart LR
 
 | 영역 | 연결되는 점검·평가 주제 |
 |------|--------------------|
-| Cloud | 관리형 모델 서비스의 평가 범위와 공동 책임, 사업자 시험 정책 → [Cloud Security Assessment](../../cloud-security/assessment/README.md) |
+| Cloud | 관리형 모델 서비스의 평가 범위와 공동 책임(Shared Responsibility), 사업자 시험 정책 → [Cloud Security Assessment](../../cloud-security/assessment/README.md) |
 | Web | LLM 애플리케이션도 웹·API 위에서 동작하므로 웹 점검을 함께 한다 → [Web & Application Security in Practice](../../security-fundamentals/web-app-security/web-app-security-in-practice.md) |
 | Security Operations | 시험 결과로 탐지 규칙(Detection Rule)과 대응 절차를 검증한다 → [Threat Hunting & Adversary Emulation](../../security-fundamentals/security-operations/threat-hunting-emulation.md) |
 | 5G | 통신망 운영에 쓰이는 AI의 평가 범위 → [Telecom AI Security](../telecom-ai-security/README.md) |

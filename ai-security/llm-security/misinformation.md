@@ -17,7 +17,7 @@
 
 OWASP Top 10 for LLM Applications 2026의 LLM07:2026 Misinformation에 해당한다. 이 항목은 환각 자체보다 틀리거나 근거가 부족한 정보가 신뢰되어 결정·자동화·에이전트 행동에 영향을 주는 위험을 다룬다.
 - 환각의 원인과 평가 방법은 [AI Reliability & Evaluation 3.1 환각](../fundamentals/ai-reliability-evaluation.md#31-환각)에 있다.
-- 틀린 정보를 일부러 만들어 넣는 원인(데이터·지식 저장소 오염, 검색 조작)은 [Data & Model Poisoning](data-model-poisoning.md)(LLM05:2026)과 [Vector & Embedding Weaknesses](vector-embedding-weaknesses.md)(LLM09:2026)에서 다룬다. 이 문서는 원인이 무엇이든 **틀린 정보가 피해로 이어지는 경로와 그것을 끊는 방법**을 다룬다.
+- 틀린 정보를 일부러 만들어 넣는 원인(데이터·지식 저장소(Knowledge base) 오염, 검색 조작)은 [Data & Model Poisoning](data-model-poisoning.md)(LLM05:2026)과 [Vector & Embedding Weaknesses](vector-embedding-weaknesses.md)(LLM09:2026)에서 다룬다. 이 문서는 원인이 무엇이든 **틀린 정보가 피해로 이어지는 경로와 그것을 끊는 방법**을 다룬다.
 
 | 질문 | 절 |
 |------|:---:|
@@ -91,9 +91,9 @@ flowchart LR
 |------|------|
 | 지식 저장소에 허위 문서를 넣음 | [Data & Model Poisoning 3.4 RAG 지식 저장소와 저장된 벡터의 오염](data-model-poisoning.md#34-rag-지식-저장소와-저장된-벡터의-오염) |
 | 특정 질문에 검색되도록 문서를 최적화 | [Vector & Embedding Weaknesses 3.4 검색 시점 오염](vector-embedding-weaknesses.md#34-검색-시점-오염) |
-| 학습 데이터(Training Data)에 틀린 정보·백도어(Backdoor)를 심음 | [Data & Model Poisoning 3.2 트리거 기반 백도어](data-model-poisoning.md#32-트리거-기반-백도어) |
+| 학습 데이터(Training Data)에 틀린 정보·백도어(Backdoor)를 심음 | [Data & Model Poisoning 3.2 트리거 기반 백도어(Trigger-based backdoor)](data-model-poisoning.md#32-트리거-기반-백도어) |
 | 입력·검색 문서 속 지시로 틀린 답을 하게 함 | [Prompt Injection](prompt-injection.md) |
-| 모델이 자주 만드는 가짜 이름을 찾아 선점 | [LLM Supply Chain 3.5 존재하지 않는 패키지 이름 선점](llm-supply-chain.md#35-존재하지-않는-패키지-이름-선점). 흐름: 환각 대상 발견 → 공격자가 그 이름으로 등록 → 사용자가 추천을 믿음(LLM07:2026) → 악성 패키지 유입(LLM04:2026) |
+| 모델이 자주 만드는 가짜 이름을 찾아 선점 | [LLM Supply Chain 3.5 존재하지 않는 패키지 이름 선점(Package hallucination squatting)](llm-supply-chain.md#35-존재하지-않는-패키지-이름-선점). 흐름: 환각 대상 발견 → 공격자가 그 이름으로 등록 → 사용자가 추천을 믿음(LLM07:2026) → 악성 패키지 유입(LLM04:2026) |
 
 - 원인(오염·인젝션)과 결과(틀린 정보의 피해)를 나눠 기록한다. 원인은 해당 항목으로, 틀린 정보가 신뢰되어 생긴 피해는 LLM07:2026으로 본다.
 
@@ -167,7 +167,7 @@ sequenceDiagram
 | 범위 | 용도 제한 | 도우미가 답할 범위를 정하고, 범위 밖 질문(의료 진단, 법률 자문)은 안내로 넘긴다 |
 | 사람 | 사용자 교육 | 자동화 편향과 환각을 알리고, 확인 책임이 누구에게 있는지 정한다 |
 
-- **"정확하게 답하라"는 시스템 지시는 방어가 아니다.** 근거 확인과 사람 검토는 모델 밖에서 한다.
+- **"정확하게 답하라"는 시스템 지시(System Prompt)는 방어가 아니다.** 근거 확인과 사람 검토는 모델 밖에서 한다.
 - 사람 검토도 형식적이 되기 쉽다. 검토자에게 근거와 원문을 함께 보여 주고, 검토할 양을 감당할 수 있는 수준으로 둔다.
 - 생성 코드는 다른 코드와 같은 보안 검토·시험을 거친다 → [Security Testing](../../security-fundamentals/secure-development/security-testing.md)
 
@@ -221,7 +221,7 @@ sequenceDiagram
 | 지식 저장소의 허위 문서로 틀린 계좌 안내 | 틀린 정보가 신뢰되어 생긴 피해 | 저장소 오염은 LLM05:2026, 질의 최적화면 LLM09:2026도 → [Data & Model Poisoning](data-model-poisoning.md) |
 | 존재하지 않는 패키지 추천 후 악성 패키지 설치 | 틀린 추천 | 악성 패키지 유입은 LLM04:2026 → [LLM Supply Chain](llm-supply-chain.md) |
 | 틀린 판단으로 에이전트가 데이터 삭제 | 틀린 판단 | 승인 없는 삭제 권한·자율성은 LLM03:2026 → [Excessive Agency](excessive-agency.md) |
-| 생성 코드를 검토 없이 실행 | 코드의 사실·품질 문제 | 출력을 해석기에 바로 넘긴 부분은 LLM10:2026 → [Improper Output Handling](improper-output-handling.md), 코드 결함은 실제 원인별 CWE |
+| 생성 코드를 검토 없이 실행 | 코드의 사실·품질 문제 | 출력을 해석기(Interpreter)에 바로 넘긴 부분은 LLM10:2026 → [Improper Output Handling](improper-output-handling.md), 코드 결함은 실제 원인별 CWE |
 | 검색 문서 속 지시로 틀린 답을 하게 함 | 틀린 정보의 피해 | 지시가 동작을 바꾼 부분은 LLM01:2026 → [Prompt Injection](prompt-injection.md) |
 
 - 판단 기준은 **틀리거나 근거가 부족한 정보가 신뢰되어 피해가 났는가**다. 틀린 정보를 만든 원인(오염·인젝션·검색 조작)과 그 정보로 행동하게 한 설계(권한·출력 처리)는 해당 항목과 함께 기록한다.

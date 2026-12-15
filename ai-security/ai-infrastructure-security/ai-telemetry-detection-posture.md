@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, LLM=Large Language Model, API=Application Programming Interface, RAG=Retrieval-Augmented Generation, SIEM=Security Information and Event Management, SOAR=Security Orchestration, Automation and Response, UEBA=User and Entity Behavior Analytics, CVE=Common Vulnerabilities and Exposures, NIST=미국 국립표준기술연구소, SP=Special Publication, OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관, ATLAS=Adversarial Threat Landscape for Artificial-Intelligence Systems, ATT&CK=Adversarial Tactics, Techniques, and Common Knowledge
 
-AI 시스템에서 **무엇을 기록하고, 기록을 어떻게 보호하며, 그 기록으로 무엇을 탐지하고, 취약점(Vulnerability)·구성·노출 상태를 어떻게 관리하는지** 설명하는 문서다. 로그 설계·상관 분석·탐지의 일반 원리는 [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)에, 클라우드 기록은 [Cloud Logging & Monitoring](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md)에, AI 운영 활동의 요약은 [Security Operations in Practice 3.4 AI 시스템 운영](../../security-fundamentals/security-operations/security-operations-in-practice.md#34-ai-시스템-운영)에 있다. 위협별 탐지 신호는 [LLM Security](../llm-security/README.md)의 각 문서 "5.2 탐지"에 있다. 이 문서는 그 위에서 **AI 텔레메트리의 종류와 수집 수준, 마스킹, 무결성(Integrity), 상관, 런타임 탐지, 구성·취약점·노출 관리**를 이어 준다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
+AI 시스템에서 **무엇을 기록하고, 기록을 어떻게 보호하며, 그 기록으로 무엇을 탐지하고, 취약점(Vulnerability)·구성·노출 상태를 어떻게 관리하는지** 설명하는 문서다. 로그 설계·상관 분석(Correlation Analysis)·탐지의 일반 원리는 [Security Logging](../../security-fundamentals/security-operations/security-logging.md), [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md), [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)에, 클라우드 기록은 [Cloud Logging & Monitoring](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md)에, AI 운영 활동의 요약은 [Security Operations in Practice 3.4 AI 시스템 운영](../../security-fundamentals/security-operations/security-operations-in-practice.md#34-ai-시스템-운영)에 있다. 위협별 탐지 신호는 [LLM Security](../llm-security/README.md)의 각 문서 "5.2 탐지"에 있다. 이 문서는 그 위에서 **AI 텔레메트리의 종류와 수집 수준, 마스킹, 무결성(Integrity), 상관, 런타임 탐지, 구성·취약점·노출 관리(Exposure Management)**를 이어 준다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -30,7 +30,7 @@ AI 시스템에서 **무엇을 기록하고, 기록을 어떻게 보호하며, �
 
 | 종류 | 예 | 보안 가치 | 민감도·주의 |
 |------|----|---------|-----------|
-| 입력·프롬프트 | 사용자 입력, 시스템 지시 버전, 첨부 파일 식별자 | 인젝션 시도·남용 조사 | 개인정보·기밀이 섞이기 쉬움 |
+| 입력·프롬프트 | 사용자 입력, 시스템 지시(System Instruction) 버전, 첨부 파일 식별자 | 인젝션 시도·남용 조사 | 개인정보·기밀이 섞이기 쉬움 |
 | 출력·완성 | 응답 본문, 차단 여부, 길이 | 민감 정보 노출·정책 위반 확인 | 입력과 같은 수준의 민감도 |
 | 검색 | 검색 질의, 반환된 문서 식별자·출처, 권한 필터 결과 | 권한 밖 문서 반환·오염 문서 추적 | 문서 내용 자체를 남기면 원문 사본이 됨 |
 | 임베딩 요청 | 요청 주체, 대상 컬렉션, 건수 | 대량 수집·색인 변경 탐지 | 특정 모델·데이터·공격 조건에서 벡터에서 원문이나 민감 정보가 복원될 수 있어 일반 로그와 같게 다루지 않음 |
@@ -86,9 +86,9 @@ flowchart LR
 | 파이프라인·모델 저장소(Model Registry) | 등록·승급·다운로드·삭제 | 서빙에서의 사용 |
 | 클라우드·클러스터 | 관리 작업, 네트워크, 노드 | 애플리케이션 의미 |
 
-- 한 위치만으로는 사건을 설명할 수 없다. **요청 ID·세션 ID·원 사용자·실행 신원·모델 버전**을 상관 키로 모든 위치에 함께 남기면 여러 기록을 이어 붙일 수 있다 → [Security Logging 3.2 기록할 필드](../../security-fundamentals/security-operations/security-logging.md#32-기록할-필드).
+- 한 위치만으로는 사건을 설명할 수 없다. **요청 ID·세션 ID·원 사용자·실행 신원·모델 버전**을 상관 키(Correlation Key)로 모든 위치에 함께 남기면 여러 기록을 이어 붙일 수 있다 → [Security Logging 3.2 기록할 필드](../../security-fundamentals/security-operations/security-logging.md#32-기록할-필드).
 - 실행 신원과 원 사용자를 함께 남기는 방법은 [AI Workload Identity & Access 3.7 책임 추적과 부인방지](ai-workload-identity-access.md#37-책임-추적과-부인방지)에 있다.
-- 기록 수집 경로와 수집기는 여러 시스템의 데이터가 지나가는 고가치 대상이므로 인증·암호화하고 접근을 제한한다 → [SIEM & Security Data Pipeline 3.1 수집](../../security-fundamentals/security-operations/siem-data-pipeline.md#31-수집).
+- 기록 수집 경로와 수집기(Collector)는 여러 시스템의 데이터가 지나가는 고가치 대상이므로 인증·암호화하고 접근을 제한한다 → [SIEM & Security Data Pipeline 3.1 수집](../../security-fundamentals/security-operations/siem-data-pipeline.md#31-수집).
 
 ### 3.2 개인정보 보호 마스킹
 
@@ -111,14 +111,14 @@ flowchart LR
 | 통제 | 내용 |
 |------|------|
 | 별도 저장소 | 기록을 생성 시스템과 다른 계정·권한의 저장소로 전달 → [Cloud Logging & Monitoring 3.4 중앙 수집](../../cloud-security/cloud-security-operations/cloud-logging-monitoring.md#34-중앙-수집) |
-| 변경 방지 | 쓰기 전용 경로, 보존 잠금 같은 불변 저장, 삭제 권한 분리 |
-| 무결성 확인 | 해시·서명·해시 연결로 저장 이후의 변경 탐지 |
+| 변경 방지 | 쓰기 전용 경로, 보존 잠금(Retention Lock) 같은 변경 불가 저장(Immutable Storage), 삭제 권한 분리 |
+| 무결성 확인 | 해시·서명·해시 연결(Hash Chaining)로 저장 이후의 변경 탐지 |
 | 시간 동기화 | 모든 수집 위치의 시각을 같은 기준에 맞춤 |
 | 설정 변경 감시 | 기록 중지·보존 단축·전달 대상 변경을 별도 경보로 |
 | 접근 기록 | 기록 저장소 자체의 조회·내보내기 기록 |
 
 - 해시·서명은 **수집·저장 이후 바뀌지 않았음**을 보일 뿐, 원천 기록이 실제 상황을 빠짐없이 반영했는지나 기록을 만든 시스템이 침해되지 않았는지는 보이지 않는다. 수집 경로와 원천 시스템의 신뢰성, 시간 동기화, 외부 저장소의 독립성을 함께 확보한다. 모델이 생성한 설명이나 도구가 보고한 결과를 실제 발생한 사실과 같게 보지 않는다 → [Cloud Forensics 3.4 증거 관리와 관리 연속성](../../cloud-security/cloud-security-operations/cloud-forensics.md#34-증거-관리와-관리-연속성).
-- 불변 저장은 삭제 요구와 충돌할 수 있다. 보존 근거·기간·해제 절차를 정한다 → [Model & Data Asset Protection 3.5 무결성: 서명과 불변성](model-data-asset-protection.md#35-무결성-서명과-불변성).
+- 변경 불가 저장은 삭제 요구와 충돌할 수 있다. 보존 근거·기간·해제 절차를 정한다 → [Model & Data Asset Protection 3.5 무결성: 서명과 불변성](model-data-asset-protection.md#35-무결성-서명과-불변성).
 - 사고 때 증거로 쓸 기록과 모델·구성 상태의 보존 절차는 [AI Incident Response & Recovery](ai-incident-response-recovery.md)에서 다룬다.
 
 ### 3.4 이벤트 상관
@@ -131,8 +131,8 @@ AI 이벤트만 보면 정상처럼 보여도 **인프라·신원 이벤트와 �
 | 가드레일 차단 반복 + 같은 주체의 다른 경로 요청 | 가드레일 판정, 게이트웨이 | 우회 시도 |
 | 도구 호출 실패 반복 + 권한 거부 | 도구 서버, 하위 API, 신원 | 에이전트의 범위 밖 접근 시도(조작 또는 구성 오류) |
 | 모델 저장소 대량 다운로드 + 외부 송신 증가 | 저장소 접근, 네트워크 | 가중치(Weight) 유출 시도 |
-| 색인 대량 변경 + 새 문서 원천 | 벡터 저장소, 파이프라인 | 검색 저장소 오염 시도 |
-| 모델 해시 불일치 + 배포 기록 없음 | 서빙, 모델 저장소, 배포 파이프라인 | 승인되지 않은 모델 교체(재패키징·양자화·형식 변환으로도 해시가 바뀌므로 버전·서명·출처·승인 기록과 함께 확인) |
+| 색인 대량 변경 + 새 문서 원천 | 벡터 저장소, 파이프라인 | 검색 저장소 오염(Retrieval Store Poisoning) 시도 |
+| 모델 해시 불일치 + 배포 기록 없음 | 서빙, 모델 저장소, 배포 파이프라인 | 승인되지 않은 모델 교체(재패키징·양자화(Quantization)·형식 변환으로도 해시가 바뀌므로 버전·서명·출처·승인 기록과 함께 확인) |
 
 - 표의 "의미할 수 있는 것"은 가설이다. 같은 조합이 정상 업무(대규모 재색인, 신규 서비스 출시, 지역 이전, 프록시 경로 변경, 자동 확장(Auto Scaling), 승인된 배포·백업)로도 생기므로 변경 기록·업무 일정과 함께 판단한다.
 - 상관·규칙 관리는 SIEM, 정해진 대응 실행은 SOAR가 맡는 구성이 흔하다. 자동 대응은 되돌리는 방법과 예외 승인 절차를 함께 둔다 → [Cloud Incident Response 3.4 대응 자동화](../../cloud-security/cloud-security-operations/cloud-incident-response.md#34-대응-자동화).
@@ -143,7 +143,7 @@ AI 이벤트만 보면 정상처럼 보여도 **인프라·신원 이벤트와 �
 
 | 영역 | 신호(예) | 정상으로도 생기는 경우 | 위협별 상세 |
 |------|---------|-------------------|-----------|
-| 입력·프롬프트 | 알려진 인젝션 표현, 비정상적으로 긴 입력, 인코딩된 지시 | 보안 시험, 긴 문서 요약 | [Prompt Injection 5.2](../llm-security/prompt-injection.md#52-탐지) |
+| 입력·프롬프트 | 알려진 인젝션 표현, 비정상적으로 긴 입력, 인코딩된 지시(Encoded Instructions) | 보안 시험, 긴 문서 요약 | [Prompt Injection 5.2](../llm-security/prompt-injection.md#52-탐지) |
 | 검색 체인 | 권한 필터에 걸린 문서 반환 시도, 평소와 다른 원천의 문서 상위 노출 | 새 문서 원천 추가 | [Vector & Embedding Weaknesses 5.2](../llm-security/vector-embedding-weaknesses.md#52-탐지) |
 | 출력 | 민감 정보 패턴, 시스템 지시 내용 노출, 정책 위반 응답 | 사용자가 자기 정보를 다시 요청 | [Sensitive Information Disclosure 5.2](../llm-security/sensitive-information-disclosure.md#52-탐지), [Hidden Context Exposure 5.2](../llm-security/hidden-context-exposure.md#52-탐지) |
 | 도구 실행 | 평소 쓰지 않는 도구, 고위험 인자, 권한 거부 반복, 승인 없이 끝난 고위험 행위 | 새 기능 출시, 구성 오류 | [Excessive Agency 5.2](../llm-security/excessive-agency.md#52-탐지) |
@@ -151,7 +151,7 @@ AI 이벤트만 보면 정상처럼 보여도 **인프라·신원 이벤트와 �
 | 비밀 노출 | 출력·로그·도구 인자에 키 형식 문자열 | 시험용 가짜 키 | [Model & Data Asset Protection 3.4](model-data-asset-protection.md#34-비밀-관리) |
 | 자원 소모 | 토큰·호출 급증, 가속기 사용 이상, 비용 알림 | 정상 업무 증가, 대규모 평가 | [Unbounded Consumption 5.2](../llm-security/unbounded-consumption.md#52-탐지) |
 | 자산 무결성 | 모델 해시 불일치, 저장소 버전 덮어쓰기 시도, 색인 대량 변경 | 승인된 재학습·재색인 | [Data & Model Poisoning 5.2](../llm-security/data-model-poisoning.md#52-탐지) |
-| 행동·성능 | 거부율·오류율 급변, 출력 분포 변화, 평가 세트 점수 하락 | 입력 분포 변화, 모델 업데이트 | [AI Reliability & Evaluation 3.4](../fundamentals/ai-reliability-evaluation.md#34-수명주기-성능-저하) |
+| 행동·성능 | 거부율·오류율 급변, 출력 분포 변화, 평가 세트(Evaluation Set) 점수 하락 | 입력 분포 변화, 모델 업데이트 | [AI Reliability & Evaluation 3.4](../fundamentals/ai-reliability-evaluation.md#34-수명주기-성능-저하) |
 
 - 신호 하나로 공격을 단정하지 않는다. 신호는 **조사 시작점**이며, 정상 발생 경우를 함께 적어 두면 분류(Triage)가 빨라진다 → [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md).
 - 입력 패턴 기반 탐지는 표현을 바꾼 공격을 놓치기 쉽다. 입력 탐지만 믿지 말고 **결과(도구 실행·데이터 접근·출력)** 쪽 신호를 함께 둔다.
@@ -160,7 +160,7 @@ AI 이벤트만 보면 정상처럼 보여도 **인프라·신원 이벤트와 �
 
 ### 3.6 AI를 활용한 보안 운영
 
-보안 운영에도 AI를 쓴다. 이상 행동 분석(UEBA:User and Entity Behavior Analytics), 경보 자동 분류, 조사 요약, 위협 헌팅(Threat Hunting) 질의 작성 보조 같은 용도다.
+보안 운영에도 AI를 쓴다. 이상 행동 분석(UEBA:User and Entity Behavior Analytics), 경보 자동 분류(Automated Alert Triage), 조사 요약, 위협 헌팅(Threat Hunting) 질의 작성 보조 같은 용도다.
 
 | 용도 | 도움이 되는 점 | 주의 |
 |------|-------------|------|
@@ -194,7 +194,7 @@ AI 시스템의 동작은 **모델 가중치만이 아니라 프롬프트·검�
 | 구성 드리프트 | 선언된 구성과 실제 배포 상태의 불일치 | 구성 비교, 정책 검사, 코드화된 정의 검증 |
 | 데이터 드리프트(Data Drift) | 입력 데이터 분포의 변화 | 통계적 분포 비교 |
 | 개념 드리프트(Concept Drift) | 입력과 예측 대상 사이 관계의 변화 | 성능·예측 오류 분석 |
-| 모델 행동 변화 | 모델 버전·추론 설정·실행 환경 변화로 기대 성능·행동에서 벗어남 | 회귀 시험, 평가 세트, 레드팀(Red Teaming) |
+| 모델 행동 변화 | 모델 버전·추론 설정·실행 환경 변화로 기대 성능·행동에서 벗어남 | 회귀 시험(Regression Testing), 평가 세트, 레드팀(Red Teaming) |
 
 - 데이터·개념 드리프트가 늘 성능 저하로 이어지는 것은 아니다 → [AI Reliability & Evaluation 3.4 수명주기 성능 저하](../fundamentals/ai-reliability-evaluation.md#34-수명주기-성능-저하).
 - **자동 모델 업데이트**(자동 재학습·자동 승급, 외부 공급자의 모델 교체)는 변경 관리(Change Management)의 예외가 되기 쉽다. 자동 경로도 게이트·기록·롤백 대상에 넣고, 외부 모델은 통지 수신과 정기 회귀 평가로 변경을 확인한다 → [AI Third-Party & Supply Chain Governance 3.6 지속 모니터링과 종료](../ai-governance/ai-third-party-supply-chain-governance.md#36-지속-모니터링과-종료).
@@ -203,13 +203,13 @@ AI 시스템의 동작은 **모델 가중치만이 아니라 프롬프트·검�
 
 | 대상 | 예 | 주의 |
 |------|----|------|
-| 서빙·추론 소프트웨어 | 모델 서버, 추론 엔진, 게이트웨이 | 외부 노출 엔드포인트가 있으면 우선 |
+| 서빙·추론 소프트웨어 | 모델 서버, 추론 엔진(Inference Engine), 게이트웨이 | 외부 노출 엔드포인트가 있으면 우선 |
 | 학습·데이터 라이브러리 | 학습 프레임워크, 데이터 처리 라이브러리 | 노트북·실험 환경에도 같은 의존성이 있음 |
-| 모델 로더·파일 형식 처리 | 직렬화 형식 로더, 변환 도구 | 일부 직렬화 형식·로더는 역직렬화(Deserialization) 과정에서 코드 실행을 유발할 수 있어(모든 형식이 그렇지는 않음) 신뢰할 수 없는 파일에는 코드를 담지 않는 형식과 제한된 로딩 방식을 씀 → [LLM Supply Chain](../llm-security/llm-supply-chain.md) |
+| 모델 로더·파일 형식 처리 | 직렬화 형식(Serialization Format) 로더, 변환 도구 | 일부 직렬화 형식·로더는 역직렬화(Deserialization) 과정에서 코드 실행을 유발할 수 있어(모든 형식이 그렇지는 않음) 신뢰할 수 없는 파일에는 코드를 담지 않는 형식과 제한된 로딩 방식을 씀 → [LLM Supply Chain](../llm-security/llm-supply-chain.md) |
 | 가속기 드라이버·펌웨어 | 드라이버, 런타임, 펌웨어 | 하드웨어·운영체제·버전에 따라 재부팅이나 장치 재설정이 필요할 수 있고 드라이버·런타임·프레임워크 호환성 검증이 필요 → [GPU & Accelerator Security](gpu-accelerator-security.md) |
 | 컨테이너 이미지·기반 OS | 서빙·학습 이미지 | 이미지에 포함된 소프트웨어 변경은 일반적으로 재빌드·재배포까지 해야 반영(이미지 밖 런타임 설정·비밀·마운트 데이터는 배포 구조에 따라 별도 반영) → [Container Security](../../cloud-security/cloud-native/container-security.md) |
 | 에이전트 도구 서버 | 도구 서버, 커넥터, 플러그인 | 외부 배포 도구의 갱신 경로 확인 |
-| 오픈소스 모델 | 공개 가중치 | 결함 공지·새 릴리스 감시 |
+| 오픈소스 모델 | 공개 가중치(Open Weights) | 결함 공지·새 릴리스 감시 |
 
 - 일반 절차(목록·평가·우선순위·패치·검증·예외)는 [Vulnerability & Patch Management](../../security-fundamentals/security-operations/vulnerability-patch-management.md)를 따른다.
 - **소프트웨어 결함과 모델 행동 문제를 구분한다.** 서빙 소프트웨어·라이브러리·드라이버의 보안 취약점은 일반 소프트웨어처럼 CVE로 식별되고 패치로 대응하는 경우가 많다. CVE 프로그램은 AI·ML이라는 기술 유형만으로 할당 대상에서 빼지 않는다. 다만 모델의 탈옥(Jailbreak)·백도어(Backdoor) 같은 현상이 CVE가 되려면 특정 제품·구성요소의 악용 가능한 취약점과 보안상 부정적 영향으로 구체화되고 CNA(CVE Numbering Authority)의 범위·공개 같은 할당 요건을 충족해야 하며, 편향·정확도·품질 문제는 그 자체로 CVE 취약점이 아니다. 편향·품질 문제를 포함한 모델 행동상의 위험 전부가 CVE와 소프트웨어 패치 방식으로 표현되지는 않으며, 모델 교체·재학습·가드레일·사용 제한·데이터와 모델의 출처 검증으로 대응하는 경우가 많다.
@@ -231,7 +231,7 @@ AI 시스템의 동작은 **모델 가중치만이 아니라 프롬프트·검�
 | 상태 | 열림·조치 중·위험 수용·종결, 재평가 계기 |
 
 - 등록부는 자산 목록(Asset Inventory)과 연결해 "이 결함이 어느 모델·서비스·사용 사례에 영향을 주는가"를 답할 수 있게 한다 → [AI Third-Party & Supply Chain Governance 3.3 구성요소 목록](../ai-governance/ai-third-party-supply-chain-governance.md#33-구성요소-목록).
-- **승인되지 않은 AI 사용과 노출 자산을 찾는다.** 외부에 열린 추론 엔드포인트·노트북·벡터 저장소, 승인 목록 밖의 외부 AI 서비스 사용, 개발자가 띄운 모델 서버는 목록에 없을 때 가장 위험하다. 네트워크·클라우드 자원 탐색과 송신 기록으로 주기적으로 찾는다.
+- **승인되지 않은 AI 사용(Shadow AI)과 노출 자산을 찾는다.** 외부에 열린 추론 엔드포인트·노트북·벡터 저장소, 승인 목록 밖의 외부 AI 서비스 사용, 개발자가 띄운 모델 서버는 목록에 없을 때 가장 위험하다. 네트워크·클라우드 자원 탐색과 송신 기록으로 주기적으로 찾는다.
 
 **지속 검토와 상태 지표**
 
@@ -308,8 +308,8 @@ AI 시스템의 동작은 **모델 가중치만이 아니라 프롬프트·검�
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
 | *NIST SP 800-92* | 로그 관리 지침(정식판). 로그 관리의 정책·프로세스·인프라 |
-| *NIST SP 800-61 Rev. 3* | 사고 대응 권고. 탐지와 대응의 연결 |
-| *NIST SP 800-40 Rev. 4* | 기업 패치 관리 계획 지침 |
+| *NIST SP 800-61 Rev. 3* | 사고 대응 권고(Incident Response Recommendations and Considerations for Cybersecurity Risk Management). 탐지와 대응의 연결 |
+| *NIST SP 800-40 Rev. 4* | 기업 패치 관리 계획 지침(Guide to Enterprise Patch Management Planning) |
 | MITRE ATLAS | AI 시스템 대상 공격 전술·기법. 탐지 규칙의 기법 분류 참고 |
 | MITRE ATT&CK | 인프라 공격 기법. AI 인프라의 일반 침해 탐지 참고 |
 | OWASP LLM Top 10 2026 | 위협별 탐지 신호의 출발점(각 위협 문서의 "5.2 탐지") |

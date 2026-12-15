@@ -79,7 +79,7 @@ flowchart LR
 
 | 활동 | 보안 아키텍처에 주는 것 | 보안 아키텍처에서 받는 것 |
 |------|------------------------|--------------------------|
-| [Threat Modeling](../threat-modeling/README.md) | 막아야 할 위협, 빠진 경계, 깨진 가정 | 분석할 구조(DFD(Data Flow Diagram, 데이터 흐름도), 영역, 경계) |
+| [Threat Modeling](../threat-modeling/README.md) | 막아야 할 위협, 빠진 경계, 깨진 가정 | 분석할 구조(DFD:Data Flow Diagram, 데이터 흐름도, 영역, 경계) |
 | [Risk Assessment](../threat-modeling/risk-assessment.md) | 어떤 위험을 먼저 줄일지 우선순위 | 통제 배치 후 남는 위험의 범위 |
 | [Risk Treatment](../threat-modeling/risk-treatment.md) | 위험별 처리 결정(완화·수용 등) | 완화 결정을 구현하는 구조와 통제 |
 
@@ -104,8 +104,8 @@ flowchart LR
 
 | 종류 | 의미 | 예 |
 |------|------|----|
-| 기능 요구사항 | 시스템이 **해야 하는** 보안 동작 | 관리자 로그인은 피싱 저항 인증을 요구한다, 고객 데이터는 저장 시 암호화(Encryption at Rest)한다 |
-| 보증 요구사항 | 그 동작을 **얼마나 믿을 수 있어야** 하는가 | 인가 로직은 독립 검토를 거친다, 키는 하드웨어 보호 모듈에서 꺼낼 수 없어야 한다 |
+| 기능 요구사항(Functional Requirements) | 시스템이 **해야 하는** 보안 동작 | 관리자 로그인은 피싱 저항 인증(Phishing-resistant Authentication)을 요구한다, 고객 데이터는 저장 시 암호화(Encryption at Rest)한다 |
+| 보증 요구사항(Assurance Requirements) | 그 동작을 **얼마나 믿을 수 있어야** 하는가 | 인가 로직은 독립 검토를 거친다, 키는 하드웨어 보안 모듈(HSM:Hardware Security Module)에서 꺼낼 수 없어야 한다 |
 
 - "보안 강화" 같은 모호한 문장은 요구사항이 아니다. **검증할 수 있는 문장**으로 쓴다.
 - 보안 프레임워크와 통제 지침은 성격이 다르다. NIST CSF(Cybersecurity Framework) 2.0은 조직이 달성할 사이버보안 성과(Govern·Identify·Protect·Detect·Respond·Recover)를 제시하고, *ISO/IEC 27002*는 통제와 구현 지침을 제시한다. *ISO/IEC 27002*에는 안전한 시스템 아키텍처·공학 원칙을 수립·문서화·유지하고 개발에 적용하라는 통제도 있다.
@@ -118,7 +118,7 @@ flowchart LR
 
 | 원칙 | 아키텍처 수준의 해석 | 흔한 위반 |
 |------|----------------------|-----------|
-| 최소 권한(Least Privilege) | 사람뿐 아니라 서비스 계정(Service Account), CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, AI 에이전트에도 적용한다. 상시 권한 대신 필요할 때만 주는 JIT(Just-In-Time) 권한과 짧은 수명의 자격 증명을 쓰고, 권한 범위를 자원 단위로 좁힌다 | 서비스 계정 하나에 계정 전체 관리자 권한 |
+| 최소 권한(Least Privilege) | 사람뿐 아니라 서비스 계정(Service Account), CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, AI 에이전트에도 적용한다. 상시 권한(Standing Privileges) 대신 필요할 때만 주는 JIT(Just-In-Time) 권한과 짧은 수명의 자격 증명(Short-lived Credentials)을 쓰고, 권한 범위를 자원 단위로 좁힌다 | 서비스 계정 하나에 계정 전체 관리자 권한 |
 | 안전한 기본값(Fail-safe Defaults) | 접근 판단을 "막을 조건"이 아니라 "허용할 근거"로 한다. 정책의 기본값은 거부이고, 명시적인 허용 정책이 있을 때만 통과시킨다. 새 자원은 비공개 상태로 생성한다 | 저장소를 공개 상태로 만드는 기본 템플릿, 차단 목록(Denylist)에 없으면 허용하는 정책 |
 | 완전 중재(Complete Mediation) | 입구의 게이트웨이 한 번으로 끝내지 않고, 각 서비스가 자기 자원에 대한 접근을 다시 판단한다. 판단 결과를 캐시하면 유효 시간을 짧게 두고 권한 회수가 반영되게 한다 | "게이트웨이를 통과했으니" 내부 API는 인가 생략 |
 | 단순성(Economy of Mechanism) | 인증·인가·암호처럼 틀리기 쉬운 기능은 검증된 공통 구성요소로 모으고 직접 구현하지 않는다. 대신 그 공통 구성요소는 많은 서비스가 의존하므로 가용성(Availability)과 보호를 더 높인다 | 서비스마다 다른 자체 인증·토큰 검증 구현 |
@@ -138,14 +138,14 @@ flowchart LR
 
 | 충돌 | 예 | 정리 방법 |
 |------|----|-----------|
-| 안전한 기본값 vs 가용성 | 인가 서비스가 멈추면 모든 요청이 거부되어 서비스 중단 | 인가 서비스 자체를 이중화하고, 자원 중요도별로 장애 시 동작을 정한다. 민감 데이터는 fail-closed, fail-open을 택한 기능도 무제한 허용이 아니라 제한된 권한·기능만 허용 |
-| 완전 중재 vs 성능 | 요청마다 원격 인가 판단을 하면 지연 증가 | 짧은 유효 시간의 캐시와 권한 변경 시 캐시 무효화, 판단 엔진을 서비스 가까이 배치, 민감한 작업은 다시 판단. 캐시를 써도 모든 접근을 판단한다는 원칙은 유지 |
+| 안전한 기본값 vs 가용성 | 인가 서비스가 멈추면 모든 요청이 거부되어 서비스 중단 | 인가 서비스 자체를 이중화(Redundancy)하고, 자원 중요도별로 장애 시 동작을 정한다. 민감 데이터는 fail-closed, fail-open을 택한 기능도 무제한 허용이 아니라 제한된 권한·기능만 허용 |
+| 완전 중재 vs 성능 | 요청마다 원격 인가 판단을 하면 지연 증가 | 짧은 유효 시간의 캐시와 권한 변경 시 캐시 무효화(Cache Invalidation), 판단 엔진을 서비스 가까이 배치, 민감한 작업은 다시 판단. 캐시를 써도 모든 접근을 판단한다는 원칙은 유지 |
 | 단순성 vs 심층 방어 | 통제를 여러 겹 두면 구조가 복잡해진다 | 겹마다 **다른 종류**의 통제를 두되 각 겹은 단순하게 유지 |
 | 최소 권한 vs 운영 편의 | 권한을 잘게 나누면 장애 대응 때 권한이 부족 | 비상 접근(Break-glass)을 통제된 절차로 둔다. 사전 정의된 권한, MFA, 시간 제한, 승인 또는 사후 승인, 모든 행위 기록, 사용 후 회수와 검토 |
 | 공유 장치 최소화 vs 비용 | 테넌트마다 전용 자원을 두면 비용 증가 | 위험에 따라 격리 수준을 나눈다. 고위험 테넌트는 전용 자원, 일반 테넌트는 논리적 격리와 강한 접근 통제 |
 
 - 위 표는 Saltzer·Schroeder가 제시한 것이 아니라 원칙을 현대 설계에 적용한 실무적 정리다. 충돌이 있다고 한쪽 원칙을 버리는 것이 아니라, 두 원칙을 함께 만족하는 범위를 찾는 것이다.
-- 충돌을 정리한 결과는 [3.6 아키텍처 산출물](#36-아키텍처-산출물)의 설계 결정 기록에 남긴다. 나중에 같은 논쟁을 반복하지 않고, 전제가 바뀌면 결정을 다시 검토할 수 있다.
+- 충돌을 정리한 결과는 [3.6 아키텍처 산출물](#36-아키텍처-산출물)의 설계 결정 기록(Architecture Decision Record)에 남긴다. 나중에 같은 논쟁을 반복하지 않고, 전제가 바뀌면 결정을 다시 검토할 수 있다.
 
 ### 3.4 신뢰 경계와 보안 영역
 
@@ -157,7 +157,7 @@ flowchart LR
 | 영역 | 담는 것 | 주된 통제 |
 |------|---------|-----------|
 | 외부 | 인터넷 사용자, 외부 서비스 | 신뢰하지 않음. 모든 입력 검증(Input Validation) |
-| 공개 접점(DMZ:Demilitarized Zone) | 웹 게이트웨이, 리버스 프록시, 공개 API 입구 | 트래픽 필터링, TLS(Transport Layer Security) 종료, 요청 제한 |
+| 공개 접점(DMZ:Demilitarized Zone) | 웹 게이트웨이, 리버스 프록시, 공개 API 입구 | 트래픽 필터링, TLS(Transport Layer Security) 종료(TLS Termination), 요청 제한(Rate Limiting) |
 | 애플리케이션 | 업무 로직을 처리하는 서비스 | 서비스 간 인증·인가, 필요한 흐름만 허용 |
 | 데이터 | DB, 파일 저장소, 키 저장소 | 애플리케이션 영역에서 오는 지정된 흐름만 허용, 저장 시 암호화, 접근 기록 |
 | 관리 | 관리 콘솔, 배포 파이프라인, 점프 서버(Jump Server), 모니터링 | 강한 인증, 별도 경로, 세션 기록(Session Recording). 다른 영역보다 엄격 |
@@ -205,9 +205,9 @@ flowchart LR
 
 | 질문 | 위치 | 예 |
 |------|------|----|
-| 경계를 넘는 흐름을 어떻게 다루나 | 경계 지점 | 게이트웨이의 인증·요청 제한, 영역 간 방화벽 규칙, 서비스 간 상호 인증 |
-| 자산 바로 앞에서 무엇을 확인하나 | 자산 가까이 | DB 접근 권한, 객체 단위 인가, 저장 시 암호화 |
-| 우회되었을 때 무엇이 남나 | 영역 내부와 관찰 지점 | 내부 흐름 제한, 이상 행위 탐지, 변경 불가능한 로그 |
+| 경계를 넘는 흐름을 어떻게 다루나 | 경계 지점 | 게이트웨이의 인증·요청 제한, 영역 간 방화벽 규칙, 서비스 간 상호 인증(Mutual Authentication) |
+| 자산 바로 앞에서 무엇을 확인하나 | 자산 가까이 | DB 접근 권한, 객체 단위 인가(Object-Level Authorization), 저장 시 암호화 |
+| 우회되었을 때 무엇이 남나 | 영역 내부와 관찰 지점 | 내부 흐름 제한, 이상 행위 탐지(Anomaly Detection), 변경 불가능한 로그(Immutable Log) |
 
 - 판단(PDP:Policy Decision Point)과 집행(PEP:Policy Enforcement Point)을 나누는 구조는 [Access Control Fundamentals 2.2 판단과 집행의 분리](../access-control/access-control-fundamentals.md#22-판단과-집행의-분리)에 정리되어 있다. 아키텍처에서는 **PEP를 어느 경계에 몇 개 둘지**가 핵심 결정이다.
 - **피해 반경을 기준으로 검토한다.** "이 구성요소가 침해되면 공격자는 무엇에 닿을 수 있는가"를 구성요소마다 묻고, 닿는 범위가 너무 넓으면 영역을 더 나누거나 권한을 줄인다.
@@ -239,10 +239,10 @@ flowchart LR
 |------|------------------------|----------------------|
 | Web·API | 공개 접점 ↔ 애플리케이션 ↔ 데이터, 사용자 ↔ 사용자(객체 소유) | 게이트웨이와 각 서비스의 인가 분담, 관리 API 분리 |
 | Cloud | 조직 ↔ 계정·구독·프로젝트, VPC(Virtual Private Cloud), 관리 평면(Management Plane) ↔ 데이터 평면(Data Plane) | 계정 단위 격리, 관리 API 자격 증명 보호, 공동 책임 경계 → [Cloud Security](../../cloud-security/README.md) |
-| 5G | UE(User Equipment) ↔ RAN(Radio Access Network) ↔ Core, NF(Network Function) ↔ NF, 홈망 ↔ 방문망 | NF 간 상호 인증과 토큰 인가, 사업자 간 연결 지점 보호, 관리망 분리 → [5G Security](../../5g-security/README.md) |
+| 5G | UE(User Equipment) ↔ RAN(Radio Access Network) ↔ Core, NF(Network Function) ↔ NF, 홈망(Home Network) ↔ 방문망(Visited Network) | NF 간 상호 인증과 토큰 인가, 사업자 간 연결 지점 보호, 관리망 분리 → [5G Security](../../5g-security/README.md) |
 | AI | 사용자 입력 ↔ 에이전트 ↔ 모델, 모델 ↔ 도구, 검색 문서 ↔ 모델 | 도구 실행 지점마다 인가, 검색 데이터의 권한 필터, 모델 출력을 신뢰하지 않는 구조 → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |
 
-- AI 시스템에서는 외부 문서와 도구 응답이 모델의 동작을 바꿀 수 있어 **데이터 흐름이 곧 제어 흐름**이 된다. 그래서 모델과 도구 사이에 경계를 두고, 모델이 요청한 동작도 사용자의 권한으로 다시 판단한다.
+- AI 시스템에서는 외부 문서와 도구 응답이 모델의 동작을 바꿀 수 있어 **데이터 흐름이 곧 제어 흐름(Control Flow)**이 된다. 그래서 모델과 도구 사이에 경계를 두고, 모델이 요청한 동작도 사용자의 권한으로 다시 판단한다.
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -270,7 +270,7 @@ flowchart LR
 
 *NIST SP 800-160 Vol. 1 Rev. 1*은 보안을 제품을 붙여 얻는 기능이 아니라 **시스템 전체가 만들어 내는 성질**로 본다. 구성요소가 각각 안전해도, 그것들이 결합되는 방식에 따라 시스템은 안전하지 않을 수 있다는 관점이다.
 이 관점을 창발(Emergence)이라 하고, 구성요소를 나누고 결합하는 방식까지 고려해 전체의 신뢰성을 확보하는 것을 결합 신뢰성(Compositional Trustworthiness)이라 부른다.
-이 문서는 *ISO/IEC/IEEE 15288* 등 국제 시스템 공학 표준의 수명주기 프로세스를 바탕으로 시스템 보안 공학 활동을 통합하며, 신뢰할 수 있는 안전한 시스템을 설계하기 위한 원칙·개념·활동·작업을 제시한다.
+이 문서는 *ISO/IEC/IEEE 15288* 등 국제 시스템 공학 표준의 수명주기 프로세스(Life Cycle Processes)를 바탕으로 시스템 보안 공학(Systems Security Engineering) 활동을 통합하며, 신뢰할 수 있는 안전한 시스템(Trustworthy Secure Systems)을 설계하기 위한 원칙·개념·활동·작업을 제시한다.
 
 아키텍처 점검에 주는 시사점:
 - 개별 통제의 존재보다 **통제들이 결합된 구조**가 요구사항을 만족하는지 본다.
@@ -306,11 +306,11 @@ SABSA(Sherwood Applied Business Security Architecture)는 비즈니스 요구에
 | Operational | 서비스 운영·관리자 | 보안 서비스의 운영·관리·측정·유지 |
 
 - Operational 계층은 다른 다섯 계층 전체에 걸쳐 있으며, 각 계층의 보안 서비스를 운영·관리·측정·개선하는 서비스 관리(Service Management) 관점을 담는다.
-- 핵심은 **추적성**이다. 구성요소 수준의 통제 하나가 어떤 비즈니스 요구에서 나왔는지 위로 거슬러 올라갈 수 있어야 한다. [3.6 아키텍처 산출물](#36-아키텍처-산출물)의 통제 매핑표가 같은 목적을 가진다.
+- 핵심은 **추적성(Traceability)**이다. 구성요소 수준의 통제 하나가 어떤 비즈니스 요구에서 나왔는지 위로 거슬러 올라갈 수 있어야 한다. [3.6 아키텍처 산출물](#36-아키텍처-산출물)의 통제 매핑표가 같은 목적을 가진다.
 
 ### 5.4 영역과 연결 통로 모델
 
-산업 제어 시스템 보안 표준인 *ISA/IEC 62443* 시리즈는 영역(Zone)과 연결 통로(Conduit)라는 개념으로 시스템을 나눈다.
+산업 제어 시스템(Industrial Automation and Control Systems) 보안 표준인 *ISA/IEC 62443* 시리즈는 영역(Zone)과 연결 통로(Conduit)라는 개념으로 시스템을 나눈다.
 
 | 개념 | 의미 |
 |------|------|
@@ -325,7 +325,7 @@ SABSA(Sherwood Applied Business Security Architecture)는 비즈니스 요구에
 ### 5.5 5G 표준의 보안 구조
 
 *3GPP TS 33.501 V19.7.0 (Release 19)* 는 5G 시스템의 보안 기능과 요구사항을 설명하기 위해 보안 구조를 여러 영역으로 구분한다.
-망 접속 보안, 망 영역 보안, 사용자 영역 보안, 애플리케이션 영역 보안, SBA(Service Based Architecture) 영역 보안, 보안의 가시성과 설정 가능성이 그 구분이다. 이 영역들은 서로 완전히 독립된 보안 경계가 아니라 보안 기능을 묶어 설명하는 틀이다.
+망 접속 보안(Network Access Security), 망 영역 보안(Network Domain Security), 사용자 영역 보안(User Domain Security), 애플리케이션 영역 보안(Application Domain Security), SBA(Service Based Architecture) 영역 보안(SBA Domain Security), 보안의 가시성과 설정 가능성(Visibility and Configurability of Security)이 그 구분이다. 이 영역들은 서로 완전히 독립된 보안 경계가 아니라 보안 기능을 묶어 설명하는 틀이다.
 
 - 표준이 아키텍처를 **보안 기능의 묶음과 그 기능이 보호하는 구간**으로 나눠 설명한 예다. 각 영역의 위협과 대응은 [5G Security Risks](../../5g-security/security-risks/README.md)에서 다룬다.
 - 표준이 정의한 보안 구조와 실제 사업자의 배치(어느 NF를 어느 영역·데이터센터에 두는가)는 다르다. 사업자 아키텍처 점검은 표준 기능의 구현 여부와 함께 배치 구조를 따로 본다.

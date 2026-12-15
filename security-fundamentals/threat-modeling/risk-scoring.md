@@ -15,9 +15,9 @@
 | EPSS(Exploit Prediction Scoring System) | 이 취약점이 곧 **악용될 가능성**은? | 0~1 확률 |
 | KEV(Known Exploited Vulnerabilities) 목록 | 이 취약점이 **실제로 악용되었는가**? | 목록에 있음 / 없음 |
 
-여기에 애플리케이션 위협을 평가하는 OWASP(Open Worldwide Application Security Project) Risk Rating, 결정 트리로 조치 수준을 정하는 SSVC(Stakeholder-Specific Vulnerability Categorization), 그리고 조직이 직접 설계하는 위험 매트릭스(Risk Matrix)가 더해진다.
+여기에 애플리케이션 위협을 평가하는 OWASP(Open Worldwide Application Security Project) Risk Rating, 결정 트리(Decision Tree)로 조치 수준을 정하는 SSVC(Stakeholder-Specific Vulnerability Categorization), 그리고 조직이 직접 설계하는 위험 매트릭스(Risk Matrix)가 더해진다.
 
-핵심은 하나다. **심각도는 위험이 아니다.** CVSS 9.8짜리 취약점도 인터넷에서 닿지 않는 시험 서버에 있으면 급하지 않고, 6.5짜리도 실제로 악용되고 있고 고객 데이터가 걸려 있으면 가장 급하다.
+핵심은 하나다. **심각도(Severity)는 위험이 아니다.** CVSS 9.8짜리 취약점도 인터넷에서 닿지 않는 시험 서버에 있으면 급하지 않고, 6.5짜리도 실제로 악용되고 있고 고객 데이터가 걸려 있으면 가장 급하다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -50,7 +50,7 @@ flowchart LR
 
 | 대상 | 성격 | 주로 쓰는 도구 |
 |------|------|----------------|
-| 알려진 취약점(CVE(Common Vulnerabilities and Exposures) 번호가 있는 것) | 제품의 결함, 패치로 해결 | CVSS, EPSS, KEV, SSVC |
+| 알려진 취약점(CVE:Common Vulnerabilities and Exposures 번호가 있는 것) | 제품의 결함, 패치로 해결 | CVSS, EPSS, KEV, SSVC |
 | 설계·애플리케이션 위협(위협 모델링(Threat Modeling) 결과, 진단 발견사항) | 우리 시스템 고유의 문제 | OWASP Risk Rating, 위험 매트릭스, CVSS(진단 보고서 관행) |
 
 - 위협 모델링으로 찾은 설계 위협에는 CVE도 EPSS 값도 없다. 이런 위협은 [Risk Assessment](risk-assessment.md)의 가능성·영향 판단이나 OWASP Risk Rating으로 평가한다.
@@ -61,17 +61,17 @@ flowchart LR
 
 CVSS는 FIRST(Forum of Incident Response and Security Teams)가 관리하는 **취약점 심각도** 평가 체계다. 현행 버전은 CVSS v4.0이다.
 
-**지표 그룹**
+**지표 그룹(Metric Group)**
 
 | 그룹 | 무엇을 반영하는가 | 누가 매기는가 |
 |------|-------------------|---------------|
-| Base | 시간·환경과 무관한 취약점 고유 특성(공격 경로, 복잡도, 필요한 권한, 영향) | 주로 제조사·취약점 공개 기관 |
-| Threat | 현재의 위협 상황(공격 코드 성숙도) | 사용 조직 또는 위협 정보 제공자 |
-| Environmental | 사용 조직의 환경(자산의 보안 요구 수준, 적용된 완화 통제) | 사용 조직 |
-| Supplemental | 점수에 반영하지 않는 추가 정보(안전 영향, 자동화 가능성, 복구 특성 등) | 제조사·사용 조직 |
+| Base | 시간·환경과 무관한 취약점 고유 특성(공격 경로(Attack Vector), 복잡도, 필요한 권한, 영향) | 주로 제조사·취약점 공개 기관 |
+| Threat | 현재의 위협 상황(공격 코드 성숙도(Exploit Maturity)) | 사용 조직 또는 위협 정보 제공자 |
+| Environmental | 사용 조직의 환경(자산의 보안 요구 수준(CR/IR/AR:Security Requirements), 적용된 완화 통제) | 사용 조직 |
+| Supplemental | 점수에 반영하지 않는 추가 정보(안전 영향(Safety), 자동화 가능성(Automatable), 복구 특성(Recovery) 등) | 제조사·사용 조직 |
 
 - 어떤 그룹까지 반영했는지를 이름으로 구분한다. Base만 쓰면 CVSS-B, Threat를 더하면 CVSS-BT, Environmental까지 더하면 CVSS-BE 또는 CVSS-BTE다.
-- 취약점 데이터베이스(NIST NVD(National Vulnerability Database) 등)에 공개된 점수는 대부분 **Base 점수**다. 우리 환경의 위험을 뜻하지 않는다.
+- 취약점 데이터베이스(NIST NVD:National Vulnerability Database 등)에 공개된 점수는 대부분 **Base 점수**다. 우리 환경의 위험을 뜻하지 않는다.
 
 **등급**
 
@@ -83,19 +83,19 @@ CVSS는 FIRST(Forum of Incident Response and Security Teams)가 관리하는 **�
 | 7.0–8.9 | High |
 | 9.0–10.0 | Critical |
 
-**벡터 문자열**: 점수와 함께 각 지표 값을 적은 문자열을 남긴다. 점수만 보면 왜 그 점수인지 알 수 없다.
+**벡터 문자열(Vector String)**: 점수와 함께 각 지표 값을 적은 문자열을 남긴다. 점수만 보면 왜 그 점수인지 알 수 없다.
 
 ```text
 CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 ```
 
-네트워크로(AV:N), 쉽게(AC:L), 특별한 조건 없이(AT:N), 권한 없이(PR:N), 사용자 개입 없이(UI:N) 공격할 수 있고, 취약한 시스템의 기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability)이 모두 크게 깨지며(VC/VI/VA:H), 다른 시스템으로는 영향이 없다(SC/SI/SA:N)는 뜻이다. 이 벡터의 CVSS-B 점수는 9.3으로 Critical 등급이다.
+네트워크로(AV:N), 쉽게(AC:L), 특별한 조건 없이(AT:N), 권한 없이(PR:N), 사용자 개입(User Interaction) 없이(UI:N) 공격할 수 있고, 취약한 시스템(Vulnerable System)의 기밀성(Confidentiality)·무결성(Integrity)·가용성(Availability)이 모두 크게 깨지며(VC/VI/VA:H), 다른 시스템으로는 영향이 없다(SC/SI/SA:N)는 뜻이다. 이 벡터의 CVSS-B 점수는 9.3으로 Critical 등급이다.
 
 - FIRST도 CVSS Base 점수는 **심각도**를 나타낼 뿐 위험 평가의 전부로 쓰면 안 된다고 명시한다. 우리 환경의 위험을 보려면 Threat·Environmental 지표를 채우거나 다른 신호와 결합한다.
 
 ### 3.2 EPSS
 
-EPSS는 FIRST의 EPSS SIG(Special Interest Group)가 관리하는 **악용 예측** 모델이다.
+EPSS는 FIRST의 EPSS SIG(Special Interest Group)가 관리하는 **악용 예측(Exploit Prediction)** 모델이다.
 공개된 CVE마다 **앞으로 30일 안에 실제 악용 활동이 관찰될 확률**을 0~1 사이 값으로 추정하고, 매일 갱신한다.
 
 | 값 | 의미 | 예 |
@@ -112,13 +112,13 @@ EPSS는 FIRST의 EPSS SIG(Special Interest Group)가 관리하는 **악용 예�
 CISA(Cybersecurity and Infrastructure Security Agency)의 KEV 목록은 **실제로 악용된 것이 확인된** 취약점의 목록이다.
 목록에 오르려면 CVE 번호가 있고, 실제 악용 증거가 있으며, 공급사 패치나 완화 조치 같은 실행 가능한 조치 방법이 있어야 한다.
 
-- 미국 연방 민간 행정부 기관에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지시(BOD:Binding Operational Directive) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
+- 미국 연방 민간 행정부 기관(Federal Civilian Executive Branch (FCEB) Agencies)에 KEV 취약점의 기한 내 조치를 처음 의무화한 것은 구속력 있는 운영 지시(BOD:Binding Operational Directive) 22-01이었다. 이후 CISA는 BOD 22-01을 폐지·대체하는 BOD 26-04 "Prioritizing Security Updates Based on Risk"를 내, KEV 기반 조치 요구를 이어받으면서 BOD 19-02·22-01의 취약점 조치 체계를 위험 기반 우선순위로 통합·조정했다. 민간 조직에는 의무가 아니지만, 우선순위 기준으로 널리 쓰인다.
 - KEV는 "있다/없다"의 신호다. 목록에 없다고 악용되지 않는 것은 아니다. 목록은 확인된 사례만 담는다.
 
 ### 3.4 SSVC
 
 SSVC(Stakeholder-Specific Vulnerability Categorization)는 점수 대신 **결정 트리**로 조치 수준을 정하는 방법이다. 카네기멜런대 SEI(Software Engineering Institute)가 CISA와 협력해 만들었고, CISA가 자체 결정 트리를 운영한다.
-CISA 버전은 아래 판단 요소를 차례로 물어 네 가지 결정 중 하나를 낸다.
+CISA 버전은 아래 판단 요소(Decision Point)를 차례로 물어 네 가지 결정 중 하나를 낸다.
 
 | 판단 요소 | 값 |
 |-----------|----|
@@ -154,16 +154,16 @@ CISA 버전은 아래 판단 요소를 차례로 물어 네 가지 결정 중 �
 
 ### 3.6 OWASP Risk Rating Methodology
 
-OWASP Risk Rating은 애플리케이션 위협(진단 발견사항, 위협 모델링 결과)의 위험을 **가능성 요인과 영향 요인**으로 나눠 평가하는 방법이다.
+OWASP Risk Rating은 애플리케이션 위협(진단 발견사항, 위협 모델링 결과)의 위험을 **가능성 요인(Likelihood Factors)과 영향 요인(Impact Factors)**으로 나눠 평가하는 방법이다.
 
 | 축 | 요인 묶음 | 요인 |
 |----|-----------|------|
-| 가능성 | 위협 행위자(Threat Actor) | 기술 수준, 동기, 기회, 규모 |
-| 가능성 | 취약점 | 발견 용이성, 악용 용이성, 알려진 정도, 침입 탐지 |
+| 가능성 | 위협 행위자(Threat Actor) | 기술 수준(Skill Level), 동기, 기회, 규모 |
+| 가능성 | 취약점 | 발견 용이성(Ease of Discovery), 악용 용이성(Ease of Exploit), 알려진 정도(Awareness), 침입 탐지(Intrusion Detection) |
 | 영향 | 기술적 영향 | 기밀성·무결성·가용성 손실, 책임추적성(Accountability) 손실 |
-| 영향 | 사업 영향 | 금전 피해, 평판 피해, 규정 미준수, 개인정보 침해 |
+| 영향 | 사업 영향(Business Impact) | 금전 피해(Financial Damage), 평판 피해(Reputation Damage), 규정 미준수(Non-compliance), 개인정보 침해(Privacy Violation) |
 
-- 요인마다 0~9로 매기고, 가능성과 영향 각각의 평균을 낮음(0~3 미만)·중간(3~6 미만)·높음(6~9)으로 나눈 뒤 매트릭스로 전체 심각도를 정한다.
+- 요인마다 0~9로 매기고, 가능성과 영향 각각의 평균을 낮음(0~3 미만)·중간(3~6 미만)·높음(6~9)으로 나눈 뒤 매트릭스로 전체 심각도(Overall Severity)를 정한다.
 - 사업 영향이 궁극적으로 더 중요하므로, 사업 영향 정보가 확보되면 이를 중심으로 판단한다. 확보하지 못했다면 기술적 영향 분석 결과를 사업 담당자에게 제공해 판단을 돕는다.
 - 장점: 설계 위협처럼 CVE가 없는 위협에도 쓸 수 있고, 요인이 나뉘어 있어 근거를 남기기 쉽다.
 - 주의: 요인 점수는 순서형이라 평균은 대략적 분류일 뿐이다. 조직에 맞게 요인과 가중치(Weight)를 조정하는 것을 전제로 한다.
@@ -208,7 +208,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | Web·API | 진단·버그 바운티 발견사항의 심각도(CVSS 또는 OWASP Risk Rating), 조치 기한 |
 | Cloud | 보안 설정 점검 도구(CSPM:Cloud Security Posture Management)가 내는 발견사항의 등급, 컨테이너 이미지 취약점의 EPSS·KEV 기반 우선순위 |
 | 5G | 망 장비·NF(Network Function) 소프트웨어 취약점의 CVSS 평가, 장비 공급사 보안 권고의 조치 우선순위 |
-| AI | CVSS는 프롬프트 주입·모델 오염 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) |
+| AI | CVSS는 프롬프트 인젝션(Prompt Injection)·모델 오염(Model Poisoning) 같은 AI 고유 위험을 잘 표현하지 못한다. AI 위험은 위험 매트릭스와 AI 위험 관리(Risk Management) 체계로 평가한다 → [AI Governance](../../ai-security/ai-governance/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -253,7 +253,7 @@ DREAD는 Microsoft에서 쓰던 위협 점수화 방식으로, 다섯 항목의 
 | 영향 범위 | Scope(변경 여부) 지표 | Scope를 없애고 취약한 시스템 영향과 후속 시스템 영향을 따로 평가 |
 | 공격 조건 | AC에 포함 | AT(Attack Requirements)를 별도 지표로 분리 |
 | 사용자 개입 | None / Required | None / Passive / Active |
-| 시간 지표 | Temporal 그룹(Exploit Code Maturity, Remediation Level, Report Confidence) | Threat 그룹으로 단순화(Exploit Maturity만 남고 Remediation Level·Report Confidence는 제거) |
+| 시간 지표(Temporal Metrics) | Temporal 그룹(Exploit Code Maturity, Remediation Level, Report Confidence) | Threat 그룹으로 단순화(Exploit Maturity만 남고 Remediation Level·Report Confidence는 제거) |
 | 추가 정보 | 없음 | Supplemental 그룹 |
 | 명칭 | 점수 종류 표기 관례 없음 | CVSS-B / BT / BE / BTE |
 

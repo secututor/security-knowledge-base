@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-앞의 문서들이 위협 모델링과 위험 평가(Risk Assessment)의 **방법**을 다뤘다면, 이 문서는 그 방법을 **실제 시스템과 조직에 적용하는 법**을 다룬다.
+앞의 문서들이 위협 모델(Threat Model)링과 위험 평가(Risk Assessment)의 **방법**을 다뤘다면, 이 문서는 그 방법을 **실제 시스템과 조직에 적용하는 법**을 다룬다.
 
 - 위협 모델링을 개발 주기 어디에, 얼마나 가볍게 넣을 것인가
 - 워크숍을 어떻게 준비하고 진행할 것인가
@@ -58,7 +58,7 @@ flowchart LR
 | 단계 | 내용 |
 |------|------|
 | 준비 | 범위와 보안 목표를 정하고, 개발 담당이 DFD 초안을 미리 그려 온다 |
-| 역할 | 진행자(보안 담당 또는 보안 챔피언), 기록자, 개발·운영 담당, 필요하면 제품 담당 |
+| 역할 | 진행자(보안 담당 또는 보안 챔피언(Security Champion)), 기록자, 개발·운영 담당, 필요하면 제품 담당 |
 | 진행 (60~90분) | DFD 확인(15분) → 신뢰 경계를 넘는 흐름부터 STRIDE 질문(45분) → 상위 위협의 대응과 담당 정하기(15분) |
 | 마무리 | 위협 목록을 작업 항목으로 등록, 미해결 질문과 가정을 기록, 다음 검토 계기 정하기 |
 
@@ -75,8 +75,8 @@ flowchart LR
 | 신뢰 경계 | 대표 위협 (STRIDE) | 대응 | 관련 문서 |
 |-----------|--------------------|------|-----------|
 | 브라우저 ↔ API | S: 탈취된 토큰 재사용 / I: 브라우저 저장소의 토큰을 XSS(Cross-Site Scripting)로 탈취 | 짧은 토큰 수명, 토큰 저장 위치 설계, XSS 방어 | [Token Security](../pki-identity/token-security.md) |
-| 사용자 ↔ 사용자(객체) | E: 객체 ID 변경으로 남의 데이터 접근 | 객체 단위 인가 | [Authorization Attacks](../access-control/authorization-attacks.md) |
-| API ↔ IdP | S: 토큰 서명·발급자·대상 미검증 | 서명·`iss`·`aud`·만료 검증 | [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md) |
+| 사용자 ↔ 사용자(객체) | E: 객체 ID 변경으로 남의 데이터 접근 | 객체 단위 인가(Object-Level Authorization) | [Authorization Attacks](../access-control/authorization-attacks.md) |
+| API ↔ IdP | S: 토큰 서명·발급자(Issuer)·대상 미검증 | 서명·`iss`·`aud`·만료 검증 | [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md) |
 | API → 외부 웹훅 URL | I·E: 사용자가 지정한 URL로 내부 자원에 요청(SSRF:Server-Side Request Forgery) | 허용 목록(Allowlist), 내부 주소 차단, 별도 송신 구간 | — |
 | 운영자 ↔ 관리 API | S·E: 관리 기능이 일반 API와 같은 경로·인증 | 관리 경로 분리, 강한 인증, 접근 경로 제한 | [PAM](../access-control/pam.md) |
 
@@ -88,8 +88,8 @@ flowchart LR
 |-----------|-----------|------|-----------|
 | 고객 ↔ 클라우드 사업자 | 고객 책임 영역(설정·계정·데이터)을 사업자 책임으로 오해 | 공동 책임 모델(Shared Responsibility Model) 기준으로 책임 영역 표시 | [Cloud Security](../../cloud-security/README.md) |
 | 관리 평면(Management Plane, 콘솔·관리 API) | S·E: 유출된 액세스 키로 관리 API 호출, 과도한 역할 위임 | 장기 키 제거, 최소 권한 역할, 관리 API 감사 로그 | [Least Privilege](../access-control/least-privilege.md) |
-| 워크로드 → 인스턴스 메타데이터 서비스(Metadata Service) | I·E: SSRF로 메타데이터 서비스에서 임시 자격 증명(Credential) 탈취 | 세션 토큰이 있어야 응답하는 방식 강제(AWS IMDSv2 등), 추가 방어로 토큰 발급 응답의 IP 홉 제한, 애플리케이션 SSRF 방어, 워크로드 권한 최소화 | [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
-| CI/CD → 클라우드 | S·T: 파이프라인 신원 위조, 다른 저장소·브랜치가 배포 역할을 얻음 | 클라우드 측 신뢰 정책에서 OIDC(OpenID Connect) 토큰의 `sub`·`aud`와 필요한 클레임을 검증해 저장소·브랜치·환경·워크플로를 최소 범위로 제한 | [Workload Identity 5.3 CI/CD OIDC 토큰의 신뢰 조건 설계](../pki-identity/workload-identity.md#53-cicd-oidc-토큰의-신뢰-조건-설계) |
+| 워크로드 → 인스턴스 메타데이터 서비스(IMDS:Instance Metadata Service) | I·E: SSRF로 메타데이터 서비스에서 임시 자격 증명(Temporary Credential) 탈취 | 세션 토큰이 있어야 응답하는 방식 강제(AWS IMDSv2 등), 추가 방어로 토큰 발급 응답의 IP 홉 제한(Hop Limit), 애플리케이션 SSRF 방어, 워크로드 권한 최소화 | [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| CI/CD → 클라우드 | S·T: 파이프라인 신원 위조, 다른 저장소·브랜치가 배포 역할을 얻음 | 클라우드 측 신뢰 정책(Trust Policy)에서 OIDC(OpenID Connect) 토큰의 `sub`·`aud`와 필요한 클레임을 검증해 저장소·브랜치·환경·워크플로를 최소 범위로 제한 | [Workload Identity 5.3 CI/CD OIDC 토큰의 신뢰 조건 설계](../pki-identity/workload-identity.md#53-cicd-oidc-토큰의-신뢰-조건-설계) |
 | 테넌트 ↔ 테넌트 | I: 공유 스토리지·캐시를 통한 다른 고객 데이터 노출 | 테넌트 식별자 기반 격리, 테넌트 간 접근 테스트 | — |
 
 - 홉 제한은 토큰 발급 응답이 인스턴스 밖으로 전달되기 어렵게 하는 추가 계층이다. 컨테이너 환경에서는 네트워크 구성에 따라 값을 조정해야 한다. 세션 토큰 방식도 공격자가 토큰 발급과 사용을 모두 할 수 있는 SSRF라면 막지 못하므로, 애플리케이션의 SSRF 방어와 함께 쓴다.
@@ -98,18 +98,18 @@ flowchart LR
 
 ### 3.3 5G
 
-**구성**: UE(User Equipment) ↔ gNB(next generation Node B, 5G 기지국) ↔ 5G Core. Core의 NF(Network Function)는 SBA(Service Based Architecture)로 서로 API를 호출한다. NRF(Network Repository Function)는 NF 프로필 등록·관리와 서비스 탐색을 지원하고, *3GPP TS 33.501 V19.7.0 (Release 19)*의 OAuth 2.0 서비스 접근 인가 구조에서는 인가 서버를 맡는다. 서비스를 요청하는 NF(Consumer)가 NRF에서 Access Token을 받고, 서비스를 제공하는 NF(Producer)가 토큰을 검증한다. 로밍 시 다른 사업자 망과 연결된다.
+**구성**: UE(User Equipment) ↔ gNB(next generation Node B, 5G 기지국) ↔ 5G Core. Core의 NF(Network Function)는 SBA(Service Based Architecture)로 서로 API를 호출한다. NRF(Network Repository Function)는 NF 프로필 등록·관리와 서비스 탐색(Service Discovery)을 지원하고, *3GPP TS 33.501 V19.7.0 (Release 19)*의 OAuth 2.0 서비스 접근 인가(Service Access Authorization) 구조에서는 인가 서버(Authorization Server)를 맡는다. 서비스를 요청하는 NF(Consumer)가 NRF에서 Access Token을 받고, 서비스를 제공하는 NF(Producer)가 토큰을 검증한다. 로밍 시 다른 사업자 망과 연결된다.
 
 | 신뢰 경계 | 대표 위협 | 관련 문서 |
 |-----------|-----------|-----------|
-| UE ↔ 무선 구간 ↔ gNB | S: 가짜 기지국 / I: 가입자 식별자 노출 | [False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| UE ↔ Core(NAS:Non-Access Stratum) | T: 시그널링 메시지 변조 / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/README.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/README.md) |
-| NF ↔ NF(SBA 내부) | S: NF 위장 / E: 접근 토큰 오용, NF 간 과도한 신뢰 | [NF Impersonation](../../5g-security/security-risks/06-sba-security/README.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md), [Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
-| NF ↔ NRF | T: 탐색 결과 오염 / E: NRF 장악 | [NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/README.md), [NRF Compromise](../../5g-security/security-risks/06-sba-security/README.md) |
-| RAN ↔ UPF(사용자 평면 터널) | S: 터널 패킷 위조 | [GTP-U Spoofing](../../5g-security/security-risks/05-core-security/README.md) |
+| UE ↔ 무선 구간(Radio Interface) ↔ gNB | S: 가짜 기지국 / I: 가입자 식별자 노출(Subscriber Identifier Exposure) | [False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
+| UE ↔ Core(NAS:Non-Access Stratum) | T: 시그널링 메시지 변조(Signaling Message Tampering) / D: 등록 요청 폭주 | [NAS Message Tampering](../../5g-security/security-risks/01-ue-privacy/01-12-NAS_Message_Tampering.md), [Registration Request Flooding](../../5g-security/security-risks/02-auth-nas/02-03-Authentication_DoS.md) |
+| NF ↔ NF(SBA 내부) | S: NF 위장 / E: 접근 토큰 오용, NF 간 과도한 신뢰 | [NF Impersonation](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [Inter-NF Trust Abuse](../../5g-security/security-risks/06-sba-security/06-01-NF_Impersonation.md) |
+| NF ↔ NRF | T: 탐색 결과 오염 / E: NRF 장악 | [NF Discovery Poisoning](../../5g-security/security-risks/06-sba-security/06-03-NRF_Compromise.md), [NRF Compromise](../../5g-security/security-risks/06-sba-security/06-03-NRF_Compromise.md) |
+| RAN ↔ UPF(사용자 평면 터널(User Plane Tunnel)) | S: 터널 패킷 위조 | [GTP-U Spoofing](../../5g-security/security-risks/05-core-security/05-09-GTP-U_Spoofing.md) |
 
-- 5G는 **"망 내부라서 믿는다"는 가정**이 가장 위험하다. SBA 내부 NF 사이도 신뢰 경계로 그리고, 상호 인증과 토큰 기반 인가가 실제로 적용되는지 본다.
-- 상호 인증(상대 NF가 누구인가)과 토큰 기반 인가(그 NF가 이 서비스·작업을 해도 되는가)는 서로 다른 기능이다. 둘 중 하나만 있으면 위협이 남는다. 인증서 신원과 토큰 주체를 맞춰 보는 절차는 [Workload Identity 3.7 다른 영역에서의 사용](../pki-identity/workload-identity.md#37-다른-영역에서의-사용)에 있다.
+- 5G는 **"망 내부라서 믿는다"는 가정**이 가장 위험하다. SBA 내부 NF 사이도 신뢰 경계로 그리고, 상호 인증(Mutual Authentication)과 토큰 기반 인가(Token-based Authorization)가 실제로 적용되는지 본다.
+- 상호 인증(상대 NF가 누구인가)과 토큰 기반 인가(그 NF가 이 서비스·작업을 해도 되는가)는 서로 다른 기능이다. 둘 중 하나만 있으면 위협이 남는다. 인증서 신원과 토큰 주체(Token Subject)를 맞춰 보는 절차는 [Workload Identity 3.7 다른 영역에서의 사용](../pki-identity/workload-identity.md#37-다른-영역에서의-사용)에 있다.
 - 표준이 정의한 보안 기능과 실제 장비·설정이 다를 수 있다. 위협 모델의 가정 목록에 "이 보안 기능이 실제로 켜져 있다"를 적고 확인한다.
 - 5G 고유 공격 기법은 MITRE FiGHT로 보강한다 → [Threat Modeling Methodologies 3.7 영역 특화 지식 베이스](threat-modeling-methodologies.md#37-영역-특화-지식-베이스).
 
@@ -119,9 +119,9 @@ flowchart LR
 
 | 신뢰 경계 | 대표 위협 | 대응 |
 |-----------|-----------|------|
-| 사용자 ↔ 에이전트 | T·E: 프롬프트 주입으로 지시 무시, 권한 밖 작업 요청 | 모델 지시에 의존하지 않는 서버 측 인가, 입력·출력 검사 |
-| 검색 문서 ↔ 모델 | T·E: 문서에 숨긴 지시(간접 프롬프트 주입) | 검색 결과를 데이터로 취급, 출처 표시, 고위험 작업 전 사람 확인 |
-| 모델 ↔ 도구 | E: 과도한 도구 권한으로 데이터 유출·변경(과도한 행위 권한) | 도구별 최소 권한, 사용자 권한으로 위임 범위 제한, 쓰기·발송 작업 승인 |
+| 사용자 ↔ 에이전트 | T·E: 프롬프트 인젝션(Prompt Injection)으로 지시 무시, 권한 밖 작업 요청 | 모델 지시에 의존하지 않는 서버 측 인가, 입력·출력 검사 |
+| 검색 문서 ↔ 모델 | T·E: 문서에 숨긴 지시(간접 프롬프트 인젝션(Indirect Prompt Injection)) | 검색 결과를 데이터로 취급, 출처 표시, 고위험 작업 전 사람 확인 |
+| 모델 ↔ 도구 | E: 과도한 도구 권한으로 데이터 유출·변경(과도한 행위 권한(Excessive Agency)) | 도구별 최소 권한, 사용자 권한으로 위임 범위 제한, 쓰기·발송 작업 승인 |
 | 검색 계층 ↔ 사내 문서 | I: 사용자가 볼 권한 없는 문서가 검색돼 응답에 포함 | 검색 단계에서 사용자 권한으로 문서 필터 |
 | 에이전트 ↔ 외부 모델 API | I: 민감 데이터가 외부로 전송, 응답 기록 보관 | 전송 데이터 최소화(Data Minimization)·마스킹, 계약상 보관·학습 사용 조건 확인 |
 | 응답 ↔ 사용자 화면 | I: 응답의 링크·이미지 자동 로딩으로 데이터를 외부에 전송 | 안전한 출력 렌더링, 외부 링크·이미지 자동 로딩 제한 |
@@ -141,7 +141,7 @@ flowchart LR
 | OWASP Threat Dragon | 오픈소스 DFD 도구, 규칙 기반 위협 후보 제안 | 오픈소스 선호, 웹 기반 협업 |
 | OWASP pytm | 시스템을 Python 코드로 정의해 DFD·시퀀스 다이어그램과 위협 목록·보고서를 생성 | 위협 모델을 코드 저장소에서 관리 |
 | Threagile | YAML로 아키텍처·자산을 정의하고 위험 규칙을 실행해 위험과 완화 방안을 분석 | CLI·Docker·REST 방식, 파이프라인에서 자동 분석 |
-| AWS Threat Composer | 위협 문장 틀, 위협·대응 목록 관리 | 위협 문장 품질 관리 |
+| AWS Threat Composer | 위협 문장(Threat Statement) 틀, 위협·대응 목록 관리 | 위협 문장 품질 관리 |
 
 - 도구가 생성한 위협은 **후보**다. 팀이 검토해 수락·수정·추가해야 한다.
 - 도구 선택보다 **결과가 작업 항목으로 이어지는지**가 중요하다. 도구 안에만 남은 위협 목록은 고쳐지지 않는다.
@@ -173,7 +173,7 @@ flowchart LR
 
 ### 3.8 조직 수준의 성숙도
 
-OWASP SAMM(Software Assurance Maturity Model)은 설계(Design) 업무 기능 아래 위협 평가(Threat Assessment) 실천 영역을 두고, 애플리케이션 위험 프로필(Application Risk Profile)과 위협 모델링(Threat Modeling) 두 흐름의 성숙 단계를 제시한다. 아래 표는 이를 참고한 일반적인 모습이다.
+OWASP SAMM(Software Assurance Maturity Model)은 설계(Design) 업무 기능(Business Function) 아래 위협 평가(Threat Assessment) 실천 영역(Security Practice)을 두고, 애플리케이션 위험 프로필(Application Risk Profile)과 위협 모델링(Threat Modeling) 두 흐름의 성숙 단계(Maturity Level)를 제시한다. 아래 표는 이를 참고한 일반적인 모습이다.
 
 | 수준 | 모습 |
 |------|------|
@@ -191,7 +191,7 @@ OWASP SAMM(Software Assurance Maturity Model)은 설계(Design) 업무 기능 �
 | 위협 목록이 문서·도구에만 남음 | 고쳐지지 않음 | 작업 항목·위험 등록부와 연결 |
 | Cloud 관리 평면·CI/CD를 그림에서 뺌 | 가장 큰 권한 경로가 분석되지 않음 | 관리·배포 경로를 DFD에 포함 |
 | 5G 망 내부·SBA를 신뢰 영역으로 처리 | NF 위장·토큰 오용 위협 누락 | NF 간 흐름도 신뢰 경계로 그림 |
-| AI 에이전트의 검색 문서·도구 응답을 신뢰 | 간접 프롬프트 주입으로 데이터 유출 | 외부 콘텐츠를 신뢰 경계 밖 입력으로 그림 |
+| AI 에이전트의 검색 문서·도구 응답을 신뢰 | 간접 프롬프트 인젝션으로 데이터 유출 | 외부 콘텐츠를 신뢰 경계 밖 입력으로 그림 |
 | 도구·LLM이 만든 위협을 그대로 채택 | 무관한 위협과 누락이 섞임 | 후보로만 쓰고 팀이 검토 |
 | 진단 결과를 모델에 반영하지 않음 | 같은 종류의 빈틈이 반복 | 진단 발견사항을 모델 갱신 계기로 |
 | 출시 후 갱신하지 않음 | 모델과 실제가 점점 달라짐 | 변경·사고 시 갱신, 저장소에서 관리 |
@@ -244,7 +244,7 @@ OWASP SAMM(Software Assurance Maturity Model)은 설계(Design) 업무 기능 �
 
 | 구성 | 내용 |
 |------|------|
-| 요약 | 범위, 핵심 발견 3~5개, 상위 위험과 권고, 전체 위험 수준 |
+| 요약 | 범위, 핵심 발견(Key Findings) 3~5개, 상위 위험과 권고, 전체 위험 수준 |
 | 범위와 방법 | 대상, 제외 범위, 사용 방법론(STRIDE·Attack Tree 등), 위험 기준 |
 | 시스템 모델 | DFD, 신뢰 경계, 자산, 가정 |
 | 위협·위험 목록 | 위협 문장, 위험 등급과 근거, 관련 공격 기법(ATT&CK 등) |

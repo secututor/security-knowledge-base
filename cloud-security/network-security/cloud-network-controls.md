@@ -3,21 +3,21 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, CSA=Cloud Security Alliance, CIS=Center for Internet Security, OWASP=Open Worldwide Application Security Project, MITRE=미국 비영리 연구기관
 
 클라우드 네트워크에서 **어떤 트래픽을 허용하고, 차단하고, 검사하고, 기록하는가**를 다루는 문서다.
-[Cloud Network Architecture](cloud-network-architecture.md)가 자원이 서로 닿을 수 있는 경로(도달성)를 정한다면, 이 문서의 통제는 그 경로 위에서 **실제로 지나갈 수 있는 트래픽을 좁히고 살펴보는 지점**이다. 클라우드에서는 통제가 서브넷·자원·서비스마다 분산된 규칙과 관리형 서비스로 존재하고, 같은 이름의 기능이라도 규칙 평가 방식과 기본값이 사업자마다 다르다.
+[Cloud Network Architecture](cloud-network-architecture.md)가 자원이 서로 닿을 수 있는 경로(도달성)를 정한다면, 이 문서의 통제는 그 경로 위에서 **실제로 지나갈 수 있는 트래픽을 좁히고 살펴보는 지점**이다. 클라우드에서는 통제가 서브넷·자원·서비스마다 분산된 규칙과 관리형 서비스(Managed Service)로 존재하고, 같은 이름의 기능이라도 규칙 평가 방식과 기본값이 사업자마다 다르다.
 방화벽(Firewall) 종류와 정책 원칙은 [Network Components & Devices](../../security-fundamentals/network-security/network-components.md), 원격 접근 일반은 [Secure Communication Channels](../../security-fundamentals/network-security/secure-communication-channels.md), API 취약점(Vulnerability)은 [API Security](../../security-fundamentals/web-app-security/api-security.md)에 있다. 이 문서는 그 개념의 **클라우드 구현 위치와 한계**를 다룬다.
 
 ## 1. 개요 (What)
 
 클라우드 네트워크 통제는 **트래픽 필터링(규칙), 경로상 검사, 사본을 통한 관찰, 관리 접근 경로의 통제, 애플리케이션 계층 경계 서비스, 서비스 거부(DoS:Denial of Service) 방어**의 조합이다.
 
-건물의 보안에 비유할 수 있다. 방마다 걸린 자물쇠(보안 그룹(Security Group)), 층 입구의 경비(네트워크 ACL(Access Control List)), 출입구의 검색대(인라인 검사(Inline Inspection)), 복도 CCTV(미러링과 기록), 업체 전용 출입 절차(점프 서버(Jump Server)), 정문의 안내 데스크가 하는 서류 검사(WAF(Web Application Firewall)·API(Application Programming Interface) 게이트웨이), 입구로 몰려드는 군중 정리(DDoS(Distributed Denial of Service) 방어)다. 한 통제가 모든 것을 막지 않으므로 목적별로 층을 나눠 쌓는다.
+건물의 보안에 비유할 수 있다. 방마다 걸린 자물쇠(보안 그룹(Security Group)), 층 입구의 경비(네트워크 ACL(Access Control List)), 출입구의 검색대(인라인 검사(Inline Inspection)), 복도 CCTV(미러링과 기록), 업체 전용 출입 절차(점프 서버(Jump Server)), 정문의 안내 데스크가 하는 서류 검사(WAF:Web Application Firewall·API:Application Programming Interface 게이트웨이), 입구로 몰려드는 군중 정리(DDoS:Distributed Denial of Service 방어)다. 한 통제가 모든 것을 막지 않으므로 목적별로 층을 나눠 쌓는다.
 
 | 통제 (일반 명칭) | 주로 하는 일 | 대표 한계 |
 |----------------|-------------|----------|
 | 보안 그룹·네트워크 ACL | 주소·포트·프로토콜 기반 허용·차단 | 내용(애플리케이션 계층)은 보지 않음. 평가 방식은 사업자마다 다름 |
-| 클라우드 방화벽·인라인 검사 | 경로상에서 더 깊은 검사와 송신 필터링 | 경로 설계에 의존, 암호화 트래픽 검사의 한계 |
+| 클라우드 방화벽·인라인 검사 | 경로상에서 더 깊은 검사와 송신 필터링(Egress Filtering) | 경로 설계에 의존, 암호화 트래픽 검사의 한계 |
 | 트래픽 미러링(Traffic Mirroring) | 트래픽 사본을 분석 장비로 전달 | 사본이므로 차단하지 않음, 지원 범위 제한 |
-| 지오펜싱 | 출발지 지역 기반 차단·허용 | 지역 판정의 부정확성과 우회 |
+| 지오펜싱(Geofencing) | 출발지 지역 기반 차단·허용 | 지역 판정의 부정확성과 우회 |
 | 점프 서버·관리 접근 경로 | 관리 접근의 집중과 기록 | 점프 서버 자체가 표적 |
 | 관리형 WAF | 웹 요청의 공격 패턴 차단 | 우회 경로, 오탐(False Positive)·미탐(False Negative), 취약점 수정 아님 |
 | 부하 분산기(Load Balancer) | 트래픽 분배, TLS(Transport Layer Security) 종료 | 헤더 신뢰, 원본 우회 |
@@ -68,7 +68,7 @@ flowchart LR
 | 무엇을 막으려는가? | 위협(무차별 접근, 취약점 악용, 대량 요청, 데이터 유출)에 맞는 통제를 고름 |
 | 어디에서 볼 수 있는가? | 암호화된 트래픽의 페이로드는 복호화되는 지점에서만 검사 가능(메타데이터는 일부 복호화 없이도 보임) |
 | 우회 경로가 있는가? | 통제를 거치지 않는 경로(원본 직접 접근, 다른 진입점) |
-| 차단인가, 관찰인가? | 탐지 모드와 차단 모드, 사본 관찰은 효과가 다름 |
+| 차단인가, 관찰인가? | 탐지 모드(Detection (Count) Mode)와 차단 모드(Block Mode), 사본 관찰은 효과가 다름 |
 | 누가 설정하고 운영하는가? | 관리형이어도 규칙·적용 대상 설정은 고객 몫인 경우가 많음 |
 | 장애 시 어떻게 동작하는가? | 장애 때 열림(Fail-open)과 닫힘(Fail-closed)의 가용성(Availability)·보안 영향 |
 
@@ -94,18 +94,18 @@ flowchart LR
 
 ### 3.2 클라우드 방화벽과 인라인 검사
 
-주소·포트 필터링보다 깊은 검사(애플리케이션 식별, 침입 방지, 송신 목적지 이름 필터링, 위협 정보 기반 차단)는 방화벽 서비스나 보안 장비가 맡는다. 일반 개념은 [Network Components & Devices](../../security-fundamentals/network-security/network-components.md)에 있다.
+주소·포트 필터링보다 깊은 검사(애플리케이션 식별, 침입 방지, 송신 목적지 이름 필터링(FQDN-based Egress Filtering), 위협 정보 기반 차단(Threat Intelligence-based Blocking))는 방화벽 서비스나 보안 장비가 맡는다. 일반 개념은 [Network Components & Devices](../../security-fundamentals/network-security/network-components.md)에 있다.
 
 | 구성 (설명 모델) | 설명 | 주의 |
 |----------------|------|------|
-| 분산 방화벽 | 사업자가 제공하는 관리형 방화벽 서비스를 서브넷·경로에 적용 | 적용 지점과 규칙 범위, 지원 기능(깊은 검사 등)이 서비스마다 다름 |
+| 분산 방화벽(Distributed Firewall) | 사업자가 제공하는 관리형 방화벽 서비스를 서브넷·경로에 적용 | 적용 지점과 규칙 범위, 지원 기능(깊은 검사 등)이 서비스마다 다름 |
 | 중앙 검사 경로 | 검사 장비(가상 어플라이언스 또는 관리형 서비스)를 한 네트워크에 두고 다른 네트워크 트래픽을 그리로 돌림 | 경로를 강제로 돌려야 하며, 돌리지 않는 경로는 검사를 우회 |
 | 호스트 방화벽 | 자원 안의 방화벽 | 자원이 침해되면 끌 수 있음. 네트워크 통제의 대체가 아닌 추가 층 |
 
-- **검사 삽입은 라우팅 설계의 문제다.** 트래픽이 검사 장비를 지나가도록 경로를 구성해야 하고, 오가는 경로가 다르면(비대칭 경로) 상태를 추적하는 장비는 한쪽만 보고 차단하거나 놓칠 수 있다. 일부 관리형 방화벽 서비스는 비대칭 라우팅을 지원하지 않는다고 명시하며, 장비·서비스마다 처리 방식이 같지 않다. 사업자가 제공하는 삽입 방식(경로 지정, 게이트웨이 방식 등)은 서로 다르다.
+- **검사 삽입은 라우팅 설계의 문제다.** 트래픽이 검사 장비를 지나가도록 경로를 구성해야 하고, 오가는 경로가 다르면(비대칭 경로(Asymmetric Routing)) 상태를 추적하는 장비는 한쪽만 보고 차단하거나 놓칠 수 있다. 일부 관리형 방화벽 서비스는 비대칭 라우팅을 지원하지 않는다고 명시하며, 장비·서비스마다 처리 방식이 같지 않다. 사업자가 제공하는 삽입 방식(경로 지정, 게이트웨이 방식 등)은 서로 다르다.
 - 검사 장비는 가용성의 단일 실패 지점(SPOF:Single Point of Failure)이 될 수 있다. 장애 때 트래픽을 통과시킬지(열림) 막을지(닫힘)를 정하고, 이중화한다.
 - **암호화 트래픽**의 페이로드 내용 검사는 TLS(Transport Layer Security)를 종료하거나 복호화하는 지점에서만 가능하다. 그 지점은 방화벽·프록시·부하 분산기·애플리케이션 등 구성에 따라 다르다. 복호화하면 인증서 신뢰·개인정보 노출·성능 문제가 따른다. 복호화 없이도 연결 메타데이터와 협상 정보(서버 이름 표시(SNI)·인증서 정보 등)는 일부 볼 수 있으나 페이로드 전체를 확인하는 것과는 구분한다 → [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md)
-- **송신 필터링**은 침해 후 유출·명령 통신 경로를 줄인다. 주소 기반 규칙만으로는 목적지가 자주 바뀌는 서비스를 다루기 어려워, 이름(도메인) 기반 필터를 제공하는 서비스가 있다. 이름 기반 필터가 DNS 해석 결과, SNI, HTTP 호스트 헤더 중 무엇을 쓰는지에 따라 걸러내는 범위가 다르다. 암호화된 DNS, 직접 IP 접속, 프록시, 다른 DNS 경로는 우회나 탐지 누락 요인이 된다.
+- **송신 필터링**은 침해 후 유출·명령 통신(C2:Command and Control) 경로를 줄인다. 주소 기반 규칙만으로는 목적지가 자주 바뀌는 서비스를 다루기 어려워, 이름(도메인) 기반 필터를 제공하는 서비스가 있다. 이름 기반 필터가 DNS 해석 결과, SNI, HTTP 호스트 헤더 중 무엇을 쓰는지에 따라 걸러내는 범위가 다르다. 암호화된 DNS, 직접 IP 접속, 프록시, 다른 DNS 경로는 우회나 탐지 누락 요인이 된다.
 - 사설 엔드포인트(Private Endpoint)로 가는 트래픽이나 같은 서브넷 안의 트래픽처럼 **검사 경로를 지나지 않는 구간**이 있는지 구성도에서 확인한다.
 
 ### 3.3 트래픽 미러링
@@ -159,8 +159,8 @@ flowchart LR
 
 | 항목 | 설명 |
 |------|------|
-| 효과 | 알려진 공격 패턴 차단, 빈도 제한, 봇 대응, 취약점 공개 직후의 임시 완화(가상 패치) |
-| 한계 | 새로운 공격·로직 취약점·인증 우회는 놓칠 수 있음. 규칙 오탐은 정상 요청을 막음 |
+| 효과 | 알려진 공격 패턴 차단, 빈도 제한(Rate Limiting), 봇 대응(Bot Mitigation), 취약점 공개 직후의 임시 완화(가상 패치(Virtual Patching)) |
+| 한계 | 새로운 공격·로직 취약점(Business Logic Vulnerability)·인증 우회는 놓칠 수 있음. 규칙 오탐은 정상 요청을 막음 |
 | 모드 | 탐지(기록만)와 차단. 처음 배포한 탐지 모드가 그대로 남으면 막지 않음 |
 | 우회 | WAF를 거치지 않는 경로(원본 직접 접근, 다른 진입점), 규칙이 모르는 인코딩, 검사 범위 밖의 요청 구성 요소. 요청 본문·헤더·쿠키의 검사 크기·개수 한도는 서비스마다 다르며, 한도 밖 내용은 검사되지 않고 원본으로 전달될 수 있는 서비스가 있음 |
 | 설정 책임 | 관리형이어도 적용 대상 지정, 규칙 세트 선택, 예외, 차단 모드 전환은 고객 몫인 경우가 많음 |
@@ -177,15 +177,15 @@ flowchart LR
 | 보안에서 볼 점 | 설명 |
 |----------------|------|
 | 노출 지점 집중 | 외부 노출을 부하 분산기 한 곳으로 모으고 뒤쪽 자원은 비공개로 둠 |
-| TLS 종료 | 부하 분산기에서 TLS를 끝내면 인증서가 그곳에 있고, 뒤 구간이 평문일 수 있음. 뒤 구간 재암호화 여부를 결정 → [Cloud Secrets & Certificates](../data-protection/cloud-secrets-certificates.md) |
-| 원본 주소 전달 | 애플리케이션 계층(L7) 프록시형 부하 분산기는 클라이언트 연결을 끝내고 뒤쪽에 새 연결을 만들어, 뒤 서버가 부하 분산기 주소를 연결 출발지로 볼 수 있음. 이때 원래 클라이언트 주소는 전달 주소 헤더 등으로 전달됨. 전송 계층(L4) 부하 분산기 등은 원래 주소를 보존하는 방식을 지원하기도 함. 전달 헤더의 기존 값은 클라이언트가 조작할 수 있으므로 신뢰할 프록시 경계를 정하고 **그 프록시가 설정한 값만** 쓴다 |
+| TLS 종료(TLS Termination) | 부하 분산기에서 TLS를 끝내면 인증서가 그곳에 있고, 뒤 구간이 평문일 수 있음. 뒤 구간 재암호화 여부를 결정 → [Cloud Secrets & Certificates](../data-protection/cloud-secrets-certificates.md) |
+| 원본 주소 전달 | 애플리케이션 계층(L7) 프록시형 부하 분산기는 클라이언트 연결을 끝내고 뒤쪽에 새 연결을 만들어, 뒤 서버가 부하 분산기 주소를 연결 출발지로 볼 수 있음. 이때 원래 클라이언트 주소는 전달 주소 헤더(X-Forwarded-For Header) 등으로 전달됨. 전송 계층(L4) 부하 분산기 등은 원래 주소를 보존하는 방식을 지원하기도 함. 전달 헤더의 기존 값은 클라이언트가 조작할 수 있으므로 신뢰할 프록시 경계를 정하고 **그 프록시가 설정한 값만** 쓴다 |
 | 규칙 연계 | 뒤쪽 자원의 규칙이 부하 분산기에서 온 트래픽만 허용하게 하면 직접 접근을 막을 수 있음 |
 | 내부·외부 구분 | 내부용 부하 분산기를 공개로 잘못 만들면 내부 서비스가 노출됨 |
-| 상태 점검 | 상태 점검 경로가 인증 없이 열려 있으면 내부 정보가 보일 수 있음 |
+| 상태 점검(Health Check) | 상태 점검 경로가 인증 없이 열려 있으면 내부 정보가 보일 수 있음 |
 | 보안 정책(Security Policy) | TLS 버전·암호 스위트, HTTP 헤더 정책, 요청 크기·시간 제한 |
 
 - 부하 분산기가 WAF·인증 통합 기능을 제공하는 경우가 있지만 지원 범위는 사업자와 제품마다 다르다. 어떤 기능이 같은 지점에서 동작하는지 구성도에 표시한다.
-- 부하 분산기를 거치지 않는 경로(대상 자원의 공인 주소 직접 접근)가 열려 있지 않은지 확인한다.
+- 부하 분산기를 거치지 않는 경로(대상 자원의 공인 주소(Public IP Address) 직접 접근)가 열려 있지 않은지 확인한다.
 
 ### 3.8 API 게이트웨이와 XML 방화벽
 
@@ -193,22 +193,22 @@ API 게이트웨이(API Gateway)는 API 호출의 단일 진입점으로, 인증
 
 | 기능 | 설명 | 한계 |
 |------|------|------|
-| 인증·권한 | 토큰 검증, 호출자 식별 | 객체·기능 수준 권한은 뒤쪽 서비스가 확인해야 함 |
+| 인증·권한 | 토큰 검증, 호출자 식별 | 객체·기능 수준 권한(Function-Level Authorization)은 뒤쪽 서비스가 확인해야 함 |
 | 빈도·할당 제한 | 과도한 호출 억제 | 호출자 식별이 약하면 우회, 제한 값 설정 책임은 고객 |
 | 요청 검증 | 스키마·크기·형식 검증 | 검증 범위 밖 필드와 로직 결함은 못 잡음 |
 | 기록·관측 | 호출 기록 | 본문·토큰 기록의 민감도 |
 
 - **게이트웨이를 거쳤다는 사실이 뒤쪽 서비스의 인가를 대신하지 않는다.** 게이트웨이를 우회하는 경로(서비스의 직접 주소, 다른 진입점)가 열려 있으면 게이트웨이의 통제는 사라진다. 뒤쪽 서비스는 게이트웨이를 거쳤다는 헤더만 믿지 않는다.
-- API의 주요 위험(객체 수준 권한 오류, 인증 결함, 과도한 자원 소비 등)은 *OWASP API Security Top 10:2023*이 분류한다. 게이트웨이는 그중 일부(인증 요구, 호출 빈도 제한)만 완화한다 → [API Security](../../security-fundamentals/web-app-security/api-security.md)
+- API의 주요 위험(객체 수준 권한 오류(BOLA:Broken Object Level Authorization), 인증 결함(Broken Authentication), 과도한 자원 소비(Unrestricted Resource Consumption) 등)은 *OWASP API Security Top 10:2023*이 분류한다. 게이트웨이는 그중 일부(인증 요구, 호출 빈도 제한)만 완화한다 → [API Security](../../security-fundamentals/web-app-security/api-security.md)
 
 XML 방화벽(XML Firewall)은 XML 기반 메시지(SOAP 같은 서비스 인터페이스)를 구문·스키마 수준에서 검증하는 통제다.
 
 | 통제 | 막으려는 것 |
 |------|-------------|
 | 스키마 검증 | 형식이 어긋난 메시지와 예상 밖 요소 |
-| 크기·깊이·개수 제한 | 거대 문서·중첩 폭주 같은 자원 소모 공격 |
+| 크기·깊이·개수 제한 | 거대 문서·중첩 폭주(Entity Expansion) 같은 자원 소모 공격 |
 | 외부 엔티티·DTD 처리 제한 | XML 외부 엔티티(XXE:XML External Entity) 같은 파서 악용 |
-| 서명·암호화 요소 검증 | 메시지 수준 보안 요소의 유효성 |
+| 서명·암호화 요소 검증 | 메시지 수준 보안(Message-level Security) 요소의 유효성 |
 
 - XML 방화벽은 레거시 인터페이스에서 주로 쓰이고, 별도 제품일 수도, 게이트웨이·WAF의 기능일 수도 있다. 위 표의 기능은 제품마다 지원 범위가 다르다. XML을 처리하는 애플리케이션의 파서에서 DTD와 외부 엔티티·외부 DTD 로딩을 비활성화하고, 필요하면 XInclude와 스키마 검증의 외부 접근을 제한하는 것이 먼저다. 입력 검증(Input Validation)과 함께 쓰며, 경계 통제는 파서 설정을 대체하지 않는 보완이다 → [Injection](../../security-fundamentals/web-app-security/injection.md)
 
@@ -241,7 +241,7 @@ DDoS는 대량의 트래픽이나 요청으로 서비스를 못 쓰게 만드는
 
 | 공격 층 (설명 모델) | 예 | 주된 방어 지점 |
 |-------------------|----|---------------|
-| 대역폭·프로토콜(전송·네트워크 계층) | 대량 패킷, 연결 상태 고갈 | 사업자·엣지의 대용량 흡수와 필터링 |
+| 대역폭·프로토콜(전송·네트워크 계층) | 대량 패킷, 연결 상태 고갈(State Exhaustion) | 사업자·엣지의 대용량 흡수와 필터링 |
 | 애플리케이션 계층 | 정상처럼 보이는 대량 요청 | WAF 빈도 제한, 캐시, 봇 대응, 자동 확장(Auto Scaling) |
 
 | 구성 | 설명 |
@@ -264,7 +264,7 @@ DDoS는 대량의 트래픽이나 요청으로 서비스를 못 쓰게 만드는
 | 컨테이너·Kubernetes | 클러스터 밖 통제(보안 그룹·방화벽)와 클러스터 안 네트워크 정책의 역할 분담 → [Kubernetes Security](../cloud-native/kubernetes-security.md) |
 | 서버리스 | 게이트웨이 앞단 통제, 함수의 송신 경로 → [Serverless Security](../cloud-native/serverless-security.md) |
 | 데이터 | 데이터베이스 접근 경로 제한과 DAM → [Cloud Data Protection](../data-protection/README.md) |
-| 5G | 클라우드에 배치한 5G 망 기능의 외부 노출 통제 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
+| 5G | 클라우드에 배치한 5G 망 기능(NF:Network Function)의 외부 노출 통제 → [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md) |
 | AI | AI 서비스 호출 경로의 인증·빈도 제한·남용 방지 → [AI Infrastructure Security](../../ai-security/ai-infrastructure-security/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -343,10 +343,10 @@ DDoS는 대량의 트래픽이나 요청으로 서비스를 못 쓰게 만드는
 
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
-| *NIST SP 800-41 Rev. 1* | 방화벽과 방화벽 정책 지침. 정책 수립과 구성·시험·관리 |
-| *NIST SP 800-125B* | 가상 머신 보호를 위한 가상 네트워크 구성. 방화벽 배치와 트래픽 모니터링 |
+| *NIST SP 800-41 Rev. 1* | 방화벽과 방화벽 정책 지침(Guidelines on Firewalls and Firewall Policy). 정책 수립과 구성·시험·관리 |
+| *NIST SP 800-125B* | 가상 머신(VM:Virtual Machine) 보호를 위한 가상 네트워크 구성(Secure Virtual Network Configuration for Virtual Machine (VM) Protection). 방화벽 배치와 트래픽 모니터링 |
 | *NIST SP 800-207* | 제로 트러스트(Zero Trust) 아키텍처. 통제를 신원 중심으로 보완 |
-| *ISO/IEC 27017* | 클라우드 서비스 정보보안 통제 지침. 유료 표준이므로 명칭·역할만 둔다 |
+| *ISO/IEC 27017* | 클라우드 서비스 정보보안 통제 지침(Code of practice for information security controls based on *ISO/IEC 27002* for cloud services). 유료 표준이므로 명칭·역할만 둔다 |
 | *OWASP API Security Top 10:2023* | API 보안 위험의 분류·인식 문서. 모든 API 취약점의 완전한 목록이나 인증 표준은 아님 |
 | CSA CCM(Cloud Controls Matrix) 4.1 | 클라우드 통제 프레임워크(Control Framework). 네트워크 관련 통제는 여러 도메인에 걸쳐 있음 |
 | CIS Benchmarks | 서비스별 네트워크 설정 권고 |

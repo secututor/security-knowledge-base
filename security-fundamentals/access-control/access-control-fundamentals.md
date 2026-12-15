@@ -25,7 +25,7 @@
 | 주체 (Subject) | 행위를 요청하는 사람·서비스 | 사용자 `alice`, 서비스 계정(Service Account) `billing-svc`, AI 에이전트 |
 | 행위 (Action) | 하려는 동작 | 읽기, 수정, 삭제, 승인, 배포 |
 | 자원 (Resource / Object) | 행위의 대상 | 주문 `#1042`, S3 버킷, Kubernetes Pod, 문서 폴더 |
-| 조건 (Context / Environment) | 요청이 일어나는 상황 | 시간, 접속 위치, 기기 상태, 인증 강도, 위험 점수 |
+| 조건 (Context / Environment) | 요청이 일어나는 상황 | 시간, 접속 위치, 기기 상태(Device Posture), 인증 강도(Authentication Strength), 위험 점수 |
 
 > 예: "`alice`가(주체) 주문 `#1042`를(자원) 환불 처리해도(행위) 되는가, 사내망 밖 미등록 기기에서(조건)?"
 
@@ -50,7 +50,7 @@ RBAC(Role-Based Access Control)는 주체의 역할을, ABAC(Attribute-Based Acc
 
 ### 2.3 기본 원칙
 
-접근 통제 설계의 기본 원칙은 Saltzer·Schroeder의 고전 논문 "The Protection of Information in Computer Systems"에서 정리된 보호 설계 원칙에 뿌리를 둔다.
+접근 통제 설계의 기본 원칙은 Saltzer·Schroeder의 고전 논문 "The Protection of Information in Computer Systems"에서 정리된 보호 설계 원칙(Design Principles for Protection)에 뿌리를 둔다.
 실무에서 특히 자주 깨지는 원칙은 다음과 같다. 전체 목록은 [5.1 Saltzer·Schroeder 설계 원칙](#51-saltzerschroeder-설계-원칙)에 있다.
 
 | 원칙 | 의미 | 깨진 예 |
@@ -62,7 +62,7 @@ RBAC(Role-Based Access Control)는 주체의 역할을, ABAC(Attribute-Based Acc
 | 실패 시 닫힘 (Fail Closed) | 판단할 수 없으면 거부한다 | PDP 장애 시 "일단 허용"으로 동작 |
 
 - "실패 시 닫힘"은 안전한 기본값 원칙을 장애 상황에 적용한 것이다. 가용성(Availability) 때문에 열림(Fail Open)을 택하는 경우에는 그 범위를 좁히고 기록을 남긴다.
-- 최소 권한의 운영 방법(JIT(Just-In-Time) 접근, 권한 검토)은 [Least Privilege](least-privilege.md)에서 다룬다.
+- 최소 권한의 운영 방법(JIT:Just-In-Time 접근, 권한 검토(Access Review))은 [Least Privilege](least-privilege.md)에서 다룬다.
 
 ## 3. 상세 (Details)
 
@@ -81,11 +81,11 @@ RBAC(Role-Based Access Control)는 주체의 역할을, ABAC(Attribute-Based Acc
 | 방식 | 저장 방향 | 확인 질문 | 실제 예 |
 |------|-----------|-----------|---------|
 | ACL(Access Control List) | 자원(열)마다 "누가 무엇을 할 수 있나" | 이 파일에 접근할 수 있는 사람은 누구인가 | 파일 시스템 권한, S3 버킷 정책, 공유 폴더 권한 |
-| Capability | 주체(행)마다 "무엇에 무엇을 할 수 있나"를 담은 증표 | 이 증표를 가진 사람은 무엇을 할 수 있나 | OAuth Access Token의 scope, 서명된 다운로드 URL, Unix 파일 디스크립터 |
+| Capability | 주체(행)마다 "무엇에 무엇을 할 수 있나"를 담은 증표 | 이 증표를 가진 사람은 무엇을 할 수 있나 | OAuth Access Token의 scope, 서명된 다운로드 URL(Signed URL), Unix 파일 디스크립터 |
 
 - ACL은 자원 기준 감사(이 데이터에 누가 접근 가능한가)가 쉽고, 권한 회수가 간단하다.
 - Capability는 증표만 있으면 되므로 분산 환경에 맞지만, **증표가 유출되면 가진 사람이 곧 권한자**가 된다. 그래서 수명을 짧게 하고 대상과 범위를 좁힌다.
-  Bearer Token이 이 성격을 가지며, 송신자 제한 방법은 [Token Security](../pki-identity/token-security.md)에서 다룬다.
+  Bearer Token이 이 성격을 가지며, 송신자 제한(Sender-constrained) 방법은 [Token Security](../pki-identity/token-security.md)에서 다룬다.
 
 ### 3.2 인가는 어느 계층에서 하는가
 
@@ -116,7 +116,7 @@ flowchart LR
 
 ### 3.3 판단 결과와 충돌 처리
 
-정책이 여러 개면 한 요청에 허용 규칙과 거부 규칙이 동시에 맞을 수 있다. 그래서 엔진마다 결합 규칙이 있다.
+정책이 여러 개면 한 요청에 허용 규칙과 거부 규칙이 동시에 맞을 수 있다. 그래서 엔진마다 결합 규칙(Combining Rule)이 있다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -128,20 +128,20 @@ flowchart LR
     A -->|아니오| D2["거부<br>기본값"]
 ```
 
-텍스트 설명: 거부 우선(Deny-overrides) 결합에서는 명시적 거부가 하나라도 맞으면 다른 허용 규칙과 관계없이 거부한다.
+텍스트 설명: 거부 우선(Deny-overrides) 결합에서는 명시적 거부(Explicit Deny)가 하나라도 맞으면 다른 허용 규칙과 관계없이 거부한다.
 거부 규칙이 없으면 허용 규칙을 찾고, 허용 규칙도 없으면 기본 거부(Default Deny)로 끝난다.
 
 | 결합 방식 | 동작 | 사용 예 |
 |-----------|------|---------|
-| 거부 우선 (Deny-overrides) | 거부가 하나라도 있으면 거부 | AWS(Amazon Web Services) IAM(Identity and Access Management) 정책 평가: 기본은 암묵적 거부, 명시적 Deny가 Allow보다 우선 |
+| 거부 우선 (Deny-overrides) | 거부가 하나라도 있으면 거부 | AWS(Amazon Web Services) IAM(Identity and Access Management) 정책 평가: 기본은 암묵적 거부(Implicit Deny), 명시적 Deny가 Allow보다 우선 |
 | 허용 우선 (Permit-overrides) | 허용이 하나라도 있으면 허용 | 예외 허용을 쌓는 구조. 잘못 쓰면 거부 규칙이 무력해진다 |
 | 첫 일치 (First-applicable) | 순서대로 보고 처음 맞는 규칙을 따른다 | 방화벽(Firewall) 규칙 목록 |
 | 허용만 누적 (Additive) | 거부 규칙이 없고 허용의 합집합만 있다 | Kubernetes RBAC: Role·ClusterRole은 허용 규칙만 정의 |
 
 - 허용만 누적하는 구조에서는 "특정 권한을 빼는" 표현이 불가능하다. 권한을 줄이려면 넓은 역할을 쪼개야 한다.
-- 단, 모델 하나에 거부 규칙이 없다고 시스템 전체에 거부가 없는 것은 아니다. Kubernetes API Server는 여러 인가 모듈을 설정 순서대로 묻고, 앞 모듈이 허용·거부를 내면 그 결과를 쓰며 의견 없음(NoOpinion)이면 다음 모듈로 넘긴다. 모두 의견이 없으면 거부한다. 그래서 RBAC 앞에 둔 Webhook 모듈은 명시적 거부를 낼 수 있다.
-- AWS 평가도 실제로는 신원 기반 정책(Identity-based Policy)만이 아니라 자원 기반 정책(Resource-based Policy), 권한 경계(Permissions Boundary), 세션 정책, 조직 정책(SCP(Service Control Policy) 등)이 함께 작용한다. 위 표는 기본 원칙만 단순화한 것이다.
-- 결정 값은 허용·거부 둘만 있는 것이 아니다. 정책이 적용되지 않음, 판단 오류(속성 조회 실패 등) 같은 상태도 있으며, PEP는 이를 **거부로 처리**해야 한다. 세부는 [5.2 XACML의 결정 값과 결합 알고리즘](#52-xacml의-결정-값과-결합-알고리즘)에 있다.
+- 단, 모델 하나에 거부 규칙이 없다고 시스템 전체에 거부가 없는 것은 아니다. Kubernetes API Server는 여러 인가 모듈(Authorization Module)을 설정 순서대로 묻고, 앞 모듈이 허용·거부를 내면 그 결과를 쓰며 의견 없음(NoOpinion)이면 다음 모듈로 넘긴다. 모두 의견이 없으면 거부한다. 그래서 RBAC 앞에 둔 Webhook 모듈은 명시적 거부를 낼 수 있다.
+- AWS 평가도 실제로는 신원 기반 정책(Identity-based Policy)만이 아니라 자원 기반 정책(Resource-based Policy), 권한 경계(Permissions Boundary), 세션 정책, 조직 정책(SCP:Service Control Policy 등)이 함께 작용한다. 위 표는 기본 원칙만 단순화한 것이다.
+- 결정 값(Decision)은 허용·거부 둘만 있는 것이 아니다. 정책이 적용되지 않음(NotApplicable), 판단 오류(속성 조회 실패 등) 같은 상태도 있으며, PEP는 이를 **거부로 처리**해야 한다. 세부는 [5.2 XACML의 결정 값과 결합 알고리즘(Combining Algorithm)](#52-xacml의-결정-값과-결합-알고리즘)에 있다.
 
 ### 3.4 판단 근거는 언제 얻는가
 
@@ -153,8 +153,8 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | 요청 시점에 조회 | 디렉터리·DB에서 현재 역할·소유자 조회 | 최신 상태 반영 | 지연·장애가 판단에 영향 |
 
 - 퇴사자 권한 회수나 계정 잠금이 즉시 반영돼야 하는 자원은 토큰 수명을 짧게 하거나, 요청 시점 조회와 이벤트 기반 폐기를 함께 쓴다.
-  토큰 폐기와 세션 강제 종료는 [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md)에서 다룬다.
-- 클라이언트가 보낸 값(요청 본문의 `role=admin`, 숨겨진 폼 필드, 쿠키 속 역할)은 **판단 근거로 쓰지 않는다.** 서버가 신뢰할 수 있는 출처에서 직접 얻은 속성만 쓴다.
+  토큰 폐기(Token Revocation)와 세션 강제 종료는 [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md)에서 다룬다.
+- 클라이언트가 보낸 값(요청 본문의 `role=admin`, 숨겨진 폼 필드(Hidden Form Field), 쿠키 속 역할)은 **판단 근거로 쓰지 않는다.** 서버가 신뢰할 수 있는 출처에서 직접 얻은 속성만 쓴다.
 
 ### 3.5 결정 기록
 
@@ -175,7 +175,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | 5G SBA(Service Based Architecture) | 서비스를 제공하는 NF(Network Function), 즉 NF Service Producer | NRF(Network Repository Function)가 발급한 Access Token의 서명·대상·범위·만료를 검증 |
 | AI 에이전트 | 도구 호출(Tool Calling) 게이트웨이 | 에이전트가 아니라 **위임한 사용자의 권한**과 허용된 도구 범위로 판단 |
 
-5G에서는 OAuth 2.0 역할이 정해져 있다. 정적 인가를 쓰지 않는 구성에서는 NRF가 인가 서버로 접근 권한을 확인해 Access Token을 발급하고, 서비스를 요청하는 NF Service Consumer가 클라이언트, 서비스를 제공하는 NF Service Producer가 자원 서버다.
+5G에서는 OAuth 2.0 역할이 정해져 있다. 정적 인가(Static Authorization)를 쓰지 않는 구성에서는 NRF가 인가 서버(Authorization Server)로 접근 권한을 확인해 Access Token을 발급하고, 서비스를 요청하는 NF Service Consumer가 클라이언트, 서비스를 제공하는 NF Service Producer가 자원 서버(Resource Server)다.
 요청마다 NRF에 다시 묻는 것이 아니라 **Producer가 토큰을 직접 검증해** 서비스 제공 여부를 정하므로, Producer가 PEP 역할을 맡는다.
 세부 흐름과 토큰 claim은 [OAuth 2.0 · OpenID Connect 3.9 5G SBA의 OAuth 2.0](../pki-identity/oauth2-oidc.md#39-5g-sba의-oauth-20)에 있다.
 
@@ -183,15 +183,15 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증만 하고 객체 소유를 확인하지 않음 | ID만 바꿔 남의 데이터 조회(IDOR·BOLA(Broken Object Level Authorization)) | 객체마다 소유·관계 확인, 추측 어려운 ID는 보조 수단일 뿐 |
-| 화면에서 버튼만 숨김 | API 직접 호출로 관리 기능 실행 | 서버 측에서 기능 단위 인가 |
-| 새 경로를 추가하며 인가 누락 | 기본 허용 상태의 엔드포인트 노출 | 프레임워크 수준의 기본 거부, 인가 누락 탐지 테스트 |
-| 클라이언트가 보낸 역할·ID를 신뢰 | 파라미터 조작으로 권한 상승(Privilege Escalation) | 서버가 신뢰할 수 있는 출처에서 속성 획득 |
+| 인증만 하고 객체 소유를 확인하지 않음 | ID만 바꿔 남의 데이터 조회(IDOR·BOLA:Broken Object Level Authorization) | 객체마다 소유·관계 확인, 추측 어려운 ID는 보조 수단일 뿐 |
+| 화면에서 버튼만 숨김 | API 직접 호출로 관리 기능 실행 | 서버 측에서 기능 단위 인가(Function-level Authorization) |
+| 새 경로를 추가하며 인가 누락(Missing Authorization) | 기본 허용(Default Allow) 상태의 엔드포인트 노출 | 프레임워크 수준의 기본 거부, 인가 누락 탐지 테스트 |
+| 클라이언트가 보낸 역할·ID를 신뢰 | 파라미터 조작(Parameter Tampering)으로 권한 상승(Privilege Escalation) | 서버가 신뢰할 수 있는 출처에서 속성 획득 |
 | PDP 장애 시 허용 | 장애를 유도해 통제 우회 | Fail Closed, 예외 시 범위 제한과 기록 |
 | 토큰에 권한을 넣고 수명을 길게 설정 | 권한 회수 후에도 접근 지속 | 짧은 수명, 요청 시점 조회, 폐기 이벤트 |
 | 허용 우선 결합에 거부 규칙 의존 | 거부 규칙이 무력화 | 결합 방식 확인, 기본은 거부 우선 |
 | 서비스가 자기 권한으로 사용자 요청 처리 | 사용자가 못 하는 일을 서비스가 대신 수행(Confused Deputy) | 사용자 권한을 함께 전달해 판단, 위임 범위 제한 |
-| 거부 기록을 남기지 않음 | 권한 탐색 공격을 탐지하지 못함 | 인가 결정 로그, 반복 거부 탐지 |
+| 거부 기록을 남기지 않음 | 권한 탐색 공격(Permission Probing)을 탐지하지 못함 | 인가 결정 로그(Authorization Decision Log), 반복 거부 탐지 |
 
 점검 시 확인할 것: 모든 경로에 PEP가 있는지(우회 경로), 기본 거부 여부, 객체 단위 인가 위치, 판단 근거의 출처(클라이언트 값 사용 여부), 정책 결합 방식, 장애 시 동작, 권한 회수 반영 지연, 인가 결정 로그.
 공격 형태별 상세는 [Authorization Attacks](authorization-attacks.md)에서 다룬다.
@@ -204,11 +204,11 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 
 | 원칙 | 의미 | 현대 적용 |
 |------|------|-----------|
-| Economy of Mechanism | 보호 장치는 작고 단순해야 검증할 수 있다 | 인가 로직을 한 곳(PDP·라이브러리)으로 모은다 |
+| Economy of Mechanism | 보호 장치(Protection Mechanism)는 작고 단순해야 검증할 수 있다 | 인가 로직을 한 곳(PDP·라이브러리)으로 모은다 |
 | Fail-safe Defaults | 접근 결정은 허용이 아니라 거부를 기본으로 한다 | 기본 거부(명시적 허용 정책만 통과). 판단 실패 시 Fail Closed 여부는 별도의 장애 정책으로 정한다 |
 | Complete Mediation | 모든 객체 접근을 매번 검사한다 | 캐시된 결정의 수명 제한, 우회 경로 제거 |
 | Open Design | 설계를 비밀로 해서 보안을 얻지 않는다 | 추측 어려운 URL·ID에 의존하지 않는다 |
-| Separation of Privilege | 하나가 아니라 둘 이상의 조건을 요구한다 | 이중 승인, MFA(Multi-Factor Authentication) 기반 특권 작업 |
+| Separation of Privilege | 하나가 아니라 둘 이상의 조건을 요구한다 | 이중 승인(Dual Authorization), MFA(Multi-Factor Authentication) 기반 특권 작업 |
 | Least Privilege | 필요한 최소 권한만 쓴다 | 역할 최소화, JIT 접근, 짧은 수명 자격 증명(Credential) |
 | Least Common Mechanism | 여러 사용자가 공유하는 장치를 최소화한다 | 멀티테넌트 자원 분리, 공유 서비스 계정 지양 |
 | Psychological Acceptability | 보호 장치가 쓰기 쉬워야 올바르게 쓰인다 | 권한 요청·승인 절차를 단순하게 만들어 우회를 줄인다 |
@@ -238,7 +238,7 @@ PDP가 쓰는 속성은 두 방식으로 얻는다. 어느 쪽이든 **권한 �
 | Deny-unless-permit | Permit이 있으면 Permit, 그 외에는 모두 Deny (NotApplicable·Indeterminate를 남기지 않음) |
 | Permit-unless-deny | Deny가 있으면 Deny, 그 외에는 모두 Permit |
 
-- 결합 알고리즘은 위 표보다 더 있으며(순서 보장 변형 등), 여기서는 판단 구조를 이해하는 데 필요한 것만 골랐다.
+- 결합 알고리즘은 위 표보다 더 있으며(순서 보장 변형(Ordered Variants) 등), 여기서는 판단 구조를 이해하는 데 필요한 것만 골랐다.
 - Only-one-applicable은 정책의 **평가 결과**가 아니라 **적용 대상(Target) 일치 여부**로 "하나뿐인가"를 센다. 예를 들어 정책 A의 Target만 맞고 B·C는 맞지 않으면 A의 결과를 쓰고, A·B 둘 다 맞으면 Indeterminate다.
 - Permit-unless-deny는 정책 누락이 곧 허용이 되므로 안전한 기본값 원칙과 맞지 않는다. 쓰려면 거부 규칙이 빠짐없이 있다는 근거가 필요하다.
 - **Obligation**은 결정과 함께 PEP가 반드시 수행해야 하는 지시다(예: "허용하되 접근 기록을 남겨라", "민감 필드를 가려라"). Permit에 Obligation이 붙어 있으면 PEP는 그것을 **이해하고, 이행할 수 있고, 실제로 이행할 때만** 접근을 허용한다. 하나라도 안 되면 Permit이어도 차단한다.

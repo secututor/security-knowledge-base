@@ -26,16 +26,16 @@ Cloud Security의 문서들이 인용하는 통제 기준·설정 기준·지침
 
 자료를 읽을 때 세 가지를 구분한다.
 
-- **프레임워크와 인증 제도는 다르다.** CCM, CIS Controls, ATT&CK는 통제 설계와 위협 분석에 쓰는 자료이고, *ISO/IEC 27001* 인증·ISMS-P·CSAP는 정해진 절차와 기준에 따른 적합성 평가다.
-- **자가 평가와 제3자 검증은 근거의 성격이 다르다.** 사업자의 CAIQ 답변, 조직의 Benchmark 자체 점검, SOC 2 보고서, 인증서는 각각 누가 무엇을 확인했는지가 다르다.
+- **프레임워크와 인증 제도는 다르다.** CCM, CIS Controls, ATT&CK는 통제 설계와 위협 분석에 쓰는 자료이고, *ISO/IEC 27001* 인증·ISMS-P·CSAP는 정해진 절차와 기준에 따른 적합성 평가(Conformity Assessment)다.
+- **자가 평가(Self-Assessment)와 제3자 검증은 근거의 성격이 다르다.** 사업자의 CAIQ 답변, 조직의 Benchmark 자체 점검, SOC 2 보고서, 인증서는 각각 누가 무엇을 확인했는지가 다르다.
 - **매핑은 동등성이나 자동 충족을 뜻하지 않는다.** CCM과 다른 표준의 매핑, CIS Benchmarks와 CIS Controls의 매핑은 대응 관계를 찾는 데 쓰며, 한쪽을 충족했다고 다른 쪽의 요구가 모두 충족되지는 않는다.
 
 ### 2.1 CSA 자료
 
 | 자료 | 역할 | 지위 | 주요 인용 문서 | 공식 링크 |
 |------|------|------|----------------|-----------|
-| CSA CCM | 클라우드용 통제 프레임워크(Control Framework). 보안 통제(Security Control)를 도메인으로 묶고, 통제마다 사업자·고객 사이의 역할과 책임 분담 안내(SSRM:Shared Security Responsibility Model), 다른 표준·규제와의 매핑, 구현 지침을 둔다. 구현 지침은 주로 사업자가 할 일을 다루고, 일부 통제에서는 고객에게도 지침을 준다 | 기준판 4.1 | Shared Responsibility Model · Management Plane Security | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
-| CAIQ(Consensus Assessments Initiative Questionnaire) | CCM 통제를 평가하는 질문서. 예·아니오로 답하는 질문에 설명과 추가 정보를 덧붙이는 구조이며, 사업자가 통제 이행 상태를 스스로 평가·기술해 고객·평가자에게 제공하는 데 쓴다. CCM과 함께 배포되는 참조용 질문서와 STAR 등록부 제출용 질문서는 구분된다 | CCM과 함께 발행 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
+| CSA CCM | 클라우드용 통제 프레임워크(Control Framework). 보안 통제(Security Control)를 도메인으로 묶고, 통제마다 사업자·고객 사이의 역할과 책임 분담 안내(SSRM:Shared Security Responsibility Model), 다른 표준·규제와의 매핑, 구현 지침(Implementation Guidelines)을 둔다. 구현 지침은 주로 사업자가 할 일을 다루고, 일부 통제에서는 고객에게도 지침을 준다 | 기준판 4.1 | Shared Responsibility Model · Management Plane Security | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
+| CAIQ(Consensus Assessments Initiative Questionnaire) | CCM 통제를 평가하는 질문서. 예·아니오로 답하는 질문에 설명과 추가 정보를 덧붙이는 구조이며, 사업자가 통제 이행 상태를 스스로 평가·기술해 고객·평가자에게 제공하는 데 쓴다. CCM과 함께 배포되는 참조용 질문서와 STAR 등록부(STAR Registry) 제출용 질문서는 구분된다 | CCM과 함께 발행 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CSA](https://cloudsecurityalliance.org/research/cloud-controls-matrix) |
 | CSA STAR(Security, Trust, Assurance and Risk) | 클라우드 서비스의 보안·개인정보 보호 수준을 공개하고 보증하는 프로그램과 등록부. Level 1은 CAIQ 기반 자가 평가다. Level 2는 제3자 검증으로, *ISO/IEC 27001* 인증 범위에 CCM을 포함하는 인증(Certification) 경로와 SOC 2 같은 제3자 보증 보고서(Assurance Report)에 CCM을 결합하는 보증(Attestation) 경로가 있다 | 지속 운영 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CSA](https://cloudsecurityalliance.org/star) |
 | CSA *Security Guidance for Critical Areas of Focus in Cloud Computing* | 클라우드 보안의 영역별 지침. 관리 평면, 인프라, 가상화, 데이터 보호 같은 주제를 클라우드 관점에서 해설 | 판 고정 안 함 | Fundamentals 01·03~07 | [CSA](https://cloudsecurityalliance.org/research/guidance) |
 | CSA Top Threats | 클라우드 보안 위협을 조사해 정리한 보고서 | 판마다 항목과 순서가 다름. 판 고정 안 함 | Cloud Threats & Risks | [CSA](https://cloudsecurityalliance.org/research/working-groups/top-threats) |
@@ -57,10 +57,10 @@ flowchart LR
 
 | 자료 | 역할 | 지위 | 주요 인용 문서 | 공식 링크 |
 |------|------|------|----------------|-----------|
-| CIS Benchmarks | 특정 제품·서비스(클라우드 서비스, Kubernetes, 운영체제 등)의 안전한 설정 권고. 보안 전문가 커뮤니티의 합의 과정으로 만든다. 권고를 프로필로 나누며, Level 1은 운영 영향과 균형을 맞춘 기본 강화 권고(제품의 기본 설정을 뜻하지 않음), Level 2는 더 높은 보안 수준을 위한 강화 권고다. 일부 Benchmark는 STIG(Security Technical Implementation Guide) 프로필을 따로 둔다. 모든 Benchmark가 모든 프로필을 제공하지는 않는다 | 대상별 발행, 판 고정 안 함 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CIS](https://www.cisecurity.org/cis-benchmarks) |
-| MITRE ATT&CK (Enterprise) | 실제 관찰된 공격자 행동의 전술·기법 지식베이스. 클라우드 관련 기법은 Office Suite, Identity Provider, SaaS(Software as a Service), IaaS(Infrastructure as a Service) 플랫폼에 있고, Cloud Matrix는 이 네 플랫폼의 전술·기법을 모아 보여 주는 보기이며, 클라우드 공격 기법 전체를 빠짐없이 분류한 별도 체계가 아니다. 컨테이너 관련 기법은 Cloud Matrix 밖의 Enterprise 플랫폼인 Containers에 있다 | 지속 갱신 | Management Plane Security · Cloud Threats & Risks | [MITRE](https://attack.mitre.org/matrices/enterprise/cloud/) |
+| CIS Benchmarks | 특정 제품·서비스(클라우드 서비스, Kubernetes, 운영체제 등)의 안전한 설정 권고. 보안 전문가 커뮤니티의 합의 과정(Consensus Process)으로 만든다. 권고를 프로필로 나누며, Level 1은 운영 영향과 균형을 맞춘 기본 강화 권고(제품의 기본 설정을 뜻하지 않음), Level 2는 더 높은 보안 수준을 위한 강화 권고다. 일부 Benchmark는 STIG(Security Technical Implementation Guide) 프로필을 따로 둔다. 모든 Benchmark가 모든 프로필을 제공하지는 않는다 | 대상별 발행, 판 고정 안 함 | [Cloud Posture & Compliance](../posture-compliance/README.md) | [CIS](https://www.cisecurity.org/cis-benchmarks) |
+| MITRE ATT&CK (Enterprise) | 실제 관찰된 공격자 행동의 전술·기법(Tactics·Techniques) 지식베이스. 클라우드 관련 기법은 Office Suite, Identity Provider, SaaS(Software as a Service), IaaS(Infrastructure as a Service) 플랫폼에 있고, Cloud Matrix는 이 네 플랫폼의 전술·기법을 모아 보여 주는 보기이며, 클라우드 공격 기법 전체를 빠짐없이 분류한 별도 체계가 아니다. 컨테이너 관련 기법은 Cloud Matrix 밖의 Enterprise 플랫폼인 Containers에 있다 | 지속 갱신 | Management Plane Security · Cloud Threats & Risks | [MITRE](https://attack.mitre.org/matrices/enterprise/cloud/) |
 
-- CIS Benchmarks는 대상별 설정 권고이고, 같은 기관의 CIS Controls는 조직이 갖출 보호 조치를 우선순위로 묶은 별개의 자료다. Benchmarks는 Controls와 매핑되어 통제 이행을 기술 설정 수준에서 뒷받침하지만, 둘을 같은 것으로 인용하지 않는다.
+- CIS Benchmarks는 대상별 설정 권고이고, 같은 기관의 CIS Controls는 조직이 갖출 보호 조치(Safeguards)를 우선순위로 묶은 별개의 자료다. Benchmarks는 Controls와 매핑되어 통제 이행을 기술 설정 수준에서 뒷받침하지만, 둘을 같은 것으로 인용하지 않는다.
 - 같은 서비스라도 Benchmark 판에 따라 권고 항목이 바뀌므로, 점검 결과에는 대상 서비스와 Benchmark 판을 함께 적는다.
 
 ### 2.3 NIST 지침
@@ -75,7 +75,7 @@ flowchart LR
 | *NIST SP 800-125A Rev. 1* | Security Recommendations for Server-based Hypervisor Platforms | Final | Virtualization Security | [DOI](https://doi.org/10.6028/NIST.SP.800-125Ar1) |
 | *NIST SP 800-125B* | Secure Virtual Network Configuration for Virtual Machine (VM) Protection | Final | Virtualization Security | [DOI](https://doi.org/10.6028/NIST.SP.800-125B) |
 
-- *NIST SP 800-53 Rev. 5*(보안 통제), *NIST SP 800-37 Rev. 2*(위험 관리(Risk Management) 프레임워크), *NIST SP 800-160 Vol. 1 Rev. 1*(보안 요구의 구분), *FIPS 140-3*(암호 모듈)은 [Security Fundamentals References](../../security-fundamentals/references/README.md)에 정의되어 있다.
+- *NIST SP 800-53 Rev. 5*(보안 통제), *NIST SP 800-37 Rev. 2*(위험 관리(Risk Management) 프레임워크), *NIST SP 800-160 Vol. 1 Rev. 1*(보안 요구의 구분), *FIPS 140-3*(암호 모듈(Cryptographic Module))은 [Security Fundamentals References](../../security-fundamentals/references/README.md)에 정의되어 있다.
 
 ### 2.4 ISO/IEC 표준
 
@@ -83,9 +83,9 @@ flowchart LR
 |------|------|------|----------------|-----------|
 | *ISO/IEC 27017* | 클라우드 서비스의 정보보안 통제 지침. 고객과 사업자를 모두 대상으로 통제와 구현 지침을 두며, 통제마다 적용 주체와 책임이 다를 수 있다 | 국제표준(유료), 기준판 2026 | Shared Responsibility Model · Management Plane Security | [ISO](https://www.iso.org/standard/27017) |
 | *ISO/IEC 27018* | 퍼블릭 클라우드에서 개인정보(PII:Personally Identifiable Information) 처리자(PII Processor) 역할을 하는 사업자의 개인정보 보호 지침. 역할과 관계없이 모든 사업자에게 같은 방식으로 적용되는 표준이 아니다 | 국제표준(유료) | [Cloud Posture & Compliance](../posture-compliance/README.md) | [ISO](https://www.iso.org/standard/76559.html) |
-| *ISO/IEC 22123* 시리즈 | Part 1 용어, Part 2 개념, Part 3 참조 아키텍처(역할·하위 역할·활동·기능 구성요소). Part 1이 *ISO/IEC 17788*을, Part 3이 *ISO/IEC 17789*를 대체 | 국제표준(유료) | Cloud Computing Concepts · Cloud Infrastructure Components · Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=22123) |
+| *ISO/IEC 22123* 시리즈 | Part 1 용어, Part 2 개념, Part 3 참조 아키텍처(역할·하위 역할·활동·기능 구성요소(Functional Components)). Part 1이 *ISO/IEC 17788*을, Part 3이 *ISO/IEC 17789*를 대체 | 국제표준(유료) | Cloud Computing Concepts · Cloud Infrastructure Components · Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=22123) |
 | *ISO/IEC 19941-1* | 클라우드 컴퓨팅의 상호 운용성(Interoperability)과 이식성(Portability)의 개요·용어·개념 | 국제표준(유료) | Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=19941) |
-| *ISO/IEC 19086* 시리즈 | 클라우드 서비스 수준 계약(SLA:Service Level Agreement)의 개념, 측정 지표 모델, 핵심 적합성 요구, 보안·개인정보 보호 구성요소. 모든 서비스에 공통 SLA 구조나 특정 지표 집합을 강제하지 않는다 | 국제표준(유료) | Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=19086) |
+| *ISO/IEC 19086* 시리즈 | 클라우드 서비스 수준 계약(SLA:Service Level Agreement)의 개념, 측정 지표 모델(Metric Model), 핵심 적합성 요구(Core Conformance Requirements), 보안·개인정보 보호 구성요소. 모든 서비스에 공통 SLA 구조나 특정 지표 집합을 강제하지 않는다 | 국제표준(유료) | Secure Cloud Design | [ISO](https://www.iso.org/search.html?q=19086) |
 | *ISO/IEC 22237* 시리즈, *ANSI/TIA-942* | 데이터센터 시설과 기반 인프라 | 국제표준·미국 표준(유료) | Cloud Infrastructure Components | [ISO](https://www.iso.org/search.html?q=22237) |
 
 - *ISO/IEC 27017*·*ISO/IEC 27018*은 클라우드 보안·개인정보 보호 통제의 구현 지침으로, *ISO/IEC 27001* 같은 관리체계 요구사항 표준과 성격이 다르다. 실무에서는 *ISO/IEC 27001* 인증 범위에 이 지침의 통제를 반영하거나 별도 보증 프로그램과 연계하는 경우가 많으므로, 인증서와 보고서에서 적용 범위와 반영된 지침을 확인한다.
@@ -95,8 +95,8 @@ flowchart LR
 
 | 자료 | 역할 | 주요 인용 문서 | 공식 링크 |
 |------|------|----------------|-----------|
-| AICPA SOC(System and Organization Controls) 2 | 서비스 조직의 통제 설계와 운영 효과에 대한 독립 감사인의 의견을 담은 보증 보고서이며 인증서가 아니다. 범위(대상 시스템·서비스·기간·적용 Trust Services Criteria), 하위 서비스 조직을 포함(Inclusive)했는지 제외(Carve-out)했는지, 고객이 실제로 이행해야 하는 보완 통제(CUEC:Complementary User Entity Controls)를 확인한다. 제외된 하위 서비스 조직의 위험이 없어지는 것은 아니다 → [Personnel & Third-Party Security 5.3 SOC 2 보고서를 읽는 법](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#53-soc-2-보고서를-읽는-법) | Shared Responsibility Model · Cloud Infrastructure Components | [AICPA](https://www.aicpa-cima.com/) |
-| TCG *TPM 2.0 Library* 규격 | TPM(Trusted Platform Module)의 기능(키 보관·측정·증명) | Virtualization Security | [TCG](https://trustedcomputinggroup.org/resources/documents/tpm-library-specification) |
+| AICPA SOC(System and Organization Controls) 2 | 서비스 조직(Service Organization)의 통제 설계와 운영 효과(Design and Operating Effectiveness of Controls)에 대한 독립 감사인(Independent Auditor)의 의견을 담은 보증 보고서이며 인증서가 아니다. 범위(대상 시스템·서비스·기간·적용 Trust Services Criteria), 하위 서비스 조직(Subservice Organization)을 포함(Inclusive)했는지 제외(Carve-out)했는지, 고객이 실제로 이행해야 하는 보완 통제(CUEC:Complementary User Entity Controls)를 확인한다. 제외된 하위 서비스 조직의 위험이 없어지는 것은 아니다 → [Personnel & Third-Party Security 5.3 SOC 2 보고서를 읽는 법](../../security-fundamentals/governance-risk-compliance/personnel-third-party-security.md#53-soc-2-보고서를-읽는-법) | Shared Responsibility Model · Cloud Infrastructure Components | [AICPA](https://www.aicpa-cima.com/) |
+| TCG *TPM 2.0 Library* 규격 | TPM(Trusted Platform Module)의 기능(키 보관·측정·증명(Key Storage·Measurement·Attestation)) | Virtualization Security | [TCG](https://trustedcomputinggroup.org/resources/documents/tpm-library-specification) |
 
 ### 2.6 국내 인증
 

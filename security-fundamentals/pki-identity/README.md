@@ -2,8 +2,8 @@
 
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, RFC=IETF 표준 문서, IETF=인터넷 표준화 기구, W3C=웹 표준화 기구, OASIS=구조화 정보 표준 촉진 기구, ISO/IEC=국제표준화기구/국제전기기술위원회
 
-공개키 기반구조 PKI(Public Key Infrastructure)와 **디지털 신원·인증**을 다루는 하위 영역이다.
-사용자 인증, 토큰, 연합 인증, 서비스 간 인증, 인증 공격, 디지털 자격 증명(Credential)까지 현대 인증 체계를 하나의 흐름으로 정리한다.
+공개키 기반구조 PKI(Public Key Infrastructure)와 **디지털 신원(Digital Identity)·인증**을 다루는 하위 영역이다.
+사용자 인증, 토큰, 연합 인증(Federated Authentication), 서비스 간 인증, 인증 공격, 디지털 자격 증명(Credential)까지 현대 인증 체계를 하나의 흐름으로 정리한다.
 
 > **구분 주의**: Authentication(인증, 누구인가) ≠ Authorization(인가, 무엇을 할 수 있나).
 > 인가 모델은 [Access Control](../access-control/README.md), Zero Trust 설계는 [Zero Trust](../security-architecture/zero-trust.md)와 [Identity-Centric Architecture](../security-architecture/identity-centric-architecture.md)에서 다룬다.
@@ -17,16 +17,16 @@
 
 | 기술 | 분류 | 핵심 역할 |
 |------|------|-----------|
-| OAuth 2.0 | 인가 프레임워크 | 사용자를 대신해 자원에 접근할 **권한을 위임** |
+| OAuth 2.0 | 인가 프레임워크(Authorization Framework) | 사용자를 대신해 자원에 접근할 **권한을 위임** |
 | OIDC(OpenID Connect) | 인증 계층 | OAuth 2.0 위에서 **사용자 인증과 신원 정보** 전달 |
 | JWT(JSON Web Token) | 토큰 형식 | 서명·암호화 가능한 **정보 담는 그릇** (인증 방식 자체가 아님) |
 | SAML(Security Assertion Markup Language) 2.0 | 연합 인증 | 조직 간 인증·속성 정보(Assertion) 교환, 기업 SSO(Single Sign-On) |
 | FIDO2 | 사용자 인증 | 기기의 개인키로 서명하는 **공개키 기반 인증** |
 | WebAuthn(Web Authentication) | 웹 API 표준 | 브라우저에서 FIDO2 공개키 인증을 수행하는 API |
-| Passkey | 사용 형태 | FIDO2/WebAuthn 자격 증명을 기기·계정 간 사용하는 비밀번호 없는 로그인 |
-| mTLS(mutual TLS) | 상호 인증 | 양쪽이 인증서로 서로를 인증 (주로 서비스 간) |
-| Kerberos | 네트워크 인증 | 티켓 기반 인증 (기업 디렉터리 환경) |
-| VC(Verifiable Credentials) | 디지털 자격 증명 | 발급자가 서명한 주장을 사용자가 지갑에 보관했다가 직접 제시 |
+| Passkey | 사용 형태 | FIDO2/WebAuthn 자격 증명을 기기·계정 간 사용하는 비밀번호 없는 로그인(Passwordless Login) |
+| mTLS(mutual TLS) | 상호 인증(Mutual Authentication) | 양쪽이 인증서로 서로를 인증 (주로 서비스 간) |
+| Kerberos | 네트워크 인증 | 티켓 기반 인증(Ticket-based Authentication) (기업 디렉터리 환경) |
+| VC(Verifiable Credentials) | 디지털 자격 증명 | 발급자(Issuer)가 서명한 주장을 사용자가 지갑에 보관했다가 직접 제시 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -49,18 +49,18 @@ API 뒤의 서비스 간 통신은 mTLS나 SPIFFE(Secure Production Identity Fra
 
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
-| 01 | [Identity Fundamentals](identity-fundamentals.md) | 신원·인증·인가·기록 구분, 인증 요소, 신원 증명·인증·연합, 사람·워크로드 신원, 수명주기 | 핵심 |
-| 02 | [Authentication Methods](authentication-methods.md) | Password, SMS(Short Message Service) OTP(One-Time Password), TOTP(Time-based One-Time Password)/HOTP(HMAC-based One-Time Password), Push, 인증서, FIDO2, MFA 조합, Risk-based 인증, 계정 복구, 피싱 저항성 | 핵심 |
-| 03 | [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md) | 등록·인증 흐름, Origin 기반 피싱 저항성, 동기화·기기 고정 Passkey, Cross-device, Attestation | 핵심 |
-| 04 | [PKI & Certificates](pki-certificates.md) | 신뢰 체인과 신뢰 앵커(Trust Anchor), X.509, 발급(CSR(Certificate Signing Request)·ACME(Automatic Certificate Management Environment)), 만료와 폐기(CRL(Certificate Revocation List)·OCSP(Online Certificate Status Protocol)), 공개·사설 CA(Certificate Authority), CT(Certificate Transparency) | 핵심 |
-| 05 | [OAuth 2.0 · OpenID Connect](oauth2-oidc.md) | 권한 위임과 인증의 차이, Authorization Code + PKCE(Proof Key for Code Exchange), ID Token vs Access Token, Grant 유형, OAuth 2.1 방향, 5G SBA(Service Based Architecture)의 OAuth | 핵심 |
-| 06 | [Token Security](token-security.md) | JWT·JWS(JSON Web Signature)·JWE(JSON Web Encryption), JWKS(JSON Web Key Set)와 키 교체(Key Rotation), 검증 순서, Refresh Token Rotation, DPoP(Demonstrating Proof of Possession)·mTLS 송신자 제한, 폐기·Introspection, 저장 위치 | 핵심 |
+| 01 | [Identity Fundamentals](identity-fundamentals.md) | 신원·인증·인가·기록 구분, 인증 요소(Authentication Factor), 신원 증명(Identity Proofing)·인증·연합, 사람·워크로드 신원, 수명주기 | 핵심 |
+| 02 | [Authentication Methods](authentication-methods.md) | Password, SMS(Short Message Service) OTP(One-Time Password), TOTP(Time-based One-Time Password)/HOTP(HMAC-based One-Time Password), Push, 인증서, FIDO2, MFA 조합, Risk-based 인증, 계정 복구(Account Recovery), 피싱 저항성(Phishing Resistance) | 핵심 |
+| 03 | [FIDO2 · WebAuthn · Passkey](fido2-webauthn-passkey.md) | 등록·인증 흐름(Registration and Authentication Ceremonies), Origin 기반 피싱 저항성, 동기화·기기 고정 Passkey(Synced / Device-bound Passkey), Cross-device, Attestation | 핵심 |
+| 04 | [PKI & Certificates](pki-certificates.md) | 신뢰 체인(Chain of Trust)과 신뢰 앵커(Trust Anchor), X.509, 발급(CSR:Certificate Signing Request·ACME:Automatic Certificate Management Environment), 만료와 폐기(CRL:Certificate Revocation List·OCSP:Online Certificate Status Protocol), 공개·사설 CA(Certificate Authority), CT(Certificate Transparency) | 핵심 |
+| 05 | [OAuth 2.0 · OpenID Connect](oauth2-oidc.md) | 권한 위임과 인증의 차이, Authorization Code + PKCE(Proof Key for Code Exchange), ID Token vs Access Token, Grant 유형(Grant Types), OAuth 2.1 방향, 5G SBA(Service Based Architecture)의 OAuth | 핵심 |
+| 06 | [Token Security](token-security.md) | JWT·JWS(JSON Web Signature)·JWE(JSON Web Encryption), JWKS(JSON Web Key Set)와 키 교체(Key Rotation), 검증 순서, Refresh Token Rotation, DPoP(Demonstrating Proof of Possession)·mTLS 송신자 제한(Sender-constrained), 폐기·Introspection, 저장 위치 | 핵심 |
 | 07 | [Federation & SSO](federation-sso.md) | SAML 2.0 흐름과 Assertion, 메타데이터 신뢰, SAML과 OIDC 비교, 프로비저닝, 로그아웃, XSW(XML Signature Wrapping)·Golden SAML | 확장 |
-| 08 | [Enterprise Identity](enterprise-identity.md) | LDAP(Lightweight Directory Access Protocol), Active Directory, Kerberos, NTLM(NT LAN Manager) 레거시, SCIM(System for Cross-domain Identity Management), 계층 모델, AD CS(Active Directory Certificate Services) 설정 오류, 하이브리드 신원 | 확장 |
+| 08 | [Enterprise Identity](enterprise-identity.md) | LDAP(Lightweight Directory Access Protocol), Active Directory, Kerberos, NTLM(NT LAN Manager) 레거시, SCIM(System for Cross-domain Identity Management), 계층 모델, AD CS(Active Directory Certificate Services) 설정 오류(Misconfiguration), 하이브리드 신원(Hybrid Identity) | 확장 |
 | 09 | [Workload Identity](workload-identity.md) | Secret Zero, API Key의 한계, Kubernetes Service Account, 메타데이터 서비스(Metadata Service)와 SSRF(Server-Side Request Forgery), Workload Identity Federation, mTLS, SPIFFE/SPIRE(SPIFFE Runtime Environment) | 확장 |
-| 10 | [Session & Token Lifecycle](session-token-lifecycle.md) | 세션 발급·갱신·만료·폐기, 쿠키 속성, 세션 탈취(Session Hijacking) 방어와 기기 결합, OIDC 로그아웃, 강제 종료, NIST 재인증 기준 | 확장 |
-| 11 | [Identity Attacks](identity-attacks.md) | 비밀번호 추측, AiTM(Adversary-in-the-Middle) 피싱, MFA 우회, 세션·토큰 탈취, Pass-the-Hash·Kerberoasting, 발급자 장악, 탐지 신호, MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)·OWASP(Open Worldwide Application Security Project) 대응 | 확장 |
-| 12 | [Digital Credentials](digital-credentials.md) | 발급자·소지자·검증자 모델, DID(Decentralized Identifier), VC, SD-JWT(Selective Disclosure for JWT)·mdoc(mobile document) 선택적 공개, 연결 불가능성, 상태 목록, 지갑 보안, 발급·제시 프로토콜 | 확장 |
+| 10 | [Session & Token Lifecycle](session-token-lifecycle.md) | 세션 발급·갱신·만료·폐기, 쿠키 속성(Cookie Attributes), 세션 탈취(Session Hijacking) 방어와 기기 결합(Device Binding), OIDC 로그아웃, 강제 종료, NIST 재인증 기준(Reauthentication Requirements) | 확장 |
+| 11 | [Identity Attacks](identity-attacks.md) | 비밀번호 추측(Password Guessing), AiTM(Adversary-in-the-Middle) 피싱, MFA 우회(MFA Bypass), 세션·토큰 탈취, Pass-the-Hash·Kerberoasting, 발급자 장악, 탐지 신호, MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)·OWASP(Open Worldwide Application Security Project) 대응 | 확장 |
+| 12 | [Digital Credentials](digital-credentials.md) | 발급자·소지자(Holder)·검증자(Verifier) 모델, DID(Decentralized Identifier), VC, SD-JWT(Selective Disclosure for JWT)·mdoc(mobile document) 선택적 공개, 연결 불가능성(Unlinkability), 상태 목록(Status List), 지갑 보안, 발급·제시 프로토콜 | 확장 |
 
 - **핵심 과정(01~06)**: 현대 웹·API 인증 구조를 이해하는 데 반드시 필요한 내용이다.
 - **확장 과정(07~12)**: 기업 환경, 서비스 간 인증, 공격, 디지털 자격 증명으로 넓힌다.
@@ -112,7 +112,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 | TOTP / HOTP | *RFC 6238* / *RFC 4226* | 현행 | [02](authentication-methods.md) |
 | WebAuthn | *W3C WebAuthn Level 3* | W3C Recommendation | [03](fido2-webauthn-passkey.md) |
 | FIDO2 CTAP(Client to Authenticator Protocol) | *FIDO Alliance CTAP 2.3* | Proposed Standard. *CTAP 2.3.1*은 Working Draft로 기준에서 제외 | [03](fido2-webauthn-passkey.md) |
-| X.509 인증서 프로파일 / OCSP | *RFC 5280* / *RFC 6960* | 현행 | [04](pki-certificates.md) |
+| X.509 인증서 프로파일(X.509 Certificate and CRL Profile) / OCSP | *RFC 5280* / *RFC 6960* | 현행 | [04](pki-certificates.md) |
 
 **OAuth·OIDC·토큰**
 
@@ -120,18 +120,18 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 |------|------|------|:---:|
 | OAuth 2.0 | *RFC 6749*, *RFC 6750*(Bearer Token) | 현행 | [05](oauth2-oidc.md) |
 | PKCE | *RFC 7636* | 현행 | [05](oauth2-oidc.md) |
-| OAuth 보안 모범 사례 | *RFC 9700* | BCP(Best Current Practice) 240 | [05](oauth2-oidc.md) |
-| 네이티브 앱 / 브라우저 앱 OAuth | *RFC 8252* / *RFC 10017* | BCP 212 / BCP 212 | [05](oauth2-oidc.md) |
+| OAuth 보안 모범 사례(Best Current Practice for OAuth 2.0 Security) | *RFC 9700* | BCP(Best Current Practice) 240 | [05](oauth2-oidc.md) |
+| 네이티브 앱(Native Apps) / 브라우저 앱(Browser-Based Applications) OAuth | *RFC 8252* / *RFC 10017* | BCP 212 / BCP 212 | [05](oauth2-oidc.md) |
 | OAuth 2.1 | *draft-ietf-oauth-v2-1-17* | **Internet-Draft, 최종 RFC 아님** | [05](oauth2-oidc.md) |
 | Device Authorization Grant | *RFC 8628* | Proposed Standard | [05](oauth2-oidc.md), [11](identity-attacks.md) |
 | OIDC | *OpenID Connect Core 1.0 incorporating errata set 2*, *OpenID Connect Discovery 1.0 incorporating errata set 2* | OpenID Foundation Final | [05](oauth2-oidc.md) |
-| JWT / JWT 보안 모범 사례 | *RFC 7519* / *RFC 8725* (BCP 225) | 현행. 후속 개정 *draft-ietf-oauth-rfc8725bis-10*은 IESG(Internet Engineering Steering Group) 승인 후 RFC Editor 발행 대기 중인 **Internet-Draft**이며, *RFC 8725*는 아직 대체되지 않았다 | [06](token-security.md) |
+| JWT / JWT 보안 모범 사례(JSON Web Token Best Current Practices) | *RFC 7519* / *RFC 8725* (BCP 225) | 현행. 후속 개정 *draft-ietf-oauth-rfc8725bis-10*은 IESG(Internet Engineering Steering Group) 승인 후 RFC Editor 발행 대기 중인 **Internet-Draft**이며, *RFC 8725*는 아직 대체되지 않았다 | [06](token-security.md) |
 | JWS / JWE / JWK | *RFC 7515* / *RFC 7516* / *RFC 7517* | 현행 | [06](token-security.md) |
-| JOSE(JSON Object Signing and Encryption)·COSE(CBOR(Concise Binary Object Representation) Object Signing and Encryption) 알고리즘 식별자 | *RFC 9864* | Proposed Standard. 다형적 EdDSA를 Deprecated, Ed25519·Ed448 식별자 정의 | [06](token-security.md) |
+| JOSE(JSON Object Signing and Encryption)·COSE(CBOR Object Signing and Encryption, CBOR=Concise Binary Object Representation) 알고리즘 식별자(Algorithm Identifiers) | *RFC 9864* | Proposed Standard. 다형적(Polymorphic) EdDSA를 Deprecated, Ed25519·Ed448 식별자 정의 | [06](token-security.md) |
 | JWT Access Token 프로파일 | *RFC 9068* | 현행 | [06](token-security.md) |
-| 토큰 폐기 / 검사 | *RFC 7009* / *RFC 7662* | 현행 | [06](token-security.md), [10](session-token-lifecycle.md) |
+| 토큰 폐기(Token Revocation) / 검사 | *RFC 7009* / *RFC 7662* | 현행 | [06](token-security.md), [10](session-token-lifecycle.md) |
 | JWT 형식의 Introspection 응답 | *RFC 9701* | Proposed Standard | [06](token-security.md) |
-| mTLS 클라이언트 인증·인증서 바인딩 토큰 | *RFC 8705* | 현행 | [06](token-security.md), [09](workload-identity.md) |
+| mTLS 클라이언트 인증·인증서 바인딩 토큰(Certificate-Bound Access Tokens) | *RFC 8705* | 현행 | [06](token-security.md), [09](workload-identity.md) |
 | DPoP | *RFC 9449* | 현행 | [06](token-security.md) |
 
 **연합·기업·워크로드**
@@ -150,7 +150,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 |------|------|------|:---:|
 | 쿠키 | *RFC 6265* / *draft-ietf-httpbis-rfc6265bis-22* | Proposed Standard / **Internet-Draft**, RFC Editor 최종 승인 대기, 아직 RFC 아님 | [10](session-token-lifecycle.md) |
 | OIDC 로그아웃 | *OpenID Connect RP-Initiated Logout 1.0*, *Front-Channel Logout 1.0*, *Back-Channel Logout 1.0* | OpenID Foundation Final. Back-Channel은 Errata Set 1 반영본 | [07](federation-sso.md), [10](session-token-lifecycle.md) |
-| 보안 이벤트 공유 | *OpenID Shared Signals Framework 1.0*, *CAEP 1.0*, *RISC 1.0* (CAEP(Continuous Access Evaluation Profile), RISC(Risk Incident Sharing and Coordination)) | OpenID Foundation Final | [10](session-token-lifecycle.md) |
+| 보안 이벤트 공유(Security Event Sharing) | *OpenID Shared Signals Framework 1.0*, *CAEP 1.0*, *RISC 1.0* (CAEP(Continuous Access Evaluation Profile), RISC(Risk Incident Sharing and Coordination)) | OpenID Foundation Final | [10](session-token-lifecycle.md) |
 | 기기 결합 세션 | *W3C Device Bound Session Credentials* | First Public Working Draft, Recommendation 아님 | [10](session-token-lifecycle.md) |
 | 신원 공격 분류 | MITRE ATT&CK Enterprise / Mobile | SIM Card Swap은 Mobile | [08](enterprise-identity.md), [11](identity-attacks.md) |
 | 웹·API 인증 위험 | OWASP Top 10:2025 / OWASP API Security Top 10 2023 | A07:2025 Authentication Failures (Final, 2021판 대체) / API2:2023 Broken Authentication | [11](identity-attacks.md) |
@@ -164,7 +164,7 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 | VC 증명·상태 | *VC Data Integrity 1.0*, ECDSA·EdDSA·BBS Cryptosuites, *Bitstring Status List v1.0* | Data Integrity·ECDSA·EdDSA·Bitstring Status List: W3C Recommendation / BBS: Candidate Recommendation Draft, 정식판 아님 | [12](digital-credentials.md) |
 | SD-JWT / SD-JWT VC / Token Status List | *RFC 9901* / *draft-ietf-oauth-sd-jwt-vc-27* / *draft-ietf-oauth-status-list-21* | Proposed Standard / **Internet-Draft**, IESG 검토 중 / **Internet-Draft**, RFC Editor 편집 중 | [12](digital-credentials.md) |
 | 자격 증명 발급·제시 | *OpenID4VCI 1.0* / *OpenID4VP 1.0* (OpenID for Verifiable Credential Issuance / Presentations) | OpenID Foundation Final | [12](digital-credentials.md) |
-| 모바일 신분증 | *ISO/IEC 18013-5:2021* / *ISO/IEC TS 18013-7:2025* | 제1판, 개정판 DIS(Draft International Standard) 개발 중 / TS(Technical Specification) 제2판 | [12](digital-credentials.md) |
+| 모바일 신분증(Mobile Driving Licence (mDL) / Mobile ID) | *ISO/IEC 18013-5:2021* / *ISO/IEC TS 18013-7:2025* | 제1판, 개정판 DIS(Draft International Standard) 개발 중 / TS(Technical Specification) 제2판 | [12](digital-credentials.md) |
 | 브라우저 지갑 연동 | *W3C Digital Credentials API* | Working Draft | [12](digital-credentials.md) |
 | EU 디지털 신원 | EU(European Union) 규정 2024/1183 (eIDAS(electronic IDentification, Authentication and trust Services) 개정) | 현행. 회원국 EUDI(European Digital Identity) Wallet 제공 기한 2026-12-24 | [12](digital-credentials.md) |
 
@@ -175,12 +175,12 @@ FIDO2는 인증 방식과 공개키 인증서를 함께 알아야 이해하기 �
 
 ## 4. 범위 경계
 
-- **인가 모델(RBAC(Role-Based Access Control)·ABAC(Attribute-Based Access Control)·ReBAC(Relationship-Based Access Control)·PBAC(Policy-Based Access Control)·OPA(Open Policy Agent)·Cedar 등), PAM(Privileged Access Management)** → [Access Control](../access-control/README.md)
+- **인가 모델(RBAC:Role-Based Access Control·ABAC:Attribute-Based Access Control·ReBAC:Relationship-Based Access Control·PBAC:Policy-Based Access Control·OPA:Open Policy Agent·Cedar 등), PAM(Privileged Access Management)** → [Access Control](../access-control/README.md)
 - **Zero Trust, Continuous Authentication, Risk-based Access 설계** → [Security Architecture](../security-architecture/README.md). 여기서는 인증 요소로서의 Risk-based 인증만 다룬다.
 - **공개키·서명·해시의 원리** → [Cryptography](../cryptography/README.md)
 - **쿠키·세션 이외의 웹 취약점(Vulnerability)** → [Web & Application Security](../web-app-security/README.md)
 - **클라우드 IAM(Identity and Access Management) Role, 클라우드별 Workload Identity 설정** → [Cloud IAM](../../cloud-security/iam/README.md)
-- **5G 가입자 인증(5G-AKA(Authentication and Key Agreement)), SBA 위협** → [5G Security](../../5g-security/README.md)
+- **5G 가입자 인증(5G-AKA:Authentication and Key Agreement), SBA 위협** → [5G Security](../../5g-security/README.md)
 
 ## 5. 다른 영역과의 연결
 

@@ -25,10 +25,10 @@
 
 | 단일 통제 | 실패하는 경우 | 다음 겹이 없으면 |
 |-----------|---------------|------------------|
-| 외곽 방화벽(Firewall) | 허용된 포트의 취약한 서비스, 내부자, 피싱으로 들어온 단말 | 내부 전체가 노출 |
+| 외곽 방화벽(Perimeter Firewall) | 허용된 포트의 취약한 서비스, 내부자, 피싱으로 들어온 단말 | 내부 전체가 노출 |
 | 비밀번호 | 유출·재사용·추측 | 계정 탈취(Account Takeover) = 데이터 접근 |
-| 웹 방화벽(WAF:Web Application Firewall) | 우회 페이로드, 규칙에 없는 로직 결함 | 애플리케이션 취약점(Vulnerability)이 그대로 악용 |
-| 백신·단말 보호 | 새로운 악성코드, 정상 도구를 악용한 공격 | 단말 침해를 아무도 모름 |
+| 웹 애플리케이션 방화벽(WAF:Web Application Firewall) | 우회 페이로드, 규칙에 없는 로직 결함 | 애플리케이션 취약점(Vulnerability)이 그대로 악용 |
+| 백신·단말 보호(Endpoint Protection) | 새로운 악성코드, 정상 도구를 악용한 공격 | 단말 침해를 아무도 모름 |
 | 암호화 | 키가 같은 곳에 저장, 정상 권한으로 복호화 | 저장소 접근 = 평문 접근 |
 
 심층 방어는 이 실패를 **전제**로 설계한다. "이 통제가 뚫리면 다음에 무엇이 있는가"를 모든 통제에 대해 묻는다.
@@ -39,9 +39,9 @@
 
 | 역할 | 의미 | 예 |
 |------|------|----|
-| 막기 | 공격 단계를 실패시킨다 | 피싱 저항 MFA(Multi-Factor Authentication), 객체 단위 인가(Authorization) |
+| 막기 | 공격 단계를 실패시킨다 | 피싱 저항(Phishing-Resistant) MFA(Multi-Factor Authentication), 객체 단위 인가(Object-Level Authorization) |
 | 늦추기 | 공격에 드는 시간과 노력을 늘린다 | 영역 분리로 이동 경로 증가, 요청 제한 |
-| 드러내기 | 공격이 진행 중임을 알린다 | 이상 로그인 탐지, 내부 흐름 이상 탐지, 기만 자산(Honeytoken) |
+| 드러내기 | 공격이 진행 중임을 알린다 | 이상 로그인 탐지, 내부 흐름 이상 탐지(Anomaly Detection), 기만 자산(Honeytoken) |
 
 늦추기와 드러내기가 함께 있어야 대응할 시간이 생긴다. 공격자가 탐지 전에 목표에 닿으면 겹이 많아도 소용이 없다.
 
@@ -62,12 +62,12 @@ flowchart LR
 ```
 
 텍스트 설명: 피싱 메일로 시작하는 공격이 유출까지 가려면 다섯 단계를 지나야 한다.
-메일 필터와 교육이 첫 단계를, 피싱 저항 MFA가 자격 증명(Credential) 탈취를, 기기 상태 기반 조건부 접근이 계정 접속을, 영역 분리와 최소 권한(Least Privilege)이 내부 이동(Lateral Movement)을, 객체 단위 인가·암호화·이상 탐지가 데이터 접근 단계를 맡는다.
+메일 필터와 교육이 첫 단계를, 피싱 저항 MFA가 자격 증명(Credential) 탈취를, 기기 상태(Device Posture) 기반 조건부 접근이 계정 접속을, 영역 분리와 최소 권한(Least Privilege)이 내부 이동(Lateral Movement)을, 객체 단위 인가·암호화·이상 탐지가 데이터 접근 단계를 맡는다.
 어느 한 겹이 실패해도 공격자는 다음 단계에서 다른 종류의 통제를 만난다. 공격 단계별 위협 식별은 [Attack Tree](../threat-modeling/attack-trees.md)와 연결된다.
 
 ### 2.4 사람·기술·운영
 
-심층 방어는 기술 제품만 쌓는 것이 아니다. NIST 용어집은 심층 방어를 **사람·기술·운영 능력을 통합해 조직의 여러 계층과 임무에 걸쳐 다양한 장벽을 세우는 전략**으로 정의한다.
+심층 방어는 기술 제품만 쌓는 것이 아니다. NIST 용어집은 심층 방어를 **사람·기술·운영 능력을 통합해 조직의 여러 계층과 임무에 걸쳐 다양한 장벽(Variable Barriers)을 세우는 전략**으로 정의한다.
 미 국방부(DoD)의 정보 보증(Information Assurance) 전략으로 제시된 심층 방어 역시 사람(People), 기술(Technology), 운영(Operations, 정책·절차 포함)을 결합하는 것을 기반으로 삼았다.
 여기서 다양한 장벽(variable barriers)은 같은 장비를 여러 대 두는 것이 아니라, 계층과 임무에 맞는 서로 다른 장벽을 둔다는 뜻이다.
 
@@ -87,11 +87,11 @@ flowchart LR
 
 | 계층 | 지키는 것 | 예방 | 탐지·대응 |
 |------|-----------|------|-----------|
-| 신원 | 사용자·관리자·서비스 계정(Service Account) | 피싱 저항 MFA, 최소 권한, 짧은 수명 자격 증명, 특권 계정 분리 | 이상 로그인 탐지, 세션 폐기, 자격 증명 유출 감시 |
+| 신원 | 사용자·관리자·서비스 계정(Service Account) | 피싱 저항 MFA, 최소 권한, 짧은 수명 자격 증명(Short-lived Credentials), 특권 계정(Privileged Account) 분리 | 이상 로그인 탐지, 세션 폐기(Session Revocation), 자격 증명 유출 감시 |
 | 기기 | 사용자 단말, 서버, 컨테이너 호스트 | 설정 강화(Hardening), 패치, 실행 제어, 디스크 암호화 | EDR(Endpoint Detection and Response), 무결성(Integrity) 감시, 격리 |
-| 네트워크 | 영역 간 흐름, 외부 연결 | 영역 분리, 기본 거부(Default Deny) 흐름 규칙, 전송 암호화, 관리망 분리 | 흐름 로그, 침입 탐지, 비정상 East-West 트래픽 탐지 |
-| 애플리케이션 | API(Application Programming Interface)·웹·서비스 로직 | 입력 검증(Input Validation), 객체 단위 인가, 안전한 기본 설정, 의존성 관리 | 애플리케이션 로그, WAF, 런타임 이상 탐지 |
-| 데이터 | 저장·전송·처리 중인 데이터 | 분류, 저장 시 암호화(Encryption at Rest), 키 분리, 접근 정책, 최소 수집 | 대량 조회·내보내기 탐지, DLP(Data Loss Prevention), 백업 무결성 확인 |
+| 네트워크 | 영역 간 흐름, 외부 연결 | 영역 분리, 기본 거부(Default Deny) 흐름 규칙, 전송 암호화, 관리망 분리 | 흐름 로그, 침입 탐지(Intrusion Detection), 비정상 East-West 트래픽 탐지 |
+| 애플리케이션 | API(Application Programming Interface)·웹·서비스 로직 | 입력 검증(Input Validation), 객체 단위 인가, 안전한 기본 설정, 의존성 관리(Dependency Management) | 애플리케이션 로그, WAF, 런타임 이상 탐지 |
+| 데이터 | 저장·전송·처리 중인 데이터 | 분류, 저장 시 암호화(Encryption at Rest), 키 분리, 접근 정책, 최소 수집(Data Minimization) | 대량 조회·내보내기 탐지, DLP(Data Loss Prevention), 백업 무결성 확인 |
 
 - 표의 계층 외에 **물리**(출입 통제, 장비 보호)와 **관리 평면**(Management Plane, 관리 콘솔, 배포 파이프라인, 클라우드 관리 API)도 별도 계층으로 다룬다. 관리 평면은 다른 모든 계층의 통제를 바꿀 수 있으므로 가장 강하게 보호한다.
 - 계층 하나에 통제를 몰아 두지 않는다. 네트워크 계층에 투자가 집중되고 신원·데이터 계층이 비어 있는 구조가 흔하다.
@@ -150,9 +150,9 @@ flowchart LR
 | 자산 | 겹의 예 |
 |------|---------|
 | 공개 정보 페이지 | 기본 설정 강화, 패치, WAF, 변조 탐지 |
-| 일반 업무 시스템 | 위 + MFA, 역할 기반 인가, 영역 분리, 로그 |
+| 일반 업무 시스템 | 위 + MFA, 역할 기반 인가(Role-Based Authorization), 영역 분리, 로그 |
 | 고객 개인정보·결제 데이터 | 위 + 객체 단위 인가, 저장 시 암호화와 키 분리, 대량 조회 탐지, 접근 검토 |
-| 관리 평면·키 관리 시스템 | 위 + 피싱 저항 MFA, 관리 전용 영역·기기, 2인 승인, 세션 기록(Session Recording), 변경 불가능한 감사 로그 |
+| 관리 평면·키 관리 시스템 | 위 + 피싱 저항 MFA, 관리 전용 영역·기기, 2인 승인(Two-person Approval), 세션 기록(Session Recording), 변경 불가능한 감사 로그 |
 
 - 우선순위는 [Risk Assessment](../threat-modeling/risk-assessment.md)의 결과로 정하고, 위험 처리 결정은 [Risk Treatment](../threat-modeling/risk-treatment.md)에 따른다.
 - 겹이 늘면 운영 부담과 장애 지점도 는다. 각 겹은 **단순하게** 유지하고, 목적이 겹치는 통제는 하나로 합친다([Security Architecture Fundamentals 3.3 원칙끼리 충돌할 때](security-architecture-fundamentals.md#33-원칙끼리-충돌할-때)).
@@ -165,7 +165,7 @@ flowchart LR
 | 종류 | 의미 | 예 |
 |------|------|----|
 | 침해 측면 | 하나를 얻으면 많은 것이 열린다 | 전사 공용 관리자 계정, 모든 서비스가 쓰는 하나의 서명 키, 모든 서버에 배포된 같은 SSH(Secure Shell) 키, 디렉터리 서비스 관리자 권한 |
-| 가용성(Availability) 측면 | 하나가 멈추면 보안 기능이나 서비스 전체가 멈춘다 | 이중화되지 않은 IdP(Identity Provider), 단일 인가 서비스, 단일 키 관리 서비스(KMS:Key Management Service), 단일 로그 수집기 |
+| 가용성(Availability) 측면 | 하나가 멈추면 보안 기능이나 서비스 전체가 멈춘다 | 이중화(Redundancy)되지 않은 IdP(Identity Provider), 단일 인가 서비스, 단일 키 관리 서비스(KMS:Key Management Service), 단일 로그 수집기 |
 
 찾는 방법:
 1. 신원·키·관리 경로·공통 보안 서비스 목록을 만든다.
@@ -177,13 +177,13 @@ flowchart LR
 | 방법 | 침해 측면 | 가용성 측면 |
 |------|-----------|-------------|
 | 나누기 | 시스템·환경별 자격 증명과 키, 테넌트·환경별 관리 권한 분리 | 서비스별·지역별 독립 인스턴스 |
-| 줄이기 | 상시 특권 계정 제거, JIT(Just-In-Time) 권한, 짧은 수명 자격 증명 | 공통 서비스에 대한 의존을 필요한 기능으로만 한정 |
+| 줄이기 | 상시 특권 계정(Standing Privileged Account) 제거, JIT(Just-In-Time) 권한, 짧은 수명 자격 증명 | 공통 서비스에 대한 의존을 필요한 기능으로만 한정 |
 | 강화하기 | 키는 HSM(Hardware Security Module)·KMS에서 꺼낼 수 없게, 관리 작업은 2인 승인 | 이중화, 장애 시 동작 사전 결정 |
 | 지켜보기 | 특권 사용·키 사용 감사 로그를 별도 영역에 보관 | 공통 서비스 상태 감시와 장애 알림 |
 
 - 공통 보안 서비스(IdP, 인가 서비스, 키 관리)는 정책 일관성과 감사 가능성을 위해 [단순성 원칙](security-architecture-fundamentals.md#32-설계-원칙의-현대적-해석)에 따라 한곳에 모을 수 있지만, 모은 만큼 공격자에게 매력적인 표적이자 SPOF가 된다.
   그래서 모으되 이중화하고, 관리 영역을 서비스 영역과 분리하고, 관리 권한을 최소화하고, 독립된 관리 경로와 지속적인 감시를 두어 핵심 자산 수준으로 보호한다.
-- **이중화만으로는 부족하다.** 두 인스턴스가 같은 관리자 계정·같은 관리 네트워크·같은 인증 체계에 의존하면 공통 원인으로 함께 침해되거나 함께 멈춘다.
+- **이중화만으로는 부족하다.** 두 인스턴스가 같은 관리자 계정·같은 관리 네트워크·같은 인증 체계에 의존하면 공통 원인(Common Cause)으로 함께 침해되거나 함께 멈춘다.
 - 공통 서비스가 멈췄을 때의 실제 영향은 캐시, 장애 시 동작 정책, 대체 경로에 따라 달라진다. 영향 범위를 미리 확인해 둔다.
 - 비상 접근(Break-glass) 계정은 그 자체가 강력한 SPOF다. 보관 방법, 사용 조건, 사용 기록과 사후 검토를 미리 정한다.
 
@@ -193,10 +193,10 @@ flowchart LR
 |------|---------|
 | Web·API | WAF → 게이트웨이 인증·요청 제한 → 서비스의 객체 단위 인가 → DB 계정 최소 권한 → 저장 시 암호화 → 대량 조회 탐지 |
 | Cloud | 조직 수준 제한 정책 → 계정 분리 → IAM(Identity and Access Management) 최소 권한 → 네트워크 분리 → 자원 정책 → 설정 점검·위협 탐지(Threat Detection) → [Cloud Security](../../cloud-security/README.md) |
-| 5G | UE(User Equipment)–gNB(next generation Node B, 5G 기지국) 무선 접속 구간의 AS(Access Stratum) 보안 → UE–AMF(Access and Mobility Management Function) 사이 NAS(Non-Access Stratum) 메시지 보호 → 망 내부 인터페이스 보호(Network Domain Security) → SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security) 상호 인증 → 토큰 기반 인가 → 운영 감시 → [5G Security](../../5g-security/README.md) |
-| AI | 입력 필터 → 시스템 지시와 외부 문서의 분리 → 도구 호출마다 사용자 권한으로 인가 → 출력 처리·렌더링 통제 → 행위 로그와 이상 탐지 → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |
+| 5G | UE(User Equipment)–gNB(next generation Node B, 5G 기지국) 무선 접속 구간의 AS(Access Stratum) 보안 → UE–AMF(Access and Mobility Management Function) 사이 NAS(Non-Access Stratum) 메시지 보호 → 망 내부 인터페이스 보호(Network Domain Security) → SBA(Service Based Architecture)에서 NF(Network Function) 간 TLS(Transport Layer Security) 상호 인증(Mutual Authentication) → 토큰 기반 인가 → 운영 감시 → [5G Security](../../5g-security/README.md) |
+| AI | 입력 필터 → 시스템 지시(System Prompt)와 외부 문서의 분리 → 도구 호출마다 사용자 권한으로 인가 → 출력 처리·렌더링 통제 → 행위 로그와 이상 탐지 → [Threat Modeling in Practice 3.4 AI 시스템](../threat-modeling/threat-modeling-in-practice.md#34-ai-시스템) |
 
-- 5G의 NAS 보안은 UE와 AMF 사이의 **논리적 종단 간** 보호이며, 메시지는 실제로 gNB를 거쳐 전달된다. 그래서 AS 보안과 NAS 보안은 같은 경로 위에서 서로 다른 종단점을 갖는 별개의 겹이 된다.
+- 5G의 NAS 보안은 UE와 AMF 사이의 **논리적 종단 간(End-to-end)** 보호이며, 메시지는 실제로 gNB를 거쳐 전달된다. 그래서 AS 보안과 NAS 보안은 같은 경로 위에서 서로 다른 종단점(Endpoint)을 갖는 별개의 겹이 된다.
   SBA의 TLS 상호 인증(통신 상대 NF의 신원 확인과 채널 보호)과 토큰 인가(그 NF가 이 서비스를 호출할 권한이 있는지 판단)도 서로 다른 기능이므로 별개의 겹으로 본다.
 - AI 시스템에서 모델의 안전 장치(가드레일(Guardrail))는 하나의 겹일 뿐이다. 모델이 속을 수 있다는 전제에서, 도구 실행 권한과 데이터 접근은 모델 바깥에서 따로 판단한다.
 
@@ -242,10 +242,10 @@ Sounil Yu의 Cyber Defense Matrix가 대표적이다. CSF 1.1의 다섯 기능(I
 | 자산 \ 기능 | Identify | Protect | Detect | Respond | Recover |
 |-------------|----------|---------|--------|---------|---------|
 | 기기 | 자산 목록(Asset Inventory) | 설정 강화, 패치 | EDR | 단말 격리 | 재설치 이미지 |
-| 애플리케이션 | 애플리케이션·의존성 목록 | 인가, 입력 검증 | 애플리케이션 로그 분석 | 기능 차단, 긴급 수정 | 이전 버전 배포 |
+| 애플리케이션 | 애플리케이션·의존성 목록 | 인가, 입력 검증 | 애플리케이션 로그 분석 | 기능 차단, 긴급 수정(Hotfix) | 이전 버전 배포 |
 | 네트워크 | 흐름·연결 목록 | 영역 분리 | 흐름 이상 탐지 | 흐름 차단 | 구성 복원 |
 | 데이터 | 데이터 분류(Data Classification)·위치 | 암호화, 접근 정책 | 대량 조회 탐지 | 접근 회수 | 백업 복원 |
-| 사용자 | 계정·권한 목록 | MFA, 최소 권한 | 이상 로그인 탐지 | 세션 폐기, 계정 잠금 | 계정 복구 절차 |
+| 사용자 | 계정·권한 목록 | MFA, 최소 권한 | 이상 로그인 탐지 | 세션 폐기, 계정 잠금 | 계정 복구(Account Recovery) 절차 |
 
 - 칸이 비어 있으면 그 자산 유형의 그 기능에 겹이 없다는 뜻이다. 특히 Respond·Recover 열이 비는 경우가 많다.
 - NIST CSF 2.0은 Govern을 더해 여섯 기능으로 구성한다. Govern은 조직의 사이버보안 위험 관리(Risk Management) 전략·기대사항·정책을 수립·전달·모니터링하고, 나머지 다섯 기능의 결과를 조직의 임무와 이해관계자 기대에 맞게 조정하고 우선순위를 정하도록 돕는다. 여섯 기능은 순서대로 밟는 단계가 아니라 동시에, 지속적으로 다루는 기능이다.
@@ -254,11 +254,11 @@ Sounil Yu의 Cyber Defense Matrix가 대표적이다. CSF 1.1의 다섯 기능(I
 
 ### 5.3 방어 기법 지식 체계
 
-MITRE D3FEND는 사이버보안 방어 기법과 관련 개념·관계를 표현하는 지식 그래프다. 공격자의 전술·기법을 기술하는 MITRE ATT&CK과 달리 방어 기법을 기술하며, 공격 기법과 방어 기법 사이의 관계를 제공한다.
-방어 전술을 Model, Harden, Detect, Isolate, Deceive, Evict, Restore로 나눈다.
+MITRE D3FEND는 사이버보안 방어 기법(Defensive Techniques)과 관련 개념·관계를 표현하는 지식 그래프(Knowledge Graph)다. 공격자의 전술·기법(Tactics and Techniques)을 기술하는 MITRE ATT&CK과 달리 방어 기법을 기술하며, 공격 기법과 방어 기법 사이의 관계를 제공한다.
+방어 전술(Defensive Tactics)을 Model, Harden, Detect, Isolate, Deceive, Evict, Restore로 나눈다.
 
 - 공격 경로의 각 단계(ATT&CK 기법)에 대응하는 방어 기법이 서로 다른 전술에서 하나 이상 있는지 확인하면 겹의 다양성을 점검할 수 있다.
-- 공격·방어 관계 중 일부는 추론(Inference)된 관계다. D3FEND는 특정 대응책을 처방하거나 적용 우선순위를 정하거나 효과를 평가하는 프레임워크가 아니다. 매핑은 방어 기법을 탐색·설계하는 데 쓰고, 실제 효과는 통제 검증이나 모의 공격으로 확인한다.
+- 공격·방어 관계 중 일부는 추론(Inference)된 관계다. D3FEND는 특정 대응책(Countermeasure)을 처방하거나 적용 우선순위를 정하거나 효과를 평가하는 프레임워크가 아니다. 매핑은 방어 기법을 탐색·설계하는 데 쓰고, 실제 효과는 통제 검증이나 모의 공격으로 확인한다.
 
 ### 5.4 통제 검증
 

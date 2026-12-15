@@ -49,7 +49,7 @@ BOLA(Broken Object Level Authorization)는 요청한 사용자가 **그 객체**
 API에서 덧붙일 점:
 
 - ID가 경로뿐 아니라 쿼리, 본문, 헤더, GraphQL 인자, 일괄 처리 요청의 배열 안에도 있다. **객체 ID를 받는 모든 위치**에서 확인한다.
-- 추측하기 어려운 ID(UUID(Universally Unique Identifier) 등)는 열거를 어렵게 할 뿐 인가를 대신하지 않는다. ID는 로그·URL·공유 링크로 새어 나간다.
+- 추측하기 어려운 ID(UUID:Universally Unique Identifier 등)는 열거를 어렵게 할 뿐 인가를 대신하지 않는다. ID는 로그·URL·공유 링크로 새어 나간다.
 
 ### 3.2 속성 수준 인가 결함 — BOPLA
 
@@ -248,7 +248,7 @@ API10:2023 Unsafe Consumption of APIs는 **우리가 호출하는 외부·파트
 - 인가 공격 일반: [Authorization Attacks](../access-control/authorization-attacks.md)
 - 토큰: [OAuth 2.0 · OpenID Connect](../pki-identity/oauth2-oidc.md), [Token Security](../pki-identity/token-security.md)
 - 위험 목록과 문서 대응: [Web & Application Security 1.4 OWASP API Security Top 10 2023과 이 지식베이스](README.md#14-owasp-api-security-top-10-2023과-이-지식베이스)
-- 5G SBA API: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/README.md)
+- 5G SBA API: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md)
 - 로드맵: [Web & Application Security](README.md)
 
 ## 출처

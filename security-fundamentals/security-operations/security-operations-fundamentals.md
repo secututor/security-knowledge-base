@@ -26,7 +26,7 @@ Govern(거버넌스)·Identify(식별)·Protect(보호)는 무엇을 지킬지, 
 
 ### 2.1 왜 필요한가
 
-- **예방은 완벽하지 않다.** 패치되지 않은 취약점(Vulnerability), 탈취된 자격 증명(Credential), 내부자, 공급망(Supply Chain)을 통한 침투처럼 예방 통제를 지나는 경로는 늘 남는다. 침해가 일어날 수 있다고 전제하고 설계하는 접근은 [Zero Trust](../security-architecture/zero-trust.md)와 [Resilience & Recovery](../security-architecture/resilience-recovery.md)에서도 다룬다.
+- **예방은 완벽하지 않다.** 패치되지 않은 취약점(Vulnerability), 탈취된 자격 증명(Credential), 내부자, 공급망(Supply Chain)을 통한 침투처럼 예방 통제(Preventive Control)를 지나는 경로는 늘 남는다. 침해가 일어날 수 있다고 전제하고 설계하는 접근은 [Zero Trust](../security-architecture/zero-trust.md)와 [Resilience & Recovery](../security-architecture/resilience-recovery.md)에서도 다룬다.
 - **늦게 찾을수록 피해가 커진다.** 공격자가 내부에 머무는 시간이 길수록 권한 상승(Privilege Escalation), 내부 이동(Lateral Movement), 데이터 유출, 백업 파괴까지 진행될 시간이 생긴다.
 - **기록이 없으면 대응할 수 없다.** 무엇이 언제 어디서 일어났는지 알 수 없으면 피해 범위를 정할 수 없고, 격리·복구 판단도, 외부 보고도 근거가 없다.
 - **사고 보고와 설명 의무가 있다.** 업종과 국가에 따라 규제기관·고객·계약 상대방에게 정해진 기한 안에 사고를 알려야 하는 경우가 있다. 기한과 대상은 법령·계약마다 다르므로 조직이 적용 대상을 확인해 둔다.
@@ -46,7 +46,7 @@ flowchart LR
 ```
 
 텍스트 설명: 시스템이 남기는 로그와 텔레메트리를 감시하다가 경보가 나오면 먼저 분류(Triage)한다. 진짜 위협으로 보이면 영향 범위를 분석하고 격리·근절·복구로 대응한다.
-사후 검토에서 드러난 빈틈은 어떤 로그를 더 모으고 어떤 탐지·통제를 고칠지로 되돌아간다. 오탐(False Positive)으로 판정된 경보도 그대로 닫지 않고 규칙 조정으로 되돌려야 같은 오탐이 반복되지 않는다.
+사후 검토에서 드러난 빈틈은 어떤 로그를 더 모으고 어떤 탐지·통제를 고칠지로 되돌아간다. 오탐(False Positive)으로 판정된 경보도 그대로 닫지 않고 규칙 조정(Rule Tuning)으로 되돌려야 같은 오탐이 반복되지 않는다.
 
 - 이 순환에서 가장 자주 끊기는 곳은 **마지막 화살표**다. 사고를 처리하고 끝내면 같은 유형의 공격을 다음에도 같은 속도로만 찾게 된다.
 - 순환이 돌려면 **무엇을 지키는지**가 먼저 정해져야 한다. 자산 목록(Asset Inventory), 중요도, 정상 동작의 기준이 없으면 무엇이 이상한지도 판단할 수 없다.
@@ -55,7 +55,7 @@ flowchart LR
 
 | CSF 2.0 기능 | 보안 운영과의 관계 | 예 |
 |-------------|------------------|----|
-| Govern | 운영의 권한과 책임, 위험 허용 수준(Risk Tolerance), 보고 체계를 정한다 | 사고 선언 권한, 외부 보고 책임자 |
+| Govern | 운영의 권한과 책임, 위험 허용 수준(Risk Tolerance), 보고 체계를 정한다 | 사고 선언(Incident Declaration) 권한, 외부 보고 책임자 |
 | Identify | 무엇을 지킬지, 어떤 취약점이 있는지, 무엇을 개선할지 안다 | 자산 목록, 취약점 관리(Vulnerability Management), 사후 검토 결과 반영 |
 | Protect | 공격을 막고 기록을 남길 기반을 둔다 | 접근 통제(Access Control), 로그 설정, 백업 |
 | Detect | 공격과 이상 징후를 찾고 분석한다 | 지속적 모니터링(Continuous Monitoring), 경보 분석 |
@@ -74,16 +74,16 @@ SOC(Security Operations Center)와 CSIRT(Computer Security Incident Response Tea
 |------|-----|-------|
 | 초점 | 지속적인 감시·탐지·분석 | 사고의 처리와 조정 |
 | 시간 | 상시 운영(조직에 따라 24시간) | 사고 발생 시 집중, 평시에는 준비·훈련 |
-| 대표 활동 | 경보 분류, 탐지 규칙(Detection Rule) 운영, 1차 분석 | 사고 선언, 대응 지휘, 내외부 연락, 사후 검토 |
+| 대표 활동 | 경보 분류(Alert Triage), 탐지 규칙(Detection Rule) 운영, 1차 분석 | 사고 선언, 대응 지휘, 내외부 연락, 사후 검토 |
 | 함께 일하는 대상 | 시스템 운영 팀, 로그 플랫폼 담당 | 경영진, 법무, 홍보, 외부 기관, 다른 CSIRT |
 
 - 위 표는 이해를 돕는 대표적인 역할 모델이며 엄격한 경계가 아니다. 두 기능은 조직의 규모와 운영 모델에 따라 통합되거나 역할이 겹친다. 작은 조직은 한 팀이 둘 다 맡고, SOC가 사고 대응의 초기 조치와 완화를 수행하거나 CSIRT가 탐지 서비스를 제공하기도 한다.
-- FIRST CSIRT Services Framework도 이벤트 관리 서비스를 큰 조직에서는 SOC가 전부 또는 일부 맡을 수 있다고 보며, 두 기능 사이의 인계 지점(인터페이스)을 분명히 하는 것을 중요하게 본다. NIST나 FIRST가 모든 조직에 하나의 고정된 조직 구조를 요구하지는 않는다.
+- FIRST CSIRT Services Framework도 이벤트 관리(Event Management) 서비스를 큰 조직에서는 SOC가 전부 또는 일부 맡을 수 있다고 보며, 두 기능 사이의 인계 지점(인터페이스)을 분명히 하는 것을 중요하게 본다. NIST나 FIRST가 모든 조직에 하나의 고정된 조직 구조를 요구하지는 않는다.
 - SOC는 물리적 관제실이 아니라 **조직 기능**이다. 분산된 내부 인력이나 외부 서비스로도 운영한다.
 - 비슷한 이름과 구분한다.
   - PSIRT(Product Security Incident Response Team)는 **자사 제품**의 취약점을 접수·처리·공지한다 → [Vulnerability Response](../secure-development/vulnerability-response.md).
   - NOC(Network Operations Center)는 네트워크의 **가용성(Availability)·성능**을 운영한다. 장애와 공격의 징후가 겹치는 일이 많아 SOC와 연락 체계를 둔다.
-  - 국가·분야 단위의 CSIRT(예: 국가 CERT(Computer Emergency Response Team), 분야별 정보 공유 조직)는 조직 간 조정과 정보 공유를 맡는다. CERT는 CSIRT와 비슷한 뜻으로 쓰이지만, 특정 조직의 고유 명칭으로도 쓰여 이름만으로 조직 형태나 권한이 같다고 볼 수는 없다.
+  - 국가·분야 단위의 CSIRT(예: 국가 CERT, 분야별 정보 공유 조직, CERT=Computer Emergency Response Team)는 조직 간 조정과 정보 공유를 맡는다. CERT는 CSIRT와 비슷한 뜻으로 쓰이지만, 특정 조직의 고유 명칭으로도 쓰여 이름만으로 조직 형태나 권한이 같다고 볼 수는 없다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -103,9 +103,9 @@ flowchart LR
 
 | 기능 | 하는 일 | 관련 문서 |
 |------|---------|-----------|
-| 로그 수집과 플랫폼 운영 | 로그 원천 연결, 수집 누락 감시, 저장·검색 성능 유지 | [Security Logging](security-logging.md), [SIEM & Security Data Pipeline](siem-data-pipeline.md) |
+| 로그 수집과 플랫폼 운영 | 로그 원천(Log Source) 연결, 수집 누락 감시, 저장·검색 성능 유지 | [Security Logging](security-logging.md), [SIEM & Security Data Pipeline](siem-data-pipeline.md) |
 | 모니터링과 경보 분류 | 경보 확인, 오탐 판정, 우선순위 지정, 에스컬레이션 | [Threat Detection](threat-detection.md) |
-| 탐지 엔지니어링 | 탐지 규칙 작성·시험·조정·폐기, 탐지 커버리지 관리 | [Threat Detection](threat-detection.md) |
+| 탐지 엔지니어링(Detection Engineering) | 탐지 규칙 작성·시험·조정·폐기, 탐지 커버리지(Detection Coverage) 관리 | [Threat Detection](threat-detection.md) |
 | 사고 대응 | 분석, 격리, 근절, 복구, 증거 보존(Evidence Preservation), 소통, 사후 검토 | [Incident Response](incident-response.md) |
 | 위협 인텔리전스 | 위협 정보 수집·검증·공유, 탐지와 우선순위에 반영 | [Threat Intelligence](threat-intelligence.md) |
 | 운영 측 취약점 관리 | 운영 자산의 취약점 식별·우선순위·패치 추적 | [Vulnerability & Patch Management](vulnerability-patch-management.md) |
@@ -147,7 +147,7 @@ flowchart LR
 |------|---------------|
 | 사람 | 경보를 보는 사람과 시간대, 사고 선언 권한자, 야간·휴일 연락 체계 |
 | 절차 | 경보 분류 기준, 에스컬레이션 기준, 대응 절차서, 보고·연락 목록, 사후 검토 절차 |
-| 기술 | 핵심 로그 원천의 수집, 검색·상관분석 도구(SIEM:Security Information and Event Management), 단말 탐지·대응(EDR:Endpoint Detection and Response), 사례 관리 도구 |
+| 기술 | 핵심 로그 원천의 수집, 검색·상관분석 도구(SIEM:Security Information and Event Management), 단말 탐지·대응(EDR:Endpoint Detection and Response), 사례 관리 도구(Case Management Tool) |
 
 - 대응 절차서는 실무에서 흔히 두 수준으로 나눈다. Playbook은 사고 유형별 **판단·의사결정·대응 흐름**을, Runbook은 개별 작업의 **실행 절차·명령·체크리스트**를 강조한다. 예를 들어 랜섬웨어 Playbook은 분류·격리 여부·보고 기준을, 단말 격리 Runbook은 EDR에서 수행할 작업 순서를 담는다. 다만 표준이 정한 고정 정의는 없고, 두 용어를 같은 뜻으로 쓰거나 Playbook에 기술 절차까지 담는 공식 가이드도 있다.
 - 도구를 먼저 사고 나중에 로그 원천과 절차를 맞추면, 도구는 있지만 정작 중요한 시스템의 로그가 빠진 상태가 되기 쉽다. **지킬 자산과 탐지할 위협에서 출발해** 필요한 로그와 도구를 정한다.
@@ -175,7 +175,7 @@ flowchart LR
 
 | 지표 유형 | 보는 것 | 예 |
 |----------|---------|----|
-| 가시성 | 지켜야 할 자산과 로그가 실제로 수집되는가 | 핵심 자산 중 로그 수집 비율, 수집 중단 건수 |
+| 가시성(Visibility) | 지켜야 할 자산과 로그가 실제로 수집되는가 | 핵심 자산 중 로그 수집 비율, 수집 중단 건수 |
 | 탐지 범위 | 우려하는 공격 기법을 탐지할 수 있는가 | 우선순위 공격 기법 중 검증된 탐지 규칙이 있는 비율 |
 | 경보 품질 | 경보가 쓸모 있는가 | 오탐 비율, 규칙별 경보량 |
 | 속도 | 얼마나 빨리 찾고 대응하는가 | MTTD(Mean Time to Detect), MTTR(Mean Time to Respond·Recover 등) |
@@ -192,11 +192,11 @@ flowchart LR
 | 영역 | 보안 운영 적용 |
 |------|---------------|
 | Web·API | 인증 실패·비정상 요청 패턴 감시, WAF(Web Application Firewall)·애플리케이션 로그 연계, 계정 탈취(Account Takeover) 대응 → [Web & Application Security](../web-app-security/README.md) |
-| Cloud | 관리 평면(Management Plane) 로그와 계정·역할 활동 감시, 공동 책임에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
-| 5G | 시그널링 이상 감시, 사업자 간 연결(로밍) 감시, 가상화된 망 기능과 관리 인터페이스 감시 → [5G Security Risks](../../5g-security/security-risks/README.md) |
+| Cloud | 관리 평면(Management Plane) 로그와 계정·역할 활동 감시, 공동 책임(Shared Responsibility)에 따른 사업자와의 대응 분담 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
+| 5G | 시그널링 이상 감시, 사업자 간 연결(로밍) 감시, 가상화된 망 기능(Virtualized Network Function)과 관리 인터페이스 감시 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 프롬프트·도구 호출(Tool Calling) 기록, 오남용 탐지, AI를 쓰는 분석 도구 결과의 사람 검증 → [AI Security](../../ai-security/README.md) |
-| 신원 | 로그인 이상·토큰 재사용 탐지, 세션 무효화를 대응 수단으로 → [Identity Attacks](../pki-identity/identity-attacks.md), [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
-| 특권 접근 | 특권 계정 사용과 권한 변경 감시 → [PAM](../access-control/pam.md) |
+| 신원 | 로그인 이상·토큰 재사용(Token Replay) 탐지, 세션 무효화(Session Invalidation)를 대응 수단으로 → [Identity Attacks](../pki-identity/identity-attacks.md), [Session & Token Lifecycle](../pki-identity/session-token-lifecycle.md) |
+| 특권 접근 | 특권 계정(Privileged Account) 사용과 권한 변경 감시 → [PAM](../access-control/pam.md) |
 
 ## 4. 보안 관점 (Security Relevance)
 
@@ -253,14 +253,14 @@ FIRST CSIRT Services Framework는 CSIRT 서비스를 다섯 영역으로 정리�
 
 ### 5.3 지속적 모니터링 프로그램
 
-*NIST SP 800-137*은 ISCM(Information Security Continuous Monitoring)을 조직 위험 관리를 위한 지속적 인식으로 보고, 다음 순환으로 운영하도록 권고한다.
+*NIST SP 800-137*은 ISCM(Information Security Continuous Monitoring)을 조직 위험 관리를 위한 지속적 인식(Ongoing Awareness)으로 보고, 다음 순환으로 운영하도록 권고한다.
 
-1. 전략 정의: 무엇을 왜 감시할지, 위험 허용 수준과 연결
-2. 프로그램 수립: 지표, 감시 주기, 평가 방법
+1. 전략 정의(Define ISCM Strategy): 무엇을 왜 감시할지, 위험 허용 수준과 연결
+2. 프로그램 수립(Establish ISCM Program): 지표, 감시 주기, 평가 방법
 3. 구현: 수집과 분석
 4. 분석과 보고: 결과를 의사결정자에게 전달
 5. 대응: 발견사항에 대한 기술적·관리적·운영적 위험 대응. 위험 완화(Mitigate), 수용(Accept), 이전·공유(Transfer/Share), 회피·거부(Avoid/Reject)
-6. 검토와 갱신: 전략과 프로그램 조정
+6. 검토와 갱신(Review and Update): 전략과 프로그램 조정
 
 - 여기서 대응은 분석가가 경보에 대응하는 행위가 아니라, ISCM 결과를 바탕으로 조직이 위험 처리(Risk Treatment) 방식을 결정하고 실행하는 관리 활동이다.
 - ISCM은 자산·위협·취약점·보안 통제(Security Control) 효과에 대한 가시성을 확보해 위험 상태를 지속적으로 보는 관리 프로그램이며, SOC의 실시간 위협 탐지와 겹치지만 같지는 않다. SOC 활동과 데이터는 ISCM의 일부로 쓰일 수 있고, 둘을 연결하면 탐지 결과가 통제 개선과 위험 판단으로 이어진다.
@@ -281,7 +281,7 @@ FIRST CSIRT Services Framework는 CSIRT 서비스를 다섯 영역으로 정리�
 ## 관련 문서
 
 - 다음: [Security Logging](security-logging.md)
-- 침해 전제와 복구 설계: [Resilience & Recovery](../security-architecture/resilience-recovery.md), [Zero Trust](../security-architecture/zero-trust.md)
+- 침해 전제(Assume Breach)와 복구 설계: [Resilience & Recovery](../security-architecture/resilience-recovery.md), [Zero Trust](../security-architecture/zero-trust.md)
 - 제품 제조사의 취약점 대응: [Vulnerability Response](../secure-development/vulnerability-response.md)
 - 위험 판단과 우선순위: [Risk Assessment](../threat-modeling/risk-assessment.md), [Risk Scoring](../threat-modeling/risk-scoring.md)
 - 로드맵: [Security Operations](README.md)

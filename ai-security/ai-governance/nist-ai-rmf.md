@@ -6,7 +6,7 @@
 
 ## 1. 개요 (What)
 
-*NIST AI RMF 1.0*은 AI 시스템을 설계·개발·배포·사용하는 조직이 **AI 위험을 관리하고 신뢰할 수 있는 AI를 만들도록 돕는 자발적(voluntary) 프레임워크**다. 특정 기술이나 산업에 한정되지 않고(용도 중립), 법적 의무나 인증 기준이 아니다. 이 문서 자체가 적합성 인증 제도나 인증 요구사항을 규정하지는 않는다. 조직은 이를 바탕으로 내부 위험 관리 체계나 평가 기준을 설계해 쓴다.
+*NIST AI RMF 1.0*은 AI 시스템을 설계·개발·배포·사용하는 조직이 **AI 위험을 관리하고 신뢰할 수 있는 AI(Trustworthy AI)를 만들도록 돕는 자발적(voluntary) 프레임워크**다. 특정 기술이나 산업에 한정되지 않고(용도 중립(Use-case Agnostic)), 법적 의무나 인증 기준이 아니다. 이 문서 자체가 적합성 인증 제도나 인증 요구사항을 규정하지는 않는다. 조직은 이를 바탕으로 내부 위험 관리 체계나 평가 기준을 설계해 쓴다.
 
 비유하면 **건물 안전 관리**다. 건물 관리 규정과 책임자를 정하고(Govern), 건물의 용도와 사용자를 파악해 어디가 위험한지 찾고(Map), 점검하고 측정하고(Measure), 우선순위에 따라 조치하고 기록한다(Manage). 이를 한 번이 아니라 계속 되풀이한다.
 
@@ -29,11 +29,11 @@
 | 성격 | 자발적 위험 관리 프레임워크. 법적 의무가 아니며, 자체 적합성 인증 제도가 없음 |
 | 대상 | AI 시스템의 설계·개발·배포·사용에 관여하는 모든 조직과 행위자 |
 | 용도 중립 | 산업·기술·규모에 관계없이 적용할 수 있게 쓰임 |
-| 특성 간 관계 | 신뢰성 특성에서 Valid and Reliable은 다른 특성의 기반(필요조건)으로, Accountable and Transparent는 다른 특성 전반과 관련된 것으로 제시됨 |
+| 특성 간 관계 | 신뢰성 특성(Trustworthiness Characteristics)에서 Valid and Reliable은 다른 특성의 기반(필요조건)으로, Accountable and Transparent는 다른 특성 전반과 관련된 것으로 제시됨 |
 | 정하지 않는 것 | 위험 허용 수준(Risk Tolerance, 감수할 수 있는 위험의 한계). 법·규제, 조직 정책, 사용 맥락, 이해관계자에 따라 조직이 정함 |
 | 안내하는 것 | 식별·평가된 위험을 영향·발생 가능성(Likelihood)·가용 자원 등을 고려해 우선순위화하고 처리(완화·이전·회피·수용)하며 처리 후 남는 위험(잔여 위험(Residual Risk))을 기록·관리하도록 안내 |
 | 구성 | 위험의 틀을 잡는 부분(AI 위험·신뢰성 특성)과 핵심(Core: 네 기능), 그리고 프로파일 |
-| 보조 자료 | 생성형 AI 프로파일(*NIST AI 600-1*), 핵심의 결과를 달성하기 위한 제안 행동을 담은 Playbook(자발적 자료이며 체크리스트나 모든 단계를 따라야 하는 절차가 아님) |
+| 보조 자료 | 생성형 AI 프로파일(*NIST AI 600-1*), 핵심의 결과를 달성하기 위한 제안 행동(Suggested Actions)을 담은 Playbook(자발적 자료이며 체크리스트나 모든 단계를 따라야 하는 절차가 아님) |
 
 - **인증 제도가 없다는 말**은 NIST 문서 자체에 대한 설명이다. 제3자가 이를 활용한 평가나 서비스를 만드는 것을 막는다는 뜻이 아니다.
 - 이 프레임워크는 **위험 관리 활동을 정하는 틀**이지 개별 보안 통제(Security Control) 목록이 아니다. 어떤 시험·통제를 쓸지는 [AI Security Assessment](../ai-security-assessment/README.md)와 [LLM Security](../llm-security/README.md)·[ML Security](../ml-security/README.md)가 채운다.
@@ -81,7 +81,7 @@ flowchart LR
 
 - **Govern을 먼저 또는 동시에** 세운다. 책임과 정책이 없으면 Map·Measure·Manage의 결과가 조치로 이어지지 않는다.
 - 네 기능은 **순서대로 한 번 하고 끝나는 단계가 아니다.** 모델 변경, 데이터 변경, 사용 맥락 변경, 새 위협이 나오면 Map부터 다시 돈다.
-- 기능 아래의 범주·하위 범주 목록은 원문에 있다. 이 지식베이스는 원문을 옮기지 않고 기능의 역할과 조직 적용 방법을 해설한다.
+- 기능 아래의 범주·하위 범주(Subcategories) 목록은 원문에 있다. 이 지식베이스는 원문을 옮기지 않고 기능의 역할과 조직 적용 방법을 해설한다.
 
 ### 3.2 신뢰할 수 있는 AI의 특성
 
@@ -89,9 +89,9 @@ flowchart LR
 
 | 특성 | 뜻 | 보안·평가와의 연결 |
 |------|----|----------------|
-| 타당하고 신뢰할 수 있음(Valid and Reliable) | 의도한 용도에서 정확하고 안정적으로 동작. 다른 특성의 기반이 되는 필요조건 | 성능·견고성 평가 → [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
+| 타당하고 신뢰할 수 있음(Valid and Reliable) | 의도한 용도에서 정확하고 안정적으로 동작. 다른 특성의 기반이 되는 필요조건 | 성능·견고성(Robustness) 평가 → [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
 | 안전함(Safe) | 사람의 생명·건강·재산·환경에 해를 주지 않음 | 안전 평가, 사람 감독 → [AI Security vs Safety](../fundamentals/ai-security-vs-safety.md) |
-| 보안성과 회복탄력성(Secure and Resilient) | 공격과 장애에 견디고 복구 | 적대적 공격 방어, 인프라 통제 → [ML Security](../ml-security/README.md), [LLM Security](../llm-security/README.md) |
+| 보안성과 회복탄력성(Secure and Resilient) | 공격과 장애에 견디고 복구 | 적대적 공격(Adversarial Attack) 방어, 인프라 통제 → [ML Security](../ml-security/README.md), [LLM Security](../llm-security/README.md) |
 | 책임성과 투명성(Accountable and Transparent) | 책임 소재가 분명하고 정보가 공개·전달됨. 다른 특성 전반과 관련됨 | 문서화, 감사 → [Human Oversight, Accountability & Audit](human-oversight-accountability-audit.md) |
 | 설명 가능성(Explainability)과 해석 가능성(Explainable and Interpretable) | 동작과 결과를 이해할 수 있음 | → [Responsible AI: Fairness & Transparency](responsible-ai-fairness-transparency.md) |
 | 프라이버시 강화(Privacy-Enhanced) | 개인정보를 보호하는 설계 | → [AI Data, Privacy & IP Governance](ai-data-privacy-ip-governance.md) |
@@ -115,11 +115,11 @@ flowchart LR
 |------|------|------|
 | 1. 거버넌스 기반 | 정책, 역할, 위험 수용 기준, 사용 사례 목록 | [AI Governance Fundamentals](ai-governance-fundamentals.md) |
 | 2. 범위·맥락 파악(Map) | 사용 사례별 목적·사용자·데이터·영향 대상·법적 환경 정리 | 목록의 항목을 채움 |
-| 3. 위험 식별 | 위협 모델링, 영향 평가 | [AI Threat Modeling](../ai-security-assessment/ai-threat-modeling.md) |
+| 3. 위험 식별 | 위협 모델링, 영향 평가(Impact Assessment) | [AI Threat Modeling](../ai-security-assessment/ai-threat-modeling.md) |
 | 4. 측정(Measure) | 시험·레드팀·지표 정의, 독립 평가 | 시험 결과는 조건과 한계를 함께 기록 |
 | 5. 처리(Manage) | 위험 등급별 완화·수용 결정, 사고 대응 계획 | 수용은 권한 있는 위험 소유자(Risk Owner)가 결정 |
 | 6. 순환 | 모델·데이터·용도 변경 시 재평가, 정기 검토 | 재평가 계기를 미리 정함 |
-| 7. 기존 체계와 통합 | 전사적 위험 관리, 정보보안 관리체계와 연결 | 별도 체계를 만들지 않음 |
+| 7. 기존 체계와 통합 | 전사적 위험 관리, 정보보안 관리체계(Information Security Management System)와 연결 | 별도 체계를 만들지 않음 |
 
 - **위험 허용 수준은 NIST가 정해 주지 않는다.** 조직이 사업·법적 환경에 맞게 정해야 하며, 이 지식베이스도 임계값을 제시하지 않는다. 다만 *NIST AI RMF*는 식별된 위험을 영향·발생 가능성·가용 자원 등으로 우선순위화하고 처리하도록 안내한다.
 - 이 절의 7단계는 *NIST AI RMF*의 기능을 조직에 적용하는 순서를 이 지식베이스가 풀어 쓴 운영 모델이다. NIST가 정한 절차나 인증 요구가 아니다.
@@ -158,7 +158,7 @@ flowchart LR
 |------|------------------|----------------|----------------|
 | 성격 | 자발적 위험 관리 프레임워크 | 국제표준(AI 위험 관리 지침) | 국제표준(AI 관리체계 요구사항, 인증 가능) |
 | 초점 | AI 위험 관리 활동(Govern·Map·Measure·Manage)과 신뢰성 특성 | AI 위험 관리 방법과 프로세스 | 조직이 AI 관리체계를 수립·운영·개선하는 요구사항 |
-| 인증 | 자체 인증 제도 없음 | 인증 기준이 아님 | 독립된 인증기관을 통한 인증 가능(의무 아님) |
+| 인증 | 자체 인증 제도 없음 | 인증 기준이 아님 | 독립된 인증기관(Certification Body)을 통한 인증 가능(의무 아님) |
 | 쓰임 | 위험 관리 활동 설계, 프로파일, 자체 평가 | 위험 관리 프로세스 설계 참고 | 관리체계 구축·인증 |
 | 공개 여부 | 공개 문서 | 유료 | 유료 |
 

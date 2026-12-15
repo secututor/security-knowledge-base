@@ -25,7 +25,7 @@
 | SIEM·위협 인텔리전스(Threat Intelligence)와는 어떻게 잇는가? | [3.7](#37-siem위협-인텔리전스-연동) |
 | 경보는 누가 받는가? | [3.8](#38-soc와-클라우드-경보의-처리) |
 
-- 탐지 방식·탐지 엔지니어링·경보 품질의 공통 원칙은 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)에, 계층별 신호는 [Cloud Security Operations 1.5 다른 Cloud 하위 영역의 탐지 원천](README.md#15-다른-cloud-하위-영역의-탐지-원천)의 각 문서에 있다. 이 문서는 그 신호를 모아 클라우드에서 탐지를 운영하는 방법을 다룬다.
+- 탐지 방식·탐지 엔지니어링(Detection Engineering)·경보 품질의 공통 원칙은 [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)에, 계층별 신호는 [Cloud Security Operations 1.5 다른 Cloud 하위 영역의 탐지 원천](README.md#15-다른-cloud-하위-영역의-탐지-원천)의 각 문서에 있다. 이 문서는 그 신호를 모아 클라우드에서 탐지를 운영하는 방법을 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -34,9 +34,9 @@
 | 이유 | 설명 |
 |------|------|
 | 공격이 정상 작업과 같은 API를 씀 | 정책 변경, 키 생성, 스냅숏 공유는 관리자도 하는 작업이라 호출이 성공했다는 사실만으로 악의성을 판별하기 어렵다 |
-| 신원이 많고 다양함 | 사람, 연합 사용자, 역할 세션, 워크로드, 파이프라인, 사업자 서비스 에이전트가 섞여 있어 "평소"가 신원마다 다르다 |
+| 신원이 많고 다양함 | 사람, 연합 사용자(Federated User), 역할 세션, 워크로드, 파이프라인, 사업자 서비스 에이전트가 섞여 있어 "평소"가 신원마다 다르다 |
 | 자원이 짧게 삶 | 자동 확장(Auto Scaling)·재배포로 자원이 자주 바뀌어 자원 단위 기준선(Baseline)이 흔들린다 |
-| 기록에 지연·공백이 있음 | 전달 지연, 꺼진 데이터 접근 기록, 빠진 지역은 탐지의 사각지대가 된다 → [Cloud Logging & Monitoring 2.1 기록의 네 단계](cloud-logging-monitoring.md#21-기록의-네-단계) |
+| 기록에 지연·공백이 있음 | 전달 지연, 꺼진 데이터 접근 기록, 빠진 지역은 탐지의 사각지대(Blind Spot)가 된다 → [Cloud Logging & Monitoring 2.1 기록의 네 단계](cloud-logging-monitoring.md#21-기록의-네-단계) |
 | 여러 사업자·SaaS(Software as a Service)의 형식이 다름 | 같은 의미의 이벤트도 이름과 필드가 달라 규칙을 사업자마다 따로 만들어야 할 수 있다 |
 | 공격 경로가 계층을 넘나듦 | 피싱한 자격 증명(Credential) → 신원 공급자(IdP:Identity Provider) 로그인 → 관리 작업 → 데이터 접근처럼 여러 원천에 조각으로 남는다 |
 
@@ -72,12 +72,12 @@ flowchart LR
 
 | 구분 | 강점 | 한계 |
 |------|------|------|
-| 사업자 탐지 기능 | 사업자가 수집하거나 접근할 수 있는 신호(관리 작업·데이터 접근·네트워크 흐름·이름 해석·워크로드 실행 신호 등)와 사업자 자체의 위협 인텔리전스·분석 모델을 활용해, 고객이 개별 규칙을 작성하지 않아도 기본으로 동작하는 탐지가 있음. 사업자 서비스 고유의 이상을 잘 앎 | 어떤 원천을 보고 어떤 판단을 하는지 고객이 세부를 다 알기 어려움. 조직의 업무 맥락(누가 원래 이 작업을 하는가)을 모름. 사업자 밖(다른 클라우드, SaaS, 사내 시스템)과 이어 보지 못함. 기능·범위·기본 활성화가 서비스·계정·요금제별이고, 일부 탐지는 필요한 기록(데이터 접근 기록, 이름 해석 기록 등)을 고객이 따로 켜야 동작함. 기록이 켜져 있어도 탐지 규칙이 그 기록을 지원하지 않으면 탐지되지 않음 |
-| 자체 탐지 규칙 | 조직의 자산 중요도·담당자·변경 일정 같은 맥락을 넣을 수 있음. 여러 사업자·SaaS·신원 공급자를 이어 볼 수 있음 | 규칙 작성·시험·유지 부담. 원천 기록이 켜져 있고 모여 있어야 동작 |
+| 사업자 탐지 기능 | 사업자가 수집하거나 접근할 수 있는 신호(관리 작업·데이터 접근·네트워크 흐름·이름 해석(Name Resolution)·워크로드 실행 신호 등)와 사업자 자체의 위협 인텔리전스·분석 모델을 활용해, 고객이 개별 규칙을 작성하지 않아도 기본으로 동작하는 탐지가 있음. 사업자 서비스 고유의 이상을 잘 앎 | 어떤 원천을 보고 어떤 판단을 하는지 고객이 세부를 다 알기 어려움. 조직의 업무 맥락(누가 원래 이 작업을 하는가)을 모름. 사업자 밖(다른 클라우드, SaaS, 사내 시스템)과 이어 보지 못함. 기능·범위·기본 활성화가 서비스·계정·요금제별이고, 일부 탐지는 필요한 기록(데이터 접근 기록, 이름 해석 기록 등)을 고객이 따로 켜야 동작함. 기록이 켜져 있어도 탐지 규칙이 그 기록을 지원하지 않으면 탐지되지 않음 |
+| 자체 탐지 규칙 | 조직의 자산 중요도(Asset Criticality)·담당자·변경 일정 같은 맥락을 넣을 수 있음. 여러 사업자·SaaS·신원 공급자를 이어 볼 수 있음 | 규칙 작성·시험·유지 부담. 원천 기록이 켜져 있고 모여 있어야 동작 |
 
 - 둘은 대체 관계가 아니라 보완 관계다. 사업자 탐지 결과도 SIEM으로 모아 원천 기록과 이어 보고, 자체 규칙은 사업자 기능이 보지 못하는 맥락과 경로를 맡는다.
 - 사업자 탐지 결과는 판단 결과일 뿐 원천 기록이 아니며, 탐지 기능이 분석한 원천 기록을 대신 보존해 주지 않을 수 있다. 결과의 근거 재검증, 오탐·미탐 조사, 사고 시간순 재구성, 감사·법적 증거, 규칙 변경 후 과거 기록 재분석을 위해 원천 기록을 따로 보존한다. 결과 형식은 사업자마다 다르며 사업자 공통 형식이 있는 것은 아니다.
-- 기본 위협 탐지 기능과 관리형 탐지·대응 서비스는 구분한다. 탐지 기능이 결과와 권고 조치를 낸다고 사업자가 고객 대신 사고 대응을 하는 것은 아니다. 일부 사업자는 별도의 관리형 탐지·대응이나 전문가 지원 서비스를 제공하며, 추가 분석·조사·대응 권고나 계약 범위에 따른 대응 지원을 포함할 수 있다. 제공 범위와 책임, 고객에게 무엇을 언제 알리는지는 그 서비스와 계약 조건으로 확인한다.
+- 기본 위협 탐지 기능과 관리형 탐지·대응(MDR) 서비스는 구분한다. 탐지 기능이 결과와 권고 조치를 낸다고 사업자가 고객 대신 사고 대응을 하는 것은 아니다. 일부 사업자는 별도의 관리형 탐지·대응이나 전문가 지원 서비스를 제공하며, 추가 분석·조사·대응 권고나 계약 범위에 따른 대응 지원을 포함할 수 있다. 제공 범위와 책임, 고객에게 무엇을 언제 알리는지는 그 서비스와 계약 조건으로 확인한다.
 
 ### 3.2 신원·관리 평면 중심 탐지 신호
 
@@ -85,16 +85,16 @@ flowchart LR
 
 | 흐름 | 신호 (예) | 세부 |
 |------|----------|------|
-| 초기 접근 | 평소와 다른 위치·장치의 로그인, 사용하지 않던 장기 접근 키의 사용, 짧은 시간 안의 로그인 실패 급증 | [Cloud IAM Attacks 5.2 탐지](../iam/cloud-iam-attacks.md#52-탐지) |
+| 초기 접근(Initial Access) | 평소와 다른 위치·장치의 로그인, 사용하지 않던 장기 접근 키의 사용, 짧은 시간 안의 로그인 실패 급증 | [Cloud IAM Attacks 5.2 탐지](../iam/cloud-iam-attacks.md#52-탐지) |
 | 권한 확대 | 정책·역할 할당 변경, 강한 신원을 붙인 자원 생성, 신뢰 관계(Trust Relationship) 변경 | [Cloud IAM Attacks 5.2 탐지](../iam/cloud-iam-attacks.md#52-탐지) |
-| 지속성 | 새 접근 키·사용자·외부 신뢰 관계·연합 설정 추가 | [Cloud IAM Attacks 5.2 탐지](../iam/cloud-iam-attacks.md#52-탐지) |
-| 방어 회피 | 기록 중지·전달 대상 변경·보존 기간(Retention Period) 단축, 사업자 탐지 기능 끄기, 감시가 없는 지역의 자원 생성 | [Management Plane Security 5.1 감시할 관리 이벤트](../fundamentals/management-plane-security.md#51-감시할-관리-이벤트) |
+| 지속성(Persistence) | 새 접근 키·사용자·외부 신뢰 관계·연합 설정 추가 | [Cloud IAM Attacks 5.2 탐지](../iam/cloud-iam-attacks.md#52-탐지) |
+| 방어 회피(Defense Evasion) | 기록 중지·전달 대상 변경·보존 기간(Retention Period) 단축, 사업자 탐지 기능 끄기, 감시가 없는 지역의 자원 생성 | [Management Plane Security 5.1 감시할 관리 이벤트](../fundamentals/management-plane-security.md#51-감시할-관리-이벤트) |
 | 탐색 | 평소보다 많은 목록 조회, 권한 확인용 호출의 연속 실패 | [Cloud Threats & Risks 5.2 탐지](../fundamentals/cloud-threats-risks.md#52-탐지) |
-| 수집·유출 | 저장소의 평소보다 많은 읽기, 공개 권한 부여, 스냅숏·이미지의 외부 계정 공유, 대량 송신 | [Cloud Threats & Risks 5.2 탐지](../fundamentals/cloud-threats-risks.md#52-탐지) |
+| 수집·유출(Collection, Exfiltration) | 저장소의 평소보다 많은 읽기, 공개 권한 부여, 스냅숏·이미지의 외부 계정 공유, 대량 송신 | [Cloud Threats & Risks 5.2 탐지](../fundamentals/cloud-threats-risks.md#52-탐지) |
 | 영향 | 대량 삭제·암호화, 백업 삭제, 정상 확장으로 설명되지 않는 연산 자원 급증(채굴 등) | [Cloud Logging & Monitoring 3.7 성능·용량 감시](cloud-logging-monitoring.md#37-성능용량-감시) |
 | 워크로드 | 컨테이너 탈출(Container Escape) 시도, 특권 워크로드 생성, 함수 코드 교체 | [Container Security 3.7 컨테이너 단위 런타임 감시](../cloud-native/container-security.md#37-컨테이너-단위-런타임-감시), [Kubernetes Security 3.8 감사 로그와 클러스터 단위 탐지](../cloud-native/kubernetes-security.md#38-감사-로그와-클러스터-단위-탐지), [Serverless Security 3.8 관측성과 탐지](../cloud-native/serverless-security.md#38-관측성과-탐지) |
 
-- 이 신호들은 공격 가능성을 나타내는 분석 단서이며, 하나로 공격을 확정하지 않는다. 스냅숏 생성, 이미지 공유, 연산량 증가, 감시가 적은 지역의 자원 생성은 정상 운영에서도 일어나므로 주체·대상·권한·변경 이력·후속 행위와 함께 본다. 스냅숏 생성, 외부 계정 공유, 공개 권한 부여, 실제 외부 반출은 서로 다른 단계로 구분한다.
+- 이 신호들은 공격 가능성을 나타내는 분석 단서이며, 하나로 공격을 확정하지 않는다. 스냅숏 생성, 이미지 공유, 연산량 증가, 감시가 적은 지역의 자원 생성은 정상 운영에서도 일어나므로 주체·대상·권한·변경 이력·후속 행위와 함께 본다. 스냅숏 생성, 외부 계정 공유, 공개 권한 부여, 실제 외부 반출(Exfiltration)은 서로 다른 단계로 구분한다.
 - 신호 하나보다 **조합과 순서**가 강한 근거가 된다. 예를 들어 "새 위치 로그인 → 새 접근 키 생성 → 기록 중지"는 각각보다 함께 나타날 때 의미가 크다.
 - 목록 조회 급증이나 로그인 실패 같은 신호는 자동화 도구·정상 점검에서도 나오므로 기준선과 비교한다(3.3).
 
@@ -105,8 +105,8 @@ flowchart LR
 | 신원 유형 | 사람·자동화·사업자 서비스 에이전트를 구분해 기준선을 따로 둠 | 자동화 신원이 사람처럼 콘솔 로그인하면 그 자체가 신호 |
 | 자산 중요도·소유자 | 운영 계정·민감 저장소의 경보를 높은 우선순위로, 담당자에게 바로 연결 | 자산 목록(Asset Inventory)과 소유자 정보가 최신이어야 함 |
 | 변경 일정 | 승인된 배포·변경 시간대와 주체를 알면 오탐이 줄어듦 | 변경 시간대를 공격자가 노릴 수 있으므로 예외를 넓게 두지 않음 |
-| 정상 위치·경로 | 사내 출구 주소, 사설 연결 경로, 파이프라인 실행 환경 | 지리 위치는 추정치 → [Cloud Logging & Monitoring 3.2 이벤트 출처 정의와 이벤트 속성](cloud-logging-monitoring.md#32-이벤트-출처-정의와-이벤트-속성) |
-| 기준선 학습 기간 | 새 계정·새 서비스는 평소를 알 때까지 기준선 기반 탐지가 약할 수 있음(학습 방식은 모델·제품별) | 학습 기간에는 규칙 기반 탐지를 함께 둠 |
+| 정상 위치·경로 | 사내 출구 주소, 사설 연결 경로, 파이프라인 실행 환경 | 지리 위치(Geolocation)는 추정치 → [Cloud Logging & Monitoring 3.2 이벤트 출처 정의와 이벤트 속성](cloud-logging-monitoring.md#32-이벤트-출처-정의와-이벤트-속성) |
+| 기준선 학습 기간 | 새 계정·새 서비스는 평소를 알 때까지 기준선 기반 탐지가 약할 수 있음(학습 방식은 모델·제품별) | 학습 기간에는 규칙 기반 탐지(Rule-based Detection)를 함께 둠 |
 
 - 맥락을 덧붙이는 보강(Enrichment)의 원리는 [SIEM & Security Data Pipeline 3.3 보강](../../security-fundamentals/security-operations/siem-data-pipeline.md#33-보강)에 있다.
 
@@ -132,15 +132,15 @@ MITRE ATT&CK Enterprise의 클라우드 관련 기법은 Office Suite·Identity 
 
 | 통제 | 경보·기록으로 보는 것 | 통제 자체의 상태로 보는 것 |
 |------|-------------------|------------------------|
-| 클라우드 방화벽(Firewall) | 차단·허용 기록, 알려진 악성 목적지 통신 | 정책 변경, 차단 모드에서 감시 모드로 전환, 우회 경로 생성 |
-| 침입 탐지·방지 시스템(IDS(Intrusion Detection System)·IPS(Intrusion Prevention System)) | 시그니처·이상 경보 | 규칙 갱신 중단, 감시 대상 트래픽 누락, 방지 모드 해제 |
+| 클라우드 방화벽(Cloud Firewall) | 차단·허용 기록, 알려진 악성 목적지 통신 | 정책 변경, 차단 모드에서 감시 모드로 전환, 우회 경로 생성 |
+| 침입 탐지·방지 시스템(IDS:Intrusion Detection System·IPS:Intrusion Prevention System) | 시그니처·이상 경보 | 규칙 갱신 중단, 감시 대상 트래픽 누락, 방지 모드 해제 |
 | 보안 그룹(Security Group)·네트워크 접근 규칙 | 거부된 흐름 증가 | 허용 범위 확대(전체 주소 허용), 관리 포트 공개 |
-| 웹 애플리케이션 방화벽(Firewall) | 차단된 공격 요청 | 규칙 비활성화, 감시 모드 유지 |
-| 유인 시스템·미끼 정보 | 미끼 서버·미끼 저장소 접근, 미끼 자격 증명 사용 | 미끼가 실제 업무에 쓰이지 않도록 유지 |
+| 웹 애플리케이션 방화벽(WAF:Web Application Firewall) | 차단된 공격 요청 | 규칙 비활성화, 감시 모드 유지 |
+| 유인 시스템(Honeypot)·미끼 정보 | 미끼 서버·미끼 저장소 접근, 미끼 자격 증명(Honeytoken) 사용 | 미끼가 실제 업무에 쓰이지 않도록 유지 |
 | 사업자 탐지 기능 | 탐지 결과 | 기능 비활성화, 보호 대상 제외 범위 확대 |
 
 - 방화벽·보안 그룹·웹 애플리케이션 방화벽·로깅·탐지 기능의 관리 평면 설정 변경은 관리 작업 기록에 남는 경우가 많으므로, 통제를 끄거나 약화하는 작업을 별도 경보로 둔다. 다만 통제의 세부 동작과 내부 상태 변화는 서비스별 기록 유형과 수집 설정에 따라 따로 남겨야 할 수 있고, 기록이 꺼지거나 수집 범위에서 빠지면 보이지 않는다. 정책 변경(관리 작업 기록)과 실제 차단·탐지 이벤트(그 통제 자체의 기록)도 구분한다. 통제가 꺼진 사이의 공격은 그 통제의 경보로는 보이지 않는다.
-- 미끼 자격 증명·미끼 저장소는 정상 업무에서 쓰이지 않도록 분리해 둔다. 그 사용은 침해 확정 신호가 아니라 높은 우선순위의 조사 신호다. 승인된 점검·침투 시험(Penetration Testing), 취약점(Vulnerability) 진단·자산 탐색 도구, 미끼를 실수로 참조한 자동화, 시험·운영 환경 설정 혼선도 접근을 남기므로 이를 먼저 확인한다. 운영 원칙은 [Network Monitoring & Operations 3.4 허니팟과 기만 기술](../../security-fundamentals/network-security/network-monitoring-operations.md#34-허니팟과-기만-기술)에 있다.
+- 미끼 자격 증명·미끼 저장소는 정상 업무에서 쓰이지 않도록 분리해 둔다. 그 사용은 침해 확정 신호가 아니라 높은 우선순위의 조사 신호다. 승인된 점검·침투 시험(Penetration Testing), 취약점(Vulnerability) 진단·자산 탐색 도구, 미끼를 실수로 참조한 자동화, 시험·운영 환경 설정 혼선도 접근을 남기므로 이를 먼저 확인한다. 운영 원칙은 [Network Monitoring & Operations 3.4 허니팟과 기만 기술(Deception Technology)](../../security-fundamentals/network-security/network-monitoring-operations.md#34-허니팟과-기만-기술)에 있다.
 - IDS·IPS 탐지 방식은 [Network Monitoring & Operations 3.3 IDS·IPS 운영](../../security-fundamentals/network-security/network-monitoring-operations.md#33-idsips-운영)에, 통제 배치는 [Cloud Network Security](../network-security/README.md)에 있다.
 
 ### 3.6 기계 학습·AI 기반 탐지의 쓰임과 한계
@@ -150,7 +150,7 @@ MITRE ATT&CK Enterprise의 클라우드 관련 기법은 Office Suite·Identity 
 | 신원·자원별 평소 행동에서 벗어난 것 찾기(새 지역, 드문 작업 조합, 평소와 다른 양) | 모델 유형에 따라 과거 활동으로 기준선을 구성하며, 학습 기간과 갱신 방식은 제품마다 다름. 정상 업무 변화(조직 개편, 새 서비스, 대규모 배포)에서 오탐이 늘 수 있음 |
 | 여러 약한 신호를 묶어 하나의 사건 후보로 제시 | 왜 이상으로 판단했는지 설명이 부족할 수 있어 분석가가 근거를 다시 확인해야 함 |
 | 경보 요약, 관련 기록 모으기, 조사 질의 작성 보조 | 생성형 AI(Generative AI)의 요약·질의는 틀리거나 빠뜨릴 수 있어 원천 기록으로 검증 |
-| 대량 기록에서 드문 패턴 우선 보기 | 장기간 낮은 빈도로 이어지는 공격은 기준선에 흡수되거나 이상 점수가 낮아져 탐지 민감도가 떨어질 수 있음(모든 모델에서 생기는 것은 아님). 학습 데이터(Training Data) 품질과 기록 공백에 영향 받음 |
+| 대량 기록에서 드문 패턴 우선 보기 | 장기간 낮은 빈도로 이어지는 공격은 기준선에 흡수되거나 이상 점수(Anomaly Score)가 낮아져 탐지 민감도가 떨어질 수 있음(모든 모델에서 생기는 것은 아님). 학습 데이터(Training Data) 품질과 기록 공백에 영향 받음 |
 
 - 기계 학습·AI 탐지의 결과는 **판정이 아니라 조사 후보**로 다룬다. 규칙 기반 탐지와 함께 쓰고, 오탐·미탐을 측정해 조정한다.
 - AI 도구에 기록을 넘길 때는 기록 안의 개인정보·비밀 값이 어디로 가는지 확인한다. AI 시스템 자체의 위험은 [AI Security](../../ai-security/README.md)에서 다룬다.
@@ -159,9 +159,9 @@ MITRE ATT&CK Enterprise의 클라우드 관련 기법은 Office Suite·Identity 
 
 | 연동 | 내용 | 주의 |
 |------|------|------|
-| 사업자 탐지 결과 수집 | 탐지 결과를 SIEM으로 보내 원천 기록과 이어 봄 | 결과 형식이 사업자마다 다르므로 공통 필드(신원·자원·심각도·시각)로 정규화 |
-| 다중 클라우드·SaaS 상관분석 | 같은 사람의 신원 공급자 로그인과 여러 클라우드의 관리 작업을 이어 봄 | 사업자마다 사용자·역할·서비스 계정(Service Account) 식별자의 형식과 의미가 달라, 조직의 공통 주체 식별자로 잇는 대응표가 필요. 테넌트·계정·세션·역할 수임(Role Assumption) 관계와 서비스 계정의 실제 소유 주체를 함께 고려 |
-| 위협 인텔리전스의 지표 | 알려진 악성 주소·도메인과의 통신, 유출된 자격 증명 | 클라우드 사업자 주소는 여러 고객이 함께 쓰거나 동적으로 바뀔 수 있어, 주소 평판만으로 차단하면 오탐이 생길 수 있음. 주소·도메인 같은 지표는 공격 기반 구조가 바뀌면 빠르게 무효가 됨 |
+| 사업자 탐지 결과 수집 | 탐지 결과를 SIEM으로 보내 원천 기록과 이어 봄 | 결과 형식이 사업자마다 다르므로 공통 필드(신원·자원·심각도(Severity)·시각)로 정규화(Normalization) |
+| 다중 클라우드(Multi-cloud)·SaaS 상관분석(Correlation Analysis) | 같은 사람의 신원 공급자 로그인과 여러 클라우드의 관리 작업을 이어 봄 | 사업자마다 사용자·역할·서비스 계정(Service Account) 식별자의 형식과 의미가 달라, 조직의 공통 주체 식별자로 잇는 대응표가 필요. 테넌트·계정·세션·역할 수임(Role Assumption) 관계와 서비스 계정의 실제 소유 주체를 함께 고려 |
+| 위협 인텔리전스의 지표 | 알려진 악성 주소·도메인과의 통신, 유출된 자격 증명 | 클라우드 사업자 주소는 여러 고객이 함께 쓰거나 동적으로 바뀔 수 있어, 주소 평판(IP Reputation)만으로 차단하면 오탐이 생길 수 있음. 주소·도메인 같은 지표는 공격 기반 구조(Attack Infrastructure)가 바뀌면 빠르게 무효가 됨 |
 | 공격 기법 정보 | 클라우드를 노리는 공격 그룹의 TTP(Tactics, Techniques, and Procedures) | 단일 지표보다 상대적으로 오래 활용할 수 있어 탐지 규칙 설계에 반영. 다만 TTP도 공격자와 환경에 따라 바뀌므로 갱신하고, 신원·행위·시간·자원 맥락과 결합 |
 
 - 수집·정규화 구조는 [SIEM & Security Data Pipeline](../../security-fundamentals/security-operations/siem-data-pipeline.md)에, 지표와 TTP의 차이는 [Threat Intelligence 3.2 IoC와 TTP](../../security-fundamentals/security-operations/threat-intelligence.md#32-ioc와-ttp)에 있다.
@@ -175,9 +175,9 @@ SOC(Security Operations Center)가 클라우드 경보를 처리하려면 경보
 | 계정·자원 소유자 정보 | 계정·자원마다 담당 팀과 연락처, 업무 중요도 |
 | 클라우드 운영 팀과의 연락 체계 | 경보 확인을 요청할 팀, 응답 기대 시간, 야간·휴일 경로 |
 | 조회 권한 | SOC가 원천 기록과 자원 설정을 볼 수 있는 읽기 권한(대응 권한은 03에서 다룸) |
-| 경보별 처리 절차 | 클라우드 경보 유형별로 무엇을 확인하고 언제 사고로 올리는지 → [Threat Detection 3.7 경보 분류](../../security-fundamentals/security-operations/threat-detection.md#37-경보-분류) |
+| 경보별 처리 절차 | 클라우드 경보 유형별로 무엇을 확인하고 언제 사고로 올리는지 → [Threat Detection 3.7 경보 분류(Alert Triage)](../../security-fundamentals/security-operations/threat-detection.md#37-경보-분류) |
 | 경보 전달 경로 | 계정 소유 팀에 바로 보낼 경보와 SOC가 먼저 볼 경보의 구분 |
-| 외부 운영자 | 관리형 보안 서비스를 쓰면 그 사업자가 보는 범위, 조회 권한, 통지 기한을 계약으로 정함 |
+| 외부 운영자 | 관리형 보안 서비스(MSSP)를 쓰면 그 사업자가 보는 범위, 조회 권한, 통지 기한을 계약으로 정함 |
 
 - SOC의 기능과 역할 일반은 [Security Operations Fundamentals 3.1 SOC와 CSIRT](../../security-fundamentals/security-operations/security-operations-fundamentals.md#31-soc와-csirt)에 있다.
 - 경보 품질과 오탐 관리 원칙은 [Threat Detection 3.6 경보 품질과 오탐 관리](../../security-fundamentals/security-operations/threat-detection.md#36-경보-품질과-오탐-관리)를 따른다.
@@ -186,7 +186,7 @@ SOC(Security Operations Center)가 클라우드 경보를 처리하려면 경보
 
 | 영역 | 적용 |
 |------|------|
-| 5G | 클라우드에 배치한 망 기능의 플랫폼 탐지(관리 작업·클러스터 감사·흐름)는 이 문서의 방식을 따르고, 시그널링 이상 탐지 같은 5G 고유 탐지는 5G 문서에서 다룬다 → [5G Security Risks](../../5g-security/security-risks/README.md) |
+| 5G | 클라우드에 배치한 망 기능(NF:Network Function)의 플랫폼 탐지(관리 작업·클러스터 감사·흐름)는 이 문서의 방식을 따르고, 시그널링 이상 탐지(Anomaly Detection) 같은 5G 고유 탐지는 5G 문서에서 다룬다 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | AI 서비스의 비정상 호출량·도구 호출(Tool Calling), 모델 저장소(Model Registry) 접근, 연산 자원 급증을 탐지 대상에 넣음 → [AI Security](../../ai-security/README.md) |
 | Web·API | 게이트웨이·웹 애플리케이션 방화벽 경보를 신원·관리 작업 기록과 이어 봄 → [API Security](../../security-fundamentals/web-app-security/api-security.md) |
 
@@ -223,7 +223,7 @@ SOC(Security Operations Center)가 클라우드 경보를 처리하려면 경보
 | 맥락 | 주체가 기록 관리 역할인지, 승인된 변경 요청이 있는지 |
 | 예외 | 승인된 변경 절차의 자동화 신원(범위를 좁게) |
 | 심각도·전달 | 높음, SOC와 기록 관리 팀에 동시 전달 |
-| 처리 절차 | 주체 확인 → 변경 되돌리기 → 같은 주체의 이전·이후 작업 조회 |
+| 처리 절차 | 주체 확인 → 변경 되돌리기(Rollback) → 같은 주체의 이전·이후 작업 조회 |
 | 시험 | 시험 계정에서 기록 중지를 재현해 경보 확인 |
 
 - 규칙의 작성·시험·배포·폐기 수명주기는 [Threat Detection 3.4 탐지 엔지니어링 수명주기](../../security-fundamentals/security-operations/threat-detection.md#34-탐지-엔지니어링-수명주기)를 따른다.
@@ -249,7 +249,7 @@ SOC(Security Operations Center)가 클라우드 경보를 처리하려면 경보
 | MITRE ATT&CK Enterprise | 클라우드 관련 플랫폼과 Containers 플랫폼의 기법, 커버리지 정리의 틀 |
 | *NIST SP 800-137* | 지속적 모니터링(Continuous Monitoring) 프로그램의 관점 |
 | *NIST SP 800-61 Rev. 3* | 탐지를 사고 대응·위험 관리(Risk Management)와 잇는 관점 |
-| *NIST SP 800-94* | 침입 탐지·방지 시스템 기술 지침. 시스템 유형(네트워크 기반, 무선, 네트워크 행위 분석, 호스트 기반)과 탐지 방식, 운영·유지 관리. 클라우드 고유 위협 탐지를 직접 다루는 문서는 아님 |
+| *NIST SP 800-94* | 침입 탐지·방지 시스템 기술 지침(IDPS:Guide to Intrusion Detection and Prevention Systems). 시스템 유형(네트워크 기반, 무선, 네트워크 행위 분석(NBA), 호스트 기반)과 탐지 방식, 운영·유지 관리. 클라우드 고유 위협 탐지를 직접 다루는 문서는 아님 |
 | CSA CCM(Cloud Controls Matrix) 4.1 | Logging and Monitoring 영역의 수집·보호·분석·보고·감시 통제와 사업자·고객 책임. 탐지 알고리즘이나 공격 기법 분류가 아니라 통제 이행을 평가하는 틀 |
 | 사업자별 탐지 기능 문서 | 탐지 범위, 활성화 단위, 결과 형식의 실제 동작 |
 

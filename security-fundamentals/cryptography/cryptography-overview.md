@@ -63,7 +63,7 @@ flowchart TD
     ASY --> KEX["키 교환"]
 ```
 
-- **대칭키 암호**: 같은 키로 암호화·복호화. 빠르지만 키 배포 문제가 있다.
+- **대칭키 암호**: 같은 키로 암호화·복호화. 빠르지만 키 배포 문제(Key Distribution Problem)가 있다.
 - **공개키 암호**: 공개키/개인키 쌍 사용. 키 배포·서명에 유리하지만 상대적으로 느리다.
 - **해시 / MAC / KDF(Key Derivation Function, 키 파생 함수)**: 데이터 지문, 키 기반 무결성 검증, 키 파생.
 - 실제 시스템은 이들을 **조합**한다(예: TLS는 공개키로 키를 합의하고, 대칭키로 데이터를 보호한다).
@@ -75,7 +75,7 @@ flowchart TD
 - **보안 강도(Security strength)**: 공격에 필요한 작업량을 비트로 표현한 값(예: 128비트 강도).
   키 길이와 알고리즘 구조에 따라 정해지며, 알고리즘별로 같은 키 길이가 같은 강도를 뜻하지 않는다.
 - **공격자 능력 가정**: ciphertext-only(암호문만 관찰), known-plaintext(평문-암호문 쌍 보유),
-  chosen-plaintext(원하는 평문을 암호화시킴) 등. 강한 공격자 모델에서도 안전해야 좋은 설계다.
+  chosen-plaintext(원하는 평문을 암호화시킴) 등. 강한 공격자 모델(Adversary Model)에서도 안전해야 좋은 설계다.
 
 ## 3. 상세 (Details)
 
@@ -83,11 +83,11 @@ flowchart TD
 
 | 하고 싶은 것 | 쓰는 도구 | 흔한 오해 |
 |--------------|-----------|-----------|
-| 내용을 숨긴다 | 암호화(대칭/공개키) | 암호화만 하면 변조도 막힌다? → 아니다. 무결성 별도 필요(AEAD(Authenticated Encryption with Associated Data) 권장) |
+| 내용을 숨긴다 | 암호화(대칭/공개키) | 암호화만 하면 변조도 막힌다? → 아니다. 무결성 별도 필요(AEAD:Authenticated Encryption with Associated Data 권장) |
 | 변조를 탐지한다 | MAC, 서명 | 해시만으로는 키가 없어 공격자가 해시를 다시 계산할 수 있다 |
 | 누가 보냈는지 증명한다 | 서명, 인증서 | MAC은 비밀키를 공유한 양쪽 모두 만들 수 있어 부인방지가 안 된다 |
-| 비밀번호를 저장한다 | 패스워드 해시(느린 KDF) | 일반 해시(SHA(Secure Hash Algorithm)-2 등)를 단독으로 쓰면 무차별 대입(Brute Force)에 취약하다 |
-| 안전하게 키를 합의한다 | 키 교환(DH(Diffie-Hellman)/ECDH(Elliptic Curve Diffie-Hellman)) | 인증 없는 키 교환은 중간자 공격(MITM:Man-in-the-Middle)에 취약하다 |
+| 비밀번호를 저장한다 | 패스워드 해시(느린 KDF) | 일반 해시(SHA-2:Secure Hash Algorithm 2 등)를 단독으로 쓰면 무차별 대입(Brute Force)에 취약하다 |
+| 안전하게 키를 합의한다 | 키 교환(DH:Diffie-Hellman/ECDH:Elliptic Curve Diffie-Hellman) | 인증 없는 키 교환(Unauthenticated Key Exchange)은 중간자 공격(MITM:Man-in-the-Middle)에 취약하다 |
 
 ### 3.2 인코딩·난독화와의 구분
 
@@ -122,7 +122,7 @@ flowchart TD
 | 5G | 키 계층, KDF, SUCI(Subscription Concealed Identifier, 공개키 기반 식별자 은닉), NAS(Non-Access Stratum) 보호 | [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | Cloud | KMS(Key Management Service), 저장·전송 데이터 암호화, 키 회전 | [Data Protection](../../cloud-security/data-protection/README.md) |
 | Web | TLS, 인증서, 세션·토큰 서명 | [Web & Application Security](../web-app-security/README.md) |
-| PKI(Public Key Infrastructure) | 인증서·CA(Certificate Authority) 신뢰 모델 | [PKI & Certificates](../pki-identity/pki-certificates.md) |
+| PKI(Public Key Infrastructure) | 인증서·CA(Certificate Authority) 신뢰 모델(Trust Model) | [PKI & Certificates](../pki-identity/pki-certificates.md) |
 
 ## 관련 문서
 

@@ -26,8 +26,8 @@
 
 | 종류 | 예 | 찾는 방법 |
 |------|----|-----------|
-| 구현 버그 | SQL(Structured Query Language) Injection, 버퍼 오버플로, 누락된 입력 검증(Input Validation) | 코드 리뷰, SAST(Static Application Security Testing), DAST(Dynamic Application Security Testing), 퍼징, 취약점 진단 |
-| 설계 결함 | 인가(Authorization)를 클라이언트에서만 판단, 관리 기능이 인터넷에 노출, 서비스 간 통신을 무조건 신뢰, 키 관리(Key Management) 구조 문제 | **위협 모델링**, 아키텍처·설계 리뷰 (코드 리뷰가 보완) |
+| 구현 버그(Implementation Bug) | SQL(Structured Query Language) Injection, 버퍼 오버플로, 누락된 입력 검증(Input Validation) | 코드 리뷰, SAST(Static Application Security Testing), DAST(Dynamic Application Security Testing), 퍼징, 취약점 진단(Vulnerability Assessment) |
+| 설계 결함(Design Flaw) | 인가(Authorization)를 클라이언트에서만 판단, 관리 기능이 인터넷에 노출, 서비스 간 통신을 무조건 신뢰, 키 관리(Key Management) 구조 문제 | **위협 모델링**, 아키텍처·설계 리뷰 (코드 리뷰가 보완) |
 
 SAST 같은 코드 중심 도구는 구현 단계의 취약점을 찾는 데 효과적이고, 일부 권한 검사 오류나 보안 API 오용도 잡아낸다.
 하지만 신뢰 경계(Trust Boundary)를 어디에 둘지, 서비스 사이에 무엇을 믿을지 같은 설계 결함은 코드가 "설계대로 정확히" 동작하기 때문에 코드만 봐서는 의도와의 차이를 판단하기 어렵다.
@@ -73,9 +73,9 @@ SAST 같은 코드 중심 도구는 구현 단계의 취약점을 찾는 데 효
 
 시작 전에 무엇을 분석하고 무엇을 분석하지 않을지 적는다.
 
-- **포함 범위**: 이번에 분석할 기능·구성요소 (예: "주문·결제 API와 주문 DB")
-- **제외 범위**: 다른 모델에서 다루거나 이번에 보지 않는 것 (예: "결제사 내부 시스템", "사내 HR(Human Resources) 시스템")
-- **보안 목표**: 이 시스템에서 **절대 일어나면 안 되는 일**을 문장으로 적는다.
+- **포함 범위(In Scope)**: 이번에 분석할 기능·구성요소 (예: "주문·결제 API와 주문 DB")
+- **제외 범위(Out of Scope)**: 다른 모델에서 다루거나 이번에 보지 않는 것 (예: "결제사 내부 시스템", "사내 HR(Human Resources) 시스템")
+- **보안 목표(Security Objective)**: 이 시스템에서 **절대 일어나면 안 되는 일**을 문장으로 적는다.
   - 예: "다른 고객의 주문 내역을 볼 수 없어야 한다", "결제 금액을 사용자가 바꿀 수 없어야 한다", "주문 서비스는 영업시간에 멈추면 안 된다"
 
 보안 목표는 이후 위협 식별의 출발점이자 위험 평가의 영향 판단 기준이 된다.
@@ -94,7 +94,7 @@ DFD는 **데이터가 어디서 와서 어디로 가고 어디에 저장되는�
 | 데이터 흐름(Data Flow) | 요소 사이를 오가는 데이터 | HTTP 요청, SQL 쿼리, 메시지 | 화살표 |
 | 신뢰 경계(Trust Boundary) | 신뢰 수준이 바뀌는 지점 | 인터넷과 서버 사이, 서비스와 외부 업체 사이 | 점선 또는 경계 상자 |
 
-아래는 간단한 온라인 주문 서비스의 DFD다. 각 묶음(subgraph)이 하나의 신뢰 영역이고, 묶음의 경계가 신뢰 경계다.
+아래는 간단한 온라인 주문 서비스의 DFD다. 각 묶음(subgraph)이 하나의 신뢰 영역(Trust Zone)이고, 묶음의 경계가 신뢰 경계다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -174,12 +174,12 @@ flowchart LR
 
 | 종류 | 예 |
 |------|----|
-| 진입점 | 공개 API, 로그인 화면, 파일 업로드, 웹훅 수신, 메시지 큐 구독 |
+| 진입점(Entry Point) | 공개 API, 로그인 화면, 파일 업로드, 웹훅 수신, 메시지 큐 구독 |
 | 관리 경로 | 관리 콘솔, SSH(Secure Shell), 클라우드 관리 API, 배포 파이프라인 |
 | 데이터 출구 | API 응답, 오류 메시지, 로그, 내보내기 기능 |
 | 의존성 | 오픈소스 라이브러리, 컨테이너 이미지, 외부 SaaS 연동 |
 
-- 공격 표면은 **줄이는 것**이 가장 확실한 대응이다. 쓰지 않는 엔드포인트, 열린 관리 포트, 기본 계정을 없앤다.
+- 공격 표면은 **줄이는 것**이 가장 확실한 대응이다. 쓰지 않는 엔드포인트, 열린 관리 포트, 기본 계정(Default Account)을 없앤다.
 - 줄일 수 없는 표면은 위협 식별에서 집중적으로 본다.
 
 ### 3.6 공격자 가정
@@ -190,13 +190,13 @@ flowchart LR
 |-------------|---------------|----|
 | 인증 전 외부 사용자 | 공개 진입점에 아무 입력이나 보냄 | 인터넷의 익명 사용자, 봇 |
 | 인증된 일반 사용자 | 자기 권한 안에서 요청을 조작 | 다른 고객의 주문 ID로 바꿔 요청 |
-| 통신 경로 위 공격자 | 전송 중 데이터를 보거나 바꿈 | 공용 Wi-Fi, 잘못 설정된 프록시 |
+| 통신 경로 위 공격자(On-path Attacker) | 전송 중 데이터를 보거나 바꿈 | 공용 Wi-Fi, 잘못 설정된 프록시 |
 | 탈취된 내부 구성요소 | 내부 신뢰를 이용해 다른 시스템에 접근 | 침해된 서버, 유출된 서비스 계정 키 |
-| 악의적 내부자 | 정당한 권한을 남용 | 운영자, 협력업체 직원 |
+| 악의적 내부자(Malicious Insider) | 정당한 권한을 남용 | 운영자, 협력업체 직원 |
 | 공급망(Supply Chain) | 우리가 가져다 쓰는 코드·이미지를 조작 | 악성 패키지, 변조된 빌드 |
 
 - 이번 모델에서 **다루지 않는 공격자**도 적는다(예: "국가 수준의 하드웨어 공격은 범위 밖"). 범위 밖이라는 결정 자체가 기록으로 남아야 나중에 다시 검토할 수 있다.
-- 암호 관점의 공격자 능력(도청, 변조, 저장 후 미래 해독)은 [Cryptography Overview](../cryptography/cryptography-overview.md)에 정리되어 있다.
+- 암호 관점의 공격자 능력(도청, 변조, 저장 후 미래 해독(Harvest Now, Decrypt Later))은 [Cryptography Overview](../cryptography/cryptography-overview.md)에 정리되어 있다.
 
 ### 3.7 가정과 전제 기록
 
@@ -235,7 +235,7 @@ flowchart LR
 |------|----------------|-----------|
 | Web·API | 브라우저 ↔ 서버, 사용자 ↔ 사용자(객체 소유) | 계정, 개인정보, 세션 |
 | Cloud | 고객 ↔ 클라우드 사업자(공동 책임 모델(Shared Responsibility Model)), 테넌트 ↔ 테넌트, 데이터 평면(Data Plane) ↔ 관리 평면(Management Plane) | 관리 API 자격 증명, 저장 데이터, 키 |
-| 5G | UE(User Equipment) ↔ 무선 구간 ↔ gNB(next generation Node B, 5G 기지국), RAN(Radio Access Network) ↔ Core, NF(Network Function) ↔ NF, 홈망 ↔ 방문망 | 가입자 식별자, 인증 키, 시그널링 무결성 |
+| 5G | UE(User Equipment) ↔ 무선 구간(Radio Interface) ↔ gNB(next generation Node B, 5G 기지국), RAN(Radio Access Network) ↔ Core, NF(Network Function) ↔ NF, 홈망(Home Network) ↔ 방문망(Visited Network) | 가입자 식별자(Subscription Identifier), 인증 키, 시그널링 무결성 |
 | AI | 사용자 프롬프트 ↔ 모델, 외부 문서·검색 결과 ↔ 모델, 모델 ↔ 도구 호출(Tool Calling) | 시스템 프롬프트, 학습·검색 데이터, 도구 권한 |
 
 - 5G 위협 문서의 "공격 대상" 절은 이 경계 위에서 작성되어 있다. 예: [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md).
@@ -265,7 +265,7 @@ flowchart LR
 
 ### 5.1 DFD 요소별로 기록할 속성
 
-DFD를 위협 식별에 바로 쓰려면 요소마다 아래 속성을 적어 둔다. 위협 모델링 도구(Microsoft Threat Modeling Tool, OWASP(Open Worldwide Application Security Project) Threat Dragon 등)는 DFD 요소의 유형과 속성, 선택한 템플릿·규칙을 바탕으로 위협 후보를 생성하거나 제안한다.
+DFD를 위협 식별에 바로 쓰려면 요소마다 아래 속성을 적어 둔다. 위협 모델링 도구(Microsoft Threat Modeling Tool, OWASP Threat Dragon 등, OWASP:Open Worldwide Application Security Project)는 DFD 요소의 유형과 속성, 선택한 템플릿·규칙을 바탕으로 위협 후보를 생성하거나 제안한다.
 자동 생성 결과는 완전한 위협 목록이 아니므로 분석자가 검토해 수락·수정·추가해야 한다.
 
 | 요소 | 기록할 속성 |
@@ -273,7 +273,7 @@ DFD를 위협 식별에 바로 쓰려면 요소마다 아래 속성을 적어 �
 | 외부 엔터티 | 사람인지 시스템인지, 인증 방식, 신뢰 수준 |
 | 프로세스 | 실행 권한(계정·역할), 실행 환경(컨테이너·서버리스 등), 처리하는 데이터 분류(Data Classification) |
 | 데이터 저장소 | 저장 데이터 분류, 저장 시 암호화(Encryption at Rest), 접근 가능한 주체, 백업·복제 위치 |
-| 데이터 흐름 | 프로토콜, 전송 보호(TLS(Transport Layer Security) 등), 인증 방식, 데이터 분류, 방향 |
+| 데이터 흐름 | 프로토콜, 전송 보호(TLS:Transport Layer Security 등), 인증 방식, 데이터 분류, 방향 |
 | 신뢰 경계 | 경계 양쪽의 신뢰 수준, 경계에서 집행하는 통제 |
 
 - 이 속성들은 [STRIDE 2.2 DFD 요소에 대입하기](stride.md#22-dfd-요소에-대입하기)의 STRIDE-per-element에서 요소별로 위협을 대입할 때 그대로 쓰인다.
@@ -281,13 +281,13 @@ DFD를 위협 식별에 바로 쓰려면 요소마다 아래 속성을 적어 �
 ### 5.2 데이터 중심 위협 모델링
 
 *NIST SP 800-154*(초안)는 시스템 전체가 아니라 **특정 데이터를 중심으로** 위협을 모델링하는 방법을 제시한다.
-"이 데이터가 어디에 저장되고, 어디로 전송되고, 어디서 처리되는가"를 따라가며 각 지점의 공격 벡터와 통제를 분석한다.
+"이 데이터가 어디에 저장되고, 어디로 전송되고, 어디서 처리되는가"를 따라가며 각 지점의 공격 벡터(Attack Vector)와 통제를 분석한다.
 
 대략의 흐름은 다음과 같다.
-1. **시스템과 대상 데이터 식별·특성화** — 데이터가 저장·전송·실행되는 위치, 입력과 출력, 시스템 안에서의 이동, 데이터의 보안 목표(기밀성·무결성·가용성), 접근 권한이 있는 사람과 프로세스를 파악한다.
-2. **공격 벡터 식별·선택** — 각 위치에 적용할 수 있는 공격 벡터 중 모델에 포함할 것을 고른다.
-3. **완화 통제 특성화** — 공격 벡터를 줄이는 통제마다 효과, 도입·구현 비용, 운영·유지 비용, 기능성·사용성·성능에 주는 부정적 영향을 정리한다.
-4. **위협 모델 분석** — 통제 대안의 효과성과 효율성을 비교해, 위험을 비용 대비 효과적으로 줄이는 조합을 판단한다.
+1. **시스템과 대상 데이터 식별·특성화(Identify and Characterize the System and Data of Interest)** — 데이터가 저장·전송·실행되는 위치, 입력과 출력, 시스템 안에서의 이동, 데이터의 보안 목표(기밀성·무결성·가용성), 접근 권한이 있는 사람과 프로세스를 파악한다.
+2. **공격 벡터 식별·선택(Identify and Select the Attack Vectors to Be Included in the Model)** — 각 위치에 적용할 수 있는 공격 벡터 중 모델에 포함할 것을 고른다.
+3. **완화 통제 특성화(Characterize the Security Controls for Mitigating the Attack Vectors)** — 공격 벡터를 줄이는 통제마다 효과, 도입·구현 비용, 운영·유지 비용, 기능성·사용성·성능에 주는 부정적 영향을 정리한다.
+4. **위협 모델 분석(Analyze the Threat Model)** — 통제 대안의 효과성과 효율성을 비교해, 위험을 비용 대비 효과적으로 줄이는 조합을 판단한다.
 
 - 개인정보·결제정보처럼 **데이터 하나가 핵심 자산**인 시스템에서 유용하다. DFD 기반 분석과 함께 쓸 수 있다.
 - 정식판이 아닌 초안이므로 절차를 그대로 요구사항으로 인용하기보다 방법론 참고로 쓴다.
@@ -330,7 +330,7 @@ Threat Modeling Manifesto는 방법론을 고르는 기준이 될 가치를 "A�
 |------|-------------------|
 | Threat Modeling Manifesto | 네 가지 질문, 가치 |
 | Adam Shostack, *Threat Modeling: Designing for Security* | 네 가지 질문, DFD 요소, 자산 분류 |
-| *NIST SP 800-154* (초안) | 데이터 중심 위협 모델링 4단계 |
+| *NIST SP 800-154* (초안) | 데이터 중심 위협 모델링(Data-Centric System Threat Modeling) 4단계 |
 | Microsoft Threat Modeling Tool, OWASP Threat Dragon | DFD 요소 속성, 위협 후보 생성 |
 
 - 그 외 내용은 위협 모델링의 일반 원리를 재구성한 해설이다.

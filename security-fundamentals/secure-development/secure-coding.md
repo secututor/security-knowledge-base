@@ -13,10 +13,10 @@ Secure Coding은 **알려진 결함 유형을 만들지 않도록 코드를 작�
 - 입력을 어떻게 다루는가 ([3.1 입력 검증(Input Validation)](#31-입력-검증), [3.2 출력 인코딩(Output Encoding)](#32-출력-인코딩), [3.3 매개변수화와 안전한 API](#33-매개변수화와-안전한-api))
 - 오류와 로그를 어떻게 다루는가 ([3.4 오류 처리와 로깅](#34-오류-처리와-로깅))
 - 비밀 정보를 코드에서 어떻게 다루는가 ([3.5 비밀 정보 취급](#35-비밀-정보-취급))
-- 메모리 안전을 어떻게 확보하는가 ([3.6 메모리 안전](#36-메모리-안전))
+- 메모리 안전(Memory Safety)을 어떻게 확보하는가 ([3.6 메모리 안전](#36-메모리-안전))
 - 결함 유형을 CWE(Common Weakness Enumeration)로 어떻게 연결하는가 ([5.1 CWE의 구조](#51-cwe의-구조))
 
-개별 웹 취약점(Injection, XSS(Cross-Site Scripting) 등)의 공격 원리와 시나리오는 [Web & Application Security](../web-app-security/README.md)에서 다룬다. 이 문서는 **코드를 쓰는 쪽의 기준**을 다룬다.
+개별 웹 취약점(Injection, XSS:Cross-Site Scripting 등)의 공격 원리와 시나리오는 [Web & Application Security](../web-app-security/README.md)에서 다룬다. 이 문서는 **코드를 쓰는 쪽의 기준**을 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -24,8 +24,8 @@ Secure Coding은 **알려진 결함 유형을 만들지 않도록 코드를 작�
 
 MITRE는 실제 취약점 기록을 분석해 가장 위험한 결함 유형 목록(CWE Top 25 Most Dangerous Software Weaknesses)을 공개한다. 목록에는 해마다 순위는 바뀌어도 비슷한 유형이 계속 등장한다.
 - 입력이 명령·질의로 해석되는 유형: SQL(Structured Query Language) Injection, OS(Operating System) 명령 Injection, XSS
-- 메모리를 잘못 다루는 유형: 경계 밖 쓰기·읽기, 해제 후 사용
-- 권한 검사를 빠뜨리는 유형: 인가(Authorization) 누락, 잘못된 인가
+- 메모리를 잘못 다루는 유형: 경계 밖 쓰기·읽기, 해제 후 사용(Use After Free)
+- 권한 검사를 빠뜨리는 유형: 인가(Authorization) 누락, 잘못된 인가(Incorrect Authorization)
 
 같은 유형이 반복된다는 것은, 개별 취약점을 고치는 것보다 **유형 자체를 만들 수 없게 하는 기준과 도구**가 더 효과적이라는 뜻이다.
 
@@ -35,7 +35,7 @@ MITRE는 실제 취약점 기록을 분석해 가장 위험한 결함 유형 목
 |------|------|----------|
 | 경계에서 검증 | 신뢰할 수 없는 입력은 신뢰 경계(Trust Boundary)를 넘을 때 서버에서 검증 | 잘못된 형식·범위의 입력이 내부로 전달 |
 | 데이터와 명령 분리 | 입력을 질의·명령의 구조가 아니라 값으로만 전달 | Injection 계열 |
-| 문맥에 맞는 출력 인코딩 | 출력되는 위치(HTML(HyperText Markup Language), 속성, JavaScript, URL)에 맞게 변환 | XSS 등 출력 Injection |
+| 문맥에 맞는 출력 인코딩 | 출력되는 위치(HTML:HyperText Markup Language, 속성, JavaScript, URL)에 맞게 변환 | XSS 등 출력 Injection |
 | 실패 시 안전(Fail-safe) | 예외가 나면 거부하고, 사용자에게 내부 정보를 보이지 않음 | 예외로 인한 검사 우회, 정보 노출 |
 | 검증된 구성요소 재사용 | 인증·암호·파싱을 직접 구현하지 않음 | 직접 구현한 보안 기능의 결함 |
 | 최소 권한(Least Privilege) | 코드가 실행되는 계정·토큰의 권한을 필요한 만큼만 | 결함이 악용될 때의 피해 범위 |
@@ -63,7 +63,7 @@ flowchart LR
 | 허용 목록(Allowlist) 우선 | "허용할 것"을 정의한다(형식, 길이, 범위, 문자 집합, 열거값). 금지 목록은 우회 표현을 다 막기 어렵다 |
 | 형식과 의미 모두 | 형식 검증(날짜 형식, 숫자)과 의미 검증(시작일이 종료일보다 앞인가, 이 사용자가 고를 수 있는 값인가)을 함께 한다 |
 | 정규화 후 검증 | 실제 처리에 쓰일 표현으로 디코딩·정규화한 뒤 검증하고, 검증 후 같은 입력을 다시 디코딩하지 않는다. 다시 디코딩하면 검증이 무력화된다 |
-| 구조화된 입력은 파서로 | JSON(JavaScript Object Notation)·XML(Extensible Markup Language)은 검증된 파서와 스키마로 검증한다. XML 파서는 별도의 보안 설정이 필요하다. 가능하면 DTD(Document Type Definition)를 끄고, 필요하면 외부 엔티티와 외부 DTD 로딩을 막는다(XXE(XML External Entity) 방어) |
+| 구조화된 입력은 파서로 | JSON(JavaScript Object Notation)·XML(Extensible Markup Language)은 검증된 파서와 스키마로 검증한다. XML 파서는 별도의 보안 설정이 필요하다. 가능하면 DTD(Document Type Definition)를 끄고, 필요하면 외부 엔티티와 외부 DTD 로딩을 막는다(XXE:XML External Entity 방어) |
 
 - 입력 검증만으로 Injection을 막을 수는 없다. 이름 필드에 작은따옴표가 들어가는 것처럼 정상 입력에도 특수문자가 있다. Injection의 1차 방어는 [3.3 매개변수화와 안전한 API](#33-매개변수화와-안전한-api)다. 입력 검증은 그 위에 더하는 방어다.
 
@@ -73,7 +73,7 @@ flowchart LR
 
 | 방법 | 내용 |
 |------|------|
-| 자동 이스케이프 템플릿 | 템플릿 엔진·프레임워크의 기본 이스케이프를 켜 둔다. 이스케이프를 끄는 기능(원문 출력)은 예외로 관리한다 |
+| 자동 이스케이프 템플릿(Auto-escaping Template) | 템플릿 엔진·프레임워크의 기본 이스케이프를 켜 둔다. 이스케이프를 끄는 기능(원문 출력)은 예외로 관리한다 |
 | 문맥별 인코더 | 직접 출력해야 하면 문맥에 맞는 인코딩 함수를 쓴다. HTML용 인코딩을 JavaScript 문맥에 쓰면 막히지 않는다 |
 | CSS(Cascading Style Sheets) | 신뢰할 수 없는 데이터를 CSS 소스에 직접 넣지 않는다. 동적 스타일이 필요하면 고정된 속성명에 허용 목록에서 고른 값만 넣는다 |
 | HTML 허용이 필요하면 Sanitizer | 사용자가 HTML 자체를 작성하는 기능은 출력 인코딩으로는 기능이 깨지므로, DOMPurify 같은 검증된 HTML Sanitizer로 정리한다. Sanitize한 결과를 다시 문자열로 고치면 방어가 무력화될 수 있다 |
@@ -83,7 +83,7 @@ flowchart LR
 
 | 대상 | 안전한 방식 | 피할 방식 |
 |------|------------|----------|
-| SQL | 준비된 질의(Prepared Statement)와 바인딩 변수 | 문자열 연결로 질의 생성. ORM(Object-Relational Mapping)의 원문 질의 기능에 입력 연결 |
+| SQL | 준비된 질의(Prepared Statement)와 바인딩 변수(Bind Variable) | 문자열 연결로 질의 생성. ORM(Object-Relational Mapping)의 원문 질의 기능에 입력 연결 |
 | OS 명령 | 먼저 명령 실행 자체를 피하고 같은 기능의 라이브러리 함수·API 사용. 불가피하면 셸을 거치지 않고 실행 파일과 인자를 따로 전달하며, 각 인자를 허용 목록으로 검증 | 입력을 포함한 명령 문자열을 셸로 실행 |
 | 파일 경로 | 정규화한 경로가 허용된 기준 디렉터리 안인지 확인, 가능하면 사용자 입력 대신 내부 ID로 파일 선택 | 입력을 경로에 그대로 연결 |
 | 역직렬화(Deserialization) | 신뢰할 수 없는 데이터는 언어 고유 객체 직렬화 형식 대신 JSON 같은 데이터 전용 형식. JSON도 스키마·타입·입력 크기·중첩 깊이를 검증하고, 객체 역직렬화가 불가피하면 허용된 타입만 생성 | 신뢰할 수 없는 데이터를 언어 고유 직렬화 형식(예: 역직렬화 중 코드가 실행될 수 있는 Python pickle)으로 역직렬화, JSON 라이브러리의 임의 클래스 생성 기능 허용 |
@@ -92,7 +92,7 @@ flowchart LR
 
 - 원리는 하나다. **입력이 질의·명령의 구조를 바꾸지 못하게 한다.** 매개변수화는 데이터와 명령을 처음부터 다른 통로로 보내는 방법이다.
 - 셸을 거치지 않아도 인자 주입(Argument Injection)은 남는다. 예를 들어 `-`로 시작하는 값이 옵션으로 해석될 수 있으므로 인자마다 따로 검증한다.
-- 매개변수화는 Injection을 막지만 인가 오류나 과도한 데이터 조회까지 막지는 않는다. 인가는 [3.7 동시성과 업무 논리](#37-동시성과-업무-논리)와 [Authorization Attacks](../access-control/authorization-attacks.md)에서 따로 다룬다.
+- 매개변수화는 Injection을 막지만 인가 오류나 과도한 데이터 조회까지 막지는 않는다. 인가는 [3.7 동시성(Concurrency)과 업무 논리(Business Logic)](#37-동시성과-업무-논리)와 [Authorization Attacks](../access-control/authorization-attacks.md)에서 따로 다룬다.
 - 테이블 이름·정렬 열처럼 바인딩 변수로 넣을 수 없는 부분은 허용 목록에서 고르게 한다.
 
 ### 3.4 오류 처리와 로깅
@@ -103,7 +103,7 @@ flowchart LR
 | 보안 검사의 예외는 거부 | 인가·서명 검증 중 예외가 나면 허용이 아니라 거부로 끝낸다 |
 | 예외를 삼키지 않음 | 빈 `catch` 블록은 실패를 숨긴다. 처리할 수 없으면 기록하고 상위로 올린다 |
 | 로그에 비밀 정보 금지 | 비밀번호, 액세스 토큰, 세션 ID, 암호 키, DB(Database) 연결 문자열, 민감한 개인정보를 직접 기록하지 않는다. 추적이 필요하면 세션 ID 등은 해시·가명 처리(Pseudonymization)한다 |
-| 로그 주입 방지 | 신뢰할 수 없는 값을 로그에 쓸 때 CR(Carriage Return)·LF(Line Feed)와 구분 문자를 정제하고 로그 형식에 맞게 인코딩해 가짜 로그 줄을 만들지 못하게 한다. JSON 같은 구조화된 로그 형식도 도움이 된다 |
+| 로그 주입(Log Injection) 방지 | 신뢰할 수 없는 값을 로그에 쓸 때 CR(Carriage Return)·LF(Line Feed)와 구분 문자를 정제하고 로그 형식에 맞게 인코딩해 가짜 로그 줄을 만들지 못하게 한다. JSON 같은 구조화된 로그 형식도 도움이 된다 |
 | 보안 이벤트 기록 | 로그인 성공·실패, 권한 변경, 관리 기능 사용, 입력 검증 실패 반복을 기록한다 |
 
 - 어떤 이벤트를 어떻게 수집·탐지하는지는 [Security Operations](../security-operations/README.md)에서 다룬다.
@@ -113,7 +113,7 @@ flowchart LR
 | 원칙 | 내용 |
 |------|------|
 | 하드코딩 금지 | 비밀번호·API 키·개인키를 소스 코드, 설정 파일, 컨테이너 이미지에 넣지 않는다 |
-| 비밀 관리(Secrets Management) 도구 사용 | 실행 시점에 비밀 관리 서비스에서 읽어 온다. 가능하면 장기 키 대신 단기 자격 증명(Credential)과 워크로드 신원을 쓴다 → [Workload Identity](../pki-identity/workload-identity.md) |
+| 비밀 관리(Secrets Management) 도구 사용 | 실행 시점에 비밀 관리 서비스에서 읽어 온다. 가능하면 장기 키 대신 단기 자격 증명(Short-lived Credential)과 워크로드 신원을 쓴다 → [Workload Identity](../pki-identity/workload-identity.md) |
 | 커밋 전 검사 | 커밋 전·PR(Pull Request) 단계에서 비밀 정보 검사 도구를 돌린다 |
 | 유출되면 폐기 | 저장소에 올라간 비밀은 이력에서 지워도 이미 복제되었을 수 있다. 즉시 폐기·재발급한다 |
 | 환경 변수의 한계 | 환경 변수는 소스 코드 하드코딩 문제를 줄이지만 안전한 비밀 저장소를 대체하지 않는다. 다른 프로세스가 읽거나 자식 프로세스로 전달될 수 있고, 로그·시스템 덤프에 남을 수 있다. 전용 비밀 관리 도구를 우선 쓰고, 불가피하면 접근 권한과 노출 범위를 최소화한다. 컨테이너 이미지 빌드 설정에 넣은 값은 하드코딩과 같다 |
@@ -127,13 +127,13 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 
 | 대응 | 내용 |
 |------|------|
-| 메모리 안전 언어 | Rust, Go, Java, C#, Python, Swift처럼 경계 검사·자동 메모리 관리를 제공하는 언어를 새 코드에 우선 적용 |
+| 메모리 안전 언어(Memory-Safe Language) | Rust, Go, Java, C#, Python, Swift처럼 경계 검사(Bounds Checking)·자동 메모리 관리를 제공하는 언어를 새 코드에 우선 적용 |
 | 위험 구성요소 우선 전환 | 외부 입력을 파싱하는 코드, 네트워크에 노출된 코드처럼 위험이 큰 부분부터 단계적으로 전환 |
 | 기존 C·C++ 코드 | 안전한 문자열·버퍼 함수, 경계 검사, 정적 분석(Static Analysis), Fuzzing, 런타임 검사 도구로 결함을 줄임 |
-| 컴파일러·플랫폼 보호 | Stack Canary, 주소 공간 무작위화(ASLR:Address Space Layout Randomization), 실행 불가 스택, 제어 흐름 무결성(CFI:Control-Flow Integrity) 같은 완화 기능을 켬 |
+| 컴파일러·플랫폼 보호 | Stack Canary, 주소 공간 무작위화(ASLR:Address Space Layout Randomization), 실행 불가 스택(Non-executable Stack), 제어 흐름 무결성(CFI:Control-Flow Integrity) 같은 완화 기능을 켬 |
 | 안전하지 않은 영역 관리 | 메모리 안전 언어의 `unsafe` 영역과 다른 언어 호출(FFI:Foreign Function Interface) 경계를 최소화하고 집중 리뷰 |
 
-- 메모리 안전 언어도 언어마다 보장 범위가 다르고, 안전성 보장 밖의 코드·네이티브 라이브러리·FFI에서는 메모리 문제가 생길 수 있다. Injection, 인가 누락, 업무 논리 결함은 언어와 관계없이 생긴다.
+- 메모리 안전 언어도 언어마다 보장 범위가 다르고, 안전성 보장 밖의 코드·네이티브 라이브러리·FFI에서는 메모리 문제가 생길 수 있다. Injection, 인가 누락(Missing Authorization), 업무 논리 결함은 언어와 관계없이 생긴다.
 - 컴파일러·플랫폼 보호 기능은 악용을 어렵게 하는 완화 기능이지 결함을 없애지는 않는다. 우회 사례도 알려져 있다.
 - CISA·NSA 등은 제조사에 메모리 안전 로드맵을 수립·공개하라고 권고한다 → [Secure by Design 5.1 CISA 지침이 제시하는 Secure by Default 실천](../security-architecture/secure-by-design.md#51-cisa-지침이-제시하는-secure-by-default-실천).
 
@@ -141,10 +141,10 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 
 | 결함 | 예 | 대응 |
 |------|----|------|
-| 검사와 사용 사이의 경쟁(TOCTOU:Time-of-Check to Time-of-Use) | 잔액 확인 후 차감 사이에 동시 요청으로 중복 출금 | 확인과 변경을 하나의 원자적 연산·트랜잭션으로, 데이터베이스 제약 조건 |
+| 검사와 사용 사이의 경쟁(TOCTOU:Time-of-Check to Time-of-Use) | 잔액 확인 후 차감 사이에 동시 요청으로 중복 출금 | 확인과 변경을 하나의 원자적 연산(Atomic Operation)·트랜잭션으로, 데이터베이스 제약 조건 |
 | 클라이언트 값 신뢰 | 요청에 담긴 가격·할인율·역할 값을 그대로 사용 | 서버에서 다시 계산하거나 서버 데이터에서 조회 |
 | 객체 단위 인가 누락 | ID만 바꾸면 남의 데이터 접근 | 객체마다 소유자·권한 확인 → [Authorization Attacks](../access-control/authorization-attacks.md) |
-| 절차 건너뛰기 | 결제 단계를 건너뛰고 완료 요청 | 서버에서 상태 전이 검증 |
+| 절차 건너뛰기 | 결제 단계를 건너뛰고 완료 요청 | 서버에서 상태 전이(State Transition) 검증 |
 
 - 이 유형은 자동 도구가 찾기 어려워 [Security Requirements 3.3 오용 사례](security-requirements.md#33-오용-사례)와 코드 리뷰로 다룬다.
 
@@ -180,13 +180,13 @@ C·C++처럼 메모리를 직접 다루는 언어에서는 경계 밖 쓰기·�
 | 클라이언트 측에서만 검증 | 요청 조작으로 검증 우회 | 서버 측 허용 목록 검증 |
 | 금지 목록으로 입력 필터링 | 인코딩·대소문자 변형으로 우회 | 허용 목록, 정규화 후 검증, 매개변수화 |
 | 출력 이스케이프 끄기·문맥 무시 | XSS | 자동 이스케이프, 문맥별 인코더, Sanitizer |
-| 신뢰할 수 없는 데이터 역직렬화 | 원격 코드 실행 | 데이터 전용 형식, 허용 타입 제한 |
+| 신뢰할 수 없는 데이터 역직렬화 | 원격 코드 실행(Remote Code Execution) | 데이터 전용 형식, 허용 타입 제한 |
 | 상세 오류를 응답에 노출 | 내부 구조·버전 정보 유출 | 일반 메시지와 추적 ID, 상세는 로그 |
 | 보안 검사 예외 시 허용 | 검사 우회 | 예외 시 거부 |
 | 비밀 정보 하드코딩 | 저장소 유출 시 즉시 악용 | 비밀 관리 도구, 커밋 전 검사, 유출 시 폐기 |
 | 로그에 토큰·비밀번호 기록 | 로그 접근자가 계정 탈취(Account Takeover) | 마스킹, 기록 금지 항목 정의 |
 | 직접 만든 암호·난수 | 예측 가능한 토큰, 약한 암호화 | 검증된 라이브러리, CSPRNG |
-| C·C++ 경계 검사 누락 | 메모리 손상, 코드 실행 | 메모리 안전 언어 우선, 정적 분석·Fuzzing |
+| C·C++ 경계 검사 누락 | 메모리 손상(Memory Corruption), 코드 실행 | 메모리 안전 언어 우선, 정적 분석·Fuzzing |
 | 확인과 변경을 따로 처리 | 경쟁 조건(Race Condition)으로 중복 사용 | 원자적 연산, 트랜잭션 |
 | AI 생성 코드를 리뷰 없이 병합 | 검증 누락, 환각된 패키지 이름으로 악성 패키지 설치 | 같은 리뷰·검사 기준, 새 패키지의 실재·배포자 확인 |
 
@@ -202,13 +202,13 @@ CWE는 소프트웨어·하드웨어 결함 유형의 공통 목록이다. CVE(C
 
 | 구성 | 의미 |
 |------|------|
-| Weakness | 결함 유형 하나. 추상화 수준에 따라 Pillar(가장 추상적), Class(언어·기술에 독립적), Base(탐지·예방 방법을 구체화할 수 있는 수준), Variant(특정 언어·기술에 특화)로 나뉜다. 모든 약점이 네 단계를 다 갖지는 않는다 |
+| Weakness | 결함 유형 하나. 추상화 수준(Abstraction Level)에 따라 Pillar(가장 추상적), Class(언어·기술에 독립적), Base(탐지·예방 방법을 구체화할 수 있는 수준), Variant(특정 언어·기술에 특화)로 나뉜다. 모든 약점이 네 단계를 다 갖지는 않는다 |
 | Category | 공통 특성으로 묶은 결함 모음 |
 | View | 특정 관점·목적에 맞춰 CWE 항목을 모은 집합. 개발자 관점, 연구 관점 등이 있다 |
 
 - Category와 View는 Weakness의 추상화 단계가 아니라 항목을 묶는 방식이다. Category 자체가 하나의 결함 유형을 뜻하지는 않는다.
 
-- MITRE의 근본 원인 매핑 지침은 결함을 정확히 설명하는 범위에서 Base·Variant 수준을 우선 쓰도록 권고한다. 구체성을 높이려고 맞지 않는 하위 항목을 억지로 고르지 않는다. 원인 유형이 정확해야 재발 방지 대책을 세울 수 있다.
+- MITRE의 근본 원인 매핑(Root Cause Mapping) 지침은 결함을 정확히 설명하는 범위에서 Base·Variant 수준을 우선 쓰도록 권고한다. 구체성을 높이려고 맞지 않는 하위 항목을 억지로 고르지 않는다. 원인 유형이 정확해야 재발 방지 대책을 세울 수 있다.
 - CWE Top 25는 공개된 CVE 기록의 근본 원인 CWE 매핑을 분석해, 각 CWE의 발생 빈도와 해당 취약점의 평균 심각도(CVSS:Common Vulnerability Scoring System)를 결합해 순위를 매긴다. 매핑을 검토·보정하는 과정도 포함한다. 순위는 해마다 바뀌므로 특정 판의 순위를 고정값처럼 인용하지 않는다.
 - CVE 기록에 근본 원인 CWE를 정확히 적는 것은 [Secure by Design 3.4 제조사 책임과 투명성](../security-architecture/secure-by-design.md#34-제조사-책임과-투명성)의 투명성(Transparency) 요구와 연결된다.
 

@@ -66,15 +66,15 @@ sequenceDiagram
 |------|---------|---------|
 | 핸드셰이크 왕복 | 2-RTT | 1-RTT (재접속 시 0-RTT 선택 가능) |
 | 핸드셰이크 암호화 | 인증서가 평문으로 전송 | ServerHello 이후 암호화 |
-| 키 교환 | 정적 RSA(Rivest-Shamir-Adleman) 키 전송, 정적 DH, (EC)DHE 중 선택 | 정적 RSA·정적 DH 제거. (EC)DHE 사용 (PSK(Pre-Shared Key)와 결합 가능) |
+| 키 교환 | 정적 RSA(Rivest-Shamir-Adleman) 키 전송, 정적 DH(Static DH), (EC)DHE 중 선택 | 정적 RSA·정적 DH 제거. (EC)DHE 사용 (PSK(Pre-Shared Key)와 결합 가능) |
 | PFS | 정적 RSA 키 전송을 쓰면 **없음** (서버 개인키 유출 시 저장해 둔 과거 트래픽 복호화 가능) | (EC)DHE를 쓰면 항상 제공. PSK 단독 모드는 제외 |
 | 데이터 암호 | CBC(Cipher Block Chaining)+HMAC(Hash-based MAC), RC4(Rivest Cipher 4) 등 다양 | **AEAD만 허용** |
-| 암호 스위트 | 키 교환·인증·암호·해시를 한 이름에 모두 묶음 | AEAD와 해시만 지정 (키 교환·서명은 따로 협상) |
-| 제거된 기능 | — | 재협상, 압축, 정적 RSA, 비AEAD 암호, MD5(Message Digest 5)·SHA(Secure Hash Algorithm)-1 서명 |
+| 암호 스위트(Cipher Suite) | 키 교환·인증·암호·해시를 한 이름에 모두 묶음 | AEAD와 해시만 지정 (키 교환·서명은 따로 협상) |
+| 제거된 기능 | — | 재협상(Renegotiation), 압축, 정적 RSA, 비AEAD 암호, MD5(Message Digest 5)·SHA(Secure Hash Algorithm)-1 서명 |
 
 PFS의 원리와 정적 RSA 제거 이유 → [Key Exchange 3.1 PFS (Perfect Forward Secrecy)](key-exchange.md#31-pfs-perfect-forward-secrecy), [Key Exchange 3.2 TLS 1.2와 TLS 1.3의 키 교환 비교](key-exchange.md#32-tls-12와-tls-13의-키-교환-비교)
 
-TLS 1.3은 "선택지를 줄여 잘못 설정할 여지를 없앤" 버전이다. 오래된 공격(패딩 오라클, 압축 공격, 정적 RSA 공격)의 대부분이 TLS 1.2 이하의 선택지에서 나왔다.
+TLS 1.3은 "선택지를 줄여 잘못 설정할 여지를 없앤" 버전이다. 오래된 공격(패딩 오라클, 압축 공격(Compression Attack), 정적 RSA 공격)의 대부분이 TLS 1.2 이하의 선택지에서 나왔다.
 
 ## 3. 상세 (Details)
 
@@ -127,18 +127,18 @@ flowchart LR
 ```
 
 텍스트 설명: 서버 인증서에서 시작해 중간 CA(Certificate Authority) 인증서를 거쳐 클라이언트가 신뢰하는 루트 CA까지 서명이 이어지는지 확인한다.
-그다음 유효 기간, 접속한 호스트 이름과 인증서의 SAN(Subject Alternative Name) 일치, 인증서 용도, 폐기 여부를 차례로 확인한다. 하나라도 실패하면 연결을 거부한다.
+그다음 유효 기간(Validity Period), 접속한 호스트 이름과 인증서의 SAN(Subject Alternative Name) 일치, 인증서 용도, 폐기 여부를 차례로 확인한다. 하나라도 실패하면 연결을 거부한다.
 
 | 검증 항목 | 생략하면 생기는 일 |
 |-----------|---------------------|
-| 서명 체인 | 공격자가 스스로 만든(자체 서명) 인증서도 통과 |
+| 서명 체인 | 공격자가 스스로 만든(자체 서명(Self-signed)) 인증서도 통과 |
 | 호스트 이름 | 다른 사이트용 정상 인증서로 위장 가능 |
 | 유효 기간 | 만료·유출된 오래된 인증서 수용 |
 | 폐기 여부 | 개인키가 유출되어 폐기된 인증서 수용 |
 
 - 서버는 **중간 CA 인증서까지 함께 보내야** 한다. 빠지면 일부 클라이언트에서만 연결이 실패하는 문제가 생긴다.
 - 폐기 확인은 OCSP(Online Certificate Status Protocol)나 CRL(Certificate Revocation List)로 한다. 서버가 OCSP 응답을 핸드셰이크에 붙여 주는 방식(OCSP stapling)을 쓰면 클라이언트 부담이 줄어든다.
-- 인증서·CA·신뢰 체인의 구조와 각 검증 단계의 원리는 [PKI & Certificates](../pki-identity/pki-certificates.md)에서 다룬다.
+- 인증서·CA·신뢰 체인(Chain of Trust)의 구조와 각 검증 단계의 원리는 [PKI & Certificates](../pki-identity/pki-certificates.md)에서 다룬다.
 
 > 해설: 실제 사고에서 자주 보이는 것은 암호 해독이 아니라 **검증을 끈 코드**다. 개발 중 `verify=False`, `InsecureSkipVerify: true`, "모든 인증서 신뢰" 설정을 넣고 그대로 배포하는 경우다.
 > 이 한 줄이 TLS 전체를 무력화한다.
@@ -154,7 +154,7 @@ flowchart LR
 | 주 사용처 | 웹 브라우저 ↔ 서버 | 서비스 ↔ 서비스, API, 5G NF 간, 서비스 메시 |
 
 - mTLS는 사람보다 **기계(워크로드) 간 인증**에 주로 쓰인다. 클라이언트 인증서 발급·교체·폐기를 자동화하지 않으면 운영이 어렵다.
-- 워크로드 신원(Workload Identity) 체계(SPIFFE(Secure Production Identity Framework for Everyone) 등)와의 관계는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
+- 워크로드 신원(Workload Identity) 체계(SPIFFE:Secure Production Identity Framework for Everyone 등)와의 관계는 [PKI & Identity](../pki-identity/README.md)에서 다룬다.
 
 ### 3.5 0-RTT와 세션 재개
 
@@ -168,23 +168,23 @@ TLS 1.3은 이전에 접속한 적이 있으면 PSK로 **세션을 재개**할 �
 | 영역 | 사용처 |
 |------|--------|
 | Web | HTTPS. HSTS(HTTP Strict Transport Security)로 브라우저가 항상 HTTPS로만 접속하게 강제한다 → [Web & Application Security](../web-app-security/README.md) |
-| 5G | 5G 코어의 SBA(Service Based Architecture)에서 모든 NF는 SBI(Service Based Interface)에 mTLS와 HTTPS를 지원해야 한다. HTTP/2(Hypertext Transfer Protocol 2) 위에서 동작한다(*3GPP TS 33.501*). 세부 요구사항은 아래 5.4 → [SBA 위협 카탈로그의 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
-| Cloud | 부하 분산기(Load Balancer)·API 게이트웨이의 TLS 종료, 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) |
+| 5G | 5G 코어의 SBA(Service Based Architecture)에서 모든 NF는 SBI(Service Based Interface)에 mTLS와 HTTPS를 지원해야 한다. HTTP/2(Hypertext Transfer Protocol 2) 위에서 동작한다(*3GPP TS 33.501*). 세부 요구사항은 아래 5.4 → [SBA 위협 카탈로그의 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
+| Cloud | 부하 분산기(Load Balancer)·API 게이트웨이의 TLS 종료(TLS Termination), 서비스 메시의 mTLS, 인증서 관리 서비스 → [Cloud Security](../../cloud-security/README.md) |
 | 양자 전환 | TLS 1.3 하이브리드 키 교환(X25519MLKEM768)으로 Harvest Now, Decrypt Later에 대비 → [Key Exchange 3.4 양자내성 하이브리드 키 교환](key-exchange.md#34-양자내성-하이브리드-키-교환) |
 
 ## 4. 보안 관점 (Security Relevance)
 
 | 실수 | 결과 | 대응 |
 |------|------|------|
-| 인증서 검증 비활성화 (`verify=False` 등) | 중간자 공격에 그대로 노출 | 검증 강제, 테스트 환경은 별도 사설 CA 사용 |
+| 인증서 검증(Certificate Validation) 비활성화 (`verify=False` 등) | 중간자 공격에 그대로 노출 | 검증 강제, 테스트 환경은 별도 사설 CA 사용 |
 | 호스트 이름 검증 생략 | 다른 도메인 인증서로 위장 | 라이브러리 기본 검증 사용, 직접 구현 금지 |
 | TLS 1.0·1.1 허용 | 오래된 공격·다운그레이드 | TLS 1.2 이상만 허용, 가능하면 1.3 |
 | TLS 1.2에서 CBC·RC4·정적 RSA 스위트 허용 | 패딩 오라클, PFS 상실 | ECDHE + AEAD 스위트만 허용 |
 | 중간 CA 인증서 누락 | 일부 클라이언트 연결 실패 | 전체 체인 구성, 외부 점검 도구로 확인 |
 | 인증서 만료 방치 | 서비스 중단 | 발급·갱신 자동화, 만료 모니터링 |
 | 서버 개인키 평문 보관·공유 | 위장·트래픽 복호화 | HSM(Hardware Security Module)·KMS(Key Management Service) 보관, 키 교체(Key Rotation) → [Key Management](key-management.md) |
-| 0-RTT 무분별 허용 | 재전송 공격(Replay Attack) | 기본 비활성화, 멱등 요청에만 제한 |
-| HTTPS 강제 없음 | 첫 접속을 평문으로 가로채는 공격 | HTTP→HTTPS 리다이렉트 + HSTS |
+| 0-RTT 무분별 허용 | 재전송 공격(Replay Attack) | 기본 비활성화, 멱등 요청(Idempotent Request)에만 제한 |
+| HTTPS 강제 없음 | 첫 접속을 평문으로 가로채는 공격(SSL Stripping) | HTTP→HTTPS 리다이렉트 + HSTS |
 | 내부망이라 평문 허용 | 내부 침입 후 도청·변조 | 내부 서비스 간에도 TLS·mTLS |
 
 점검 시 확인할 것: 허용 버전, 허용 암호 스위트와 키 교환 그룹, 인증서 체인·유효 기간·호스트 이름, 클라이언트 측 검증 코드, 폐기 확인 방식, 0-RTT 설정, HSTS, 개인키 보관 위치, 내부 통신의 TLS 적용 여부.
@@ -207,7 +207,7 @@ TLS 1.3은 이전에 접속한 적이 있으면 PSK로 **세션을 재개**할 �
 
 - *RFC 9150*은 기밀성 없이 인증·무결성만 제공하는 TLS 1.3 암호 스위트를 별도로 정의한다. 위 기본 5개와는 다른 문서이며, 일반 용도로 쓰지 않는다.
 
-- 해시는 HKDF 키 스케줄과 핸드셰이크 무결성에 쓰인다. 서명 알고리즘(ECDSA(Elliptic Curve Digital Signature Algorithm), RSA-PSS(Probabilistic Signature Scheme), EdDSA(Edwards-curve Digital Signature Algorithm))은 `signature_algorithms` 확장으로, 키 교환 그룹은 `supported_groups`·`key_share` 확장으로 따로 협상한다.
+- 해시는 HKDF 키 스케줄과 핸드셰이크 무결성에 쓰인다. 서명 알고리즘(ECDSA:Elliptic Curve Digital Signature Algorithm, RSA-PSS:Probabilistic Signature Scheme, EdDSA:Edwards-curve Digital Signature Algorithm)은 `signature_algorithms` 확장으로, 키 교환 그룹은 `supported_groups`·`key_share` 확장으로 따로 협상한다.
 
 ### 5.2 TLS 1.2 권장 구성
 
@@ -249,7 +249,7 @@ TLS 1.2의 SHA-1·DSA(Digital Signature Algorithm)·정적 키 교환·RSA 키 �
 
 | 요구사항 | 내용 |
 |----------|------|
-| 상호 인증 | 모든 NF는 SBI에서 mTLS와 HTTPS를 지원해야 한다 |
+| 상호 인증(Mutual Authentication) | 모든 NF는 SBI에서 mTLS와 HTTPS를 지원해야 한다 |
 | 인증서 | 서버·클라이언트 인증서를 모두 지원하고, 인증서의 주체 식별 정보를 인증과 정책 검사에 사용한다 |
 | TLS 프로파일 | *3GPP TS 33.210*이 정의하는 3GPP 공통 TLS 프로파일을 따른다 (TLS 1.3·TLS 1.2 프로파일을 각각 정의) |
 | 인증서 프로파일 | *3GPP TS 33.310*이 정의하는 SBA 인증서 프로파일을 따른다 |

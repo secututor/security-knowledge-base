@@ -49,7 +49,7 @@ stateDiagram-v2
     폐기 --> [*]
 ```
 
-텍스트 설명: 로그인에 성공하면 **새로 만든** 세션 ID로 세션이 발급된다. 요청이 올 때마다 유휴 타이머는 초기화되지만, 민감한 작업을 하거나 일정 시간이 지나면 재인증을 요구한다. 아무 요청이 없는 시간이 길어지면(유휴 시간 초과) 또는 로그인 후 정해진 최대 시간이 지나면(절대 수명 초과) 만료된다. 로그아웃이나 관리자 차단은 즉시 폐기다.
+텍스트 설명: 로그인에 성공하면 **새로 만든** 세션 ID로 세션이 발급된다. 요청이 올 때마다 유휴 타이머는 초기화되지만, 민감한 작업을 하거나 일정 시간이 지나면 재인증(Reauthentication)을 요구한다. 아무 요청이 없는 시간이 길어지면(유휴 시간 초과(Idle Timeout)) 또는 로그인 후 정해진 최대 시간이 지나면(절대 수명 초과(Absolute Timeout)) 만료된다. 로그아웃이나 관리자 차단은 즉시 폐기다.
 
 ### 2.3 두 가지 시간 제한
 
@@ -78,7 +78,7 @@ stateDiagram-v2
 
 ### 3.2 보관·전송 — 쿠키 속성
 
-브라우저 세션은 대부분 쿠키로 전달된다. 쿠키 속성이 세션 보호의 첫 줄이다.
+브라우저 세션은 대부분 쿠키로 전달된다. 쿠키 속성(Cookie Attributes)이 세션 보호의 첫 줄이다.
 
 | 속성 | 효과 | 권장 |
 |------|------|------|
@@ -86,12 +86,12 @@ stateDiagram-v2
 | `Secure` | HTTPS(Hypertext Transfer Protocol Secure) 연결에서만 전송 | 필수. HSTS(HTTP Strict Transport Security)와 함께 |
 | `SameSite` | 다른 사이트에서 시작된 요청에 쿠키를 붙일지 결정 (`Strict`·`Lax`·`None`) | `Lax` 이상. `None`이면 `Secure` 필수이고 CSRF(Cross-Site Request Forgery) 방어를 따로 해야 한다 |
 | `Domain` | 쿠키를 보낼 도메인 범위 | 지정하지 않으면 발급 호스트에만 전송. 상위 도메인으로 넓히면 모든 하위 도메인이 쿠키를 받는다 |
-| `Path` | 쿠키를 보낼 경로 | 보안 경계로 믿지 않는다 |
-| `__Host-` 접두사 | 이름이 이 접두사로 시작하면 `Secure`·`Path=/`·`Domain` 미지정을 브라우저가 강제 | 세션 쿠키 이름에 권장 |
+| `Path` | 쿠키를 보낼 경로 | 보안 경계(Security Boundary)로 믿지 않는다 |
+| `__Host-` 접두사(Cookie Prefix) | 이름이 이 접두사로 시작하면 `Secure`·`Path=/`·`Domain` 미지정을 브라우저가 강제 | 세션 쿠키 이름에 권장 |
 | `Max-Age`·`Expires` | 브라우저에 남는 기간 | 세션 쿠키는 짧게. 서버 쪽 만료가 진짜 기준이다 |
 
 - `SameSite`를 지정하지 않으면 현대 브라우저는 `Lax`와 같은 기본 동작을 적용한다. 브라우저마다 호환성 예외가 있으므로 세션 쿠키에는 값을 명시한다 → 아래 5.3
-- `SameSite=None`은 교차 사이트 요청에 쿠키를 보내도록 **허용**할 뿐이다. 브라우저의 서드파티 쿠키 차단·추적 방지 정책에 따라 실제 전송은 막힐 수 있다.
+- `SameSite=None`은 교차 사이트 요청(Cross-site Request)에 쿠키를 보내도록 **허용**할 뿐이다. 브라우저의 서드파티 쿠키 차단·추적 방지 정책에 따라 실제 전송은 막힐 수 있다.
 - `HttpOnly`는 XSS를 막는 것이 아니다. XSS가 있으면 공격자는 쿠키를 읽지 못해도 **피해자 브라우저 안에서 인증된 요청을 대신 보내고**, 경우에 따라 응답을 읽어 외부로 보낼 수 있다. `HttpOnly`는 XSS 방어를 대체하지 않으며, XSS 자체를 없애는 것이 우선이다.
 - 세션 ID를 URL에 넣지 않는다. 브라우저 기록, 서버 로그, Referer 헤더로 샌다.
 - 토큰을 브라우저 어디에 둘지는 [Token Security 3.6 토큰은 어디에 저장하는가](token-security.md#36-토큰은-어디에-저장하는가)에서 다룬다.
@@ -102,15 +102,15 @@ stateDiagram-v2
 
 | 방어 | 설명 | 한계 |
 |------|------|------|
-| 이상 징후 탐지 | IP(Internet Protocol)·국가·기기·브라우저 특성이 갑자기 바뀌면 재인증 또는 차단 | 정상 사용자의 네트워크 변경과 구분이 어렵다 |
+| 이상 징후 탐지(Anomaly Detection) | IP(Internet Protocol)·국가·기기·브라우저 특성이 갑자기 바뀌면 재인증 또는 차단 | 정상 사용자의 네트워크 변경과 구분이 어렵다 |
 | 민감 작업 재인증 (Step-up) | 비밀번호·이메일·MFA 변경, 송금, 관리자 기능 전에 다시 인증 | 일반 조회는 보호하지 못한다 |
 | 짧은 수명 | 탈취돼도 쓸 수 있는 시간이 짧다 | 사용자 불편 |
-| 기기 결합 세션 | 세션을 기기 안의 추출 불가능한 키에 묶어, 쿠키만 복사해서는 다른 기기에서 쓸 수 없게 한다 | 브라우저·플랫폼 지원이 필요하다 |
+| 기기 결합 세션(Device-bound Session) | 세션을 기기 안의 추출 불가능한 키(Non-exportable Key)에 묶어, 쿠키만 복사해서는 다른 기기에서 쓸 수 없게 한다 | 브라우저·플랫폼 지원이 필요하다 |
 
 - 기기 결합 세션의 대표 시도가 DBSC(Device Bound Session Credentials)다. 브라우저가 기기에서 키 쌍을 만들어 개인키를 TPM(Trusted Platform Module) 같은 보호 저장소에 두고, 서버는 세션을 그 공개키에 묶는다. 쿠키를 갱신할 때마다 브라우저가 개인키 소유를 증명하므로, 쿠키만 복사해 간 공격자는 다른 기기에서 갱신하지 못한다. W3C에서 표준화가 진행 중이고 Chrome을 중심으로 지원이 넓어지고 있지만, 브라우저 전반에서 상호운용되는 성숙한 표준은 아직 아니다(아래 5.4).
 - DBSC는 쿠키가 **기기 밖으로** 빠져나간 경우를 막는다. 악성코드가 사용자 기기 안에서 브라우저 세션을 직접 조작하는 경우나 기기 자체의 무결성(Integrity)은 보장하지 않는다.
 - API 토큰 쪽의 같은 아이디어가 DPoP·mTLS 송신자 제한 토큰이다 → [Token Security 3.4 송신자 제한 토큰 (Sender-constrained Token)](token-security.md#34-송신자-제한-토큰-sender-constrained-token)
-- 동시 세션 수 제한, 활성 세션 목록과 "다른 기기에서 로그아웃" 기능은 사용자가 탈취를 스스로 발견하고 끊게 한다.
+- 동시 세션 수 제한(Concurrent Session Limit), 활성 세션 목록과 "다른 기기에서 로그아웃" 기능은 사용자가 탈취를 스스로 발견하고 끊게 한다.
 
 ### 3.4 갱신 — 무한 연장을 막는다
 
@@ -166,9 +166,9 @@ sequenceDiagram
 | 세션 탈취(Session Hijacking) 의심 | 해당 사용자 전체 세션, 이상 기기 차단 |
 | 권한 축소 | 이전 권한이 담긴 토큰·세션 (자체 포함형 토큰은 만료까지 남는다) |
 
-- 서비스가 여러 개면 "누가 누구에게 알리는가"가 문제다. IdP와 서비스가 보안 이벤트(계정 정지, 세션 취소, 자격 증명 변경)를 실시간으로 주고받는 OpenID Foundation의 SSF(Shared Signals Framework)와 그 위의 프로파일 CAEP(Continuous Access Evaluation Profile)·RISC(Risk Incident Sharing and Coordination)가 이 문제를 다룬다. CAEP는 세션 종료·권한 변경 같은 접근 상태 변화를, RISC는 계정 침해 같은 위험 사건을 전한다.
+- 서비스가 여러 개면 "누가 누구에게 알리는가"가 문제다. IdP와 서비스가 보안 이벤트(계정 정지, 세션 취소(Session Revocation), 자격 증명 변경)를 실시간으로 주고받는 OpenID Foundation의 SSF(Shared Signals Framework)와 그 위의 프로파일 CAEP(Continuous Access Evaluation Profile)·RISC(Risk Incident Sharing and Coordination)가 이 문제를 다룬다. CAEP는 세션 종료·권한 변경 같은 접근 상태 변화를, RISC는 계정 침해 같은 위험 사건을 전한다.
 - 이 규격들은 이벤트를 **전달**할 뿐, 모든 시스템의 세션을 자동으로 끊어 주지 않는다. 세션을 끊을지, 접근을 제한할지는 이벤트를 받은 서비스가 자기 정책으로 결정하고 실행해야 한다.
-- 지속적 접근 평가를 아키텍처에 넣는 방법은 [Identity-Centric Architecture 3.4 지속적 접근 평가](../security-architecture/identity-centric-architecture.md#34-지속적-접근-평가)에서 다룬다.
+- 지속적 접근 평가(Continuous Access Evaluation)를 아키텍처에 넣는 방법은 [Identity-Centric Architecture 3.4 지속적 접근 평가](../security-architecture/identity-centric-architecture.md#34-지속적-접근-평가)에서 다룬다.
 
 ### 3.7 다른 영역에서의 사용
 
@@ -177,7 +177,7 @@ sequenceDiagram
 | Web | 세션 쿠키 속성, 로그아웃, 동시 세션 관리(Session Management) |
 | 기업 SSO | IdP 세션과 앱 세션의 분리, 퇴사 시 일괄 종료 → [Federation & SSO 3.5 로그아웃과 세션](federation-sso.md#35-로그아웃과-세션) |
 | 5G | NRF(Network Repository Function)가 발급한 서비스 접근 토큰은 *3GPP TS 33.501 V19.7.0 (Release 19)*에서 명시적 폐기를 지원하지 않는다. 그래서 **토큰의 만료 시간(`exp`)이 핵심 수명 통제**이고, NRF는 운영자 정책에 맞게 만료를 정한다. 다만 NF(Network Function) Service Producer의 로컬 접근 정책, 서비스 권한 변경, 인증서·신뢰 관계(Trust Relationship) 변경 같은 별도 통제는 그대로 쓸 수 있다 → [Token Security](token-security.md) |
-| Cloud | 콘솔 세션 최대 시간, 임시 자격 증명 수명, 세션 취소(역할 세션 무효화) → [Cloud IAM](../../cloud-security/iam/README.md) |
+| Cloud | 콘솔 세션 최대 시간, 임시 자격 증명(Temporary Credentials) 수명, 세션 취소(역할 세션 무효화) → [Cloud IAM](../../cloud-security/iam/README.md) |
 | AI | AI 에이전트의 장기 실행 세션은 사용자의 로그아웃·권한 변경이 반영되도록 짧은 위임 토큰과 재위임 절차를 쓴다 → [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -185,7 +185,7 @@ sequenceDiagram
 | 실수 | 결과 | 대응 |
 |------|------|------|
 | 로그인 후 세션 ID를 새로 만들지 않음 | Session Fixation | 로그인·권한 변경 시 새 ID |
-| 예측 가능한 세션 ID | 세션 추측 | 암호학적 난수, 충분한 길이 |
+| 예측 가능한 세션 ID | 세션 추측(Session Prediction) | 암호학적 난수, 충분한 길이 |
 | `HttpOnly`·`Secure` 누락 | XSS·평문 구간에서 쿠키 탈취 | 세션 쿠키 기본 속성으로 강제 |
 | `SameSite=None` + CSRF 방어 없음 | 다른 사이트에서 피해자 권한 요청 | `Lax` 이상, 상태 변경 요청에 CSRF 토큰 |
 | 쿠키 `Domain`을 상위 도메인으로 확대 | 취약한 하위 도메인이 세션 쿠키 획득·덮어쓰기 | `Domain` 미지정, `__Host-` 접두사 |
@@ -193,7 +193,7 @@ sequenceDiagram
 | 유휴 제한만 있고 절대 수명 없음 | 탈취 세션의 무한 유지 | 절대 수명 설정 |
 | 로그아웃 시 쿠키만 삭제 | 복사된 쿠키가 계속 유효 | 서버 세션 삭제, 토큰 폐기 |
 | 서비스 로그아웃만 하고 IdP 세션 유지 | 공용 PC에서 다음 사람이 비밀번호 없이 로그인 | IdP 로그아웃 연동, Back-Channel Logout |
-| 로그아웃 후 이동 주소를 느슨하게 검증 | 로그아웃 엔드포인트가 Open Redirect(공격자 사이트로의 이동 통로)가 됨 | `post_logout_redirect_uri` 사전 등록·정확 일치 |
+| 로그아웃 후 이동 주소를 느슨하게 검증 | 로그아웃 엔드포인트(Logout Endpoint)가 Open Redirect(공격자 사이트로의 이동 통로)가 됨 | `post_logout_redirect_uri` 사전 등록(Pre-registration)·정확 일치(Exact Match) |
 | Back-Channel Logout Token의 `exp`·`jti` 미검증 | 오래되거나 재전송된 로그아웃 토큰 수용 | 서명·`iss`·`aud`·`iat`·`exp`·`events` 검증, `jti` 중복 검사 |
 | 비밀번호 변경 후 다른 세션 유지 | 공격자가 기존 세션으로 계속 접근 | 다른 세션·Refresh Token 전체 종료 |
 | 민감 작업에 재인증 없음 | 탈취 세션으로 계정 설정 변경·탈취 확정 | Step-up 재인증 |
@@ -217,7 +217,7 @@ sequenceDiagram
 | AAL3 | 12시간 이내 (**SHALL**) | 15분 이내 (SHOULD) |
 
 - 전체 재인증 시간은 마지막 인증 이후 경과 시간이라, 사용자가 계속 활동해도 시간이 되면 다시 인증해야 한다. 유휴 시간은 활동이 없는 시간이다. 본문 2.3의 절대 수명·유휴 제한에 대응한다.
-- **AAL2 재인증 완화**: 유휴 시간은 넘었지만 전체 재인증 시간이 남아 있으면, 검증자는 세션 비밀(Session Secret)과 **함께** 비밀번호 또는 생체 비교 하나로 재인증하도록 허용할 수 있다(MAY). 세션 비밀 없이 비밀번호만 확인해도 된다는 뜻은 아니다.
+- **AAL2 재인증 완화**: 유휴 시간은 넘었지만 전체 재인증 시간이 남아 있으면, 검증자는 세션 비밀(Session Secret)과 **함께** 비밀번호 또는 생체 비교(Biometric Comparison) 하나로 재인증하도록 허용할 수 있다(MAY). 세션 비밀 없이 비밀번호만 확인해도 된다는 뜻은 아니다.
 - **AAL3 재인증**: 최초 인증과 같은 AAL3 수준(인증 방식과 인증 의도(Authentication Intent) 요구 포함)으로 다시 인증한다. AAL2 같은 완화 규정은 없다.
 
 - AAL별 인증 수단 요구는 [Authentication Methods 5.2 AAL별 인증 수단 요구 (요약)](authentication-methods.md#52-aal별-인증-수단-요구-요약) 참조.
@@ -269,7 +269,7 @@ sequenceDiagram
 | *draft-ietf-httpbis-rfc6265bis-22* | Internet-Draft. Proposed Standard를 목표로 IESG(Internet Engineering Steering Group) 단계를 지나 RFC Editor 최종 승인 대기 중이며, **아직 RFC가 아니다** | `SameSite`, `__Host-`·`__Secure-` 접두사 등 현대 브라우저 동작 반영 |
 
 - `__Host-` 쿠키 조건: `Secure` 있음, `Path=/`, `Domain` 지정 없음. 하나라도 어기면 브라우저는 쿠키를 거부한다.
-- `SameSite` 값이 없거나 알 수 없는 값이면 기본 처리 모드를 쓰며, 기본 동작은 `Lax`와 같다. 일부 브라우저는 호환성을 위해 막 만들어진 쿠키에 한해 `Lax-allowing-unsafe` 동작을 적용할 수 있다.
+- `SameSite` 값이 없거나 알 수 없는 값이면 기본 처리 모드(Default Enforcement Mode)를 쓰며, 기본 동작은 `Lax`와 같다. 일부 브라우저는 호환성을 위해 막 만들어진 쿠키에 한해 `Lax-allowing-unsafe` 동작을 적용할 수 있다.
 - `SameSite=None`인데 `Secure`가 없는 쿠키는 거부된다.
 - 이 동작들은 *RFC 6265*가 아니라 개정 초안과 현대 브라우저 기준이다.
 

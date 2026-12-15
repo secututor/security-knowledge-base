@@ -9,13 +9,13 @@
 
 **왜 필요한가.** 대칭키 암호(→ [Symmetric Encryption](symmetric-encryption.md))는 빠르지만, 통신 전에 비밀키를 안전하게 나눠 가져야 한다.
 n명이 서로 대칭키로 통신하려면 n(n-1)/2개의 키가 필요하고, 처음 만난 상대와는 키를 나눌 안전한 통로조차 없다.
-공개키 암호는 "공개해도 되는 키"를 도입해 이 **키 배포 문제**를 푼다.
+공개키 암호는 "공개해도 되는 키"를 도입해 이 **키 배포 문제(Key Distribution Problem)**를 푼다.
 
 공개키 암호는 하나의 기술이 아니라 **세 가지 다른 기능**의 기반이다. 이 문서는 공통 원리와 암호화·KEM(Key Encapsulation Mechanism, 키 캡슐화 메커니즘)을 다루고, 나머지는 별도 문서에서 다룬다.
 
 | 기능 | 하는 일 | 다루는 문서 |
 |------|---------|-------------|
-| 공개키 암호화 / KEM | 공개키로 데이터나 공유 비밀을 보호해 개인키 소유자만 얻게 한다 | 이 문서 |
+| 공개키 암호화(PKE:Public-Key Encryption) / KEM | 공개키로 데이터나 공유 비밀(Shared Secret)을 보호해 개인키 소유자만 얻게 한다 | 이 문서 |
 | 디지털 서명 | 개인키로 서명하고 공개키로 누구나 검증한다 | [Digital Signature](digital-signature.md) |
 | 키 교환 | 두 당사자가 공개 값만 주고받아 공유 비밀을 만든다 | [Key Exchange](key-exchange.md) |
 
@@ -45,7 +45,7 @@ sequenceDiagram
 
 | 체계 | 기반 문제 | 쉬운 방향 | 어려운 방향 |
 |------|-----------|-----------|-------------|
-| RSA(Rivest-Shamir-Adleman) | 소인수분해 | 큰 소수 두 개를 곱한다 | 곱한 결과로부터 두 소수를 찾는다 |
+| RSA(Rivest-Shamir-Adleman) | 소인수분해(Integer Factorization) | 큰 소수 두 개를 곱한다 | 곱한 결과로부터 두 소수를 찾는다 |
 | ECC(Elliptic Curve Cryptography, 타원곡선 암호) | 타원곡선 이산로그 문제(ECDLP, Elliptic Curve Discrete Logarithm Problem) | 곡선 위 점을 정수배 한다 | 결과 점으로부터 그 정수를 찾는다 |
 | DH(Diffie-Hellman) | 이산로그 문제 | 거듭제곱을 계산한다 | 결과로부터 지수를 찾는다 |
 
@@ -92,7 +92,7 @@ sequenceDiagram
 텍스트 설명: KEM은 "메시지를 암호화"하는 대신 "양쪽이 같은 무작위 공유 비밀을 갖게" 만든다.
 송신자가 Encaps로 공유 비밀과 캡슐을 만들고, 수신자는 개인키로 캡슐을 열어 같은 공유 비밀을 얻는다.
 
-> 해설: 하이브리드 암호에서 공개키가 실제로 하는 일은 "대칭키를 안전하게 전달"하는 것이므로, 처음부터 그 목적만 수행하는 KEM이 설계상 더 단순하고 안전하게 증명하기 쉽다.
+> 해설: 하이브리드 암호(Hybrid Encryption)에서 공개키가 실제로 하는 일은 "대칭키를 안전하게 전달"하는 것이므로, 처음부터 그 목적만 수행하는 KEM이 설계상 더 단순하고 안전하게 증명하기 쉽다.
 > 양자내성 표준 ML-KEM이 "공개키 암호화"가 아니라 **KEM**인 이유가 여기에 있다. ML-KEM을 "RSA 같은 공개키 암호화 알고리즘"이라고 설명하면 정확하지 않다.
 
 ## 3. 상세 (Details)
@@ -112,7 +112,7 @@ sequenceDiagram
 
 ### 3.2 ECC
 
-- 같은 보안 강도를 RSA보다 **훨씬 짧은 키**로 얻는다. 연산·전송 부담이 작아 모바일·IoT(Internet of Things)·5G 단말에 유리하다.
+- 같은 보안 강도(Security Strength)를 RSA보다 **훨씬 짧은 키**로 얻는다. 연산·전송 부담이 작아 모바일·IoT(Internet of Things)·5G 단말에 유리하다.
 - ECC 자체는 "곡선 위 연산"이며, 이를 이용한 **용도별 방식**이 따로 있다.
 
 | 방식 | 용도 |
@@ -139,7 +139,7 @@ sequenceDiagram
 | 대상 | 영향 | 이유 |
 |------|------|------|
 | RSA, ECC, DH/ECDH | **근본적으로 깨진다** | Shor 알고리즘이 소인수분해·이산로그를 효율적으로 푼다 |
-| 대칭키(AES(Advanced Encryption Standard) 등), 해시 | 강도가 줄지만 키·출력 길이를 늘려 대응 가능 | Grover 알고리즘은 전수 조사를 제곱근 수준으로만 가속 |
+| 대칭키(AES:Advanced Encryption Standard 등), 해시 | 강도가 줄지만 키·출력 길이를 늘려 대응 가능 | Grover 알고리즘은 전수 조사를 제곱근 수준으로만 가속 |
 
 - 키 길이를 늘려서는 RSA/ECC를 지킬 수 없다. **알고리즘 자체를 교체**해야 한다.
 - **Harvest Now, Decrypt Later**: 공격자가 지금 암호문을 저장해 두었다가 양자 컴퓨터가 나오면 해독하는 위협이다.
@@ -153,7 +153,7 @@ PQC(Post-Quantum Cryptography, 양자내성암호)는 양자 컴퓨터로도 풀
 
 | 표준 | 알고리즘 | 기능 | 기존 대응 | 상태 |
 |------|---------|------|-----------|------|
-| *FIPS 203* | ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism) | 키 설정(KEM) | RSA 키 전송, (EC)DH | 확정 |
+| *FIPS 203* | ML-KEM(Module-Lattice-Based Key-Encapsulation Mechanism) | 키 설정(KEM) | RSA 키 전송(Key Transport), (EC)DH | 확정 |
 | *FIPS 204* | ML-DSA(Module-Lattice-Based Digital Signature Algorithm) | 서명 | RSA·ECDSA 서명 | 확정 |
 | *FIPS 205* | SLH-DSA(Stateless Hash-Based Digital Signature Algorithm) | 서명(해시 기반) | RSA·ECDSA 서명 | 확정 |
 | *FIPS 206* | FN-DSA(FFT over NTRU-Lattice-Based Digital Signature Algorithm) | 서명 | — | 개발 중 (확정 표준 아님) |
@@ -189,12 +189,12 @@ flowchart LR
 
 | 영역 | 사용처 |
 |------|--------|
-| 5G | 단말은 홈 네트워크 공개키로 영구 식별자 SUPI(Subscription Permanent Identifier)를 SUCI로 은닉한다. ECIES 기반 보호 방식(Profile A: Curve25519/X25519, Profile B: secp256r1)을 사용한다(*3GPP TS 33.501*) → [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
+| 5G | 단말은 홈 네트워크 공개키(Home Network Public Key)로 영구 식별자 SUPI(Subscription Permanent Identifier)를 SUCI로 은닉한다. ECIES 기반 보호 방식(Profile A: Curve25519/X25519, Profile B: secp256r1)을 사용한다(*3GPP TS 33.501*) → [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
 | Web | TLS 인증서의 서버 공개키(RSA·ECDSA)로 서버를 인증한다. TLS 1.3(*RFC 9846*)은 정적 RSA 키 전송을 제거하고 (EC)DHE((Elliptic Curve) Diffie-Hellman Ephemeral) 키 교환을 쓴다. RSA는 서명 용도로 계속 쓰인다 → [Key Exchange 3.2 TLS 1.2와 TLS 1.3의 키 교환 비교](key-exchange.md#32-tls-12와-tls-13의-키-교환-비교) |
 | PKI | 공개키가 "정말 그 주체의 것인지"를 인증서와 CA(Certificate Authority)로 보증한다 → [PKI & Certificates](../pki-identity/pki-certificates.md) |
 | Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 비대칭 키 쌍을 생성·보관하고, 개인키를 외부로 내보내지 않은 채 서명·복호화 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) |
 
-> 해설: 5G SUCI는 이 문서의 하이브리드 구조([2.3 하이브리드 암호](asymmetric-encryption.md#23-하이브리드-암호--실제로는-공개키로-데이터를-직접-암호화하지-않는다))를 그대로 보여 주는 사례다. 단말이 매번 새 임시 키로 홈 네트워크 공개키와 ECDH를 수행하고,
+> 해설: 5G SUCI는 이 문서의 하이브리드 구조([2.3 하이브리드 암호](asymmetric-encryption.md#23-하이브리드-암호--실제로는-공개키로-데이터를-직접-암호화하지-않는다))를 그대로 보여 주는 사례다. 단말이 매번 새 임시 키(Ephemeral Key)로 홈 네트워크 공개키와 ECDH를 수행하고,
 > 그 결과로 대칭키를 파생해 SUPI를 암호화한다. 같은 단말이라도 SUCI 값이 매번 달라지는 이유가 여기에 있다.
 
 ## 4. 보안 관점 (Security Relevance)
@@ -205,7 +205,7 @@ flowchart LR
 | PKCS #1 v1.5 암호화 패딩 유지 | 패딩 오라클로 복호화 | OAEP 전환, 오류 응답 차별화 제거 |
 | 짧은 키 / 비표준 곡선 | 해독 가능 | 권고 키 길이·표준 곡선 사용 |
 | 공개키 진위 미검증 | 중간자 공격(MITM, Man-in-the-Middle)으로 공격자 공개키 주입 | 인증서·PKI로 공개키 바인딩 검증 |
-| 개인키 평문 저장·반출 | 위장·복호화·서명 위조 | HSM/KMS 보관, 반출 금지 |
+| 개인키 평문 저장·반출 | 위장·복호화·서명 위조(Signature Forgery) | HSM/KMS 보관, 반출 금지 |
 | 한 키 쌍을 암호화·서명에 겸용 | 용도 간 공격 전이 | 용도별 키 분리 |
 | 장기 데이터에 기존 공개키만 사용 | Harvest Now, Decrypt Later | 암호 인벤토리 작성, PQC·하이브리드 전환 계획(Crypto agility) |
 

@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, LLM=Large Language Model, API=Application Programming Interface, RAG=Retrieval-Augmented Generation, GPU=Graphics Processing Unit, RAN=Radio Access Network, O-RAN=Open Radio Access Network, RIC=RAN Intelligent Controller, NFV=Network Functions Virtualization, MEC=Multi-access Edge Computing, NIST=미국 국립표준기술연구소, OWASP=Open Worldwide Application Security Project, AISVS=Artificial Intelligence Security Verification Standard
 
-앞선 문서에서 다룬 AI 인프라 통제를 **실제 환경에 어떻게 적용하고 점검하는지** 잇는 문서다. 새 통제를 더하기보다 ① 배포 형태에 따라 어디에 먼저 손을 대는지, ② Web·Cloud·5G·AI 에이전트 환경에서 통제가 어떻게 달라 보이는지, ③ 아키텍처 검토를 어떤 순서로 하는지, ④ 발견사항을 어떻게 정리하는지를 다룬다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
+앞선 문서에서 다룬 AI 인프라 통제를 **실제 환경에 어떻게 적용하고 점검하는지** 잇는 문서다. 새 통제를 더하기보다 ① 배포 형태에 따라 어디에 먼저 손을 대는지, ② Web·Cloud·5G·AI 에이전트 환경에서 통제가 어떻게 달라 보이는지, ③ 아키텍처 검토를 어떤 순서로 하는지, ④ 발견사항(Finding)을 어떻게 정리하는지를 다룬다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ### 2.2 같은 통제, 다른 책임
 
-같은 통제라도 배포 형태에 따라 **누가 설정·실행하고 누가 확인하는가**가 달라진다. 운영 통제권의 일반적인 출발점은 [AI Third-Party & Supply Chain Governance 3.4 공동 책임](../ai-governance/ai-third-party-supply-chain-governance.md#34-공동-책임)에 있고, 법률상 책임은 그 표가 아니라 각 주체의 법적 지위와 역할로 따로 판단한다. 아래 절은 그 위에서 **점검자가 먼저 볼 곳**을 정리한다.
+같은 통제라도 배포 형태에 따라 **누가 설정·실행하고 누가 확인하는가**가 달라진다. 운영 통제권의 일반적인 출발점은 [AI Third-Party & Supply Chain Governance 3.4 공동 책임(Shared Responsibility)](../ai-governance/ai-third-party-supply-chain-governance.md#34-공동-책임)에 있고, 법률상 책임은 그 표가 아니라 각 주체의 법적 지위와 역할로 따로 판단한다. 아래 절은 그 위에서 **점검자가 먼저 볼 곳**을 정리한다.
 
 ## 3. 상세 (Details)
 
@@ -90,18 +90,18 @@ flowchart LR
 
 ### 3.4 5G·통신망과 엣지
 
-통신망에서는 AI가 망 운영(무선 자원 최적화, 이상 탐지, 트래픽 예측)에 쓰이고, 모델이 RAN 지능형 제어기·NFV·MEC 같은 통신 인프라 위에서 돈다.
+통신망에서는 AI가 망 운영(무선 자원 최적화, 이상 탐지, 트래픽 예측)에 쓰이고, 모델이 RAN 지능형 제어기(RAN Intelligent Controller)·NFV·MEC 같은 통신 인프라 위에서 돈다.
 
 | 점검 대상 | 확인할 것 | 문서 |
 |---------|---------|------|
-| 모델 반입·배포 | 망 제어 애플리케이션과 모델의 출처·서명·승인 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/README.md), [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/README.md) |
+| 모델 반입·배포 | 망 제어 애플리케이션과 모델의 출처·서명·승인 | [09-02 Malicious xApp](../../5g-security/security-risks/09-oran-security/09-01-Near-RT_RIC_Compromise.md), [09-05 AI/ML Model Poisoning](../../5g-security/security-risks/09-oran-security/09-05-AI_ML_Model_Poisoning.md) |
 | 학습 데이터(Training Data) | 망 측정·운영 데이터의 무결성(Integrity)과 오염 가능성 | [MLOps & LLMOps Pipeline Security 3.2](mlops-llmops-pipeline-security.md#32-데이터-수집변환의-무결성과-계보) |
-| 실행 기반 | 가상화·컨테이너 기반의 격리와 무결성 | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/README.md), [08-10 Hardware/Platform Integrity Failure](../../5g-security/security-risks/08-nfv-cloud/README.md) |
+| 실행 기반 | 가상화·컨테이너 기반의 격리와 무결성 | [08-06 Multi-Tenant Isolation Failure](../../5g-security/security-risks/08-nfv-cloud/08-06-Multi-Tenant_Isolation_Failure.md), [08-10 Hardware/Platform Integrity Failure](../../5g-security/security-risks/08-nfv-cloud/08-10-Hardware_Platform_Integrity_Failure.md) |
 | 엣지 장비 | 기지국·엣지 사이트의 물리 접근, 모델 파일 보호 | [Model & Data Asset Protection 3.8](model-data-asset-protection.md#38-엣지와-조직-밖-배포), [Physical Security in Practice 3.3](../../security-fundamentals/physical-security/physical-security-in-practice.md#33-5g-기지국과-엣지-사이트) |
 | 중지·복구 | 모델이 잘못 동작할 때 AI 제어 기능만 끄고 검증된 기존 제어 로직·수동 운영·사전에 정한 대체 동작으로 전환할 수 있는가 | [AI Incident Response & Recovery 3.7](ai-incident-response-recovery.md#37-복구와-업무-연속성) |
 
 - 통신망은 서비스 연속성과 제어 기능의 가용성(Availability)이 중요하므로 AI 기능의 **격리·중지 조치가 기존 망 기능에 미치는 영향**을 미리 평가한다. 모델을 비활성화했을 때 어떤 동작으로 전환되는지와 그 전환 절차가 시험되었는지 확인한다. 이런 대체 동작은 모든 통신망에 공통인 표준 기능이 아니라 통신사업자가 기능별로 설계·시험해야 하는 운영 요구이며, 망 구조 표준(O-RAN 등)은 모델 관리의 배경으로 참고한다.
-- 운영 데이터가 바로 온라인 학습에 들어가는 구조인지, 승인된 일괄 학습을 거치는 구조인지에 따라 오염 위험과 통제 위치가 달라진다.
+- 운영 데이터가 바로 온라인 학습(Online Learning)에 들어가는 구조인지, 승인된 일괄 학습(Batch Learning)을 거치는 구조인지에 따라 오염 위험과 통제 위치가 달라진다.
 - 통신망 AI의 위협과 구조는 [Telecom AI Security](../telecom-ai-security/README.md)와 [5G Security](../../5g-security/README.md)에서 다룬다.
 
 ### 3.5 에이전트·도구 연동 서비스
@@ -194,7 +194,7 @@ flowchart LR
 | [04 MLOps & LLMOps Pipeline Security](mlops-llmops-pipeline-security.md) | 데이터셋·모델이 버전·해시로 고정되고, 게이트·승급 권한이 분리되며, 모델과 프롬프트·색인·도구 구성의 버전·승인·배포 관계를 추적할 수 있는가? | 승인 시점 구성 기록, 승급 기록, 구성 변경 이력 |
 | [05 Model & Data Asset Protection](model-data-asset-protection.md) | 자산 목록·분류가 있고, 암호화·키 사용 권한·서명 검증·백업 격리·삭제 범위(원본·복제본·캐시·색인·백업·학습 데이터, 모델에 학습된 영향은 별도)가 정해져 있는가? | 자산 목록, 키 정책, 서명 검증 지점, 복구 시험 |
 | [06 AI Workload Identity & Access](ai-workload-identity-access.md) | 비인간 신원(Non-Human Identity)이 목록화되고, 짧은 수명·좁은 범위의 자격을 쓰며, 에이전트 위임 방식과 실행 경계가 정해져 있는가? 단기 자격을 쓰기 어려운 레거시에는 대체 통제가 있는가? | 신원 목록, 토큰 설정, 위임 설계, 접근 검토 기록 |
-| [07 AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) | 수집 수준·마스킹·상관 키·기록 보호가 있고, 런타임 탐지 규칙(Detection Rule)과 구성·취약점 관리(Vulnerability Management)가 있는가? | 기록 설계서, 탐지 규칙, 구성 기준선(Baseline), 취약점 등록부 |
+| [07 AI Telemetry, Detection & Posture](ai-telemetry-detection-posture.md) | 수집 수준·마스킹·상관 키(Correlation Key)·기록 보호가 있고, 런타임 탐지 규칙(Detection Rule)과 구성·취약점 관리(Vulnerability Management)가 있는가? | 기록 설계서, 탐지 규칙, 구성 기준선(Baseline), 취약점 등록부 |
 | [08 AI Incident Response & Recovery](ai-incident-response-recovery.md) | 역할·출시 기준·절차서가 있고, 격리·보존·복구가 시험되었으며, 사후 검토가 추적되는가? | 절차서, 훈련 기록, 측정 기준이 정해진 복구 시간, 개선 조치 목록 |
 
 - 이 표는 문서 사이를 잇는 요약이며 점검 항목 전체가 아니다. 세부 질문은 각 문서의 "점검 질문" 절에 있고, 표준 기준과의 대응은 [AI Security Verification Standard](../ai-security-assessment/ai-security-verification-standard.md)에서 다룬다.

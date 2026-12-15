@@ -11,10 +11,10 @@
 
 이 문서는 다섯 가지를 다룬다.
 - 탐지 방식에는 무엇이 있는가 ([3.1 탐지 방식](#31-탐지-방식))
-- 무엇을 탐지할지 어떻게 정하고 범위를 재는가 ([3.2 무엇을 탐지할지 정하기](#32-무엇을-탐지할지-정하기), [3.3 탐지 커버리지](#33-탐지-커버리지))
+- 무엇을 탐지할지 어떻게 정하고 범위를 재는가 ([3.2 무엇을 탐지할지 정하기](#32-무엇을-탐지할지-정하기), [3.3 탐지 커버리지(Detection Coverage)](#33-탐지-커버리지))
 - 탐지를 어떻게 만들고 관리하는가 ([3.4 탐지 엔지니어링 수명주기](#34-탐지-엔지니어링-수명주기), [3.5 Detection-as-Code와 Sigma](#35-detection-as-code와-sigma))
 - 경보의 품질과 오탐(False Positive)을 어떻게 관리하는가 ([3.6 경보 품질과 오탐 관리](#36-경보-품질과-오탐-관리))
-- 경보를 어떻게 분류하는가 ([3.7 경보 분류](#37-경보-분류))
+- 경보를 어떻게 분류하는가 ([3.7 경보 분류(Alert Triage)](#37-경보-분류))
 
 로그 수집과 상관분석의 구조는 [SIEM & Security Data Pipeline](siem-data-pipeline.md), 경보가 사고로 이어진 뒤의 대응은 [Incident Response](incident-response.md), 분석가가 가설을 세워 능동적으로 찾는 활동은 [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md)에서 다룬다.
 
@@ -33,8 +33,8 @@ Pyramid of Pain은 David Bianco가 제시한 개념으로, 탐지·차단된 지
 |------|----|----------------|
 | TTP(Tactics, Techniques, and Procedures) | 자격 증명(Credential) 덤프 후 원격 실행으로 내부 이동(Lateral Movement) | 매우 어려움(Tough) |
 | 도구 | 특정 공격 도구 | 어려움(Challenging) |
-| 네트워크·호스트 흔적 | 특이한 User-Agent, 레지스트리 키, 파일 경로 | 번거로움(Annoying) |
-| 도메인 이름 | 명령·제어 도메인 | 간단함(Simple) |
+| 네트워크·호스트 흔적(Network/Host Artifacts) | 특이한 User-Agent, 레지스트리 키, 파일 경로 | 번거로움(Annoying) |
+| 도메인 이름 | 명령·제어(Command and Control) 도메인 | 간단함(Simple) |
 | IP 주소 | 명령·제어 서버 주소 | 쉬움(Easy) |
 | 해시 값 | 악성 파일 해시 | 매우 쉬움(Trivial) |
 
@@ -61,7 +61,7 @@ Pyramid of Pain은 David Bianco가 제시한 개념으로, 탐지·차단된 지
 |------|------|------|------|
 | 시그니처·지표 일치 | 알려진 악성 해시·주소·도메인·패턴과 비교 | 확실하고 빠름, 오탐 적음 | 변형·신규 공격을 놓침, 지표가 빨리 낡음 |
 | 행위(TTP) 기반 규칙 | 공격 기법이 남기는 행동 패턴을 조건으로 정의 | 도구가 바뀌어도 잡을 수 있음 | 정상 관리 행위와 구별하기 어려워 조정 필요 |
-| 이상 탐지 | 사용자·시스템의 평소 행동 기준선(Baseline)에서 벗어남을 찾음 | 알려지지 않은 공격 가능성 | 기준선 품질에 의존, 오탐이 많고 이유 설명이 어려울 수 있음 |
+| 이상 탐지(Anomaly Detection) | 사용자·시스템의 평소 행동 기준선(Baseline)에서 벗어남을 찾음 | 알려지지 않은 공격 가능성 | 기준선 품질에 의존, 오탐이 많고 이유 설명이 어려울 수 있음 |
 | 위협 인텔리전스(Threat Intelligence) 기반 | 최근 위협 정보의 지표·기법을 탐지에 반영 | 지금 활동하는 위협에 집중 | 정보의 신뢰도·유효기간 관리 필요 |
 
 - 한 방식으로 충분한 경우는 드물다. 알려진 위협은 지표로 빠르게, 기법은 행위 규칙으로, 남은 빈틈은 이상 탐지와 헌팅으로 메운다.
@@ -84,10 +84,10 @@ flowchart LR
     class G aux
 ```
 
-텍스트 설명: 위협 모델과 위협 정보에서 우리 조직이 우려하는 공격 기법의 우선순위를 정하고, 그 기법을 보려면 어떤 로그 원천과 필드가 필요한지 확인한다. 로그가 있으면 탐지를 작성하고 시험한다.
+텍스트 설명: 위협 모델(Threat Model)과 위협 정보에서 우리 조직이 우려하는 공격 기법의 우선순위를 정하고, 그 기법을 보려면 어떤 로그 원천과 필드가 필요한지 확인한다. 로그가 있으면 탐지를 작성하고 시험한다.
 필요한 로그가 없으면 탐지를 만들 수 없으므로, 로깅·수집을 보강하는 요청으로 돌아간다.
 
-- 우선순위 근거: 조직의 위협 모델([Threat Modeling](../threat-modeling/README.md)), 같은 업종을 노린 공격의 기법, 최근 사고와 훈련 결과, 핵심 자산으로 가는 공격 경로.
+- 우선순위 근거: 조직의 위협 모델([Threat Modeling](../threat-modeling/README.md)), 같은 업종을 노린 공격의 기법, 최근 사고와 훈련 결과, 핵심 자산으로 가는 공격 경로(Attack Path).
 - MITRE ATT&CK(Adversarial Tactics, Techniques, and Common Knowledge)은 실제로 관찰된 공격자 행동을 **전술(Tactic, 왜) → 기법(Technique, 어떻게) → 하위 기법(Sub-technique) → 절차(Procedure, 구체적 구현)** 로 정리한 지식베이스다. 탐지 대상을 공통 언어로 말하고, 기법별로 어떤 데이터로 탐지할 수 있는지 참고하는 데 쓴다. 구조는 [5.1 ATT&CK의 구조](#51-attck의-구조)에 있다.
 - ATT&CK은 체크리스트가 아니다. 모든 기법을 같은 무게로 다룰 필요는 없고, 조직에 의미 있는 기법부터 깊게 다룬다.
 
@@ -103,10 +103,10 @@ flowchart LR
 | 검증됨 | 공격 재현으로 경보가 나는 것을 확인함 |
 | 운영 중 | 검증됐고, 오탐 수준이 감당 가능하며, 경보 처리 절차가 있음 |
 
-- 이 5단계는 실무에서 쓰는 성숙도 모델이며 MITRE·NIST·Sigma가 정한 단계가 아니다. "운영 중"도 품질을 보장하지 않는다. 운영 중에도 오탐·미탐, 데이터 누락, 규칙 노후화가 생긴다.
+- 이 5단계는 실무에서 쓰는 성숙도 모델(Maturity Model)이며 MITRE·NIST·Sigma가 정한 단계가 아니다. "운영 중"도 품질을 보장하지 않는다. 운영 중에도 오탐·미탐, 데이터 누락, 규칙 노후화가 생긴다.
 - **"기법에 규칙이 하나 있다"는 "그 기법을 탐지한다"와 다르다.** 한 기법도 구현 방법(절차)이 여러 가지라, 규칙 하나는 그중 일부만 잡는 경우가 많다.
 - 커버리지는 넓이(기법 수)만이 아니라 **깊이(절차 변형, 우회 내성)** 와 **신뢰(시험 여부)** 로 본다.
-- MITRE D3FEND는 방어 대응책의 기술 개념과, 그것이 공격 기법·디지털 자산과 맺는 관계를 정리한 지식 그래프다. 탐지·격리 같은 대응책이 어떤 기법과 관련되는지 살펴보는 데 참고할 수 있다. 특정 대응책을 처방하거나, 우선순위를 정하거나, 효과를 보장하지는 않는다.
+- MITRE D3FEND는 방어 대응책(Defensive Countermeasures)의 기술 개념과, 그것이 공격 기법·디지털 자산(Digital Artifact)과 맺는 관계를 정리한 지식 그래프(Knowledge Graph)다. 탐지·격리 같은 대응책이 어떤 기법과 관련되는지 살펴보는 데 참고할 수 있다. 특정 대응책을 처방하거나, 우선순위를 정하거나, 효과를 보장하지는 않는다.
 
 ### 3.4 탐지 엔지니어링 수명주기
 
@@ -130,7 +130,7 @@ flowchart LR
 | 단계 | 남길 것 |
 |------|--------|
 | 요구 정의 | 어떤 기법·위협을 왜 탐지하는가, 필요한 로그 원천 |
-| 작성 | 규칙, 탐지 논리 설명, 알려진 오탐 원인, 심각도, 분석가용 대응 안내 |
+| 작성 | 규칙, 탐지 논리(Detection Logic) 설명, 알려진 오탐 원인, 심각도, 분석가용 대응 안내 |
 | 시험 | 시험 방법과 결과(정탐·오탐 사례) |
 | 배포 | 승인자, 배포 시각, 버전 |
 | 운영 | 경보량, 정탐률, 조정 이력, 마지막 시험일 |
@@ -142,11 +142,11 @@ Detection-as-Code는 탐지 규칙을 **코드처럼** 다루는 실무 방식�
 
 | 실천 | 내용 |
 |------|------|
-| 버전 관리 | 규칙을 저장소에 두고 변경 이력·작성자·사유를 남김 |
+| 버전 관리(Version Control) | 규칙을 저장소에 두고 변경 이력·작성자·사유를 남김 |
 | 리뷰 | 다른 엔지니어가 논리·오탐 가능성·성능을 검토한 뒤 병합 |
-| 자동 시험 | 변경마다 표본 로그로 정탐·오탐 시험, 문법·필드 검사 |
+| 자동 시험(Automated Testing) | 변경마다 표본 로그로 정탐·오탐 시험, 문법·필드 검사 |
 | 자동 배포 | 승인된 버전만 파이프라인으로 SIEM에 배포 |
-| 되돌리기 | 문제가 생긴 규칙을 이전 버전으로 복구 |
+| 되돌리기(Rollback) | 문제가 생긴 규칙을 이전 버전으로 복구 |
 
 - 이렇게 하면 "누가 언제 왜 이 규칙을 껐는가"가 기록으로 남는다. 탐지 기능의 변경은 감사 대상이다([SIEM & Security Data Pipeline 3.9 파이프라인 자체의 보안](siem-data-pipeline.md#39-파이프라인-자체의-보안)).
 - 규칙 저장소와 배포 파이프라인은 탐지를 끌 수 있는 권한이 모인 곳이므로, [CI/CD Pipeline Security](../secure-development/cicd-pipeline-security.md)와 같은 수준으로 보호한다.
@@ -175,7 +175,7 @@ tags:
 
 위 규칙은 Windows 보안 감사 로그 삭제 이벤트(1102)를 찾는다. `logsource`는 어떤 로그를 볼지, `detection`은 조건을, `falsepositives`는 알려진 오탐 원인을, `tags`는 연결된 ATT&CK 전술·기법을 적는다.
 
-- 변환 결과가 모든 제품에서 똑같이 동작하지는 않는다. 대상 제품의 필드 구조, 데이터 매핑, 변환 파이프라인에 따라 실제 탐지 결과가 달라지므로, 변환 후에도 대상 환경에서 시험한다.
+- 변환 결과가 모든 제품에서 똑같이 동작하지는 않는다. 대상 제품의 필드 구조, 데이터 매핑, 변환 파이프라인(Processing Pipeline)에 따라 실제 탐지 결과가 달라지므로, 변환 후에도 대상 환경에서 시험한다.
 - 다른 목적의 규칙 형식도 함께 쓰인다. 파일·프로세스 메모리의 문자열·바이너리 패턴과 조건은 YARA, 네트워크 트래픽의 프로토콜·주소·포트·페이로드 조건은 Snort·Suricata 규칙이 대표적이다.
 
 ### 3.6 경보 품질과 오탐 관리
@@ -198,7 +198,7 @@ tags:
 | 예외(허용 목록(Allowlist)) | 넓은 예외는 공격자가 숨는 곳이 됨. 범위를 좁히고(계정+호스트+명령), 사유·승인자·만료일을 두고 주기적으로 검토 |
 | 맥락 보강 | 승인된 관리 작업, 정기 배치 작업 정보를 붙여 분석가가 빨리 닫게 함 |
 | 묶기·중복 억제 | 같은 원인의 경보 여러 건을 하나로. 억제 기간 동안 새 정보가 묻히지 않게 |
-| 심각도 조정 | 오탐이 많은 규칙은 바로 끄지 말고 낮은 등급·위험 점수 누적용으로 돌리는 방법도 있음 |
+| 심각도 조정 | 오탐이 많은 규칙은 바로 끄지 말고 낮은 등급·위험 점수(Risk Score) 누적용으로 돌리는 방법도 있음 |
 
 - **규칙을 끄는 것은 마지막 수단이다.** 끄기 전에 그 규칙만 보던 기법이 무엇인지, 대체 탐지가 있는지 확인하고 기록한다.
 - 경보 피로(Alert Fatigue)는 분석가 탓이 아니라 탐지 설계의 문제다. 규칙별 경보량과 정탐률을 보고, 하루 처리 가능한 양을 넘는 규칙부터 고친다.
@@ -229,11 +229,11 @@ flowchart TD
 
 | 영역 | 탐지 적용 |
 |------|----------|
-| Web·API | 자격 증명 대입, 비정상 API 호출 패턴, 계정 탈취(Account Takeover) 후 행위, 업무 논리 악용 → [Web & Application Security](../web-app-security/README.md) |
+| Web·API | 자격 증명 대입(Credential Stuffing), 비정상 API 호출 패턴, 계정 탈취(Account Takeover) 후 행위, 업무 논리 악용(Business Logic Abuse) → [Web & Application Security](../web-app-security/README.md) |
 | Cloud | 관리 평면(Management Plane)의 권한 변경·로그 비활성화, 비정상 자원 생성, 키 사용 이상. ATT&CK에도 클라우드 플랫폼 기법이 있다 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
-| 5G | 시그널링 이상(비정상 등록·인증 요청 폭주), 사업자 간 연결의 이상 메시지, 가상화 인프라 침해 징후 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트 주입 시도, 비정상 도구 호출(Tool Calling), 모델 남용. AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |
-| 신원 | 이상 위치 로그인, 토큰 재사용, 다단계 인증 피로 공격 → [Identity Attacks](../pki-identity/identity-attacks.md) |
+| 5G | 시그널링 이상(비정상 등록·인증 요청 폭주), 사업자 간 연결(Interconnect)의 이상 메시지, 가상화 인프라(Virtualization Infrastructure) 침해 징후 → [5G Security Risks](../../5g-security/security-risks/README.md) |
+| AI | 프롬프트 인젝션(Prompt Injection) 시도, 비정상 도구 호출(Tool Calling), 모델 남용(Model Abuse). AI 시스템 대상 기법은 MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)가 정리한다 → [AI Security](../../ai-security/README.md) |
+| 신원 | 이상 위치 로그인, 토큰 재사용(Token Replay), 다중 인증 피로 공격(MFA Fatigue Attack) → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | 특권 접근 | 특권 계정의 이례적 사용, 권한 부여 직후 민감 작업 → [PAM](../access-control/pam.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -261,13 +261,13 @@ flowchart TD
 
 | 요소 | 내용 | 식별자 예 |
 |------|------|----------|
-| 매트릭스 | Enterprise(Windows·macOS·Linux·클라우드·SaaS(Software as a Service)·네트워크 장비·컨테이너 등), Mobile, ICS(Industrial Control Systems) | — |
+| 매트릭스 | Enterprise(Windows·macOS·Linux·클라우드·SaaS:Software as a Service·네트워크 장비·컨테이너 등), Mobile, ICS(Industrial Control Systems) | — |
 | 전술 | 공격자의 목표(왜) | `TA0112` Defense Impairment |
 | 기법 | 목표를 이루는 방법(어떻게) | `T1685` Disable or Modify Tools |
 | 하위 기법 | 기법의 구체적 변형 | `T1685.005` Clear Windows Event Logs |
 | 절차 | 특정 공격자·도구가 기법을 실제로 구현한 사례 | — |
-| 공격자 그룹·소프트웨어·캠페인 | 관찰된 그룹, 사용된 도구, 특정 기간의 활동 | `G`, `S`, `C`로 시작 |
-| 완화책 | 기법을 막거나 줄이는 방어 조치 | `M`으로 시작 |
+| 공격자 그룹(Groups)·소프트웨어·캠페인 | 관찰된 그룹, 사용된 도구, 특정 기간의 활동 | `G`, `S`, `C`로 시작 |
+| 완화책(Mitigations) | 기법을 막거나 줄이는 방어 조치 | `M`으로 시작 |
 
 - Enterprise 매트릭스의 전술은 15개다: Reconnaissance, Resource Development, Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact.
 - v19에서 기존 Defense Evasion 전술이 둘로 나뉘었다. Stealth(`TA0005`, 기존 Defense Evasion의 ID를 이어 씀)는 공격자의 존재와 행위를 숨겨 정상 활동처럼 보이게 하는 목표이고, Defense Impairment(`TA0112`)는 보안 도구·로그·탐지 체계를 손상시키는 목표다.
@@ -296,7 +296,7 @@ flowchart TD
 | `level` | 심각도(`informational`, `low`, `medium`, `high`, `critical`) |
 | `tags` | ATT&CK 전술·기법 등 분류 |
 
-- Sigma 명세에서 필수 필드는 `title`, `logsource`, `detection`이고, `id`는 선택이며 UUID를 권장한다. SigmaHQ 공개 규칙 저장소는 기여 규칙에 `id`, `status`, `description`, `references`, `author`, `tags`, `falsepositives`, `level` 등을 더 요구하는 작성 관례를 둔다. 명세와 저장소 관례를 구분한다.
+- Sigma 명세에서 필수 필드는 `title`, `logsource`, `detection`이고, `id`는 선택이며 UUID를 권장한다. SigmaHQ 공개 규칙 저장소는 기여 규칙에 `id`, `status`, `description`, `references`, `author`, `tags`, `falsepositives`, `level` 등을 더 요구하는 작성 관례(Rule Conventions)를 둔다. 명세와 저장소 관례를 구분한다.
 - `logsource`의 `category`(논리적 로그 유형), `product`(운영체제·제품), `service`(제품 안의 서비스·로그 채널)는 각각 선택적으로 쓰고 조합할 수 있다.
 - 변환 단계에서는 Sigma의 일반 필드 이름을 조직의 스키마로 바꾸는 매핑이 필요하다. 매핑이 틀리면 규칙이 문법상 맞아도 아무것도 찾지 못한다.
 
@@ -307,7 +307,7 @@ flowchart TD
 | 표본 로그 시험 | 공격·정상 표본 로그를 규칙에 넣어 결과 확인 | 논리와 필드 매핑 |
 | 공격 재현 | 시험 환경이나 승인된 운영 환경에서 기법을 실제로 실행(예: ATT&CK 기법별 시험과 정리 절차를 YAML로 정의한 Atomic Red Team 같은 공개 시험 라이브러리. 환경 소유자의 허가를 받은 뒤 실행) | 로그 생성부터 경보까지 전체 경로 |
 | 과거 데이터 적용 | 새 규칙을 과거 로그에 돌려 봄 | 예상 경보량과 오탐 |
-| 회귀 시험 | 원천·파서·규칙 변경 후 기존 시험을 다시 실행 | 조용한 무력화 |
+| 회귀 시험(Regression Testing) | 원천·파서·규칙 변경 후 기존 시험을 다시 실행 | 조용한 무력화 |
 
 - 공격 재현은 로그 수집 누락, 파싱 실패, 필드 매핑 오류까지 한 번에 드러낸다. 운영 환경에서 할 때는 범위·시간·중단 기준을 사전에 승인받는다. 공격자 모방과 퍼플팀은 [Threat Hunting & Adversary Emulation](threat-hunting-emulation.md)에서 다룬다.
 

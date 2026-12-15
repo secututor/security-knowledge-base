@@ -53,15 +53,15 @@ flowchart LR
 | 5.2.1 Groups and Roles | 권한을 개인이 아니라 그룹·역할에 부여해 관리 단위를 줄인다 | [RBAC](../../security-fundamentals/access-control/rbac.md), [Enterprise Identity](../../security-fundamentals/pki-identity/enterprise-identity.md) |
 | 5.2.2 Authentication, Authorization and Accounting (AAA) (e.g., multi-factor authentication (MFA), password-less authentication) | AAA(Authentication, Authorization and Accounting)는 인증·인가·사용 내역 기록을 통합해 다루는 체계다. Accounting 기록은 감사와 책임추적성(Accountability)의 근거가 된다. MFA(Multi-Factor Authentication)와 패스워드리스 인증은 AAA의 인증 부분에 속하는 방식·강도를 다룬다 | [Identity Fundamentals](../../security-fundamentals/pki-identity/identity-fundamentals.md), [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md), [FIDO2 · WebAuthn · Passkey](../../security-fundamentals/pki-identity/fido2-webauthn-passkey.md) |
 | 5.2.3 Session management | 인증 이후 세션을 언제 만들고, 얼마나 유지하고, 어떻게 끝낼지 정한다 | [Session & Token Lifecycle](../../security-fundamentals/pki-identity/session-token-lifecycle.md) |
-| 5.2.4 Registration, proofing, and establishment of identity | 등록할 때 신원 증명(Identity Proofing)으로 신청자가 제시한 신원 증거와 속성을 확인·검증해 신원을 확립한 뒤 계정과 자격 증명을 발급한다 | [Identity Fundamentals 2.3 신원 증명·인증·연합 — 서로 다른 세 기능](../../security-fundamentals/pki-identity/identity-fundamentals.md#23-신원-증명인증연합--서로-다른-세-기능), [Digital Credentials](../../security-fundamentals/pki-identity/digital-credentials.md) |
-| 5.2.5 Federated Identity Management (FIM) | FIM(Federated Identity Management)은 다른 조직·도메인의 IdP(Identity Provider)가 발행한 인증 결과와 신원 속성을 신뢰 관계(Trust Relationship)에 따라 검증해 받아들인다. 프로토콜에 따라 발급자, 대상(Audience), 서명·키, 메타데이터, 유효기간 등을 확인한다 | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
+| 5.2.4 Registration, proofing, and establishment of identity | 등록할 때 신원 증명(Identity Proofing)으로 신청자가 제시한 신원 증거(Identity Evidence)와 속성을 확인·검증해 신원을 확립한 뒤 계정과 자격 증명을 발급한다 | [Identity Fundamentals 2.3 신원 증명·인증·연합 — 서로 다른 세 기능](../../security-fundamentals/pki-identity/identity-fundamentals.md#23-신원-증명인증연합--서로-다른-세-기능), [Digital Credentials](../../security-fundamentals/pki-identity/digital-credentials.md) |
+| 5.2.5 Federated Identity Management (FIM) | FIM(Federated Identity Management)은 다른 조직·도메인의 IdP(Identity Provider)가 발행한 인증 결과와 신원 속성을 신뢰 관계(Trust Relationship)에 따라 검증해 받아들인다. 프로토콜에 따라 발급자(Issuer), 대상(Audience), 서명·키, 메타데이터, 유효기간 등을 확인한다 | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
 | 5.2.6 Credential management systems (e.g., Password vault) | 비밀번호·키·토큰 같은 자격 증명을 안전하게 보관하고 접근을 통제하며, 정책에 따라 교체·회수한다. 특권 계정 자격 증명은 금고(Vault)로 중앙 관리하고 사용 이력을 남길 수 있다 | [PAM](../../security-fundamentals/access-control/pam.md) |
 | 5.2.7 Single sign-on (SSO) | SSO(Single Sign-On)는 한 번의 인증으로 여러 서비스에 접근하게 한다. 편의가 커지는 만큼 최초 인증과 세션 보호가 중요해진다 | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
 | 5.2.8 Just-In-Time | JIT(Just-In-Time)는 필요한 순간에 계정이나 권한을 생성·부여한다. 연합 인증의 첫 로그인 때 계정을 자동 생성하는 JIT Provisioning과, 관리 작업에 필요한 특권을 일정 시간만 부여하는 JIT Privileged Access가 있다. 앞은 계정 프로비저닝, 뒤는 권한 부여·상승이다 | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md), [PAM](../../security-fundamentals/access-control/pam.md) |
 
 ### 5.3 Federated identity with a third-party service
 
-외부 IdP나 외부 서비스와 신원을 연합하는 목표다. 신뢰를 검증하는 방식은 같지만, 신원 원본이 어디에 있느냐에 따라 구성이 달라진다.
+외부 IdP나 외부 서비스와 신원을 연합하는 목표다. 신뢰를 검증하는 방식은 같지만, 신원 원본(Authoritative Identity Source)이 어디에 있느냐에 따라 구성이 달라진다.
 
 | 세부 목표 | 핵심 내용 | 관련 문서 |
 |---|---|---|
@@ -80,7 +80,7 @@ flowchart LR
 | 5.4.3 Mandatory access control (MAC) | MAC는 시스템이 정한 보안 등급·레이블과 중앙 정책으로 접근을 강제한다. 일반 사용자는 객체의 보안 레이블이나 접근 정책을 임의로 바꿀 수 없다 | [DAC & MAC](../../security-fundamentals/access-control/dac-mac.md) |
 | 5.4.4 Discretionary access control (DAC) | DAC는 객체 소유자가 다른 사용자에게 권한을 준다 | [DAC & MAC](../../security-fundamentals/access-control/dac-mac.md) |
 | 5.4.5 Attribute-based access control (ABAC) | ABAC는 주체·자원·환경 속성을 조합한 정책으로 판단한다 | [ABAC & PBAC](../../security-fundamentals/access-control/abac-pbac.md) |
-| 5.4.6 Risk based access control | 위치, 기기 상태, 평소와 다른 행위 같은 위험 신호를 평가해 접근을 허용하거나 추가 인증을 요구하거나 차단한다. 위험 신호는 추가 통제를 유도할 뿐 인증 요소를 대신하지 않는다 | [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md), [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md) |
+| 5.4.6 Risk based access control | 위치, 기기 상태, 평소와 다른 행위 같은 위험 신호를 평가해 접근을 허용하거나 추가 인증(Step-up Authentication)을 요구하거나 차단한다. 위험 신호는 추가 통제를 유도할 뿐 인증 요소를 대신하지 않는다 | [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md), [Identity-Centric Architecture](../../security-fundamentals/security-architecture/identity-centric-architecture.md) |
 | 5.4.7 Access policy enforcement (e.g., policy decision point, policy enforcement point) | PDP(Policy Decision Point)가 허용 여부를 판단하고, PEP(Policy Enforcement Point)가 그 결과대로 요청을 막거나 통과시킨다 | [Access Control Fundamentals](../../security-fundamentals/access-control/access-control-fundamentals.md), [Policy Engines](../../security-fundamentals/access-control/policy-engines.md) |
 
 ### 5.5 Manage the identity and access provisioning lifecycle
@@ -104,21 +104,21 @@ flowchart LR
 |---|---|---|
 | 디렉터리·Kerberos | 기업 내부의 디렉터리 계정과 티켓 기반 인증 | [Enterprise Identity](../../security-fundamentals/pki-identity/enterprise-identity.md) |
 | SAML·SSO | 조직 간 연합 인증과 SSO | [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
-| OAuth 2.0·OIDC | OAuth 2.0은 인가 프레임워크이고, OIDC는 그 위에 인증 계층을 얹은 것 | [OAuth 2.0 · OpenID Connect](../../security-fundamentals/pki-identity/oauth2-oidc.md) |
+| OAuth 2.0·OIDC | OAuth 2.0은 인가 프레임워크(Authorization Framework)이고, OIDC는 그 위에 인증 계층을 얹은 것 | [OAuth 2.0 · OpenID Connect](../../security-fundamentals/pki-identity/oauth2-oidc.md) |
 | 인증 수단 | 비밀번호·MFA·패스워드리스 같은 인증 방식 | [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md) |
-| RADIUS·TACACS+ | RADIUS는 네트워크 접속 사용자의 인증·인가와 Accounting, TACACS+는 라우터·스위치 같은 네트워크 장비의 관리자 인증·명령 단위 인가·감사에 주로 쓰임 | [Network Access Control & Endpoint Security 3.3 AAA 프로토콜](../../security-fundamentals/network-security/network-access-control.md#33-aaa-프로토콜) |
+| RADIUS·TACACS+ | RADIUS는 네트워크 접속 사용자의 인증·인가와 Accounting, TACACS+는 라우터·스위치 같은 네트워크 장비의 관리자 인증·명령 단위 인가(Command Authorization)·감사에 주로 쓰임 | [Network Access Control & Endpoint Security 3.3 AAA 프로토콜](../../security-fundamentals/network-security/network-access-control.md#33-aaa-프로토콜) |
 
 ## 3. 다른 도메인과의 연결
 
 | 이 도메인 | 연결 도메인 | 연결되는 내용 |
 |---|---|---|
-| 5.2 인증 전략 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션 | 인증서·디지털 서명(Digital Signature) 기반 인증은 PKI(Public Key Infrastructure) 위에서 동작한다 |
-| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙, 3.2 보안 모델 | 최소 권한·직무 분리(SoD:Separation of Duties)는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성(Confidentiality))와 Biba(무결성(Integrity))는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
+| 5.2 인증 전략 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.6 암호 솔루션(Cryptographic Solutions) | 인증서·디지털 서명(Digital Signature) 기반 인증은 PKI(Public Key Infrastructure) 위에서 동작한다 |
+| 5.4 인가 메커니즘 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.1 설계 원칙(Secure Design Principles), 3.2 보안 모델(Security Models) | 최소 권한·직무 분리(SoD:Separation of Duties)는 접근 통제의 설계 원칙(3.1)이고, Bell-LaPadula(기밀성(Confidentiality))와 Biba(무결성(Integrity))는 MAC과 연관되는 대표적인 보안 모델(3.2)이다 |
 | 5.5 수명주기 | [Domain 1](domain-1-security-and-risk-management.md) 1.8 인적 보안(Personnel Security) | 채용·이동·퇴사 절차가 계정 부여·회수의 출발점이다 |
-| 5.5 수명주기 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영(Security Operations) 기본 개념 | Need-to-know, 직무 분리, 특권 계정 관리 |
-| 5.5.1 접근 검토 | [Domain 6](domain-6-security-assessment-and-testing.md) 6.3 보안 프로세스 데이터 | 계정 관리 기록이 통제 평가의 근거가 된다 |
+| 5.5 수명주기 | [Domain 7](domain-7-security-operations.md) 7.4 보안 운영(Security Operations) 기본 개념 | Need-to-know, 직무 분리, 특권 계정 관리(Privileged Account Management) |
+| 5.5.1 접근 검토 | [Domain 6](domain-6-security-assessment-and-testing.md) 6.3 보안 프로세스 데이터(Security Process Data) | 계정 관리 기록이 통제 평가의 근거가 된다 |
 | 5.1.4 시설 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.9 시설 보안 통제(Security Control), [Domain 7](domain-7-security-operations.md) 7.14 물리 보안 | 출입 통제의 설계와 운영 |
-| 5.6 인증 시스템 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.7 암호 해독 공격 | Pass the hash와 Kerberos 악용은 암호 알고리즘 자체의 해독이라기보다 인증 자격 증명과 인증 프로토콜을 노리는 공격이며, Outline 3.7의 세부 항목(3.7.11 Pass the hash, 3.7.12 Kerberos exploitation)이다 → [Identity Attacks](../../security-fundamentals/pki-identity/identity-attacks.md) |
+| 5.6 인증 시스템 | [Domain 3](domain-3-security-architecture-and-engineering.md) 3.7 암호 해독 공격(Cryptanalytic Attacks) | Pass the hash와 Kerberos 악용은 암호 알고리즘 자체의 해독이라기보다 인증 자격 증명과 인증 프로토콜을 노리는 공격이며, Outline 3.7의 세부 항목(3.7.11 Pass the hash, 3.7.12 Kerberos exploitation)이다 → [Identity Attacks](../../security-fundamentals/pki-identity/identity-attacks.md) |
 
 ## 4. 커버리지
 

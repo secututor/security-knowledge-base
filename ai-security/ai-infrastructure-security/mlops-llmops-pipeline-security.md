@@ -67,11 +67,11 @@ flowchart LR
 | 수집 | 원천 → 원본 데이터 | 승인되지 않은 원천, 수집 작업 변조, 개인정보 과다 수집 | 원천 승인 목록, 수집 작업 권한, 최소 수집 |
 | 정제·변환·라벨 | 원본 → 데이터셋 | 정제 코드 변조, 라벨 작업자 경로의 오염, 중간 산출물 노출 | 변환 코드 변경 통제, 라벨 품질 검수, 중간 산출물 접근 통제(Access Control) |
 | 학습 | 데이터셋·코드·설정 → 모델 | 학습 환경 침해, 외부 모델·패키지 반입, 자격 증명(Credential) 노출 | 환경 격리, 반입 검증, 최소 권한(Least Privilege) |
-| 평가 | 모델·평가 세트 → 결과 | 평가 세트 오염·유출, 결과 조작, 게이트 우회 | 평가 데이터 격리, 게이트 기준 변경 통제 |
-| 등록 | 모델 → 저장소 항목 | 승인되지 않은 업로드, 메타데이터 위조 | 업로드 권한, 서명·해시, 불변 버전 |
+| 평가 | 모델·평가 세트(Evaluation Set) → 결과 | 평가 세트 오염·유출, 결과 조작, 게이트 우회 | 평가 데이터 격리, 게이트 기준 변경 통제 |
+| 등록 | 모델 → 저장소 항목 | 승인되지 않은 업로드, 메타데이터 위조 | 업로드 권한, 서명·해시, 불변 버전(Immutable Version) |
 | 승급 | 등록 모델 → 운영 상태 | 단독 승급, 승인 우회 | 승급 권한 분리, 승인 기록 |
-| 배포 | 운영 모델 → 서빙 | 배포 자격 증명 탈취, 이미지 변조, 구성 드리프트(Drift) | 단기 자격, 이미지 서명·스캔, 구성 코드화 |
-| 피드백 | 운영 데이터 → 재학습 후보 | 점진적 오염, 개인정보의 재사용 | 재학습 데이터 승인, 목적 확인 |
+| 배포 | 운영 모델 → 서빙 | 배포 자격 증명 탈취, 이미지 변조, 구성 드리프트(Drift) | 단기 자격(Short-lived Credential), 이미지 서명(Image Signing)·스캔, 구성 코드화(Configuration as Code) |
+| 피드백 | 운영 데이터 → 재학습 후보 | 점진적 오염(Gradual Poisoning), 개인정보의 재사용 | 재학습 데이터 승인, 목적 확인 |
 
 - 단계별 **공격 기법의 설명**은 [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)과 [ML Security](../ml-security/README.md)에 있고, 이 표는 파이프라인 **인프라 통제 위치**를 정리한 것이다. 공격이 성립하려면 필요한 접근·권한 조건이 있으므로 표의 위험은 조건부다.
 
@@ -81,14 +81,14 @@ flowchart LR
 |------|------|
 | 원천 승인 | 학습·참조에 쓸 수 있는 원천 목록과 승인 절차(출처 신뢰, 이용 권리) → [AI Data, Privacy & IP Governance 3.2 학습 데이터와 지식재산](../ai-governance/ai-data-privacy-ip-governance.md#32-학습-데이터와-지식재산) |
 | 수집·변환 작업 권한 | 수집·정제 작업을 만들고 바꿀 수 있는 사람과 계정을 제한하고 변경을 기록 |
-| 데이터셋 버전 고정 | 학습에 쓰는 데이터셋을 버전·해시로 고정해 같은 이름의 내용이 몰래 바뀌지 않게 함 |
+| 데이터셋 버전 고정(Version Pinning) | 학습에 쓰는 데이터셋을 버전·해시로 고정해 같은 이름의 내용이 몰래 바뀌지 않게 함 |
 | 변환 일치 | 학습 시 변환과 운영 시 변환이 같은 코드·설정인지 확인 |
 | 라벨 통제 | 라벨 작업자 권한, 품질 검수, 라벨 변경 기록 |
 | 계보 기록 | 어떤 모델이 어떤 데이터셋 버전·코드·설정으로 학습되었는지 연결 → [AI System Architecture & Lifecycle 3.5 데이터 출처와 계보](../fundamentals/ai-system-architecture-lifecycle.md#35-데이터-출처와-계보) |
 | 재학습 데이터 승인 | 운영 입력·사용자 피드백이 학습에 쓰이기 전 출처·품질·개인정보·목적 확인 |
 | 중간 산출물 보호 | 정제·변환 중간 파일, 특징 저장소(Feature Store)의 접근 통제와 보존 기한 |
 
-- 정제 규칙이 결과를 좌우하고 이상값 제거가 공격 흔적을 지울 수 있으므로, 정제 규칙의 변경을 기록한다 → [AI System Architecture & Lifecycle 3.3 데이터 수명주기](../fundamentals/ai-system-architecture-lifecycle.md#33-데이터-수명주기).
+- 정제 규칙이 결과를 좌우하고 이상값 제거(Outlier Removal)가 공격 흔적을 지울 수 있으므로, 정제 규칙의 변경을 기록한다 → [AI System Architecture & Lifecycle 3.3 데이터 수명주기](../fundamentals/ai-system-architecture-lifecycle.md#33-데이터-수명주기).
 - 데이터 오염의 예방·탐지·복구 비용은 [Data & Model Poisoning 5.1 예방](../llm-security/data-model-poisoning.md#51-예방)에 있다. 이 절의 통제는 그 예방 통제를 **파이프라인 구현으로 옮긴 것**이다.
 - 계보가 있어야 문제 데이터가 발견되었을 때 **어떤 모델이 영향받는지** 찾는다 → [AI Data, Privacy & IP Governance 3.3 파생 데이터와 규제 오염](../ai-governance/ai-data-privacy-ip-governance.md#33-파생-데이터와-규제-오염).
 
@@ -117,14 +117,14 @@ flowchart LR
 | 게이트 | 확인 내용 | 유의점 |
 |--------|---------|--------|
 | 데이터 검사 | 출처·무결성·이상 분포·개인정보·금지 데이터 | 검사 한계가 있어 통과가 오염 없음의 증거는 아님 |
-| 재현성 기록 | 코드·데이터 버전·설정·환경이 기록되어 재현 가능 | 완전한 재현이 어려운 학습도 있어 한계 기록 |
+| 재현성(Reproducibility) 기록 | 코드·데이터 버전·설정·환경이 기록되어 재현 가능 | 완전한 재현이 어려운 학습도 있어 한계 기록 |
 | 성능 평가 | 정확도·견고성·지연 등 용도 기준 | 평가 세트가 학습에 섞이지 않게 격리 → [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
 | 보안 시험 | 백도어(Backdoor)·민감 정보 노출·공격 내성 시험 | 시험 조건 안에서의 결과임을 기록 → [AI Security Testing](../ai-security-assessment/ai-security-testing.md) |
 | 공정성·안전 평가 | 집단별 결과, 유해 출력 | 모든 모델에 같은 지표를 쓰지 않고 사용 맥락과 영향에 따라 범위를 정함. 지표 선택 근거와 한계 → [Responsible AI: Fairness & Transparency](../ai-governance/responsible-ai-fairness-transparency.md) |
 | 출처·서명 확인 | 외부 모델·구성요소의 출처, 서명·해시 | 서명은 출처·무변조 확인이며 안전성 보증이 아님 |
 | 라이선스·권리 확인 | 데이터·모델의 이용 조건 | 확인하지 못한 항목은 잔여 위험(Residual Risk)으로 기록 |
 
-- **게이트 기준을 바꿀 수 있는 사람과 모델을 통과시키는 사람을 분리**한다. 같은 사람이 기준을 낮추고 통과시키면 게이트가 의미를 잃는다. 이는 직무 분리(Separation of Duties) 원칙에 따른 권고이며 특정 AI 표준이 서로 다른 두 사람을 요구하는 것은 아니다. 소규모 조직은 독립적인 2차 승인, 변경 이력, 사후 검토 같은 보완 통제를 둔다.
+- **게이트 기준을 바꿀 수 있는 사람과 모델을 통과시키는 사람을 분리**한다. 같은 사람이 기준을 낮추고 통과시키면 게이트가 의미를 잃는다. 이는 직무 분리(Separation of Duties) 원칙에 따른 권고이며 특정 AI 표준이 서로 다른 두 사람을 요구하는 것은 아니다. 소규모 조직은 독립적인 2차 승인, 변경 이력, 사후 검토 같은 보완 통제(Compensating Control)를 둔다.
 - 게이트를 통과하지 못했을 때의 **예외 승인**은 기한과 보완 통제를 붙여 기록한다 → [Human Oversight, Accountability & Audit 3.3 개입·승인·중지 권한](../ai-governance/human-oversight-accountability-audit.md#33-개입승인중지-권한).
 - 게이트의 엄격함은 위험 등급에 따라 다르게 둔다 → [AI Risk & Impact Assessment 3.6 등급과 통제의 연결](../ai-governance/ai-risk-impact-assessment.md#36-등급과-통제의-연결).
 - 평가 결과의 일반 설계는 일반 소프트웨어의 보안 게이트와 같은 원칙이다 → [Secure Development Fundamentals 3.5 보안 게이트와 예외](../../security-fundamentals/secure-development/secure-development-fundamentals.md#35-보안-게이트와-예외).
@@ -135,7 +135,7 @@ flowchart LR
 
 | 통제 | 내용 |
 |------|------|
-| 버전 불변성 | 한 번 등록한 버전의 내용을 바꿀 수 없고, 수정은 새 버전으로 |
+| 버전 불변성(Version Immutability) | 한 번 등록한 버전의 내용을 바꿀 수 없고, 수정은 새 버전으로 |
 | 업로드 권한 | 누가 등록할 수 있는지 제한, 학습 작업의 서비스 신원(Service Identity)으로만 등록 |
 | 승급 권한 | 개발→검증→승인→운영 같은 상태 전환을 별도 승인자가 수행(업로드 권한과 분리) |
 | 메타데이터 | 용도·평가 결과·한계·데이터 버전·코드 버전·위험 등급(모델 카드(Model Card)) → [Responsible AI: Fairness & Transparency 3.3 모델·데이터 문서화](../ai-governance/responsible-ai-fairness-transparency.md#33-모델데이터-문서화) |
@@ -152,12 +152,12 @@ flowchart LR
 
 | 통제 | 내용 |
 |------|------|
-| 패키징·컨테이너화 | 최소 이미지, 승인된 기반 이미지, 이미지 서명·취약점(Vulnerability) 스캔 → [Container Security](../../cloud-security/cloud-native/container-security.md) |
+| 패키징·컨테이너화 | 최소 이미지(Minimal Image), 승인된 기반 이미지(Base Image), 이미지 서명·취약점(Vulnerability) 스캔 → [Container Security](../../cloud-security/cloud-native/container-security.md) |
 | 구성의 코드화 | 서빙 구성을 IaC(Infrastructure as Code)·버전 관리로 두고 수동 변경과 구성 드리프트를 탐지 → [Cloud Secure Configuration](../../cloud-security/posture-compliance/cloud-secure-configuration.md) |
 | 배포 자격 증명 | 단기·범위 제한 자격 증명, 배포 작업만 서빙을 바꿀 수 있음 |
 | 승인된 모델만 배포 | 운영 상태가 아닌 모델의 배포 차단 |
-| 환경별 승급 경로 | 시험 → 준운영 → 운영 단계, 환경 간 자격 증명 분리 |
-| 단계적 롤아웃·롤백 | 카나리, 지표 확인, 이전 버전 보존과 시험된 롤백 → [Model Serving & Inference Security 3.8 변경과 롤아웃](model-serving-inference-security.md#38-변경과-롤아웃) |
+| 환경별 승급 경로 | 시험 → 준운영(Staging) → 운영 단계, 환경 간 자격 증명 분리 |
+| 단계적 롤아웃(Staged Rollout)·롤백 | 카나리, 지표 확인, 이전 버전 보존과 시험된 롤백 → [Model Serving & Inference Security 3.8 변경과 롤아웃](model-serving-inference-security.md#38-변경과-롤아웃) |
 | 배포 기록 | 누가 언제 어떤 모델·구성을 올렸는지 기록하고 변경 알림 |
 
 - 파이프라인 도구(CI/CD)의 권한과 시크릿, 러너, 서드파티 확장의 위험은 일반 CI/CD 보안과 같다 → [CI/CD Pipeline Security](../../security-fundamentals/secure-development/cicd-pipeline-security.md).
@@ -181,10 +181,10 @@ LLM 기반 애플리케이션에서는 모델 가중치 외에 **함께 배포�
 
 | 요소 | 통제 |
 |------|------|
-| 프롬프트·시스템 지시 | 버전 관리, 변경 승인, 변경 후 평가, 사용자 입력과 분리된 저장 |
+| 프롬프트·시스템 지시(System Instruction) | 버전 관리, 변경 승인, 변경 후 평가, 사용자 입력과 분리된 저장 |
 | 검색 증강(RAG) 색인 | 색인에 들어갈 문서 승인, 재색인 권한, 문서별 접근 권한 유지 → [Vector & Embedding Weaknesses](../llm-security/vector-embedding-weaknesses.md) |
 | 도구·에이전트 구성 | 연결된 도구와 권한 변경을 승인·기록 → [Excessive Agency](../llm-security/excessive-agency.md) |
-| 외부 모델 호출 | 모델 버전·별칭의 변경 감지, 회귀 평가 세트로 정기 비교 → [AI Third-Party & Supply Chain Governance 3.6 지속 모니터링과 종료](../ai-governance/ai-third-party-supply-chain-governance.md#36-지속-모니터링과-종료) |
+| 외부 모델 호출 | 모델 버전·별칭의 변경 감지, 회귀 평가(Regression Evaluation) 세트로 정기 비교 → [AI Third-Party & Supply Chain Governance 3.6 지속 모니터링과 종료](../ai-governance/ai-third-party-supply-chain-governance.md#36-지속-모니터링과-종료) |
 | 평가 세트 | 회귀 평가용 세트의 버전 고정과 유출 방지 |
 | 미세 조정 데이터 | 미세 조정(Fine-tuning)·어댑터 학습용 데이터의 출처·권리·승인 |
 | 가드레일(Guardrail) 설정 | 입력·출력 필터·정책 설정을 코드·승인 대상으로 관리 → [AI Security vs Safety 3.3 LLM 가드레일](../fundamentals/ai-security-vs-safety.md#33-llm-가드레일) |
@@ -283,7 +283,7 @@ LLM 기반 애플리케이션에서는 모델 가중치 외에 **함께 배포�
 | 자료 | 이 문서와의 관계 |
 |------|-----------------|
 | *NIST SP 800-218*(SSDF) | 안전한 소프트웨어 개발 실천(파이프라인 통제의 일반 틀) |
-| *NIST SP 800-218A* | 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 |
+| *NIST SP 800-218A* | 생성형 AI(Generative AI)·이중 용도 파운데이션 모델(Dual-Use Foundation Model) 개발을 위한 SSDF 커뮤니티 프로파일 |
 | OWASP AISVS 1.01 | AI 시스템 보안 요구사항(Security Requirements) 카탈로그. 학습·배포 관련 요구는 원문 확인(장 구성은 원문 대조 후 인용) |
 | CISA·NSA 등의 *Deploying AI Systems Securely*, *AI Data Security* | 배포 환경·데이터 보안 모범 사례 지침(법적 의무 아님) |
 | *NIST AI 100-2 E2025* | 학습·배포 단계 공격 분류의 용어 |

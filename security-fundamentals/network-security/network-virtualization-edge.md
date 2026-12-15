@@ -13,7 +13,7 @@ VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레
 |------|-----------|
 | 소프트웨어 네트워크는 무엇이 다른가? | [2.1 물리 네트워크에서 소프트웨어 네트워크로](#21-물리-네트워크에서-소프트웨어-네트워크로) |
 | 분리는 어느 정도까지 믿을 수 있는가? | [2.2 분리의 강도](#22-분리의-강도) |
-| 관리 경로와 망 단절은 어떻게 하는가? | [3.1 물리 분리](#31-물리-분리) |
+| 관리 경로와 망 단절(Air-gap)은 어떻게 하는가? | [3.1 물리 분리](#31-물리-분리) |
 | VLAN·VRF는 무엇을 나누는가? | [3.2 논리 분리 기술](#32-논리-분리-기술) |
 | 오버레이는 어떤 위험이 있는가? | [3.3 오버레이와 캡슐화(Encapsulation)](#33-오버레이와-캡슐화) |
 | 분산 방화벽(Firewall)은 어디서 막는가? | [3.4 분산 방화벽](#34-분산-방화벽) |
@@ -30,7 +30,7 @@ VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레
 
 | 항목 | 물리 중심 네트워크 | 소프트웨어 중심 네트워크 |
 |------|--------------------|--------------------------|
-| 영역을 나누는 방법 | 장비와 케이블을 따로 둠 | 태그·라우팅 표·정책으로 나눔 |
+| 영역을 나누는 방법 | 장비와 케이블을 따로 둠 | 태그·라우팅 표(Routing Table)·정책으로 나눔 |
 | 변경 속도 | 장비 설치·배선이 필요해 느림 | 설정이나 API(Application Programming Interface) 호출로 즉시 |
 | 통제 지점 | 영역 경계의 방화벽(Firewall) 몇 대 | 컨트롤러·오케스트레이터가 수많은 지점에 정책을 배포 |
 | 잘못되면 | 한 장비·한 경계의 문제 | 설정 하나가 많은 영역에 동시에 퍼짐 |
@@ -45,9 +45,9 @@ VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레
 
 | 분리 방식 | 분리를 보장하는 것 | 깨지는 경우 |
 |-----------|--------------------|-------------|
-| 망 단절 (Air-gap) | 물리적으로 연결이 없음 | 이동식 매체, 유지보수용 임시 연결, 공급망(Supply Chain), 잊힌 무선·모뎀 |
+| 망 단절 (Air-gap) | 물리적으로 연결이 없음 | 이동식 매체(Removable Media), 유지보수용 임시 연결, 공급망(Supply Chain), 잊힌 무선·모뎀 |
 | 물리 분리 | 별도 장비·회선 | 두 망에 동시에 붙은 장비, 관리 경로 공유 |
-| 암호로 보호한 논리 분리 | 암호화·인증된 터널(IPsec(Internet Protocol Security) 등) | 키 유출, 터널 끝점 침해, 정책 오류 |
+| 암호로 보호한 논리 분리 | 암호화·인증된 터널(IPsec:Internet Protocol Security 등) | 키 유출, 터널 끝점(Tunnel Endpoint) 침해, 정책 오류 |
 | 논리 분리 | 장비가 태그·라우팅 표를 지킨다는 신뢰 | 설정 오류, 장비·하이퍼바이저 취약점(Vulnerability), 관리 평면 침해 |
 
 - 논리 분리는 **장비와 소프트웨어가 정확히 동작한다는 신뢰** 위에 서 있다. 같은 물리 장비를 공유하는 영역 사이의 위험이 높으면 물리 분리나 암호 보호를 더한다.
@@ -71,7 +71,7 @@ VLAN(Virtual Local Area Network)·VRF(Virtual Routing and Forwarding)·오버레
 
 | 기술 | 나누는 것 | 동작 | 약점 |
 |------|-----------|------|------|
-| VLAN (*IEEE 802.1Q*) | 2계층 브로드캐스트 영역 | 프레임에 12비트 VLAN 번호 태그를 붙여 같은 스위치에서 여러 망을 분리(일반 VLAN 번호는 1~4094) | 트렁크 포트 설정 오류, 기본(Native) VLAN을 이용한 이중 태깅 등 VLAN 호핑(스위치 설정·협상 조건에 따라 다름), 영역 사이 라우팅을 막지 않으면 분리 효과 없음 |
+| VLAN (*IEEE 802.1Q*) | 2계층 브로드캐스트 영역(Broadcast Domain) | 프레임에 12비트 VLAN 번호 태그를 붙여 같은 스위치에서 여러 망을 분리(일반 VLAN 번호는 1~4094) | 트렁크 포트 설정 오류, 기본(Native) VLAN을 이용한 이중 태깅(Double Tagging) 등 VLAN 호핑(스위치 설정·협상 조건에 따라 다름), 영역 사이 라우팅을 막지 않으면 분리 효과 없음 |
 | 사설 VLAN (Private VLAN) | 같은 VLAN 안의 포트 사이 | 한 VLAN을 더 작은 통신 영역으로 나눔. 격리(Isolated) 포트는 다른 격리 포트와 통신하지 못하고 지정 포트(Promiscuous, 보통 게이트웨이)와만 통하며, 커뮤니티(Community) 포트는 같은 커뮤니티끼리와 지정 포트와 통함 | 장비 구현 기능이며(*RFC 5517*은 한 구현을 설명하는 Informational 문서) 지원 방식이 장비마다 다름. 상위 라우터를 통한 우회 확인 필요 |
 | VRF | 3계층 라우팅 표 | 한 라우터 안에 여러 개의 독립 라우팅·전달 표를 둠. MPLS 기반 IP VPN(*RFC 4364*)은 사업자 장비에서 고객별 VRF로 경로를 분리 | 라우팅 표 사이 경로 누설(Route Leaking) 설정 오류. 논리적 분리일 뿐 암호화·무결성 보호는 하지 않음 |
 | VPN(Virtual Private Network) | 망과 망, 사용자와 망 | 암호화 터널로 논리 연결 | 터널 끝점이 넓게 열리면 분리 효과 감소 → [Secure Communication Channels](secure-communication-channels.md) |
@@ -95,13 +95,13 @@ flowchart LR
     class U aux
 ```
 
-텍스트 설명: 가상 머신 A가 보낸 프레임을 같은 호스트의 터널 끝점이 받아, 테넌트 번호와 바깥 IP 헤더를 붙여 감싼다. 언더레이 IP망은 바깥 헤더만 보고 상대 터널 끝점까지 전달하고, 상대 끝점이 껍데기를 벗겨 같은 테넌트의 가상 머신 B에게 원래 프레임을 넘긴다. 이 그림은 설명용으로 단순화했다.
+텍스트 설명: 가상 머신(VM:Virtual Machine) A가 보낸 프레임을 같은 호스트의 터널 끝점이 받아, 테넌트 번호(VXLAN Network Identifier)와 바깥 IP 헤더를 붙여 감싼다. 언더레이 IP망은 바깥 헤더만 보고 상대 터널 끝점까지 전달하고, 상대 끝점이 껍데기를 벗겨 같은 테넌트의 가상 머신 B에게 원래 프레임을 넘긴다. 이 그림은 설명용으로 단순화했다.
 
 | 기술 | 특징 |
 |------|------|
-| VXLAN(Virtual eXtensible Local Area Network) | 이더넷 프레임을 UDP(User Datagram Protocol)로 감쌈. 24비트 망 번호로 VLAN보다 훨씬 많은 망을 만듦 (*RFC 7348*, Informational) |
+| VXLAN(Virtual eXtensible Local Area Network) | 이더넷 프레임을 UDP(User Datagram Protocol)로 감쌈. 24비트 망 번호(VXLAN Network Identifier)로 VLAN보다 훨씬 많은 망을 만듦 (*RFC 7348*, Informational) |
 | GENEVE(Generic Network Virtualization Encapsulation) | 확장 가능한 옵션 필드를 둔 캡슐화 형식 (*RFC 8926*) |
-| EVPN(Ethernet VPN) | 장비가 학습한 링크 주소·IP 도달 정보와 망 정보를 BGP(Border Gateway Protocol)로 다른 장비에 배포하는 제어 평면(Control Plane). 로컬 주소 학습은 데이터 평면(Data Plane)에서 할 수 있다 (*RFC 7432*, VXLAN 등 오버레이 적용은 *RFC 8365*) |
+| EVPN(Ethernet VPN) | 장비가 학습한 링크 주소·IP 도달 정보(Reachability Information)와 망 정보를 BGP(Border Gateway Protocol)로 다른 장비에 배포하는 제어 평면(Control Plane). 로컬 주소 학습(Local MAC Learning)은 데이터 평면(Data Plane)에서 할 수 있다 (*RFC 7432*, VXLAN 등 오버레이 적용은 *RFC 8365*) |
 
 - **VXLAN·GENEVE 헤더 자체에는 암호화와 인증이 없다.** 다른 오버레이 형식은 프로토콜마다 보호 기능을 확인한다. 언더레이에 접근한 공격자는 감싼 패킷을 엿보거나 바꾸거나 새로 넣을 수 있고, 터널 끝점의 상대 확인·매핑 통제가 약하면 다른 테넌트 망에 패킷을 넣을 수 있다. 언더레이를 신뢰 영역으로 엄격히 분리하고, 터널 끝점이 허용된 상대에게서 온 패킷만 받게 한다. 신뢰할 수 없는 구간을 지나면 터널 끝점 사이를 IPsec으로 보호한다. MACsec(Media Access Control Security)은 이더넷 링크 한 구간만 보호하므로 여러 라우팅 구간을 지나는 터널 전체를 보호하지는 못한다.
 - 감싼 트래픽은 기존 경계 방화벽·IDS(Intrusion Detection System)가 안쪽 내용을 보지 못할 수 있다. 검사는 터널 끝점이나 호스트에서 하거나, 캡슐화를 이해하는 장비를 둔다([Secure Network Protocols 2.2 다층 프로토콜과 캡슐화의 영향](secure-network-protocols.md#22-다층-프로토콜과-캡슐화의-영향)).
@@ -130,24 +130,24 @@ flowchart TB
     class N,S aux
 ```
 
-텍스트 설명: 애플리케이션이나 오케스트레이터가 상위 API로 컨트롤러에 정책을 요청하면, 컨트롤러는 하위 프로토콜로 각 스위치에 전달 규칙을 배포한다. 스위치는 받은 규칙대로 패킷을 전달한다. 이 그림은 설명용 모델이며, 제품에 따라 컨트롤러가 여러 대이거나 장비가 일부 결정을 스스로 하기도 한다.
+텍스트 설명: 애플리케이션이나 오케스트레이터가 상위 API(Northbound API)로 컨트롤러에 정책을 요청하면, 컨트롤러는 하위 프로토콜(Southbound Protocol)로 각 스위치에 전달 규칙(Forwarding Rules)을 배포한다. 스위치는 받은 규칙대로 패킷을 전달한다. 이 그림은 설명용 모델이며, 제품에 따라 컨트롤러가 여러 대이거나 장비가 일부 결정을 스스로 하기도 한다.
 
 | 공격 지점 | 위험 | 대응 |
 |-----------|------|------|
 | 컨트롤러 | 장악되면 전체 망의 경로와 정책을 바꿀 수 있음 | 컨트롤러 이중화, 관리망에만 노출, 강화와 패치, 변경 기록 |
 | 상위 API | 인증·인가(Authorization)가 약하면 외부 애플리케이션이 망 정책을 바꿈 | API 인증, 호출 주체별 최소 권한(Least Privilege), 변경 승인 |
-| 컨트롤러–장비 통신 | 위조 규칙 주입, 엿듣기 | TLS(Transport Layer Security) 등으로 상호 인증·암호화. 예를 들어 OpenFlow 규격은 TLS를 지원하지만 평문 연결도 허용할 수 있어 설정 확인이 필요 |
-| 장비의 규칙 표 | 대량의 새 흐름으로 규칙 표나 컨트롤러 요청을 고갈 | 요청량 제한, 기본 규칙 설계 |
+| 컨트롤러–장비 통신 | 위조 규칙 주입, 엿듣기 | TLS(Transport Layer Security) 등으로 상호 인증(Mutual Authentication)·암호화. 예를 들어 OpenFlow 규격은 TLS를 지원하지만 평문 연결도 허용할 수 있어 설정 확인이 필요 |
+| 장비의 규칙 표(Flow Table) | 대량의 새 흐름으로 규칙 표나 컨트롤러 요청을 고갈 | 요청량 제한, 기본 규칙(Table-miss Rule) 설계 |
 
-- 중앙 집중은 일관된 정책과 빠른 대응이라는 장점과, 가용성(Availability)과 침해 영향이 한곳에 모인다는 약점을 함께 가진다. 컨트롤러가 한 대면 단일 실패 지점(Single Point of Failure)이 되므로, 다중 컨트롤러·클러스터 구성과 보안 채널로 위험을 줄이고 컨트롤러를 핵심 보호 대상으로 다룬다.
+- 중앙 집중은 일관된 정책과 빠른 대응이라는 장점과, 가용성(Availability)과 침해 영향이 한곳에 모인다는 약점을 함께 가진다. 컨트롤러가 한 대면 단일 실패 지점(Single Point of Failure)이 되므로, 다중 컨트롤러·클러스터 구성과 보안 채널(Secure Channel)로 위험을 줄이고 컨트롤러를 핵심 보호 대상으로 다룬다.
 
 ### 3.6 SD-WAN
 
-SD-WAN은 **인터넷·전용 회선·이동통신 같은 여러 회선을 소프트웨어로 묶어 제어하고, 애플리케이션·정책에 따라 경로를 고르는** 광역망 방식이다. 하나의 표준이 아니라 기술·제품 범주이며, IPsec 오버레이와 중앙 관리 도구는 흔한 구현이지 정의상 필수 요건은 아니다.
+SD-WAN은 **인터넷·전용 회선·이동통신 같은 여러 회선을 소프트웨어로 묶어 제어하고, 애플리케이션·정책에 따라 경로를 고르는** 광역망(Wide Area Network) 방식이다. 하나의 표준이 아니라 기술·제품 범주이며, IPsec 오버레이와 중앙 관리 도구는 흔한 구현이지 정의상 필수 요건은 아니다.
 
 | 장점 | 보안에서 볼 점 |
 |------|---------------|
-| 지점 회선 비용 절감, 회선 장애 시 자동 전환 | 지점 장비가 인터넷에 직접 노출되므로 강화와 패치 |
+| 지점 회선 비용 절감, 회선 장애 시 자동 전환(Failover) | 지점 장비가 인터넷에 직접 노출되므로 강화와 패치 |
 | 지점에서 클라우드로 바로 나가는 경로(Local Breakout) | 본사 경계의 검사를 건너뜀 → 지점 장비의 보안 기능이나 클라우드형 보안 서비스로 검사 |
 | 중앙에서 수백 개 지점 정책을 일괄 배포 | 관리 도구(오케스트레이터)가 장악되면 전 지점이 영향. 관리 계정 다중 인증(MFA:Multi-Factor Authentication), 관리 접근 경로 제한 |
 | 지점 간 오버레이 터널(IPsec이 흔하고, 자체 캡슐화를 쓰는 제품도 있음) | 터널 키와 장비 인증서의 관리, 장비 분실·도난 시 회수 |
@@ -162,7 +162,7 @@ NFV는 **방화벽·라우터·부하 분산기(Load Balancer) 같은 네트워�
 |-------------------------------|------|---------------|
 | 가상 네트워크 기능 (VNF:Virtualized Network Function) | 소프트웨어로 만든 네트워크 기능 | 소프트웨어 취약점, 이미지 무결성, 기능 사이 격리 |
 | NFV 인프라 (NFVI:NFV Infrastructure) | 서버·저장소·네트워크와 가상화 계층 | 여러 기능이 하드웨어와 하이퍼바이저를 공유. 가상화 계층 침해는 모든 기능에 영향 |
-| 관리·오케스트레이션 (MANO:Management and Orchestration) | 기능의 배치·확장·수명주기(Lifecycle) 관리. 단일 구성 요소가 아니라 서비스 오케스트레이터, 기능 관리자, 가상 인프라 관리자 같은 기능 블록의 묶음 | 장악되면 기능을 바꾸거나 멈출 수 있음. 관리 평면 최고 수준 보호 |
+| 관리·오케스트레이션 (MANO:Management and Orchestration) | 기능의 배치·확장·수명주기(Lifecycle) 관리. 단일 구성 요소가 아니라 서비스 오케스트레이터(NFV Orchestrator), 기능 관리자(VNF Manager), 가상 인프라 관리자(Virtualised Infrastructure Manager) 같은 기능 블록의 묶음 | 장악되면 기능을 바꾸거나 멈출 수 있음. 관리 평면 최고 수준 보호 |
 
 - 전용 장비가 맡던 물리 경계가 같은 서버 안의 가상 경계로 바뀐다. 서로 다른 신뢰 수준의 기능을 같은 하드웨어에 둘지는 위험에 따라 정한다.
 - 5G 코어의 NFV·클라우드 네이티브 환경의 위협은 [NFV & Cloud Native Security](../../5g-security/security-risks/08-nfv-cloud/README.md)에 있다.
@@ -173,9 +173,9 @@ VPC는 **클라우드 사업자의 물리 네트워크 위에 고객마다 논�
 
 | 구성 요소 (일반적인 형태) | 보안 관점 |
 |---------------------------|-----------|
-| 서브넷 (공개·비공개) | 인터넷 출입구로 가는 경로가 있는 서브넷이 공개 서브넷. 데이터베이스와 내부 서비스는 비공개 서브넷에 둠 |
+| 서브넷 (공개·비공개) | 인터넷 출입구로 가는 경로가 있는 서브넷이 공개 서브넷(Public Subnet). 데이터베이스와 내부 서비스는 비공개 서브넷(Private Subnet)에 둠 |
 | 라우팅 표 | 어떤 서브넷이 인터넷·다른 VPC·사내망으로 갈 수 있는지 정함. 경로 하나가 노출 범위를 바꿈 |
-| 접근 규칙 | 자원(인스턴스) 단위의 상태 추적(Stateful Inspection) 규칙과 서브넷 단위의 무상태 규칙을 함께 제공하는 것이 대표적인 구현 형태. 상태 추적 여부·적용 범위·평가 방식은 사업자마다 다르며 VPC의 표준 정의가 아님 |
+| 접근 규칙 | 자원(인스턴스) 단위의 상태 추적(Stateful Inspection) 규칙과 서브넷 단위의 무상태 규칙(Stateless Rules)을 함께 제공하는 것이 대표적인 구현 형태. 상태 추적 여부·적용 범위·평가 방식은 사업자마다 다르며 VPC의 표준 정의가 아님 |
 | 다른 망과의 연결 | VPC 사이 연결, 사내망과의 VPN·전용 연결, 사업자 서비스로의 비공개 연결 |
 | 흐름 기록(Flow Log) | 허용·거부된 흐름의 메타데이터 기록. 패킷 내용은 담지 않으며, 기록 항목과 상세 수준은 서비스마다 다름 |
 
@@ -188,10 +188,10 @@ CDN은 **전 세계 엣지 서버에 콘텐츠를 캐시해 사용자 가까이�
 
 | 효과 | 주의 |
 |------|------|
-| 대규모 트래픽을 엣지에서 흡수해 서비스 거부(DoS:Denial of Service) 공격 완화 | 원본 서버 주소가 알려지면 공격자가 CDN을 건너뛰고 원본을 직접 공격 → 원본은 CDN 사업자가 공개한 주소 범위에서 오는 요청만 받게 제한하고, CDN–원본 사이를 TLS와 원본 인증(상호 TLS 등)으로 보호하며 원본 주소 노출을 줄임 |
-| 엣지에서 웹 방화벽(WAF:Web Application Firewall)·봇 차단 적용 | 규칙 범위 밖의 경로나 CDN을 거치지 않는 경로는 보호받지 못함 |
+| 대규모 트래픽을 엣지에서 흡수해 서비스 거부(DoS:Denial of Service) 공격 완화 | 원본 서버(Origin Server) 주소가 알려지면 공격자가 CDN을 건너뛰고 원본을 직접 공격 → 원본은 CDN 사업자가 공개한 주소 범위에서 오는 요청만 받게 제한하고, CDN–원본 사이를 TLS와 원본 인증(상호 TLS(Mutual TLS) 등)으로 보호하며 원본 주소 노출을 줄임 |
+| 엣지에서 웹 애플리케이션 방화벽(WAF:Web Application Firewall)·봇 차단 적용 | 규칙 범위 밖의 경로나 CDN을 거치지 않는 경로는 보호받지 못함 |
 | 엣지에서 TLS 처리 | TLS를 CDN에서 끝내는 구성이면 CDN 사업자가 복호화된 요청·응답을 처리한다(TLS를 그대로 통과시키는 구성은 다름). 인증서 개인키(Private Key)나 발급 권한도 CDN에 있음. CDN–원본 구간도 TLS로 보호 |
-| 캐시로 원본 부하 감소 | 사용자별 응답이 캐시되면 다른 사용자에게 노출. 캐시 키와 캐시 금지 설정 확인 → [Web & Application Security](../web-app-security/README.md) |
+| 캐시로 원본 부하 감소 | 사용자별 응답이 캐시되면 다른 사용자에게 노출. 캐시 키(Cache Key)와 캐시 금지 설정(Cache-Control no-store) 확인 → [Web & Application Security](../web-app-security/README.md) |
 
 ### 3.10 엣지 네트워크
 
@@ -213,8 +213,8 @@ flowchart LR
 | 방향 | 목적 | 대표 통제 |
 |------|------|-----------|
 | Ingress | 공개할 서비스만 받고 나머지는 차단 | 기본 거부(Default Deny), 공개 서비스는 DMZ로, 위조 출발지 주소 필터링(*BCP 38*), 서비스 거부 완화 |
-| Egress | 악성코드의 명령 서버 통신과 데이터 유출 방지(DLP:Data Loss Prevention), 내부에서 시작한 공격 차단 | 서버의 외부 목적지 제한, 프록시 경유 강제, 외부 DNS(Domain Name System) 직접 사용 제한, 내부 주소가 아닌 출발지 차단 |
-| Peering | 사업자·조직과 경로 정보를 주고받는 연결 | 상대별 허용 경로(Prefix) 목록으로 받고 보내는 경로 필터링, RPKI(Resource Public Key Infrastructure) 기반 출발지 AS(Autonomous System) 검증, 경로 세션 보호. 출발지 검증은 광고한 AS가 그 주소 대역을 광고할 권한이 있는지만 보며, AS 경로 전체나 모든 경로 누출을 막지는 못함 → [Secure Network Protocols](secure-network-protocols.md) |
+| Egress | 악성코드의 명령 서버(Command and Control Server) 통신과 데이터 유출 방지(DLP:Data Loss Prevention), 내부에서 시작한 공격 차단 | 서버의 외부 목적지 제한, 프록시 경유 강제, 외부 DNS(Domain Name System) 직접 사용 제한, 내부 주소가 아닌 출발지 차단 |
+| Peering | 사업자·조직과 경로 정보를 주고받는 연결 | 상대별 허용 경로(Prefix) 목록으로 받고 보내는 경로 필터링, RPKI(Resource Public Key Infrastructure) 기반 출발지 AS(Autonomous System) 검증, 경로 세션 보호. 출발지 검증은 광고한 AS가 그 주소 대역을 광고할 권한이 있는지만 보며, AS 경로 전체나 모든 경로 누출(Route Leak)을 막지는 못함 → [Secure Network Protocols](secure-network-protocols.md) |
 
 - Egress 통제는 자주 빠진다. "나가는 것은 괜찮다"는 기본값이면, 침입 뒤의 통신과 유출을 막을 지점이 없다. 설계 원칙은 [Network Segmentation 3.1 영역 나누기](../security-architecture/network-segmentation.md#31-영역-나누기)에 있다.
 
@@ -224,9 +224,9 @@ flowchart LR
 
 | 프로토콜 | 원래 영역 | 보안에서 볼 점 |
 |----------|-----------|---------------|
-| iSCSI(Internet Small Computer Systems Interface) | 저장 장치 연결(SCSI)을 TCP/IP 위로 | 저장 데이터가 IP망으로 흐름. 규격은 개시자·대상의 CHAP(Challenge-Handshake Authentication Protocol) 인증 구현과 IPsec 지원을 요구하며, 실제 적용은 비밀값 강도와 망 환경에 따라 정함(평문 망의 CHAP은 오프라인 사전 공격 위험). CHAP은 인증만 하고 데이터를 암호화하지 않으므로 기밀성(Confidentiality)·무결성은 IPsec으로 얻음. 저장 전용 망 분리 |
+| iSCSI(Internet Small Computer Systems Interface) | 저장 장치 연결(SCSI)을 TCP/IP 위로 | 저장 데이터가 IP망으로 흐름. 규격은 개시자(Initiator)·대상의 CHAP(Challenge-Handshake Authentication Protocol) 인증 구현과 IPsec 지원을 요구하며, 실제 적용은 비밀값 강도와 망 환경에 따라 정함(평문 망의 CHAP은 오프라인 사전 공격 위험). CHAP은 인증만 하고 데이터를 암호화하지 않으므로 기밀성(Confidentiality)·무결성은 IPsec으로 얻음. 저장 전용 망 분리 |
 | VoIP(Voice over Internet Protocol) | 전화망을 IP 위로 | 신호·미디어 보호, 음성 VLAN 분리 → [Secure Communication Channels 3.5 음성·영상·협업](secure-communication-channels.md#35-음성영상협업) |
-| InfiniBand over Ethernet (RoCE:RDMA over Converged Ethernet) | 고속 연산망의 원격 메모리 직접 접근(RDMA:Remote Direct Memory Access)을 이더넷 위로 | 데이터 이동을 네트워크 카드 하드웨어가 처리하고 데이터 경로가 운영체제 커널의 네트워크 스택을 우회할 수 있다. 그래서 커널 기반 호스트 방화벽·검사 도구가 데이터 경로를 보지 못할 수 있다(카드·드라이버·가상화 계층·네트워크 장비에 따라 다르며, 모든 RDMA 트래픽이 방화벽을 우회하는 것은 아님). 전용 망 분리, 카드·스위치·호스트에서의 RDMA 접근 통제 검토, 메모리 등록·접근 권한 관리, 카드·드라이버 보안 설정 |
+| InfiniBand over Ethernet (RoCE:RDMA over Converged Ethernet) | 고속 연산망의 원격 메모리 직접 접근(RDMA:Remote Direct Memory Access)을 이더넷 위로 | 데이터 이동을 네트워크 카드 하드웨어가 처리하고 데이터 경로가 운영체제 커널의 네트워크 스택을 우회할 수 있다. 그래서 커널 기반 호스트 방화벽·검사 도구가 데이터 경로를 보지 못할 수 있다(카드·드라이버·가상화 계층·네트워크 장비에 따라 다르며, 모든 RDMA 트래픽이 방화벽을 우회하는 것은 아님). 전용 망 분리, 카드·스위치·호스트에서의 RDMA 접근 통제 검토, 메모리 등록(Memory Registration)·접근 권한 관리, 카드·드라이버 보안 설정 |
 | CXL | 프로세서·메모리·가속기 사이의 PCIe 기반 고속 연결 | 서버 안이나 랙 안의 연결이 공유 메모리로 확장됨. 규격은 PCIe IDE(Integrity and Data Encryption) 기반 링크 보호(기밀성·무결성·재전송 방지)를 정의하지만, 어떤 데이터·제어 정보가 암호화·무결성 보호되는지는 CXL 프로토콜과 동작 모드에 따라 다름. 장치·플랫폼의 지원 범위와 실제 활성화 확인 |
 
 - 저장·고속 연산망은 성능 때문에 암호화를 끄는 경우가 많다. 그렇다면 **물리 또는 논리 분리와 접근 통제가 주된 보호**이므로 업무망과 섞지 않는다.
@@ -237,7 +237,7 @@ flowchart LR
 | 영역 | 이 문서의 개념이 쓰이는 곳 |
 |------|---------------------------|
 | Web·개발 | CDN·WAF 뒤의 원본 보호, 개발·운영 환경의 VPC 분리, 인프라 코드(IaC:Infrastructure as Code)로 만드는 네트워크 정책의 검토 → [Secure Development](../secure-development/README.md) |
-| Cloud | VPC·서브넷·라우팅·접근 규칙, 클라우드 간·사내망 연결, 흐름 기록, 쿠버네티스 네트워크 정책 → [Cloud Security](../../cloud-security/README.md) |
+| Cloud | VPC·서브넷·라우팅·접근 규칙, 클라우드 간·사내망 연결, 흐름 기록, 쿠버네티스 네트워크 정책(Kubernetes NetworkPolicy) → [Cloud Security](../../cloud-security/README.md) |
 | 5G | NFV·클라우드 네이티브 코어, 네트워크 슬라이스의 논리 분리, 사업자 간 Peering, 운영관리망의 대역 외 관리 → [5G Security](../../5g-security/README.md) |
 | AI | 학습 클러스터의 RDMA 고속망 분리, 추론 엔드포인트의 CDN·엣지 보호, 외부 모델 API로 나가는 Egress 통제 → [AI Security](../../ai-security/README.md) |
 
@@ -270,7 +270,7 @@ flowchart LR
 | 형식 | 식별자 크기 | 전송 | 보안 기능 |
 |------|------------|------|-----------|
 | VLAN 태그 (*IEEE 802.1Q*) | 12비트 VLAN 번호 | 이더넷 프레임 안의 태그 | 없음 |
-| MPLS(Multiprotocol Label Switching) 레이블 (*RFC 3032*) | 20비트 레이블 | 2계층과 3계층 사이의 레이블 묶음 | 없음 |
+| MPLS(Multiprotocol Label Switching) 레이블 (*RFC 3032*) | 20비트 레이블 | 2계층과 3계층 사이의 레이블 묶음(Label Stack) | 없음 |
 | VXLAN (*RFC 7348*, Informational) | 24비트 망 번호 | UDP (IANA(Internet Assigned Numbers Authority) 등록 기본 목적지 포트 4789, 구현에서 바꿀 수 있음) | 없음 |
 | GENEVE (*RFC 8926*) | 24비트 망 번호 + 가변 옵션 | UDP (IANA 등록 기본 목적지 포트 6081) | 없음 (옵션으로 확장 가능하나 형식 자체는 보호하지 않음) |
 
@@ -281,7 +281,7 @@ flowchart LR
 
 | 문서 | 내용 |
 |------|------|
-| *IEEE 802.1Q* | 브리지 네트워크와 VLAN |
+| *IEEE 802.1Q* | 브리지 네트워크(Bridged Networks)와 VLAN |
 | *RFC 4364* | MPLS 기반 IP VPN과 VRF |
 | *RFC 7348* (Informational), *RFC 8926* | VXLAN, GENEVE |
 | *RFC 7432*, *RFC 8365* | EVPN과 그 오버레이 적용 |
@@ -289,8 +289,8 @@ flowchart LR
 | *RFC 6811*, *NIST SP 800-189* | RPKI 기반 BGP 출발지 검증, 경로 필터링과 출발지 주소 검증 |
 | *RFC 5517* (Informational) | 사설 VLAN의 한 구현 설명 |
 | *RFC 7143* | iSCSI. CHAP 인증 구현 필수, IPsec 지원, 약한 CHAP 비밀값 환경의 IPsec 적용 요구 |
-| *ETSI GS NFV 002* | NFV 구조 틀 |
-| *NIST SP 800-125B* | 가상 머신 보호를 위한 가상 네트워크 구성 지침. 네트워크 분리, 경로 이중화, 방화벽 배치와 트래픽 통제, 가상 머신 트래픽 모니터링 |
+| *ETSI GS NFV 002* | NFV 구조 틀(Network Functions Virtualisation (NFV); Architectural Framework) |
+| *NIST SP 800-125B* | 가상 머신 보호를 위한 가상 네트워크 구성 지침(Secure Virtual Network Configuration for Virtual Machine (VM) Protection). 네트워크 분리, 경로 이중화, 방화벽 배치와 트래픽 통제, 가상 머신 트래픽 모니터링 |
 | *NIST SP 800-215* | 클라우드·여러 사업장·원격 접근이 섞인 현대 기업망 보안 지침 |
 
 - SD-WAN, SASE, 분산 방화벽, 사설 VLAN, 가상 도메인은 업계에서 널리 쓰지만 단일 규격이 정의한 것이 아니다. 점검 보고서에는 제품의 실제 기능과 설정을 적는다.

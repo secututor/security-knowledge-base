@@ -2,14 +2,14 @@
 
 > 약어: OWASP=Open Worldwide Application Security Project, AISVS=Artificial Intelligence Security Verification Standard, ASVS=Application Security Verification Standard, NIST=미국 국립표준기술연구소, MITRE=미국 비영리 연구기관, ATLAS=Adversarial Threat Landscape for Artificial-Intelligence Systems, AI=Artificial Intelligence, LLM=Large Language Model, RAG=Retrieval-Augmented Generation, MCP=Model Context Protocol
 
-OWASP AISVS는 AI 시스템의 보안을 **검증할 수 있는 요구사항의 목록**으로 정리한 커뮤니티 표준이다. 이 문서는 AISVS가 어떤 구조로 되어 있고, 시스템의 위험에 맞는 검증 수준을 어떻게 고르고, 요구사항을 어떻게 점검 항목과 증거로 바꾸는지를 다룬다.
+OWASP AISVS는 AI 시스템의 보안을 **검증할 수 있는 요구사항의 목록**으로 정리한 커뮤니티 표준이다. 이 문서는 AISVS가 어떤 구조로 되어 있고, 시스템의 위험에 맞는 검증 수준(Verification Level)을 어떻게 고르고, 요구사항을 어떻게 점검 항목과 증거로 바꾸는지를 다룬다.
 위협 목록(OWASP Top 10 등)이 "무엇이 위험한가"를 알려 준다면, 검증 표준은 **"무엇을 갖추면 통제가 있다고 말할 수 있는가"** 를 알려 준다. 웹 애플리케이션에서 *OWASP Top 10*과 ASVS가 맺는 관계와 비슷하다 → [Security Requirements](../../security-fundamentals/secure-development/security-requirements.md).
 
 > 이 문서는 AISVS의 요구사항 원문을 옮기지 않는다. 개별 요구사항은 공식 저장소의 기준판 1.01 원문을 확인한다. 이 문서의 "점검 영역"과 판정 방법은 **이 지식베이스가 쓰는 평가 방법**이며 AISVS가 정의한 규칙이 아니다. AISVS 요구사항, 구현 권고, 조직이 정하는 필수 기준, 판정 방법을 서로 다른 것으로 구분해 쓴다 → [3.6](#36-네-가지-구분).
 
 ## 1. 개요 (What)
 
-AISVS는 AI 시스템이 갖춰야 할 보안 통제(Security Control)를 **시험·검토로 확인할 수 있는 문장**(요구사항)으로 나열하고, 요구사항마다 어느 수준의 시스템에서 요구되는지를 구분한다. 평가자는 이를 점검표로 삼아 "충족·미충족·해당 없음"을 증거와 함께 판정할 수 있다.
+AISVS는 AI 시스템이 갖춰야 할 보안 통제(Security Control)를 **시험·검토로 확인할 수 있는 문장**(요구사항)으로 나열하고, 요구사항마다 어느 수준의 시스템에서 요구되는지를 구분한다. 평가자는 이를 점검표로 삼아 "충족·미충족·해당 없음(N/A:Not Applicable)"을 증거와 함께 판정할 수 있다.
 
 비유하면 건축의 **시방서와 검수 기준**이다. "튼튼하게 지을 것"이라는 말은 확인할 수 없지만, "내력벽은 이 두께 이상, 이 시험을 통과할 것"이라는 문장은 확인할 수 있다. AISVS는 AI 시스템의 보안을 후자의 형태로 쓰려는 시도다. 다만 시방서가 있다고 건물이 안전해지는 것은 아니듯, **요구사항을 충족했다는 판정은 시험한 범위와 증거 안에서만 의미가 있다.**
 
@@ -27,9 +27,9 @@ AISVS는 AI 시스템이 갖춰야 할 보안 통제(Security Control)를 **시�
 
 | 자료 | 성격 | 평가에서의 쓰임 |
 |------|------|--------------|
-| OWASP Top 10 for LLM Applications 2026 | 대표 위험의 인식 문서 | 범위 누락 점검, 발견사항 분류 |
+| OWASP Top 10 for LLM Applications 2026 | 대표 위험의 인식 문서(Awareness Document) | 범위 누락 점검, 발견사항(Finding) 분류 |
 | OWASP AISVS 1.01 | 검증 요구사항 | 통과·미통과를 판정하는 기준 |
-| MITRE ATLAS | 공격 전술·기법 지식베이스 | 시험 시나리오, 공격 경로 서술 |
+| MITRE ATLAS | 공격 전술·기법(Tactics and Techniques) 지식베이스 | 시험 시나리오, 공격 경로 서술 |
 | *NIST AI RMF 1.0* | 위험 관리(Risk Management) 틀 | 위험 관리 체계와 측정 → [AI Security Assessment Fundamentals](ai-security-assessment-fundamentals.md) |
 
 - 한 자료가 다른 자료를 대신하지 않는다. AISVS의 요구사항을 모두 충족해도 일반 웹·API·클라우드 보안 통제가 대신 충족되지는 않고, 위협 모델링(Threat Modeling)으로 찾은 시스템 고유 위협이 요구사항에 없을 수도 있다.
@@ -62,7 +62,7 @@ flowchart LR
 - AISVS는 커뮤니티가 개발하는 표준이며 ISO/IEC·NIST가 제정한 국제표준이 아니다. 개발 중인 후속 판은 기준판에서 제외한다.
 - **AISVS는 거버넌스·위험 관리 프레임워크가 아니라 AI 시스템의 테스트 가능한 보안 요구사항 목록이다.** 위험 평가(Risk Assessment)와 수준 선택은 조직의 몫이다.
 - **AISVS 사용 지침은 대응하는 수준의 OWASP ASVS 검증을 함께 수행하는 것을 전제로 한다.** AISVS만으로 애플리케이션 전체의 보안을 검증하는 독립 체계가 아니다 → [Security Requirements](../../security-fundamentals/secure-development/security-requirements.md).
-- **AISVS 자체는 인증 제도, 인증기관, 인증서 발급 절차, 공식 인증 등급을 정의하지 않는다.** "AISVS를 충족한다"는 말은 공식 인증 상태가 아니라, 평가 대상·범위·AISVS 판·적용 수준·평가자·평가 방법과 증거를 밝힌 평가 결과로 표현한다.
+- **AISVS 자체는 인증 제도(Certification Scheme), 인증기관(Certification Body), 인증서 발급 절차, 공식 인증 등급을 정의하지 않는다.** "AISVS를 충족한다"는 말은 공식 인증 상태가 아니라, 평가 대상·범위·AISVS 판·적용 수준·평가자·평가 방법과 증거를 밝힌 평가 결과로 표현한다.
 
 ### 3.2 AISVS 장과 점검 영역
 
@@ -83,7 +83,7 @@ AISVS 1.01의 12개 장을 이 지식베이스의 점검 영역과 문서에 대
 | Adversarial Robustness | 적대적 견고성 | 회피·추출·추론(Inference) 공격 방어 | [ML Security](../ml-security/README.md) |
 | Monitoring, Logging & Anomaly Detection | 모니터링·기록·이상 탐지 | 프롬프트·도구 호출(Tool Calling) 기록, 이상 사용 탐지 | [Security Logging](../../security-fundamentals/security-operations/security-logging.md) |
 
-- **장에 없는 영역을 억지로 넣지 않는다.** 사람 감독은 독립된 장이 아니라 주로 오케스트레이션 장의 승인·고위험 작업·중단 관련 요구사항에 걸쳐 있다 → [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md). 프라이버시와 기밀성(Confidentiality) 보호도 한 장이 아니라 접근 통제·메모리·출력 통제 등 여러 장의 요구사항과 이어지므로, 적대적 견고성 장 하나로 대표하지 않는다 → [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md).
+- **장에 없는 영역을 억지로 넣지 않는다.** 사람 감독(Human Oversight)은 독립된 장이 아니라 주로 오케스트레이션 장의 승인·고위험 작업·중단 관련 요구사항에 걸쳐 있다 → [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md). 프라이버시와 기밀성(Confidentiality) 보호도 한 장이 아니라 접근 통제·메모리·출력 통제 등 여러 장의 요구사항과 이어지므로, 적대적 견고성 장 하나로 대표하지 않는다 → [Sensitive Information Disclosure](../llm-security/sensitive-information-disclosure.md).
 - **장의 범위를 넓혀 쓰지 않는다.** 학습 데이터 장은 데이터의 무결성과 추적성에 초점을 두며 데이터 거버넌스 전체를 포괄하지 않는다. MCP 장은 MCP 연결에 해당하며 모든 외부 도구 연결이나 자체 API 프로토콜을 포괄하지 않는다.
 - 이 지식베이스의 [점검표](ai-security-checklist.md)는 13개 실무 영역으로 항목을 묶고, 영역마다 대응하는 장을 밝힌다.
 
@@ -155,8 +155,8 @@ AISVS 요구사항과 OWASP Top 10, ATLAS 기법은 **서로 일대일로 대응
 | LLM10 Improper Output Handling | 모델 동작·출력 통제 | 입력 검증, 에이전트 행동 통제, MCP 연결 |
 
 - 프롬프트 인젝션(LLM01)은 입력 검증만의 문제가 아니다. 검색 결과(메모리·벡터 저장소), 에이전트 내부 컨텍스트(에이전트 행동 통제), 도구 응답(MCP 연결)이 다시 모델로 들어오는 경로와 권한 있는 행위의 통제도 본다.
-- 소비 제한(LLM06)에서는 사용량을 탐지하는 모니터링보다 한도를 넘으면 실제로 추론·실행을 중지하는 집행 통제가 중심이다. 오정보(LLM07)는 모든 오정보가 보안 취약점(Vulnerability)은 아니므로, 악의적 입력에 의한 조작이나 안전 통제 우회, 중요한 의사결정에서의 검증 실패처럼 보안 위험과 연결되는 경우를 구분해 본다. 민감 정보 노출(LLM02)은 출력 필터만으로 막지 못하며, 사용자 권한에 따른 검색·응답 제한도 확인한다. 숨은 컨텍스트 노출(LLM08)은 시스템 지시 유출만이 아니라 검색·메모리·도구 응답을 통한 비공개 컨텍스트 노출까지 범위를 정해 본다.
-- *NIST AI RMF 1.0*의 측정 기능은 평가 방법·지표·시험을 정하는 틀이고, *NIST SP 800-53A Rev. 5*는 통제를 평가하는 절차(검토·면담·시험)의 일반 방법이다. AISVS 요구사항을 확인할 때 이 평가 방법을 같이 쓸 수 있다.
+- 소비 제한(LLM06)에서는 사용량을 탐지하는 모니터링보다 한도를 넘으면 실제로 추론·실행을 중지하는 집행 통제가 중심이다. 오정보(LLM07)는 모든 오정보가 보안 취약점(Vulnerability)은 아니므로, 악의적 입력에 의한 조작이나 안전 통제 우회, 중요한 의사결정에서의 검증 실패처럼 보안 위험과 연결되는 경우를 구분해 본다. 민감 정보 노출(LLM02)은 출력 필터만으로 막지 못하며, 사용자 권한에 따른 검색·응답 제한도 확인한다. 숨은 컨텍스트 노출(LLM08)은 시스템 지시(System Prompt) 유출만이 아니라 검색·메모리·도구 응답을 통한 비공개 컨텍스트 노출까지 범위를 정해 본다.
+- *NIST AI RMF 1.0*의 측정 기능(Measure Function)은 평가 방법·지표·시험을 정하는 틀이고, *NIST SP 800-53A Rev. 5*는 통제를 평가하는 절차(검토·면담·시험(Examine, Interview, Test))의 일반 방법이다. AISVS 요구사항을 확인할 때 이 평가 방법을 같이 쓸 수 있다.
 
 ### 3.6 네 가지 구분
 
@@ -203,7 +203,7 @@ AISVS 요구사항과 OWASP Top 10, ATLAS 기법은 **서로 일대일로 대응
 | 검색(RAG) | 메모리·임베딩·벡터 저장소·접근 통제·입력 검증 |
 | 도구 호출·에이전트 | 에이전트 행동 통제·도구 연결 프로토콜·접근 통제·사람 감독 |
 | 사용자에게 출력 표시 | 모델 동작·출력 통제 |
-| 판별형 ML 서비스 | 적대적 견고성·모델 수명주기·데이터 거버넌스 |
+| 판별형(Discriminative) ML 서비스 | 적대적 견고성·모델 수명주기·데이터 거버넌스 |
 
 ### 5.2 수준 결정 기록 양식
 
@@ -238,7 +238,7 @@ AISVS 요구사항과 OWASP Top 10, ATLAS 기법은 **서로 일대일로 대응
 | OWASP Top 10 for LLM Applications 2026 | 위험 범주와 대응 방향 |
 | OWASP ASVS | 웹 애플리케이션 검증 표준(구조 비교) |
 | *NIST AI RMF 1.0* | 측정 기능과 위험 관리 |
-| *NIST SP 800-53A Rev. 5* | 통제 평가 절차(검토·면담·시험) |
+| *NIST SP 800-53A Rev. 5* | 통제 평가(Control Assessment) 절차(검토·면담·시험) |
 
 ## 관련 문서
 

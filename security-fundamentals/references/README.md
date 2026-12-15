@@ -11,12 +11,12 @@ Security Fundamentals의 여러 하위영역이 함께 인용하는 표준·자�
 
 | 발행 체계 | 문서 종류 | 지위 표기 | 읽는 법 |
 |-----------|-----------|-----------|---------|
-| NIST | FIPS, SP, IR, CSWP | Final / Draft(Initial Public Draft 등) | FIPS는 NIST가 개발하고 미국 상무부 장관이 승인하는 연방 정보처리 표준이다. 모든 FIPS가 모든 연방 기관에 의무인 것은 아니며, 적용 범위와 의무 여부는 각 FIPS의 적용 조항을 따른다(국가안보시스템(NSS:National Security Systems)은 별도 체계). SP는 NIST의 기술 지침·권고·연구 문서 시리즈로 FIPS와 구별되지만, 법률·정책·계약이 특정 SP의 적용을 요구할 수 있다. 민간 조직도 참고한다. Draft는 최종판이 아니다 |
-| IETF | RFC, Internet-Draft | Standards Track(Proposed Standard·Internet Standard), Informational, Experimental, BCP, Historic | 발행된 RFC라고 모두 표준은 아니다. Standards Track의 성숙도는 *RFC 6410*에 따라 Proposed Standard와 Internet Standard 두 단계다. Informational·Experimental은 RFC로 정식 발행될 수 있는 비표준 트랙 문서이며 그 자체로 Internet Standard 지위를 갖지 않는다. Internet-Draft는 RFC 발행 전의 작업 문서로 정식 RFC가 아니며 바뀌거나 철회될 수 있다 |
+| NIST | FIPS, SP, IR, CSWP | Final / Draft(Initial Public Draft 등) | FIPS는 NIST가 개발하고 미국 상무부 장관이 승인하는 연방 정보처리 표준(Federal Information Processing Standards)이다. 모든 FIPS가 모든 연방 기관에 의무인 것은 아니며, 적용 범위와 의무 여부는 각 FIPS의 적용 조항(Applicability section)을 따른다(국가안보시스템(NSS:National Security Systems)은 별도 체계). SP는 NIST의 기술 지침·권고·연구 문서 시리즈로 FIPS와 구별되지만, 법률·정책·계약이 특정 SP의 적용을 요구할 수 있다. 민간 조직도 참고한다. Draft는 최종판이 아니다 |
+| IETF | RFC, Internet-Draft | Standards Track(Proposed Standard·Internet Standard), Informational, Experimental, BCP, Historic | 발행된 RFC라고 모두 표준은 아니다. Standards Track의 성숙도(Maturity Level)는 *RFC 6410*에 따라 Proposed Standard와 Internet Standard 두 단계다. Informational·Experimental은 RFC로 정식 발행될 수 있는 비표준 트랙 문서(Non-Standards-Track Document)이며 그 자체로 Internet Standard 지위를 갖지 않는다. Internet-Draft는 RFC 발행 전의 작업 문서로 정식 RFC가 아니며 바뀌거나 철회될 수 있다 |
 | ISO/IEC | 국제표준(IS), 기술 시방서(TS) | 판 연도(예: `:2022`) | 유료 표준이다. 판에 따라 통제 구조가 달라지면 판을 함께 적는다 |
 | 3GPP | TS, TR | Release·Version | 이 지식베이스는 *3GPP TS 33.501 V19.7.0 (Release 19)*를 기준판으로 쓴다. 기준판은 최신판과 다를 수 있다 |
 | W3C·OASIS·OpenID·FIDO | Recommendation·Standard·Final, Working Draft·Candidate Recommendation | 발행 기관의 성숙도 단계 | W3C Working Draft는 검토와 개발이 진행 중인 초안이고, Candidate Recommendation은 기술적 완성도를 갖추고 폭넓은 검토와 구현 경험을 모으는 후보 단계다. 두 단계 모두 W3C Recommendation으로 최종 승인된 상태는 아니다. 공식 기관이 공개한 문서라도 초안·후보 단계면 최종 표준과 지위가 다르다 |
-| OWASP·MITRE·FIRST·CISA | 위험 목록, 검증 기준, 지식베이스, 점수 체계, 권고 | 판(예: Top 10:2025) 또는 지속 갱신 | 공식 표준 기구의 표준이 아니라 공동체·기관의 자료다. 판에 따라 항목 번호가 달라지면 판을 함께 적는다 |
+| OWASP·MITRE·FIRST·CISA | 위험 목록, 검증 기준, 지식베이스, 점수 체계(Scoring System), 권고 | 판(예: Top 10:2025) 또는 지속 갱신 | 공식 표준 기구의 표준이 아니라 공동체·기관의 자료다. 판에 따라 항목 번호가 달라지면 판을 함께 적는다 |
 
 - 표준이 기능을 정의한다고 해서 모든 제품과 서비스가 그 기능을 쓰는 것은 아니다. 각 문서는 표준의 정의와 실제 구현을 구분한다.
 - 표준의 강제력은 관할 법령, 계약, 인증 제도, 조직의 채택에 따라 달라진다. 지침도 법률·정책·계약이 요구하면 의무가 되므로, 문서 종류만 보고 강제력을 판단하지 않는다.
@@ -40,7 +40,7 @@ Security Fundamentals의 여러 하위영역이 함께 인용하는 표준·자�
 | *ISO 31000* | Risk management — Guidelines | 국제표준(유료). 위험 관리 지침으로 인증 목적에 쓰지 않음 | Threat Modeling · Governance, Risk & Compliance | [ISO](https://www.iso.org/standard/31000) |
 | *ISO 22301* | Business continuity management systems — Requirements | 국제표준(유료). BCMS(Business Continuity Management System) 요구사항으로 인증 기준이 됨 | Business Continuity | [ISO](https://www.iso.org/standard/22301) |
 
-- 요구사항을 정하는 표준과 지침을 주는 표준은 다르다. ISO는 조직을 직접 인증하지 않으며, 독립 인증기관이 *ISO/IEC 27001*·*ISO 22301* 같은 요구사항 표준을 기준으로 적합성을 평가하고 인증서를 발급한다.
+- 요구사항을 정하는 표준과 지침을 주는 표준은 다르다. ISO는 조직을 직접 인증하지 않으며, 독립 인증기관(Independent Certification Body)이 *ISO/IEC 27001*·*ISO 22301* 같은 요구사항 표준을 기준으로 적합성(Conformity)을 평가하고 인증서를 발급한다.
 
 ### 2.2 아키텍처·신원·운영 지침 (NIST SP)
 
@@ -102,17 +102,17 @@ Security Fundamentals의 여러 하위영역이 함께 인용하는 표준·자�
 |------|------|------|--------------------|-----------|
 | OWASP Top 10:2025 | 웹 애플리케이션 보안 위험 목록 | 정식판 | Web & Application Security · Access Control · PKI & Identity | [OWASP](https://top10.owasp.org/2025/) |
 | OWASP API Security Top 10 2023 | API 보안 위험 목록 | 정식판 | Web & Application Security · Access Control · PKI & Identity | [OWASP](https://api-security.owasp.org/editions/2023/en/0x00-header/) |
-| OWASP ASVS | Application Security Verification Standard | 5.0 안정판 | Web & Application Security · Secure Development | [OWASP](https://asvs.owasp.org/) |
+| OWASP ASVS | Application Security Verification Standard | 5.0 안정판(Stable Release) | Web & Application Security · Secure Development | [OWASP](https://asvs.owasp.org/) |
 | OWASP WSTG | Web Security Testing Guide | 4.2 안정판(5.0은 개발 중) | Web & Application Security · Secure Development | [OWASP](https://owasp.org/projects/web-security-testing-guide) |
 | OWASP Cheat Sheet Series | 주제별 방어 구현 지침 모음 | 지속 갱신 | Web & Application Security · Secure Development · Security Operations | [OWASP](https://cheatsheetseries.owasp.org/) |
 | OWASP SAMM | Software Assurance Maturity Model | — | Secure Development | [OWASP](https://owaspsamm.org/) |
-| MITRE ATT&CK | 실제 관찰된 공격자 행동의 전술·기법 지식베이스 | 지속 갱신 | Threat Modeling · Security Operations · Access Control · PKI & Identity | [MITRE](https://attack.mitre.org/) |
-| MITRE CWE | Common Weakness Enumeration (소프트웨어·하드웨어 결함 유형) | 지속 갱신 | Secure Development · Web & Application Security | [MITRE](https://cwe.mitre.org/) |
+| MITRE ATT&CK | 실제 관찰된 공격자 행동의 전술·기법(Tactics and Techniques) 지식베이스 | 지속 갱신 | Threat Modeling · Security Operations · Access Control · PKI & Identity | [MITRE](https://attack.mitre.org/) |
+| MITRE CWE | Common Weakness Enumeration (소프트웨어·하드웨어 결함 유형(Weakness Type)) | 지속 갱신 | Secure Development · Web & Application Security | [MITRE](https://cwe.mitre.org/) |
 | MITRE CAPEC | Common Attack Pattern Enumeration and Classification (공격 패턴) | 지속 갱신 | Threat Modeling · Web & Application Security | [MITRE](https://capec.mitre.org/) |
-| MITRE D3FEND | 사이버 방어 기술·대응 기법과 공격 기법의 관계를 구조화한 대응책 지식 그래프. 대응책을 처방하거나 효과·우선순위를 평가하지 않음 | 지속 갱신 | Security Operations | [MITRE](https://d3fend.mitre.org/) |
+| MITRE D3FEND | 사이버 방어 기술·대응 기법과 공격 기법의 관계를 구조화한 대응책 지식 그래프(Countermeasure Knowledge Graph). 대응책을 처방하거나 효과·우선순위를 평가하지 않음 | 지속 갱신 | Security Operations | [MITRE](https://d3fend.mitre.org/) |
 | MITRE ATLAS | AI 시스템 대상 공격 전술·기법 지식베이스 | 지속 갱신 | Threat Modeling | [MITRE](https://atlas.mitre.org/) |
 | FIRST CVSS v4.0 | Common Vulnerability Scoring System (취약점 심각도) | v4.0 | Threat Modeling | [FIRST](https://www.first.org/cvss/v4.0/) |
-| FIRST EPSS | Exploit Prediction Scoring System. 공개된 CVE(Common Vulnerabilities and Exposures)가 앞으로 30일 안에 실제 환경에서 악용될 확률을 0~1로 추정하는 데이터 기반 예측 모델(악용 가능성(Exploitability) 예측). 자산 중요도·잠재 피해·보완 통제를 반영한 종합 위험 점수가 아님 | 매일 갱신 | Threat Modeling | [FIRST](https://www.first.org/epss/) |
+| FIRST EPSS | Exploit Prediction Scoring System. 공개된 CVE(Common Vulnerabilities and Exposures)가 앞으로 30일 안에 실제 환경에서(in the wild) 악용될 확률을 0~1로 추정하는 데이터 기반 예측 모델(악용 가능성(Exploitability) 예측). 자산 중요도·잠재 피해·보완 통제(Compensating Control)를 반영한 종합 위험 점수가 아님 | 매일 갱신 | Threat Modeling | [FIRST](https://www.first.org/epss/) |
 | CISA KEV | Known Exploited Vulnerabilities Catalog (실제 악용 확인 취약점 목록) | 지속 갱신 | Threat Modeling · Security Operations | [CISA](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) |
 | CISA Secure by Design | 제조사 책임 중심의 안전한 설계 원칙 | — | Secure Development · Security Architecture | [CISA](https://www.cisa.gov/securebydesign) |
 

@@ -33,7 +33,7 @@ flowchart LR
     T --- A["공격자 행동·기법<br>MITRE ATLAS"]
 ```
 
-텍스트 설명: 법·규제는 관할과 의무 주체가 정해진 법적 의무를 준다. 관리체계 표준·위험 관리 프레임워크와 보안 개발 지침(*NIST SP 800-218A*), 정부 기관 공동 지침은 조직이 AI 위험을 다루고 시스템을 안전하게 만드는 틀과 권고를 준다. *NIST AI 100-2 E2025*는 공격과 완화를 분류하는 용어를, *NIST SP 1270*은 편향의 개념과 관리 접근을 다루는 연구 보고서다. OWASP Top 10은 대표 위험을 알리는 목록을, OWASP AISVS는 점검할 수 있는 기술 요구사항을, MITRE ATLAS는 공격자의 실제 전술·기법과 사례를 준다. 이 구분은 자료의 주된 역할을 설명하려는 지식베이스의 분류이며, 자료가 한 역할만 한다는 뜻이 아니다(예: *NIST AI 100-2 E2025*는 분류와 완화를 함께 다룬다). 선은 자료가 서로 이어져 쓰인다는 뜻이며 상하 위계나 대응 관계를 뜻하지 않는다.
+텍스트 설명: 법·규제는 관할과 의무 주체가 정해진 법적 의무를 준다. 관리체계(Management System) 표준·위험 관리 프레임워크(Risk Management Framework)와 보안 개발 지침(*NIST SP 800-218A*), 정부 기관 공동 지침은 조직이 AI 위험을 다루고 시스템을 안전하게 만드는 틀과 권고를 준다. *NIST AI 100-2 E2025*는 공격과 완화를 분류하는 용어를, *NIST SP 1270*은 편향의 개념과 관리 접근을 다루는 연구 보고서다. OWASP Top 10은 대표 위험을 알리는 목록을, OWASP AISVS는 점검할 수 있는 기술 요구사항을, MITRE ATLAS는 공격자의 실제 전술·기법(Tactics and Techniques)과 사례를 준다. 이 구분은 자료의 주된 역할을 설명하려는 지식베이스의 분류이며, 자료가 한 역할만 한다는 뜻이 아니다(예: *NIST AI 100-2 E2025*는 분류와 완화를 함께 다룬다). 선은 자료가 서로 이어져 쓰인다는 뜻이며 상하 위계나 대응 관계를 뜻하지 않는다.
 
 - **자료마다 역할이 다르다.** 위험 목록은 판정 기준이 아니고, 공격 기법 지식베이스는 완전한 목록이 아니며, 검증 요구사항은 법적 지위를 갖지 않는다. 한 자료가 다른 자료를 대신하지 않는다 → [AI Attack Surface & Threat Model 3.4 위협 프레임워크의 역할](../fundamentals/ai-attack-surface-threat-model.md#34-위협-프레임워크의-역할).
 - **분류 체계끼리 일대일로 대응시키지 않는다.** OWASP 위험 항목, ATLAS 기법, CWE 결함 유형은 서로 다른 축이다. 같은 OWASP 안에서도 LLM Top 10과 Agentic Top 10은 다대다 관계다. 한 사례를 여러 항목에 연결할 때는 각각이 원인·경로·결과 중 무엇에 해당하는지 밝힌다.
@@ -46,9 +46,9 @@ flowchart LR
 
 | 자료 | 역할 | 지위 | 주요 인용 하위 영역 | 공식 링크 |
 |------|------|------|----------------|-----------|
-| OWASP Top 10 for LLM Applications | LLM 애플리케이션의 대표 보안 위험을 알리는 인식 문서. 위험마다 설명·공격 사례·완화 방안을 둔다. 모든 위험의 완전한 목록이나 인증 기준이 아니다. 판마다 항목의 순서·명칭이 달라 ID는 판과 함께 쓴다(예: LLM01:2026) | 커뮤니티 지침, 기준판 2026 | [LLM Security](../llm-security/README.md), [AI Security Assessment](../ai-security-assessment/README.md) | [OWASP GenAI Security Project](https://genai.owasp.org/) |
-| OWASP Top 10 for Agentic Applications | 에이전트의 자율적 목표 수행, 도구 사용, 권한 위임, 메모리, 에이전트 간 통신에서 생기는 위험(도구 오용, 신원(Identity)·권한 남용, 에이전트 공급망(Supply Chain), 메모리·컨텍스트 오염, 에이전트 간 통신 등)을 따로 분류한 목록. LLM Top 10과 서로 연관되지만 위험 범위와 분류 기준이 달라 일대일이 아니라 다대다 관계다. 완전한 위험 목록이나 강제 기준이 아니다 | 커뮤니티 지침 | [LLM Security](../llm-security/README.md), [AI Security Assessment](../ai-security-assessment/README.md) | [OWASP GenAI Security Project](https://genai.owasp.org/) |
-| OWASP AISVS | AI 시스템의 수명주기 전반(학습 데이터(Training Data)·모델 개발, 배포·에이전트 구성, 모니터링·폐기)에 적용할 수 있는 테스트 가능한 기술적 보안 요구사항 카탈로그. 요구사항을 영역별로 묶고 각 요구사항에 검증 수준을 부여한다. 검증 수준은 조직이 시스템의 위험과 보증 수준에 맞춰 고르는 기준이며 법률상의 위험 등급과 같은 개념이 아니다. 장·요구사항 이름은 원문과 대조해 인용하고, 이 지식베이스는 개별 요구사항 ID를 쓰지 않는다. 법적 지위나 국제표준과 같은 지위를 갖지 않으며 정부 인증 기준도 아니다 | 커뮤니티 검증 표준, 기준판 1.01(정식 발표판) | [AI Security Assessment](../ai-security-assessment/README.md), [AI Infrastructure Security](../ai-infrastructure-security/README.md) | [GitHub](https://github.com/OWASP/AISVS) |
+| OWASP Top 10 for LLM Applications | LLM 애플리케이션의 대표 보안 위험을 알리는 인식 문서(Awareness Document). 위험마다 설명·공격 사례·완화 방안을 둔다. 모든 위험의 완전한 목록이나 인증 기준이 아니다. 판마다 항목의 순서·명칭이 달라 ID는 판과 함께 쓴다(예: LLM01:2026) | 커뮤니티 지침, 기준판 2026 | [LLM Security](../llm-security/README.md), [AI Security Assessment](../ai-security-assessment/README.md) | [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| OWASP Top 10 for Agentic Applications | 에이전트의 자율적 목표 수행, 도구 사용, 권한 위임, 메모리, 에이전트 간 통신(Inter-Agent Communication)에서 생기는 위험(도구 오용(Tool Misuse), 신원(Identity)·권한 남용, 에이전트 공급망(Supply Chain), 메모리·컨텍스트 오염(Memory and Context Poisoning), 에이전트 간 통신 등)을 따로 분류한 목록. LLM Top 10과 서로 연관되지만 위험 범위와 분류 기준이 달라 일대일이 아니라 다대다 관계다. 완전한 위험 목록이나 강제 기준이 아니다 | 커뮤니티 지침 | [LLM Security](../llm-security/README.md), [AI Security Assessment](../ai-security-assessment/README.md) | [OWASP GenAI Security Project](https://genai.owasp.org/) |
+| OWASP AISVS | AI 시스템의 수명주기 전반(학습 데이터(Training Data)·모델 개발, 배포·에이전트 구성, 모니터링·폐기)에 적용할 수 있는 테스트 가능한 기술적 보안 요구사항 카탈로그. 요구사항을 영역별로 묶고 각 요구사항에 검증 수준(Verification Level)을 부여한다. 검증 수준은 조직이 시스템의 위험과 보증 수준에 맞춰 고르는 기준이며 법률상의 위험 등급과 같은 개념이 아니다. 장·요구사항 이름은 원문과 대조해 인용하고, 이 지식베이스는 개별 요구사항 ID를 쓰지 않는다. 법적 지위나 국제표준과 같은 지위를 갖지 않으며 정부 인증 기준도 아니다 | 커뮤니티 검증 표준, 기준판 1.01(정식 발표판) | [AI Security Assessment](../ai-security-assessment/README.md), [AI Infrastructure Security](../ai-infrastructure-security/README.md) | [GitHub](https://github.com/OWASP/AISVS) |
 | OWASP Machine Learning Security Top 10 | 머신러닝 시스템의 대표 보안 위험을 알리는 인식 문서 | 커뮤니티 지침, 판 고정 안 함 | [ML Security](../ml-security/README.md) | [OWASP](https://owasp.org/www-project-machine-learning-security-top-10/) |
 
 - 일반 웹 위험 목록(OWASP Top 10:2025)·검증 표준(OWASP ASVS)은 [Web & Application Security](../../security-fundamentals/web-app-security/README.md)에서 다룬다.
@@ -66,10 +66,10 @@ flowchart LR
 
 | 자료 | 역할 | 지위 | 주요 인용 하위 영역 | 공식 링크 |
 |------|------|------|----------------|-----------|
-| *NIST AI RMF 1.0*(*NIST AI 100-1*) | AI 위험 관리 프레임워크. Govern·Map·Measure·Manage 네 기능으로 위험 관리를 정리하고, 신뢰할 수 있는 AI의 특성을 정의한다. AI 위험을 사회기술적 위험으로 보며, 자체 적합성 인증 제도가 없다 | 자발적 프레임워크 | [AI Governance & Risk](../ai-governance/README.md), [AI Security Fundamentals](../fundamentals/README.md) | [NIST](https://www.nist.gov/itl/ai-risk-management-framework) |
-| *NIST AI 600-1* | *NIST AI RMF 1.0*을 생성형 AI(Generative AI)에 적용하기 위한 분야 공통 프로파일이자 보완 자료. 생성형 AI 특유의 위험을 식별하고 위험 관리 조치를 제안한다. *NIST AI RMF 1.0*을 대체하지 않는다 | 프로파일 | [AI Governance & Risk](../ai-governance/README.md), [LLM Security](../llm-security/README.md) | [NIST](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) |
-| *NIST AI 100-2 E2025* | 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어. 예측형 AI와 생성형 AI를 구분해 공격 유형(회피·포이즈닝·프라이버시 공격, 생성형 AI는 오용 포함)을 분류하고, 공격 목표, 공격자의 능력·지식, 수명주기 단계를 함께 분석한다. 생성형 AI에 대해서는 직접·간접 프롬프트 인젝션(Prompt Injection)과 에이전트 관련 공격·완화도 다룬다. 방어의 한계도 함께 적는다. 모든 공격을 망라한 완결 목록이 아니라 향후 표준·실무 지침을 위한 공통 분류·용어 기반이며, 공격자 행동을 단계별로 나열하는 ATLAS와 같은 종류의 자료가 아니다 | 분류·용어 자료(기술 보고서) | [ML Security](../ml-security/README.md), [LLM Security](../llm-security/README.md), [AI Security Fundamentals](../fundamentals/README.md) | [NIST CSRC](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) |
-| *NIST SP 800-218A* | 생성형 AI·이중 용도 파운데이션 모델(Foundation Model) 개발을 위한 SSDF(*NIST SP 800-218*) 커뮤니티 프로파일. SSDF를 대체하지 않고 함께 쓰며, AI 모델 개발에 필요한 보안 개발 실천을 보완한다 | 보안 개발 지침 | [AI Infrastructure Security](../ai-infrastructure-security/README.md) | [NIST CSRC](https://csrc.nist.gov/pubs/sp/800/218/a/final) |
+| *NIST AI RMF 1.0*(*NIST AI 100-1*) | AI 위험 관리 프레임워크. Govern·Map·Measure·Manage 네 기능으로 위험 관리를 정리하고, 신뢰할 수 있는 AI(Trustworthy AI)의 특성을 정의한다. AI 위험을 사회기술적(Socio-technical) 위험으로 보며, 자체 적합성 인증 제도가 없다 | 자발적 프레임워크 | [AI Governance & Risk](../ai-governance/README.md), [AI Security Fundamentals](../fundamentals/README.md) | [NIST](https://www.nist.gov/itl/ai-risk-management-framework) |
+| *NIST AI 600-1* | *NIST AI RMF 1.0*을 생성형 AI(Generative AI)에 적용하기 위한 분야 공통 프로파일(Cross-sectoral Profile)이자 보완 자료. 생성형 AI 특유의 위험을 식별하고 위험 관리 조치를 제안한다. *NIST AI RMF 1.0*을 대체하지 않는다 | 프로파일 | [AI Governance & Risk](../ai-governance/README.md), [LLM Security](../llm-security/README.md) | [NIST](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) |
+| *NIST AI 100-2 E2025* | 적대적 머신러닝(Adversarial Machine Learning)의 공격·완화 분류와 용어. 예측형 AI(Predictive AI)와 생성형 AI를 구분해 공격 유형(회피·포이즈닝·프라이버시 공격, 생성형 AI는 오용 포함)을 분류하고, 공격 목표(Attacker Goals and Objectives), 공격자의 능력·지식, 수명주기 단계를 함께 분석한다. 생성형 AI에 대해서는 직접·간접 프롬프트 인젝션(Prompt Injection)과 에이전트 관련 공격·완화도 다룬다. 방어의 한계도 함께 적는다. 모든 공격을 망라한 완결 목록이 아니라 향후 표준·실무 지침을 위한 공통 분류·용어 기반이며, 공격자 행동을 단계별로 나열하는 ATLAS와 같은 종류의 자료가 아니다 | 분류·용어 자료(기술 보고서) | [ML Security](../ml-security/README.md), [LLM Security](../llm-security/README.md), [AI Security Fundamentals](../fundamentals/README.md) | [NIST CSRC](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) |
+| *NIST SP 800-218A* | 생성형 AI·이중 용도 파운데이션 모델(Dual-Use Foundation Model) 개발을 위한 SSDF(*NIST SP 800-218*) 커뮤니티 프로파일(Community Profile). SSDF를 대체하지 않고 함께 쓰며, AI 모델 개발에 필요한 보안 개발 실천을 보완한다 | 보안 개발 지침 | [AI Infrastructure Security](../ai-infrastructure-security/README.md) | [NIST CSRC](https://csrc.nist.gov/pubs/sp/800/218/a/final) |
 | *NIST SP 1270* | AI 시스템의 편향(Bias)을 식별·이해·관리하기 위한 개념과 접근 방법을 제시하고, 관련 표준화의 기반을 논의하는 연구 보고서. 확립된 규범적 표준이나 인증 요구사항이 아니다 | 연구 보고서 | [AI Governance & Risk](../ai-governance/README.md) | [NIST](https://www.nist.gov/publications) |
 
 - *NIST SP 800-218*(SSDF), *NIST SP 800-61 Rev. 3*(사고 대응(Incident Response)), *NIST SP 800-115*(보안 시험), *NIST SP 800-88 Rev. 2*(매체 삭제(Media Sanitization)) 같은 일반 지침은 [Security Fundamentals References](../../security-fundamentals/references/README.md)를 따른다.
@@ -81,12 +81,12 @@ flowchart LR
 | 자료 | 역할 | 성격 | 주요 인용 문서 |
 |------|------|------|-------------|
 | *ISO/IEC 42001* | AI 관리체계(AIMS:AI Management System) 요구사항. 인증 기준이 된다. 인증이 법 준수를 자동으로 뜻하지 않는다 | 요구사항, 인증 가능 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
-| *ISO/IEC 42006* | *ISO/IEC 42001*에 따른 심사·인증을 수행하는 기관의 추가 요구사항. 조직이 아니라 인증기관을 대상으로 한다 | 인증기관 요구사항 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
+| *ISO/IEC 42006* | *ISO/IEC 42001*에 따른 심사·인증을 수행하는 기관의 추가 요구사항. 조직이 아니라 인증기관(Certification Body)을 대상으로 한다 | 인증기관 요구사항 | [*ISO/IEC 42001* AI Management System](../ai-governance/iso-iec-42001-ai-management-system.md) |
 | *ISO/IEC 42005* | AI 시스템이 개인·집단·사회에 미치는 영향의 평가 지침. 법적 영향 평가 의무와 구분된다 | 지침 | [AI Risk & Impact Assessment](../ai-governance/ai-risk-impact-assessment.md) |
 | *ISO/IEC 23894* | AI 위험 관리 지침. 인증 요구사항 표준이 아니다 | 지침 | [NIST AI Risk Management Framework](../ai-governance/nist-ai-rmf.md) |
 | *ISO/IEC 22989* | AI 개념과 용어(AI 시스템 수명주기(Lifecycle)의 개념과 단계 포함) | 개념·용어 | [AI & ML Fundamentals](../fundamentals/ai-ml-fundamentals.md), [AI System Architecture & Lifecycle](../fundamentals/ai-system-architecture-lifecycle.md) |
-| *ISO/IEC 5338* | AI 시스템 수명주기 프로세스. 머신러닝 기반과 휴리스틱 기반 시스템을 포함한다 | 프로세스 | [AI System Architecture & Lifecycle](../fundamentals/ai-system-architecture-lifecycle.md) |
-| *ISO/IEC 38507* | 조직의 AI 활용이 거버넌스에 미치는 영향과 통치기구의 감독 지침 | 거버넌스 지침 | [AI Governance Fundamentals](../ai-governance/ai-governance-fundamentals.md) |
+| *ISO/IEC 5338* | AI 시스템 수명주기 프로세스(Life Cycle Processes). 머신러닝 기반과 휴리스틱 기반 시스템을 포함한다 | 프로세스 | [AI System Architecture & Lifecycle](../fundamentals/ai-system-architecture-lifecycle.md) |
+| *ISO/IEC 38507* | 조직의 AI 활용이 거버넌스에 미치는 영향과 통치기구(Governing Body)의 감독 지침 | 거버넌스 지침 | [AI Governance Fundamentals](../ai-governance/ai-governance-fundamentals.md) |
 | *ISO/IEC 8183* | AI 시스템 수명주기 전반의 데이터 수명주기(Data Lifecycle, 획득·생성·개발·배포·유지보수·폐기) 프레임워크 | 프레임워크 | [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md) |
 | *ISO/IEC 5259* 시리즈 | 분석·머신러닝(ML)용 데이터 품질 시리즈. Part 1 개요·용어·사례, Part 2 데이터 품질 측정, Part 3 데이터 품질 관리 요구사항·지침, Part 4 데이터 품질 프로세스 프레임워크, Part 5 데이터 품질 거버넌스 프레임워크. 별도의 기술 보고서인 *ISO/IEC TR 5259-6*은 데이터 품질 시각화 프레임워크를 다룬다(Part 1~5와 문서 유형이 다름) | 시리즈(국제표준 Part 1~5, 기술 보고서 Part 6) | [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md) |
 
@@ -114,9 +114,9 @@ flowchart LR
 
 | 자료 | 역할 | 주요 인용 문서 |
 |------|------|-------------|
-| EU AI Act(*Regulation (EU) 2024/1689*) | EU의 법적 구속력이 있는 위험 기반 AI 규정. 적용 대상과 의무 주체(제공자·배포자 등)는 적용 범위 조항의 조건으로 판단한다 | [AI Regulation Landscape](../ai-governance/ai-regulation-landscape.md) |
+| EU AI Act(*Regulation (EU) 2024/1689*) | EU의 법적 구속력이 있는 위험 기반(Risk-based) AI 규정. 적용 대상과 의무 주체(제공자(Provider)·배포자(Deployer) 등)는 적용 범위 조항의 조건으로 판단한다 | [AI Regulation Landscape](../ai-governance/ai-regulation-landscape.md) |
 | 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법」(약칭 인공지능기본법, 대한민국) | 인공지능사업자를 인공지능개발사업자와 인공지능이용사업자로 구분하고, 사업자의 역할과 인공지능의 용도·영향(고영향 인공지능, 생성형 인공지능 등)에 따라 의무를 정한다. 국가·지방자치단체, 이용자, 영향받는 자도 법의 적용·보호 체계에 들어간다. EU AI Act의 역할 체계와 일대일로 대응시키지 않는다 | [AI Regulation Landscape](../ai-governance/ai-regulation-landscape.md) |
-| GDPR 등 각 관할의 개인정보 보호법 | 학습·운영 데이터의 처리 근거와 정보 주체(Data Subject) 권리. GDPR은 컨트롤러와 프로세서의 법적 지위와 직접 의무를 구분하며, 다른 관할의 법이 같은 체계를 갖는다고 일반화하지 않는다 | [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md), [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md) |
+| GDPR 등 각 관할의 개인정보 보호법 | 학습·운영 데이터의 처리 근거(Lawful Basis)와 정보 주체(Data Subject) 권리. GDPR은 컨트롤러와 프로세서의 법적 지위와 직접 의무를 구분하며, 다른 관할의 법이 같은 체계를 갖는다고 일반화하지 않는다 | [AI Data, Privacy & IP Governance](../ai-governance/ai-data-privacy-ip-governance.md), [Privacy](../../security-fundamentals/governance-risk-compliance/privacy.md) |
 
 - 법은 관할·적용 대상·의무 주체를 붙여 인용한다. 이 정의집은 법적 판단을 하지 않는다.
 

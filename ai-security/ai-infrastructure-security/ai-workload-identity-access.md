@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, LLM=Large Language Model, API=Application Programming Interface, M2M=Machine-to-Machine, TLS=Transport Layer Security, mTLS=mutual TLS, JWT=JSON Web Token, SPIFFE=Secure Production Identity Framework for Everyone, RBAC=Role-Based Access Control, ABAC=Attribute-Based Access Control, PBAC=Policy-Based Access Control, JIT=Just-in-Time, MFA=Multi-Factor Authentication, SSO=Single Sign-On, IdP=Identity Provider, MCP=Model Context Protocol, NIST=미국 국립표준기술연구소, SP=Special Publication, IETF=인터넷 표준화 기구, RFC=IETF 표준 문서, OWASP=Open Worldwide Application Security Project
 
-AI 시스템에서 **사람이 아닌 주체(학습 작업, 파이프라인, 모델 서버, 에이전트, 도구)** 가 어떤 신원(Identity)으로 인증하고, 어떤 권한으로 무엇에 접근하며, 그 행위를 어떻게 추적하는지 설명하는 문서다. 워크로드 신원(Workload Identity)의 일반 원리는 [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)에, 클라우드의 신원·정책 구조는 [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md)와 [Cloud Federation & Workload Identity](../../cloud-security/iam/cloud-federation-workload-identity.md)에, 에이전트가 권한을 넘는 **위협**은 [Excessive Agency](../llm-security/excessive-agency.md)에 있다. 이 문서는 그 위에서 **AI 환경의 신원 목록, 기계 간 인증, 위임, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 수명주기와 감사**를 정리한다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
+AI 시스템에서 **사람이 아닌 주체(학습 작업, 파이프라인, 모델 서버, 에이전트, 도구)** 가 어떤 신원(Identity)으로 인증하고, 어떤 권한으로 무엇에 접근하며, 그 행위를 어떻게 추적하는지 설명하는 문서다. 워크로드 신원(Workload Identity)의 일반 원리는 [Workload Identity](../../security-fundamentals/pki-identity/workload-identity.md)에, 클라우드의 신원·정책 구조는 [Cloud IAM Fundamentals](../../cloud-security/iam/cloud-iam-fundamentals.md)와 [Cloud Federation & Workload Identity](../../cloud-security/iam/cloud-federation-workload-identity.md)에, 에이전트가 권한을 넘는 **위협**은 [Excessive Agency](../llm-security/excessive-agency.md)에 있다. 이 문서는 그 위에서 **AI 환경의 신원 목록, 기계 간 인증(Machine-to-Machine Authentication), 위임, 최소 권한(Least Privilege)·한시 권한, 실행 경계, 신원 수명주기(Identity Lifecycle)와 감사**를 정리한다. 개요 지도는 [AI Infrastructure Security](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -29,12 +29,12 @@ AI 시스템을 운영하면 사람 계정보다 **비인간 신원(Non-Human Id
 
 | 유형 | 예 | 주로 쓰는 자격 증명(예) | 유의점 |
 |------|----|----------------------|--------|
-| 사람 — 내부 | 연구자, 데이터 엔지니어, 운영자, 플랫폼 관리자 | 조직 IdP(Identity Provider) 로그인, MFA(Multi-Factor Authentication) | 노트북·콘솔·명령줄 도구가 각각 진입점 |
+| 사람 — 내부 | 연구자, 데이터 엔지니어, 운영자, 플랫폼 관리자 | 조직 IdP(Identity Provider) 로그인, MFA(Multi-Factor Authentication) | 노트북·콘솔·명령줄 도구(Command-line Tool)가 각각 진입점 |
 | 사람 — 최종 사용자 | AI 애플리케이션 사용자 | 애플리케이션 세션·토큰 | 에이전트에 권한을 위임하는 출발점 |
 | 워크로드 | 학습 작업, 파이프라인 러너, 모델 서버, 색인 작업 | 플랫폼 서비스 신원(Service Identity), 단기 토큰, 인증서 | 작업이 끝나도 신원·권한이 남기 쉬움 |
-| 서비스 클라이언트 | 외부 모델 API·벡터 저장소·데이터 원천을 부르는 애플리케이션 | API 키, OAuth 2.0 클라이언트 자격 | 외부 서비스가 API 키만 제공하는 경우가 있음 |
+| 서비스 클라이언트 | 외부 모델 API·벡터 저장소·데이터 원천을 부르는 애플리케이션 | API 키, OAuth 2.0 클라이언트 자격(Client Credentials) | 외부 서비스가 API 키만 제공하는 경우가 있음 |
 | 에이전트 | 사용자 요청을 받아 도구를 고르고 실행하는 구성 | 자체 서비스 신원, 사용자 위임 토큰, 또는 둘의 조합 | 판단이 조작될 수 있는 주체가 실행 권한과 연결됨 → [Excessive Agency 2.1](../llm-security/excessive-agency.md#21-공통-구조--조작될-수-있는-판단과-실제-권한이-연결된다) |
-| 도구 | 도구 서버, 플러그인, 외부 API 커넥터 | 도구 자체의 서비스 신원, 하위 API 자격 증명 | 도구가 가진 하위 자격 증명이 실제 피해 범위를 정함 |
+| 도구 | 도구 서버, 플러그인, 외부 API 커넥터 | 도구 자체의 서비스 신원, 하위 API(Downstream API) 자격 증명 | 도구가 가진 하위 자격 증명이 실제 피해 범위를 정함 |
 | 장치 | 모델을 내려받는 엣지 장비 | 장치 인증서, 장치 토큰 | 물리 접근자에게 노출될 수 있음 → [Model & Data Asset Protection 3.8](model-data-asset-protection.md#38-엣지와-조직-밖-배포) |
 
 - 이 분류는 이 지식베이스의 설명용 정리이며 표준이 정한 분류가 아니다. 하나의 실행 단위가 여러 신원을 함께 쓰기도 한다(예: 에이전트가 자체 신원으로 도구 서버에 붙고, 사용자 위임 토큰으로 하위 API를 부름).
@@ -51,7 +51,7 @@ AI 시스템을 운영하면 사람 계정보다 **비인간 신원(Non-Human Id
 | 위임 사슬 | 사용자 → 에이전트 → 도구 → 하위 API로 권한이 이어짐 | 각 단계의 신원·대상·범위 기록과 검증 |
 | 고가 자원 | 가속기·외부 모델 호출은 비용이 큼 | 신원별 쿼터·사용량 감사 |
 | 넓은 데이터 접근 | 학습·색인 작업이 많은 데이터를 읽음 | 작업 단위 데이터 범위 제한 |
-| 실험 환경의 자격 증명 | 노트북·실험 기록에 키가 남기 쉬움 | 단기 자격, 비밀 스캔 → [Model & Data Asset Protection 3.4 비밀 관리](model-data-asset-protection.md#34-비밀-관리) |
+| 실험 환경의 자격 증명 | 노트북·실험 기록에 키가 남기 쉬움 | 단기 자격(Short-lived Credential), 비밀 스캔 → [Model & Data Asset Protection 3.4 비밀 관리](model-data-asset-protection.md#34-비밀-관리) |
 
 ### 2.3 요청 한 번에 걸리는 신원과 검사
 
@@ -70,7 +70,7 @@ flowchart LR
     L --- D
 ```
 
-텍스트 설명: 사용자가 세션으로 에이전트(오케스트레이터)에 요청하면, 에이전트는 모델 서빙 API를 부르고 도구 서버를 호출하며, 도구 서버는 하위 API와 데이터에 접근한다. 각 홉에서 인증·인가(Authorization)를 하는 정책 집행 지점이 있어야 하고, 기록에는 원래 사용자, 각 단계의 신원, 접근 대상이 함께 남아야 한다. 이 그림은 이 지식베이스의 **개념 모델**이며 실제 구성에서는 홉 수와 집행 위치가 다르다.
+텍스트 설명: 사용자가 세션으로 에이전트(오케스트레이터)에 요청하면, 에이전트는 모델 서빙 API를 부르고 도구 서버를 호출하며, 도구 서버는 하위 API와 데이터에 접근한다. 각 홉에서 인증·인가(Authorization)를 하는 정책 집행 지점(Policy Enforcement Point)이 있어야 하고, 기록에는 원래 사용자, 각 단계의 신원, 접근 대상이 함께 남아야 한다. 이 그림은 이 지식베이스의 **개념 모델**이며 실제 구성에서는 홉 수와 집행 위치가 다르다.
 
 - **모델은 권한을 집행하지 않는다.** 모델은 도구 호출(Tool Calling)을 요청할 뿐이고, 실제 권한은 오케스트레이터·도구 서버·하위 API의 신원과 정책이 정한다 → [Agentic AI Systems 2.1 에이전트 루프](../fundamentals/agentic-ai-systems.md#21-에이전트-루프).
 - 홉마다 **"누가 요청했는가(인증)"와 "그 요청을 허용하는가(인가)"** 를 따로 판단한다. 앞 단계에서 인증되었다는 사실이 뒤 단계의 인가를 대신하지 않는다.
@@ -97,14 +97,14 @@ flowchart LR
 | 방식 | 동작 | 장점 | 한계·주의 |
 |------|------|------|---------|
 | API 키 | 요청에 고정 문자열을 붙임 | 단순, 외부 서비스가 널리 지원 | 장기·Bearer, 유출 시 그대로 사용. 키 자체에는 표준화된 주체·권한·대상 표현이 없고 권한·사용 제한은 발급 시스템 구현에 의존 → [Workload Identity 3.1 API Key의 한계](../../security-fundamentals/pki-identity/workload-identity.md#31-api-key의-한계) |
-| OAuth 2.0 클라이언트 자격 | 클라이언트가 자신의 자격으로 인가 서버에서 접근 토큰을 받아 사용 | 짧은 수명, 범위(Scope)·대상 자원 제한을 둘 수 있음 | 토큰 수명·범위·대상 제한은 인가 서버 정책과 지원 규격에 따름(부여 방식 자체가 보장하지 않음). 클라이언트 인증 방식(공유 비밀·비대칭 키·mTLS)에 따라 강도가 다름 → [OAuth 2.0 & OIDC 3.3](../../security-fundamentals/pki-identity/oauth2-oidc.md#33-클라이언트-유형과-클라이언트-인증) |
-| mTLS(mutual TLS) | 양쪽이 인증서로 서로 인증하고 연결을 보호 | 전송 구간 인증과 결합. 인증서 결합 접근 토큰을 함께 쓰면 토큰 사용 때 해당 개인키 소유 증명이 필요해 탈취 토큰의 재사용 위험이 줄어듦 | mTLS만으로는 토큰 결합 효과가 없음(일반 Bearer 토큰은 다른 곳에서 재사용될 수 있음). 인증서 발급·갱신·폐기 체계 필요 → [TLS Overview 3.4](../../security-fundamentals/cryptography/tls-overview.md#34-mtls--클라이언트도-인증서로-인증) |
+| OAuth 2.0 클라이언트 자격 | 클라이언트가 자신의 자격으로 인가 서버(Authorization Server)에서 접근 토큰(Access Token)을 받아 사용 | 짧은 수명, 범위(Scope)·대상 자원(Target Resource) 제한을 둘 수 있음 | 토큰 수명·범위·대상 제한은 인가 서버 정책과 지원 규격에 따름(부여 방식 자체가 보장하지 않음). 클라이언트 인증 방식(공유 비밀(Shared Secret)·비대칭 키(Asymmetric Key)·mTLS)에 따라 강도가 다름 → [OAuth 2.0 & OIDC 3.3](../../security-fundamentals/pki-identity/oauth2-oidc.md#33-클라이언트-유형과-클라이언트-인증) |
+| mTLS(mutual TLS) | 양쪽이 인증서로 서로 인증하고 연결을 보호 | 전송 구간 인증과 결합. 인증서 결합 접근 토큰(Certificate-Bound Access Token)을 함께 쓰면 토큰 사용 때 해당 개인키 소유 증명(Proof of Possession)이 필요해 탈취 토큰의 재사용 위험이 줄어듦 | mTLS만으로는 토큰 결합 효과가 없음(일반 Bearer 토큰은 다른 곳에서 재사용될 수 있음). 인증서 발급·갱신·폐기 체계 필요 → [TLS Overview 3.4](../../security-fundamentals/cryptography/tls-overview.md#34-mtls--클라이언트도-인증서로-인증) |
 | 플랫폼 서비스 신원 | 실행 자원에 신원을 붙이고 실행 환경에서 단기 자격을 받음 | 코드에 키가 없음 | 신원을 붙이는 권한이 곧 간접 권한 → [Cloud Federation & Workload Identity 3.6](../../cloud-security/iam/cloud-federation-workload-identity.md#36-실행-환경의-서비스-신원) |
-| 증명 기반 워크로드 신원 | 발급 체계가 실행 환경·등록 정보를 확인하고 짧은 수명의 검증 가능한 신원 문서를 발급(SPIFFE 같은 규격) | 환경 간 공통 신원 표현, 짧은 수명 | 실제 증명 수준과 발급 신뢰성은 플랫폼·발급 체계 구현에 따라 다름. 구축·운영 체계가 필요하고 모든 환경이 지원하지는 않음 |
-| 외부 워크로드 연합 | 외부 발급자가 서명한 토큰을 신뢰 관계(Trust Relationship)와 주체·대상 조건으로 검증해 대상 환경의 자격으로 교환하거나 연합 방식으로 사용 | 장기 키 없이 다른 환경 연결 | 발급자·대상·주체 조건을 좁게 설정해야 함 → [Workload Identity 3.4](../../security-fundamentals/pki-identity/workload-identity.md#34-workload-identity-federation--장기-키-없이-외부-워크로드-연결) |
+| 증명 기반 워크로드 신원 | 발급 체계가 실행 환경·등록 정보를 확인하고 짧은 수명의 검증 가능한 신원 문서(Verifiable Identity Document)를 발급(SPIFFE 같은 규격) | 환경 간 공통 신원 표현, 짧은 수명 | 실제 증명 수준과 발급 신뢰성은 플랫폼·발급 체계 구현에 따라 다름. 구축·운영 체계가 필요하고 모든 환경이 지원하지는 않음 |
+| 외부 워크로드 연합(Workload Identity Federation) | 외부 발급자(Issuer)가 서명한 토큰을 신뢰 관계(Trust Relationship)와 주체·대상 조건으로 검증해 대상 환경의 자격으로 교환하거나 연합 방식으로 사용 | 장기 키 없이 다른 환경 연결 | 발급자·대상·주체 조건을 좁게 설정해야 함 → [Workload Identity 3.4](../../security-fundamentals/pki-identity/workload-identity.md#34-workload-identity-federation--장기-키-없이-외부-워크로드-연결) |
 
 - 원칙은 **짧은 수명, 좁은 범위, 정해진 대상**이다. 토큰이 특정 서비스(대상)에서만 받아들여지게 하면, 한 서비스에서 유출된 토큰을 다른 서비스에 쓰기 어려워진다.
-- **외부 모델 API가 API 키만 제공하는 경우**에는 보완 통제를 둔다. 키를 비밀 저장소에 두고 애플리케이션이 직접 갖지 않게 하거나, 내부 게이트웨이가 키를 대신 붙이고 내부 호출자는 조직의 워크로드 신원으로 인증하게 하는 구성이 있다. 키별 사용량 상한·알림과 정기 회전, 유출·노출·담당 변경 때의 즉시 회전도 함께 둔다. 게이트웨이를 거쳐도 외부 키의 권한이 넓으면 내부 호출자가 과도한 작업을 할 수 있으므로 게이트웨이에도 호출자별 모델·기능·비용·데이터 전송 정책을 적용한다 → [Model Serving & Inference Security 3.2](model-serving-inference-security.md#32-요청-제한과-가용성-통제).
+- **외부 모델 API가 API 키만 제공하는 경우**에는 보완 통제(Compensating Control)를 둔다. 키를 비밀 저장소에 두고 애플리케이션이 직접 갖지 않게 하거나, 내부 게이트웨이가 키를 대신 붙이고 내부 호출자는 조직의 워크로드 신원으로 인증하게 하는 구성이 있다. 키별 사용량 상한·알림과 정기 회전, 유출·노출·담당 변경 때의 즉시 회전도 함께 둔다. 게이트웨이를 거쳐도 외부 키의 권한이 넓으면 내부 호출자가 과도한 작업을 할 수 있으므로 게이트웨이에도 호출자별 모델·기능·비용·데이터 전송 정책을 적용한다 → [Model Serving & Inference Security 3.2](model-serving-inference-security.md#32-요청-제한과-가용성-통제).
 - 모델 서버 내부 API(관리·적재·지표 엔드포인트)도 인증 대상이다. 내부망에 있다는 이유로 인증을 생략하지 않는다 → [AI Infrastructure Fundamentals 3.3 환경 분리와 제로 트러스트](ai-infrastructure-fundamentals.md#33-환경-분리와-제로-트러스트).
 
 ### 3.3 사람의 접근: 연합 인증·MFA·SSO
@@ -112,13 +112,13 @@ flowchart LR
 | 접근 | 통제 |
 |------|------|
 | 연구자·운영자의 플랫폼 접근 | 조직 IdP의 연합 인증(Federation)과 SSO(Single Sign-On), 플랫폼별 로컬 계정 최소화 → [Federation & SSO](../../security-fundamentals/pki-identity/federation-sso.md) |
-| 관리 콘솔·모델 저장소 승급·키 관리(Key Management) | 피싱 저항 MFA, 고위험 작업 재인증 → [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md) |
+| 관리 콘솔·모델 저장소 승급·키 관리(Key Management) | 피싱 저항(Phishing-Resistant) MFA, 고위험 작업 재인증(Reauthentication) → [Authentication Methods](../../security-fundamentals/pki-identity/authentication-methods.md) |
 | 노트북·실험 서버 | IdP 로그인, 세션 시간 제한, 공유 계정 금지 |
 | 명령줄 도구 | IdP 로그인으로 단기 자격을 받게 하고 사람에게 장기 키를 발급하지 않음 |
 | 외부 AI 서비스 콘솔 | 조직 IdP 연동 가능 여부 확인, 불가하면 별도 MFA와 계정 목록 관리 |
 
 - 연합 인증을 쓰면 IdP와 신뢰 설정 자체가 핵심 자산이 된다. IdP에서 그룹을 바꿀 수 있는 사람은 AI 플랫폼 권한을 간접적으로 쥔다 → [Cloud Federation & Workload Identity 2.1 왜 연합인가](../../cloud-security/iam/cloud-federation-workload-identity.md#21-왜-연합인가).
-- MFA는 주로 사람 사용자의 인증 강도를 높이는 수단이다. 비인간 신원에는 사용자 MFA 대신 mTLS·워크로드 인증서·짧은 수명의 자격 증명·실행 환경 증명 같은 기계 신원 인증을 적용한다. 사람이 강하게 인증해도 그 사람이 만든 장기 API 키가 별도로 돌아다니면 우회 경로가 된다.
+- MFA는 주로 사람 사용자의 인증 강도를 높이는 수단이다. 비인간 신원에는 사용자 MFA 대신 mTLS·워크로드 인증서·짧은 수명의 자격 증명·실행 환경 증명 같은 기계 신원(Machine Identity) 인증을 적용한다. 사람이 강하게 인증해도 그 사람이 만든 장기 API 키가 별도로 돌아다니면 우회 경로가 된다.
 
 ### 3.4 위임과 에이전트 신원
 
@@ -128,12 +128,12 @@ flowchart LR
 |------|------|------|---------|
 | 에이전트 자체 신원 | 에이전트·도구가 자신의 서비스 신원으로 하위 API에 접근 | 구현이 단순 | 여러 사용자를 대신하면서 사용자별 권한을 확인하지 않으면 Confused Deputy 구조가 됨 → [Excessive Agency 3.2](../llm-security/excessive-agency.md#32-과도한-권한--넓은-자격-증명과-confused-deputy) |
 | 사용자 위임 | 사용자가 승인한 범위와 인가 서버 정책에 따라 발급된 토큰으로 하위 API에 접근 | 권한 축소와 하위 서비스의 인가 검증이 적용되면 사용자 권한 범위 안으로 제한할 수 있음 | 인가 서버가 과도한 범위를 발급하거나, 권한 변경이 기존 토큰에 반영되지 않거나, 하위 API가 검증을 소홀히 하면 그 보장이 깨질 수 있음. 사용자 권한 전체를 넘기면 범위가 과함, 토큰 범위·수명·갱신 관리 필요 |
-| 결합 | 에이전트 신원과 원 사용자 정보를 함께 담은 토큰을 받아 하위 서비스가 둘 다 확인 | 행위 주체와 원 사용자를 함께 추적 | 토큰 교환을 지원하는 인가 서버·하위 서비스가 필요하고 구현마다 다름 |
+| 결합 | 에이전트 신원과 원 사용자 정보를 함께 담은 토큰을 받아 하위 서비스가 둘 다 확인 | 행위 주체와 원 사용자를 함께 추적 | 토큰 교환(Token Exchange)을 지원하는 인가 서버·하위 서비스가 필요하고 구현마다 다름 |
 
-- 위임 방식과 프로토콜별 차이는 [Agentic AI Systems 5.4 위임과 신원](../fundamentals/agentic-ai-systems.md#54-위임과-신원)에 있다. *RFC 8693*(OAuth 2.0 Token Exchange)은 토큰 교환을 정의하고, 주체·현재 행위자·위임 가능 관계를 토큰 클레임으로 나타낼 수 있게 한다(교환된 토큰에 늘 두 주체가 함께 담기는 것은 아니다). 그 정보로 어떤 작업을 허용할지는 인가 서버와 하위 서비스의 정책이 정한다.
+- 위임 방식과 프로토콜별 차이는 [Agentic AI Systems 5.4 위임과 신원](../fundamentals/agentic-ai-systems.md#54-위임과-신원)에 있다. *RFC 8693*(OAuth 2.0 Token Exchange)은 토큰 교환을 정의하고, 주체·현재 행위자(Current Actor)·위임 가능 관계를 토큰 클레임으로 나타낼 수 있게 한다(교환된 토큰에 늘 두 주체가 함께 담기는 것은 아니다). 그 정보로 어떤 작업을 허용할지는 인가 서버와 하위 서비스의 정책이 정한다.
 - **받은 토큰을 다른 서비스에 무분별하게 전달하지 않는다.** 한 서비스를 대상으로 발급된 토큰을 다른 하위 API에 전달하면 대상 자원 제한을 어기게 되고, 하위 API의 대상 검증이 부실하면 토큰 오용으로 이어질 수 있으며, 어느 단계가 요청했는지 기록도 흐려진다. 하위 API에는 그 API를 대상으로 발급된 토큰을 쓰고, 필요하면 토큰 교환으로 별도 토큰을 받는다.
 - 다중 에이전트(Multi-Agent) 구성에서는 에이전트 사이의 호출도 인증한다. 다른 에이전트가 보낸 결과·요청을 사용자 지시와 같은 신뢰 수준으로 다루지 않는다 → [Agentic AI Systems 3.5 다중 에이전트와 에이전트 간 통신](../fundamentals/agentic-ai-systems.md#35-다중-에이전트와-에이전트-간-통신).
-- 위임 범위는 작업 단위로 좁히고, 작업이 끝나면 위임 토큰을 폐기한다. 장기 갱신 토큰을 에이전트가 계속 보관하는 구성은 갱신 토큰의 보호와 폐기 절차를 함께 둔다 → [Session & Token Lifecycle](../../security-fundamentals/pki-identity/session-token-lifecycle.md).
+- 위임 범위는 작업 단위로 좁히고, 작업이 끝나면 위임 토큰을 폐기한다. 장기 갱신 토큰(Refresh Token)을 에이전트가 계속 보관하는 구성은 갱신 토큰의 보호와 폐기 절차를 함께 둔다 → [Session & Token Lifecycle](../../security-fundamentals/pki-identity/session-token-lifecycle.md).
 
 ### 3.5 최소 권한·한시 권한·직무 분리
 
@@ -153,7 +153,7 @@ flowchart LR
 |------|-------------------|------|
 | RBAC(Role-Based Access Control) | 연구자·운영자·파이프라인 단계처럼 역할이 안정적인 경우 → [RBAC](../../security-fundamentals/access-control/rbac.md) | 데이터 라벨·테넌트·사용자 맥락 같은 조건을 담기 어렵고 역할이 늘어남 |
 | ABAC(Attribute-Based Access Control)·PBAC(Policy-Based Access Control) | 데이터 분류(Data Classification) 라벨, 테넌트, 사용 사례, 원 사용자 같은 속성으로 판단해야 하는 경우 → [ABAC & PBAC](../../security-fundamentals/access-control/abac-pbac.md) | 속성의 출처·무결성(Integrity) 관리와 정책 시험이 필요 |
-| 관계 기반 | 문서·폴더 공유 관계를 따라 검색 결과를 제한해야 하는 경우(검색 증강의 문서 권한) | 관계 데이터의 동기화와 성능 |
+| 관계 기반(Relationship-Based Access Control) | 문서·폴더 공유 관계를 따라 검색 결과를 제한해야 하는 경우(검색 증강의 문서 권한) | 관계 데이터의 동기화와 성능 |
 
 - 한 가지만 쓰기보다 섞어 쓰는 경우가 많다. 예를 들어 역할로 "검색 도구를 쓸 수 있다"를 정하고, 속성으로 "이 사용자가 볼 수 있는 문서만 반환한다"를 정한다.
 - **에이전트의 고위험 행위에도 한시 권한을 쓸 수 있다.** 송금·삭제·외부 발송처럼 되돌리기 어려운 행위는 사람의 명시적 승인을 요구하고, 승인된 대상·작업 범위에 한정된 단기 자격을 발급하는 구성이 있다. 단기 토큰만으로 승인이 보장되지는 않으므로 실행 때 승인 내용(대상·작업·파라미터)과 실제 요청이 일치하는지 확인한다 → [Excessive Agency 3.3 과도한 자율성](../llm-security/excessive-agency.md#33-과도한-자율성--승인-없는-고위험-행동).
@@ -202,10 +202,10 @@ flowchart LR
 | 비활성화 | 실험·프로젝트 종료, 담당자 이동·퇴사, 에이전트·도구 폐기 시 신원과 위임 토큰 회수 |
 | 폐기 | 신원 삭제, 남은 자격 증명·위임·신뢰 관계(Trust Relationship) 제거, 기록은 보존 정책에 따라 유지 |
 
-- 사람의 입사·이동·퇴사 절차와 비인간 신원을 연결한다. 퇴사자가 만든 서비스 계정·API 키·에이전트가 남으면 소유자 없는 신원이 된다 → [Least Privilege 3.1 계정 수명주기](../../security-fundamentals/access-control/least-privilege.md#31-계정-수명주기--입사이동퇴사).
+- 사람의 입사·이동·퇴사 절차와 비인간 신원을 연결한다. 퇴사자가 만든 서비스 계정·API 키·에이전트가 남으면 소유자 없는 신원(Orphaned Identity)이 된다 → [Least Privilege 3.1 계정 수명주기](../../security-fundamentals/access-control/least-privilege.md#31-계정-수명주기--입사이동퇴사).
 - 퇴사·폐기 때는 계정만이 아니라 **이미 발급된 토큰과 갱신 토큰, 에이전트가 보관한 위임**까지 폐기한다.
 
-**정기 접근 검토와 상태 점검**
+**정기 접근 검토(Access Review)와 상태 점검**
 
 | 검토 항목 | 질문 |
 |----------|------|
@@ -224,7 +224,7 @@ flowchart LR
 |------|------|
 | 토큰 회계 | 신원·사용 사례별 입력·출력 토큰 수와 비용 집계 |
 | 호출 상한 | 신원별 요청 수·동시 실행·토큰 상한과 초과 기록 |
-| 세션 시간 제한 | 에이전트 세션·사람 세션의 최대 길이와 유휴 만료 |
+| 세션 시간 제한 | 에이전트 세션·사람 세션의 최대 길이와 유휴 만료(Idle Timeout) |
 | 가속기 사용 | 사용자·프로젝트별 가속기 시간과 쿼터 |
 
 - 사용량 급증은 키 탈취·남용·에이전트 루프의 신호일 수 있지만 정상적인 업무 증가로도 생긴다. 탐지 규칙(Detection Rule)은 기준선(Baseline)과 업무 맥락을 함께 본다 → [Unbounded Consumption 5.2 탐지](../llm-security/unbounded-consumption.md#52-탐지).
@@ -290,7 +290,7 @@ flowchart LR
 | *NIST SP 800-63-4* | 사람의 디지털 신원·인증 지침(인증 수단 강도) |
 | *RFC 6749* | OAuth 2.0 인가 프레임워크(클라이언트 자격 부여 방식 포함) |
 | *RFC 8693* | OAuth 2.0 Token Exchange. 토큰 교환과 행위자·원 주체 표현 |
-| *RFC 8705* | OAuth 2.0 상호 TLS 클라이언트 인증과 인증서 결합 접근 토큰(두 기능은 독립적으로도 쓸 수 있음) |
+| *RFC 8705* | OAuth 2.0 상호 TLS 클라이언트 인증(Mutual-TLS Client Authentication)과 인증서 결합 접근 토큰(두 기능은 독립적으로도 쓸 수 있음) |
 | *RFC 9700*, *RFC 8707* | OAuth 2.0 보안 모범 사례(BCP), 자원 지시자(토큰의 대상 자원 제한) |
 | SPIFFE | 이기종 환경의 워크로드 신원 식별과 검증 가능한 신원 문서 형식을 정한 공개 규격과 오픈소스 생태계(IETF RFC 아님) |
 | OWASP LLM Top 10 2026 | LLM03:2026 Excessive Agency — 에이전트 권한 과다의 위협 |

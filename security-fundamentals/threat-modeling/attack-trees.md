@@ -7,7 +7,7 @@ Attack Tree(공격 트리)는 **공격자의 목표 하나를 뿌리(root)에 �
 가장 아래의 잎(leaf)은 공격자가 실제로 하는 구체적인 행동이 된다.
 
 Bruce Schneier가 *Dr. Dobb's Journal*에 발표한 "Attack Trees"로 널리 알려졌다. 그 글의 대표 예시가 "금고를 연다"는 목표를 자물쇠 따기·비밀번호(조합) 알아내기·절단하기·금고를 부적절하게 설치하기로 나누는 트리다.
-구조는 안전 공학에서 사고 원인을 분석하는 결함 트리 분석(FTA:Fault Tree Analysis)과 닮았다. 둘 다 최상위 사건을 하위 사건으로 나누고 AND·OR로 잇지만, 같은 기법은 아니다. 결함 트리가 "사고가 어떻게 일어날 수 있나"를 묻는다면, 공격 트리는 "공격자가 어떻게 목표를 이룰 수 있나"를 묻는다.
+구조는 안전 공학에서 사고 원인을 분석하는 결함 트리 분석(FTA:Fault Tree Analysis)과 닮았다. 둘 다 최상위 사건(Top Event)을 하위 사건으로 나누고 AND·OR로 잇지만, 같은 기법은 아니다. 결함 트리가 "사고가 어떻게 일어날 수 있나"를 묻는다면, 공격 트리는 "공격자가 어떻게 목표를 이룰 수 있나"를 묻는다.
 
 [STRIDE](stride.md)가 설계 요소마다 넓게 훑는 방식이라면, Attack Tree는 **핵심 목표 하나를 깊게** 판다.
 그래서 "결제 시스템이 뚫리면 회사가 망한다"처럼 반드시 지켜야 할 목표가 있을 때, 그 목표에 이르는 경로 중 가장 쉬운 것이 무엇인지 찾는 데 쓴다.
@@ -33,7 +33,7 @@ Bruce Schneier가 *Dr. Dobb's Journal*에 발표한 "Attack Trees"로 널리 알
 | 노드 | 의미 | 예 |
 |------|------|----|
 | OR | 하위 방법 중 **하나만** 성공하면 된다 | "계정 탈취(Account Takeover)" = 비밀번호 탈취 OR 세션 탈취(Session Hijacking) OR 고객센터 사회공학(Social Engineering) |
-| AND | 하위 단계가 **모두** 성공해야 한다 | "비밀번호 재설정 악용" = 피해자 이메일 장악 AND 재설정 요청 |
+| AND | 하위 단계가 **모두** 성공해야 한다 | "비밀번호 재설정 악용(Password Reset Abuse)" = 피해자 이메일 장악 AND 재설정 요청 |
 
 - 방어 관점에서 OR 노드는 **모든 가지를 막아야** 막힌다. AND 노드는 **가지 하나만 막아도** 막힌다.
 - 이 원칙은 트리가 실제 공격 경로를 빠짐없이 표현했다는 전제 위에 있다. 그림에 없는 우회 경로가 있거나 통제가 실제로 효과가 없으면 성립하지 않으므로, 통제의 실효성과 우회 가능성을 따로 확인한다.
@@ -83,10 +83,10 @@ flowchart TD
 
 | 속성 | 질문 | 값의 예 |
 |------|------|---------|
-| 가능 여부 | 지금 통제 아래에서 가능한가? | 가능 / 불가능 |
+| 가능 여부(Possible/Impossible) | 지금 통제 아래에서 가능한가? | 가능 / 불가능 |
 | 비용 | 공격자가 들여야 하는 돈·자원은? | 낮음·중간·높음 또는 금액 |
-| 필요 기술 | 어느 수준의 공격자가 할 수 있는가? | 스크립트 사용자 / 숙련자 / 국가 수준 |
-| 특수 장비·접근 | 특별한 장비나 내부 접근이 필요한가? | 필요 / 불필요 |
+| 필요 기술(Required Skill) | 어느 수준의 공격자가 할 수 있는가? | 스크립트 사용자 / 숙련자 / 국가 수준(Nation-State) |
+| 특수 장비(Special Equipment)·접근 | 특별한 장비나 내부 접근이 필요한가? | 필요 / 불필요 |
 | 탐지 가능성 | 하면 들킬 가능성은? | 낮음·중간·높음 |
 | 소요 시간 | 성공까지 걸리는 시간은? | 분·일·월 |
 
@@ -138,8 +138,8 @@ flowchart TD
 |------|--------------|-----------|
 | Web·API | 다른 고객 주문 정보 열람 | 객체 ID 변경(BOLA:Broken Object Level Authorization), 관리자 계정 탈취, DB 백업 유출 |
 | Cloud | 고객 데이터 저장소 유출 | 공개 설정된 버킷, 유출된 액세스 키, 과도한 권한 역할 위임, 스냅숏 공유 |
-| 5G | 특정 가입자 위치 추적 | 영구 식별자 노출([SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md)), 가짜 기지국([False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md)), 임시 식별자 추적([Temporary Identity Tracking](../../5g-security/security-risks/01-ue-privacy/README.md)) |
-| AI | 에이전트를 통해 사내 문서 외부 유출 | 직접 프롬프트 주입, 검색 문서에 숨긴 지시(간접 주입), 과도한 도구 권한, 응답의 링크·이미지를 통한 전송 |
+| 5G | 특정 가입자 위치 추적(Location Tracking) | 영구 식별자 노출([SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md)), 가짜 기지국([False Base Station](../../5g-security/security-risks/01-ue-privacy/01-05-False_Base_Station.md)), 임시 식별자 추적([Temporary Identity Tracking](../../5g-security/security-risks/01-ue-privacy/01-07-Temporary_Identity_Tracking.md)) |
+| AI | 에이전트를 통해 사내 문서 외부 유출 | 직접 프롬프트 인젝션(Direct Prompt Injection), 검색 문서에 숨긴 지시(간접 주입(Indirect Prompt Injection)), 과도한 도구 권한, 응답의 링크·이미지를 통한 전송 |
 
 - 5G 예시의 SUPI(Subscription Permanent Identifier)는 가입자 영구 식별자다.
 - AI 예시에서 "간접 주입 AND 외부 전송 도구 사용 가능"처럼 AND로 묶이는 경우가 많다. 도구 권한 하나를 막으면 여러 경로가 함께 끊긴다.
@@ -180,19 +180,19 @@ flowchart TD
 
 ### 5.2 순서가 있는 AND
 
-일반 AND는 하위 단계의 순서를 따지지 않는다. 하지만 공격은 대부분 순서가 있다. "정찰 → 초기 접근 → 권한 상승(Privilege Escalation) → 유출"처럼 앞 단계가 성공해야 다음 단계를 할 수 있다.
+일반 AND는 하위 단계의 순서를 따지지 않는다. 하지만 공격은 대부분 순서가 있다. "정찰 → 초기 접근(Initial Access) → 권한 상승(Privilege Escalation) → 유출"처럼 앞 단계가 성공해야 다음 단계를 할 수 있다.
 이를 표현하려고 순서가 있는 AND(Sequential AND, SAND)를 쓰는 확장이 있다. 순서를 표시하면 **앞 단계에서 끊는 통제**(초기 접근 차단)와 **뒤 단계에서 끊는 통제**(유출 탐지)를 구분해 배치할 수 있다.
 
 ### 5.3 공격-방어 트리
 
-기본 트리는 공격만 그린다. 공격-방어 트리(Attack-Defense Tree)는 노드에 **방어 노드**를 붙이고, 방어에 대한 공격의 대응(방어를 우회하는 공격)까지 번갈아 그린다.
+기본 트리는 공격만 그린다. 공격-방어 트리(Attack-Defense Tree)는 노드에 **방어 노드(Defense Node)**를 붙이고, 방어에 대한 공격의 대응(방어를 우회하는 공격)까지 번갈아 그린다.
 
 | 단계 | 예 |
 |------|----|
 | 공격 | 크리덴셜 스터핑으로 로그인 |
 | 방어 | MFA 요구 |
-| 방어를 넘는 공격 | MFA 피로 공격, 실시간 피싱 프록시 |
-| 그에 대한 방어 | 피싱 저항형 인증(FIDO2), 번호 일치 확인 |
+| 방어를 넘는 공격 | MFA 피로 공격(MFA Fatigue Attack), 실시간 피싱 프록시(AiTM:Real-time Phishing Proxy) |
+| 그에 대한 방어 | 피싱 저항형 인증(FIDO2), 번호 일치 확인(Number Matching) |
 
 - 통제가 "있다"에서 끝나지 않고 **그 통제를 넘는 방법**까지 생각하게 만든다. 인증 쪽 사례는 [Identity Attacks](../pki-identity/identity-attacks.md)에서 다룬다.
 - 학계에서는 공격-방어 트리를 형식적으로 정의하고 계산하는 연구와 도구(ADTool 등)가 있다.
@@ -214,7 +214,7 @@ flowchart TD
 | 구분 | Attack Tree | Attack Graph |
 |------|-------------|--------------|
 | 출발점 | 공격자의 목표 하나 | 공격자의 초기 상태와 여러 공격 상태 |
-| 작성 방식 | 사람이 설계 단계에서 그린다 | 네트워크 토폴로지·서비스 구성·취약점·호스트 간 도달 가능성으로 자동 생성하는 경우가 많다(수동·반자동도 있다) |
+| 작성 방식 | 사람이 설계 단계에서 그린다 | 네트워크 토폴로지·서비스 구성·취약점·호스트 간 도달 가능성(Reachability)으로 자동 생성하는 경우가 많다(수동·반자동도 있다) |
 | 구조 | 트리(목표 → 하위 목표, 비순환) | 그래프(상태와 상태 전이). 모델에 따라 순환이 있거나, 순환을 없앤 DAG(Directed Acyclic Graph)로 표현한다 |
 | 쓰임 | 설계 위협 분석, 통제 위치 결정 | 운영 중인 환경의 침투 경로·내부 확산 분석 |
 

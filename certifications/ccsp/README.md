@@ -21,7 +21,7 @@ CCSP는 ISC2가 운영하는 클라우드 보안 자격으로, 클라우드 보�
 
 - 상태: "목표·문서 연결"은 목표 목록과 관련 문서 연결까지, "설명 완료"는 도메인 지도·목표별 설명·커버리지까지 갖춘 페이지다.
 - 목표 수는 합계 38개, 세부 목표는 184개다.
-- 클라우드에 고유한 내용(참조 아키텍처, 플랫폼·인프라, 클라우드 운영)은 [Cloud Security](../../cloud-security/README.md)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
+- 클라우드에 고유한 내용(참조 아키텍처(Reference Architecture), 플랫폼·인프라, 클라우드 운영)은 [Cloud Security](../../cloud-security/README.md)에서 채운다. 지금은 공통 개념을 다루는 [Security Fundamentals](../../security-fundamentals/README.md) 문서에 먼저 연결했다.
 
 ## 2. 도메인 페이지 읽는 법
 

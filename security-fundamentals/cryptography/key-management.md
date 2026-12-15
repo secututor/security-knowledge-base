@@ -4,7 +4,7 @@
 
 ## 1. 개요 (What)
 
-키 관리(Key Management)는 **암호키를 만들고, 나눠 주고, 보관하고, 쓰고, 바꾸고, 없애는 전 과정(키 수명주기)을 안전하게 통제하는 일**이다.
+키 관리(Key Management)는 **암호키를 만들고, 나눠 주고, 보관하고, 쓰고, 바꾸고, 없애는 전 과정(키 수명주기(Key Lifecycle))을 안전하게 통제하는 일**이다.
 
 **왜 필요한가.** Kerckhoffs 원칙에 따르면 암호 시스템의 안전성은 알고리즘이 아니라 **키의 비밀**에 달려 있다(→ [Cryptography Overview 2.2 Kerckhoffs의 원칙](cryptography-overview.md#22-kerckhoffs의-원칙)).
 AES(Advanced Encryption Standard)나 ML-KEM이 아무리 강해도, 키가 소스코드에 박혀 있거나 백업 파일로 새어 나가면 보호는 사라진다.
@@ -14,8 +14,8 @@ AES(Advanced Encryption Standard)나 ML-KEM이 아무리 강해도, 키가 소�
 
 | 질문 | 기준 | 이 문서의 절 |
 |------|------|--------------|
-| 키를 **어떻게 관리해야** 하는가 | *NIST SP 800-57* (키 관리 권고) | [2. 배경 / 원리](key-management.md#2-배경--원리-why--how), [3.1~3.4](key-management.md#31-키-계층과-kekdek) |
-| 키를 다루는 **장치·소프트웨어(암호 모듈)는 믿을 만한가** | *FIPS 140-3* (암호 모듈 보안 요구사항(Security Requirements)·검증) | [3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것), [5.2 *FIPS 140-3* 문서 체계](key-management.md#52-fips-140-3-문서-체계) |
+| 키를 **어떻게 관리해야** 하는가 | *NIST SP 800-57* (키 관리 권고(Recommendation for Key Management)) | [2. 배경 / 원리](key-management.md#2-배경--원리-why--how), [3.1~3.4](key-management.md#31-키-계층과-kekdek) |
+| 키를 다루는 **장치·소프트웨어(암호 모듈(Cryptographic Module))는 믿을 만한가** | *FIPS 140-3* (암호 모듈 보안 요구사항(Security Requirements)·검증) | [3.5 암호 모듈 검증](key-management.md#35-암호-모듈-검증--fips-인증이-뜻하는-것), [5.2 *FIPS 140-3* 문서 체계](key-management.md#52-fips-140-3-문서-체계) |
 
 둘은 같은 개념이 아니다. 좋은 키 관리 절차도 검증되지 않은 모듈 위에서는 약해지고, 검증된 HSM을 써도 키 관리 절차가 없으면 사고가 난다.
 
@@ -40,14 +40,14 @@ stateDiagram-v2
 
 텍스트 설명: 키는 생성되어 필요한 곳에 분배된 뒤 활성 상태로 쓰인다. 정해진 사용 기간이 끝나면 새 키로 교체하고,
 보호 용도가 끝나면 사용을 중지한다. 유출이 의심되면 즉시 침해 상태로 보고 대응한다. 마지막에는 복구할 수 없도록 폐기한다.
-(*SP 800-57 Part 1*은 키 상태와 상태 전이를 더 자세히 정의한다. 위 그림은 이해를 돕기 위해 단순화한 흐름이다.)
+(*SP 800-57 Part 1*은 키 상태(Key State)와 상태 전이(State Transition)를 더 자세히 정의한다. 위 그림은 이해를 돕기 위해 단순화한 흐름이다.)
 
 ### 2.2 단계별 핵심
 
 | 단계 | 하는 일 | 핵심 원칙 |
 |------|---------|-----------|
 | 생성 (Generation) | 승인된 난수 생성기(RNG:Random Number Generator)로 키를 만든다 | 예측 불가능한 난수, 충분한 보안 강도 |
-| 분배 (Distribution) | 키를 사용할 주체에게 전달한다 | 평문 전송 금지. 키 교환(→ [Key Exchange](key-exchange.md))이나 키 래핑으로 보호 |
+| 분배 (Distribution) | 키를 사용할 주체에게 전달한다 | 평문 전송 금지. 키 교환(→ [Key Exchange](key-exchange.md))이나 키 래핑(Key Wrapping)으로 보호 |
 | 저장 (Storage) | 사용 전·후 키를 보관한다 | 평문 저장 금지. HSM(Hardware Security Module)·KMS(Key Management Service) 또는 KEK로 암호화해 보관 |
 | 사용 (Usage) | 정해진 용도로만 키를 쓴다 | **한 키 한 용도**(암호화·서명·키 래핑 분리), 최소 권한(Least Privilege) |
 | 교체 (Rotation) | 사용 기간(cryptoperiod)이 끝나면 새 키로 바꾼다 | 사용량·노출 위험에 따른 주기 설정 |
@@ -60,7 +60,7 @@ stateDiagram-v2
 사용 기간은 **한 키를 쓸 수 있는 허용 기간**이다. 길수록 공격자가 분석할 데이터가 늘고, 유출 시 피해 범위가 커진다.
 *SP 800-57 Part 1*은 키 종류별 **권장** 사용 기간을 제시한다. 이 값은 반드시 지켜야 하는 고정 유효기간이 아니라 권장값이며, 적용 환경과 위험에 따라 조정할 수 있다.
 
-- 데이터를 **보호하는(적용하는) 기간**과 보호된 데이터를 **처리하는(풀어 보는) 기간**은 다를 수 있다.
+- 데이터를 **보호하는(적용하는) 기간(OUP:Originator Usage Period)**과 보호된 데이터를 **처리하는(풀어 보는) 기간(RUP:Recipient Usage Period)**은 다를 수 있다.
   예: 암호화 키로 새 데이터를 암호화하는 것은 멈췄어도, 기존 데이터를 복호화하려면 키를 한동안 보관해야 한다.
 
 ## 3. 상세 (Details)
@@ -147,15 +147,15 @@ flowchart LR
     G --> AS["AS 키<br>RRC·UP"]
 ```
 
-텍스트 설명: 장기 키 K는 USIM과 홈 네트워크에만 있고 통신로로 나가지 않는다. 5G AKA(Authentication and Key Agreement) 인증을 할 때마다 K에서 새 키가 파생되고,
+텍스트 설명: 장기 키(Long-term Key) K는 USIM과 홈 네트워크(Home Network)에만 있고 통신로로 나가지 않는다. 5G AKA(Authentication and Key Agreement) 인증을 할 때마다 K에서 새 키가 파생되고,
 계층을 따라 NAS(Non-Access Stratum) 보호 키와 기지국용 K_gNB, 다시 AS(Access Stratum) 키가 만들어진다(→ [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)).
 
 | 키 관리 단계 | 5G에서의 구현 |
 |--------------|---------------|
-| 생성·저장 | 장기 키 K는 USIM과 홈 네트워크(UDM(Unified Data Management)/ARPF(Authentication credential Repository and Processing Function))에만 저장 |
+| 생성·저장 | 장기 키 K는 USIM과 홈 네트워크(UDM:Unified Data Management/ARPF:Authentication credential Repository and Processing Function)에만 저장 |
 | 분배 | 상위 키를 직접 보내지 않고, 각 노드가 받은 키에서 **하위 키를 파생**해 사용 |
 | 용도 분리 | NAS 암호화·무결성(Integrity), RRC(Radio Resource Control)·UP(User Plane) 키를 서로 다른 입력으로 따로 파생 |
-| 교체 | 재인증으로 상위 키를 새로 만들고, 핸드오버 시 기지국 키를 새로 파생 |
+| 교체 | 재인증(Reauthentication)으로 상위 키를 새로 만들고, 핸드오버 시 기지국 키를 새로 파생 |
 | 파기 | 세션·연결 종료 시 하위 키 폐기 |
 
 규격 기준은 [5.3 5G 키 계층 기준](key-management.md#53-5g-키-계층-기준), 5G 키 계층 상세는 [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md)에서 다룬다.
@@ -167,8 +167,8 @@ HSM·암호 라이브러리처럼 키를 실제로 다루는 장치·소프트�
 
 실무에서 기억할 점은 세 가지다.
 
-- **"FIPS 호환", "FIPS 알고리즘 사용"은 검증받았다는 뜻이 아니다.** 검증 인증서가 있고 현재 유효한지 확인한다.
-- 인증서와 모듈 보안 정책(Security Policy)에 적힌 **모듈 경계·버전·운영 환경**이 실제 배포와 같고, 보안 정책이 정한 구성·초기화 조건을 따라야 한다.
+- **"FIPS 호환", "FIPS 알고리즘 사용"은 검증받았다는 뜻이 아니다.** 검증 인증서(Validation Certificate)가 있고 현재 유효한지 확인한다.
+- 인증서와 모듈 보안 정책(Security Policy)에 적힌 **모듈 경계(Cryptographic Boundary)·버전·운영 환경(Operational Environment)**이 실제 배포와 같고, 보안 정책이 정한 구성·초기화 조건을 따라야 한다.
 - 검증된 모듈을 쓰는 것, 검증 조건대로 배포한 것, **Approved mode로 실제 운영**하는 것은 서로 다르다. 승인 모드가 실제로 켜져 있는지 확인한다.
 
 - 실무에서는 *FIPS 140-2* 검증 모듈이 2026-09-22부터 **Historical 목록**으로 옮겨졌다는 점도 알아 둔다(→ [5.2 *FIPS 140-3* 문서 체계](key-management.md#52-fips-140-3-문서-체계)).
@@ -217,7 +217,7 @@ HSM·암호 라이브러리처럼 키를 실제로 다루는 장치·소프트�
 |------|------|
 | *FIPS 140-3* | 미국 연방 표준. 요구사항 본문을 국제 표준에 위임하고, 미국 연방 사용을 위한 조건을 정한다 |
 | *ISO/IEC 19790:2012* | 암호 모듈 **보안 요구사항** (*FIPS 140-3*이 참조) |
-| *ISO/IEC 24759:2017* | 암호 모듈 **시험 요구사항** — 요구사항을 어떻게 시험하는가 (*FIPS 140-3*이 참조) |
+| *ISO/IEC 24759:2017* | 암호 모듈 **시험 요구사항(Test Requirements)** — 요구사항을 어떻게 시험하는가 (*FIPS 140-3*이 참조) |
 | *SP 800-140* 시리즈 | *ISO/IEC 19790* 또는 *24759*의 특정 요구사항을 **보완·수정**한다 (아래 표). *FIPS 140-3* 자체를 대체하지 않는다 |
 | *FIPS 140-3* IG(Implementation Guidance) | 검증 프로그램이 요구사항을 **어떻게 해석·적용하는지** 설명하는 지침. 수시로 개정된다 |
 

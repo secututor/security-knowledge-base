@@ -48,7 +48,7 @@ flowchart TD
     S --> G["지침<br>권고 사항"]
 ```
 
-텍스트 설명: 최상위 정보보호 정책이 보안의 목적·적용 범위·책임·기본 원칙을 정하고, 접근 통제·암호·사고 대응(Incident Response)·허용 사용 같은 주제별 정책이 그 아래에서 영역별 원칙을 정한다.
+텍스트 설명: 최상위 정보보호 정책(Information Security Policy)이 보안의 목적·적용 범위·책임·기본 원칙을 정하고, 접근 통제·암호·사고 대응(Incident Response)·허용 사용(Acceptable Use) 같은 주제별 정책(Topic-specific Policy)이 그 아래에서 영역별 원칙을 정한다.
 주제별 정책은 표준·기준선으로 구체화되고, 표준은 다시 단계별 절차와 권고 지침으로 이어진다. 그림의 층 구성은 설명을 위한 예이며 조직마다 다르다.
 
 - *ISO/IEC 27002*는 최상위 정보보호 정책과 주제별(topic-specific) 정책을 구분해 설명한다.
@@ -109,7 +109,7 @@ flowchart LR
 | 항목 | 내용 |
 |------|------|
 | 신청 | 대상, 지킬 수 없는 정책 조항, 사유, 기간 |
-| 위험 평가 | 예외로 생기는 위험과 그동안 쓸 보완 통제 |
+| 위험 평가 | 예외로 생기는 위험과 그동안 쓸 보완 통제(Compensating Control) |
 | 승인 | 위험 수준과 위임 권한에 맞는 승인권자. 위험 수용(Risk Acceptance) 한도나 권한을 넘으면 상위 권한자에게 올림 |
 | 만료 | 기한을 반드시 두고, 기한이 되면 재검토 |
 | 기록 | 예외 목록을 한곳에서 관리하고 정기 보고 |
@@ -124,7 +124,7 @@ flowchart LR
 | 방법 | 내용 | 예 |
 |------|------|-----|
 | 측정 | 정책 요구를 지표로 바꿔 정기적으로 확인 | 퇴사자 계정 비활성화 소요 시간, 기준선 적합률 |
-| 자동 강제 | 요구를 시스템 설정·코드로 강제 | 클라우드 조직 정책으로 공개 저장소 생성 차단, 파이프라인 보안 게이트 → [CI/CD Pipeline Security 3.5 보안 게이트의 배치와 강제](../secure-development/cicd-pipeline-security.md#35-보안-게이트의-배치와-강제) |
+| 자동 강제 | 요구를 시스템 설정·코드로 강제 | 클라우드 조직 정책으로 공개 저장소 생성 차단, 파이프라인 보안 게이트(Security Gate) → [CI/CD Pipeline Security 3.5 보안 게이트의 배치와 강제](../secure-development/cicd-pipeline-security.md#35-보안-게이트의-배치와-강제) |
 | 쉬운 경로 제공 | 지키는 방법을 가장 쉬운 방법으로 | 승인된 기본 이미지·템플릿, 공통 인증 구성요소 |
 
 - 요구를 기계가 해석할 수 있는 코드로 표현해 자동으로 평가하는 방식을 흔히 Policy as Code라고 부른다(예: OPA(Open Policy Agent)의 Rego). 평가 결과를 실제 시스템의 허용·차단·경고로 연결해야 강제가 되므로, 코드로 썼다고 자동으로 차단되는 것은 아니다. 자동화할 수 없는 요구(교육, 계약, 물리 보안)는 점검과 증거 수집으로 확인한다.
@@ -195,7 +195,7 @@ flowchart LR
 | CIS(Center for Internet Security) Benchmarks | 운영체제·클라우드·데이터베이스 등 제품별 보안 설정 권고 |
 | DISA(Defense Information Systems Agency) STIG(Security Technical Implementation Guide) | 미국 국방부 환경의 보안 요구사항과 기술·제품별 구현 지침(세부 설정 항목 포함). DISA는 SRG(Security Requirements Guide)도 함께 관리 |
 | 제조사 보안 기준선 | 운영체제·클라우드 사업자가 제공하는 권장 보안 설정 |
-| *NIST SP 800-53B* | *NIST SP 800-53* 통제의 기준선. 영향 수준별 보안 통제(Security Control) 기준선(Low·Moderate·High)과, 영향 수준과 관계없이 적용하는 개인정보 통제 기준선. 조정(Tailoring)·Overlay 지침 포함 |
+| *NIST SP 800-53B* | *NIST SP 800-53* 통제의 기준선. 영향 수준(Impact Level)별 보안 통제(Security Control) 기준선(Low·Moderate·High)과, 영향 수준과 관계없이 적용하는 개인정보 통제 기준선(Privacy Control Baseline). 조정(Tailoring)·Overlay 지침 포함 |
 
 - *NIST SP 800-53B*의 기준선은 시스템 영향 수준에 맞춰 고르는 **통제의 묶음**이고, CIS Benchmarks·STIG는 **제품·플랫폼의 구성 요구사항과 설정값**이다. 같은 "기준선"이라는 말을 서로 다른 층에서 쓴다.
 - 공개 기준을 그대로 적용하면 업무가 멈출 수 있다. 적용 전 시험하고, 바꾼 항목은 사유와 함께 기록한다.

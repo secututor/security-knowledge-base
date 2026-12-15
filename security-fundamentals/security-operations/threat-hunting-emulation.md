@@ -13,7 +13,7 @@
 
 이 문서는 다섯 가지를 다룬다.
 - 헌팅은 탐지와 무엇이 다른가 ([2.1 탐지와 헌팅](#21-탐지와-헌팅))
-- 헌팅 가설을 어떻게 세우고 수행하는가 ([3.1 헌팅 유형](#31-헌팅-유형), [3.2 헌팅 수행](#32-헌팅-수행))
+- 헌팅 가설(Hunting Hypothesis)을 어떻게 세우고 수행하는가 ([3.1 헌팅 유형](#31-헌팅-유형), [3.2 헌팅 수행](#32-헌팅-수행))
 - 헌팅 결과를 어떻게 남기는가 ([3.3 헌팅 결과의 처리](#33-헌팅-결과의-처리))
 - 공격자 모방·레드팀(Red Teaming)·퍼플팀은 무엇이 다른가 ([3.4 공격 재현 활동의 구분](#34-공격-재현-활동의-구분))
 - 탐지를 어떻게 검증하는가 ([3.5 퍼플팀과 탐지 검증](#35-퍼플팀과-탐지-검증), [3.6 교전 규칙과 안전](#36-교전-규칙과-안전))
@@ -28,7 +28,7 @@
 | 방식 | 자동으로 경보를 냄 | 분석가가 데이터를 직접 탐색 |
 | 대상 | 알려진 패턴 | 규칙에 없거나 규칙을 피한 활동 |
 | 결과 | 경보 | 발견(사고), 새 탐지, 로그 빈틈, 위생 문제 |
-| 전제 | 수집 데이터와 규칙·모델이 맞으면 잡힌다 | 충분한 데이터와 분석 역량, 그리고 이미 침해되었을 수 있다는 가정 |
+| 전제 | 수집 데이터와 규칙·모델이 맞으면 잡힌다 | 충분한 데이터와 분석 역량, 그리고 이미 침해되었을 수 있다는 가정(Assume Breach) |
 
 - 위 비교는 경향이며 엄격한 이분법이 아니다. 헌팅은 탐지를 대신하지 않고 보완한다. **탐지가 놓친 것을 찾고, 찾은 방법을 탐지로 바꿔** 다음에는 자동으로 잡히게 하는 것이 목표다.
 - 헌팅이 아무것도 찾지 못해도 결과는 있다. "이 기법의 흔적은 없다"는 확인, 그리고 그 과정에서 드러난 로그 빈틈이 다음 개선으로 이어진다.
@@ -63,12 +63,12 @@ flowchart LR
 
 | 유형 | 출발점 | 예 |
 |------|--------|----|
-| 가설 기반 | 위협 인텔리전스(Threat Intelligence)·ATT&CK 기법 | "우리 업종을 노리는 그룹이 쓰는 예약 작업 지속성 기법의 흔적이 있는가" |
+| 가설 기반(Hypothesis-driven) | 위협 인텔리전스(Threat Intelligence)·ATT&CK 기법 | "우리 업종을 노리는 그룹이 쓰는 예약 작업 지속성 기법의 흔적이 있는가" |
 | 기준선·이상 기반 | 평소 데이터의 분포 | 드물게 실행되는 프로그램, 처음 보는 외부 연결 대상 찾기 |
 | 상황 기반 | 새 취약점(Vulnerability), 사고 소식, 핵심 자산 | "새로 공개된 이 장비 취약점이 공개 전부터 악용되었는가" |
 | 지표 기반 검색 | 새로 받은 IoC(Indicator of Compromise) | 받은 해시·도메인으로 과거 로그 검색 |
 
-- 네 유형은 이해를 돕는 실무 분류이며 합의된 공식 분류 체계가 아니다. 예를 들어 PEAK는 가설 기반·기준선 기반·모델 보조의 세 유형으로 나누고, TaHiTI는 위협 인텔리전스를 활용한 가설 기반 헌팅을 강조한다.
+- 네 유형은 이해를 돕는 실무 분류이며 합의된 공식 분류 체계가 아니다. 예를 들어 PEAK는 가설 기반·기준선 기반·모델 보조(Model-Assisted)의 세 유형으로 나누고, TaHiTI는 위협 인텔리전스를 활용한 가설 기반 헌팅을 강조한다.
 - 지표 기반 검색은 빠르고 필요하지만, 미리 알려진 값을 찾는 일이라 위협 인텔리전스 매칭이나 탐지 업무에 가깝다고 보아 헌팅으로 보지 않는 자료도 있다. 헌팅인지는 도구나 검색어가 아니라 조사의 목적과 깊이로 갈린다. 지표 검색에서 멈추지 말고 **그 지표를 쓴 공격자의 행동(TTP:Tactics, Techniques, and Procedures)** 으로 넓혀야 변형을 찾는다.
 - 좋은 가설은 **확인하거나 반박할 수 있고, 필요한 데이터가 정해지는** 문장이다. "이상한 것이 있는가"는 가설이 아니다.
 
@@ -80,8 +80,8 @@ flowchart LR
 |------|------|----|
 | 빈도 세기(Stacking) | 특정 필드 값별로 이벤트·자산을 묶어 건수나 출현 호스트 수를 세고 빈도순으로 정렬 | 전 단말의 자동 실행 항목 경로별 출현 호스트 수 |
 | 긴 꼬리 분석(Long-tail Analysis) | Stacking으로 만든 빈도 분포에서 드물게 나타나는 값들의 긴 꼬리를 집중 조사 | 1~2대에만 있는 자동 실행 경로, 거의 접속되지 않는 외부 도메인 |
-| 묶기(Grouping)·군집(Clustering) | 공통 속성(호스트·사용자·시간·행위)으로 묶거나, 여러 특성으로 비슷한 것끼리 모아 이탈한 집단을 찾음. 군집은 통계·기계 학습을 쓸 수 있어 결과 해석·검증이 필요 | 같은 부모 프로세스에서 나온 비정상 명령 |
-| 시간선 분석 | 한 자산·계정의 사건을 시간순으로 재구성 | 로그인 → 권한 변경 → 대량 조회 |
+| 묶기(Grouping)·군집(Clustering) | 공통 속성(호스트·사용자·시간·행위)으로 묶거나, 여러 특성으로 비슷한 것끼리 모아 이탈한 집단을 찾음. 군집은 통계·기계 학습을 쓸 수 있어 결과 해석·검증이 필요 | 같은 부모 프로세스(Parent Process)에서 나온 비정상 명령 |
+| 시간선 분석(Timeline Analysis) | 한 자산·계정의 사건을 시간순으로 재구성 | 로그인 → 권한 변경 → 대량 조회 |
 | 관계 확장(Pivot) | 한 단서에서 연결된 다른 필드·데이터 원천으로 옮겨 조사 범위를 넓힘. 통계 기법이라기보다 조사 전략 | 의심 주소 → 같은 주소에 접속한 다른 호스트 |
 
 - 드물다고 악성은 아니다. 빈도 비교는 **같은 역할·구성의 자산끼리** 해야 효과가 있다. 서버와 사용자 PC를 한 집단으로 묶으면 정상적인 차이가 이상으로 보인다. 시간선 분석은 시스템 간 시간 동기화가 전제다.
@@ -107,7 +107,7 @@ flowchart LR
 | 활동 | 목적 | 방식 | 방어 측과의 관계 |
 |------|------|------|----------------|
 | 취약점 진단 | 알려진 취약점·설정 문제 목록화 | 도구 위주의 넓은 점검 | 협조 |
-| 침투 테스트 | 정해진 범위에서 침투 가능성과 영향 증명 | 사람이 취약점을 이어 실제 침투 | 대개 사전 공지 |
+| 침투 시험(Penetration Testing) | 정해진 범위에서 침투 가능성과 영향 증명 | 사람이 취약점을 이어 실제 침투 | 대개 사전 공지 |
 | 레드팀 | 조직 전체의 탐지·대응 능력을 현실적으로 시험 | 목표 지향, 은밀하게 장기간 | 방어 측 대부분에 알리지 않음 |
 | 공격자 모방 | 특정 공격자의 TTP를 그대로 재현 | 위협 인텔리전스 기반 시나리오 | 레드팀·퍼플팀 형태 모두 가능 |
 | 퍼플팀 | 탐지·대응을 함께 검증·개선 | 공격 측과 방어 측의 협업. 실시간 협업·사후 공동 분석·탐지 규칙 조정 등 형태가 다양 | 공개적 협업 |
@@ -116,9 +116,9 @@ flowchart LR
 - 위 구분은 실무의 경향이며 이름과 경계는 조직·자료마다 다르다. 표의 항목들은 서로 다른 차원이라 겹칠 수 있다.
   - 레드팀은 시험의 목적·운영 방식이고, 공격자 모방은 특정 공격자의 행위를 재현하는 방법이다. 레드팀이 특정 공격자를 모방할 수 있지만 모든 레드팀이 그런 것은 아니다.
   - 퍼플팀은 별도의 공격 기법이 아니라 공격 측과 방어 측의 협업 방식이다.
-  - 침투 테스트는 방어 측과 협력할 수도, 정보를 제한적으로만 공유할 수도 있다.
-  - BAS는 통제 효과를 자동으로 반복 검증하지만 침투 테스트·레드팀을 완전히 대체하지는 않는다.
-- 침투 테스트 방법론과 결과 처리는 [Security Testing](../secure-development/security-testing.md)에서 다룬다.
+  - 침투 시험은 방어 측과 협력할 수도, 정보를 제한적으로만 공유할 수도 있다.
+  - BAS는 통제 효과를 자동으로 반복 검증하지만 침투 시험·레드팀을 완전히 대체하지는 않는다.
+- 침투 시험 방법론과 결과 처리는 [Security Testing](../secure-development/security-testing.md)에서 다룬다.
 
 ### 3.5 퍼플팀과 탐지 검증
 
@@ -177,7 +177,7 @@ flowchart TD
 | Web·API | 정상 계정으로 한 이상 API 사용 패턴 헌팅, 계정 탈취(Account Takeover) 시나리오 재현 → [Identity Attacks](../pki-identity/identity-attacks.md) |
 | Cloud | 관리 평면(Management Plane) 활동에서 비정상 역할 사용·지속성 흔적 헌팅, 클라우드 기법 재현 → [Cloud Security Operations](../../cloud-security/cloud-security-operations/README.md) |
 | 5G | 사업자 망에서의 시그널링 이상 헌팅, 시험망에서의 공격 재현 → [5G Security Risks](../../5g-security/security-risks/README.md) |
-| AI | 프롬프트 주입·도구 남용 시나리오의 레드팀, AI 시스템 대상 기법(MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems)) 재현 → [AI Security](../../ai-security/README.md) |
+| AI | 프롬프트 인젝션(Prompt Injection)·도구 남용(Tool Misuse) 시나리오의 레드팀, AI 시스템 대상 기법(MITRE ATLAS:Adversarial Threat Landscape for Artificial-Intelligence Systems) 재현 → [AI Security](../../ai-security/README.md) |
 | 특권 접근 | 특권 계정의 비정상 사용 헌팅, 권한 상승(Privilege Escalation) 경로 재현 → [PAM](../access-control/pam.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -207,8 +207,8 @@ flowchart TD
 |------|------|
 | Hunting Loop | Sqrrl이 제시. 가설 수립 → 도구·기법으로 조사 → 새 패턴·TTP 발견 → 분석·탐지에 반영의 순환 |
 | Hunting Maturity Model(HMM) | Sqrrl의 David Bianco가 제시. 헌팅 역량을 Initial(0)·Minimal(1)·Procedural(2)·Innovative(3)·Leading(4)의 다섯 수준으로 나눔. 낮은 수준은 자동 경보에 의존하고, 높은 수준은 분석 절차를 만들고 반복 작업을 자동화해 분석가가 더 복잡한 헌팅에 집중하게 함. 조직 보안 전체가 아니라 헌팅 역량만 평가 |
-| PEAK(Prepare, Execute, and Act with Knowledge) | Splunk SURGe 연구팀이 제시. 준비(주제 선정·조사·계획) → 실행(데이터 탐색·분석) → 조치(문서화·탐지 자동화·지식 공유)의 세 단계이고, Knowledge(조직 지식·위협 인텔리전스·경험·이전 헌팅 결과)는 별도 단계가 아니라 전 단계에 걸쳐 쓰인다. 가설 기반, 기준선(탐색적 데이터 분석), 모델 보조(M-ATH:Model-Assisted Threat Hunting) 헌팅을 구분하며 단계 순서는 상황에 따라 조정 가능 |
-| TaHiTI(Targeted Hunting integrating Threat Intelligence) | 네덜란드 금융권의 공동 헌팅 방법론. Initiate(계기 확인·조사 개요 작성) → Hunt(가설 구체화·조사·검증) → Finalize(결과 정리·공유·반영)의 세 단계. 위협 인텔리전스를 출발점, 조사의 맥락, 결과 산출물로 모두 활용 |
+| PEAK(Prepare, Execute, and Act with Knowledge) | Splunk SURGe 연구팀이 제시. 준비(주제 선정·조사·계획) → 실행(데이터 탐색·분석) → 조치(문서화·탐지 자동화·지식 공유)의 세 단계이고, Knowledge(조직 지식·위협 인텔리전스·경험·이전 헌팅 결과)는 별도 단계가 아니라 전 단계에 걸쳐 쓰인다. 가설 기반, 기준선(탐색적 데이터 분석(Exploratory Data Analysis)), 모델 보조(M-ATH:Model-Assisted Threat Hunting) 헌팅을 구분하며 단계 순서는 상황에 따라 조정 가능 |
+| TaHiTI(Targeted Hunting integrating Threat Intelligence) | 네덜란드 금융권의 공동 헌팅 방법론. Initiate(계기 확인(Trigger)·조사 개요(Investigation Abstract) 작성) → Hunt(가설 구체화·조사·검증) → Finalize(결과 정리·공유·반영)의 세 단계. 위협 인텔리전스를 출발점, 조사의 맥락, 결과 산출물로 모두 활용 |
 
 - 모두 업계·조직이 제안한 실무 프레임워크이며 NIST·ISO 같은 표준이 아니다. 공통점은 **가설 → 조사 → 결과의 자동화·공유**다. 조직은 하나를 골라 기록 양식과 절차를 맞추면 된다.
 
@@ -218,20 +218,20 @@ flowchart TD
 |------|------|
 | 대상 선정 | 우리 조직에 의미 있는 공격자(업종·지역·최근 활동) |
 | 행동 정리 | 위협 인텔리전스에서 그 공격자의 TTP를 ATT&CK 기법으로 정리 |
-| 시나리오 | 초기 침투부터 목표 행동까지 기법을 순서대로 엮음 |
+| 시나리오 | 초기 침투(Initial Access)부터 목표 행동까지 기법을 순서대로 엮음 |
 | 구현 | 각 기법을 재현할 도구·명령 준비, 안전한 대체(실제 악성 코드 대신 무해한 시험 도구) |
 | 실행·측정 | 기법별 로그·경보·대응 결과 기록 |
 | 보고 | 빈틈과 개선 과제, 재시험 계획 |
 
 - 성격이 다른 공개 자료·도구가 쓰인다.
-  - MITRE CTID(Center for Threat-Informed Defense)의 Adversary Emulation Library는 실제 공격자의 행동을 안전하고 반복 가능하게 재현하기 위한 **모방 계획 모음**이다. 특정 공격자의 초기 침투부터 유출까지 재현하는 Full Emulation과, 특정 행위를 집중 재현하는 Micro Emulation이 있다. 자동화 도구가 아니라 계획·자료다.
+  - MITRE CTID(Center for Threat-Informed Defense)의 Adversary Emulation Library는 실제 공격자의 행동을 안전하고 반복 가능하게 재현하기 위한 **모방 계획(Emulation Plan) 모음**이다. 특정 공격자의 초기 침투부터 유출까지 재현하는 Full Emulation과, 특정 행위를 집중 재현하는 Micro Emulation이 있다. 자동화 도구가 아니라 계획·자료다.
   - MITRE CALDERA는 에이전트와 실행 엔진으로 ATT&CK 기반 행위를 이어 실행·자동화하는 **공격자 모방 플랫폼**이다. CTID 모방 계획을 CALDERA에서 쓸 수 있게 하는 플러그인도 있지만, 둘은 별개다.
   - Atomic Red Team은 Red Canary가 공개한, ATT&CK 기법별 작은 단위 시험을 YAML로 정의한 **시험 라이브러리**다. 개별 기법의 탐지 여부를 빨리 확인하는 데 맞고, 시험 후 정리 명령을 함께 제공한다.
 - ATT&CK의 기법 ID는 판에 따라 바뀌므로 계획에 기준 버전을 적는다 → [Threat Detection 5.1 ATT&CK의 구조](threat-detection.md#51-attck의-구조).
 - 금융권 등 일부 분야에는 위협 인텔리전스 기반 레드팀 시험을 감독 체계로 운영하는 사례가 있다. 대표적인 것이 ECB가 마련한 TIBER-EU(Threat Intelligence-Based Ethical Red Teaming) 프레임워크다.
-  - 위협 인텔리전스 제공자가 해당 기관을 노릴 공격자와 시나리오를 분석하고, 레드팀이 그 TTP를 모방해 핵심 기능·시스템을 시험한다. 블루팀은 사전에 알지 못하고, 시험을 아는 통제 팀이 위험을 관리한다. 결과로 개선 계획을 세운다.
+  - 위협 인텔리전스 제공자(Threat Intelligence Provider)가 해당 기관을 노릴 공격자와 시나리오를 분석하고, 레드팀이 그 TTP를 모방해 핵심 기능·시스템을 시험한다. 블루팀은 사전에 알지 못하고, 시험을 아는 통제 팀이 위험을 관리한다. 결과로 개선 계획을 세운다.
   - 금융 인프라·금융기관 중심으로 설계되었지만 다른 중요 산업에도 적용할 수 있다. ECB가 모든 시험을 직접 감독하는 것이 아니라, 각국·관할 기관이 채택해 운영한다.
-  - EU(European Union) 금융 분야의 DORA(Digital Operational Resilience Act)가 요구하는 위협 주도 침투 테스트(TLPT:Threat-Led Penetration Testing)의 기술 기준에 맞춰 갱신되었다. 적용 여부와 요건은 해당 감독 기관의 원문으로 확인한다.
+  - EU(European Union) 금융 분야의 DORA(Digital Operational Resilience Act)가 요구하는 위협 주도 침투 시험(TLPT:Threat-Led Penetration Testing)의 기술 기준에 맞춰 갱신되었다. 적용 여부와 요건은 해당 감독 기관의 원문으로 확인한다.
 
 ### 5.3 헌팅·모방 프로그램 지표
 
@@ -263,7 +263,7 @@ flowchart TD
 - 다음: [Security Operations in Practice](security-operations-in-practice.md)
 - 탐지 규칙과 커버리지: [Threat Detection](threat-detection.md)
 - 가설의 출발점: [Threat Intelligence](threat-intelligence.md)
-- 침투 테스트: [Security Testing](../secure-development/security-testing.md)
+- 침투 시험: [Security Testing](../secure-development/security-testing.md)
 - 로드맵: [Security Operations](README.md)
 
 ## 출처

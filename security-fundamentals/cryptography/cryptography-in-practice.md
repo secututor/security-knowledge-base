@@ -38,15 +38,15 @@ flowchart LR
     class T1,R1,I1 aux
 ```
 
-텍스트 설명: 전송 중인 데이터는 TLS와 같은 통신 보호 프로토콜(이동통신 무선 구간은 NEA/NIA)이 지킨다. 저장된 데이터는 봉투 암호화(Envelope Encryption)와 KMS(Key Management Service)·HSM(Hardware Security Module)이 지킨다.
+텍스트 설명: 전송 중(In Transit)인 데이터는 TLS와 같은 통신 보호 프로토콜(이동통신 무선 구간(Radio Interface)은 NEA/NIA)이 지킨다. 저장된 데이터는 봉투 암호화(Envelope Encryption)와 KMS(Key Management Service)·HSM(Hardware Security Module)이 지킨다.
 "누가 보냈는가, 누가 만들었는가"는 디지털 서명, 인증서, 서명된 토큰이 보장한다. 세 지점 모두 마지막에는 **키 관리**에 의존한다.
 
 | 보호 지점 | 주로 쓰는 암호 기능 | 실패하면 |
 |-----------|---------------------|----------|
 | 전송 중 | 키 교환 + 서명·인증서 + AEAD (TLS) | 도청, 변조, 중간자 공격(MITM:Man-in-the-Middle) |
-| 저장 중 | 대칭키 암호(DEK:Data Encryption Key) + 키 래핑(KEK:Key Encryption Key) | 저장소·백업 유출 시 평문 노출 |
+| 저장 중(At Rest) | 대칭키 암호(DEK:Data Encryption Key) + 키 래핑(KEK:Key Encryption Key) | 저장소·백업 유출 시 평문 노출 |
 | 신원·출처 | 디지털 서명, MAC(Message Authentication Code), 인증서, 서명된 토큰 | 위장, 위조 배포물, 권한 탈취 |
-| 키 자체 | 키 수명주기 관리, 암호 모듈 | 위 모든 보호가 한꺼번에 무력화 |
+| 키 자체 | 키 수명주기(Key Lifecycle) 관리, 암호 모듈(Cryptographic Module) | 위 모든 보호가 한꺼번에 무력화 |
 
 ### 2.2 같은 질문을 반복하는 점검 틀
 
@@ -64,13 +64,13 @@ flowchart LR
 
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
-| 가입자 영구 식별자 SUPI(Subscription Permanent Identifier) | 홈 네트워크 공개키 기반 ECIES(Elliptic Curve Integrated Encryption Scheme)로 SUCI(Subscription Concealed Identifier) 생성 | [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
-| 가입자 인증과 키 생성 | 장기 키 K에서 계층적으로 키 파생 (KDF:Key Derivation Function) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
+| 가입자 영구 식별자 SUPI(Subscription Permanent Identifier) | 홈 네트워크 공개키(Home Network Public Key) 기반 ECIES(Elliptic Curve Integrated Encryption Scheme)로 SUCI(Subscription Concealed Identifier) 생성 | [Key Exchange 3.5 5G SUCI의 ECIES](key-exchange.md#35-5g-suci의-ecies--실제-적용-사례), [SUPI Exposure](../../5g-security/security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) |
+| 가입자 인증과 키 생성 | 장기 키(Long-term Key) K에서 계층적으로 키 파생 (KDF:Key Derivation Function) | [Key Management 3.4 다른 영역의 키 관리 사례](key-management.md#34-다른-영역의-키-관리-사례), [5G Key Hierarchy](../../5g-security/fundamentals/key-hierarchy.md) |
 | NAS(Non-Access Stratum)·무선 구간 데이터 | 암호화(NEA, NR Encryption Algorithm)와 무결성(NIA, NR Integrity Algorithm)을 별도 알고리즘으로 적용 | [Symmetric Encryption 3.4 다른 영역에서의 사용](symmetric-encryption.md#34-다른-영역에서의-사용), [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 코어 NF(Network Function) 간 통신 | mTLS(mutual TLS)와 HTTPS | [TLS Overview 5.4 5G SBA의 TLS 요구사항](tls-overview.md#54-5g-sba의-tls-요구사항) |
 | NF 서비스 이용 권한 | 서명 또는 MAC으로 보호된 JWT(JSON Web Token) 형식 Access Token | [Digital Signature 5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token) |
 
-> 해설: 5G는 키 수명주기의 상당 부분을 **표준 절차로 고정**한 영역이다. 그래서 점검의 초점은 알고리즘 선택보다 홈 네트워크 개인키, 장기 키 K, NF 인증서 같은 **핵심 키의 보관과 설정**(예: SUCI 보호 방식이 Null로 설정되지 않았는가)에 있다.
+> 해설: 5G는 키 수명주기의 상당 부분을 **표준 절차로 고정**한 영역이다. 그래서 점검의 초점은 알고리즘 선택보다 홈 네트워크 개인키, 장기 키 K, NF 인증서 같은 **핵심 키의 보관과 설정**(예: SUCI 보호 방식(Protection Scheme)이 Null로 설정되지 않았는가)에 있다.
 
 ### 3.2 Cloud
 
@@ -90,12 +90,12 @@ Cloud 영역의 서비스별 구성은 [Cloud Data Protection](../../cloud-secur
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
 | 브라우저 ↔ 서버 통신 | HTTPS(TLS), HSTS(HTTP Strict Transport Security) | [TLS Overview](tls-overview.md) |
-| 서버 신원 | 인증서 체인과 호스트 이름 검증 | [TLS Overview 3.3 인증서 검증](tls-overview.md#33-인증서-검증--tls-보안의-절반) |
+| 서버 신원 | 인증서 체인(Certificate Chain)과 호스트 이름 검증 | [TLS Overview 3.3 인증서 검증](tls-overview.md#33-인증서-검증--tls-보안의-절반) |
 | 로그인 토큰 | JWT 서명(RS256·ES256·EdDSA) 또는 HMAC(HS256) | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 | 패스워드 | 느린 패스워드 해시 + 고유 Salt | [Hashing & MAC 3.3 패스워드 저장](hashing-mac.md#33-패스워드-저장) |
-| 비밀번호 없는 로그인 | FIDO2/WebAuthn(Web Authentication)·Passkey: 기기 개인키로 Challenge 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
+| 비밀번호 없는 로그인(Passwordless Login) | FIDO2/WebAuthn(Web Authentication)·Passkey: 기기 개인키로 Challenge 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 
-인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정), 웹 취약점(Vulnerability)은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
+인증·토큰 체계 자체는 [PKI & Identity](../pki-identity/README.md), 웹 취약점(Vulnerability)은 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 
 ### 3.4 AI 시스템
 
@@ -108,13 +108,13 @@ AI 시스템도 암호 관점에서는 일반 서비스와 같은 보호 지점�
 | 모델·배포물의 출처 | 디지털 서명으로 배포물의 출처와 무결성 확인 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 | 외부 서비스 API 키·토큰 | 비밀 관리(Secrets Management) 서비스·KMS 보관, 최소 권한(Least Privilege), 교체 | [Key Management 4. 보안 관점](key-management.md#4-보안-관점-security-relevance) |
 
-AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md) (로드맵, 문서 작성 예정)에서 다룬다.
+AI 영역의 위협과 대응은 [AI Security](../../ai-security/README.md)에서 다룬다.
 
 ### 3.5 소프트웨어 공급망
 
 | 보호 대상 | 쓰이는 암호 기능 | 자세한 설명 |
 |-----------|------------------|-------------|
-| 배포 파일·업데이트 | 코드 서명, 패키지·컨테이너 이미지 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
+| 배포 파일·업데이트 | 코드 서명(Code Signing), 패키지·컨테이너 이미지 서명 | [Digital Signature 3.6 다른 영역에서의 사용](digital-signature.md#36-다른-영역에서의-사용) |
 | 다운로드 무결성 | 해시 게시 + 서명 (해시만으로는 게시처 변조에 무력) | [Hashing & MAC 3.4 다른 영역에서의 사용](hashing-mac.md#34-다른-영역에서의-사용) |
 | 장기 검증 서명 (펌웨어, 루트 인증서) | 양자 전환 계획이 먼저 필요한 대상 | [Asymmetric Encryption 3.4 양자 컴퓨터의 영향](asymmetric-encryption.md#34-양자-컴퓨터의-영향) |
 

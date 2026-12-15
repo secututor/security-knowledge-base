@@ -43,7 +43,7 @@ flowchart LR
 - 공개키 연산은 느리고 입력 크기가 제한된다. 긴 데이터 대신 **고정 길이 해시값**에 서명한다.
 - 그 결과 서명의 안전성은 **서명 알고리즘과 해시 함수(Hash Function) 둘 다**에 달려 있다.
   해시 충돌을 만들 수 있으면, 서로 다른 두 문서가 같은 해시를 가져 한쪽에 받은 서명을 다른 쪽에 그대로 쓸 수 있다.
-  이 때문에 충돌 공격이 실용화된 MD5(Message Digest 5)·SHA(Secure Hash Algorithm)-1은 서명에 쓰지 않는다(→ [Hashing & MAC 2.2 대표 해시 계열](hashing-mac.md#22-대표-해시-계열)).
+  이 때문에 충돌 공격(Collision Attack)이 실용화된 MD5(Message Digest 5)·SHA(Secure Hash Algorithm)-1은 서명에 쓰지 않는다(→ [Hashing & MAC 2.2 대표 해시 계열](hashing-mac.md#22-대표-해시-계열)).
 
 ### 2.3 흔한 오해 — "서명 = 개인키로 암호화"
 
@@ -60,7 +60,7 @@ RSA(Rivest-Shamir-Adleman)에서는 서명 연산이 수학적으로 복호화�
 | 알고리즘 | 기반 | 특징 | 주의점 |
 |----------|------|------|--------|
 | RSA (PKCS #1 v1.5) | 소인수분해 | 가장 오래되고 널리 쓰임 (인증서, JWT RS256) | 구현 시 패딩 검증을 엄격히 해야 한다 |
-| RSA-PSS(Probabilistic Signature Scheme) | 소인수분해 | 확률적 패딩, 안전성 근거가 더 강함 | 신규 설계에서 권장 |
+| RSA-PSS(Probabilistic Signature Scheme) | 소인수분해 | 확률적 패딩(Probabilistic Padding), 안전성 근거가 더 강함 | 신규 설계에서 권장 |
 | ECDSA | 타원곡선 | 짧은 키·서명 (JWT ES256, TLS 인증서) | **서명마다 쓰는 Nonce가 재사용·노출·편향되면 개인키를 복구할 수 있다** |
 | EdDSA (Ed25519, Ed448) | 타원곡선 | Nonce를 정해진 절차로 만들어 구현이 단순하고 빠름 | 검증된 라이브러리 사용 |
 
@@ -69,7 +69,7 @@ RSA(Rivest-Shamir-Adleman)에서는 서명 연산이 수학적으로 복호화�
 ### 3.2 ECDSA의 Nonce 문제
 
 ECDSA는 서명할 때마다 일회용 비밀 값(Nonce k)을 새로 만든다. 같은 값을 서로 다른 메시지의 서명에 다시 쓰면 **공개된 그 서명들로 개인키를 계산**할 수 있고, 값이 통째로 알려지면 서명 하나로 충분하다.
-값의 일부만 새거나 통계적으로 편향된 경우에도 여러 서명을 모아 암호 분석으로 개인키를 복구할 수 있으며, 필요한 서명 수는 새는 정도에 따라 다르다.
+값의 일부만 새거나 통계적으로 편향된 경우에도 여러 서명을 모아 암호 분석(Cryptanalysis)으로 개인키를 복구할 수 있으며, 필요한 서명 수는 새는 정도에 따라 다르다.
 난수 생성기(RNG:Random Number Generator) 결함으로 실제 개인키가 유출된 사례가 있다.
 
 - 대응 1: **Deterministic ECDSA** — Nonce를 난수 생성기 대신 개인키와 메시지로부터 정해진 절차로 만든다. 같은 메시지에는 같은 값, 다른 메시지에는 예측할 수 없는 다른 값이 나온다. 검증 방법은 기존과 같다. → [5.2 Deterministic ECDSA](digital-signature.md#52-deterministic-ecdsa--rfc-6979와-fips-186-5의-관계)
@@ -84,13 +84,13 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 
 | 알고리즘 | 기반 | 한 줄 요약 |
 |---------|------|-----------|
-| ML-DSA(Module-Lattice-Based Digital Signature Algorithm) | 격자 문제 | 범용 서명의 주력. 키·서명이 기존보다 수십 배 크다 |
+| ML-DSA(Module-Lattice-Based Digital Signature Algorithm) | 격자 문제(Lattice Problem) | 범용 서명의 주력. 키·서명이 기존보다 수십 배 크다 |
 | SLH-DSA(Stateless Hash-Based Digital Signature Algorithm) | 해시 함수만 | 가장 보수적인 "보험". 서명이 매우 크고 서명 속도가 느리다 |
 | FN-DSA | 격자 문제 | 서명이 상대적으로 작다. 아직 개발 중인 표준이다 |
 
 - 모두 "서명" 기능이다. 키 설정용인 ML-KEM과 혼동하지 않는다.
 - SLH-DSA는 격자 같은 새로운 수학 가정에 기대지 않아, 격자 방식에 예상치 못한 약점이 발견될 때를 대비하는 성격이 있다.
-- **크기가 커지는 것이 전환의 현실적인 부담**이다. 인증서 체인, TLS(Transport Layer Security) 핸드셰이크, 저전력 기기, 토큰 크기를 함께 검토해야 한다. 파라미터별 정확한 크기 → [5.3 PQC 서명 파라미터와 크기](digital-signature.md#53-pqc-서명-파라미터와-크기-바이트)
+- **크기가 커지는 것이 전환의 현실적인 부담**이다. 인증서 체인(Certificate Chain), TLS(Transport Layer Security) 핸드셰이크, 저전력 기기, 토큰 크기를 함께 검토해야 한다. 파라미터별 정확한 크기 → [5.3 PQC 서명 파라미터와 크기](digital-signature.md#53-pqc-서명-파라미터와-크기-바이트)
 
 ### 3.4 서명의 신뢰는 공개키의 신뢰에서 나온다
 
@@ -114,8 +114,8 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | PKI | X.509 인증서는 CA가 주체 공개키에 서명한 데이터다 → [PKI & Certificates](../pki-identity/pki-certificates.md) |
 | Web·API | JWT의 서명(RS256=RSA, ES256=ECDSA, EdDSA). HS256은 서명이 아니라 HMAC(Hash-based MAC)이다 → [Hashing & MAC](hashing-mac.md) |
 | 인증 | FIDO2/WebAuthn(Web Authentication)·Passkey는 서버가 보낸 Challenge에 기기의 개인키로 서명해 로그인한다 |
-| 소프트웨어 공급망(Software Supply Chain) | 코드 서명, 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
-| 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [SBA 위협 카탈로그의 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md) |
+| 소프트웨어 공급망(Software Supply Chain) | 코드 서명(Code Signing), 업데이트 패키지·컨테이너 이미지 서명으로 배포물의 출처와 무결성을 확인한다 |
+| 5G | 5G 코어의 NF(Network Function)들은 서로 TLS 인증서로 신뢰를 확인하고, 서비스 이용 권한은 서명(또는 MAC)된 JWT 형식 토큰으로 주고받는다 → [5.4 5G SBA Access Token](digital-signature.md#54-5g-sba-access-token), [SBA 위협 카탈로그의 OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
 | Cloud | KMS(Key Management Service)·HSM(Hardware Security Module)에서 서명 키를 보관하고, 개인키를 반출하지 않은 채 서명 연산만 제공한다 → [Data Protection](../../cloud-security/data-protection/README.md) |
 
 ## 4. 보안 관점 (Security Relevance)
@@ -126,7 +126,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | ECDSA Nonce 재사용·약한 난수 | 재사용 시 그 서명들로, 부분 누출·편향 시 여러 서명 분석으로 개인키 복구 | Deterministic ECDSA 또는 EdDSA |
 | DSA로 새 서명 생성 | 연방 표준 비승인 | RSA-PSS·ECDSA·EdDSA로 전환, DSA는 기존 서명 검증에만 사용 |
 | 서명 검증 생략·검증 결과 무시 | 위조 데이터 수용 | 검증 실패 시 반드시 거부, 검증 경로 테스트 |
-| JWT `alg` 헤더를 그대로 신뢰 | `none` 알고리즘 허용, RS256 공개키를 HS256 비밀키로 쓰는 알고리즘 혼동 공격 | 서버가 허용 알고리즘을 고정, 키와 알고리즘을 묶어 관리 |
+| JWT `alg` 헤더를 그대로 신뢰 | `none` 알고리즘 허용, RS256 공개키를 HS256 비밀키로 쓰는 알고리즘 혼동 공격(Algorithm Confusion Attack) | 서버가 허용 알고리즘을 고정, 키와 알고리즘을 묶어 관리 |
 | 공개키 출처 미확인 | 공격자 공개키로 검증 통과 | 인증서 체인 검증, key pinning 검토 |
 | 개인키를 소스·서버 파일에 저장 | 키 유출로 서명 위조 | HSM/KMS 보관, 접근 통제(Access Control)와 로깅 |
 | 한 키를 서명·암호화에 겸용 | 용도 간 공격 전이 | 용도별 키 분리 |
@@ -165,7 +165,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | ML-DSA-65 | 1,952 | 4,032 | 3,309 |
 | ML-DSA-87 | 2,592 | 4,896 | 4,627 |
 
-- 개인키는 *FIPS 204*의 **확장형 개인키 인코딩** 기준이다. 32바이트 시드(seed)만 보관하고 필요할 때 확장형 키를 다시 만드는 방식도 허용된다.
+- 개인키는 *FIPS 204*의 **확장형 개인키 인코딩(Expanded Private Key Encoding)** 기준이다. 32바이트 시드(seed)만 보관하고 필요할 때 확장형 키를 다시 만드는 방식도 허용된다.
 
 **SLH-DSA** — *FIPS 205* (SHA2 계열과 SHAKE 계열은 같은 크기)
 
@@ -178,10 +178,10 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | SLH-DSA-256s | 64 | 128 | 29,792 |
 | SLH-DSA-256f | 64 | 128 | 49,856 |
 
-- 숫자(128/192/256)는 목표 보안 수준, 전체 이름은 해시 계열을 포함한다(예: SLH-DSA-SHA2-128s, SLH-DSA-SHAKE-128f).
+- 숫자(128/192/256)는 목표 보안 수준(Target Security Level), 전체 이름은 해시 계열을 포함한다(예: SLH-DSA-SHA2-128s, SLH-DSA-SHAKE-128f).
 - **s(small)**: 서명이 작은 대신 서명 생성이 느리다. **f(fast)**: 서명 생성이 빠른 대신 서명이 크다.
 - 키는 매우 작지만 서명이 크므로 서명 빈도가 낮고 오래 검증되는 용도(펌웨어, 루트 서명)에 적합하다.
-- **상태 저장형 해시 서명과의 차이**: LMS(Leighton-Micali Signature)·XMSS(eXtended Merkle Signature Scheme)는 이미 쓴 일회용 키를 다시 쓰지 않도록 서명 상태를 관리해야 한다. SLH-DSA는 이 관리가 필요 없다.
+- **상태 저장형 해시 서명(Stateful Hash-Based Signature)과의 차이**: LMS(Leighton-Micali Signature)·XMSS(eXtended Merkle Signature Scheme)는 이미 쓴 일회용 키(One-Time Signature Key)를 다시 쓰지 않도록 서명 상태를 관리해야 한다. SLH-DSA는 이 관리가 필요 없다.
 - **FN-DSA**(FFT over NTRU-Lattice-Based Digital Signature Algorithm)는 *FIPS 206*으로 개발 중이며 확정 표준이 아니다.
 
 **기존 서명과 비교 (참고)**
@@ -189,8 +189,8 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 | 방식 | 공개키 | 서명 | 비고 |
 |------|-------:|-----:|------|
 | Ed25519 | 32 | 64 | |
-| ECDSA P-256 | 64 (비압축 좌표) | 64 (r‖s) | DER 인코딩 시 서명 최대 72 |
-| RSA-3072 | 384 (모듈러스) | 384 | 공개 지수 별도 |
+| ECDSA P-256 | 64 (비압축 좌표(Uncompressed Point)) | 64 (r‖s) | DER 인코딩 시 서명 최대 72 |
+| RSA-3072 | 384 (모듈러스) | 384 | 공개 지수(Public Exponent) 별도 |
 
 ### 5.4 5G SBA Access Token
 
@@ -210,7 +210,7 @@ RSA·ECDSA·EdDSA는 양자 컴퓨터(Quantum Computer)에 취약하다(→ [Asy
 - 이전: [Hashing & MAC](hashing-mac.md), [Asymmetric Encryption](asymmetric-encryption.md)
 - 다음: [Key Exchange](key-exchange.md)
 - 인증서·신뢰 모델: [PKI & Certificates](../pki-identity/pki-certificates.md)
-- JWT·FIDO2: [PKI & Identity](../pki-identity/README.md) (로드맵, 문서 작성 예정)
+- JWT·FIDO2: [PKI & Identity](../pki-identity/README.md)
 - 로드맵: [Cryptography](README.md)
 
 ## 출처

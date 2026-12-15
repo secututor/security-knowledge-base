@@ -3,11 +3,11 @@
 > 약어: NIST=미국 국립표준기술연구소, NIST SP=NIST 특별 간행물, ISO/IEC=국제표준화기구/국제전기기술위원회, ENISA=유럽연합 사이버보안청, 3GPP=3세대 이동통신 표준화 기구
 
 시스템을 만들거나 바꾸기 전에 **무엇이 잘못될 수 있는지 체계적으로 찾고, 그중 무엇을 먼저 막을지 정하는** 방법론을 다루는 하위 영역이다.
-위협 식별(STRIDE(Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege)·Attack Tree 등)부터 위험 평가(Risk Assessment)·등급화·처리까지 하나의 흐름으로 정리한다.
+위협 식별(STRIDE:Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege·Attack Tree 등)부터 위험 평가(Risk Assessment)·등급화·처리까지 하나의 흐름으로 정리한다.
 5G·Cloud·AI·Web 각 영역의 위협 문서와 점검 문서는 모두 이 방법론 위에서 작성된다.
 
-> **구분 주의**: 위협 모델링은 "설계 단계에서 생각으로 공격해 보는" 활동이다.
-> 이미 만들어진 시스템에서 실제 취약점(Vulnerability)을 찾는 취약점 진단·모의해킹과는 목적과 시점이 다르다(아래 [1.2 비슷한 활동과의 차이](#12-비슷한-활동과의-차이)).
+> **구분 주의**: 위협 모델(Threat Model)링은 "설계 단계에서 생각으로 공격해 보는" 활동이다.
+> 이미 만들어진 시스템에서 실제 취약점(Vulnerability)을 찾는 취약점 진단(Vulnerability Assessment)·모의해킹(Penetration Testing)과는 목적과 시점이 다르다(아래 [1.2 비슷한 활동과의 차이](#12-비슷한-활동과의-차이)).
 
 ---
 
@@ -76,7 +76,7 @@ flowchart LR
 |------|----|----|
 | 자산(Asset) | 보호할 가치가 있는 것 | 고객 개인정보, 서명 키, 서비스 가용성(Availability) |
 | 위협(Threat) | 자산에 피해를 줄 수 있는 사건이나 행위 | 세션 토큰 탈취, 설정 변조 |
-| 위협 행위자(Threat Actor) | 위협을 실행하는 주체 | 외부 공격자, 악의적 내부자, 탈취된 서비스 계정(Service Account) |
+| 위협 행위자(Threat Actor) | 위협을 실행하는 주체 | 외부 공격자, 악의적 내부자(Malicious Insider), 탈취된 서비스 계정(Service Account) |
 | 취약점(Vulnerability) | 위협이 실현될 수 있게 하는 약점 | 인가(Authorization) 검사 누락, 평문 통신 |
 | 위험(Risk) | 위협이 실현될 가능성과 그 영향의 조합 | "가능성 높음 × 영향 큼 = 높음" |
 | 신뢰 경계(Trust Boundary) | 신뢰 수준이 바뀌는 지점 | 인터넷 ↔ DMZ(Demilitarized Zone), 사용자 ↔ 서버, 테넌트 ↔ 테넌트 |
@@ -93,12 +93,12 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Threat Modeling Fundamentals](threat-modeling-fundamentals.md) | 네 가지 질문, 범위 정하기, DFD 그리기, 자산·신뢰 경계·공격 표면 식별, 가정과 전제 기록 | 핵심 |
-| 02 | [STRIDE](stride.md) | 6개 위협 유형과 보안 속성의 대응, STRIDE-per-element, 위협 문장 작성법, 대응 통제 매핑 | 핵심 |
+| 02 | [STRIDE](stride.md) | 6개 위협 유형과 보안 속성의 대응, STRIDE-per-element, 위협 문장(Threat Statement) 작성법, 대응 통제 매핑 | 핵심 |
 | 03 | [Attack Tree](attack-trees.md) | 공격 목표와 하위 목표, AND·OR 노드, 비용·난이도 속성, 가장 쉬운 경로 찾기 | 핵심 |
 | 04 | [Threat Modeling Methodologies](threat-modeling-methodologies.md) | PASTA, LINDDUN, OCTAVE, Kill Chain·ATT&CK·CAPEC(Common Attack Pattern Enumeration and Classification) 연계, 방법론 선택 기준 | 핵심 |
-| 05 | [Risk Assessment](risk-assessment.md) | 가능성과 영향, 정성·정량 평가, 위험 평가 절차, *NIST SP 800-30 Rev. 1*·*ISO/IEC 27005*의 구조 | 핵심 |
+| 05 | [Risk Assessment](risk-assessment.md) | 가능성과 영향, 정성·정량 평가(Qualitative·Quantitative Assessment), 위험 평가 절차, *NIST SP 800-30 Rev. 1*·*ISO/IEC 27005*의 구조 | 핵심 |
 | 06 | [Risk Scoring](risk-scoring.md) | CVSS(Common Vulnerability Scoring System), EPSS(Exploit Prediction Scoring System), OWASP(Open Worldwide Application Security Project) Risk Rating, DREAD(Damage Potential, Reproducibility, Exploitability, Affected users, Discoverability)의 한계, 위험 매트릭스(Risk Matrix) | 확장 |
-| 07 | [Risk Treatment](risk-treatment.md) | 회피·완화·전가·수용, 잔여 위험과 수용 책임, 위험 등록부(Risk Register) 운영 | 확장 |
+| 07 | [Risk Treatment](risk-treatment.md) | 회피·완화·전가·수용(Avoid·Mitigate·Transfer·Accept), 잔여 위험과 수용 책임, 위험 등록부(Risk Register) 운영 | 확장 |
 | 08 | [Threat Modeling in Practice](threat-modeling-in-practice.md) | Web·API, Cloud, 5G, AI 시스템 적용 예, 도구, 개발 주기 통합, 위협 모델 검토 | 확장 |
 
 - **핵심 과정(01~05)**: 위협을 찾고 위험을 평가하는 데 필요한 기본 방법론이다.
@@ -144,7 +144,7 @@ flowchart LR
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
 | 위협 모델링 원칙 | Threat Modeling Manifesto, Adam Shostack, *Threat Modeling: Designing for Security* | [01](threat-modeling-fundamentals.md), [08](threat-modeling-in-practice.md) |
-| 데이터 중심 위협 모델링 | *NIST SP 800-154* (초안) | [01](threat-modeling-fundamentals.md) |
+| 데이터 중심 위협 모델링(Data-Centric System Threat Modeling) | *NIST SP 800-154* (초안) | [01](threat-modeling-fundamentals.md) |
 | STRIDE | Microsoft STRIDE, Microsoft Threat Modeling Tool | [02](stride.md) |
 | Attack Tree | Bruce Schneier, "Attack Trees" (*Dr. Dobb's Journal*) — 공격 목표를 트리로 분해하는 접근을 널리 소개한 글 | [03](attack-trees.md) |
 | 프라이버시 위협 | LINDDUN (KU Leuven) | [04](threat-modeling-methodologies.md) |
@@ -153,7 +153,7 @@ flowchart LR
 | 공격 기법·패턴 분류 | MITRE ATT&CK, MITRE CAPEC, Lockheed Martin Cyber Kill Chain | [04](threat-modeling-methodologies.md), [08](threat-modeling-in-practice.md) |
 | 위험 평가 | *NIST SP 800-30 Rev. 1*, *ISO/IEC 27005* | [05](risk-assessment.md) |
 | 위험 관리 체계 | *NIST SP 800-37 Rev. 2* RMF(Risk Management Framework), *NIST SP 800-39*, *ISO 31000* | [05](risk-assessment.md), [07](risk-treatment.md) |
-| 정량 위험 분석 | FAIR(Factor Analysis of Information Risk) 모델, The Open Group Open FAIR 표준(Risk Taxonomy·Risk Analysis) | [05](risk-assessment.md) |
+| 정량 위험 분석(Quantitative Risk Analysis) | FAIR(Factor Analysis of Information Risk) 모델, The Open Group Open FAIR 표준(Risk Taxonomy·Risk Analysis) | [05](risk-assessment.md) |
 | 취약점 점수 | FIRST(Forum of Incident Response and Security Teams) CVSS v4.0, FIRST EPSS, CISA(Cybersecurity and Infrastructure Security Agency) KEV(Known Exploited Vulnerabilities) 목록 | [06](risk-scoring.md) |
 | 애플리케이션 위험 등급 | OWASP Risk Rating Methodology | [06](risk-scoring.md) |
 | AI 위협 | MITRE ATLAS(Adversarial Threat Landscape for Artificial-Intelligence Systems), OWASP Top 10 for LLM Applications | [04](threat-modeling-methodologies.md), [08](threat-modeling-in-practice.md) |

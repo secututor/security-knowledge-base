@@ -15,13 +15,13 @@ LLM 공급망(LLM Supply Chain) 위험은 **LLM(Large Language Model) 애플리�
 이 모델은 세 가지 방식으로 위험하다. 파일 형식은 **로드 자체를 코드 실행**으로 만들고, 모델 안의 백도어(Backdoor)는 **평가에서 드러나지 않는 동작**을 숨기며, 이름과 인기만으로 고른 출처는 **누가 만들었는지 확인할 수 없다.** 소프트웨어 공급망(Software Supply Chain)의 위험에 "가중치(Weight) 안에 숨은 동작"이라는 AI 고유의 층이 더해진 것이다.
 
 OWASP Top 10 for LLM Applications 2026의 LLM04:2026 Supply Chain에 해당한다. 이 항목은 제3자 모델·데이터셋·어댑터·아티팩트·변환·병합 파이프라인 같은 공급망 구성 요소의 신뢰성과 무결성(Integrity)을 다룬다. 공급망으로 들어온 백도어 모델은 지속적인 모델 오염인 LLM05:2026에도 해당하며 [Data & Model Poisoning](data-model-poisoning.md)에서 다룬다. 동적으로 연결하는 도구 서버·도구 레지스트리·외부 에이전트의 공급망은 OWASP Top 10 for Agentic Applications의 ASI04 Agentic Supply Chain Vulnerabilities와 함께 본다. ASI04는 정적 구성 요소뿐 아니라 실행 중 동적으로 불러오는 도구·에이전트·레지스트리도 포함한다.
-소프트웨어 공급망의 일반 원리(의존성, SBOM(Software Bill of Materials), 출처 증명과 서명)는 [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), 모델 파일 형식과 수명주기 산출물은 [AI System Architecture & Lifecycle 5.3 모델 파일과 직렬화](../fundamentals/ai-system-architecture-lifecycle.md#53-모델-파일과-직렬화)에 있다. 이 문서는 **LLM 구성 요소에서 공급망이 어떻게 깨지고, 무엇을 확인해야 하는지**를 다룬다.
+소프트웨어 공급망의 일반 원리(의존성, SBOM(Software Bill of Materials), 출처 증명(Provenance Attestation)과 서명)는 [Software Supply Chain Security](../../security-fundamentals/secure-development/software-supply-chain.md), 모델 파일 형식과 수명주기 산출물은 [AI System Architecture & Lifecycle 5.3 모델 파일과 직렬화](../fundamentals/ai-system-architecture-lifecycle.md#53-모델-파일과-직렬화)에 있다. 이 문서는 **LLM 구성 요소에서 공급망이 어떻게 깨지고, 무엇을 확인해야 하는지**를 다룬다.
 
 | 질문 | 절 |
 |------|:---:|
 | LLM 공급망에는 무엇이 있는가? | [2.1](#21-공통-구조--만들지-않은-것이-대부분이다) |
 | 모델 파일 하나로 무엇이 일어나는가? | [3.2](#32-모델-파일과-로더) |
-| 어댑터·병합 모델은 왜 위험한가? | [3.3](#33-어댑터변환병합) |
+| 어댑터·병합 모델(Merged model)은 왜 위험한가? | [3.3](#33-어댑터변환병합) |
 | 모델이 추천한 패키지가 왜 위험한가? | [3.5](#35-존재하지-않는-패키지-이름-선점) |
 | 어떻게 확인하는가? | [5.1](#51-예방) |
 
@@ -41,7 +41,7 @@ flowchart LR
     T["도구 서버<br>플러그인"] --> P
 ```
 
-텍스트 설명: 기반 모델과 데이터셋으로 어댑터·미세 조정(Fine-tuning) 모델이 만들어지고, 병합·변환을 거쳐 모델 파일로 저장된다. 모델 파일은 배포 플랫폼이나 모델 저장소(Model Registry)에 올라가고, 애플리케이션은 이를 내려받아 로더와 추론(Inference) 프레임워크로 실행한다. 애플리케이션에는 도구 서버·플러그인도 연결된다. 각 칸은 서로 다른 제작자가 만든 것일 수 있고, 어느 칸이든 변조되면 그 뒤가 모두 영향을 받는다. 이 그림은 설명용 모델이며 외부 모델 API만 쓰는 조직은 앞쪽 단계 대부분을 사업자가 맡는다.
+텍스트 설명: 기반 모델(Base Model)과 데이터셋으로 어댑터·미세 조정(Fine-tuning) 모델이 만들어지고, 병합·변환을 거쳐 모델 파일로 저장된다. 모델 파일은 배포 플랫폼이나 모델 저장소(Model Registry)에 올라가고, 애플리케이션은 이를 내려받아 로더와 추론(Inference) 프레임워크로 실행한다. 애플리케이션에는 도구 서버·플러그인도 연결된다. 각 칸은 서로 다른 제작자가 만든 것일 수 있고, 어느 칸이든 변조되면 그 뒤가 모두 영향을 받는다. 이 그림은 설명용 모델이며 외부 모델 API만 쓰는 조직은 앞쪽 단계 대부분을 사업자가 맡는다.
 
 | 소프트웨어 공급망 | LLM 공급망에서 더해지는 것 |
 |------------------|------------------------|
@@ -57,12 +57,12 @@ flowchart LR
 | 구성 요소 | 예 | 깨지는 방식 |
 |----------|-----|-----------|
 | 기반 모델·미세 조정 모델 | 공개 저장소의 모델, 사업자 모델 | 백도어, 변조된 가중치, 위장된 출처 |
-| 어댑터 | LoRA(Low-Rank Adaptation) 같은 경량 미세 조정 결과물 | 작은 파일 하나로 기반 모델의 동작을 바꿈 |
+| 어댑터 | LoRA(Low-Rank Adaptation) 같은 경량 미세 조정(Parameter-efficient fine-tuning) 결과물 | 작은 파일 하나로 기반 모델의 동작을 바꿈 |
 | 데이터셋 | 공개 학습·평가 데이터 | 오염, 이용 조건 위반, 평가 결과 조작 |
 | 모델 파일 | 직렬화된 가중치·구성 파일 | 로드 시 코드 실행, 함께 받는 구성 코드 |
 | 변환·병합 도구 | 형식 변환 서비스, 모델 병합 도구 | 변환 과정의 변조, 병합으로 백도어 상속 |
-| 배포 플랫폼 | 공개 모델 저장소, 내부 모델 저장소 | 비슷한 이름, 삭제된 계정 이름 재사용, 탈취된 계정의 업데이트 |
-| 로더·라이브러리 | 추론 프레임워크, 토크나이저, 확장 모듈 | 일반 소프트웨어 취약점, 원격 코드 로드 옵션 |
+| 배포 플랫폼 | 공개 모델 저장소, 내부 모델 저장소 | 비슷한 이름(Typosquatting), 삭제된 계정 이름 재사용(Namespace reuse), 탈취된 계정의 업데이트 |
+| 로더·라이브러리 | 추론 프레임워크(Inference framework), 토크나이저, 확장 모듈 | 일반 소프트웨어 취약점, 원격 코드 로드 옵션 |
 | 도구 서버·플러그인 | 도구 연결 서버, 플러그인 저장소 | 악성 서버, 업데이트 후 동작 변경 → ASI04 |
 | 생성된 코드의 의존성 | 모델이 추천한 패키지 이름 | 존재하지 않는 이름을 공격자가 선점 |
 
@@ -113,7 +113,7 @@ sequenceDiagram
 
 | 위험 지점 | 내용 |
 |----------|------|
-| 직렬화 형식 | 임의 객체를 복원하는 형식은 로드가 곧 코드 실행이 될 수 있다 → [AI System Architecture & Lifecycle 5.3 모델 파일과 직렬화](../fundamentals/ai-system-architecture-lifecycle.md#53-모델-파일과-직렬화) |
+| 직렬화 형식(Serialization Format) | 임의 객체를 복원하는 형식은 로드가 곧 코드 실행이 될 수 있다 → [AI System Architecture & Lifecycle 5.3 모델 파일과 직렬화](../fundamentals/ai-system-architecture-lifecycle.md#53-모델-파일과-직렬화) |
 | 원격 코드 옵션 | 일부 로더는 모델 저장소에 함께 올린 사용자 정의 모델 코드를 실행하는 옵션을 제공한다. 켜 두면 모델과 함께 받은 코드가 실행되므로, 쓰기 전에 코드를 확인하고 저장소의 특정 버전(revision)으로 고정한다 |
 | 로더·프레임워크 결함 | 안전하게 설계된 형식이라도 파서·로더의 취약점은 별개다 |
 | 실행 환경 | 모델을 로드하는 서버의 권한·네트워크·자격 증명이 피해 범위를 정한다 |
@@ -162,7 +162,7 @@ sequenceDiagram
 
 텍스트 설명: 공격자는 코드 도우미에게 여러 질문을 해 반복해서 나오는 가짜 패키지 이름을 모으고, 그 이름으로 악성 패키지를 등록한다. 나중에 개발자가 비슷한 질문을 하면 도우미가 같은 가짜 이름을 안내하고, 개발자가 설치하면 악성 패키지가 들어온다. 개발 에이전트가 설치까지 직접 하면 사람이 확인할 기회도 없다.
 
-- 원인인 틀린 정보는 LLM07:2026 [Misinformation](misinformation.md), 악성 패키지가 들어오는 경로는 LLM04:2026이다. 소프트웨어 공급망의 일반 방어(허용 목록(Allowlist), 내부 미러, 고정 버전)가 그대로 통한다 → [Software Supply Chain Security 3.2 안전한 의존성 사용](../../security-fundamentals/secure-development/software-supply-chain.md#32-안전한-의존성-사용)
+- 원인인 틀린 정보는 LLM07:2026 [Misinformation](misinformation.md), 악성 패키지가 들어오는 경로는 LLM04:2026이다. 소프트웨어 공급망의 일반 방어(허용 목록(Allowlist), 내부 미러(Internal mirror), 고정 버전)가 그대로 통한다 → [Software Supply Chain Security 3.2 안전한 의존성 사용](../../security-fundamentals/secure-development/software-supply-chain.md#32-안전한-의존성-사용)
 
 ## 4. 영향 (Impact)
 
@@ -199,7 +199,7 @@ sequenceDiagram
 | 개발 | 패키지 확인 | 모델이 추천한 패키지는 존재·제작자·등록 시점을 확인한 뒤 설치하고, 개발 에이전트의 설치는 허용 목록·내부 미러로 제한한다 |
 
 - 구성 요소 목록과 출처 증명의 형식(SBOM 확장, AI 구성 요소 프로파일)은 [AI System Architecture & Lifecycle 5.2 수명주기 산출물](../fundamentals/ai-system-architecture-lifecycle.md#52-수명주기-산출물)에 있다.
-- 외부 모델 API만 쓰는 경우에도 공급망은 남는다. 사업자가 모델 버전·라우팅·기본 설정을 바꾸면 출력과 동작이 달라질 수 있으므로, 버전 고정 지원, 별칭(alias)의 변경 정책, 변경 공지·폐기 정책을 확인하고 회귀 평가 수단을 둔다. 모든 API가 버전 고정이나 사전 공지를 제공하는 것은 아니다.
+- 외부 모델 API만 쓰는 경우에도 공급망은 남는다. 사업자가 모델 버전·라우팅·기본 설정을 바꾸면 출력과 동작이 달라질 수 있으므로, 버전 고정 지원, 별칭(alias)의 변경 정책, 변경 공지·폐기 정책을 확인하고 회귀 평가(Regression Evaluation) 수단을 둔다. 모든 API가 버전 고정이나 사전 공지를 제공하는 것은 아니다.
 
 ### 5.2 탐지
 
@@ -209,7 +209,7 @@ sequenceDiagram
 | 고정한 해시와 내려받은 파일의 해시 불일치 | 변조 또는 내용 교체 |
 | 모델 로드 중 프로세스 생성·네트워크 연결·자격 증명 접근 | 로드 시 코드 실행 |
 | 모델 교체·업데이트 뒤 특정 입력에서만 동작이 바뀜 | 백도어 가능성 |
-| 처음 보는 패키지의 설치, 최근 등록된 패키지 | 이름 선점 |
+| 처음 보는 패키지의 설치, 최근 등록된 패키지 | 이름 선점(Name squatting) |
 | 구성 요소 목록에 없는 모델·어댑터가 운영에 있음 | 통제 밖 구성 요소 |
 
 - 모델 로드·변환·학습 작업을 실행하는 환경의 프로세스·네트워크 기록을 남겨야 로드 시 코드 실행을 볼 수 있다 → [Threat Detection](../../security-fundamentals/security-operations/threat-detection.md)
@@ -297,7 +297,7 @@ sequenceDiagram
 | 문서 | 이 문서에서의 사용 |
 |------|-------------------|
 | OWASP Top 10 for LLM Applications 2026 | LLM04:2026의 범위(제3자 모델·데이터셋·어댑터·아티팩트·변환·병합 파이프라인)와 LLM05와의 경계 |
-| OWASP Top 10 for Agentic Applications | 도구 서버·에이전트 공급망 |
+| OWASP Top 10 for Agentic Applications | 도구 서버·에이전트 공급망(Agentic Supply Chain) |
 | MITRE ATLAS | AI 공급망 침해, 안전하지 않은 아티팩트 실행, 모델 아티팩트 변조 |
 | MITRE CWE | 역직렬화, 무결성 확인 없는 다운로드, 신뢰할 수 없는 구성 요소와 매핑 상태 |
 

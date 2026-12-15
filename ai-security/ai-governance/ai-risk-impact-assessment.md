@@ -2,7 +2,7 @@
 
 > 약어: AI=Artificial Intelligence, NIST=미국 국립표준기술연구소, RMF=Risk Management Framework, ISO=국제표준화기구, IEC=국제전기기술위원회, EU=유럽연합, GDPR=General Data Protection Regulation, DPIA=Data Protection Impact Assessment, FRIA=Fundamental Rights Impact Assessment, LLM=Large Language Model
 
-AI 사용 사례마다 **어떤 위험이 있고, 누구에게 어떤 영향이 가며, 그 위험을 어떤 수준의 통제로 다룰지**를 정하는 방법을 설명하는 문서다. 위험 평가의 일반 방법은 [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md)와 [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md)에 있고, 위협의 분류는 [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)에 있다. 이 문서는 그 위에서 **사용 사례 단위의 등급 판단, 영향 평가, 처리와 재평가**를 이어 준다. 개요 지도는 [AI Governance & Risk](README.md)에 있다.
+AI 사용 사례마다 **어떤 위험이 있고, 누구에게 어떤 영향이 가며, 그 위험을 어떤 수준의 통제로 다룰지**를 정하는 방법을 설명하는 문서다. 위험 평가의 일반 방법은 [Risk Assessment](../../security-fundamentals/threat-modeling/risk-assessment.md)와 [Risk Scoring](../../security-fundamentals/threat-modeling/risk-scoring.md)에 있고, 위협의 분류는 [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md)에 있다. 이 문서는 그 위에서 **사용 사례 단위의 등급 판단, 영향 평가(Impact Assessment), 처리와 재평가**를 이어 준다. 개요 지도는 [AI Governance & Risk](README.md)에 있다.
 
 ## 1. 개요 (What)
 
@@ -79,12 +79,12 @@ flowchart LR
 
 ### 3.2 위험 식별과 분석
 
-AI 위험은 기존 IT 위험에 **AI 특유의 위험 원천**이 더해진 형태다. 아래는 식별을 돕는 이 지식베이스의 분류이며 공식 목록이 아니다.
+AI 위험은 기존 IT 위험에 **AI 특유의 위험 원천(Risk Sources)**이 더해진 형태다. 아래는 식별을 돕는 이 지식베이스의 분류이며 공식 목록이 아니다.
 
 | 원천 | 예 | 자세한 설명 |
 |------|----|-----------|
 | 보안 위협 | 프롬프트 인젝션(Prompt Injection), 데이터 포이즈닝(Data Poisoning), 모델 추출(Model Extraction), 공급망(Supply Chain) 오염 | [AI Attack Surface & Threat Model](../fundamentals/ai-attack-surface-threat-model.md), [LLM Security](../llm-security/README.md), [ML Security](../ml-security/README.md) |
-| 신뢰성·성능 | 오답·환각(Hallucination), 입력 분포 변화에 따른 성능 저하, 비결정적 출력 | [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
+| 신뢰성·성능 | 오답·환각(Hallucination), 입력 분포 변화(Distribution Shift)에 따른 성능 저하, 비결정적 출력 | [AI Reliability & Evaluation](../fundamentals/ai-reliability-evaluation.md) |
 | 편향·공정성 | 집단별 오류율 차이, 대표성 부족 | [Responsible AI: Fairness & Transparency](responsible-ai-fairness-transparency.md) |
 | 개인정보·지식재산 | 학습 데이터(Training Data)의 개인정보, 출력의 저작권·기밀 노출 | [AI Data, Privacy & IP Governance](ai-data-privacy-ip-governance.md) |
 | 자율성·오남용 | 과도한 권한을 가진 에이전트, 사용자의 AI 출력 과신, 의도하지 않은 용도 사용 | [Agentic AI Systems](../fundamentals/agentic-ai-systems.md), [Human Oversight, Accountability & Audit](human-oversight-accountability-audit.md) |
@@ -112,8 +112,8 @@ AI 위험은 기존 IT 위험에 **AI 특유의 위험 원천**이 더해진 형
 | 구분 | *ISO/IEC 42005* | EU AI Act의 기본권 영향 평가(FRIA) | GDPR의 개인정보 영향 평가(DPIA) |
 |------|----------------|-----------------------------------|-------------------------------|
 | 성격 | 국제표준(AI 시스템 영향 평가 지침). 표준 자체는 자발적 적용 | EU 법의 의무. 적용 대상이 한정됨 | EU 법의 의무. 적용 조건이 있음 |
-| 평가 대상 | AI 시스템이 개인·집단·사회에 미치는 영향 | 고위험 AI 시스템 사용이 기본권에 미치는 영향 | 개인정보 처리가 정보주체의 권리·자유에 미치는 위험 |
-| 의무 주체 | 없음(자발적 적용) | 일정한 고위험 AI 시스템을 쓰는 특정 배포자(공법상 기관, 공공서비스를 제공하는 민간 기관, 그리고 자연인의 신용도 평가·신용점수 산정(금융사기 탐지 목적 제외)이나 생명·건강보험의 위험 평가·가격 산정에 쓰는 시스템의 배포자. 핵심 인프라 영역의 고위험 AI 시스템은 이 의무에서 제외)이며 모든 고위험 AI 배포자에게 일률적으로 적용되지는 않음 | 개인정보 처리의 목적과 수단을 정하는 컨트롤러 |
+| 평가 대상 | AI 시스템이 개인·집단·사회에 미치는 영향 | 고위험 AI 시스템(High-risk AI System) 사용이 기본권에 미치는 영향 | 개인정보 처리가 정보주체(Data Subject)의 권리·자유에 미치는 위험 |
+| 의무 주체 | 없음(자발적 적용) | 일정한 고위험 AI 시스템을 쓰는 특정 배포자(공법상 기관(Bodies Governed by Public Law), 공공서비스를 제공하는 민간 기관, 그리고 자연인의 신용도 평가(Creditworthiness Evaluation)·신용점수 산정(금융사기 탐지 목적 제외)이나 생명·건강보험의 위험 평가·가격 산정에 쓰는 시스템의 배포자. 핵심 인프라(Critical Infrastructure) 영역의 고위험 AI 시스템은 이 의무에서 제외)이며 모든 고위험 AI 배포자에게 일률적으로 적용되지는 않음 | 개인정보 처리의 목적과 수단을 정하는 컨트롤러 |
 | 시점 | 수명주기 전반(조직이 정함) | 해당 시스템을 사용하기 전 | 높은 위험이 예상되는 처리를 시작하기 전 |
 | 관계 | 법적 의무를 대체하지 않음 | 이미 수행한 DPIA의 관련 내용을 교차 참조할 수 있게 해 중복을 줄임 | AI 사용에 개인정보 처리가 포함될 때 별도로 필요할 수 있음 |
 
@@ -153,7 +153,7 @@ AI 시스템은 같은 코드라도 모델·데이터·사용 방식이 바뀌�
 | 외부 공급자 변경 | 공급자 정책·약관·서비스 종료 | 대체와 계약 검토 |
 
 - 계기가 발생했을 때 **누가 감지하고 누가 재평가를 시작하는지**를 정한다. 사용 사례 목록의 담당자와 변경 관리(Change Management) 절차에 연결하지 않으면 계기가 있어도 재평가가 일어나지 않는다.
-- 외부 모델은 공급자가 알리지 않고 바꿀 수 있어 변경 감지가 어렵다. 이는 계약의 변경 통지 조항과 지속 모니터링으로 보완한다 → [AI Third-Party & Supply Chain Governance](ai-third-party-supply-chain-governance.md).
+- 외부 모델은 공급자가 알리지 않고 바꿀 수 있어 변경 감지가 어렵다. 이는 계약의 변경 통지 조항과 지속적 모니터링(Continuous Monitoring)으로 보완한다 → [AI Third-Party & Supply Chain Governance](ai-third-party-supply-chain-governance.md).
 
 ### 3.6 등급과 통제의 연결
 
@@ -260,7 +260,7 @@ AI 시스템은 같은 코드라도 모델·데이터·사용 방식이 바뀌�
 
 | 문서 | 이 문서에서의 사용 |
 |------|-------------------|
-| *NIST AI RMF 1.0*(*NIST AI 100-1*) | 위험의 정의, 사회기술적 위험, Map·Measure·Manage |
+| *NIST AI RMF 1.0*(*NIST AI 100-1*) | 위험의 정의, 사회기술적(Socio-technical) 위험, Map·Measure·Manage |
 | *ISO/IEC 23894*, *ISO/IEC 42001*, *ISO/IEC 42005* | AI 위험 관리·관리체계·영향 평가 지침의 역할(유료 표준은 명칭·역할만) |
 | Regulation (EU) 2024/1689 (EU AI Act) | 기본권 영향 평가의 적용 대상 구조 |
 | Regulation (EU) 2016/679 (GDPR) | 개인정보 영향 평가의 의무 주체와 조건 |

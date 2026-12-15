@@ -14,7 +14,7 @@
 | 산출물 | 위험 등급, 처리 계획, 수용 기록 | 위험 성향(Risk Appetite)·허용 수준, 위험 관리 정책·기준, 역할, 통합 위험 등록부(Risk Register), 보고 체계 |
 | 주기 | 변경·사고·점검 시 | 상시 운영, 정기 검토 |
 
-- 프로그램이 없으면 팀마다 척도와 수용 기준이 달라 위험을 비교할 수 없고, 경영진은 보안 위험을 다른 경영 위험과 나란히 놓고 판단할 수 없다.
+- 프로그램이 없으면 팀마다 척도와 수용 기준(Risk Acceptance Criteria)이 달라 위험을 비교할 수 없고, 경영진은 보안 위험을 다른 경영 위험과 나란히 놓고 판단할 수 없다.
 - 거버넌스(누가 방향을 정하는가)는 [Security Governance Fundamentals](security-governance-fundamentals.md), 위험을 줄이는 통제의 틀은 [Control Frameworks](control-frameworks.md)에서 다룬다.
 
 ## 2. 배경 / 원리 (Why & How)
@@ -31,7 +31,7 @@
 
 ### 2.2 위험 관리의 네 구성요소와 세 계층
 
-*NIST SP 800-39*는 조직의 정보보안 위험 관리를 네 구성요소와 세 계층으로 설명한다.
+*NIST SP 800-39*는 조직의 정보보안 위험 관리를 네 구성요소와 세 계층(Three Tiers)으로 설명한다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -87,7 +87,7 @@ flowchart LR
 - 정의와 경계는 자료마다 조금씩 다르다(특히 수용 능력). 공통된 방향은 **성향은 넓고 전략적인 선언, 허용 수준은 목표·성과에 연결된 구체적이고 측정 가능한 기준**이라는 것이다.
 - 위험 성향은 조직이 추구하는 가치와 목표, 위험 수용 능력, 법·규제 제약을 함께 고려해 정한다. 보통 수용 능력을 넘지 않도록 관리하지만, 둘을 단순한 숫자의 크기 관계로만 보지 않는다.
 - 위험 성향은 이사회·최고경영진이 정하고, 허용 수준은 그 범위 안에서 업무·위험 범주별로 구체화한다 → [Security Governance Fundamentals 3.2 역할과 책임](security-governance-fundamentals.md#32-역할과-책임)
-- 이를 바탕으로 개별 평가의 **위험 수용 기준**, **수용 권한과 승인 한계**, 핵심 위험 지표의 임계값을 설계할 수 있다. 개별 위험의 수용은 성향·허용 수준과 함께 법·규제·계약 의무와 처리 후 잔여 위험(Residual Risk)도 고려한다 → [Risk Assessment 3.1 시작 전에 정할 것: 위험 기준](../threat-modeling/risk-assessment.md#31-시작-전에-정할-것-위험-기준)
+- 이를 바탕으로 개별 평가의 **위험 수용 기준**, **수용 권한과 승인 한계**, 핵심 위험 지표(KRI:Key Risk Indicator)의 임계값을 설계할 수 있다. 개별 위험의 수용은 성향·허용 수준과 함께 법·규제·계약 의무와 처리 후 잔여 위험(Residual Risk)도 고려한다 → [Risk Assessment 3.1 시작 전에 정할 것: 위험 기준](../threat-modeling/risk-assessment.md#31-시작-전에-정할-것-위험-기준)
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -122,12 +122,12 @@ flowchart TD
 | 위험 소유자(Risk Owner) | 맡은 위험의 처리 결정과 관리, 위임 범위 안의 수용 |
 | 내부 감사(Internal Audit) | 위험 관리 체계가 설계·운영되는지 독립적으로 확인 |
 
-- IIA의 Three Lines Model은 이를 **업무 관리(1선), 위험 관리·컴플라이언스 같은 전문 지원과 감독(2선), 독립적 보증을 하는 내부 감사(3선)** 의 역할로 설명하고, 이사회 같은 지배 기구가 전체를 감독한다고 본다. 1선과 2선은 모두 경영진(Management)의 역할이며, 2선은 전문 지원과 모니터링·이의 제기(challenge)를 하지만 3선 내부 감사 같은 독립적 보증 기능은 아니다. 선은 조직도가 아니라 역할의 구분이며, 조직마다 배치가 다르다.
+- IIA의 Three Lines Model은 이를 **업무 관리(1선), 위험 관리·컴플라이언스 같은 전문 지원과 감독(2선), 독립적 보증(Independent Assurance)을 하는 내부 감사(3선)** 의 역할로 설명하고, 이사회 같은 지배 기구(Governing Body)가 전체를 감독한다고 본다. 1선과 2선은 모두 경영진(Management)의 역할이며, 2선은 전문 지원과 모니터링·이의 제기(challenge)를 하지만 3선 내부 감사 같은 독립적 보증 기능은 아니다. 선은 조직도가 아니라 역할의 구분이며, 조직마다 배치가 다르다.
 - 보안 조직이 1선(통제 운영)과 2선(감독) 역할을 동시에 맡는 경우가 많다. 같은 부서가 둘 다 할 수는 있지만, 자기가 설계·운영한 통제를 스스로 독립 평가했다고 보지 않는다. 운영 책임과 감독 책임을 명시하고, 가능하면 담당자를 나누며, 어려우면 상위 책임자나 별도 검토자를 지정한다. 부서를 반드시 조직적으로 분리해야 한다는 뜻은 아니다.
 
 ### 3.4 경영 위험 관리(ERM)와의 연결
 
-보안 위험은 결국 재무·운영·법률·평판 위험과 같은 자리에서 판단된다. *NIST IR 8286* 시리즈는 하위 조직·시스템 단위의 사이버보안 위험 등록부와 위험 프로파일을 기업 차원에서 정규화·집계해 경영 위험 등록부에 통합하고, 이를 바탕으로 경영 위험 프로파일을 구성하는 구조를 설명한다.
+보안 위험은 결국 재무·운영·법률·평판 위험과 같은 자리에서 판단된다. *NIST IR 8286* 시리즈는 하위 조직·시스템 단위의 사이버보안 위험 등록부와 위험 프로파일을 기업 차원에서 정규화·집계(Normalization and Aggregation)해 경영 위험 등록부(ERR:Enterprise Risk Register)에 통합하고, 이를 바탕으로 경영 위험 프로파일(ERP:Enterprise Risk Profile)을 구성하는 구조를 설명한다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -164,7 +164,7 @@ flowchart BT
 | 보안·운영 조직 | 기술 위험, 통제 결함, 조치 상태 | 상세 등록부, 이슈 추적 |
 
 - 보고는 **결정을 이끌어내기 위한 것**이다. 각 보고에 "무엇을 결정해 달라는가"를 적는다.
-- 위험 지도(Heat Map)는 가능성과 영향 등급을 조합해 위험 수준을 시각화하며, 같은 기준과 척도로 평가했다면 상대적 우선순위를 보는 데 유용하다. 다만 등급이 순서형 척도라면 등급 간 간격이 같다고 가정하거나 점수를 단순 합산하면 안 된다. 정량적 비교·집계가 필요하면 척도의 의미와 측정 방법을 정의하고 정량 분석을 함께 쓴다 → [Risk Assessment 3.4 위험 수준 정하기: 정성·반정량·정량](../threat-modeling/risk-assessment.md#34-위험-수준-정하기-정성반정량정량)
+- 위험 지도(Heat Map)는 가능성과 영향 등급을 조합해 위험 수준을 시각화하며, 같은 기준과 척도로 평가했다면 상대적 우선순위를 보는 데 유용하다. 다만 등급이 순서형 척도(Ordinal Scale)라면 등급 간 간격이 같다고 가정하거나 점수를 단순 합산하면 안 된다. 정량적 비교·집계가 필요하면 척도의 의미와 측정 방법을 정의하고 정량 분석을 함께 쓴다 → [Risk Assessment 3.4 위험 수준 정하기: 정성·반정량·정량](../threat-modeling/risk-assessment.md#34-위험-수준-정하기-정성반정량정량)
 - 앞선 신호는 핵심 위험 지표(KRI)로 본다 → [Risk Treatment 5.4 핵심 위험 지표](../threat-modeling/risk-treatment.md#54-핵심-위험-지표)
 - 보고 주기는 조직이 정한다. 정기 보고와 함께 성향을 넘는 위험, 중대 사고 같은 **즉시 보고 조건**을 정해 둔다.
 
@@ -218,7 +218,7 @@ flowchart BT
 
 | 요소 | 내용 |
 |------|------|
-| 위험 가정 (Risk Assumptions) | 위험 관리 전략을 세울 때 전제로 두는 조건. 위협 행위자(Threat Actor)의 능력·의도, 위협 사건, 취약점(Vulnerability), 보호 대상, 잠재적 영향 등. 가능성과 영향은 이 전제를 바탕으로 위험 평가에서 분석한다 |
+| 위험 가정 (Risk Assumptions) | 위험 관리 전략을 세울 때 전제로 두는 조건. 위협 행위자(Threat Actor)의 능력·의도, 위협 사건(Threat Event), 취약점(Vulnerability), 보호 대상, 잠재적 영향 등. 가능성과 영향은 이 전제를 바탕으로 위험 평가에서 분석한다 |
 | 위험 제약 (Risk Constraints) | 법·규제, 예산, 일정, 기술, 계약 의무 같은 위험 관리 의사결정의 제약 |
 | 위험 허용 수준 (Risk Tolerance) | 조직이 받아들일 수 있는 위험의 수준 |
 | 우선순위와 상충 관계 (Priorities and Trade-offs) | 임무·업무 기능 간 우선순위, 위험 유형 간 상충 관계, 보안 수준과 비용·편의성, 단기·장기 목표의 균형 |
@@ -231,9 +231,9 @@ flowchart BT
 
 | 부분 | 내용 (요약) |
 |------|------------|
-| 원칙 (Principles) | 통합, 구조적·포괄적, 맞춤화, 포용(이해관계자 참여), 동적, 이용 가능한 최선의 정보, 인적·문화적 요인, 지속적 개선. 이 원칙들이 가치 창출과 보호라는 목적을 뒷받침한다 |
+| 원칙 (Principles) | 통합, 구조적·포괄적, 맞춤화(Customized), 포용(이해관계자 참여), 동적, 이용 가능한 최선의 정보(Best Available Information), 인적·문화적 요인(Human and Cultural Factors), 지속적 개선. 이 원칙들이 가치 창출과 보호(Creation and Protection of Value)라는 목적을 뒷받침한다 |
 | 프레임워크 (Framework) | 리더십과 의지(Leadership and commitment)를 기반으로 위험 관리를 조직의 거버넌스와 의사결정에 통합(Integration)하고, 프레임워크를 설계(Design)·실행(Implementation)·평가(Evaluation)·개선(Improvement)한다 |
-| 절차 (Process) | 의사소통·협의, 범위·상황·기준 설정, 위험 평가(식별·분석·평가), 위험 처리, 모니터링·검토, 기록·보고 |
+| 절차 (Process) | 의사소통·협의(Communication and Consultation), 범위·상황·기준 설정(Scope, Context and Criteria), 위험 평가(식별·분석·평가), 위험 처리, 모니터링·검토(Monitoring and Review), 기록·보고(Recording and Reporting) |
 
 - 프레임워크는 위험 관리를 조직의 운영 체계에 넣는 방법이고, 절차는 위험을 다루는 활동이다. 이 문서의 "프로그램"은 주로 프레임워크에, [Risk Assessment](../threat-modeling/risk-assessment.md)와 [Risk Treatment](../threat-modeling/risk-treatment.md)는 주로 절차에 해당한다.
 - 유료 표준이라 원문을 옮기지 않는다.
@@ -243,7 +243,7 @@ flowchart BT
 | 문서 | 다루는 것 (요약) |
 |------|-----------------|
 | *NIST IR 8286* (본편) | 사이버보안 위험 관리와 ERM 통합의 전체 구조, 사이버보안 위험 등록부(CSRR:Cybersecurity Risk Register)와 경영 위험 등록부의 관계 |
-| *NIST IR 8286A* | 위험 식별, 위험 시나리오 작성, 가능성·영향 추정 |
+| *NIST IR 8286A* | 위험 식별, 위험 시나리오(Risk Scenario) 작성, 가능성·영향 추정 |
 | *NIST IR 8286B* | 위험 우선순위 결정, 대응 선택과 등록부 기록 |
 | *NIST IR 8286C* | 사이버보안 위험 정보를 기업 차원에서 통합·정규화·집계해 경영 위험 등록부·프로파일을 구성하고 거버넌스 감독에 쓰는 방법 |
 | *NIST IR 8286D* | 업무 영향 분석(BIA:Business Impact Analysis)으로 업무·자산의 중요도와 손실 영향을 분석해 위험 우선순위와 대응을 지원 |

@@ -48,7 +48,7 @@ flowchart LR
 
 ### 2.2 WAF — 경계에서 요청을 검사
 
-WAF는 HTTP(Hypertext Transfer Protocol) 요청과 응답을 검사해 알려진 웹 공격 패턴을 탐지·차단하는 보안 계층이다. 리버스 프록시, CDN·클라우드 사업자의 관리형 서비스, 웹 서버 모듈 같은 형태로 배치된다.
+WAF는 HTTP(Hypertext Transfer Protocol) 요청과 응답을 검사해 알려진 웹 공격 패턴을 탐지·차단하는 보안 계층이다. 리버스 프록시, CDN·클라우드 사업자의 관리형 서비스(Managed Service), 웹 서버 모듈 같은 형태로 배치된다.
 
 | 탐지 방식 | 동작 | 특징 |
 |-----------|------|------|
@@ -65,7 +65,7 @@ WAF가 못 하는 것:
 
 | 한계 | 이유 |
 |------|------|
-| 인가 결함(BOLA(Broken Object Level Authorization)·BFLA(Broken Function Level Authorization)) | 요청이 문법상 정상이다. 주문 ID 1001을 1002로 바꾼 요청에는 공격 문자열이 없다 |
+| 인가 결함(BOLA:Broken Object Level Authorization·BFLA:Broken Function Level Authorization) | 요청이 문법상 정상이다. 주문 ID 1001을 1002로 바꾼 요청에는 공격 문자열이 없다 |
 | 업무 논리 악용·자동화 위협 | 정상 기능을 정상 형식으로 쓴다. 판단에 업무 맥락이 필요하다 |
 | 해석 차이를 이용한 우회 | WAF와 애플리케이션이 인코딩·중복 파라미터·경로·본문 형식을 다르게 해석하면, WAF가 본 요청과 애플리케이션이 처리한 요청이 달라진다 → [File & Parser Attacks 3.5 구성 요소 간 해석 차이](file-parser-attacks.md#35-구성-요소-간-해석-차이) |
 | 검사하지 않는 경로 | 원 서버(Origin Server)가 외부에서 직접 접근 가능한 구성이면 WAF를 거치지 않고 접근할 수 있다. 검사 크기 한도를 넘는 본문은 제품·설정에 따라 차단, 부분 검사, 검사 없이 통과로 처리가 갈리며, 통과로 처리되면 검사받지 않는다. 검사 대상에서 뺀 형식도 마찬가지다 |
@@ -155,7 +155,7 @@ flowchart LR
 | 주제 | 적용 |
 |------|------|
 | 경계 | 관리형 WAF·CDN·API 게이트웨이를 쓰고, 원 서버(부하 분산기(Load Balancer)·함수 URL·객체 저장소 주소)를 직접 열지 않는다 |
-| SSRF | 서버가 메타데이터 서비스(Metadata Service)에 접근해 임시 자격 증명(Credential)을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
+| SSRF | 서버가 메타데이터 서비스(Metadata Service)에 접근해 임시 자격 증명(Temporary Credential)을 얻을 수 있으므로 SSRF 영향이 크다. 애플리케이션 목적지 검증과 메타데이터 서비스 쪽 방어를 함께 쓴다 → [Workload Identity 3.3 클라우드 워크로드 신원과 메타데이터 서비스](../pki-identity/workload-identity.md#33-클라우드-워크로드-신원과-메타데이터-서비스) |
 | 업로드 | 사전 서명 URL로 객체 저장소에 직접 올리게 할 때도 저장소·객체 키(서버가 만든 고유 키, 기존 객체 덮어쓰기 방지)·허용 메서드·짧은 만료 시간을 서버가 정한다. 크기·형식은 가능하면 업로드 요청 단계에서 제한한다. 예를 들어 AWS S3의 POST 정책은 크기 범위 조건을 걸 수 있지만, 사전 서명 PUT URL에는 같은 방식의 크기 조건이 없어 다른 계층의 제한이 필요하다. 실제 파일 내용은 업로드 후 처리 전에 검사한다 → [File & Parser Attacks](file-parser-attacks.md) |
 | 서버리스 | 함수는 HTTP 요청뿐 아니라 큐·저장소 이벤트로도 호출된다. 이벤트 내용도 외부 입력으로 보고 구조·타입·범위·크기·출처를 검증하며, 중복·재전송 이벤트에도 안전하게 처리한다. 이벤트 출처(API 게이트웨이, 저장소, 큐)에 따라 신뢰 수준이 다르다 |
 | 권한 | 애플리케이션 결함이 클라우드 권한으로 번지지 않게 실행 역할을 최소화한다 → [Least Privilege](../access-control/least-privilege.md) |
@@ -173,10 +173,10 @@ flowchart LR
 | 입력·스키마 검증 | 3GPP API 명세에 정의된 메시지 형식을 기준으로 알 수 없는 필드·범위 밖 값을 거부 |
 | 자원 소비 | HTTP/2 스트림·헤더 처리를 노린 자원 고갈 |
 | 서버의 대리 요청 | Subscribe-Notify 절차에서 서비스 소비자 NF가 알림을 받을 콜백 URI를 구독 요청에 넣고, 서비스 제공자 NF가 그 주소로 HTTP 알림 요청을 보낸다(*3GPP TS 23.501*, *3GPP TS 29.500*). 서버가 상대가 준 주소로 요청을 보낸다는 점에서 SSRF와 비슷한 공격 표면이 생길 수 있다. 콜백 URI의 허용 대상 검증, DNS·IP 확인(내부·특수 주소, DNS Rebinding, 리다이렉트), 아웃바운드 네트워크 제한이 필요하며, 스키마 검증만으로는 해결되지 않는다 |
-| 경계 | 서로 다른 PLMN(Public Land Mobile Network) 사이의 제어 평면 통신은 N32 인터페이스에서 SEPP(Security Edge Protection Proxy)가 보호한다(상호 인증, 메시지 보호, 토폴로지 은닉, 비정상 메시지 거부 등). 범용 웹 WAF 규칙은 3GPP API의 의미를 모르므로, SBI 메시지는 3GPP API 명세와 스키마에 기반한 검증을 함께 한다 |
+| 경계 | 서로 다른 PLMN(Public Land Mobile Network) 사이의 제어 평면 통신은 N32 인터페이스에서 SEPP(Security Edge Protection Proxy)가 보호한다(상호 인증(Mutual Authentication), 메시지 보호, 토폴로지 은닉, 비정상 메시지 거부 등). 범용 웹 WAF 규칙은 3GPP API의 의미를 모르므로, SBI 메시지는 3GPP API 명세와 스키마에 기반한 검증을 함께 한다 |
 
 - 콜백 구조 자체는 3GPP 정의이지만, 이를 SSRF와 연결한 위험 설명과 범용 WAF 규칙의 한계는 웹 원리를 SBA에 적용한 해설이다. 3GPP가 이 구조를 SSRF 취약점으로 규정하거나 WAF 사용을 금지한 것은 아니다.
-- 관련 위협: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/README.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/README.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/README.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/README.md)
+- 관련 위협: [SBA API Abuse](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [API Parameter Manipulation](../../5g-security/security-risks/06-sba-security/06-04-SBA_API_Abuse.md), [OAuth Token Abuse](../../5g-security/security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md), [HTTP/2 DoS](../../5g-security/security-risks/06-sba-security/06-07-HTTP2_DoS.md)
 
 ### 3.6 AI 애플리케이션
 
@@ -191,7 +191,7 @@ LLM(Large Language Model) 애플리케이션도 웹·API 위에서 동작한다.
 | 이미지 출처 제한 | 응답에 넣은 외부 이미지 주소로 대화 내용이 새어 나갈 수 있다. CSP `img-src`로 이미지 출처를 제한하면 이 경로는 줄지만, fetch·폼 제출 같은 다른 요청으로도 유출될 수 있어 `connect-src`·`form-action`·`default-src`를 함께 설계한다 → [Browser Security Model 3.5 CSP](browser-security-model.md#35-csp--실행할-수-있는-것을-제한) |
 | 자원 한도 | 요청 하나의 비용이 크므로 사용자·키 단위 한도와 비용 한도를 둔다 → [API Security 3.4 제한 없는 자원 소비](api-security.md#34-제한-없는-자원-소비) |
 
-- 프롬프트 주입은 문법상 정상인 자연어이고, 사용자 입력뿐 아니라 검색 문서·웹 페이지·도구 응답으로도 들어온다. 그래서 요청 문자열의 패턴을 보는 WAF 규칙으로 안정적으로 걸러 내기 어렵다. WAF는 요청 크기·빈도·접근 통제(Access Control) 같은 주변 공격 표면을 보호하는 보조 수단이다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
+- 프롬프트 인젝션(Prompt Injection)은 문법상 정상인 자연어이고, 사용자 입력뿐 아니라 검색 문서·웹 페이지·도구 응답으로도 들어온다. 그래서 요청 문자열의 패턴을 보는 WAF 규칙으로 안정적으로 걸러 내기 어렵다. WAF는 요청 크기·빈도·접근 통제(Access Control) 같은 주변 공격 표면을 보호하는 보조 수단이다. 출력 처리·권한 제한처럼 **주입이 성공해도 피해가 커지지 않는 설계**가 우선이다.
 - AI 고유 위협은 [LLM Security](../../ai-security/llm-security/README.md)에서 다룬다.
 
 ## 4. 보안 관점 (Security Relevance)

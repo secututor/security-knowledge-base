@@ -4,10 +4,10 @@
 
 소프트웨어를 **만드는 과정 안에서** 보안 결함을 줄이고, 만든 것과 가져다 쓴 것을 검증하고, 출시 후 발견된 취약점(Vulnerability)에 대응하는 활동을 다루는 하위 영역이다.
 보안 아키텍처가 "무엇을 어떤 구조로 지킬지"를 정한다면, 개발 보안은 그 설계가 **코드·빌드·배포 단계에서 실제로 지켜지게 하는 일**이다.
-보안 요구사항(Security Requirements), Secure Coding, 보안 테스트, 소프트웨어 공급망(Software Supply Chain), CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, 취약점 대응까지 하나의 흐름으로 정리한다.
+보안 요구사항(Security Requirements), Secure Coding, 보안 테스트(Security Testing), 소프트웨어 공급망(Software Supply Chain), CI/CD(Continuous Integration/Continuous Delivery) 파이프라인, 취약점 대응(Vulnerability Response)까지 하나의 흐름으로 정리한다.
 
 > **구분 주의**: 설계 원칙과 제조사 책임은 [Secure by Design](../security-architecture/secure-by-design.md), 설계 단계의 위협 식별은 [Threat Modeling](../threat-modeling/README.md)에 있다.
-> 개별 웹 취약점 유형(Injection, XSS(Cross-Site Scripting) 등)의 원리는 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
+> 개별 웹 취약점 유형(Injection, XSS:Cross-Site Scripting 등)의 원리는 [Web & Application Security](../web-app-security/README.md)에서 다룬다.
 > 이 영역은 그것들을 **개발 주기 안에서 언제, 어떻게 적용하고 검증하는지**를 다룬다.
 
 ---
@@ -16,16 +16,16 @@
 
 ### 1.1 개발 주기와 보안 활동
 
-SSDLC(Secure Software Development Life Cycle)는 별도의 개발 방법론이라기보다, 이미 쓰는 SDLC(Software Development Life Cycle, 폭포수·애자일·DevOps 등)의 **각 단계와 활동에 보안 실천사항을 통합하는 접근 방식**이다.
+SSDLC(Secure Software Development Life Cycle)는 별도의 개발 방법론이라기보다, 이미 쓰는 SDLC(Software Development Life Cycle, 폭포수·애자일·DevOps 등)의 **각 단계와 활동에 보안 실천사항(Security Practices)을 통합하는 접근 방식**이다.
 
 | 단계 | 질문 | 대표 보안 활동 | 문서 |
 |------|------|----------------|:---:|
-| 요구사항 (Requirements) | 무엇을 지켜야 하는가? | 보안 요구사항 정의, 오용 사례(Abuse Case), 검증 수준 선택 | [03](security-requirements.md) |
+| 요구사항 (Requirements) | 무엇을 지켜야 하는가? | 보안 요구사항 정의, 오용 사례(Abuse Case), 검증 수준(Verification Level) 선택 | [03](security-requirements.md) |
 | 설계 (Design) | 어떤 구조로 지키는가? | 위협 모델링, 보안 설계 리뷰 | [Threat Modeling](../threat-modeling/README.md) |
 | 구현 (Implementation) | 결함 없이 만드는가? | Secure Coding 기준, 코드 리뷰, 정적 분석(Static Analysis) | [04](secure-coding.md), [05](security-testing.md) |
 | 빌드·통합 (Build·Integration) | 가져다 쓴 것과 빌드 결과를 믿을 수 있는가? | 의존성 분석, SBOM(Software Bill of Materials), 빌드 무결성(Integrity), 서명 | [06](software-supply-chain.md), [07](cicd-pipeline-security.md) |
-| 검증 (Verification) | 실제로 막히는가? | 동적 분석(Dynamic Analysis), Fuzzing, 침투 테스트 | [05](security-testing.md) |
-| 릴리스·운영 (Release·Operations) | 발견된 취약점에 어떻게 대응하는가? | 취약점 접수·분석·수정·공지, 근본 원인 분석 | [08](vulnerability-response.md) |
+| 검증 (Verification) | 실제로 막히는가? | 동적 분석(Dynamic Analysis), Fuzzing, 침투 시험(Penetration Testing) | [05](security-testing.md) |
+| 릴리스·운영 (Release·Operations) | 발견된 취약점에 어떻게 대응하는가? | 취약점 접수·분석·수정·공지, 근본 원인 분석(Root Cause Analysis) | [08](vulnerability-response.md) |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -60,9 +60,9 @@ flowchart LR
 | IAST(Interactive Application Security Testing) | 테스트 중 애플리케이션 내부 계측 | 실행된 경로의 입력 흐름과 원인 위치 | 테스트에서 실행되지 않은 코드 경로·기능은 탐지하기 어렵다 |
 | SCA(Software Composition Analysis) | 의존성·구성요소 목록 | 알려진 취약점이 있는 구성요소, 라이선스 | 직접 작성한 코드의 논리 결함과 아직 알려지지 않은 취약점은 직접 탐지하는 데 한계가 있다 |
 | Fuzzing | 비정상·변형 입력에 대한 반응 | 파서·프로토콜 처리의 충돌, 메모리 오류, 예외 처리 오류 | 기대 동작과 보안 속성을 따로 정의해야 하는 업무·인가 로직 결함은 일반적인 입력 기반 Fuzzing만으로는 찾기 어렵다 |
-| 수동 리뷰·침투 테스트 | 사람의 분석 | 업무 논리·인가 결함, 결함의 연쇄 | 범위 밖 영역, 반복 점검의 일관성 |
+| 수동 리뷰·침투 시험 | 사람의 분석 | 업무 논리·인가 결함, 결함의 연쇄 | 범위 밖 영역, 반복 점검의 일관성 |
 
-- 위 표는 경향의 비교다. 실제 탐지 범위는 도구의 분석 방식·규칙·설정·테스트 커버리지에 따라 달라진다. 예를 들어 SAST도 규칙에 따라 일부 인가 결함을 찾고, 상태 모델과 판정 기준(테스트 오라클)을 갖춘 API Fuzzing은 인증·인가 문제를 찾기도 한다.
+- 위 표는 경향의 비교다. 실제 탐지 범위는 도구의 분석 방식·규칙·설정·테스트 커버리지에 따라 달라진다. 예를 들어 SAST도 규칙에 따라 일부 인가 결함을 찾고, 상태 모델과 판정 기준(테스트 오라클(Test Oracle))을 갖춘 API Fuzzing은 인증·인가 문제를 찾기도 한다.
 - 하나의 방법이 다른 방법을 대체하지 않는다. *NIST IR 8397*도 위협 모델링, 정적 분석, 하드코딩된 비밀 정보 탐지, Fuzzing, 웹 애플리케이션 스캐너 등 여러 검증 기법을 **조합**하도록 권고한다.
 
 ### 1.4 누가 책임지는가
@@ -82,12 +82,12 @@ flowchart LR
 | 순서 | 문서 | 핵심 내용 | 과정 |
 |:---:|------|-----------|:---:|
 | 01 | [Secure Development Fundamentals](secure-development-fundamentals.md) | SSDLC의 정의와 단계별 활동, Shift Left, 역할과 책임, 개발 방식(애자일·DevOps)별 적용 | 핵심 |
-| 02 | [SSDF & Maturity Models](ssdf-maturity-models.md) | *NIST SP 800-218* SSDF의 네 가지 실천 그룹, OWASP SAMM·BSIMM 성숙도 모델, 프레임워크 선택과 조합 | 핵심 |
+| 02 | [SSDF & Maturity Models](ssdf-maturity-models.md) | *NIST SP 800-218* SSDF의 네 가지 실천 그룹(Practice Groups), OWASP SAMM·BSIMM 성숙도 모델, 프레임워크 선택과 조합 | 핵심 |
 | 03 | [Security Requirements](security-requirements.md) | 보안 요구사항 도출, 오용 사례, OWASP ASVS 검증 수준, 요구사항과 테스트 연결 | 핵심 |
-| 04 | [Secure Coding](secure-coding.md) | 입력 검증(Input Validation)·출력 인코딩(Output Encoding)·매개변수화, 오류 처리와 로깅, 비밀 정보 취급, 메모리 안전, CWE(Common Weakness Enumeration) 기반 결함 유형 | 핵심 |
-| 05 | [Security Testing](security-testing.md) | SAST·DAST·IAST·SCA·Fuzzing·침투 테스트 비교, 오탐·미탐(False Negative), 결과 분류와 수정 흐름 | 핵심 |
-| 06 | [Software Supply Chain Security](software-supply-chain.md) | 의존성 위험(취약 구성요소·Typosquatting·Dependency Confusion), SBOM, 빌드 출처 증명과 서명, SLSA(Supply-chain Levels for Software Artifacts) | 확장 |
-| 07 | [CI/CD Pipeline Security](cicd-pipeline-security.md) | 파이프라인 자체의 공격 표면(Attack Surface), 비밀 정보와 실행 권한, 보안 게이트 배치, IaC(Infrastructure as Code) 검사 | 확장 |
+| 04 | [Secure Coding](secure-coding.md) | 입력 검증(Input Validation)·출력 인코딩(Output Encoding)·매개변수화, 오류 처리와 로깅, 비밀 정보 취급, 메모리 안전(Memory Safety), CWE(Common Weakness Enumeration) 기반 결함 유형 | 핵심 |
+| 05 | [Security Testing](security-testing.md) | SAST·DAST·IAST·SCA·Fuzzing·침투 시험 비교, 오탐·미탐(False Negative), 결과 분류와 수정 흐름 | 핵심 |
+| 06 | [Software Supply Chain Security](software-supply-chain.md) | 의존성 위험(취약 구성요소·Typosquatting·Dependency Confusion), SBOM, 빌드 출처 증명(Provenance)과 서명, SLSA(Supply-chain Levels for Software Artifacts) | 확장 |
+| 07 | [CI/CD Pipeline Security](cicd-pipeline-security.md) | 파이프라인 자체의 공격 표면(Attack Surface), 비밀 정보와 실행 권한, 보안 게이트(Security Gate) 배치, IaC(Infrastructure as Code) 검사 | 확장 |
 | 08 | [Vulnerability Response](vulnerability-response.md) | 취약점 접수·분석·수정·공지, CVE(Common Vulnerabilities and Exposures)·CWE 연결, VEX(Vulnerability Exploitability eXchange), 근본 원인 분석 | 확장 |
 | 09 | [Secure Development in Practice](secure-development-in-practice.md) | Web·Cloud·5G·AI 개발에 적용, 생성형 AI(Generative AI) 개발 보안, 성숙도 평가와 점검 방법 | 확장 |
 
@@ -101,10 +101,10 @@ flowchart LR
 |------|------------|
 | SCA | 05는 테스트 기법으로서의 비교, 06은 구성요소 식별·SBOM 관리, 08은 발견된 취약점의 처리 |
 | SBOM | 06은 의미·구성·관리, 07은 파이프라인에서의 자동 생성·검증 |
-| 산출물 서명 | 06은 공급망 무결성 원칙과 출처 증명, 07은 빌드·배포 과정의 실제 서명·검증 |
+| 산출물 서명(Artifact Signing) | 06은 공급망 무결성 원칙과 출처 증명, 07은 빌드·배포 과정의 실제 서명·검증 |
 | 비밀 정보 | 04는 코드 안의 비밀 정보 취급(하드코딩 금지), 07은 파이프라인·빌드 환경의 비밀 정보와 권한 |
 | IaC·컨테이너 이미지 | 07은 파이프라인 안의 검사 배치, 설정 기준과 런타임 보호는 Cloud 영역 |
-| 취약점 공개 | 07은 파이프라인 침해 방지, 08은 제품 취약점의 접수·처리·공개(CSAF·VEX 포함) |
+| 취약점 공개(Vulnerability Disclosure) | 07은 파이프라인 침해 방지, 08은 제품 취약점의 접수·처리·공개(CSAF·VEX 포함) |
 | SSDF와 SLSA | SSDF는 개발 보안 전체 프레임워크(02), SLSA는 빌드·공급망 무결성에 특화된 프레임워크(06) |
 
 ### 문서 간 의존 관계
@@ -147,18 +147,18 @@ flowchart LR
 | 영역 | 표준·자료 | 문서 |
 |------|-----------|:---:|
 | 개발 보안 프레임워크 | *NIST SP 800-218* SSDF(Secure Software Development Framework) Version 1.1 (Final). 개정판 *NIST SP 800-218 Rev. 1* (Version 1.2)은 초안(Draft) | [01](secure-development-fundamentals.md), [02](ssdf-maturity-models.md) |
-| 생성형 AI 개발 보안 | *NIST SP 800-218A* (SSDF의 생성형 AI·이중 용도 기반 모델 Community Profile) | [09](secure-development-in-practice.md) |
+| 생성형 AI 개발 보안 | *NIST SP 800-218A* (SSDF의 생성형 AI·이중 용도 기반 모델(Dual-Use Foundation Model) Community Profile) | [09](secure-development-in-practice.md) |
 | 성숙도 모델 | OWASP SAMM(Software Assurance Maturity Model), BSIMM(Building Security In Maturity Model) | [02](ssdf-maturity-models.md) |
 | 보안 요구사항·검증 | OWASP ASVS(Application Security Verification Standard) | [03](security-requirements.md) |
 | 결함 유형 | MITRE CWE, CWE Top 25 Most Dangerous Software Weaknesses | [04](secure-coding.md), [08](vulnerability-response.md) |
 | Secure Coding 지침 | OWASP Cheat Sheet Series, SEI(Software Engineering Institute) CERT Coding Standards (언어·플랫폼별 Secure Coding 표준 모음) | [04](secure-coding.md) |
-| 개발자 검증 | *NIST IR 8397* (개발자의 소프트웨어 검증 최소 기준) | [05](security-testing.md) |
+| 개발자 검증 | *NIST IR 8397* (개발자의 소프트웨어 검증 최소 기준(Guidelines on Minimum Standards for Developer Verification of Software)) | [05](security-testing.md) |
 | 웹 보안 테스트 | OWASP WSTG(Web Security Testing Guide) | [05](security-testing.md) |
 | SBOM 형식 | SPDX(Software Package Data Exchange), CycloneDX | [06](software-supply-chain.md) |
 | 빌드 무결성 | SLSA | [06](software-supply-chain.md), [07](cicd-pipeline-security.md) |
 | 공급망 위험 관리(Risk Management) | *NIST SP 800-161 Rev. 1* | [06](software-supply-chain.md) |
 | CI/CD 위험 | OWASP Top 10 CI/CD Security Risks | [07](cicd-pipeline-security.md) |
-| 취약점 공개·처리 | *ISO/IEC 29147* (취약점 공개), *ISO/IEC 30111* (취약점 처리 절차), CVE, CSAF(Common Security Advisory Framework), VEX | [08](vulnerability-response.md) |
+| 취약점 공개·처리 | *ISO/IEC 29147* (취약점 공개), *ISO/IEC 30111* (취약점 처리 절차(Vulnerability Handling Processes)), CVE, CSAF(Common Security Advisory Framework), VEX | [08](vulnerability-response.md) |
 | 제조사 책임 | CISA Secure by Design 원칙 | [01](secure-development-fundamentals.md), [08](vulnerability-response.md) |
 
 - 공통 표준의 정의는 [Security Fundamentals References](../references/README.md)에도 정리되어 있다.
@@ -181,10 +181,10 @@ flowchart LR
 
 | 영역 | 연결되는 개발 보안 개념 |
 |------|------------------------|
-| Security Architecture | 설계 원칙을 요구사항·코딩 기준으로 옮기기, 메모리 안전 언어 전환, 기본 보안 설정 → [Secure by Design](../security-architecture/secure-by-design.md) |
+| Security Architecture | 설계 원칙을 요구사항·코딩 기준으로 옮기기, 메모리 안전 언어(Memory-Safe Language) 전환, 기본 보안 설정 → [Secure by Design](../security-architecture/secure-by-design.md) |
 | Threat Modeling | 설계 단계 위협 모델을 보안 요구사항과 테스트 범위로 연결 → [Threat Modeling in Practice](../threat-modeling/threat-modeling-in-practice.md) |
 | Cryptography | 검증된 라이브러리 사용, 직접 구현 금지, 난수·비밀 정보 취급 → [Cryptography in Practice](../cryptography/cryptography-in-practice.md) |
-| PKI & Identity | 코드·산출물 서명, 파이프라인의 단기 토큰 → [Workload Identity](../pki-identity/workload-identity.md) |
+| PKI & Identity | 코드·산출물 서명, 파이프라인의 단기 토큰(Short-lived Token) → [Workload Identity](../pki-identity/workload-identity.md) |
 | Cloud | IaC 검사, 컨테이너 이미지 검증, 배포 파이프라인 권한 → [Cloud Security](../../cloud-security/README.md) |
 | 5G | 네트워크 장비 소프트웨어의 개발·검증 절차, NF(Network Function) 소프트웨어 공급망 → [5G Security Risks](../../5g-security/security-risks/README.md) |
 | AI | 모델·데이터·프롬프트를 포함한 개발 주기, AI 코딩 도구가 만든 코드의 검증 → [AI Security](../../ai-security/README.md) |
