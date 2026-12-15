@@ -7,8 +7,8 @@
 앞의 문서들은 "표준이 정의한 보호 구조"를 다뤘다. 이 문서는 5G가 **망을 더 쪼개고, 소프트웨어로 실행하고, 인터페이스를 열어 놓는** 세 가지 확장에서 새로 생기는 보안 질문을 정리한다.
 
 - **네트워크 슬라이싱(Network Slicing)**: 하나의 물리망 위에 용도별 논리망을 여러 개 만든다.
-- **가상화·클라우드 네이티브(Virtualization·Cloud Native)**: 망 기능이 전용 장비가 아니라 가상 머신·컨테이너로 실행된다.
-- **개방형 RAN(O-RAN(Open RAN))**: 무선 접속망의 구성요소와 인터페이스를 개방하고 지능형 제어 기능을 추가한다.
+- **가상화·클라우드 네이티브(Virtualization·Cloud Native)**: 망 기능이 전용 장비가 아니라 가상 머신(VM:Virtual Machine)·컨테이너로 실행된다.
+- **개방형 RAN(O-RAN:Open RAN)**: 무선 접속망(Radio Access Network)의 구성요소와 인터페이스를 개방하고 지능형 제어 기능을 추가한다.
 
 세 가지의 공통점은 **보호 경계가 장비 단위가 아니라 소프트웨어로 만들어진다**는 것이다. 장비 한 대가 하나의 기능을 하던 구조에서는 장비 경계가 곧 보안 경계였지만, 이제는 같은 서버 위에 여러 슬라이스와 여러 공급자의 소프트웨어가 함께 실행될 수 있다. 아파트에 비유하면, 칸막이 방(슬라이스)을 나눠 놓고 건물 설비(가상화 기반)를 여러 입주자가 공유하며, 건물 관리 시스템(오케스트레이션)이 방 배치를 마음대로 바꿀 수 있는 구조다. 방문을 잠그는 것만으로는 부족하고 관리 시스템과 공용 설비의 안전이 함께 필요하다.
 
@@ -36,15 +36,15 @@
 | 개방형 RAN | RAN 구성요소와 인터페이스가 개방, 지능형 제어 추가 | 여러 공급자의 구성요소를 어디까지 믿는가, 제어 기능이 무선 동작을 바꿀 수 있는가 |
 
 - 세 가지는 서로 겹친다. 슬라이스는 가상화된 망 기능 위에서 구현되고, O-RAN 구성요소도 가상화·클라우드 기반에서 실행될 수 있다. 그래서 한 곳의 침해가 다른 두 곳으로 번질 수 있다.
-- 이 영역에서 3GPP 규격은 슬라이스 접근 통제(Access Control), 슬라이스 관리 상호작용의 보안, 제품 단위의 보안 보증 같은 일부를 정하고, 가상화 기반의 상세 보안과 O-RAN의 상당 부분은 다른 표준 기구와 일반 IT 보안 통제(Security Control)에 맡긴다. 어떤 문서가 어디까지 다루는지 구분해서 읽어야 한다([5.2 표준·자료 지도](#52-표준자료-지도)).
+- 이 영역에서 3GPP 규격은 슬라이스 접근 통제(Access Control), 슬라이스 관리(Network Slice Management) 상호작용의 보안, 제품 단위의 보안 보증(Security Assurance) 같은 일부를 정하고, 가상화 기반의 상세 보안과 O-RAN의 상당 부분은 다른 표준 기구와 일반 IT 보안 통제(Security Control)에 맡긴다. 어떤 문서가 어디까지 다루는지 구분해서 읽어야 한다([5.2 표준·자료 지도](#52-표준자료-지도)).
 
 ## 3. 상세 (Details)
 
 ### 3.1 슬라이스 기본
 
 - **S-NSSAI(Single Network Slice Selection Assistance Information)**: 슬라이스를 가리키는 식별 정보다. 슬라이스 종류(SST)와 선택적으로 슬라이스 구별자(SD)로 이뤄진다.
-- **NSSAI**: S-NSSAI의 묶음이다. 용도와 절차에 따라 단말에 설정된 묶음(설정 NSSAI), 단말이 요청하는 묶음(요청 NSSAI), 망이 허용하는 묶음(허용 NSSAI), 거절된 묶음 등으로 구분한다.
-- **선택**: 단말은 등록할 때 쓰려는 슬라이스를 알리고, 망의 AMF가 가입 정보와 정책을 고려해 허용 NSSAI를 정한다. AMF가 직접 정할 수도 있고, 필요하면 슬라이스 선택 기능(NSSF(Network Slice Selection Function))에 질의한다. 이후 PDU 세션은 특정 S-NSSAI에 묶인다.
+- **NSSAI**: S-NSSAI의 묶음이다. 용도와 절차에 따라 단말에 설정된 묶음(설정 NSSAI(Configured NSSAI)), 단말이 요청하는 묶음(요청 NSSAI(Requested NSSAI)), 망이 허용하는 묶음(허용 NSSAI(Allowed NSSAI)), 거절된 묶음(Rejected NSSAI) 등으로 구분한다.
+- **선택**: 단말은 등록할 때 쓰려는 슬라이스를 알리고, 망의 AMF가 가입 정보(Subscription Information)와 정책을 고려해 허용 NSSAI를 정한다. AMF가 직접 정할 수도 있고, 필요하면 슬라이스 선택 기능(NSSF:Network Slice Selection Function)에 질의한다. 이후 PDU 세션은 특정 S-NSSAI에 묶인다.
 - 허용 NSSAI는 원칙적으로 요청 NSSAI 중 가입 정보와 현재 위치의 슬라이스 가용성(Availability)에 부합하는 S-NSSAI로 정한다. 요청이 없거나 요청 항목이 모두 허용되지 않으면 가입 정보에서 기본(default)으로 표시된 S-NSSAI를 기준으로 정할 수 있다. 또한 AMF나 NSSF의 로컬 정책에 따라 요청하지 않은 가입 S-NSSAI를 추가로 넣을 수 있으며, 가입 변경으로 새로 생긴 슬라이스를 단말이 쓰게 하는 데 쓰인다. 이 추가는 무조건 수행되는 동작이 아니라 정책에 따른 선택이다.
 - S-NSSAI와 **슬라이스 인스턴스(Network Slice Instance)** 는 같은 개념이 아니다. PDU 세션은 하나의 슬라이스 인스턴스에 속하지만, 같은 S-NSSAI가 여러 슬라이스 인스턴스에 대응될 수 있다.
 - 슬라이스는 **논리적 구분**이다. 같은 기지국과 공통 코어 기능을 공유하는 부분이 있을 수 있고, 슬라이스마다 전용 망 기능 인스턴스를 둘 수도 있다. 어떻게 나누는지는 사업자 구성에 따른다.
@@ -55,14 +55,14 @@
 
 | 단계 | 내용 | 누가 확인하는가 |
 |------|------|-----------------|
-| 가입 기반 허용 | 가입 정보에 있는 슬라이스만 허용 NSSAI에 들어간다 | 홈망 가입 정보와 서빙망 정책 |
+| 가입 기반 허용 | 가입 정보에 있는 슬라이스만 허용 NSSAI에 들어간다 | 홈망(Home Network) 가입 정보와 서빙망(Serving Network) 정책 |
 | 슬라이스별 추가 인증(NSSAA) | 특정 슬라이스에 외부 서버의 추가 인증·인가(Authorization)가 필요하다 | AMF가 절차를 관리하고, 외부 AAA 서버(AAA-S)가 인증·인가한다. NSSAAF는 AAA-S와의 연동과 프로토콜 변환을 맡는다 |
 
 - 슬라이스별 추가 인증은 1차 인증과 별개이며 선택적 기능이다. 구조는 [5G Authentication 3.8 2차 인증 개요](authentication.md#38-2차-인증-개요)에 있다.
-- 허용 NSSAI에 들어 있다는 사실은 그 슬라이스 안의 모든 자원에 접근할 수 있다는 뜻이 아니다. PDU 세션 설정, 가입된 데이터 네트워크와 서비스 제한, 슬라이스 수용 통제, 서비스·자원 인가는 별도로 적용된다.
+- 허용 NSSAI에 들어 있다는 사실은 그 슬라이스 안의 모든 자원에 접근할 수 있다는 뜻이 아니다. PDU 세션 설정, 가입된 데이터 네트워크와 서비스 제한, 슬라이스 수용 통제(Network Slice Admission Control), 서비스·자원 인가는 별도로 적용된다.
 - 슬라이스 선택 정보(NSSAI)의 노출은 **NAS 보호 여부**와 **RRC 계층에 NSSAI를 싣는지**를 나눠서 봐야 한다.
-  - NAS 계층: 요청 NSSAI는 초기 등록 요청의 평문 정보 목록에 들어 있지 않다. 단말에 NAS 보안 컨텍스트가 없으면 초기 등록 요청에는 보안 설정에 필요한 평문 정보만 담고, 요청 NSSAI를 포함한 전체 메시지는 NAS 보안 모드 완료 메시지의 NAS 메시지 컨테이너로 보호되어 전달된다. 보안 컨텍스트가 있고 평문이 아닌 정보를 보내야 하면 전체 등록 요청을 암호화한 NAS 메시지 컨테이너에 담는다([NAS & Access Stratum Security 3.6 보호 전 구간과 초기 메시지](nas-access-stratum-security.md#36-보호-전-구간과-초기-메시지)).
-  - AS 계층: 단말은 조건에 따라 요청 NSSAI를 AS와 NAS 양쪽에 제공할 수 있다. 사업자 제어 모드(a~d)가 RRC 연결 설정에 NSSAI를 싣는 방식을 정한다. 모드 d는 AS에 NSSAI를 제공하지 않는다. 모드 a~c는 서비스 요청 같은 절차에서는 허용 NSSAI·관련 S-NSSAI·미포함으로 갈리지만, 초기 등록과 이동 등록 갱신에서는 모두 요청 NSSAI를 AS에 싣는다. 3GPP 접속에서 단말의 기본 모드는 d이고, a~c는 홈망(HPLMN)의 명시적 허용 정보가 있을 때만 쓸 수 있다.
+  - NAS 계층: 요청 NSSAI는 초기 등록(Initial Registration) 요청의 평문 정보 목록에 들어 있지 않다. 단말에 NAS 보안 컨텍스트(NAS Security Context)가 없으면 초기 등록 요청에는 보안 설정에 필요한 평문 정보만 담고, 요청 NSSAI를 포함한 전체 메시지는 NAS 보안 모드 완료 메시지의 NAS 메시지 컨테이너로 보호되어 전달된다. 보안 컨텍스트가 있고 평문이 아닌 정보를 보내야 하면 전체 등록 요청을 암호화한 NAS 메시지 컨테이너에 담는다([NAS & Access Stratum Security 3.6 보호 전 구간과 초기 메시지](nas-access-stratum-security.md#36-보호-전-구간과-초기-메시지)).
+  - AS 계층: 단말은 조건에 따라 요청 NSSAI를 AS와 NAS 양쪽에 제공할 수 있다. 사업자 제어 모드(a~d)가 RRC 연결 설정(RRC Connection Establishment)에 NSSAI를 싣는 방식을 정한다. 모드 d는 AS에 NSSAI를 제공하지 않는다. 모드 a~c는 서비스 요청(Service Request) 같은 절차에서는 허용 NSSAI·관련 S-NSSAI·미포함으로 갈리지만, 초기 등록과 이동 등록 갱신(Mobility Registration Update)에서는 모두 요청 NSSAI를 AS에 싣는다. 3GPP 접속에서 단말의 기본 모드는 d이고, a~c는 홈망(HPLMN)의 명시적 허용 정보가 있을 때만 쓸 수 있다.
   - 두 계층은 모순되지 않는다. NAS 컨테이너 보호와 별개로 a~c 모드에서는 RRC 연결 설정 과정에서 NSSAI가 AS 보안 활성화 전에 전달될 수 있고, 그 시점에는 RRC 보안의 보호를 받지 못할 수 있다.
   - "초기 메시지는 보호되지 않는다"로 일반화하면 안 된다. NAS에서는 보호 대상이고, AS에 별도로 싣는 경우에만 별도의 노출 가능성이 생긴다.
 
@@ -95,7 +95,7 @@
 | 오케스트레이터(NFVO) | 네트워크 서비스 수명주기를 관리하고 VNFM·VIM의 기능을 조정해 필요한 자원과 연결을 배치한다 | 배포·확장에 대한 큰 권한 |
 
 - 망 기능이 아무리 잘 보호되어도 이를 실행하고 관리하는 계층이 장악되면 그 아래 모든 망 기능이 영향을 받는다. 특히 관리·오케스트레이션 계층은 **많은 망 기능을 한 번에 바꿀 수 있어** 신뢰가 집중된다.
-- 3GPP의 *TS 33.117*은 네트워크 제품에 공통으로 적용하는 일반 보안 보증 요구사항과 시험 항목을 정하고, 제품 유형별 세부 요구사항과 시험 사례는 개별 SCAS 규격이 다루며, 가상화 네트워크 제품에는 가상화 제품용 SCAS(*TS 33.527*)도 적용될 수 있다. 슬라이스 관리 보안은 *TS 33.501*이 다룬다. 반면 가상화 인프라·하이퍼바이저·컨테이너 런타임·클라우드 관리 계층의 상세 보안 요구와 격리 구현은 ETSI NFV 보안 규격 시리즈와 일반 클라우드·컨테이너 보안 통제와 함께 적용한다. 두 층의 책임을 섞어 쓰면 안 된다.
+- 3GPP의 *TS 33.117*은 네트워크 제품에 공통으로 적용하는 일반 보안 보증 요구사항(General Security Assurance Requirements)과 시험 항목을 정하고, 제품 유형별 세부 요구사항과 시험 사례(Test Case)는 개별 SCAS 규격이 다루며, 가상화 네트워크 제품에는 가상화 제품용 SCAS(*TS 33.527*)도 적용될 수 있다. 슬라이스 관리 보안은 *TS 33.501*이 다룬다. 반면 가상화 인프라·하이퍼바이저·컨테이너 런타임·클라우드 관리 계층의 상세 보안 요구와 격리 구현은 ETSI NFV 보안 규격 시리즈와 일반 클라우드·컨테이너 보안 통제와 함께 적용한다. 두 층의 책임을 섞어 쓰면 안 된다.
 - 컨테이너 기반 배포에서는 기존 구성요소에 더해 컨테이너 인프라와 클러스터를 관리하는 기능이 추가로 쓰인다.
 
 ### 3.5 클라우드 네이티브와 컨테이너
@@ -111,7 +111,7 @@
 
 ### 3.6 O-RAN 구조
 
-O-RAN은 O-RAN Alliance가 정의하는 개방형 RAN 구조다. 3GPP의 RAN 구조 위에 개방 인터페이스와 지능형 제어 기능을 더한다. 구성요소와 인터페이스 이름은 O-RAN 규격을 따른다.
+O-RAN은 O-RAN Alliance가 정의하는 개방형 RAN 구조다. 3GPP의 RAN 구조 위에 개방 인터페이스(Open Interfaces)와 지능형 제어 기능을 더한다. 구성요소와 인터페이스 이름은 O-RAN 규격을 따른다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 60, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -134,13 +134,13 @@ flowchart TB
     SMO -->|"O2 클라우드 관리"| CLOUD
 ```
 
-텍스트 설명: 서비스 관리·오케스트레이션(SMO) 안의 Non-RT RIC가 정책을 A1 인터페이스로 Near-RT RIC에 전달한다. Near-RT RIC는 E2 인터페이스로 O-CU와 O-DU의 상태를 수집하고 제어한다. O-DU는 개방 프런트홀로 O-RU와 연결된다. SMO는 O1 인터페이스로 O-CU와 O-DU 같은 O-RAN 망 기능을 관리하고, O-RU의 관리는 개방 프런트홀의 관리 평면(M-plane)을 통해 이뤄지며 구성 방식에 따라 경로가 다르다. SMO는 O2 인터페이스로 이들이 실행되는 가상화 기반(O-Cloud)을 관리한다. rApp과 xApp은 각각 Non-RT RIC와 Near-RT RIC 위에서 실행되는 응용이다. 이 그림은 설명용 모델이며 실제 구성은 사업자와 제품에 따라 다르다.
+텍스트 설명: 서비스 관리·오케스트레이션(SMO) 안의 Non-RT RIC가 정책을 A1 인터페이스로 Near-RT RIC에 전달한다. Near-RT RIC는 E2 인터페이스로 O-CU와 O-DU의 상태를 수집하고 제어한다. O-DU는 개방 프런트홀(Open Fronthaul)로 O-RU와 연결된다. SMO는 O1 인터페이스로 O-CU와 O-DU 같은 O-RAN 망 기능을 관리하고, O-RU의 관리는 개방 프런트홀의 관리 평면(M-plane)을 통해 이뤄지며 구성 방식에 따라 경로가 다르다. SMO는 O2 인터페이스로 이들이 실행되는 가상화 기반(O-Cloud)을 관리한다. rApp과 xApp은 각각 Non-RT RIC와 Near-RT RIC 위에서 실행되는 응용이다. 이 그림은 설명용 모델이며 실제 구성은 사업자와 제품에 따라 다르다.
 
 | 요소 | 역할 | 보안에서의 의미 |
 |------|------|-----------------|
-| O-RU·O-DU·O-CU | 무선 처리, 분산 처리, 중앙 처리 구성요소 | 서로 다른 공급자 제품이 개방 인터페이스로 연결될 수 있다. O-RU는 프런트홀 관리 평면으로 관리된다 |
-| Near-RT RIC·xApp | 거의 실시간에 가까운 RAN 제어. RIC가 E2로 RAN 요소를 제어·최적화하고 xApp은 RIC 플랫폼 기능을 통해 제어를 요청한다 | 무선 동작에 영향을 줄 수 있는 제어 지점 |
-| Non-RT RIC·rApp | 비실시간 정책 기반 지침, RAN 분석, 모델 학습·관리 | 정책과 모델이 RAN 운영에 영향 |
+| O-RU·O-DU·O-CU | 무선 처리, 분산 처리, 중앙 처리(Radio Unit, Distributed Unit, Central Unit) 구성요소 | 서로 다른 공급자 제품이 개방 인터페이스로 연결될 수 있다. O-RU는 프런트홀 관리 평면(Fronthaul Management Plane)으로 관리된다 |
+| Near-RT RIC·xApp | 거의 실시간(Near-Real-Time)에 가까운 RAN 제어. RIC가 E2로 RAN 요소를 제어·최적화하고 xApp은 RIC 플랫폼 기능을 통해 제어를 요청한다 | 무선 동작에 영향을 줄 수 있는 제어 지점 |
+| Non-RT RIC·rApp | 비실시간(Non-Real-Time) 정책 기반 지침(Policy-based Guidance), RAN 분석, 모델 학습·관리 | 정책과 모델이 RAN 운영에 영향 |
 | SMO | 관리·오케스트레이션 | 구성요소와 인프라를 광범위하게 관리하는 권한 |
 | O-Cloud | 가상화 기반 | 여러 구성요소가 공유하는 실행 환경 |
 
@@ -155,7 +155,7 @@ flowchart TB
 | 공급자 | 여러 공급자 구성요소 사이의 신뢰를 어떻게 정하는가 | 한 공급자 소프트웨어의 결함이 전체로 번진다 |
 | 공유 기반 | O-Cloud의 격리와 이미지 신뢰는 어떻게 확보하는가 | 구성요소가 같은 인프라를 공유한다 |
 
-- O-RAN의 보안 요구와 위협 분석은 3GPP가 아니라 O-RAN Alliance의 보안 규격이 다룬다. 개방 인터페이스별 구체 요구는 해당 규격에서 확인한다. 인터페이스마다 쓰이는 보호 수단(예: TLS 기반 상호 인증, IPsec, OAuth 2.0 기반 인가, 관리 접근 통제, 프런트홀 구간의 포트 기반 인증)과 요구 수준이 다르므로 한 방식으로 일반화하지 않는다. 이 문서는 질문의 구조만 제시한다.
+- O-RAN의 보안 요구와 위협 분석은 3GPP가 아니라 O-RAN Alliance의 보안 규격이 다룬다. 개방 인터페이스별 구체 요구는 해당 규격에서 확인한다. 인터페이스마다 쓰이는 보호 수단(예: TLS 기반 상호 인증(Mutual Authentication), IPsec, OAuth 2.0 기반 인가, 관리 접근 통제, 프런트홀 구간의 포트 기반 인증(Port-based Authentication))과 요구 수준이 다르므로 한 방식으로 일반화하지 않는다. 이 문서는 질문의 구조만 제시한다.
 - 3GPP가 정의하는 NG·Xn·F1·E1 같은 인터페이스와 O-RAN이 정의하는 O1·O2·A1·E2·개방 프런트홀은 기본 규격의 출처가 다르다. 다만 O-RAN이 F1·E1 같은 3GPP 인터페이스의 프로파일과 상호운용 요구를 추가로 다루기도 한다. 둘을 구분해서 읽어야 한다([5G Security Architecture 3.3 구간별 보호 지도](5g-security-architecture.md#33-구간별-보호-지도)).
 - RIC 위에서 실행되는 AI·자동화 응용의 모델·데이터 보안은 [Telecom AI Security](../../ai-security/telecom-ai-security/README.md)에서 다룬다.
 
@@ -211,7 +211,7 @@ flowchart TB
 | 영역 | 주로 다루는 곳 | 비고 |
 |------|----------------|------|
 | 슬라이스 선택·접근·추가 인증·관리 보안 | 3GPP(*TS 23.501*, *TS 33.501*) | 자원 격리 수준과 구현 방식은 규정하지 않음 |
-| 제품 단위 보안 보증 | 3GPP(*TS 33.117* 일반 요구사항과 개별 SCAS), GSMA NESAS | 제품의 시험 |
+| 제품 단위 보안 보증(Network Product Security Assurance) | 3GPP(*TS 33.117* 일반 요구사항과 개별 SCAS), GSMA NESAS | 제품의 시험 |
 | 가상화 인프라·관리 보안의 상세 | ETSI NFV 규격 시리즈, 일반 클라우드·컨테이너 보안 | 3GPP 규격과 함께 적용 |
 | O-RAN 구성요소·인터페이스 | O-RAN Alliance 규격(보안 요구·위협 분석 포함) | 3GPP 인터페이스와 별개 |
 
@@ -221,7 +221,7 @@ flowchart TB
 |------|-------------------|
 | *3GPP TS 33.501 V19.7.0 (Release 19)* | 슬라이스별 추가 인증, 슬라이스 관련 보안 |
 | *3GPP TS 23.501* | 슬라이스 식별·선택 |
-| *3GPP TS 33.117* | 장비 보안 보증 일반 카탈로그 |
+| *3GPP TS 33.117* | 장비 보안 보증 일반 카탈로그(Catalogue of General Security Assurance Requirements) |
 | ETSI NFV 보안 규격 시리즈(*ETSI GR NFV-SEC 003*, *ETSI GS NFV-SEC 026* 등) | 가상화 인프라·관리 보안 |
 | O-RAN Alliance 보안 규격 | O-RAN 구성요소·인터페이스 보안 |
 

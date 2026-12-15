@@ -14,13 +14,13 @@
 
 | 번호 | 이슈 | 설명 | 3GPP·O-RAN 규격 | 주요 자료 | 상세 문서 |
 |:---:|------|------|-----------------|-----------|:---:|
-| 10-01 | V2X Message Spoofing | 차량 메시지를 위조하여 다른 차량을 속이는 공격 | *TS 23.287*, *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형 · 논문 P9 | — |
-| 10-02 | V2X Sybil Attack | 하나의 공격자가 여러 차량 identity를 만들어내는 공격 | *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형 · 논문 P9 | — |
-| 10-03 | V2X Replay Attack | 과거 차량 메시지를 재전송 | *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형 · 논문 P9 | — |
-| 10-04 | Supply Chain Compromise | 장비·소프트웨어·오픈소스 공급망을 통해 공격 | *TS 33.117*, *TS 33.501* | CISA·NSA 5G 자료 · ENISA 통제 매트릭스 · ENISA NFV 보안 | [보기](10-04-Supply_Chain_Compromise.md) |
-| 10-05 | 5G Security Misconfiguration | 표준에 보안기능이 존재하지만 실제 운영환경에서 잘못 설정해 발생하는 취약점(Vulnerability) | *TS 33.501* | NIST CSWP 36 · CISA·NSA 5G 자료 · ENISA 위협 지형 · ENISA 통제 매트릭스 · ENISA 5G 규격 보안 · 논문 P1 · ENISA NFV 보안 | — |
+| 10-01 | V2X Message Spoofing | 차량 메시지를 위조하여 다른 차량을 속이는 공격 | *TS 23.287*, *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형(ENISA Threat Landscape for 5G Networks) · 논문 P9 | [보기](10-01-V2X_Message_Spoofing.md) |
+| 10-02 | V2X Sybil Attack | 하나의 공격자가 여러 차량 identity를 만들어내는 공격 | *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형 · 논문 P9 | [보기](10-01-V2X_Message_Spoofing.md) |
+| 10-03 | V2X Replay Attack | 과거 차량 메시지를 재전송 | *TS 33.536* | CISA·NSA 5G 자료 · ENISA 위협 지형 · 논문 P9 | [보기](10-01-V2X_Message_Spoofing.md) |
+| 10-04 | Supply Chain Compromise | 장비·소프트웨어·오픈소스 공급망을 통해 공격 | *TS 33.117*, *TS 33.501* | CISA·NSA 5G 자료 · ENISA 통제 매트릭스(ENISA 5G Security Controls Matrix) · ENISA NFV 보안(ENISA NFV Security in 5G - Challenges and Best Practices) | [보기](10-04-Supply_Chain_Compromise.md) |
+| 10-05 | 5G Security Misconfiguration | 표준에 보안기능이 존재하지만 실제 운영환경에서 잘못 설정해 발생하는 취약점(Vulnerability) | *TS 33.501* | NIST CSWP 36 · CISA·NSA 5G 자료 · ENISA 위협 지형 · ENISA 통제 매트릭스 · ENISA 5G 규격 보안(ENISA Security in 5G Specifications) · 논문 P1 · ENISA NFV 보안 | [보기](10-05-5G_Security_Misconfiguration.md) |
 
-- 상세 문서가 없는 이슈(`—`)는 대표 문서부터 순서대로 작성한다. 원인·대응이 같은 이슈는 한 문서에서 함께 다룰 수 있다.
+- 모든 이슈가 상세 문서와 연결되어 있다. 원인·대응이 같은 이슈는 한 문서에서 함께 다루며, 그 이슈의 행은 해당 문서로 연결된다.
 - 상세 문서는 위협 템플릿(개요 → 공격 대상 → 취약점 → 공격 시나리오 → 영향 → 대응 방안 → 관련 표준·자료)을 따른다.
 
 ## 2. 연결

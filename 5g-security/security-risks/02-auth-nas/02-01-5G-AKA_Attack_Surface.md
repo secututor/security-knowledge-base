@@ -4,9 +4,9 @@
 
 ## 1. 개요 (What)
 
-5G-AKA(5G Authentication and Key Agreement)는 단말과 망이 서로를 확인하고 이후 통신을 보호할 키의 출발점을 합의하는 5G의 기본 1차 인증 방식이다. 인증은 USIM(Universal Subscriber Identity Module)과 홈망이 공유하는 장기 가입자 비밀 `K`에 기반한다. 절차의 구조는 [5G Authentication](../../fundamentals/authentication.md)에 있고, 이 문서는 그 절차 **주변에서 공격이 시도될 수 있는 표면**을 지도로 정리한다.
+5G-AKA(5G Authentication and Key Agreement)는 단말과 망이 서로를 확인하고 이후 통신을 보호할 키의 출발점을 합의하는 5G의 기본 1차 인증(Primary Authentication) 방식이다. 인증은 USIM(Universal Subscriber Identity Module)과 홈망(Home Network)이 공유하는 장기 가입자 비밀(Long-term Subscriber Key) `K`에 기반한다. 절차의 구조는 [5G Authentication](../../fundamentals/authentication.md)에 있고, 이 문서는 그 절차 **주변에서 공격이 시도될 수 있는 표면**을 지도로 정리한다.
 
-- 표준 절차가 정상으로 구현·운영되면 `K`를 모르는 공격자가 인증 응답을 위조하기는 어렵다. 표면은 대부분 **절차 자체의 암호가 아니라 그 주변**, 즉 메시지가 오가는 경로, 구현의 검증 누락, 가입자 비밀의 관리, 인증 처리 자원, 인증 이후의 보안 컨텍스트에 있다.
+- 표준 절차가 정상으로 구현·운영되면 `K`를 모르는 공격자가 인증 응답(Authentication Response)을 위조하기는 어렵다. 표면은 대부분 **절차 자체의 암호가 아니라 그 주변**, 즉 메시지가 오가는 경로, 구현의 검증 누락, 가입자 비밀의 관리, 인증 처리 자원, 인증 이후의 보안 컨텍스트에 있다.
 - 이 문서는 표면별로 **어떤 조건에서 어떤 약점이 되는지**를 묶어 보여 주고, 개별 이슈는 카탈로그의 02-03~02-07로 연결한다.
 - EAP-AKA'의 고유 약점은 02-02, 인증 이후 NAS 보호의 약화는 02-07, 등록·서비스 요청 같은 절차의 악용은 02-08~02-10에서 다룬다.
 
@@ -23,12 +23,12 @@
 | 표면 | 대상 | 설명 |
 |------|------|------|
 | ① 식별자 입력 | 단말의 SUCI(Subscription Concealed Identifier) 생성, 홈망의 복원 | 인증의 입력이며 노출 경로는 [01-01 SUPI Exposure](../01-ue-privacy/01-01-SUPI_Exposure.md)에서 다룬다 |
-| ② 챌린지·응답 전달 구간 | 단말–서빙망 사이 무선·NAS 경로, 서빙망–홈망 경로 | 인증 값이 오가는 경로 |
+| ② 챌린지·응답 전달 구간 | 단말–서빙망(Serving Network) 사이 무선·NAS 경로, 서빙망–홈망 경로 | 인증 값이 오가는 경로 |
 | ③ 서빙망의 응답 확인과 키 사용 | AMF(Access and Mobility Management Function)·SEAF(Security Anchor Function) 구현 | 1차 확인과 앵커 키 사용의 구현 |
-| ④ 홈망 인증 기능 | AUSF(Authentication Server Function), UDM(Unified Data Management)·ARPF(Authentication credential Repository and Processing Function) | 인증 벡터 생성, 서빙망 이름 권한 확인, 순서 값 관리 |
+| ④ 홈망 인증 기능 | AUSF(Authentication Server Function), UDM(Unified Data Management)·ARPF(Authentication credential Repository and Processing Function) | 인증 벡터(AV:Authentication Vector) 생성, 서빙망 이름(Serving Network Name) 권한 확인, 순서 값(Sequence Number) 관리 |
 | ⑤ 가입자 비밀 | USIM, 홈망 가입자 저장소, 제조·배포 과정 | 인증 전체의 전제 |
 | ⑥ 인증 처리 자원 | AMF, AUSF, UDM의 계산·조회 용량 | 요청마다 비용이 드는 절차 |
-| ⑦ 인증 이후의 보안 컨텍스트 | 키 계층, NAS 보안 컨텍스트 | 인증 결과로 만들어진 상태의 관리 |
+| ⑦ 인증 이후의 보안 컨텍스트 | 키 계층(Key Hierarchy), NAS 보안 컨텍스트 | 인증 결과로 만들어진 상태의 관리 |
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -61,11 +61,11 @@ sequenceDiagram
 | 표면 | 원인 | 성격 | 성립에 필요한 조건 |
 |------|------|------|---------------------|
 | ① 식별자 입력 | SUCI를 은폐하지 않는 Null 방식 설정 등 | 표준 허용 조건과 사업자 설정 | [01-01 SUPI Exposure](../01-ue-privacy/01-01-SUPI_Exposure.md)의 조건 |
-| ② 전달 구간 | 서빙망 이름 결합은 한 서빙망용 인증 값과 키를 다른 서빙망에서 재사용하기 어렵게 할 뿐, 정상 서빙망을 통한 실시간 메시지 중계 자체는 막지 못한다. 단말의 AUTN 검증은 홈망이 만든 값임을 확인하는 것이며 특정 기지국이나 AMF의 신원을 인증하는 것은 아니다 | 구조의 특성 | 공격자가 단말과 정상 서빙망 사이에서 메시지를 실시간으로 전달할 수 있는 위치와 능력 |
+| ② 전달 구간 | 서빙망 이름 결합(Serving Network Name Binding)은 한 서빙망용 인증 값과 키를 다른 서빙망에서 재사용하기 어렵게 할 뿐, 정상 서빙망을 통한 실시간 메시지 중계 자체는 막지 못한다. 단말의 AUTN 검증은 홈망이 만든 값임을 확인하는 것이며 특정 기지국이나 AMF의 신원을 인증하는 것은 아니다 | 구조의 특성 | 공격자가 단말과 정상 서빙망 사이에서 메시지를 실시간으로 전달할 수 있는 위치와 능력 |
 | ③ 응답 확인·키 사용 | SEAF가 HRES*와 HXRES*를 비교해 서빙망 관점의 1차 확인을 하는 것은 표준 절차다. 표준 절차와 맞지 않는 구현은 AUSF의 성공 응답과 앵커 키(K_SEAF)를 받기 전에 인증을 최종 확정하거나 AMF용 키를 생성·사용하거나 서비스를 제공하는 것, AUSF가 실패를 알렸는데 성공으로 처리하는 것이다 | 구현 결함(표준 위반) | 해당 결함이 있는 구현과 공격자의 메시지 접근 |
-| ④ 홈망 인증 기능 | AUSF는 요청한 SEAF가 해당 서빙망 이름을 사용할 권한이 있는지 확인해야 하며 이를 확인하지 않으면 다른 서빙망 사칭의 여지가 생긴다(표준 요구 위반). 순서 값 동기화 실패는 정상 상태 불일치로도 생기며 정상적인 재동기화 절차가 있다. 가입자 저장소의 상태 불일치·복구 오류나 반복적인 비정상 요청이 있으면 인증 실패와 홈망 처리 부하가 늘 수 있다 | 구현·운영 | 서빙망 쪽 요청 경로에 접근할 수 있거나 가입자 저장소 운영 오류가 있음 |
+| ④ 홈망 인증 기능 | AUSF는 요청한 SEAF가 해당 서빙망 이름을 사용할 권한이 있는지 확인해야 하며 이를 확인하지 않으면 다른 서빙망 사칭의 여지가 생긴다(표준 요구 위반). 순서 값 동기화 실패(Synchronisation Failure)는 정상 상태 불일치로도 생기며 정상적인 재동기화 절차(Resynchronisation Procedure)가 있다. 가입자 저장소의 상태 불일치·복구 오류나 반복적인 비정상 요청이 있으면 인증 실패와 홈망 처리 부하가 늘 수 있다 | 구현·운영 | 서빙망 쪽 요청 경로에 접근할 수 있거나 가입자 저장소 운영 오류가 있음 |
 | ⑤ 가입자 비밀 | 인증 전체가 장기 비밀 `K`에 의존하며 `K`는 제조·배포·저장 단계에서 노출될 수 있다. `K`의 노출과 특정 인증 벡터·파생 키(K_AUSF, K_SEAF)의 노출은 영향 범위가 다른 별개의 침해다 | 운영·공급 단계의 통제 | 해당 단계에 대한 접근 권한이나 침해 |
-| ⑥ 처리 자원 | 인증은 계산과 홈망 조회 비용이 든다. 요청 제한이 약하면 폭주가 자원을 소모한다. 영향은 요청이 홈망 처리까지 도달하는 경로와 용량·제어 정책에 따라 다르며 표준 자체의 결함은 아니다 | 구현·운영 | 많은 등록·인증 요청을 보낼 수 있는 접속 수단 |
+| ⑥ 처리 자원 | 인증은 계산과 홈망 조회 비용이 든다. 요청 제한(Rate Limiting)이 약하면 폭주가 자원을 소모한다. 영향은 요청이 홈망 처리까지 도달하는 경로와 용량·제어 정책에 따라 다르며 표준 자체의 결함은 아니다 | 구현·운영 | 많은 등록·인증 요청을 보낼 수 있는 접속 수단 |
 | ⑦ 보안 컨텍스트 | 인증 이후 상태(키, NAS 컨텍스트)의 동기화·노출·다운그레이드는 별도 약점이 된다 | 구현·운영 | 02-05~02-07의 조건 |
 
 **4G와의 차이.** 4G의 EPS-AKA에서도 홈망이 인증 벡터를 만든다. 5G-AKA는 서빙망 이름을 응답과 앵커 키 계산에 결합하고, 홈망이 응답을 최종 확인하며, 앵커 키를 포함한 확장 키 계층을 쓴다. 그래도 위 표면은 인증 절차 **밖**의 조건에서 남는다.
@@ -74,8 +74,8 @@ sequenceDiagram
 
 | 시나리오 | 공격자 위치·능력 | 성립 조건 | 얻는 것 |
 |----------|-----------------|-----------|---------|
-| A. 인증 메시지 중계 | 단말과 정상 서빙망 사이에서 메시지를 실시간 전달 | 중계가 유지되는 동안 | 실제 무선 접속 지점과 인증 메시지 전달 경로의 분리, 접속 시점·존재의 관찰, 메시지 지연·차단에 따른 접속 지연·실패. 앵커 키는 얻지 못한다. 인증 메시지 재생·연결 추적 공격은 별도 추가 조건이다 → [02-04 Authentication Relay](02-04-Authentication_Relay.md) |
-| B. 인증 요청 폭주 | 대량의 등록·인증 요청을 보낼 수 있는 접속 수단 | AMF·AUSF·UDM의 요청 제한이 약함 | 신규 접속·재인증 지연 → [02-03 Authentication DoS](02-03-Authentication_DoS.md) |
+| A. 인증 메시지 중계 | 단말과 정상 서빙망 사이에서 메시지를 실시간 전달 | 중계가 유지되는 동안 | 실제 무선 접속 지점과 인증 메시지 전달 경로의 분리, 접속 시점·존재의 관찰, 메시지 지연·차단에 따른 접속 지연·실패. 앵커 키는 얻지 못한다. 인증 메시지 재생·연결 추적 공격(Linkability Attack)은 별도 추가 조건이다 → [02-04 Authentication Relay](02-04-Authentication_Relay.md) |
+| B. 인증 요청 폭주(Authentication Request Flooding) | 대량의 등록·인증 요청을 보낼 수 있는 접속 수단 | AMF·AUSF·UDM의 요청 제한이 약함 | 신규 접속·재인증(Reauthentication) 지연 → [02-03 Authentication DoS](02-03-Authentication_DoS.md) |
 | C. 구현 결함 악용 | 해당 결함이 있는 구현에 메시지를 보낼 수 있는 위치 | ③(AUSF 최종 확인 전 확정·키 사용)이나 ④(서빙망 이름 권한 미확인)의 결함이 실제로 존재. 두 결함은 서로 다르다 | 결함에 따라 인증 확정 우회나 서빙망 사칭의 여지. 정상 구현에서는 성립하지 않는다 |
 | D. 가입자 비밀·홈망 기능 침해 | 제조·배포·가입자 저장소·홈망 기능에 대한 접근(내부자 또는 침해 후) | `K`나 인증 벡터 생성 기능에 접근. 인증 벡터 생성 기능에 대한 제한적 접근만으로는 `K`가 노출되지 않는다 | `K`를 얻으면 해당 가입자의 인증 응답 재현과 사칭 → [05. Core Security](../05-core-security/README.md) |
 | E. 동기화 실패 유발 | 과거 인증 메시지의 재전송이나 전달 조작이 가능한 위치 | 단말의 순서 값 검증에서 동기화 실패가 판단되어 단말이 동기화 응답(AUTS)을 만들게 해야 한다. AUTS는 공격자가 임의로 만들 수 없고 홈망이 RAND와 AUTS를 검증하며, SEAF는 AUSF 응답 전에 새 인증 요청을 보내지 않는 등 재동기화 절차가 제어된다 | 인증 지연, 반복 시도에 따른 홈망 처리 부하 증가. 이 제어를 우회하는 것은 아니다 → [02-06 Security Context Desynchronization](02-05-Authentication_Context_Exposure.md) |
@@ -101,8 +101,8 @@ sequenceDiagram
 
 | 통제 | 구분 | 효과가 성립하는 조건과 한계 |
 |------|------|------------------------------|
-| 표준 절차 준수: AUSF의 최종 확인과 앵커 키를 받은 뒤에만 AMF용 키 생성·서비스 제공, 서빙망 이름 권한 확인 | 표준 요구, 구현 | 구현 결함을 막는다. 제품 보증 시험과 구축 환경 점검으로 확인해야 한다 |
-| 서빙망 이름 결합과 순서 값(신선도) 검증 유지 | 표준 기능 | 다른 서빙망 재사용과 재전송을 제한한다. 실시간 중계는 막지 못한다 |
+| 표준 절차 준수: AUSF의 최종 확인과 앵커 키를 받은 뒤에만 AMF용 키 생성·서비스 제공, 서빙망 이름 권한 확인 | 표준 요구, 구현 | 구현 결함을 막는다. 제품 보증 시험(SCAS:Security Assurance Testing)과 구축 환경 점검으로 확인해야 한다 |
+| 서빙망 이름 결합과 순서 값(신선도(Freshness)) 검증 유지 | 표준 기능 | 다른 서빙망 재사용과 재전송을 제한한다. 실시간 중계는 막지 못한다 |
 | 가입자 비밀의 생성·배포·저장 통제와 접근 감사 | 사업자·공급자 운영 | 시나리오 D의 전제를 줄인다. 한 번 노출된 비밀은 해당 가입자에게 계속 영향을 준다 |
 | 인증 요청 제한, 이상 트래픽 탐지, 인증 서버 용량 설계 | 사업자 운영 | 폭주의 영향을 줄인다. 접속 수단 자체를 막지는 않는다 |
 | 순서 값 저장소의 복구·백업 점검 | 사업자 운영 | 동기화 실패 반복을 줄인다. 백업 복원 때 단말의 순서 값 상태와 어긋나지 않게 해야 한다 |
@@ -123,11 +123,11 @@ sequenceDiagram
 
 | 구분 | 자료 | 이 문서에서의 쓰임 |
 |------|------|--------------------|
-| 3GPP | *3GPP TS 33.501* | 5G-AKA 절차, 서빙망 이름 결합, 홈망 통제 |
+| 3GPP | *3GPP TS 33.501* | 5G-AKA 절차, 서빙망 이름 결합, 홈망 통제(Increased Home Control) |
 | 3GPP | *3GPP TS 33.102* | AKA 기본 구조, 순서 값 관리 |
 | 3GPP | *3GPP TS 24.501* | NAS 메시지로 인증 값 전달 |
 | 미국 | NIST CSWP 36 시리즈 | 5G 보안 기능의 구현·검증 관점 |
-| 유럽 | ENISA 5G 규격 보안 | 3GPP 보안 규격의 인증 관련 통제 해설 |
+| 유럽 | ENISA 5G 규격 보안(Security in 5G Specifications) | 3GPP 보안 규격의 인증 관련 통제 해설 |
 | 논문 | P1, P2 | 5G SA 공격 조사, 5G 보안 survey |
 
 - 자료의 정의와 접근 경로는 [3GPP 규격](../../references/3gpp-standards/README.md), [NIST 시리즈](../../references/nist-series/README.md), [ENISA 자료](../../references/enisa-framework/README.md), [논문](../../references/research-papers/README.md)에 있다.
@@ -138,7 +138,7 @@ sequenceDiagram
 - [Subscriber Identity & Privacy](../../fundamentals/subscriber-identity-privacy.md), [5G Key Hierarchy](../../fundamentals/key-hierarchy.md)
 - [01-01 SUPI Exposure](../01-ue-privacy/01-01-SUPI_Exposure.md) — 식별자 노출 경로
 - [02-03 Authentication DoS](02-03-Authentication_DoS.md) — 인증 요청 폭주
-- [02-04 Authentication Relay](02-04-Authentication_Relay.md), [02-06 Security Context Desynchronization](02-05-Authentication_Context_Exposure.md) — 이슈 카탈로그 행
+- [02-04 Authentication Relay](02-04-Authentication_Relay.md), [02-06 Security Context Desynchronization](02-05-Authentication_Context_Exposure.md) — 인증 중계, 보안 문맥 불일치
 - [Security Risks 02. Authentication & NAS](README.md)
 
 ## 출처

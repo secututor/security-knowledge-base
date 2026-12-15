@@ -28,7 +28,7 @@
 | 층 | 무엇을 확인하는가 | 주로 누가 | 한계 |
 |----|-------------------|-----------|------|
 | 표준의 보호 설계 | 메커니즘이 어떤 전제 위에서 성립하는가 | 표준 기구, 연구자 | 구현과 구성이 설계대로인지는 알 수 없다 |
-| 제품 보안 보증 | 제품(망 기능)이 정해진 보안 요구사항(Security Requirements)을 충족하는가 | 제조사, 시험 기관, 사업자의 조달 | 평가 대상 제품의 특정 버전·구성과 평가 범위에 한정된다. 사업자의 실제 배치 구성, 연동 제품, 운영 정책, 변경된 설정의 안전성은 별도로 확인해야 한다 |
+| 제품 보안 보증 | 제품(망 기능(NF:Network Function))이 정해진 보안 요구사항(Security Requirements)을 충족하는가 | 제조사, 시험 기관(Security Test Laboratory), 사업자의 조달 | 평가 대상 제품의 특정 버전·구성과 평가 범위에 한정된다. 사업자의 실제 배치 구성, 연동 제품, 운영 정책, 변경된 설정의 안전성은 별도로 확인해야 한다 |
 | 구축 환경 점검 | 배치된 망이 설계와 정책대로 구성·운영되는가 | 사업자, 감사자, 독립 점검 | 점검 범위와 시점에 한정된다 |
 | 위협 분석 | 어떤 공격이 어떤 조건에서 성립하는가 | 연구자, 보안 담당자 | 가능성 분석이며 실제 노출 여부는 점검으로 확인한다 |
 
@@ -54,8 +54,8 @@ flowchart LR
 
 ### 3.1 제품 보안 보증
 
-- **SCAS(Security Assurance Specification)**: 3GPP가 정의하는, 특정 제품 유형(망 기능)에 적용되는 보안 요구사항과 그 적합성을 확인하는 시험 사례다. 제품 유형에 공통인 일반 보안 보증 요구사항은 *3GPP TS 33.117*에 있고, 제품 유형별 세부 요구사항과 시험 사례는 개별 SCAS 규격이 다룬다.
-- **NESAS(Network Equipment Security Assurance Scheme)**: GSMA가 관리·운영하는 망 장비 보안 보증 체계다. 제조사의 개발·제품 수명주기 절차를 감사하고, 그 절차로 개발된 제품을 채택된 SCAS에 따라 평가한다. 제품 평가를 수행하는 시험 기관에도 요건이 있다. NESAS는 제조사나 제품을 인증하는 제도가 아니므로 "NESAS 평가를 거친 제품"처럼 평가 사실을 서술하고 포괄적 보안 인증으로 표현하지 않는다.
+- **SCAS(Security Assurance Specification)**: 3GPP가 정의하는, 특정 제품 유형(망 기능)에 적용되는 보안 요구사항과 그 적합성을 확인하는 시험 사례(Test Case)다. 제품 유형에 공통인 일반 보안 보증 요구사항(General Security Assurance Requirements)은 *3GPP TS 33.117*에 있고, 제품 유형별 세부 요구사항과 시험 사례는 개별 SCAS 규격이 다룬다.
+- **NESAS(Network Equipment Security Assurance Scheme)**: GSMA가 관리·운영하는 망 장비 보안 보증 체계다. 제조사의 개발·제품 수명주기 절차를 감사하고, 그 절차로 개발된 제품을 채택된 SCAS에 따라 평가한다. 제품 평가(Product Evaluation)를 수행하는 시험 기관에도 요건이 있다. NESAS는 제조사나 제품을 인증하는 제도가 아니므로 "NESAS 평가를 거친 제품"처럼 평가 사실을 서술하고 포괄적 보안 인증으로 표현하지 않는다.
 - 두 가지는 함께 읽는다. SCAS는 제품 유형별 요구사항과 시험 기준을 제공하고, NESAS는 제조사 절차 감사와 제품 평가를 수행하는 보증 체계를 제공한다.
 
 | 보증이 말해 주는 것 | 보증이 말해 주지 않는 것 |
@@ -82,7 +82,7 @@ flowchart LR
 
 - 2단계에서 **표준의 요구와 사업자의 선택을 나눠 적는 것**이 중요하다. 표준이 선택 사항으로 둔 기능을 "표준 위반"으로 보고하면 잘못된 발견이 된다.
 - 5단계에서 영향은 **공격이 성립하는 조건**과 함께 평가한다. 기능이 약하다는 사실만으로 공격이 성립한다고 쓰지 않는다.
-- 위 6단계는 3GPP나 GSMA NESAS가 정한 공식 평가 절차가 아니라, 표준 요구사항과 실제 구축·운영 상태를 비교하기 위한 실무 점검 모델이다. NESAS에는 제조사 절차 평가와 제품 평가의 별도 절차가 있다.
+- 위 6단계는 3GPP나 GSMA NESAS가 정한 공식 평가 절차가 아니라, 표준 요구사항과 실제 구축·운영 상태를 비교하기 위한 실무 점검 모델이다. NESAS에는 제조사 절차 평가(Vendor Process Assessment)와 제품 평가의 별도 절차가 있다.
 
 ### 3.3 점검 방법
 
@@ -106,10 +106,10 @@ flowchart LR
 
 | 발견 | 기준 | 실제 | 영향(조건 포함) | 연결 위협 | 권고 방향 |
 |------|------|------|-----------------|-----------|-----------|
-| 가입자 식별자 은폐 설정 | 단말의 SUCI(Subscription Concealed Identifier) 생성과 SUPI(Subscription Permanent Identifier) 보호가 표준 요구사항에 부합하고, 보호 방식·키 설정이 홈망 정책에 맞는가 | 일부 가입자 프로파일에서 은폐가 꺼져 있다 | 무선 구간 관찰자가 식별자를 얻을 수 있다. 해당 프로파일의 단말에 한정 | [SUPI Exposure](../security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) | 프로파일 설정 점검, 은폐 방식 정책 정리 |
-| 서비스 기반 인터페이스의 토큰 검증 | NRF가 발급한 접근 토큰을 서비스 제공자가 검증하고 대상 NF·허용 범위에 따라 서비스 접근을 인가(Authorization)하는가 | 일부 서비스가 토큰 없는 요청을 수락하도록 설정되어 있다(제공자 로컬 설정에 따른 동작) | 접근 통제가 호출자 신뢰에만 기대게 된다. 해당 서비스에 한정 | [SBA 위협 카테고리](../security-risks/06-sba-security/README.md) | 허용 설정의 근거 정리, 토큰 사용 범위 확대 |
-| 로밍 경계의 메시지 필터링 | 사업자 간 N32 보안 절차와 메시지 보호가 적용되고, 로밍 중개자가 있으면 허용된 메시지 변경 범위와 보호 정책이 정해져 있는가 | 필터링·변경 허용 정책이 문서화되어 있지 않다 | 외부에서 온 비정상 메시지 처리 기준이 불명확하다 | [SBA 위협 카테고리](../security-risks/06-sba-security/README.md) | 정책 문서화, 규칙 점검 주기 정의 |
-| 컨테이너 이미지 출처 | 배포 이미지의 출처·무결성(Integrity)·취약점·서명 검증이 조직의 컨테이너 공급망(Supply Chain) 보안 기준에 따라 수행되는가(3GPP 공통 의무가 아니라 사업자·플랫폼 기준) | 일부 이미지가 서명 검증 없이 배포된다 | 악성·취약 이미지가 들어올 수 있다. 해당 배포 경로에 한정 | [NFV & Cloud 카테고리](../security-risks/08-nfv-cloud/README.md) | 서명 검증 도입, 배포 경로 통일 |
+| 가입자 식별자 은폐(Subscription Identifier Concealment) 설정 | 단말의 SUCI(Subscription Concealed Identifier) 생성과 SUPI(Subscription Permanent Identifier) 보호가 표준 요구사항에 부합하고, 보호 방식(Protection Scheme)·키 설정이 홈망(Home Network) 정책에 맞는가 | 일부 가입자 프로파일에서 은폐가 꺼져 있다 | 무선 구간 관찰자가 식별자를 얻을 수 있다. 해당 프로파일의 단말에 한정 | [SUPI Exposure](../security-risks/01-ue-privacy/01-01-SUPI_Exposure.md) | 프로파일 설정 점검, 은폐 방식(Concealment Scheme) 정책 정리 |
+| 서비스 기반 인터페이스(SBI:Service-Based Interface)의 토큰 검증 | NRF가 발급한 접근 토큰(Access Token)을 서비스 제공자(NF Service Producer)가 검증하고 대상 NF·허용 범위에 따라 서비스 접근을 인가(Authorization)하는가 | 일부 서비스가 토큰 없는 요청을 수락하도록 설정되어 있다(제공자 로컬 설정에 따른 동작) | 접근 통제가 호출자(NF Service Consumer) 신뢰에만 기대게 된다. 해당 서비스에 한정 | [OAuth Token Abuse](../security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) | 허용 설정의 근거 정리, 토큰 사용 범위 확대 |
+| 로밍 경계의 메시지 필터링 | 사업자 간 N32 보안 절차와 메시지 보호가 적용되고, 로밍 중개자(Roaming Intermediary)가 있으면 허용된 메시지 변경 범위와 보호 정책이 정해져 있는가 | 필터링·변경 허용 정책이 문서화되어 있지 않다 | 외부에서 온 비정상 메시지 처리 기준이 불명확하다 | [SBA API Abuse](../security-risks/06-sba-security/06-04-SBA_API_Abuse.md) | 정책 문서화, 규칙 점검 주기 정의 |
+| 컨테이너 이미지 출처 | 배포 이미지의 출처·무결성(Integrity)·취약점·서명 검증이 조직의 컨테이너 공급망(Supply Chain) 보안 기준에 따라 수행되는가(3GPP 공통 의무가 아니라 사업자·플랫폼 기준) | 일부 이미지가 서명 검증 없이 배포된다 | 악성·취약 이미지가 들어올 수 있다. 해당 배포 경로에 한정 | [Container Image Tampering](../security-risks/08-nfv-cloud/08-04-Container_Image_Tampering.md) | 서명 검증 도입, 배포 경로 통일 |
 
 - 영향 칸에 **성립 조건과 범위**를 함께 적는다. "취약하다"만 쓰면 우선순위를 정할 수 없다.
 - 위 예시의 위협 문서 연결은 해당 위협 카테고리가 다루는 주제와 맞는지 확인한 뒤 쓴다.
@@ -118,20 +118,19 @@ flowchart LR
 
 점검 영역과 위협 카테고리는 다음처럼 대응한다. 각 카테고리의 이슈 카탈로그와 상세 문서는 위협 문서에 있다.
 
-| 점검 영역 | 바탕 문서 | 위협 카테고리 | 상세 문서가 있는 예 |
+| 점검 영역 | 바탕 문서 | 위협 카테고리 | 대표 상세 문서 |
 |-----------|-----------|----------------|--------------------|
 | 가입자 식별자·단말 프라이버시 | [Subscriber Identity & Privacy](subscriber-identity-privacy.md) | [01. UE & Privacy](../security-risks/01-ue-privacy/README.md) | [SUPI Exposure](../security-risks/01-ue-privacy/01-01-SUPI_Exposure.md), [False Base Station](../security-risks/01-ue-privacy/01-05-False_Base_Station.md) |
 | 인증·NAS 보호 | [5G Authentication](authentication.md), [NAS & Access Stratum Security](nas-access-stratum-security.md) | [02. Authentication & NAS](../security-risks/02-auth-nas/README.md) | [5G-AKA Attack Surface](../security-risks/02-auth-nas/02-01-5G-AKA_Attack_Surface.md) |
-| 무선 접속망·기지국 | [NAS & Access Stratum Security](nas-access-stratum-security.md) | [03. RAN Security](../security-risks/03-ran-security/README.md) | 카탈로그 |
-| 기지국 인터페이스 | [SBA & Network Domain Security](sba-network-domain-security.md) | [04. gNB & Interfaces](../security-risks/04-gnb-interfaces/README.md) | 카탈로그 |
-| 코어 | [SBA & Network Domain Security](sba-network-domain-security.md) | [05. Core Security](../security-risks/05-core-security/README.md) | 카탈로그 |
-| 서비스 기반 아키텍처 | [SBA & Network Domain Security](sba-network-domain-security.md) | [06. SBA Security](../security-risks/06-sba-security/README.md) | 카탈로그 |
-| 슬라이싱 | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [07. Network Slicing](../security-risks/07-network-slicing/README.md) | 카탈로그 |
-| 가상화·클라우드 | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [08. NFV & Cloud](../security-risks/08-nfv-cloud/README.md) | 카탈로그 |
-| 개방형 RAN | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [09. O-RAN Security](../security-risks/09-oran-security/README.md) | 카탈로그 |
-| 공급망·V2X·설정 오류 | 이 문서 3.1 | [10. V2X & Supply Chain](../security-risks/10-v2x-supply-chain/README.md) | 카탈로그 |
+| 무선 접속망(Radio Access Network)·기지국 | [NAS & Access Stratum Security](nas-access-stratum-security.md) | [03. RAN Security](../security-risks/03-ran-security/README.md) | [RF Jamming](../security-risks/03-ran-security/03-01-RF_Jamming.md), [RRC Manipulation](../security-risks/03-ran-security/03-07-RRC_Manipulation.md) |
+| 기지국 인터페이스 | [SBA & Network Domain Security](sba-network-domain-security.md) | [04. gNB & Interfaces](../security-risks/04-gnb-interfaces/README.md) | [gNB Impersonation](../security-risks/04-gnb-interfaces/04-01-gNB_Impersonation.md), [NGAP Manipulation](../security-risks/04-gnb-interfaces/04-03-NGAP_Manipulation.md) |
+| 코어 | [SBA & Network Domain Security](sba-network-domain-security.md) | [05. Core Security](../security-risks/05-core-security/README.md) | [AMF DoS](../security-risks/05-core-security/05-01-AMF_DoS.md), [UDM Data Exposure](../security-risks/05-core-security/05-04-UDM_Data_Exposure.md) |
+| 서비스 기반 아키텍처(Service-Based Architecture) | [SBA & Network Domain Security](sba-network-domain-security.md) | [06. SBA Security](../security-risks/06-sba-security/README.md) | [NF Impersonation](../security-risks/06-sba-security/06-01-NF_Impersonation.md), [OAuth Token Abuse](../security-risks/06-sba-security/06-06-OAuth_Token_Abuse.md) |
+| 슬라이싱 | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [07. Network Slicing](../security-risks/07-network-slicing/README.md) | [Slice Isolation Failure](../security-risks/07-network-slicing/07-03-Slice_Isolation_Failure.md), [Slice Configuration Tampering](../security-risks/07-network-slicing/07-05-Slice_Configuration_Tampering.md) |
+| 가상화·클라우드 | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [08. NFV & Cloud](../security-risks/08-nfv-cloud/README.md) | [VM Escape](../security-risks/08-nfv-cloud/08-01-VM_Escape.md), [Container Image Tampering](../security-risks/08-nfv-cloud/08-04-Container_Image_Tampering.md) |
+| 개방형 RAN(Open RAN) | [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | [09. O-RAN Security](../security-risks/09-oran-security/README.md) | [Near-RT RIC Compromise](../security-risks/09-oran-security/09-01-Near-RT_RIC_Compromise.md), [E2 Interface Attack](../security-risks/09-oran-security/09-03-E2_Interface_Attack.md) |
+| 공급망·V2X·설정 오류 | [3.1 제품 보안 보증](#31-제품-보안-보증) | [10. V2X & Supply Chain](../security-risks/10-v2x-supply-chain/README.md) | [Supply Chain Compromise](../security-risks/10-v2x-supply-chain/10-04-Supply_Chain_Compromise.md), [5G Security Misconfiguration](../security-risks/10-v2x-supply-chain/10-05-5G_Security_Misconfiguration.md) |
 
-- "카탈로그"는 상세 문서가 아직 없고 카테고리 README의 이슈 표로만 정리되어 있다는 뜻이다.
 - 이 대응은 3GPP나 GSMA의 공식 분류가 아니라 이 지식베이스가 점검 영역과 위협 카테고리를 연결한 편집상 분류다. 10번 카테고리는 공급망, V2X, 보안 기능 설정 오류를 함께 담는다.
 
 ## 4. 보안 관점 (Security Relevance)
@@ -159,8 +158,8 @@ flowchart LR
 | Cloud | 가상화·컨테이너 기반, 이미지, 오케스트레이션, 비밀 정보 | 기반 침해가 통신 서비스 중단과 가입자 데이터 노출로 직결된다 | [Cloud Security](../../cloud-security/README.md) |
 | 아키텍처 | 분리, 신뢰 경계, 제로 트러스트 | 3GPP는 주요 인터페이스별 보안 요구사항과 보호 메커니즘을 규정하며, 실제 적용은 인터페이스별 요구사항·지원 조건·사업자 선택에 따라 달라진다 | [Zero Trust](../../security-fundamentals/security-architecture/zero-trust.md), [Network Segmentation](../../security-fundamentals/security-architecture/network-segmentation.md), [Security Architecture in Practice](../../security-fundamentals/security-architecture/security-architecture-in-practice.md) |
 | 개발 | 공급망, 취약점 대응, 보안 시험 | 제품 유형별 보안 요구사항과 시험 기준인 SCAS, 제조사 절차 감사와 제품 평가를 포함하는 NESAS가 활용된다 | [Secure Development in Practice](../../security-fundamentals/secure-development/secure-development-in-practice.md) |
-| 암호 | 키 관리, TLS, 알고리즘 수명 | 표준화된 키 계층과 파생 절차를 쓰며, 장기 가입자 키 K는 USIM과 홈망의 ARPF(Authentication credential Repository and Processing Function)에 저장된다 | [Key Management](../../security-fundamentals/cryptography/key-management.md), [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md) |
-| AI | 모델·데이터 보안, 자동화의 오제어 | O-RAN의 Near-RT RIC 응용(xApp)과 Non-RT RIC 응용(rApp)은 각자의 제어·최적화 역할과 인터페이스를 통해 RAN 운영과 무선 자원 관리에 영향을 줄 수 있다 | [Telecom AI Security](../../ai-security/telecom-ai-security/README.md) |
+| 암호 | 키 관리, TLS, 알고리즘 수명 | 표준화된 키 계층(Key Hierarchy)과 파생 절차를 쓰며, 장기 가입자 키(Long-term Subscriber Key) K는 USIM과 홈망의 ARPF(Authentication credential Repository and Processing Function)에 저장된다 | [Key Management](../../security-fundamentals/cryptography/key-management.md), [TLS Overview](../../security-fundamentals/cryptography/tls-overview.md) |
+| AI | 모델·데이터 보안, 자동화의 오제어 | O-RAN의 Near-RT RIC 응용(xApp)과 Non-RT RIC 응용(rApp)은 각자의 제어·최적화 역할과 인터페이스를 통해 RAN 운영과 무선 자원 관리(Radio Resource Management)에 영향을 줄 수 있다 | [Telecom AI Security](../../ai-security/telecom-ai-security/README.md) |
 
 ## 5. 심화 (Advanced)
 
@@ -171,12 +170,12 @@ flowchart LR
 | 문서 | 핵심 점검 질문 | 확인 증거 |
 |------|----------------|-----------|
 | [5G Security Architecture](5g-security-architecture.md) | 신뢰 경계와 구간별 보호가 설계 문서에 그려져 있는가? 경계마다 책임 주체가 정해져 있는가? | 아키텍처 문서, 책임 분담표 |
-| [Subscriber Identity & Privacy](subscriber-identity-privacy.md) | 단말의 SUCI 생성과 SUPI 보호가 표준 요구사항에 부합하는가? 홈망의 보호 방식·키 설정과 단말 구현은 적절한가? 임시 식별자의 할당·재할당 절차가 표준과 사업자 운영 정책에 맞게 수행되는가? | 가입자 프로파일·단말 설정, 관찰 기록 |
+| [Subscriber Identity & Privacy](subscriber-identity-privacy.md) | 단말의 SUCI 생성과 SUPI 보호가 표준 요구사항에 부합하는가? 홈망의 보호 방식·키 설정과 단말 구현은 적절한가? 임시 식별자(Temporary Identifier)의 할당·재할당(Allocation·Reallocation) 절차가 표준과 사업자 운영 정책에 맞게 수행되는가? | 가입자 프로파일·단말 설정, 관찰 기록 |
 | [5G Authentication](authentication.md) | 어떤 인증 방식이 가입자·접속 유형별로 적용되는가? 인증 실패 시 표준 절차와 사업자 정책에 따른 거부·재인증 처리가 수행되는가? | 인증 정책, 설정, 인증 실패 로그 |
 | [5G Key Hierarchy](key-hierarchy.md) | 엔티티별 키 저장·보호·접근 통제가 표준 요구사항에 부합하는가? 키 파생(Key Derivation)·갱신·전환 절차가 적절히 수행되는가? | 키 관리 절차, 설정, 접근 기록 |
-| [NAS & Access Stratum Security](nas-access-stratum-security.md) | 알고리즘의 지원, 선택, 실제 사용을 나눠 보았을 때 표준 요구사항과 사업자 정책에 부합하는가? 사용자 평면 보호 정책이 세션별로 올바르게 전달·적용되는가? | 알고리즘 정책, 설정, 협상 결과 관찰 |
+| [NAS & Access Stratum Security](nas-access-stratum-security.md) | 알고리즘의 지원, 선택, 실제 사용을 나눠 보았을 때 표준 요구사항과 사업자 정책에 부합하는가? 사용자 평면 보호 정책(User Plane Security Policy)이 세션별로 올바르게 전달·적용되는가? | 알고리즘 정책, 설정, 협상 결과 관찰 |
 | [SBA & Network Domain Security](sba-network-domain-security.md) | 서비스 기반 인터페이스의 전송 보호와 OAuth 기반 인가가 각각 적용되는가? 로밍 경계에서 SEPP·N32 보안 절차와 사업자 간 정책이 적절히 적용되는가? 인터페이스별 보호 수단이 표준 요구사항과 사업자 보안 정책(Security Policy)에 부합하는가? | 인터페이스 설정, 토큰 정책, 경계 장비 정책 |
-| [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | 슬라이스 격리 요구가 정해져 있고 점검되는가? 관리·오케스트레이션 접근 통제는? 이미지 출처는 확인되는가? 개방 인터페이스마다 인증·보호가 있는가? | 격리 요구서, 접근 통제 설정, 이미지 서명 기록, 인터페이스 설정 |
+| [Slicing, Virtualization & O-RAN Security](slicing-virtualization-oran-security.md) | 슬라이스 격리 요구가 정해져 있고 점검되는가? 관리·오케스트레이션 접근 통제는? 이미지 출처는 확인되는가? 개방 인터페이스(Open Interfaces)마다 인증·보호가 있는가? | 격리 요구서, 접근 통제 설정, 이미지 서명 기록, 인터페이스 설정 |
 
 ### 5.2 자료 지도
 
@@ -184,8 +183,8 @@ flowchart LR
 |------|-------------------|
 | *3GPP TS 33.117*, 개별 SCAS 규격 | 제품 보안 보증의 기준 |
 | GSMA NESAS | 보증 체계의 틀 |
-| ENISA의 5G 위협 지형·보안 통제(Security Control) 자료 | 점검 기준을 정리할 때 참고 |
-| NIST 5G 사이버보안 시리즈, CISA·NSA의 5G 자료 | 구현·운영 지침 참고 |
+| ENISA의 5G 위협 지형(Threat Landscape)·보안 통제(Security Control) 자료 | 점검 기준을 정리할 때 참고 |
+| NIST 5G 사이버보안 시리즈(NIST 5G Cybersecurity series), CISA·NSA의 5G 자료 | 구현·운영 지침 참고 |
 
 - 자료의 정의와 접근 경로는 [References](../references/README.md)에 있다. 자료의 권고를 표준의 요구사항처럼 쓰지 않는다.
 

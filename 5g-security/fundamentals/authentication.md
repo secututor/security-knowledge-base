@@ -6,23 +6,23 @@
 
 5G 인증은 **단말과 망이 서로 상대가 진짜인지 확인하고, 이후 통신을 보호할 키의 출발점을 함께 만드는 절차**다. 단말이 망에 접속할 때 가장 먼저 수행하는 보안 절차이며, 이후의 NAS·무선 구간 보호는 이 인증의 결과로 만들어진 키 위에서 성립한다. 이 절차를 1차 인증(Primary Authentication)이라 부른다. *3GPP TS 33.501*이 정의한다. 기준판은 *3GPP TS 33.501 V19.7.0 (Release 19)*이다.
 
-출입 심사에 비유하면 이렇다. 가입자 카드(USIM)와 홈망은 서로 같은 비밀 값을 갖고 있다. 서빙망(현재 단말을 받는 망)은 그 비밀을 모르는 중간 심사관이다. 홈망이 질문(챌린지, Challenge)을 내고, 단말이 비밀을 이용해 답하고, 단말도 질문이 진짜 홈망에서 왔는지 확인한다. 서빙망은 이 과정을 중계하며 결과를 확인하지만, 최종 판단은 홈망이 한다.
+출입 심사에 비유하면 이렇다. 가입자 카드(USIM)와 홈망(Home Network)은 서로 같은 비밀 값을 갖고 있다. 서빙망(Serving Network, 현재 단말을 받는 망)은 그 비밀을 모르는 중간 심사관이다. 홈망이 질문(챌린지, Challenge)을 내고, 단말이 비밀을 이용해 답하고, 단말도 질문이 진짜 홈망에서 왔는지 확인한다. 서빙망은 이 과정을 중계하며 결과를 확인하지만, 최종 판단은 홈망이 한다.
 
 | 질문 | 이 문서에서 |
 |------|-----------|
 | 5G 인증은 무엇을 확인하는가? | [2.1 인증이 푸는 문제](#21-인증이-푸는-문제) |
 | 누가 어떤 역할을 하는가? | [2.2 참여자와 역할](#22-참여자와-역할) |
 | 5G-AKA는 어떻게 진행되는가? | [2.3 5G-AKA의 흐름](#23-5g-aka의-흐름), [3.1 챌린지와 단말 쪽 검증](#31-챌린지와-단말-쪽-검증) |
-| 서빙망 이름은 왜 응답에 들어가는가? | [3.2 서빙망 이름 결합](#32-서빙망-이름-결합) |
-| 서빙망은 왜 홈망 확인과 별도로 응답을 확인하는가? | [3.3 두 단계 응답 확인과 홈망 통제](#33-두-단계-응답-확인과-홈망-통제) |
+| 서빙망 이름(Serving Network Name)은 왜 응답에 들어가는가? | [3.2 서빙망 이름 결합](#32-서빙망-이름-결합) |
+| 서빙망은 왜 홈망 확인과 별도로 응답을 확인하는가? | [3.3 두 단계 응답 확인과 홈망 통제(Home Network Control)](#33-두-단계-응답-확인과-홈망-통제) |
 | EAP-AKA'는 5G-AKA와 무엇이 다른가? | [3.4 EAP-AKA'](#34-eap-aka), [3.5 두 방식의 비교](#35-두-방식의-비교) |
 | 어떤 방식을 언제 쓰는가? | [3.6 방식 선택과 시작 시점](#36-방식-선택과-시작-시점) |
-| 순서 값이 어긋나면? | [3.7 순서 값 동기화 실패](#37-순서-값-동기화-실패) |
-| 2차 인증은 무엇인가? | [3.8 2차 인증 개요](#38-2차-인증-개요) |
+| 순서 값(Sequence Number)이 어긋나면? | [3.7 순서 값 동기화 실패(Synchronization Failure)](#37-순서-값-동기화-실패) |
+| 2차 인증(Secondary Authentication)은 무엇인가? | [3.8 2차 인증 개요](#38-2차-인증-개요) |
 | 그래도 남는 약점은? | [3.9 남는 한계](#39-남는-한계) |
 
 - 이 문서는 인증 절차의 구조를 다룬다. 가입자 식별자(SUCI)는 인증의 입력이므로 [Subscriber Identity & Privacy](subscriber-identity-privacy.md)에서, 인증 뒤에 만들어지는 키의 파생은 [5G Key Hierarchy](key-hierarchy.md)에서, 인증 절차를 대상으로 한 공격은 [02. Authentication & NAS](../security-risks/02-auth-nas/README.md)에서 다룬다.
-- 인증·신원의 일반 개념은 [PKI & Identity](../../security-fundamentals/pki-identity/README.md), 메시지 인증 코드와 해시는 [Hashing & MAC](../../security-fundamentals/cryptography/hashing-mac.md)에 있다.
+- 인증·신원의 일반 개념은 [PKI & Identity](../../security-fundamentals/pki-identity/README.md), 메시지 인증 코드(Message Authentication Code)와 해시는 [Hashing & MAC](../../security-fundamentals/cryptography/hashing-mac.md)에 있다.
 
 ## 2. 배경 / 원리 (Why & How)
 
@@ -30,10 +30,10 @@
 
 무선 구간에서는 누구나 신호를 보내고 들을 수 있다. 그래서 "이 단말이 정말 가입자인가"와 "이 망이 정말 내 가입 정보를 가진 망의 승인을 받았는가"를 모두 확인해야 한다. 5G 인증이 다루는 것은 다음과 같다.
 
-- **단말 인증**: 망이 단말(USIM)이 가입자 비밀을 알고 있음을 확인한다.
+- **단말 인증**: 망이 단말(USIM)이 가입자 비밀(Long-term Subscriber Key)을 알고 있음을 확인한다.
 - **망 인증**: 단말이 챌린지가 가입자 비밀을 아는 홈망에서 만들어진 것임을 확인한다. 이로써 상호 인증(Mutual Authentication)이 이뤄진다.
-- **서빙망 결합**: 인증 결과가 특정 서빙망에 묶이도록 한다. 다른 서빙망에서 만든 인증 응답이 이 서빙망에서 통하지 않게 하려는 장치다.
-- **키 합의**: 인증이 성공하면 단말과 망이 같은 키를 갖게 되고, 이 키에서 NAS와 무선 구간 보호 키가 파생된다.
+- **서빙망 결합(Serving Network Binding)**: 인증 결과가 특정 서빙망에 묶이도록 한다. 다른 서빙망에서 만든 인증 응답이 이 서빙망에서 통하지 않게 하려는 장치다.
+- **키 합의(Key Agreement)**: 인증이 성공하면 단말과 망이 같은 키를 갖게 되고, 이 키에서 NAS와 무선 구간 보호 키가 파생된다.
 
 - 이 인증은 **가입자 비밀 `K`를 공유한다는 점**을 기반으로 한다. `K`는 USIM과 홈망의 가입자 저장소에만 있고, 서빙망과 무선 구간에는 나오지 않는다.
 - 인증은 단말이 "누구인지"를 확인하는 절차이며, 단말이 무엇을 해도 되는지(인가(Authorization))는 이후 별도 절차의 문제다.
@@ -46,14 +46,14 @@
 | ME(Mobile Equipment) | 단말 | USIM과 망 사이를 중계하고, 인증 결과로 얻은 키를 이어 쓴다 |
 | AMF·SEAF | 서빙망 | 인증을 시작하고, 챌린지를 단말에 전달하며, 단말의 응답을 1차로 확인한다 |
 | AUSF | 홈망 | 홈망 쪽에서 인증을 수행하고 최종 결과를 판단해 서빙망에 알린다 |
-| UDM·ARPF | 홈망 | `K`를 저장하고, 인증 방식을 정하고, 챌린지와 기대 응답이 들어 있는 인증 벡터(Authentication Vector)를 만든다 |
+| UDM·ARPF | 홈망 | `K`를 저장하고, 인증 방식을 정하고, 챌린지와 기대 응답(Expected Response)이 들어 있는 인증 벡터(Authentication Vector)를 만든다 |
 
 - 이 기능들의 배치는 [5G Security Architecture 5.2 인증 관련 기능의 분담](5g-security-architecture.md#52-인증-관련-기능의-분담)에 있다.
-- 서빙망은 `K`를 알지 못한다. 서빙망이 아는 것은 챌린지, 기대 응답에서 파생한 검증 값, 인증 성공 시 받는 앵커 키다.
+- 서빙망은 `K`를 알지 못한다. 서빙망이 아는 것은 챌린지, 기대 응답에서 파생한 검증 값, 인증 성공 시 받는 앵커 키(Anchor Key)다.
 
 ### 2.3 5G-AKA의 흐름
 
-5G-AKA(5G Authentication and Key Agreement)는 3GPP가 정의한 기본 인증 방식이다. 4G의 EPS-AKA를 바탕으로 서빙망 이름 결합, 홈망의 결과 확인, 앵커 키를 포함한 확장 키 계층을 더했다.
+5G-AKA(5G Authentication and Key Agreement)는 3GPP가 정의한 기본 인증 방식이다. 4G의 EPS-AKA를 바탕으로 서빙망 이름 결합, 홈망의 결과 확인, 앵커 키를 포함한 확장 키 계층(Key Hierarchy)을 더했다.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontSize": "18px", "primaryColor": "#e8eef7", "primaryTextColor": "#1f2328", "primaryBorderColor": "#7a8ca8", "secondaryColor": "#eef1f5", "tertiaryColor": "#f5f7fa", "lineColor": "#8a8a8a", "edgeLabelBackground": "#eef1f5", "clusterBkg": "#f5f7fa", "clusterBorder": "#7a8ca8", "actorBkg": "#e8eef7", "actorBorder": "#7a8ca8", "actorTextColor": "#1f2328", "actorLineColor": "#8a8a8a", "signalColor": "#8a8a8a", "signalTextColor": "#8a8a8a", "noteBkgColor": "#fff8dc", "noteTextColor": "#1f2328", "noteBorderColor": "#c9b458"}, "flowchart": {"nodeSpacing": 25, "rankSpacing": 30, "padding": 8}, "sequence": {"width": 110, "height": 40, "boxMargin": 6, "noteMargin": 6, "actorMargin": 40}}}%%
@@ -91,11 +91,11 @@ sequenceDiagram
 | AUTN | 홈망 | 홈망이 진짜임을 단말이 확인하는 값. 은폐된 순서 값(SQN⊕AK), 인증 관리 필드(AMF), 메시지 인증 값(MAC-A)으로 구성된다 |
 | RES* | 단말 | USIM이 RAND와 `K`로 계산한 RES를 바탕으로, ME가 CK‖IK, 서빙망 이름, RAND, RES를 입력해 계산한 응답 |
 | 기대 응답(XRES*) | 홈망 | 홈망(UDM·ARPF)이 XRES를 바탕으로 서빙망 이름을 결합해 계산한 정답. AUSF가 임시로 보관하며 단말의 RES*와 비교한다. 서빙망에는 원본이 전달되지 않는다 |
-| K_AUSF | 5G-AKA는 홈망(ARPF)과 단말(ME), EAP-AKA'는 AUSF와 단말(ME)이 각각 파생 | 홈망과 단말 사이의 중간 키. AUSF가 홈망 정책에 따라 저장할 수 있다 |
+| K_AUSF | 5G-AKA는 홈망(ARPF)과 단말(ME), EAP-AKA'는 AUSF와 단말(ME)이 각각 파생 | 홈망과 단말 사이의 중간 키(Intermediate Key). AUSF가 홈망 정책에 따라 저장할 수 있다 |
 | K_SEAF(앵커 키) | AUSF와 단말(ME) | 서빙망에 바인딩된 앵커 키. 인증 성공 뒤 AUSF가 SEAF에 전달하며 이후 키 계층의 출발점이다 |
 
-- 단말(USIM)은 RAND와 `K`로 AK(Anonymity Key)를 계산해 AUTN의 SQN⊕AK에서 순서 값(SQN(Sequence Number))을 복원하고, RAND, SQN, AMF 등으로 메시지 인증 값(MAC-A)을 다시 계산해 AUTN의 값과 비교한다. 검증이 성공하면 AUTN이 가입자 비밀 `K`를 공유하는 홈망 인증 기능이 만든 유효한 값임을 확인할 수 있다. 특정 물리 기지국이나 AMF의 신원을 인증하는 것은 아니다.
-- SQN은 인증 벡터의 신선도를 확인하고 재사용·재전송 공격(Replay Attack)을 막는 데 쓰인다. USIM은 MAC-A를 검증하고 SQN이 허용 가능한 신선도 범위에 있는지 확인한다. 동기화 실패가 생기면 USIM이 AUTS를 만들고, 단말이 이를 홈망에 보내 동기화를 복구한다. SQN은 AK와 XOR된 값으로 AUTN에 들어 있어 평문으로 직접 전송되지 않는다.
+- 단말(USIM)은 RAND와 `K`로 AK(Anonymity Key)를 계산해 AUTN의 SQN⊕AK에서 순서 값(SQN:Sequence Number)을 복원하고, RAND, SQN, AMF 등으로 메시지 인증 값(MAC-A)을 다시 계산해 AUTN의 값과 비교한다. 검증이 성공하면 AUTN이 가입자 비밀 `K`를 공유하는 홈망 인증 기능이 만든 유효한 값임을 확인할 수 있다. 특정 물리 기지국이나 AMF의 신원을 인증하는 것은 아니다.
+- SQN은 인증 벡터의 신선도(Freshness)를 확인하고 재사용·재전송 공격(Replay Attack)을 막는 데 쓰인다. USIM은 MAC-A를 검증하고 SQN이 허용 가능한 신선도 범위에 있는지 확인한다. 동기화 실패가 생기면 USIM이 AUTS를 만들고, 단말이 이를 홈망에 보내 동기화를 복구한다. SQN은 AK와 XOR된 값으로 AUTN에 들어 있어 평문으로 직접 전송되지 않는다.
 - RES*는 서빙망 이름을 결합해 계산하므로, 같은 `K`와 RAND라도 서빙망이 다르면 값이 달라진다.
 
 ### 3.2 서빙망 이름 결합
@@ -116,7 +116,7 @@ sequenceDiagram
 | 1차 | 서빙망(SEAF) | 단말의 RES*로 계산한 HRES*(RAND와 RES*에서 계산)와 AUSF가 준 HXRES* | 응답의 사전 검증이다. 일치하면 서빙망 관점에서 성공으로 본다. 불일치하면 서빙망 관점에서 인증 실패로 판단하되, 어느 경우든 RES*를 AUSF에 전달하고 AUSF의 응답을 받은 뒤 규격에 따라 최종 처리한다 |
 | 2차 | 홈망(AUSF) | 단말이 보낸 RES*와 UDM·ARPF가 계산해 둔 XRES* | 홈망 관점의 최종 인증 판단이다 |
 
-- SEAF는 HRES*와 HXRES*가 일치하지 않으면 서빙망 관점에서 인증을 실패로 판단한다. 규격은 이 경우에도 UE가 보낸 RES*를 AUSF에 전달하도록 한다. 이후 SEAF와 AUSF 중 어느 쪽에서라도 검증이 실패했다면, 최초 요청이 SUCI였을 때는 인증 거부(Authentication Reject)를 보내고, 5G-GUTI였을 때는 식별 절차로 SUCI를 확보한 뒤 추가 인증을 시작할 수 있다. 실패 판단과 실패 처리 완료는 다른 단계다.
+- SEAF는 HRES*와 HXRES*가 일치하지 않으면 서빙망 관점에서 인증을 실패로 판단한다. 규격은 이 경우에도 UE가 보낸 RES*를 AUSF에 전달하도록 한다. 이후 SEAF와 AUSF 중 어느 쪽에서라도 검증이 실패했다면, 최초 요청이 SUCI였을 때는 인증 거부(Authentication Reject)를 보내고, 5G-GUTI였을 때는 식별 절차(Identification Procedure)로 SUCI를 확보한 뒤 추가 인증을 시작할 수 있다. 실패 판단과 실패 처리 완료는 다른 단계다.
 - HXRES*는 홈망의 XRES*와 RAND에서 파생한 값이다. 서빙망은 기대 응답 원본(XRES*)을 알지 못한다.
 - AUSF는 인증 벡터를 받은 뒤 K_AUSF로 K_SEAF를 미리 파생하지만, 서빙망에 보내는 초기 인증 벡터(SE AV)에는 K_SEAF를 넣지 않고 RAND·AUTN·HXRES*만 담는다. AUSF가 RES*와 XRES*를 비교해 홈망 관점의 인증 성공을 판단한 뒤에야 인증 결과와 K_SEAF를, 초기 요청에 SUCI가 있었다면 SUPI도 서빙망에 전달한다. 그래서 **서빙망 단독으로 인증을 확정하지 못한다.** 이것이 홈망 통제(Home Network Control)다.
 - AUSF는 별도로 인증 결과와 시각, SUPI, 인증 유형, 서빙망 이름을 UDM에 통지해야 하고, UDM은 이를 저장하고 응답한다. UDM은 이후 등록 같은 절차에서 저장된 인증 이력을 홈망 정책에 따라 사기 탐지·보호 조치에 활용할 수 있다.
@@ -125,10 +125,10 @@ sequenceDiagram
 
 EAP-AKA'는 IETF의 EAP(Extensible Authentication Protocol, *RFC 3748*) 틀 위에서 AKA를 수행하는 방식이다(*RFC 9048*).
 
-- 구조: 단말이 EAP 피어(Peer), AUSF가 EAP 서버, SEAF가 EAP 인증자(Authenticator)다. SEAF는 EAP 메시지를 단말과의 NAS 메시지로, AUSF와는 서비스 기반 인터페이스로 투명하게 전달한다.
-- 계산: AKA의 암호키 CK와 IK에서 서빙망 이름(접속망 식별자)을 결합한 CK'와 IK'를 만들고, 여기서 EAP가 쓰는 키를 파생한다. 앵커 키는 이 키에서 나온다.
+- 구조: 단말이 EAP 피어(Peer), AUSF가 EAP 서버, SEAF가 EAP 인증자(Authenticator)다. SEAF는 EAP 메시지를 단말과의 NAS 메시지로, AUSF와는 서비스 기반 인터페이스(SBI:Service-Based Interface)로 투명하게 전달한다.
+- 계산: AKA의 암호키 CK와 IK에서 서빙망 이름(접속망 식별자(Access Network Identity))을 결합한 CK'와 IK'를 만들고, 여기서 EAP가 쓰는 키를 파생한다. 앵커 키는 이 키에서 나온다.
 - 홈망 통제: EAP 서버가 홈망의 AUSF이므로, 응답의 최종 확인과 EAP 성공 결정이 홈망에서 이뤄진다.
-- 용도: 3GPP 접속의 1차 인증에 쓰이고, N3IWF를 거치는 비신뢰 비3GPP 접속의 1차 인증에도 쓸 수 있다. 이때 단말과 N3IWF 사이의 EAP-5G는 NAS 메시지를 감싸는 전달 방식이며, 가입자 인증 자체는 5G-AKA나 EAP-AKA' 같은 1차 인증 절차가 수행한다. 기존 NAS 보안 컨텍스트를 재사용할 수 있으면 새 인증을 생략할 수 있다.
+- 용도: 3GPP 접속의 1차 인증에 쓰이고, N3IWF를 거치는 비신뢰 비3GPP 접속(Untrusted Non-3GPP Access)의 1차 인증에도 쓸 수 있다. 이때 단말과 N3IWF 사이의 EAP-5G는 NAS 메시지를 감싸는 전달 방식이며, 가입자 인증 자체는 5G-AKA나 EAP-AKA' 같은 1차 인증 절차가 수행한다. 기존 NAS 보안 컨텍스트(NAS Security Context)를 재사용할 수 있으면 새 인증을 생략할 수 있다.
 
 ### 3.5 두 방식의 비교
 
@@ -146,8 +146,8 @@ EAP-AKA'는 IETF의 EAP(Extensible Authentication Protocol, *RFC 3748*) 틀 위�
 ### 3.6 방식 선택과 시작 시점
 
 - **방식 선택**: 5G-AKA와 EAP-AKA' 중 무엇을 쓸지는 홈망의 결정이다. UDM·ARPF가 SUCI를 SUPI로 복원한 뒤 SUPI와 홈망의 로컬 정책에 따라 고르고, 그 방식에 필요한 인증 벡터를 만든다. 서빙망이 임의로 고르지 않는다.
-- **시작 시점**: 서빙망의 SEAF는 단말과 시그널링 연결을 만드는 절차에서 자체 정책에 따라 인증을 시작할 수 있다. UDM이 재인증을 요청하는 절차도 있으며, 실제 재인증 여부와 시점은 AMF·SEAF가 자체 정책과 단말 상태를 고려해 정한다. 이미 만든 보안 컨텍스트(Security Context)를 재사용할 수 있으면 새 인증을 하지 않을 수 있다.
-- **인증 결과와 키**: 인증이 성공하면 앵커 키에서 서빙망이 AMF용 키를 파생하고, 그 뒤 NAS 보안 모드 절차로 NAS 보호가 시작된다([NAS & Access Stratum Security](nas-access-stratum-security.md)에서 다룬다).
+- **시작 시점**: 서빙망의 SEAF는 단말과 시그널링 연결(Signalling Connection)을 만드는 절차에서 자체 정책에 따라 인증을 시작할 수 있다. UDM이 재인증을 요청하는 절차도 있으며, 실제 재인증 여부와 시점은 AMF·SEAF가 자체 정책과 단말 상태를 고려해 정한다. 이미 만든 보안 컨텍스트(Security Context)를 재사용할 수 있으면 새 인증을 하지 않을 수 있다.
+- **인증 결과와 키**: 인증이 성공하면 앵커 키에서 서빙망이 AMF용 키를 파생하고, 그 뒤 NAS 보안 모드(NAS Security Mode Command) 절차로 NAS 보호가 시작된다([NAS & Access Stratum Security](nas-access-stratum-security.md)에서 다룬다).
 
 ### 3.7 순서 값 동기화 실패
 
@@ -164,7 +164,7 @@ EAP-AKA'는 IETF의 EAP(Extensible Authentication Protocol, *RFC 3748*) 틀 위�
 | 구분 | 확인 대상 | 확인하는 곳 | 쓰임 |
 |------|-----------|-------------|------|
 | 1차 인증 | 가입자 자격 | 홈망(UDM·ARPF, AUSF) | 5G 코어 등록과 1차 인증이 필요한 접속 |
-| 데이터 네트워크 2차 인증 | PDU 세션 설정 시 외부 데이터 네트워크 접근 자격 | 외부 데이터 네트워크의 AAA 서버가 최종 인증 서버. SMF가 EAP 인증자이고 UPF를 거쳐 통신한다(홈 라우팅 로밍에서는 H-SMF가 인증자이고 V-SMF가 전달) | 기업망, 전용 서비스 접속 |
+| 데이터 네트워크 2차 인증 | PDU 세션 설정(PDU Session Establishment) 시 외부 데이터 네트워크 접근 자격 | 외부 데이터 네트워크의 AAA 서버가 최종 인증 서버. SMF가 EAP 인증자이고 UPF를 거쳐 통신한다(홈 라우팅 로밍(Home-Routed Roaming)에서는 H-SMF가 인증자이고 V-SMF가 전달) | 기업망, 전용 서비스 접속 |
 | 슬라이스 2차 인증(NSSAA) | 특정 슬라이스(S-NSSAI) 사용 자격 | 슬라이스 담당 AAA 서버(AAA-S). AMF·SEAF가 EAP 인증자이고 NSSAAF가 AAA 프로토콜 연동을 맡으며, 제3자 AAA-S는 AAA 프록시(AAA-P)를 거칠 수 있다 | 슬라이스별 접근 통제(Access Control) |
 
 - 두 절차 모두 EAP 틀을 쓰는 선택적 기능이며 인증자와 전달 경로가 다르다. 데이터 네트워크 2차 인증은 PDU 세션 설정 중 수행된다. NSSAA는 1차 인증 이후 특정 슬라이스에 별도 인증·인가가 필요할 때 AMF가 시작하고, AAA-S의 재인증·인가 변경 요청으로 후속 절차가 수행될 수도 있다.
@@ -179,10 +179,10 @@ EAP-AKA'는 IETF의 EAP(Extensible Authentication Protocol, *RFC 3748*) 틀 위�
 |------|-----------|------|-----------|
 | 가입자 비밀 유출 | 인증 전체가 `K` 비밀에 의존한다 | 공격자가 해당 가입자의 인증 응답을 재현해 가입자를 사칭할 수 있다. 과거·미래 통신 키의 재현과 복호는 인증 입력(RAND 등), 서빙망 이름, SUPI·ABBA 같은 추가 정보와 접근 가능성에 달려 있으며 자동으로 이뤄지는 것은 아니다 | USIM·가입자 저장소의 키 관리(Key Management), 키 생성·배포 단계 통제 |
 | 홈망 장악 | 최종 판단이 홈망에 있다 | UDM·ARPF가 침해되면 `K`와 인증 벡터 생성의 신뢰가, AUSF가 침해되면 응답 검증과 키 처리의 신뢰가 무너진다 | 코어 기능 접근 통제, 장비 보증 → [05. Core](../security-risks/05-core-security/README.md) |
-| 중계·재전송 | 서빙망 이름 결합은 한 서빙망용 인증 응답·키를 다른 서빙망에서 재사용하는 것을 제한한다. 정상 서빙망을 통한 실시간 메시지 중계 자체는 막지 못한다 | 접속 위치·경로 오인, 접속 방해, 인증 메시지 중계 악용 | 서빙망 이름 바인딩과 신선도 검증 유지, 무선 접속·위치·운영 보안 대책 병행 |
-| 인증 절차 폭주 | 인증은 계산과 홈망 조회 비용이 든다 | 신규 접속·재인증 지연 | 요청 제한, 이상 트래픽 탐지, 인증 서버 용량 설계(운영 정책) |
-| 인증 전 단계 | 신규 보안 컨텍스트가 설정되기 전에는 보호되지 않는 메시지와 정보 요소가 있다(기존 NAS 보안 컨텍스트가 유효하면 초기 접속에서도 NAS 보호가 적용될 수 있다) | 평문 정보 관찰, 접속 방해 | 초기 메시지 정보 최소화, 기존 보안 컨텍스트 검증 |
-| 인증과 인가의 차이 | 인증은 누구인지를 확인할 뿐이다 | 인증된 가입자가 허용 범위를 넘는 서비스 사용 | 가입 프로파일, 슬라이스·세션 정책 점검 |
+| 중계·재전송(Relay·Replay) | 서빙망 이름 결합은 한 서빙망용 인증 응답·키를 다른 서빙망에서 재사용하는 것을 제한한다. 정상 서빙망을 통한 실시간 메시지 중계 자체는 막지 못한다 | 접속 위치·경로 오인, 접속 방해, 인증 메시지 중계 악용 | 서빙망 이름 바인딩과 신선도 검증 유지, 무선 접속·위치·운영 보안 대책 병행 |
+| 인증 절차 폭주(Authentication Request Flooding) | 인증은 계산과 홈망 조회 비용이 든다 | 신규 접속·재인증 지연 | 요청 제한(Rate Limiting), 이상 트래픽 탐지, 인증 서버 용량 설계(운영 정책) |
+| 인증 전 단계 | 신규 보안 컨텍스트가 설정되기 전에는 보호되지 않는 메시지와 정보 요소(Information Element)가 있다(기존 NAS 보안 컨텍스트가 유효하면 초기 접속에서도 NAS 보호가 적용될 수 있다) | 평문 정보 관찰, 접속 방해 | 초기 메시지 정보 최소화, 기존 보안 컨텍스트 검증 |
+| 인증과 인가의 차이(Authentication vs. Authorization) | 인증은 누구인지를 확인할 뿐이다 | 인증된 가입자가 허용 범위를 넘는 서비스 사용 | 가입 프로파일, 슬라이스·세션 정책 점검 |
 
 - 이 표는 이 지식베이스가 정리한 한계 목록이며 표준의 공식 분류가 아니다.
 
@@ -215,17 +215,17 @@ EAP-AKA'는 IETF의 EAP(Extensible Authentication Protocol, *RFC 3748*) 틀 위�
 | HXRES* | XRES*와 RAND에서 계산한 서빙망 검증 값 | SEAF 1차 확인 |
 | K_AUSF | 홈망과 단말 사이의 중간 키 | K_SEAF 파생 |
 | K_SEAF | 서빙망에 바인딩된 앵커 키 | SEAF에 전달, 이후 키 계층의 기반 → [5G Key Hierarchy](key-hierarchy.md) |
-| 5G HE AV | RAND, AUTN, XRES*, K_AUSF로 구성되는 홈망 인증 벡터 | UDM·ARPF → AUSF |
-| 5G SE AV | RAND, AUTN, HXRES*로 구성되는 서빙망 인증 벡터 | AUSF → SEAF |
-| ABBA | 보안 기능 낮춤 방지용 파라미터 | 인증 요청, K_AMF 파생 |
-| ngKSI | NAS 보안 컨텍스트 식별자 | 단말·AMF 보안 컨텍스트 관리 |
-| AUTS | 동기화 실패 때 USIM이 만드는 동기화 정보 | 홈망 SQN 동기화 복구 |
+| 5G HE AV | RAND, AUTN, XRES*, K_AUSF로 구성되는 홈망 인증 벡터(Home Environment Authentication Vector) | UDM·ARPF → AUSF |
+| 5G SE AV | RAND, AUTN, HXRES*로 구성되는 서빙망 인증 벡터(Serving Environment Authentication Vector) | AUSF → SEAF |
+| ABBA | 보안 기능 낮춤 방지(Bidding-down Prevention)용 파라미터 | 인증 요청, K_AMF 파생 |
+| ngKSI | NAS 보안 컨텍스트 식별자(Key Set Identifier) | 단말·AMF 보안 컨텍스트 관리 |
+| AUTS | 동기화 실패 때 USIM이 만드는 동기화 정보(Re-synchronization Token) | 홈망 SQN 동기화 복구 |
 
-- `RES*`와 `XRES*`의 `*`는 5G AKA용 파생 함수로 계산된 응답이라는 표시이며, 이 파생에 서빙망 이름이 들어간다. `HRES*`와 `HXRES*`는 각각 RES*와 XRES*에서 별도 해시 함수(Hash Function)로 계산한다. `*`를 모든 인증 값의 공통 "서빙망 이름 표시"로 읽으면 안 된다. 파생 방법의 세부는 *3GPP TS 33.501*에서 확인한다.
+- `RES*`와 `XRES*`의 `*`는 5G AKA용 파생 함수(Key Derivation Function)로 계산된 응답이라는 표시이며, 이 파생에 서빙망 이름이 들어간다. `HRES*`와 `HXRES*`는 각각 RES*와 XRES*에서 별도 해시 함수(Hash Function)로 계산한다. `*`를 모든 인증 값의 공통 "서빙망 이름 표시"로 읽으면 안 된다. 파생 방법의 세부는 *3GPP TS 33.501*에서 확인한다.
 
 ### 5.2 인증 방식과 알고리즘 세트
 
-- 인증 방식(5G-AKA·EAP-AKA')과 AKA 안에서 쓰는 암호 함수는 다른 층위의 선택이다. 전자는 절차, 후자는 `K`로 값을 계산하는 함수다. 함수는 사업자의 관리 영역이며, 3GPP는 예시 알고리즘 세트로 Milenage와 TUAK을 *3GPP TS 35* 시리즈에 정의한다. 사업자는 예시 세트를 쓰거나 자체 알고리즘을 정의할 수 있고, USIM과 홈망 ARPF에는 같은 알고리즘과 비밀 설정이 필요하다.
+- 인증 방식(5G-AKA·EAP-AKA')과 AKA 안에서 쓰는 암호 함수는 다른 층위의 선택이다. 전자는 절차, 후자는 `K`로 값을 계산하는 함수다. 함수는 사업자의 관리 영역이며, 3GPP는 예시 알고리즘 세트(Example Algorithm Set)로 Milenage와 TUAK을 *3GPP TS 35* 시리즈에 정의한다. 사업자는 예시 세트를 쓰거나 자체 알고리즘을 정의할 수 있고, USIM과 홈망 ARPF에는 같은 알고리즘과 비밀 설정이 필요하다.
 - 독립 비공개망(SNPN) 등에서는 가입자 자격 증명을 외부 자격 증명 보유자(Credentials Holder)가 관리하는 구성이 가능하고, 별도의 EAP 기반 인증 절차를 쓸 수 있다. 이는 일반 PLMN의 1차 인증 방식 선택 구조와 구분해야 한다. 이 문서는 사업자 홈망이 가입자 비밀을 관리하는 기본 구조를 설명한다.
 
 ### 5.3 기준 문서
